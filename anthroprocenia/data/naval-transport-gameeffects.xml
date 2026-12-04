@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameEffects xmlns="GameEffects">
+  <Modifier id="MOD_ANTHRO_NAVAL_TRANSPORT" collection="COLLECTION_OWNER" effect="EFFECT_UNIT_ADJUST_ABILITY">
+    <Argument name="AbilityType">ABILITY_FLEET_PACK_LAND_UNITS</Argument>
+  </Modifier>
+</GameEffects>

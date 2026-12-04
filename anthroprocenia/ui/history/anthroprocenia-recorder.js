@@ -1149,6 +1149,14 @@ function captureResources() {
 }
 
 // --- manifest ----------------------------------------------------------------
+function stampMapProjection(recording) {
+  try {
+    const name = Configuration.getMap()?.mapName || '';
+    if (/COLOSSAL.*EARTH|EARTH.*COLOSSAL/i.test(String(name))) {
+      recording.earthProjection = 'lambert-cylindrical-equal-area';
+    }
+  } catch (error) { err(`map projection metadata failed: ${error}`); }
+}
 function loadManifest() {
   let m = null;
   try {
@@ -1163,6 +1171,7 @@ function loadManifest() {
   if (!Array.isArray(m.wonderTypes)) m.wonderTypes = [];
   if (!Array.isArray(m.victoryTypes)) m.victoryTypes = [];
   m.w = mapW; m.h = mapH;
+  stampMapProjection(m);
   return m;
 }
 /** Localized name of the current age (for the playback age bar). */
@@ -1205,6 +1214,7 @@ function clearData(reSnapshot) {
     } catch (e) {}
     try { window.dispatchEvent(new Event('anthroprocenia-view-data-cleared')); } catch (e) {}
     manifest = { v: DATA_VERSION, w: mapW, h: mapH, frames: [], ages: [], unitTypes: [], buildingTypes: [], wonderTypes: [], victoryTypes: [] };
+    stampMapProjection(manifest);
     pendingRecruitments.length = 0;
     rebuildUnitTypeMap(); rebuildBuildingTypeMap(); rebuildWonderTypeMap();
     saveManifest();

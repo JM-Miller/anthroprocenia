@@ -45,7 +45,7 @@
     "note": "Labels span forest-steppe archaeological sites and later Crimean Scythian settlements, not eight simultaneous nomadic capitals. Bilsk's identification with Herodotus's Gelonus is debated; modern site names are retained. Mounted native donors do not supply a new horse-archer model."
   },
   {
-    "key": "NORDIC", "name": "Nordic Communities", "adjective": "Nordic", "age": "ANTIQUITY", "donor": "ROME",
+    "key": "NORDIC", "name": "Nordic", "adjective": "Nordic", "age": "ANTIQUITY", "donor": "ROME",
     "attributes": ["ECONOMIC", "CULTURAL"], "ability": ["Bronze Across the Water", "PRODUCTION", 3],
     "cities": ["Voldtofte", "Bjerre", "Apalle", "Fosie", "Hodde", "Grontoft", "Uppakra", "Gudme"],
     "unit": "Northern Spear Retinue", "donors": ["WARRIOR", "SPEARMAN", "PHALANX"],
@@ -73,5 +73,77 @@
     "intro": "Beyond the northern firths, strongholds rise above fields and sea roads. Carved beasts and paired signs mark stones whose full meanings remain guarded by time. Build halls worthy of distant visitors, protect your communities, and give lasting form to the authority of emerging kings.",
     "overview": "Pictish strongholds anchor defensive armies and skilled workshops. Symbol carving, imported luxuries, and royal gatherings connect northern communities to wider networks. Antiquity placement is a gameplay convention for an essentially late antique and early medieval setting.",
     "note": "Pictish kingdoms were not one timeless tribe. Settlement labels include modern archaeological site names and later royal or ecclesiastical centers. Symbols remain incompletely understood; this kit does not invent translations or assume all Picts were tattooed warriors."
+  },
+  {
+    "key": "GAELS", "name": "Gaels", "adjective": "Gaelic", "age": "ANTIQUITY", "donor": "ROME",
+    "attributes": ["CULTURAL", "EXPANSIONIST"], "ability": ["Kinship and Cattle", "CULTURE", 3],
+    "cities": ["Tara", "Emain Macha", "Cruachan", "Dun Ailinne", "Cashel", "Uisneach", "Clogher", "Dunadd"],
+    "unit": "Gaelic Spear Retinue", "donors": ["WARRIOR", "SPEARMAN", "PHALANX"],
+    "scout": "Sea-Road Guide",
+    "buildings": [["Timber Hall", "MONUMENT", "CULTURE"], ["Cattle Enclosure", "GRANARY", "FOOD"]],
+    "quarter": "Royal Rath", "quarterYield": "HAPPINESS",
+    "civics": ["Pastoral Households", "Craft and Kinship", "Sea-Road Alliances"],
+    "traditions": [["Cattle Wealth", "FOOD"], ["Skilled Metalwork", "PRODUCTION"], ["Learned Memory", "CULTURE"]],
+    "motif": "brooch",
+    "intro": "Around the hearth, names and obligations bind households to a wider world. Cattle graze beyond earthwork banks, smiths shape bright ornaments, and boats cross the narrow seas. Sustain your kin, welcome the traveler, and carry the memory of your people beyond the horizon.",
+    "overview": "Gaelic communities combine pastoral wealth, skilled metalworking, learned traditions, and sea connections between Ireland and western Britain. Household enclosures support growth and cultural specialists, while retinues and guides defend regional relationships rather than a single island-wide empire.",
+    "note": "Gaels are distinct from the Picts. The requested Antiquity placement compresses late prehistoric and early medieval developments; ringforts and the clearest Irish-language evidence are largely later than classical Antiquity. Royal sites and Dunadd span different centuries. Generic Roman unit and building models are explicit approximations, not Gaelic dress or architecture."
+  },
+  {
+    "key": "ATHABASKANS", "name": "Athabaskans", "adjective": "Athabaskan", "age": "ANTIQUITY", "donor": "MISSISSIPPIAN",
+    "attributes": ["EXPANSIONIST", "ECONOMIC"], "ability": ["Routes of the Northern Waters", "FOOD", 3],
+    "cities": ["Great Slave Lake", "Great Bear Lake", "Athabasca River", "Liard River", "Dehcho", "Peace River", "Yukon Headwaters", "Copper River"],
+    "unit": "Northern Bow Defender", "donors": ["SLINGER", "ARCHER"], "models": ["ARCHER", "ARCHER"],
+    "scout": "Snowshoe Wayfinder",
+    "buildings": [["Seasonal Lodge", "GRANARY", "FOOD"], ["Fish-Drying Shelter", "MARKET", "PRODUCTION"]],
+    "quarter": "Lakeside Gathering", "quarterYield": "GOLD",
+    "civics": ["Seasonal Provisioning", "Winter Travel", "River Relationships"],
+    "traditions": [["Stored Provisions", "FOOD"], ["Travel Knowledge", "SCIENCE"], ["Reciprocal Exchange", "GOLD"]],
+    "motif": "snowshoe",
+    "intro": "Waterways open through the northern forest, joining places known through generations of travel. In winter, the snowshoe carries a household over deep snow; in summer, a canoe follows the lakes and rivers. Prepare for the returning seasons, share the work of provision, and keep the routes of relationship alive.",
+    "overview": "This Northern Athabaskan interpretation emphasizes Dene seasonal travel, fishing, stored provisions, and relationships between households. River yields and knowledgeable guides support dispersed communities without imposing a centralized empire or treating all Athabaskan-speaking peoples as culturally identical.",
+    "note": "Athabaskan is a broad language-family designation. This kit focuses on northern Dene homelands, not all related peoples in Alaska, the Pacific coast, and the Southwest. Geographic settlement labels are not Antiquity cities, and southern migrations are not precisely dated here. Native Mississippian architecture and generic bow units are visual approximations. Dene peoples remain living, diverse communities."
+  },
+  {
+    "key": "NAHUATL", "name": "Nahuatl", "adjective": "Nahua", "age": "ANTIQUITY", "donor": "MAYA",
+    "attributes": ["CULTURAL", "EXPANSIONIST"], "ability": ["Fields and Painted Memory", "CULTURE", 3],
+    "cities": ["Tollan", "Culhuacan", "Azcapotzalco", "Texcoco", "Cholollan", "Huexotzinco", "Tlaxcallan", "Cuauhnahuac"],
+    "unit": "Dart Defender", "donors": ["SLINGER", "ARCHER"], "scout": "Highland Pathfinder",
+    "buildings": [["Painted Book House", "MONUMENT", "CULTURE"], ["Terrace Storehouse", "GRANARY", "FOOD"]],
+    "quarter": "Altepetl Precinct", "quarterYield": "HAPPINESS",
+    "civics": ["Highland Fields", "Painted Memory", "Town Relationships"],
+    "traditions": [["Maize Stewardship", "FOOD"], ["Painted Annals", "CULTURE"], ["Market Obligations", "GOLD"]],
+    "motif": "serpent",
+    "intro": "Between volcanic ridges and cultivated waters, towns gather around their fields, markets, and remembered histories. Painters give visible form to lineage and obligation; travelers carry news between rival courts. Sustain the harvest, preserve the accounts of your communities, and let no single throne define the possibilities of the highlands.",
+    "overview": "Diverse Nahua communities combine intensive cultivation, local political authority, markets, and painted historical records. Agricultural neighborhoods support cultural specialists, while dart defenders and pathfinders protect the connections between towns. This is a broad cultural interpretation rather than another name for the later Mexica empire.",
+    "note": "Nahuatl names a language continuum, not a single ancient nation. The requested Antiquity placement is a gameplay convention: these towns and institutions span later periods. The language of Teotihuacan is not assumed to be Nahuatl. Native Maya models and ranged troop chassis are approximations; original icons and scenes are illustrative."
+  },
+  {
+    "key": "ALGONQUIN", "name": "Algonquin", "adjective": "Algonquin", "age": "ANTIQUITY", "donor": "MISSISSIPPIAN",
+    "attributes": ["CULTURAL", "ECONOMIC"], "ability": ["River Relationships", "GOLD", 3],
+    "cities": ["Kitigan Zibi", "Pikwakanagan", "Timiskaming", "Kebaowek", "Winneway", "Kitcisakik", "Lac Simon", "Barriere Lake"],
+    "unit": "Woodland Bow Defender", "donors": ["SLINGER", "ARCHER"], "models": ["ARCHER", "ARCHER"], "scout": "Canoe Route Guide",
+    "buildings": [["Council Dwelling", "MONUMENT", "HAPPINESS"], ["Canoe Workshop", "MARKET", "PRODUCTION"]],
+    "quarter": "River Gathering Place", "quarterYield": "GOLD",
+    "civics": ["River Households", "Birchbark Craft", "Gathering Councils"],
+    "traditions": [["Shared River Knowledge", "SCIENCE"], ["Skilled Canoe Makers", "PRODUCTION"], ["Reciprocal Exchange", "GOLD"]],
+    "motif": "canoe",
+    "intro": "Along the great river and its branching waters, canoes connect households, fishing places, and seasonal gatherings. Birchbark takes shape beneath practiced hands, while councils renew relationships that reach beyond one shore. Keep the routes open, share the knowledge of the waterways, and build prosperity through obligations freely renewed.",
+    "overview": "Algonquin communities emphasize Ottawa River travel, skilled birchbark construction, seasonal provisioning, and relationships between households. River yields and connected settlements support exchange without imposing a centralized empire. Bow defenders and canoe-route guides reward knowledge of wooded terrain.",
+    "note": "Algonquin is not a synonym for all Algonquian-speaking peoples. Settlement labels are modern Algonquin community names, not an asserted Antiquity urban network. Native Mississippian architecture and generic archer models are visual approximations, not authentic reconstructions of Algonquin dwellings or dress."
+  },
+  {
+    "key": "INNU", "name": "Innu", "adjective": "Innu", "age": "ANTIQUITY", "donor": "MISSISSIPPIAN",
+    "attributes": ["EXPANSIONIST", "CULTURAL"], "ability": ["Knowledge of Nitassinan", "FOOD", 3],
+    "cities": ["Uashat", "Mani-utenam", "Pessamit", "Essipit", "Ekuanitshit", "Nutashkuan", "Mashteuiatsh", "Sheshatshiu"],
+    "unit": "Boreal Bow Defender", "donors": ["SLINGER", "ARCHER"], "models": ["ARCHER", "ARCHER"], "scout": "Nitassinan Wayfinder",
+    "buildings": [["Seasonal Lodge", "GRANARY", "FOOD"], ["Hideworking Shelter", "MARKET", "PRODUCTION"]],
+    "quarter": "Seasonal Gathering", "quarterYield": "HAPPINESS",
+    "civics": ["Seasonal Routes", "Provisioning Knowledge", "Gathered Households"],
+    "traditions": [["Caribou Provisioning", "FOOD"], ["Hideworking Skill", "PRODUCTION"], ["Land and Memory", "CULTURE"]],
+    "motif": "caribou",
+    "intro": "Across Nitassinan, the routes of families follow waters, forests, and the changing movements of animals. Snowshoes and canoes answer different seasons; careful preparation carries a household through each return. Sustain the knowledge that makes travel possible, share the work of provisioning, and let the land remain more than a boundary on a map.",
+    "overview": "Innu households draw strength from seasonal movement, boreal knowledge, caribou provisioning, and skilled work in hides and wood. Vegetated terrain and connected gatherings support food, production, and cultural memory. Wayfinders move effectively through forest rather than treating a large homeland as empty territory.",
+    "note": "The Innu are an Algonquian-speaking people distinct from Inuit. Modern community labels are used for gameplay settlements, not to claim ancient cities or a single Innu state. Antiquity placement compresses a much longer history. Native models remain approximations; original woodland artwork does not depict Inuit snow houses."
   }
 ]

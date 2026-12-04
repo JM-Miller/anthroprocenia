@@ -7,6 +7,7 @@
     <Row Type="BUILDING_ANTHRO_BARTER_POST" Kind="KIND_CONSTRUCTIBLE" />
     <Row Type="BUILDING_ANTHRO_STORY_CIRCLE" Kind="KIND_CONSTRUCTIBLE" />
     <Row Type="UNIT_ANTHRO_LATCHED_REED_OARBOAT" Kind="KIND_UNIT" />
+    <Row Type="UNIT_ANTHRO_WAR_CANOES" Kind="KIND_UNIT" />
     <Row Type="UNIT_ANTHRO_CLUBMAN" Kind="KIND_UNIT" />
     <Row Type="UNIT_ANTHRO_STONE_THROWER" Kind="KIND_UNIT" />
   </Types>
@@ -48,16 +49,19 @@
   </Constructible_YieldChanges>
   <Units>
     <Row UnitType="UNIT_ANTHRO_LATCHED_REED_OARBOAT" Name="LOC_UNIT_ANTHRO_LATCHED_REED_OARBOAT_NAME" Description="LOC_UNIT_ANTHRO_LATCHED_REED_OARBOAT_DESCRIPTION" Tier="1" Maintenance="1" BaseSightRange="2" BaseMoves="2" UnitMovementClass="UNIT_MOVEMENT_CLASS_NAVAL" Domain="DOMAIN_SEA" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_NAVAL" ZoneOfControl="true" />
+    <Row UnitType="UNIT_ANTHRO_WAR_CANOES" Name="LOC_UNIT_ANTHRO_WAR_CANOES_NAME" Description="LOC_UNIT_ANTHRO_WAR_CANOES_DESCRIPTION" Tier="1" Maintenance="1" BaseSightRange="2" BaseMoves="2" UnitMovementClass="UNIT_MOVEMENT_CLASS_NAVAL" Domain="DOMAIN_SEA" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_NAVAL" CanTrain="true" CanPurchase="true" ZoneOfControl="true" />
     <Row UnitType="UNIT_ANTHRO_CLUBMAN" Name="LOC_UNIT_ANTHRO_CLUBMAN_NAME" Description="LOC_UNIT_ANTHRO_CLUBMAN_DESCRIPTION" Tier="1" BaseSightRange="2" BaseMoves="2" UnitMovementClass="UNIT_MOVEMENT_CLASS_FOOT" Domain="DOMAIN_LAND" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_LAND_COMBAT" ZoneOfControl="true" />
     <Row UnitType="UNIT_ANTHRO_STONE_THROWER" Name="LOC_UNIT_ANTHRO_STONE_THROWER_NAME" Description="LOC_UNIT_ANTHRO_STONE_THROWER_DESCRIPTION" Tier="1" BaseSightRange="2" BaseMoves="2" UnitMovementClass="UNIT_MOVEMENT_CLASS_FOOT" Domain="DOMAIN_LAND" CoreClass="CORE_CLASS_MILITARY" FormationClass="FORMATION_CLASS_LAND_COMBAT" ZoneOfControl="false" />
   </Units>
   <Unit_Stats>
     <Row UnitType="UNIT_ANTHRO_LATCHED_REED_OARBOAT" Combat="15" RangedCombat="10" Bombard="5" Range="1" />
+    <Row UnitType="UNIT_ANTHRO_WAR_CANOES" Combat="15" RangedCombat="10" Bombard="5" Range="1" />
     <Row UnitType="UNIT_ANTHRO_CLUBMAN" Combat="12" />
     <Row UnitType="UNIT_ANTHRO_STONE_THROWER" Combat="3" RangedCombat="10" Bombard="3" Range="1" />
   </Unit_Stats>
   <Unit_Costs>
     <Row UnitType="UNIT_ANTHRO_LATCHED_REED_OARBOAT" YieldType="YIELD_PRODUCTION" Cost="25" />
+    <Row UnitType="UNIT_ANTHRO_WAR_CANOES" YieldType="YIELD_PRODUCTION" Cost="25" />
     <Row UnitType="UNIT_ANTHRO_CLUBMAN" YieldType="YIELD_PRODUCTION" Cost="20" />
     <Row UnitType="UNIT_ANTHRO_STONE_THROWER" YieldType="YIELD_PRODUCTION" Cost="20" />
   </Unit_Costs>
@@ -75,6 +79,10 @@
     <Row Type="UNIT_ANTHRO_LATCHED_REED_OARBOAT" Tag="UNIT_CLASS_NAVAL" />
     <Row Type="UNIT_ANTHRO_LATCHED_REED_OARBOAT" Tag="UNIT_CLASS_RECON" />
     <Row Type="UNIT_ANTHRO_LATCHED_REED_OARBOAT" Tag="UNIT_CLASS_LIGHT" />
+    <Row Type="UNIT_ANTHRO_WAR_CANOES" Tag="UNIT_CLASS_COMBAT" />
+    <Row Type="UNIT_ANTHRO_WAR_CANOES" Tag="UNIT_CLASS_MELEE" />
+    <Row Type="UNIT_ANTHRO_WAR_CANOES" Tag="UNIT_CLASS_NAVAL" />
+    <Row Type="UNIT_ANTHRO_WAR_CANOES" Tag="UNIT_CLASS_LIGHT" />
     <Row Type="UNIT_ANTHRO_CLUBMAN" Tag="UNIT_CLASS_COMBAT" />
     <Row Type="UNIT_ANTHRO_CLUBMAN" Tag="UNIT_CLASS_MELEE" />
     <Row Type="UNIT_ANTHRO_CLUBMAN" Tag="UNIT_CLASS_INFANTRY" />
@@ -83,6 +91,7 @@
   </TypeTags>
   <Unit_Advisories>
     <Row UnitType="UNIT_ANTHRO_LATCHED_REED_OARBOAT" AdvisoryClassType="ADVISORY_CLASS_MILITARY" />
+    <Row UnitType="UNIT_ANTHRO_WAR_CANOES" AdvisoryClassType="ADVISORY_CLASS_MILITARY" />
     <Row UnitType="UNIT_ANTHRO_CLUBMAN" AdvisoryClassType="ADVISORY_CLASS_MILITARY" />
     <Row UnitType="UNIT_ANTHRO_STONE_THROWER" AdvisoryClassType="ADVISORY_CLASS_MILITARY" />
   </Unit_Advisories>

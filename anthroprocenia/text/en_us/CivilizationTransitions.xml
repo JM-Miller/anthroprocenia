@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+  <EnglishText>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ABBASID">
+      <Text>Play as Abbasid in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_AKSUM">
+      <Text>Play as Aksum in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_ALGONQUIN">
+      <Text>Play as Algonquin in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_ALMOHADS">
+      <Text>Play as Almohads in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_ATHABASKANS">
+      <Text>Play as Athabaskans in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_AYUTTHAYA">
+      <Text>Play as Ayutthaya in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_AZTEC">
+      <Text>Play as Aztec in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_BRITONS">
+      <Text>Play as Britons in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_BYZANTIUM">
+      <Text>Play as Byzantium in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_CALEDONIA">
+      <Text>Play as Caledonia in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_CARALANS">
+      <Text>Play as Caralans in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_FRANKS">
+      <Text>Play as Franks in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_GAELS">
+      <Text>Play as Gaels in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_IBERIA">
+      <Text>Play as Iberia in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_INNU">
+      <Text>Play as Innu in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_INUIT">
+      <Text>Play as Inuit in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_IRELAND">
+      <Text>Play as Eire in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_JAVANESE">
+      <Text>Play as Javanese in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_KHWARAZMIANS">
+      <Text>Play as Khwarazmians in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_LAKHOTA">
+      <Text>Play as Lakhota in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_LOMBARDS">
+      <Text>Play as Lombards in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_MADAGASCAR">
+      <Text>Play as Madagascar in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_MOHAWK">
+      <Text>Play as Mohawk in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_NAHUATL">
+      <Text>Play as Nahuatl in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_NAVAJO">
+      <Text>Play as Navajo in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_NORDIC">
+      <Text>Play as Nordic in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_PAPAL_STATES">
+      <Text>Play as Papal States in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_PICTISH">
+      <Text>Play as Picts in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_PURUPECHA">
+      <Text>Play as Purépecha in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_RUS">
+      <Text>Play as Rus in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_SCYTHIA">
+      <Text>Play as Scythia in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_SELJUK">
+      <Text>Play as Seljuks in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_SLAVIC">
+      <Text>Play as Slavic in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_SUEBI">
+      <Text>Play as Suebi in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_TAINO">
+      <Text>Play as Orinoco in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_TAINO_EXPLORATION">
+      <Text>Play as Taíno in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_THRACE">
+      <Text>Play as Thrace in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_TIMURIDS">
+      <Text>Play as Timurids in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_VENICE">
+      <Text>Play as Venice in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_WAGADU">
+      <Text>Play as Wagadu in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_XIONGNU">
+      <Text>Play as GoTurks in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_ZIMBABWE">
+      <Text>Play as Zimbabwe in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ASSYRIA">
+      <Text>Play as Assyria in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_BABYLON">
+      <Text>Play as Babylon in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_BULGARIA">
+      <Text>Play as Bulgaria in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_CARTHAGE">
+      <Text>Play as Carthage in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_CHOLA">
+      <Text>Play as Chola in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_DAI_VIET">
+      <Text>Play as Dai Viet in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_EGYPT">
+      <Text>Play as Egypt in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ENGLAND">
+      <Text>Play as England in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_GAUL">
+      <Text>Play as Gaul in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_GORYEO">
+      <Text>Play as Goryeo in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_GREECE">
+      <Text>Play as Greece in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_HAN">
+      <Text>Play as Han in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_HAWAII">
+      <Text>Play as Hawaii in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_HEIAN">
+      <Text>Play as Heian in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ICELAND">
+      <Text>Play as Iceland in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_INCA">
+      <Text>Play as Inca in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_KHMER">
+      <Text>Play as Khmer in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_MAJAPAHIT">
+      <Text>Play as Majapahit in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_MAURYA">
+      <Text>Play as Maurya in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_MAYA">
+      <Text>Play as Maya in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_MING">
+      <Text>Play as Ming in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_MISSISSIPPIAN">
+      <Text>Play as Mississippian in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_MONGOLIA">
+      <Text>Play as Mongolia in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_NORMAN">
+      <Text>Play as Norman in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_PERSIA">
+      <Text>Play as Achaemenid Persia in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_PIRATE_REPUBLIC">
+      <Text>Play as Pirate Republic in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ROME">
+      <Text>Play as Rome in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_SENGOKU">
+      <Text>Play as Sengoku in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_SHAWNEE">
+      <Text>Play as Shawnee in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_SILLA">
+      <Text>Play as Silla in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_SONGHAI">
+      <Text>Play as Songhai in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_SPAIN">
+      <Text>Play as Spain in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_TONGA">
+      <Text>Play as Tonga in the immediately preceding Age.</Text>
+    </Row>
+  </EnglishText>
+</Database>

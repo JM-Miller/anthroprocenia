@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+  <IconDefinitions>
+    <Row ID="PROJECT_ANTHRO_DEVELOP_FOOD" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="PROJECT_ANTHRO_DEVELOP_PRODUCTION" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="PROJECT_ANTHRO_DEVELOP_GOLD" Path="fs://game/anthroprocenia/art/progression/coin-1.png" />
+    <Row ID="PROJECT_ANTHRO_DEVELOP_SCIENCE" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="PROJECT_ANTHRO_DEVELOP_CULTURE" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="PROJECT_ANTHRO_DEVELOP_HAPPINESS" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+  </IconDefinitions>
+</Database>

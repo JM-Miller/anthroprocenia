@@ -62,6 +62,31 @@ def graph(db):
 
 
 class ProgressionNative(unittest.TestCase):
+    def test_madagascar_civic_expansion_uses_detailed_reused_art_in_exploration(self):
+        before, after = self.samples["exploration", False]
+        tree = "TREE_ANTHRO_MADAGASCAR"
+        self.assertEqual(before.execute("SELECT COUNT(*) FROM ProgressionTreeNodes WHERE ProgressionTree=?",
+                                        (tree,)).fetchone()[0], 6)
+        self.assertEqual(after.execute("SELECT COUNT(*) FROM ProgressionTreeNodes WHERE ProgressionTree=?",
+                                       (tree,)).fetchone()[0], 18)
+        self.assertEqual(after.execute("SELECT AgeType FROM ProgressionTrees WHERE ProgressionTreeType=?",
+                                       (tree,)).fetchone()[0], "AGE_EXPLORATION")
+        icons = {r.get("ID"): r.get("Path") for r in ET.parse(MOD / "data" / "progression-icons.xml")
+                 .getroot().findall("IconDefinitions/Row")}
+        for plan in self.plans.values():
+            if plan["tree"] == tree:
+                self.assertIn(icons[plan["node"]], {
+                    "fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_javanese.png",
+                    "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png",
+                })
+
+    def assert_no_fixed_layout_collisions(self, db):
+        collisions = list(db.execute(
+            "SELECT ProgressionTree,UILayoutColumn,UILayoutRow,COUNT(*) FROM ProgressionTreeNodes "
+            "WHERE UILayoutColumn IS NOT NULL AND UILayoutRow IS NOT NULL "
+            "GROUP BY ProgressionTree,UILayoutColumn,UILayoutRow HAVING COUNT(*)>1"))
+        self.assertFalse(collisions, [tuple(r) for r in collisions])
+
     @classmethod
     def setUpClass(cls):
         cls.samples = {}
@@ -123,6 +148,15 @@ class ProgressionNative(unittest.TestCase):
             old_items = snapshot(db, "CivilizationItems")
             old_unlocks = snapshot(db, "ProgressionTreeNodeUnlocks")
             old_ids = {r[0] for r in db.execute("SELECT ProgressionTreeNodeType FROM ProgressionTreeNodes")}
+            preview_ids = {}
+            for original in INVENTORY["originals"]:
+                row = db.execute(
+                    "SELECT ProgressionTreeNodeType FROM ProgressionTreeNodes WHERE ProgressionTreeNodeType=? "
+                    "OR (Name=? AND ProgressionTree=?) ORDER BY ProgressionTreeNodeType=? DESC LIMIT 1",
+                    (original["ProgressionTreeNodeType"], original["Name"], original["ProgressionTree"],
+                     original["ProgressionTreeNodeType"])).fetchone()
+                if row:
+                    preview_ids[original["ProgressionTreeNodeType"]] = row[0]
             for path in files:
                 db.executescript(path.read_text(encoding="utf-8"))
             counts, budgets = Counter(), Counter()
@@ -134,6 +168,17 @@ class ProgressionNative(unittest.TestCase):
             self.assertEqual(snapshot(db, "CivilizationItems"), old_items)
             self.assertTrue(old_unlocks <= snapshot(db, "ProgressionTreeNodeUnlocks"))
             self.assertTrue(old_ids <= {r[0] for r in db.execute("SELECT ProgressionTreeNodeType FROM ProgressionTreeNodes")})
+            for original, preview in preview_ids.items():
+                for node, target in ((original, preview), *(
+                        (plan["node"], plan["node"]) for plan in self.plans.values() if plan["original"] == original)):
+                    row = db.execute("SELECT UILayoutColumn,UILayoutRow FROM ProgressionTreeNodes "
+                                     "WHERE ProgressionTreeNodeType=?", (target,)).fetchone()
+                    position = INVENTORY["layout"][node]
+                    self.assertEqual(tuple(row), (position["column"], position["row"]), (dlc, node))
+            # Native frontend previews have no prerequisite table; gameplay owns
+            # the graph, while the shell receives its matching topological layout.
+            self.assertFalse(list(db.execute("PRAGMA table_info(ProgressionTreePrereqs)")))
+            self.assert_no_fixed_layout_collisions(db)
             db.close()
 
     def test_cost_and_mastery_budgets_and_repeat_semantics(self):
@@ -160,6 +205,51 @@ class ProgressionNative(unittest.TestCase):
                         self.assertEqual(new["Cost"] + count * new["RepeatableCostProgressionParam1"],
                                          original["Cost"] + count * original["RepeatableCostProgressionParam1"])
 
+    def test_realistic_research_pacing_covers_ninety_percent_without_masteries_at_every_speed(self):
+        for age, turns, science, culture, kit in (
+            ("antiquity", 4400, 40, 55, "GAELS"),
+            ("exploration", 5400, 180, 185, "IRELAND"),
+            ("modern", 2400, 500, 500, "GUATEMALA"),
+        ):
+            suffix = {"antiquity": "AQ", "exploration": "EX", "modern": "MO"}[age]
+            for factor in (1, 2, 3, 4, 6, 12, 24, 48, 60):
+                with self.subTest(age=age, factor=factor), sqlite3.connect(":memory:") as db:
+                    db.create_function("Make_Hash", 1, lambda v: zlib.crc32(str(v).upper().encode()))
+                    self.samples[age, True][0].backup(db)
+                    db.executescript((MOD / "data" / "realistic-speeds.sql").read_text())
+                    if factor != 1:
+                        db.executescript((MOD / "data" / f"realistic-x{factor}.sql").read_text())
+                    expand(db, age)
+                    for file in (f"calendar-{age}.sql", "realistic-calendar.sql"):
+                        db.executescript((MOD / "data" / file).read_text())
+                    db.executescript((MOD / "data" / "research-costs.sql").read_text())
+                    for trees, average_yield in (
+                        ((f"TREE_TECHS_{suffix}",), science),
+                        ((f"TREE_CIVICS_{suffix}_MAIN", f"TREE_ANTHRO_{kit}"), culture),
+                    ):
+                        costs = {node: cost * 3 for node, cost in db.execute(
+                            "SELECT ProgressionTreeNodeType,Cost FROM ProgressionTreeNodes WHERE ProgressionTree IN ("
+                            + ",".join("?" for _ in trees) + ")", trees)}
+                        self.assertTrue(costs)
+                        parents = defaultdict(set)
+                        for child, parent in db.execute("SELECT Node,PrereqNode FROM ProgressionTreePrereqs"):
+                            if child in costs:
+                                self.assertIn(parent, costs, (age, trees, child, parent))
+                                parents[child].add(parent)
+                        budget = average_yield * turns / factor
+                        pending, completed = set(costs), set()
+                        while pending:
+                            available = [node for node in pending
+                                         if parents[node] <= completed and costs[node] <= budget]
+                            if not available:
+                                break
+                            node = min(available, key=lambda node: (costs[node], node))
+                            budget -= costs[node]
+                            pending.remove(node)
+                            completed.add(node)
+                        self.assertGreaterEqual(len(completed) / len(costs), 0.9,
+                                                (age, factor, trees, len(completed), len(costs)))
+
     def test_original_unlocks_traits_art_and_tree_reveals_retained(self):
         for key, (before, after) in self.samples.items():
             self.assertTrue(snapshot(before, "ProgressionTreeNodeUnlocks") <= snapshot(after, "ProgressionTreeNodeUnlocks"), key)
@@ -171,22 +261,41 @@ class ProgressionNative(unittest.TestCase):
             for old in native.research_nodes(before):
                 new = after.execute("SELECT Name,Description,IconString FROM ProgressionTreeNodes WHERE ProgressionTreeNodeType=?",
                                     (old["ProgressionTreeNodeType"],)).fetchone()
-                self.assertEqual(tuple(new), (old["Name"], old["Description"], old["IconString"]))
+                self.assertEqual(tuple(new)[1:], (old["Description"], old["IconString"]))
+                if old["ProgressionTreeNodeType"].startswith("NODE_ANTHRO_"):
+                    self.assertEqual(new["Name"], old["Name"])
+                else:
+                    self.assertNotEqual(new["Name"], old["Name"])
+                    self.assertIn(new["Name"], TEXTS)
 
     def test_dag_and_original_order_including_or_choice_trees(self):
         for key, (before, after) in self.samples.items():
             old_nodes, old_edges, _ = graph(before)
             _, new_edges, _ = graph(after)
             for child, parent in old_edges:
-                extension = "NODE_ANTHRO_EXP_" + parent.removeprefix("NODE_") + "_2"
-                first = extension[:-1] + "1"
-                if extension in self.plans and parent in old_nodes:
+                first = "NODE_ANTHRO_EXP_" + child.removeprefix("NODE_") + "_1"
+                if first in self.plans:
                     self.assertIn((first, parent), new_edges, key)
-                    self.assertIn((extension, first), new_edges, key)
-                    self.assertIn((child, extension), new_edges, key)
                     self.assertNotIn((child, parent), new_edges, key)
                 else:
                     self.assertIn((child, parent), new_edges, key)
+            for original in native.research_nodes(before):
+                node = original["ProgressionTreeNodeType"]
+                first = "NODE_ANTHRO_EXP_" + node.removeprefix("NODE_") + "_1"
+                second = first[:-1] + "2"
+                parents = lambda target: {p for c, p in new_edges if c == target}
+                self.assertEqual(parents(node), {second}, (key, node))
+                self.assertEqual(parents(second), {first}, (key, node))
+                expected = {p for c, p in old_edges if c == node}
+                if original["Repeatable"]:
+                    expected.update(r["ProgressionTreeNodeType"] for r in native.research_nodes(before)
+                                    if r["ProgressionTree"] == original["ProgressionTree"] and not r["Repeatable"])
+                self.assertEqual(parents(first), expected, (key, node))
+                for earlier, later in ((first, second), (second, node)):
+                    columns = [after.execute("SELECT UILayoutColumn FROM ProgressionTreeNodes "
+                                             "WHERE ProgressionTreeNodeType=?", (n,)).fetchone()[0]
+                               for n in (earlier, later)]
+                    self.assertLess(*columns, (key, earlier, later))
             for node, plan in self.plans.items():
                 if plan["original"] not in old_nodes:
                     continue
@@ -195,6 +304,42 @@ class ProgressionNative(unittest.TestCase):
                 new_trait = after.execute("SELECT RequiredTraitType FROM ProgressionTreeNodeTraits WHERE ProgressionTreeNodeType=?",
                                           (node,)).fetchone()
                 self.assertEqual(tuple(new_trait) if new_trait else None, tuple(old_trait) if old_trait else None)
+
+    def test_first_pass_all_age_graph_and_future_after_every_main_tree_node(self):
+        for dlc in (False, True):
+            db = native.database(BASE, dlc=dlc)
+            expand(db, "antiquity")
+            nodes, edges, _ = graph(db)
+            self.assert_no_fixed_layout_collisions(db)
+            positions = {r[0]: r[1] for r in db.execute(
+                "SELECT ProgressionTreeNodeType,UILayoutColumn FROM ProgressionTreeNodes")}
+            recorded = {(r["node"], r["prerequisite"]) for r in INVENTORY["prerequisites"]
+                        if r["node"] in nodes and r["prerequisite"] in nodes}
+            actual = {(c, p) for c, p in edges if c in INVENTORY["layout"]}
+            self.assertEqual(actual, recorded)
+            for child, parent in recorded:
+                if parent in INVENTORY["layout"]:
+                    self.assertLess(positions[parent], positions[child], (dlc, child, parent))
+            parents = defaultdict(set)
+            for child, parent in edges:
+                parents[child].add(parent)
+            futures = [r for r in native.research_nodes(db) if r["Repeatable"]]
+            self.assertEqual(len(futures), 6)
+            for future in futures:
+                node, tree = future["ProgressionTreeNodeType"], future["ProgressionTree"]
+                ancestors, pending = set(), list(parents[node])
+                while pending:
+                    parent = pending.pop()
+                    if parent not in ancestors:
+                        ancestors.add(parent)
+                        pending.extend(parents[parent])
+                applicable = {r[0] for r in db.execute(
+                    "SELECT ProgressionTreeNodeType FROM ProgressionTreeNodes WHERE ProgressionTree=?",
+                    (tree,))} - {node}
+                self.assertEqual(ancestors, applicable, (dlc, node))
+                self.assertGreater(positions[node], max(positions[n] for n in applicable), node)
+                self.assertFalse(any(parent == node for _, parent in edges), node)
+            db.close()
 
     def test_new_unlocks_are_functional_valid_and_subject_scoped(self):
         for (age, dlc), (before, db) in self.samples.items():

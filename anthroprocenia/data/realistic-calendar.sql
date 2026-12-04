@@ -16,13 +16,16 @@ SELECT calendar.Age, speed.GameSpeedType, calendar.Months * CAST(SUBSTR(speed.Ga
 FROM AnthroCalendar AS calendar CROSS JOIN GameSpeeds AS speed
 WHERE speed.GameSpeedType IN ('GAMESPEED_ANTHRO_REALISTIC_X2', 'GAMESPEED_ANTHRO_REALISTIC_X3',
     'GAMESPEED_ANTHRO_REALISTIC_X4', 'GAMESPEED_ANTHRO_REALISTIC_X5', 'GAMESPEED_ANTHRO_REALISTIC_X6',
-    'GAMESPEED_ANTHRO_REALISTIC_X10', 'GAMESPEED_ANTHRO_REALISTIC_X20');
+    'GAMESPEED_ANTHRO_REALISTIC_X10', 'GAMESPEED_ANTHRO_REALISTIC_X20',
+    'GAMESPEED_ANTHRO_REALISTIC_X12', 'GAMESPEED_ANTHRO_REALISTIC_X24', 'GAMESPEED_ANTHRO_REALISTIC_X48',
+    'GAMESPEED_ANTHRO_REALISTIC_X60');
 
 UPDATE AgeProgressions
-SET MaxPoints_Abbreviated = (SELECT (Turns + Factor - 1) / Factor FROM AnthroCalendarPace),
-    MaxPoints_Standard = (SELECT (Turns + Factor - 1) / Factor FROM AnthroCalendarPace),
-    MaxPoints_Long = (SELECT (Turns + Factor - 1) / Factor FROM AnthroCalendarPace)
+SET MaxPoints_Abbreviated = (SELECT (Turns + Factor * 3 - 1) / (Factor * 3) FROM AnthroCalendarPace),
+    MaxPoints_Standard = (SELECT (Turns + Factor * 3 - 1) / (Factor * 3) FROM AnthroCalendarPace),
+    MaxPoints_Long = (SELECT (Turns + Factor * 3 - 1) / (Factor * 3) FROM AnthroCalendarPace)
 WHERE AgeType = (SELECT Age FROM AnthroCalendar) AND EndsAge = 1;
+-- Compensate the native 300% cap, not accrued points, so existing saves catch up too.
 UPDATE AgeProgressionTurns SET Points = CASE WHEN AgeProgressionTurnType = 'AGE_PROGRESSION_PER_TURN_BASE' THEN 1 ELSE 0 END,
     GameSpeedScaling = 0
 WHERE AgeProgressionType IN (SELECT AgeProgressionType FROM AgeProgressions WHERE AgeType = (SELECT Age FROM AnthroCalendar) AND EndsAge = 1);

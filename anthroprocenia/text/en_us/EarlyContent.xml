@@ -12,6 +12,8 @@
     <Row Tag="LOC_BUILDING_ANTHRO_STORY_CIRCLE_NAME"><Text>Story Circle</Text></Row>
     <Row Tag="LOC_BUILDING_ANTHRO_STORY_CIRCLE_DESCRIPTION"><Text>Voices carry the deeds of ancestors from one listening generation to the next, weaving a people from their memories. +1 [icon:YIELD_CULTURE] Culture and +1 [icon:YIELD_HAPPINESS] Happiness. Available from the beginning of Antiquity; no unlock requirements.</Text></Row>
     <Row Tag="LOC_UNIT_ANTHRO_LATCHED_REED_OARBOAT_NAME"><Text>Latched Reed Oarboat</Text></Row>
+    <Row Tag="LOC_UNIT_ANTHRO_WAR_CANOES_NAME"><Text>War Canoes</Text></Row>
+    <Row Tag="LOC_UNIT_ANTHRO_WAR_CANOES_DESCRIPTION"><Text>Shallow war canoes carry warriors and settlers along the coast. Available from the beginning of Antiquity with no unlock requirements. 15 [icon:NAR_REW_COMBAT] Combat Strength and 2 [icon:Action_Move] Movement. Packs land units using native naval commander capacity. Upgrades to a Galley when available. Fragile hulls take 10-25 damage each turn and can sink.</Text></Row>
     <Row Tag="LOC_UNIT_ANTHRO_LATCHED_REED_OARBOAT_DESCRIPTION"><Text>Bound reeds and steady oars bear a settlement's first ventures along the shore. Inexpensive Antiquity naval unit with 15 [icon:NAR_REW_COMBAT] Combat Strength, weaker than a Galley. No unlock requirements; requires a legal naval deployment location.</Text></Row>
     <Row Tag="LOC_UNIT_ANTHRO_CLUBMAN_NAME"><Text>Clubman</Text></Row>
     <Row Tag="LOC_UNIT_ANTHRO_CLUBMAN_DESCRIPTION"><Text>With stout wood and the courage of necessity, these early defenders stand between home and danger. Inexpensive Antiquity melee unit with 12 [icon:NAR_REW_COMBAT] Combat Strength, weaker than a Warrior. No unlock requirements.</Text></Row>

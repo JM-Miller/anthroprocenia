@@ -5,6 +5,8 @@ export const REALISTIC_AGES = {
 };
 const SEASONS = ['Spring', 'Summer', 'Autumn', 'Winter'];
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+// Retain retired factors for existing saves and recordings.
+const SUPPORTED_FACTORS = [1, 2, 3, 4, 5, 6, 10, 12, 20, 24, 48, 60];
 export function calendarDateLabel(date, turn, lastTurn = turn) {
   const label = date ? String(date).replace(/\bBC\b/g, 'BCE').replace(/\bAD\b/g, 'CE') : 'Date unknown';
   return `${label} (${turn === lastTurn ? `Turn ${turn}` : `Turns ${turn}-${lastTurn}`})`;
@@ -12,7 +14,7 @@ export function calendarDateLabel(date, turn, lastTurn = turn) {
 export function realisticSpeedMultiplier() {
   const row = typeof GameInfo !== 'undefined' ? GameInfo.GlobalParameters.lookup('ANTHRO_REALISTIC_SPEED_FACTOR') : null;
   const factor = row ? Number(row.Value) : 1;
-  if (![1, 2, 3, 4, 5, 6, 10, 20].includes(factor)) throw new Error(`Invalid realistic speed multiplier: ${row?.Value}`);
+  if (!SUPPORTED_FACTORS.includes(factor)) throw new Error(`Invalid realistic speed multiplier: ${row?.Value}`);
   return factor;
 }
 export function realisticAgeTurns(age) {
@@ -22,7 +24,7 @@ export function realisticAgeTurns(age) {
 }
 export function realisticDate(age, turn, factor = realisticSpeedMultiplier()) {
   const config = REALISTIC_AGES[age];
-  if (!config || !Number.isFinite(turn) || ![1, 2, 3, 4, 5, 6, 10, 20].includes(factor)) throw new Error(`Invalid realistic calendar date: ${age}, ${turn}, ${factor}`);
+  if (!config || !Number.isFinite(turn) || !SUPPORTED_FACTORS.includes(factor)) throw new Error(`Invalid realistic calendar date: ${age}, ${turn}, ${factor}`);
   const index = Math.max(0, Math.floor(turn) - 1) * factor;
   if (age === 'AGE_ANTIQUITY') {
     const year = index < 4000 ? index - 4000 : index - 3999;

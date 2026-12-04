@@ -1,4 +1,124 @@
 {
+  "MADAGASCAR": {
+    "ability": [["plot", "FOOD", 1, "farm"], ["connected", "GOLD", 2]],
+    "buildings": [[["yield", "HAPPINESS", 2], ["growth", 10]], [["connected", "GOLD", 2], ["resource", 1]]],
+    "quarter": [["connected", "CULTURE", 2], ["connected", "HAPPINESS", 1]],
+    "military": [["combat", 5, "defend"], ["heal", 10]],
+    "scout": [["move", 1], ["sight", 2]],
+    "improvement": ["Rice Terrace", "MONASTERY", "FOOD", 3, ["plot", "PRODUCTION", 1, "farm"]],
+    "civics": [
+      ["Rice Landscapes", [], [["plot", "FOOD", 1, "farm"]]],
+      ["Water Stewardship", [1], [["growth", 10]]],
+      ["Zebu Husbandry", [1], [["plot", "PRODUCTION", 1, "pasture"]]],
+      ["Ocean Exchanges", [2], [["trade", 1], ["connected", "GOLD", 2]]],
+      ["Village Relationships", [3], [["connected", "HAPPINESS", 2]]],
+      ["Coast and Highland", [4, 5], [["settlements", 1], ["connected", "CULTURE", 2]]]
+    ],
+    "traditions": [
+      ["Water Stewardship", 2, [["plot", "FOOD", 1, "farm"]]],
+      ["Cattle Wealth", 3, [["plot", "PRODUCTION", 1, "pasture"]]],
+      ["Port Communities", 4, [["connected", "GOLD", 2]]],
+      ["Household Reciprocity", 5, [["connected", "HAPPINESS", 2]]]
+    ],
+    "history": "Madagascar's population and culture developed through connections with both Island Southeast Asia and Africa. Malagasy is an Austronesian language with African and other influences, but settlement dates and particular migration routes remain subjects of research. Rice cultivation and zebu husbandry supported different landscapes and communities. Northern ports such as Mahilaka and Vohemar participated in western Indian Ocean networks, while highland settlements developed their own forms of authority. Sakalava, Betsimisaraka, Merina, and other societies cannot be reduced to one unchanged island state. Ambohimanga represents a later highland royal tradition, not the origin of all Malagasy peoples. This Exploration kit spans medieval and early modern developments; it does not claim that all listed towns or institutions were contemporary. The requested Persian, Aksumite, and Javanese unlocks abstract ocean connections for gameplay rather than establish documented political ancestry. Buganda provides a Modern regional gameplay path, not a successor Malagasy dynasty.",
+    "elementHistory": {
+      "building1": "Village Council is a descriptive gameplay label for local deliberation and cooperation, not an attested uniform institution across Madagascar. The reused Zimbabwe court icon and Majapahit building model are thematic stand-ins.",
+      "building2": "Port Market evokes commerce connecting Malagasy settlements with the western Indian Ocean. The reused Javanese market icon is not a reconstruction of a particular Malagasy port.",
+      "quarter": "Exchange Village combines household well-being and connected markets for gameplay. It does not imply that all Malagasy settlements used identical urban quarters.",
+      "improvement": "Rice Terrace represents cultivated rice landscapes and water management. Its native Monastery placement rules and Farm production bonus are gameplay approximations, not a simulation of Malagasy irrigation.",
+      "military": "Malagasy Spear Guard is descriptive rather than a documented standardized regiment. Generic sword, man-at-arms, and pike tiers and reused Zimbabwe engraved icons are visual and statistical stand-ins.",
+      "scout": "Coastal Wayfinder represents practical knowledge of paths, waters, and neighboring communities. This land scout cannot cross oceans before ordinary native navigation rules permit it."
+    },
+    "civicHistory": [
+      "Rice cultivation linked local knowledge, labor, and water management. Field forms differed between coastal and highland environments.",
+      "Cooperation in managing water sustained cultivation without implying one island-wide irrigation bureaucracy.",
+      "Zebu supplied food and supported wealth and social relationships. Their importance varied across regions and periods.",
+      "Northern ports participated in western Indian Ocean exchange before European arrival. Commerce included unequal relationships and the movement of enslaved people, not only peaceful trade.",
+      "Local relationships supported household life and political negotiation. English labels avoid inventing a uniform Malagasy institutional vocabulary.",
+      "Coastal and highland societies developed distinct, changing political histories. Later royal consolidation must not be projected unchanged into earlier periods."
+    ],
+    "sources": ["https://www.britannica.com/place/Madagascar/History", "https://whc.unesco.org/en/list/950/"]
+  },
+  "CALEDONIA": {
+    "ability": [["plot", "FOOD", 1, "pasture"], ["connected", "GOLD", 2]],
+    "buildings": [[["yield", "HAPPINESS", 2], ["connected", "CULTURE", 1]], [["resource", 2], ["connected", "GOLD", 2]]],
+    "quarter": [["connected", "PRODUCTION", 2], ["connected", "HAPPINESS", 1]],
+    "military": [["combat", 5, "defend"], ["heal", 10]],
+    "scout": [["sight", 2], ["move", 1]],
+    "improvement": ["Shieling", "MONASTERY", "FOOD", 3, ["plot", "PRODUCTION", 1, "pasture"]],
+    "civics": [
+      ["Seasonal Pastures", [], [["plot", "FOOD", 1, "pasture"]]],
+      ["Lochside Markets", [1], [["connected", "GOLD", 2]]],
+      ["Household Retinues", [1], [["production", "LAND", 10]]],
+      ["Sea Lordships", [2], [["trade", 1]]],
+      ["Burgh Charters", [3], [["worker", "PRODUCTION", 2]]],
+      ["Highland Networks", [4, 5], [["settlements", 1], ["connected", "HAPPINESS", 2]]]
+    ],
+    "traditions": [
+      ["Summer Grazing", 2, [["plot", "FOOD", 1, "pasture"]]],
+      ["Household Service", 3, [["production", "LAND", 15]]],
+      ["Lochside Exchange", 4, [["connected", "GOLD", 2]]],
+      ["Burgh Crafts", 5, [["worker", "PRODUCTION", 2]]]
+    ],
+    "history": "The Scottish Highlands and western seaboard contained varied Gaelic-speaking lordships, burghs, ecclesiastical communities, and households within and alongside the developing kingdom of Scots. The Lordship of the Isles connected mainland and island communities through sea routes. Cattle, seasonal upland grazing, and exchange linked rural households to markets, while tower houses expressed local power and defense. Kinship mattered without making every relationship an unchanging clan hierarchy. Royal authority, regional lordship, warfare, and commercial connections changed through the medieval and early modern centuries. Caledonia is a regional gameplay title here, not a surviving ancient state. This kit avoids projecting Victorian tartan imagery or later Highland regiments unchanged into the medieval period.",
+    "elementHistory": {
+      "building1": "Tower houses combined residence, status, and defense. Native building models are functional stand-ins, not plans of a particular surviving castle.",
+      "building2": "Cattle Market evokes exchange linking pastoral households to burghs and wider routes. Market institutions differed between places and periods.",
+      "quarter": "Lochside Burgh combines chartered settlement and coastal exchange for gameplay; not every Highland community was a royal burgh.",
+      "improvement": "Shielings were seasonal upland grazing places and associated huts. A permanent improvement abstracts a seasonal practice.",
+      "military": "Highland Retainer is a descriptive label for armed service to a household or lord, not one standardized regiment. The sword-and-targe emblem evokes later equipment.",
+      "scout": "Hill Guide represents practical knowledge of upland paths and lochs, not an attested uniform military office."
+    },
+    "civicHistory": [
+      "Seasonal grazing linked household work to upland resources.",
+      "Markets connected local provision with wider networks of exchange.",
+      "Armed service drew on household and lordly relationships rather than a modern national standing army.",
+      "Sea routes connected the Hebrides and mainland lordships.",
+      "Burgh charters and craft communities created changing relationships with royal and regional authority.",
+      "Highland communities adapted through political conflict and economic change rather than existing outside history."
+    ],
+    "sources": ["https://www.nms.ac.uk/", "https://www.historicenvironment.scot/"]
+  },
+  "IRELAND": {
+    "ability": [["worker", "CULTURE", 1], ["connected", "SCIENCE", 1]],
+    "buildings": [[["worker", "SCIENCE", 2], ["yield", "CULTURE", 2]], [["worker", "CULTURE", 2], ["connected", "HAPPINESS", 1]]],
+    "quarter": [["worker", "SCIENCE", 1], ["connected", "CULTURE", 2]],
+    "military": [["combat", 5, "defend"], ["heal", 10]],
+    "scout": [["sight", 2], ["move", 1]],
+    "improvement": ["Monastic School", "MONASTERY", "SCIENCE", 3, ["worker", "CULTURE", 1]],
+    "civics": [
+      ["Monastic Networks", [], [["connected", "SCIENCE", 1]]],
+      ["Manuscript Workshops", [1], [["worker", "SCIENCE", 2]]],
+      ["Bardic Households", [1], [["worker", "CULTURE", 2]]],
+      ["Maritime Towns", [2], [["trade", 1], ["resource", 1]]],
+      ["Regional Lordships", [3], [["connected", "HAPPINESS", 2]]],
+      ["Learned Patronage", [4, 5], [["settlements", 1], ["connected", "CULTURE", 2]]]
+    ],
+    "traditions": [
+      ["Manuscript Craft", 2, [["worker", "SCIENCE", 2]]],
+      ["Poetic Patronage", 3, [["worker", "CULTURE", 2]]],
+      ["Maritime Connections", 4, [["connected", "GOLD", 2]]],
+      ["Hospitality of the Court", 5, [["connected", "HAPPINESS", 2]]]
+    ],
+    "history": "Medieval Ireland contained changing Gaelic kingdoms, ecclesiastical communities, Norse-founded ports, and later Anglo-Norman lordships. Monastic scholarship and manuscript production linked Ireland to Britain and continental Europe, while learned families maintained poetry, law, and historical learning under changing patronage. Urban exchange grew through ports whose inhabitants and rulers were culturally diverse. From the thirteenth century, galloglass warriors from the Hebrides and western Scotland entered Irish service and became established retinues. The kit joins these developments within Exploration rather than presenting them as simultaneous institutions of a unified Irish state. Monastic schools, bardic households, and lordly courts represent different forms of learning and authority. The English labels and native donor models are explicitly interpretive, not invented Irish historical terminology or exact architectural reconstructions.",
+    "elementHistory": {
+      "building1": "Scriptorium represents the skilled copying and decoration of manuscripts. Manuscript evidence does not establish that every monastery possessed an identical dedicated workshop.",
+      "building2": "Bardic School evokes learned poetic training and patronage, especially among later medieval learned families. It is distinct from early monastic education.",
+      "quarter": "Learned Precinct brings scholarship and patronage together for gameplay. It does not claim that monasteries and bardic schools shared one institutional organization.",
+      "improvement": "Monastic School represents networks of religious education and scholarship. Its yields do not imply universal literacy or a monopoly over learning.",
+      "military": "Galloglass, also spelled gallowglass, refers to warriors originally associated with the Hebrides and western Scotland who entered Irish service from the thirteenth century. Earlier military tiers are anachronistic gameplay approximations.",
+      "scout": "Coastal Envoy represents knowledge of ports, sea routes, and regional patrons. The descriptive title is not a documented uniform Irish scouting office."
+    },
+    "civicHistory": [
+      "Irish ecclesiastical communities participated in wider networks of scholarship and travel. Their influence changed over the medieval centuries.",
+      "Manuscript copying required skilled work, materials, and patronage. Surviving decorated books are exceptional objects, not a census of literacy.",
+      "Learned families trained poets and maintained specialist knowledge. Their relationships with patrons were political as well as cultural.",
+      "Ports connected Ireland with Atlantic and Irish Sea exchange. Norse and Anglo-Norman foundations form part of that island history.",
+      "Regional lordships coexisted and competed. No single unbroken national monarchy describes the whole period.",
+      "Courtly patronage sustained music, poetry, law, and historical learning. These traditions adapted through conflict and institutional change."
+    ],
+    "sources": ["https://www.museum.ie/en-IE/Museums/Archaeology/Exhibitions/Medieval-Ireland", "https://www.museum.ie/en-IE/Press-and-Media-Information/Latest-Media-Releases/29-May-2025-Landmark-exhibition-on-early-medieval"]
+  },
   "LAKHOTA": {
     "ability": [["plot", "FOOD", 1, "pasture"], ["growth", 15]],
     "buildings": [[["connected", "HAPPINESS", 2], ["yield", "CULTURE", 2]], [["worker", "PRODUCTION", 2], ["resource", 1]]],
@@ -723,5 +843,71 @@
       "Distinct cacicazgos negotiated, cooperated, and fought. Their descendants and cultural legacies survived colonial catastrophe, contradicting narratives of total Indigenous disappearance."
     ],
     "sources": ["https://americanindian.si.edu/explore/exhibitions/item?id=966", "https://www.caneycircle.org/bohio-2/", "https://npgallery.nps.gov/GetAsset/13028e15-be57-4528-8404-8d8d349bd154"]
+  },
+  "PURUPECHA": {
+    "ability": [["worker", "PRODUCTION", 1], ["resource", 2]],
+    "buildings": [[["worker", "PRODUCTION", 2], ["yield", "GOLD", 2]], [["connected", "GOLD", 2], ["resource", 1]]],
+    "quarter": [["connected", "PRODUCTION", 2], ["production", "LAND", 20]],
+    "military": [["combat", 5, "defend"], ["sight", 1]],
+    "scout": [["sight", 2], ["move", 1]],
+    "improvement": ["Terrace Orchard", "TERRACE_FARM", "FOOD", 3, ["yield", "GOLD", 2]],
+    "civics": [
+      ["Lake Communities", [], [["plot", "FOOD", 1, "fishing"]]],
+      ["Copperworking Courts", [1], [["worker", "PRODUCTION", 1]]],
+      ["Lake Markets", [1], [["connected", "GOLD", 1]]],
+      ["Regional Provisioning", [2], [["resource", 2], ["yield", "FOOD", 2]]],
+      ["Defended Approaches", [3], [["production", "LAND", 20]]],
+      ["Lake Capital Networks", [4, 5], [["trade", 1], ["connected", "PRODUCTION", 1]]]
+    ],
+    "traditions": [
+      ["Metalworking Skill", 2, [["worker", "PRODUCTION", 2]]],
+      ["Lake Exchange", 3, [["connected", "GOLD", 2]]],
+      ["Community Orchards", 4, [["yield", "FOOD", 3]]],
+      ["Defended Routes", 5, [["production", "LAND", 20]]]
+    ],
+    "history": "The Purépecha state centered on the Lake Patzcuaro basin became a major power in western Mexico before the Spanish conquest. Tzintzuntzan served as an influential capital, with monumental yacata platforms whose rounded and rectangular forms distinguish them from generic stepped-pyramid imagery. Communities around the lake participated in agriculture, fishing, specialized crafts, and regional exchange. Copper and other metals supported important traditions of skilled production. The state maintained its own political history and military relationships rather than form an Aztec provincial identity. Written accounts produced after conquest offer evidence but must be read with attention to their circumstances and perspectives. The settlement list combines places connected to the wider region across different periods. This kit emphasizes lake exchange, craft, and provisioning without claiming to reconstruct every institution or the exact plan of each settlement.",
+    "elementHistory": {
+      "building1": "Copperworking involved specialized knowledge of materials and processes. The court represents concentrated craft, not a documented standardized factory.",
+      "building2": "Lake and overland exchange connected communities and resources. Lake Market is a descriptive building rather than an attested institution with one universal plan.",
+      "quarter": "Monumental precincts expressed authority in the capital and other centers. The original artwork draws on rounded yacata forms; native models remain approximate.",
+      "improvement": "Cultivated terraces and orchards model agricultural provisioning in a varied highland landscape. The improvement is not a claim that every depicted crop or terrace belongs to one century.",
+      "military": "Archers form one interpretation of the state's defensive forces. Reused native ranged chassis and models are not authentic equipment reconstructions.",
+      "scout": "Local guides connected lake crossings, markets, and approaches through the hills. The English title describes that practical role rather than a recovered official rank."
+    },
+    "civicHistory": ["Lake communities combined several kinds of provisioning.", "Metalworking required practiced technical knowledge.", "Markets linked water and land routes.", "Political centers depended on supplies gathered from wider territories.", "Military defense drew on terrain and organized resources.", "Regional connections sustained the capital without erasing local communities."],
+    "sources": ["https://mna.inah.gob.mx/"]
+  },
+  "INUIT": {
+    "culture": "INCA",
+    "ability": [["plot", "FOOD", 1, "fishing"], ["production", "SEA", 20]],
+    "buildings": [[["growth", 15], ["resource", 1]], [["worker", "PRODUCTION", 2], ["production", "SEA", 20]]],
+    "quarter": [["connected", "FOOD", 2], ["yield", "HAPPINESS", 2]],
+    "military": [["combat", 5, "defend"], ["heal", 5]],
+    "scout": [["sight", 3], ["move", 1]],
+    "improvement": ["Coastal Provisioning Platform", "FISHING_BOAT", "FOOD", 3, ["yield", "SCIENCE", 1]],
+    "civics": [
+      ["Coastal Households", [], [["plot", "FOOD", 1, "fishing"]]],
+      ["Skin-Boat Construction", [1], [["production", "SEA", 20]]],
+      ["Shared Provisions", [1], [["growth", 10]]],
+      ["Reading Sea and Ice", [2], [["worker", "SCIENCE", 1]]],
+      ["Seasonal Gatherings", [3], [["connected", "HAPPINESS", 1]]],
+      ["Northern Sea Routes", [4, 5], [["settlements", 1], ["connected", "FOOD", 1]]]
+    ],
+    "traditions": [
+      ["Boatmaking Knowledge", 2, [["production", "SEA", 25]]],
+      ["Shared Provisions", 3, [["yield", "FOOD", 3]]],
+      ["Reading Sea and Ice", 4, [["worker", "SCIENCE", 2]]],
+      ["Northern Relationships", 5, [["connected", "HAPPINESS", 2]]]
+    ],
+    "history": "Inuit histories encompass diverse Arctic communities, languages, and regional circumstances rather than one centralized northern empire. Knowledge of sea ice, weather, animals, and coastal travel supported ways of life that changed through time and place. Skin boats, including qajaq and larger open boats often called umiak, depended on skilled construction and maintenance. Housing could include sod-and-stone buildings, tents, and snow shelters in appropriate settings; a snow house is not an adequate universal image of Inuit life. Food preservation and sharing carried social responsibilities as well as practical value. Trade and colonial encounters introduced further changes without ending Inuit cultural and political life. Modern community labels make the game map recognizable but do not assign those settlements modern founding dates within Exploration. The connection to Innu in the succession graph is a broad regional handoff, not a statement of descent.",
+    "elementHistory": {
+      "building1": "Provision houses group storage and household preparation into a usable game building. Their low sod-and-stone visual interpretation is regional, not a universal Inuit house form.",
+      "building2": "Skin-boat making required knowledge of frames, coverings, and lashings. A workshop is a gameplay abstraction for this skilled work, not an industrial shipyard.",
+      "quarter": "Coastal gatherings joined provisioning, boat work, and social responsibilities. They do not imply a permanent pan-Arctic administrative capital.",
+      "improvement": "Fishing and coastal provisioning depended on local conditions and equipment. This water improvement's platform icon is illustrative; its native fishing-boat model is not an Arctic reconstruction.",
+      "military": "The bow guard is an invented defensive gameplay role. Native ranged unit tiers and models approximate its function without asserting a uniform Inuit army.",
+      "scout": "Travel required reading changing conditions rather than following fixed roads alone. Sea-Ice Wayfinder is descriptive and does not represent every regional practice."
+    },
+    "civicHistory": ["Coastal households worked within different regional environments.", "Boatmaking joined material knowledge with practical skill.", "Sharing provisions involved social obligations.", "Reading conditions was essential to travel and provisioning.", "Gatherings connected people and knowledge.", "Northern sea routes changed with season, weather, and ice."]
   }
 }

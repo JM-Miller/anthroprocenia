@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<Mod xmlns="ModInfo" id="anthroprocenia_map_history" version="128">
+<Mod xmlns="ModInfo" id="anthroprocenia_map_history" version="150">
 	<Properties>
 		<Name>Anthroprocenia</Name>
 		<Description>Explore a historical map of your Civilization VII game with replay, geographic labels, and customizable map layers.</Description>
@@ -58,6 +58,34 @@
 		<Mod id="yi-sun-sin" />
 	</References>
 	<ActionCriteria>
+		<Criteria id="realistic-x12">
+			<ConfigurationValueMatches>
+				<Group>Game</Group>
+				<ConfigurationId>SpeedType</ConfigurationId>
+				<Value>GAMESPEED_ANTHRO_REALISTIC_X12</Value>
+			</ConfigurationValueMatches>
+		</Criteria>
+		<Criteria id="realistic-x24">
+			<ConfigurationValueMatches>
+				<Group>Game</Group>
+				<ConfigurationId>SpeedType</ConfigurationId>
+				<Value>GAMESPEED_ANTHRO_REALISTIC_X24</Value>
+			</ConfigurationValueMatches>
+		</Criteria>
+		<Criteria id="realistic-x48">
+			<ConfigurationValueMatches>
+				<Group>Game</Group>
+				<ConfigurationId>SpeedType</ConfigurationId>
+				<Value>GAMESPEED_ANTHRO_REALISTIC_X48</Value>
+			</ConfigurationValueMatches>
+		</Criteria>
+		<Criteria id="realistic-x60">
+			<ConfigurationValueMatches>
+				<Group>Game</Group>
+				<ConfigurationId>SpeedType</ConfigurationId>
+				<Value>GAMESPEED_ANTHRO_REALISTIC_X60</Value>
+			</ConfigurationValueMatches>
+		</Criteria>
 		<Criteria id="realistic-x2">
 			<ConfigurationValueMatches>
 				<Group>Game</Group>
@@ -122,8 +150,57 @@
 		<Criteria id="always">
 			<AlwaysMet />
 		</Criteria>
+		<Criteria id="colossal-earth">
+			<ConfigurationValueMatches>
+				<Group>Map</Group>
+				<ConfigurationId>MapName</ConfigurationId>
+				<Value>AnthroColossalEarth</Value>
+			</ConfigurationValueMatches>
+		</Criteria>
 	</ActionCriteria>
 	<ActionGroups>
+		<ActionGroup id="map-choices" scope="shell" criteria="always">
+			<Properties>
+				<LoadOrder>27000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>config/MapChoices.sql</Item>
+				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="earthlike-shell" scope="shell" criteria="always">
+			<Properties>
+				<LoadOrder>25000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>config/Earthlike.sql</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/Earthlike.xml</Item>
+				</UpdateText>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="earthlike-game" scope="game" criteria="always">
+			<Properties>
+				<LoadOrder>25000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/earthlike.sql</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/Earthlike.xml</Item>
+				</UpdateText>
+				<ImportFiles>
+					<Item>maps/anthro-earthlike-voronoi.js</Item>
+					<Item>maps/earthlike-voronoi.js</Item>
+					<Item>maps/earthlike-geometry.js</Item>
+					<Item>maps/coastal-mountain-buffer.js</Item>
+				</ImportFiles>
+			</Actions>
+		</ActionGroup>
 		<ActionGroup id="civilizations-shell" scope="shell" criteria="always">
 			<Properties>
 				<LoadOrder>1000</LoadOrder>
@@ -147,6 +224,17 @@
 				<ImportFiles>
 					<Item>ui/map/anthroprocenia-civilization-art.js</Item>
 					<Item>ui/map/anthroprocenia-unit-art.js</Item>
+					<Item>art/civilizations/madagascar.png</Item>
+					<Item>art/civilizations/madagascar</Item>
+					<Item>art/civilizations/scenes/scene_anthro_madagascar.png</Item>
+					<Item>art/civilizations/icons/building_anthro_madagascar_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_madagascar_2.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_madagascar.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_madagascar.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_madagascar_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_madagascar_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_madagascar_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_madagascar_4.png</Item>
 					<Item>art/civilizations/britons.png</Item>
 					<Item>art/civilizations/britons</Item>
 					<Item>art/civilizations/suebi.png</Item>
@@ -618,6 +706,146 @@
 					<Item>art/civilizations/navajo.png</Item>
 					<Item>art/civilizations/scenes/scene_anthro_lakhota.png</Item>
 					<Item>art/civilizations/scenes/scene_anthro_navajo.png</Item>
+					<Item>art/civilizations/algonquin.png</Item>
+					<Item>art/civilizations/guatemala.png</Item>
+					<Item>art/civilizations/haida.png</Item>
+					<Item>art/civilizations/icons/building_anthro_algonquin_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_algonquin_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_guatemala_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_guatemala_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_haida_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_haida_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_innu_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_innu_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_inuit_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_inuit_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_nahuatl_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_nahuatl_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_purupecha_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_purupecha_2.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_algonquin.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_guatemala.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_haida.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_innu.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_inuit.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_nahuatl.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_purupecha.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_algonquin.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_guatemala.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_haida.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_innu.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_inuit.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_nahuatl.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_purupecha.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_algonquin_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_algonquin_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_algonquin_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_guatemala_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_guatemala_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_guatemala_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_guatemala_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_haida_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_haida_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_haida_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_haida_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_innu_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_innu_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_innu_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_inuit_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_inuit_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_inuit_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_inuit_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_nahuatl_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_nahuatl_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_nahuatl_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_purupecha_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_purupecha_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_purupecha_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_purupecha_4.png</Item>
+					<Item>art/civilizations/innu.png</Item>
+					<Item>art/civilizations/inuit.png</Item>
+					<Item>art/civilizations/nahuatl.png</Item>
+					<Item>art/civilizations/purupecha.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_algonquin.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_guatemala.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_haida.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_innu.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_inuit.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_nahuatl.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_purupecha.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_aksum_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_babylon_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_buganda_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_bulgaria_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_dai_viet_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_goryeo_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_han_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_hawaii_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_iceland_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_inca_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_khmer_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_ming_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_mississippian_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_mongolia_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_mughal_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_nepal_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_persia_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_prussia_3.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_prussia_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_russia_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_sengoku_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_shawnee_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_siam_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_songhai_4.png</Item>
+					<Item>art/civilizations/athabaskans.png</Item>
+					<Item>art/civilizations/gaels.png</Item>
+					<Item>art/civilizations/icons/building_anthro_athabaskans_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_athabaskans_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_gaels_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_gaels_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_ireland_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_ireland_2.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_athabaskans.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_gaels.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_ireland.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_athabaskans.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_gaels.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_ireland.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_athabaskans_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_athabaskans_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_athabaskans_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_gaels_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_gaels_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_gaels_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_gaels_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_4.png</Item>
+					<Item>art/civilizations/ireland.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_athabaskans.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_gaels.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_ireland.png</Item>
+					<Item>art/civilizations/caledonia.png</Item>
+					<Item>art/civilizations/icons/building_anthro_caledonia_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_caledonia_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_ireland_modern_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_ireland_modern_2.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_caledonia.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_ireland_modern.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_caledonia.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_ireland_modern.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_caledonia_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_caledonia_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_caledonia_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_caledonia_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_modern_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_modern_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_modern_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_modern_4.png</Item>
+					<Item>art/civilizations/ireland_modern.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_caledonia.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_ireland_modern.png</Item>
 				</ImportFiles>
 			</Actions>
 		</ActionGroup>
@@ -642,6 +870,17 @@
 					<Item>ui/map/anthroprocenia-civilization-backgrounds.js</Item>
 				</UIScripts>
 				<ImportFiles>
+					<Item>art/civilizations/madagascar.png</Item>
+					<Item>art/civilizations/madagascar</Item>
+					<Item>art/civilizations/scenes/scene_anthro_madagascar.png</Item>
+					<Item>art/civilizations/icons/building_anthro_madagascar_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_madagascar_2.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_madagascar.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_madagascar.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_madagascar_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_madagascar_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_madagascar_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_madagascar_4.png</Item>
 					<Item>art/civilizations/britons.png</Item>
 					<Item>art/civilizations/britons</Item>
 					<Item>art/civilizations/suebi.png</Item>
@@ -1113,6 +1352,146 @@
 					<Item>art/civilizations/navajo.png</Item>
 					<Item>art/civilizations/scenes/scene_anthro_lakhota.png</Item>
 					<Item>art/civilizations/scenes/scene_anthro_navajo.png</Item>
+					<Item>art/civilizations/algonquin.png</Item>
+					<Item>art/civilizations/guatemala.png</Item>
+					<Item>art/civilizations/haida.png</Item>
+					<Item>art/civilizations/icons/building_anthro_algonquin_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_algonquin_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_guatemala_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_guatemala_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_haida_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_haida_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_innu_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_innu_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_inuit_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_inuit_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_nahuatl_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_nahuatl_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_purupecha_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_purupecha_2.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_algonquin.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_guatemala.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_haida.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_innu.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_inuit.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_nahuatl.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_purupecha.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_algonquin.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_guatemala.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_haida.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_innu.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_inuit.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_nahuatl.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_purupecha.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_algonquin_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_algonquin_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_algonquin_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_guatemala_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_guatemala_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_guatemala_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_guatemala_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_haida_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_haida_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_haida_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_haida_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_innu_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_innu_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_innu_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_inuit_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_inuit_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_inuit_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_inuit_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_nahuatl_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_nahuatl_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_nahuatl_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_purupecha_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_purupecha_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_purupecha_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_purupecha_4.png</Item>
+					<Item>art/civilizations/innu.png</Item>
+					<Item>art/civilizations/inuit.png</Item>
+					<Item>art/civilizations/nahuatl.png</Item>
+					<Item>art/civilizations/purupecha.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_algonquin.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_guatemala.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_haida.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_innu.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_inuit.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_nahuatl.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_purupecha.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_aksum_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_babylon_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_buganda_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_bulgaria_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_dai_viet_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_goryeo_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_han_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_hawaii_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_iceland_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_inca_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_khmer_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_ming_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_mississippian_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_mongolia_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_mughal_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_nepal_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_persia_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_prussia_3.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_prussia_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_russia_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_sengoku_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_shawnee_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_siam_4.png</Item>
+					<Item>art/civilizations/alternates/alternate_official_songhai_4.png</Item>
+					<Item>art/civilizations/athabaskans.png</Item>
+					<Item>art/civilizations/gaels.png</Item>
+					<Item>art/civilizations/icons/building_anthro_athabaskans_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_athabaskans_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_gaels_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_gaels_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_ireland_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_ireland_2.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_athabaskans.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_gaels.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_ireland.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_athabaskans.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_gaels.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_ireland.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_athabaskans_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_athabaskans_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_athabaskans_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_gaels_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_gaels_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_gaels_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_gaels_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_4.png</Item>
+					<Item>art/civilizations/ireland.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_athabaskans.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_gaels.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_ireland.png</Item>
+					<Item>art/civilizations/caledonia.png</Item>
+					<Item>art/civilizations/icons/building_anthro_caledonia_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_caledonia_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_ireland_modern_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_ireland_modern_2.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_caledonia.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_ireland_modern.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_caledonia.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_ireland_modern.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_caledonia_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_caledonia_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_caledonia_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_caledonia_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_modern_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_modern_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_modern_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_ireland_modern_4.png</Item>
+					<Item>art/civilizations/ireland_modern.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_caledonia.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_ireland_modern.png</Item>
 				</ImportFiles>
 			</Actions>
 		</ActionGroup>
@@ -1133,6 +1512,9 @@
 				<UpdateVisualRemaps>
 					<Item>data/early-content-remaps.xml</Item>
 				</UpdateVisualRemaps>
+				<ImportFiles>
+					<Item>art/units/unit_anthro_war_canoes.png</Item>
+				</ImportFiles>
 			</Actions>
 		</ActionGroup>
 		<ActionGroup id="civilizations-antiquity" scope="game" criteria="antiquity">
@@ -1143,8 +1525,25 @@
 				<UpdateDatabase>
 					<Item>data/civilizations-antiquity.sql</Item>
 					<Item>data/starter-content.xml</Item>
+					<Item>data/ancient-unit-replacements.sql</Item>
 					<Item>data/land-privateers-antiquity.xml</Item>
 				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="city-development-projects" scope="game" criteria="always">
+			<Properties>
+				<LoadOrder>1006</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/city-development-projects.sql</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/CityProjects.xml</Item>
+				</UpdateText>
+				<UpdateIcons>
+					<Item>data/city-project-icons.xml</Item>
+				</UpdateIcons>
 			</Actions>
 		</ActionGroup>
 		<ActionGroup id="civilizations-exploration" scope="game" criteria="exploration">
@@ -1179,6 +1578,44 @@
 				</UpdateDatabase>
 			</Actions>
 		</ActionGroup>
+		<ActionGroup id="colossal-earth-shell" scope="shell" criteria="always">
+			<Properties>
+				<LoadOrder>24000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>config/ColossalEarth.sql</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/ColossalEarth.xml</Item>
+				</UpdateText>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="colossal-earth-game" scope="game" criteria="always">
+			<Properties>
+				<LoadOrder>24000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/colossal-earth.sql</Item>
+					<Item>maps/colossal-earth/anthro-colossal-earth-coordinates.sql</Item>
+					<Item>maps/colossal-earth/anthro-colossal-earth-regions.sql</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/ColossalEarth.xml</Item>
+				</UpdateText>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="colossal-earth-wonders" scope="game" criteria="colossal-earth">
+			<Properties>
+				<LoadOrder>24001</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/colossal-earth-wonders.sql</Item>
+				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
 		<ActionGroup id="realistic-speed-definitions" scope="game" criteria="always">
 			<Properties>
 				<LoadOrder>990</LoadOrder>
@@ -1186,6 +1623,46 @@
 			<Actions>
 				<UpdateDatabase>
 					<Item>data/realistic-speeds.sql</Item>
+				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="realistic-x12" scope="game" criteria="realistic-x12">
+			<Properties>
+				<LoadOrder>995</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/realistic-x12.sql</Item>
+				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="realistic-x24" scope="game" criteria="realistic-x24">
+			<Properties>
+				<LoadOrder>995</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/realistic-x24.sql</Item>
+				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="realistic-x48" scope="game" criteria="realistic-x48">
+			<Properties>
+				<LoadOrder>995</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/realistic-x48.sql</Item>
+				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="realistic-x60" scope="game" criteria="realistic-x60">
+			<Properties>
+				<LoadOrder>995</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/realistic-x60.sql</Item>
 				</UpdateDatabase>
 			</Actions>
 		</ActionGroup>
@@ -1207,6 +1684,55 @@
 				<UpdateDatabase>
 					<Item>data/settlement-distance.sql</Item>
 				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="ai-settlement" scope="game" criteria="always">
+			<Properties>
+				<LoadOrder>21000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/ai-settlement.sql</Item>
+				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="expansion-balance" scope="game" criteria="always">
+			<Properties>
+				<LoadOrder>24000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/expansion-balance.sql</Item>
+				</UpdateDatabase>
+				<MapGenScripts>
+					<Item>maps/anthro-duplicate-starts.js</Item>
+				</MapGenScripts>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="civilization-transitions-shell" scope="shell" criteria="always">
+			<Properties>
+				<LoadOrder>22000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>config/CivilizationTransitions.sql</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/CivilizationTransitions.xml</Item>
+				</UpdateText>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="civilization-transitions-game" scope="game" criteria="always">
+			<Properties>
+				<LoadOrder>22000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/civilization-transitions.sql</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/CivilizationTransitions.xml</Item>
+				</UpdateText>
 			</Actions>
 		</ActionGroup>
 		<ActionGroup id="realistic-x2" scope="game" criteria="realistic-x2">
@@ -1299,7 +1825,7 @@
 		</ActionGroup>
 		<ActionGroup id="realistic-antiquity" scope="game" criteria="antiquity">
 			<Properties>
-				<LoadOrder>1000</LoadOrder>
+				<LoadOrder>20002</LoadOrder>
 			</Properties>
 			<Actions>
 				<UpdateDatabase>
@@ -1310,7 +1836,7 @@
 		</ActionGroup>
 		<ActionGroup id="realistic-exploration" scope="game" criteria="exploration">
 			<Properties>
-				<LoadOrder>1000</LoadOrder>
+				<LoadOrder>20002</LoadOrder>
 			</Properties>
 			<Actions>
 				<UpdateDatabase>
@@ -1321,7 +1847,7 @@
 		</ActionGroup>
 		<ActionGroup id="realistic-modern" scope="game" criteria="modern">
 			<Properties>
-				<LoadOrder>1000</LoadOrder>
+				<LoadOrder>20002</LoadOrder>
 			</Properties>
 			<Actions>
 				<UpdateDatabase>
@@ -1375,6 +1901,16 @@
 				</UIScripts>
 				<ImportFiles>
 					<Item>maps/oversized-dimensions.js</Item>
+					<Item>maps/colossal-earth/anthro-colossal-earth-map.js</Item>
+					<Item>maps/colossal-earth/anthro-colossal-earth-generation.js</Item>
+					<Item>maps/colossal-earth/anthro-colossal-earth-editor.js</Item>
+					<Item>maps/colossal-earth/anthro-colossal-earth-geography.js</Item>
+					<Item>ui/map/anthroprocenia-native-borders.js</Item>
+					<Item>maps/colossal-earth/anthro-colossal-earth-editor-map.js</Item>
+					<Item>maps/colossal-earth/anthro-colossal-earth-resources.js</Item>
+					<Item>maps/colossal-earth/anthro-colossal-earth-data.js</Item>
+					<Item>maps/colossal-earth/anthro-colossal-earth-source.js</Item>
+					<Item>ui/geography/anthroprocenia-earth-projection.js</Item>
 					<Item>maps/anthro-continents-voronoi.js</Item>
 					<Item>maps/anthro-pangaea-voronoi.js</Item>
 					<Item>maps/anthro-fractal-voronoi.js</Item>
@@ -1404,6 +1940,7 @@
 					<Item>ui/map/anthroprocenia-people.js</Item>
 					<Item>ui/map/anthroprocenia-population-panel.js</Item>
 					<Item>ui/map/anthroprocenia-regions-panel.js</Item>
+					<Item>ui/map/anthroprocenia-map-paint.js</Item>
 					<Item>ui/map/anthroprocenia-demography.js</Item>
 					<Item>ui/map/anthroprocenia-namegen.js</Item>
 					<Item>ui/map/anthroprocenia-townlinks.js</Item>
@@ -2352,73 +2889,227 @@
 			</Actions>
 		</ActionGroup>
 		<ActionGroup id="progression-expansion" scope="game" criteria="always">
-			<Properties><LoadOrder>20000</LoadOrder></Properties>
+			<Properties>
+				<LoadOrder>20000</LoadOrder>
+			</Properties>
 			<Actions>
-				<UIScripts><Item>ui/progression/anthroprocenia-progression-icons.js</Item></UIScripts>
-				<UpdateDatabase><Item>data/progression-expansion.sql</Item></UpdateDatabase>
-				<UpdateText><Item>text/en_us/ProgressionExpansion.xml</Item></UpdateText>
-				<UpdateIcons><Item>data/progression-icons.xml</Item></UpdateIcons>
-				<UpdateVisualRemaps><Item>data/progression-remaps.xml</Item></UpdateVisualRemaps>
+				<UIScripts>
+					<Item>ui/progression/anthroprocenia-progression-icons.js</Item>
+				</UIScripts>
+				<UpdateDatabase>
+					<Item>data/progression-expansion.sql</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/ProgressionExpansion.xml</Item>
+				</UpdateText>
+				<UpdateIcons>
+					<Item>data/progression-icons.xml</Item>
+				</UpdateIcons>
+				<UpdateVisualRemaps>
+					<Item>data/progression-remaps.xml</Item>
+				</UpdateVisualRemaps>
 				<ImportFiles>
-					<Item>art/progression/arch-1.png</Item><Item>art/progression/arch-2.png</Item>
-					<Item>art/progression/atom-1.png</Item><Item>art/progression/atom-2.png</Item>
-					<Item>art/progression/book-1.png</Item><Item>art/progression/book-2.png</Item>
-					<Item>art/progression/circuit-1.png</Item><Item>art/progression/circuit-2.png</Item>
-					<Item>art/progression/coin-1.png</Item><Item>art/progression/coin-2.png</Item>
-					<Item>art/progression/compass-1.png</Item><Item>art/progression/compass-2.png</Item>
-					<Item>art/progression/council-1.png</Item><Item>art/progression/council-2.png</Item>
-					<Item>art/progression/grain-1.png</Item><Item>art/progression/grain-2.png</Item>
-					<Item>art/progression/kiln-1.png</Item><Item>art/progression/kiln-2.png</Item>
-					<Item>art/progression/rocket-1.png</Item><Item>art/progression/rocket-2.png</Item>
-					<Item>art/progression/sail-1.png</Item><Item>art/progression/sail-2.png</Item>
-					<Item>art/progression/scales-1.png</Item><Item>art/progression/scales-2.png</Item>
-					<Item>art/progression/shield-1.png</Item><Item>art/progression/shield-2.png</Item>
-					<Item>art/progression/signal-1.png</Item><Item>art/progression/signal-2.png</Item>
-					<Item>art/progression/sun-1.png</Item><Item>art/progression/sun-2.png</Item>
-					<Item>art/progression/water-1.png</Item><Item>art/progression/water-2.png</Item>
-					<Item>art/progression/wheel-1.png</Item><Item>art/progression/wheel-2.png</Item>
-					<Item>art/progression/wing-1.png</Item><Item>art/progression/wing-2.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_javanese.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_javanese.png</Item>
+					<Item>art/progression/arch-1.png</Item>
+					<Item>art/progression/arch-2.png</Item>
+					<Item>art/progression/atom-1.png</Item>
+					<Item>art/progression/atom-2.png</Item>
+					<Item>art/progression/book-1.png</Item>
+					<Item>art/progression/book-2.png</Item>
+					<Item>art/progression/circuit-1.png</Item>
+					<Item>art/progression/circuit-2.png</Item>
+					<Item>art/progression/coin-1.png</Item>
+					<Item>art/progression/coin-2.png</Item>
+					<Item>art/progression/compass-1.png</Item>
+					<Item>art/progression/compass-2.png</Item>
+					<Item>art/progression/council-1.png</Item>
+					<Item>art/progression/council-2.png</Item>
+					<Item>art/progression/grain-1.png</Item>
+					<Item>art/progression/grain-2.png</Item>
+					<Item>art/progression/kiln-1.png</Item>
+					<Item>art/progression/kiln-2.png</Item>
+					<Item>art/progression/rocket-1.png</Item>
+					<Item>art/progression/rocket-2.png</Item>
+					<Item>art/progression/sail-1.png</Item>
+					<Item>art/progression/sail-2.png</Item>
+					<Item>art/progression/scales-1.png</Item>
+					<Item>art/progression/scales-2.png</Item>
+					<Item>art/progression/shield-1.png</Item>
+					<Item>art/progression/shield-2.png</Item>
+					<Item>art/progression/signal-1.png</Item>
+					<Item>art/progression/signal-2.png</Item>
+					<Item>art/progression/sun-1.png</Item>
+					<Item>art/progression/sun-2.png</Item>
+					<Item>art/progression/water-1.png</Item>
+					<Item>art/progression/water-2.png</Item>
+					<Item>art/progression/wheel-1.png</Item>
+					<Item>art/progression/wheel-2.png</Item>
+					<Item>art/progression/wing-1.png</Item>
+					<Item>art/progression/wing-2.png</Item>
 				</ImportFiles>
 			</Actions>
 		</ActionGroup>
+		<ActionGroup id="naval-transport" scope="game" criteria="always">
+			<Properties>
+				<LoadOrder>28000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/naval-transport.sql</Item>
+					<Item>data/naval-transport-gameeffects.xml</Item>
+				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="war-canoes-attrition" scope="game" criteria="always">
+			<Properties>
+				<LoadOrder>28001</LoadOrder>
+			</Properties>
+			<Actions>
+				<UIScripts>
+					<Item>ui/units/anthroprocenia-war-canoes.js</Item>
+				</UIScripts>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="realistic-production" scope="game" criteria="always">
+			<Properties>
+				<LoadOrder>26000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/realistic-production.sql</Item>
+				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="settlement-cap" scope="game" criteria="always">
+			<Properties>
+				<LoadOrder>25000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/settlement-cap.sql</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/SettlementCap.sql</Item>
+				</UpdateText>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="settlement-cap-preview" scope="shell" criteria="always">
+			<Properties>
+				<LoadOrder>25000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateText>
+					<Item>text/en_us/SettlementCap.sql</Item>
+				</UpdateText>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="research-costs" scope="game" criteria="always">
+			<Properties>
+				<LoadOrder>21000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/research-costs.sql</Item>
+				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="research-costs-preview" scope="shell" criteria="always">
+			<Properties>
+				<LoadOrder>21000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>config/ResearchCosts.sql</Item>
+				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
 		<ActionGroup id="progression-content-antiquity" scope="game" criteria="antiquity">
-			<Properties><LoadOrder>20001</LoadOrder></Properties>
-			<Actions><UpdateDatabase><Item>data/progression-content-antiquity.sql</Item></UpdateDatabase></Actions>
+			<Properties>
+				<LoadOrder>20001</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/progression-content-antiquity.sql</Item>
+				</UpdateDatabase>
+			</Actions>
 		</ActionGroup>
 		<ActionGroup id="progression-content-exploration" scope="game" criteria="exploration">
-			<Properties><LoadOrder>20001</LoadOrder></Properties>
-			<Actions><UpdateDatabase><Item>data/progression-content-exploration.sql</Item></UpdateDatabase></Actions>
+			<Properties>
+				<LoadOrder>20001</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/progression-content-exploration.sql</Item>
+				</UpdateDatabase>
+			</Actions>
 		</ActionGroup>
 		<ActionGroup id="progression-content-modern" scope="game" criteria="modern">
-			<Properties><LoadOrder>20001</LoadOrder></Properties>
-			<Actions><UpdateDatabase><Item>data/progression-content-modern.sql</Item></UpdateDatabase></Actions>
+			<Properties>
+				<LoadOrder>20001</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/progression-content-modern.sql</Item>
+				</UpdateDatabase>
+			</Actions>
 		</ActionGroup>
 		<ActionGroup id="progression-shell-art" scope="shell" criteria="always">
-			<Properties><LoadOrder>20000</LoadOrder></Properties>
+			<Properties>
+				<LoadOrder>20000</LoadOrder>
+			</Properties>
 			<Actions>
-				<UpdateDatabase><Item>config/ProgressionExpansion.sql</Item></UpdateDatabase>
-				<UpdateText><Item>text/en_us/ProgressionExpansion.xml</Item></UpdateText>
-				<UpdateIcons><Item>data/progression-icons.xml</Item></UpdateIcons>
-				<UpdateVisualRemaps><Item>data/progression-remaps.xml</Item></UpdateVisualRemaps>
+				<UpdateDatabase>
+					<Item>config/ProgressionExpansion.sql</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/ProgressionExpansion.xml</Item>
+				</UpdateText>
+				<UpdateIcons>
+					<Item>data/progression-icons.xml</Item>
+				</UpdateIcons>
+				<UpdateVisualRemaps>
+					<Item>data/progression-remaps.xml</Item>
+				</UpdateVisualRemaps>
 				<ImportFiles>
-					<Item>art/progression/arch-1.png</Item><Item>art/progression/arch-2.png</Item>
-					<Item>art/progression/atom-1.png</Item><Item>art/progression/atom-2.png</Item>
-					<Item>art/progression/book-1.png</Item><Item>art/progression/book-2.png</Item>
-					<Item>art/progression/circuit-1.png</Item><Item>art/progression/circuit-2.png</Item>
-					<Item>art/progression/coin-1.png</Item><Item>art/progression/coin-2.png</Item>
-					<Item>art/progression/compass-1.png</Item><Item>art/progression/compass-2.png</Item>
-					<Item>art/progression/council-1.png</Item><Item>art/progression/council-2.png</Item>
-					<Item>art/progression/grain-1.png</Item><Item>art/progression/grain-2.png</Item>
-					<Item>art/progression/kiln-1.png</Item><Item>art/progression/kiln-2.png</Item>
-					<Item>art/progression/rocket-1.png</Item><Item>art/progression/rocket-2.png</Item>
-					<Item>art/progression/sail-1.png</Item><Item>art/progression/sail-2.png</Item>
-					<Item>art/progression/scales-1.png</Item><Item>art/progression/scales-2.png</Item>
-					<Item>art/progression/shield-1.png</Item><Item>art/progression/shield-2.png</Item>
-					<Item>art/progression/signal-1.png</Item><Item>art/progression/signal-2.png</Item>
-					<Item>art/progression/sun-1.png</Item><Item>art/progression/sun-2.png</Item>
-					<Item>art/progression/water-1.png</Item><Item>art/progression/water-2.png</Item>
-					<Item>art/progression/wheel-1.png</Item><Item>art/progression/wheel-2.png</Item>
-					<Item>art/progression/wing-1.png</Item><Item>art/progression/wing-2.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_javanese.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_javanese.png</Item>
+					<Item>art/progression/arch-1.png</Item>
+					<Item>art/progression/arch-2.png</Item>
+					<Item>art/progression/atom-1.png</Item>
+					<Item>art/progression/atom-2.png</Item>
+					<Item>art/progression/book-1.png</Item>
+					<Item>art/progression/book-2.png</Item>
+					<Item>art/progression/circuit-1.png</Item>
+					<Item>art/progression/circuit-2.png</Item>
+					<Item>art/progression/coin-1.png</Item>
+					<Item>art/progression/coin-2.png</Item>
+					<Item>art/progression/compass-1.png</Item>
+					<Item>art/progression/compass-2.png</Item>
+					<Item>art/progression/council-1.png</Item>
+					<Item>art/progression/council-2.png</Item>
+					<Item>art/progression/grain-1.png</Item>
+					<Item>art/progression/grain-2.png</Item>
+					<Item>art/progression/kiln-1.png</Item>
+					<Item>art/progression/kiln-2.png</Item>
+					<Item>art/progression/rocket-1.png</Item>
+					<Item>art/progression/rocket-2.png</Item>
+					<Item>art/progression/sail-1.png</Item>
+					<Item>art/progression/sail-2.png</Item>
+					<Item>art/progression/scales-1.png</Item>
+					<Item>art/progression/scales-2.png</Item>
+					<Item>art/progression/shield-1.png</Item>
+					<Item>art/progression/shield-2.png</Item>
+					<Item>art/progression/signal-1.png</Item>
+					<Item>art/progression/signal-2.png</Item>
+					<Item>art/progression/sun-1.png</Item>
+					<Item>art/progression/sun-2.png</Item>
+					<Item>art/progression/water-1.png</Item>
+					<Item>art/progression/water-2.png</Item>
+					<Item>art/progression/wheel-1.png</Item>
+					<Item>art/progression/wheel-2.png</Item>
+					<Item>art/progression/wing-1.png</Item>
+					<Item>art/progression/wing-2.png</Item>
 				</ImportFiles>
 			</Actions>
 		</ActionGroup>

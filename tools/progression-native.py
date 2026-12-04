@@ -34,7 +34,8 @@ def load_xml(db, path, strict=False):
                       for k, v in values.items() if k in types}
             if values:
                 operation = "INSERT" if strict else "INSERT OR IGNORE"
-                db.execute(f'{operation} INTO "{table.tag}" ({",".join(values)}) '
+                fields = ",".join(f'"{field}"' for field in values)
+                db.execute(f'{operation} INTO "{table.tag}" ({fields}) '
                            f'VALUES ({",".join("?" for _ in values)})', list(values.values()))
 
 

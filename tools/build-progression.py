@@ -1,6 +1,6 @@
 """Generate research expansion against installed data, without modifying native assets."""
 import argparse
-from collections import defaultdict
+from collections import defaultdict, deque
 import importlib
 import json
 from pathlib import Path
@@ -45,6 +45,60 @@ def xml_row(root, table, **attrs):
     if parent is None:
         parent = ET.SubElement(root, table)
     return ET.SubElement(parent, "Row", {k: str(v) for k, v in attrs.items()})
+
+
+def expansion_graph(db, originals):
+    """Keep inter-subject choices, but make each subject finish its own cluster."""
+    rows = {r["ProgressionTreeNodeType"]: r for r in originals}
+    incoming = defaultdict(set)
+    for child, parent in db.execute("SELECT Node,PrereqNode FROM ProgressionTreePrereqs"):
+        if child in rows:
+            incoming[child].add(parent)
+    modes = dict(db.execute("SELECT ProgressionTreeType,PrereqFormat FROM ProgressionTrees"))
+    for node, row in rows.items():
+        if row["Repeatable"]:
+            if modes[row["ProgressionTree"]] != "AND":
+                raise ValueError(f"Repeatable requires an AND tree: {node}")
+            incoming[node].update(other for other, r in rows.items()
+                                  if r["ProgressionTree"] == row["ProgressionTree"] and not r["Repeatable"])
+
+    pending = {node: len(parents & rows.keys()) for node, parents in incoming.items()}
+    children = defaultdict(set)
+    for child, parents in incoming.items():
+        for parent in parents & rows.keys():
+            children[parent].add(child)
+    ready = deque(sorted(node for node in rows if not pending.get(node, 0)))
+    levels = {}
+    occupied = set()
+    while ready:
+        node = ready.popleft()
+        levels[node] = max(rows[node]["UILayoutColumn"] or 0,
+                           max((levels[p] + 1 for p in incoming[node] if p in rows), default=0))
+        tree, row = rows[node]["ProgressionTree"], rows[node]["UILayoutRow"]
+        if row is not None:
+            while (tree, row, levels[node]) in occupied:
+                levels[node] += 1
+            occupied.add((tree, row, levels[node]))
+        for child in sorted(children[node]):
+            pending[child] -= 1
+            if not pending[child]:
+                ready.append(child)
+    if levels.keys() != rows.keys():
+        raise ValueError("Cyclic native research prerequisites")
+
+    edges, layout = set(), {}
+    for node, row in rows.items():
+        first, second = ["NODE_ANTHRO_EXP_" + node.removeprefix("NODE_") + "_" + str(i) for i in (1, 2)]
+        # A serial cluster also requires both precursors in native OR-format trees,
+        # without turning their inter-cluster alternatives into AND requirements.
+        edges.update((first, parent) for parent in incoming[node])
+        edges.update(((second, first), (node, second)))
+        for stage, identifier in enumerate((first, second, node)):
+            layout[identifier] = {
+                "column": 3 * levels[node] + stage,
+                "row": None if row["UILayoutRow"] is None else 3 * row["UILayoutRow"],
+            }
+    return sorted(edges), layout
 
 
 def draw_icon(path, motif, variant):
@@ -166,6 +220,7 @@ def generate(base):
     frontend_columns = {table: {r[1] for r in frontend.execute(f"PRAGMA table_info({table})")}
                         for table in ("ProgressionTreeNodes", "ProgressionTreeNodeUnlocks", "Traditions")}
     originals = native.research_nodes(db)
+    graph_edges, layout = expansion_graph(db, originals)
     texts = {}
     for folder in [base / "modules", base.parent / "DLC", MOD]:
         for path in sorted(folder.rglob("*.xml")):
@@ -191,8 +246,14 @@ def generate(base):
 
     def art(target, motif, variant=1, donor=None, art_kind=None):
         if target not in icon_ids:
-            image = f"art/progression/{motif}-{variant}.png"
-            draw_icon(MOD / image, motif, variant)
+            reuse = next((civ.get("artReuse") for key, civ in civs.items()
+                          if "_ANTHRO_" + key + "_" in target and civ.get("artReuse")), None)
+            if reuse:
+                element = {"grain": "improvement", "coin": "building_2"}.get(motif, "quarter")
+                image = "art/civilizations/icons/" + reuse["elements"][element] + ".png"
+            else:
+                image = f"art/progression/{motif}-{variant}.png"
+                draw_icon(MOD / image, motif, variant)
             xml_row(icons, "IconDefinitions", ID=target, Path="fs://game/anthroprocenia/" + image)
             icon_ids.add(target)
         if donor:
@@ -321,6 +382,14 @@ def generate(base):
         costs = allocations[original]
         out.append(f"UPDATE ProgressionTreeNodes SET Cost={costs[0]} WHERE ProgressionTreeNodeType={q(original)};")
         shell_out.append(f"UPDATE ProgressionTreeNodes SET Cost={costs[0]} WHERE ProgressionTreeNodeType={q(preview_original)};")
+        if not original.startswith("NODE_ANTHRO_"):
+            subject = next((key for key in sorted(content.FOUNDATION_NAMES, key=len, reverse=True)
+                            if original.endswith("_" + key)), None)
+            foundation = content.FOUNDATION_NAMES[subject] if subject else title + ": Foundations"
+            foundation_key = loc("LOC_ANTHRO_FOUNDATION_" + original + "_NAME", foundation)
+            for output, target in ((out, original), (shell_out, preview_original)):
+                output.append(f"UPDATE ProgressionTreeNodes SET Name={q(foundation_key)} "
+                              f"WHERE ProgressionTreeNodeType={q(target)};")
         for i, child in enumerate(children, 1):
             label = profile["first" if i == 1 else "second"]
             yield_name = profile["yield"] if i == 1 else {
@@ -353,15 +422,14 @@ def generate(base):
                           IconString=child, Repeatable=0, RepeatableCostProgressionModel="NO_PROGRESSION_MODEL",
                           RepeatableCostProgressionParam1=0, StartingUnlockDepth=-1,
                           CivInjectedName=None, CivInjectedIcon=0)
-            values["UILayoutColumn"] = None if r["UILayoutColumn"] is None else 3 * r["UILayoutColumn"] + i
-            values["UILayoutRow"] = r["UILayoutRow"]
+            values["UILayoutColumn"] = layout[child]["column"]
+            values["UILayoutRow"] = layout[child]["row"]
             kind(child, "TREE_NODE", original)
             out.append(insert("ProgressionTreeNodes", values, original))
             shell_out.append(insert("ProgressionTreeNodes", {k: v for k, v in values.items()
                                                              if k in frontend_columns["ProgressionTreeNodes"]}, preview_original))
             for t in traits:
                 out.append(insert("ProgressionTreeNodeTraits", {**t, "ProgressionTreeNodeType": child}, original))
-            out.append(insert("ProgressionTreePrereqs", {"Node": child, "PrereqNode": original if i == 1 else children[0]}, original))
             art(child, profile["motif"], i)
             loc("LOC_PEDIA_" + child + "_HISTORY", history)
             quote = loc("LOC_" + child + "_QUOTE", [
@@ -402,15 +470,24 @@ def generate(base):
             plans.append({"original": original, "node": child, "tree": tree, "age": age,
                           "cost": costs[i], "name": name, "depth": depths[original],
                           "building": building, "yield": yield_name, "policies": policy_ids})
-        if r["UILayoutColumn"] is not None:
-            out.append(f"UPDATE ProgressionTreeNodes SET UILayoutColumn={3 * r['UILayoutColumn']} WHERE ProgressionTreeNodeType={q(original)};")
-            shell_out.append(f"UPDATE ProgressionTreeNodes SET UILayoutColumn={3 * r['UILayoutColumn']} "
-                             f"WHERE ProgressionTreeNodeType={q(preview_original)};")
-        successors = [edge[0] for edge in db.execute("SELECT Node FROM ProgressionTreePrereqs WHERE PrereqNode=?", (original,))]
-        for successor in successors:
-            out.append(f"DELETE FROM ProgressionTreePrereqs WHERE Node={q(successor)} AND PrereqNode={q(original)} "
-                       f"AND EXISTS(SELECT 1 FROM ProgressionTreeNodes WHERE ProgressionTreeNodeType={q(children[1])});")
-            out.append(insert("ProgressionTreePrereqs", {"Node": successor, "PrereqNode": children[1]}, original))
+        for output, target in ((out, original), (shell_out, preview_original)):
+            output.append(f"UPDATE ProgressionTreeNodes SET UILayoutColumn={layout[original]['column']} "
+                          f"WHERE ProgressionTreeNodeType={q(target)};")
+        if layout[original]["row"] is not None:
+            for output, target in ((out, original), (shell_out, preview_original)):
+                output.append(f"UPDATE ProgressionTreeNodes SET UILayoutRow={layout[original]['row']} "
+                             f"WHERE ProgressionTreeNodeType={q(target)};")
+
+    original_ids = {r["ProgressionTreeNodeType"] for r in originals}
+    for child, parent in db.execute("SELECT Node,PrereqNode FROM ProgressionTreePrereqs ORDER BY Node,PrereqNode"):
+        if child in original_ids:
+            first = "NODE_ANTHRO_EXP_" + child.removeprefix("NODE_") + "_1"
+            out.append(f"DELETE FROM ProgressionTreePrereqs WHERE Node={q(child)} AND PrereqNode={q(parent)} "
+                       f"AND EXISTS(SELECT 1 FROM ProgressionTreeNodes WHERE ProgressionTreeNodeType={q(first)});")
+    for child, parent in graph_edges:
+        statement = insert("ProgressionTreePrereqs", {"Node": child, "PrereqNode": parent}, child)
+        out.append(statement[:-1] + " AND EXISTS(SELECT 1 FROM ProgressionTreeNodes WHERE "
+                   f"ProgressionTreeNodeType={q(parent)});")
 
     def clone(output, table, key, donor, overrides):
         rows = [dict(r) for r in db.execute(f'SELECT * FROM "{table}" WHERE "{key}"=?', (donor,))]
@@ -492,7 +569,9 @@ def generate(base):
         record["base_cost_total"] += r["Cost"]
         record["mastery_cost_weight"] += r["Cost"] * (depths[r["ProgressionTreeNodeType"]] - 1)
     report = {"trees": tree_report, "originals": originals, "nodes": plans, "models": models,
-              "costs": allocations, "schema": "01_GameplaySchema.sql"}
+              "costs": allocations, "schema": "01_GameplaySchema.sql",
+              "prerequisites": [{"node": child, "prerequisite": parent} for child, parent in graph_edges],
+              "layout": layout}
     (ROOT / "tools" / "progression-inventory.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     imports = sorted({r.get("Path").removeprefix("fs://game/anthroprocenia/") for r in icons.findall("IconDefinitions/Row")})
     print(f"Generated {len(plans)} nodes, {len(models)} physical unlocks and {len(imports)} original symbols.")

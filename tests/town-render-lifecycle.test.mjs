@@ -30,6 +30,7 @@ function fixture() {
     townRoofScene: {}, TOWN_ROOF_PATHS: [...town.TOWN_CLASSES, 'tents', 'battleBuildings', 'detail', 'tentDetail'],
     townInterturn: { active: false }, lastMapInputTs: 0, scatterJob: null, scatterContinueTimer: 0, geographyRefreshTimer: 0, unitHighlightState: {},
     mapVisible: true, miniMapVisible: false, miniMapScale: 1, colShift: 0,
+    LeaderModelManager: { isLeaderShowing: false },
     mapX: 0, mapY: 0, mapPanX: 0, mapPanY: 0, mapPxW: 1000, mapPxH: 1000,
     viewZoom: 10, viewAspectY: 1, hexW: 100, hexH: 115, pos: 0, detailD: 4, fogMode: false, ps: n => n,
     walkerCrowdsActive: () => true,
@@ -38,6 +39,7 @@ function fixture() {
     document: { createElementNS: element, body: element() },
     townscapeActive: () => ctx.mapVisible && ctx.viewZoom >= 1,
     syncMapLabelVisibility() {}, syncRiverDeltas() {}, syncTownCompass() {}, placeIcons() {}, townLinkTile: () => 0, iconPoints: [], terrainMarkerPaths: new Map(), unitDom: {}, unitSlots: [], dotDom: {}, wonDom: {},
+    scheduleTownPreload() {},
     bgLayer: { el: { style: {} } }, columnShiftMarkersStale: false, fogMarkersStale: false,
     townDecoScene: {}, townPanScene: {}, hideTownLabels() {}, revalidateTownHover() {}, showTownDecorationPreview() {},
     townSceneEntries() { scenes++; return []; }, releaseTownSceneEntries() {}, townWaterfronts: () => [],
@@ -65,6 +67,71 @@ function fixture() {
     advance: ms => { now += ms; }, input: () => { ctx.lastMapInputTs = now; },
     flush() { const queued = [...timers.values()]; timers.clear(); for (const fn of queued) fn(); } };
 }
+
+test('quiet-camera refresh requests coalesce instead of repeatedly postponing queued town work', () => {
+  const h = fixture(), { ctx } = h;
+  let runs = 0;
+  ctx.syncTownscapes = () => { runs++; };
+  ctx.townRender.decoJob = {};
+  ctx.scheduleTownRefresh();
+  const queued = ctx.townRender.timer;
+  for (let i = 0; i < 10; i++) {
+    h.advance(8);
+    ctx.scheduleTownRefresh();
+    assert.equal(ctx.townRender.timer, queued, 'refresh traffic must not cancel the next work slice');
+  }
+  assert.equal(h.timers.size, 1);
+  h.flush();
+  assert.equal(runs, 1);
+});
+
+test('idle preload warms at most twelve nearest revealed town caches one per slice and cancels changed cameras', () => {
+  const h = fixture(), { ctx } = h, loaded = [];
+  Object.assign(ctx, {
+    townscapeActive: () => false, gameOverlayActive: () => false, fogMode: true,
+    visForPos: () => Array(50).fill(2).map((value, index) => index === 25 ? 0 : value),
+    mapToScreen: (x, y) => ({ x, y }),
+    iconPoints: Array.from({ length: 50 }, (_, index) => ({ x: index * 2, y: 50, item: { index, kind: 'building' } })),
+    townscapeCached: point => loaded.push(point.item.index),
+  });
+  vm.runInContext(slice('scheduleTownPreload'), ctx);
+  ctx.scheduleTownPreload(); h.advance(500);
+  h.flush(); assert.equal(loaded.length, 1);
+  assert.notEqual(loaded[0], 25, 'hidden central towns cannot be preloaded');
+  for (let i = 0; i < 20; i++) h.flush();
+  assert.equal(loaded.length, 12);
+  ctx.scheduleTownPreload(); assert.equal(h.timers.size, 0, 'completed idle work is not repeated');
+  ctx.mapPanX += 1; ctx.scheduleTownPreload();
+  ctx.mapPanX += 1; h.flush(); assert.equal(loaded.length, 12, 'obsolete callbacks do not warm the wrong camera');
+  ctx.scheduleTownPreload(); ctx.mapVisible = false; h.flush();
+  assert.equal(loaded.length, 12, 'closure cannot publish or generate more town work');
+});
+
+test('diplomacy suspends town geometry without discarding committed roofs or preparing new scenes', () => {
+  const h = fixture(), { ctx } = h;
+  ctx.syncTownscapes();
+  const before = h.counts(), key = ctx.townKey;
+  ctx.LeaderModelManager.isLeaderShowing = true;
+  ctx.mapPanX += 10;
+  ctx.syncTownscapes();
+  assert.deepEqual(h.counts(), before);
+  assert.equal(ctx.townKey, key);
+  assert.equal(ctx.townLayer.style.display, 'block');
+});
+
+test('fresh camera input still postpones queued town work until the quiet period', () => {
+  const h = fixture(), { ctx } = h, delays = [];
+  const timeout = ctx.setTimeout;
+  ctx.setTimeout = (fn, delay) => { delays.push(delay); return timeout(fn); };
+  ctx.townRender.decoJob = {};
+  ctx.scheduleTownRefresh();
+  const queued = ctx.townRender.timer;
+  h.advance(8); h.input();
+  ctx.scheduleTownRefresh();
+  assert.notEqual(ctx.townRender.timer, queued);
+  assert.equal(h.timers.has(queued), false);
+  assert.deepEqual(delays, [16, 250], 'panning retains the original input debounce');
+});
 
 test('decoration batches preserve roofs, defer road publication, cancel obsolete camera work, and honor step/time budgets', () => {
   const h = fixture(), { ctx } = h;

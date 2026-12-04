@@ -73,7 +73,7 @@ INSERT INTO StartPosition (MapName, Civilization, X, Y) VALUES
   ('GiantEarth', 'CIVILIZATION_ANTHRO_SWEDEN',    24, 79), -- Stockholm.
   ('GiantEarth', 'CIVILIZATION_ANTHRO_AFGHANISTAN', 53, 57), -- Kabul-region valley beside the mountain city marker.
   ('GiantEarth', 'CIVILIZATION_ANTHRO_KAZAKH',    55, 62), -- Turkistan, Syr Darya region.
-  ('GiantEarth', 'CIVILIZATION_ANTHRO_SCOTLAND',  10, 78), -- Edinburgh, distinct from the northern Picts.
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_SCOTLAND',  10, 78), -- Edinburgh, distinct from the northern Gaels.
   ('GiantEarth', 'CIVILIZATION_ANTHRO_DOMINICAN', 156, 47), -- Santo Domingo, eastern Hispaniola.
   ('GiantEarth', 'CIVILIZATION_ANTHRO_HAITI',    155, 46), -- Port-au-Prince, western Hispaniola.
   ('GiantEarth', 'CIVILIZATION_ANTHRO_BRAZIL',   167, 22); -- Rio de Janeiro.

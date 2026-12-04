@@ -1,3 +1,5 @@
+import { CUSTOM_CIV_EMBLEM_CHOICES, OFFICIAL_CIV_EMBLEM_CHOICES } from './anthroprocenia-unit-art.js';
+
 // Original monochrome silhouettes, drawn in a 64 x 64 coordinate system.
 const rect = (x, y, w, h) => `M${x},${y}h${w}v${h}h-${w}Z`;
 const disc = (x, y, r) => `M${x - r},${y}a${r},${r} 0 1,0 ${r * 2},0a${r},${r} 0 1,0 -${r * 2},0Z`;
@@ -313,6 +315,8 @@ const CIV_MOTIFS = {
 export const CIV_ICON_CHOICES = Object.fromEntries(Object.entries(CIV_MOTIFS).map(([civ, motifs]) => [
   civ, motifs.map(key => ({ name: MOTIFS[key][0], path: MOTIFS[key][1] })),
 ]));
+
+Object.assign(CIV_ICON_CHOICES, CUSTOM_CIV_EMBLEM_CHOICES, OFFICIAL_CIV_EMBLEM_CHOICES);
 
 export function countryIconChoice(civId, seed) {
   const civ = String(civId || '').toUpperCase().replace(/^CIVILIZATION_/, '');

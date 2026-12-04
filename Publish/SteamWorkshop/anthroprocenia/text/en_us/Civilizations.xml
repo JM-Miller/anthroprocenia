@@ -2600,10 +2600,10 @@
       <Text>Navajo: a complementary economic playstyle.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_NORDIC_CHARLEMAGNE_RECOMMENDATION">
-      <Text>Nordic Communities: a regional connection, not a claim that this leader ruled this civilization.</Text>
+      <Text>Nordic: a regional connection, not a claim that this leader ruled this civilization.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_NORDIC_HATSHEPSUT_RECOMMENDATION">
-      <Text>Nordic Communities: a complementary economic playstyle.</Text>
+      <Text>Nordic: a complementary economic playstyle.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_PAPAL_STATES_CHARLEMAGNE_RECOMMENDATION">
       <Text>Papal States: a complementary diplomatic playstyle.</Text>
@@ -2612,10 +2612,10 @@
       <Text>Papal States: a direct historical connection.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_PICTISH_CATHERINE_RECOMMENDATION">
-      <Text>Picts: a complementary cultural playstyle.</Text>
+      <Text>Gaels: a complementary cultural playstyle.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_PICTISH_CHARLEMAGNE_RECOMMENDATION">
-      <Text>Picts: a complementary militaristic playstyle.</Text>
+      <Text>Gaels: a complementary militaristic playstyle.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_PORTUGAL_IBN_BATTUTA_RECOMMENDATION">
       <Text>Portugal: a complementary economic playstyle.</Text>
@@ -5327,7 +5327,7 @@
       <Text>Across narrow sounds, boats carry metal to farms beneath the northern light. Bronze gleams beside wool and grain, while carved ships travel over stone. Raise longhouses, maintain distant friendships, and let the rhythm of fields and waterways sustain communities long before the Viking sail.</Text>
     </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_NORDIC_NAME">
-      <Text>Nordic Communities</Text>
+      <Text>Nordic</Text>
     </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_PAPAL_STATES_ADJECTIVE">
       <Text>Papal</Text>
@@ -5366,7 +5366,7 @@
       <Text>Papal States</Text>
     </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_PICTISH_ADJECTIVE">
-      <Text>Pictish</Text>
+      <Text>Gaelic</Text>
     </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_PICTISH_CITY_1">
       <Text>Burghead</Text>
@@ -5393,13 +5393,13 @@
       <Text>Dundurn</Text>
     </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_PICTISH_DESCRIPTION">
-      <Text>Pictish strongholds anchor defensive armies and skilled workshops. Symbol carving, imported luxuries, and royal gatherings connect northern communities to wider networks. Antiquity placement is a gameplay convention for an essentially late antique and early medieval setting.</Text>
+      <Text>Gaelic strongholds anchor defensive armies and skilled workshops. Symbol carving, imported luxuries, and royal gatherings connect northern communities to wider networks. Antiquity placement is a gameplay convention for an essentially late antique and early medieval setting.</Text>
     </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_PICTISH_INTRO">
       <Text>Beyond the northern firths, strongholds rise above fields and sea roads. Carved beasts and paired signs mark stones whose full meanings remain guarded by time. Build halls worthy of distant visitors, protect your communities, and give lasting form to the authority of emerging kings.</Text>
     </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_PICTISH_NAME">
-      <Text>Picts</Text>
+      <Text>Gaels</Text>
     </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_PORTUGAL_ADJECTIVE">
       <Text>Portuguese</Text>
@@ -11630,10 +11630,10 @@
       <Text>San Lorenzo in Damaso is the historical basilica incorporated into the Renaissance Cancelleria complex. Its earlier foundations and later rebuilding connect worship with changing urban patronage. The attested dedication names a particular institution rather than inventing a generic translated title for all papally sponsored churches.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_PICTISH_1_HISTORY">
-      <Text>Excavated timber buildings within northern fortified sites reveal domestic and political activity behind substantial defenses. Fort Hall represents a place for an elite household and its visitors. Its exact ceremonial functions are reconstructed rather than supplied by an extensive surviving body of Pictish written descriptions. English element labels avoid unattested Pictish terminology throughout.</Text>
+      <Text>Excavated timber buildings within northern fortified sites reveal domestic and political activity behind substantial defenses. Fort Hall represents a place for an elite household and its visitors. Its exact ceremonial functions are reconstructed rather than supplied by an extensive surviving body of Gaelic written descriptions. English element labels avoid unattested Gaelic terminology throughout.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_PICTISH_2_HISTORY">
-      <Text>Pictish stone carving required practiced design and working skills, visible in recurring symbols and later Christian sculpture. Carvers Workshop represents those makers rather than a known guild. The survival of finished stones does not usually reveal the precise locations or organization of their workshops.</Text>
+      <Text>Gaelic stone carving required practiced design and working skills, visible in recurring symbols and later Christian sculpture. Carvers Workshop represents those makers rather than a known guild. The survival of finished stones does not usually reveal the precise locations or organization of their workshops.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_PORTUGAL_1_HISTORY">
       <Text>Associação Comercial do Porto was founded in 1834 to represent the city's business community. Its exchange architecture expressed merchant ambitions within a changing constitutional order. The attested Portuguese name replaces a generic association; replication abstracts commercial organization, not uniformly shared prosperity or an absence of imperial entanglement.</Text>
@@ -11810,7 +11810,7 @@
       <Text>The Papal States were territories governed under papal sovereignty, principally in central Italy, whose conventional historical span runs from the eighth century to 1870. Their origins involved existing church patrimonies, the weakening of Byzantine power, and Frankish intervention associated with the Donation of Pepin. Actual control varied sharply as communes, noble families, imperial claimants, and neighboring rulers contested authority. Papal government therefore required finance, law, officials, diplomacy, and armed force as well as religious legitimacy. Rome and other centers received major artistic and architectural commissions, while pilgrimage supported institutions of hospitality and exchange. Avignon adds an important non-Italian possession and court setting, but its relationship to the territorial state changed over time. The kit emphasizes medieval and Renaissance administration and patronage without confusing the polity with the worldwide Catholic Church or modern Vatican City. Claims of sovereignty and everyday effective government must be distinguished, and particular foundations often served several overlapping purposes.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_PICTISH_HISTORY">
-      <Text>Pictish communities occupied much of northern and eastern Scotland during late antiquity and the early Middle Ages. Their kingdoms changed considerably, and the outside name Picts should not conceal local differences. Excavations at Rhynie, Burghead, and Dunnicaer have revealed fortified settlements, elite craft activity, and contacts reaching beyond Britain. Imported glass and Mediterranean containers show participation in wider networks rather than an isolated northern society. Carved symbol stones form an especially distinctive body of evidence, but the precise meanings and social uses of their signs remain debated. Christian institutions and sculpture later became important within this changing landscape. The kit places these societies in Antiquity for gameplay while acknowledging their largely early medieval chronology. Modern archaeological names identify sites whose original names are often unknown; royal status at particular centers is an interpretation built from converging evidence rather than a surviving Pictish administrative record.</Text>
+      <Text>Gaelic communities occupied much of northern and eastern Scotland during late antiquity and the early Middle Ages. Their kingdoms changed considerably, and the outside name Gaels should not conceal local differences. Excavations at Rhynie, Burghead, and Dunnicaer have revealed fortified settlements, elite craft activity, and contacts reaching beyond Britain. Imported glass and Mediterranean containers show participation in wider networks rather than an isolated northern society. Carved symbol stones form an especially distinctive body of evidence, but the precise meanings and social uses of their signs remain debated. Christian institutions and sculpture later became important within this changing landscape. The kit places these societies in Antiquity for gameplay while acknowledging their largely early medieval chronology. Modern archaeological names identify sites whose original names are often unknown; royal status at particular centers is an interpretation built from converging evidence rather than a surviving Gaelic administrative record.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_PORTUGAL_HISTORY">
       <Text>Nineteenth-century Portugal confronted invasion, civil conflict, the independence of Brazil, and repeated disputes over constitutional government. The liberal revolution of 1820 and the charter of 1826 did not produce a stable or broadly inclusive settlement. Constitutional monarchy eventually developed a system of alternating governing elites, while commercial associations, railways, and technical education pursued material improvement. Porto's exchange building and riverside landscape reflect the importance of merchants and Atlantic connections. Industrial growth remained uneven, and many people emigrated. Overseas expansion in Africa rested on coercive colonial authority, not a benign commercial mission; formal abolition did not immediately end exploitative labor. The monarchy fell in 1910 amid deep political dissatisfaction. This kit therefore treats commerce and engineering as contested modern institutions rather than repeating an exploration-era celebration of voyages. Generic infantry approximates caçadores, while native constructibles provide functional rather than architectural equivalence.</Text>
@@ -11942,7 +11942,7 @@
       <Text>Ospizio is an attested Italian term for an institution offering hospitality or assistance, including medieval foundations serving pilgrims. Patrons and arrangements varied considerably. This use emphasizes shelter along routes to Rome without claiming direct papal ownership of every hospice or equating medieval hospitality with a modern specialized hospital.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_PICTISH_HISTORY">
-      <Text>Dunnicaer occupied a dramatic coastal position and preserved evidence of ramparts, structures, and early activity associated with Pictish symbols. Promontory Stronghold draws on such defended sites. It is not a reconstruction of the later medieval castle at neighboring Dunnottar or a universal Pictish settlement form.</Text>
+      <Text>Dunnicaer occupied a dramatic coastal position and preserved evidence of ramparts, structures, and early activity associated with Gaelic symbols. Promontory Stronghold draws on such defended sites. It is not a reconstruction of the later medieval castle at neighboring Dunnottar or a universal Gaelic settlement form.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_PORTUGAL_HISTORY">
       <Text>Companha is a Portuguese term for a fishing crew or association of fishers. Applied to an improvement, it represents coordinated coastal work rather than a particular boat design or a modern cooperative charter. Generic fishing assets approximate production without erasing differences in ownership, bargaining power, and working conditions.</Text>
@@ -12422,7 +12422,7 @@
       <Text>Metalworking at Rhynie reveals skilled production in a politically significant setting. Craftsmanship helped constitute prestige rather than merely decorating an otherwise separate royal economy.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_NODE_ANTHRO_PICTISH_6_HISTORY">
-      <Text>Pictish kingship developed over centuries alongside religious and political change. Later unification narratives do not supply a simple map of earlier kingdoms.</Text>
+      <Text>Gaelic kingship developed over centuries alongside religious and political change. Later unification narratives do not supply a simple map of earlier kingdoms.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_NODE_ANTHRO_PORTUGAL_1_HISTORY">
       <Text>Atlantic commerce remained important after Brazil's independence. Portuguese merchants and state planners sought new commercial arrangements within an increasingly competitive and unequal international economy.</Text>
@@ -12782,7 +12782,7 @@
       <Text>Curia Romana is the established Latin name for the institutions assisting papal government, whose organization developed substantially over time. The quarter spatially abstracts that administrative setting, including responsibilities beyond territorial rule. It is neither modern Vatican City projected backward nor proof of uniform control over provincial communes.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_PICTISH_HISTORY">
-      <Text>Rhynie combines enclosure evidence, exceptional metalworking, imported objects, and a suggestive place name. Together these support an interpretation as an important royal center. Royal Enclosure evokes that case without claiming that every Pictish stronghold had the same layout or degree of political authority.</Text>
+      <Text>Rhynie combines enclosure evidence, exceptional metalworking, imported objects, and a suggestive place name. Together these support an interpretation as an important royal center. Royal Enclosure evokes that case without claiming that every Gaelic stronghold had the same layout or degree of political authority.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_PORTUGAL_HISTORY">
       <Text>Ribeira names Porto's historic riverside area, where dense urban life developed around exchange and the Douro. Its Portuguese place-name replaces a generic riverside quarter. Replication abstracts related functions elsewhere rather than claiming identical districts or presenting the wider Atlantic economy as free of colonial coercion.</Text>
@@ -13109,16 +13109,16 @@
       <Text>Corriere is the Italian term for a courier carrying letters and messages between places. The unit represents communication supporting papal government and legatine activity. It is not itself a legate or cardinal, and the attested word does not establish one standardized medieval papal reconnaissance rank.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_PICTISH_1_HISTORY">
-      <Text>Weapons, defended settlements, and external narratives show that warfare mattered in northern Britain, but details of Pictish military organization remain limited. Pictish Spearband is an explicitly descriptive formation. It avoids turning uncertain body decoration or imagined naked fighting into a universal national military practice.</Text>
+      <Text>Weapons, defended settlements, and external narratives show that warfare mattered in northern Britain, but details of Gaelic military organization remain limited. Gaelic Spearband is an explicitly descriptive formation. It avoids turning uncertain body decoration or imagined naked fighting into a universal national military practice.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_PICTISH_2_HISTORY">
-      <Text>Weapons, defended settlements, and external narratives show that warfare mattered in northern Britain, but details of Pictish military organization remain limited. Pictish Spearband is an explicitly descriptive formation. It avoids turning uncertain body decoration or imagined naked fighting into a universal national military practice.</Text>
+      <Text>Weapons, defended settlements, and external narratives show that warfare mattered in northern Britain, but details of Gaelic military organization remain limited. Gaelic Spearband is an explicitly descriptive formation. It avoids turning uncertain body decoration or imagined naked fighting into a universal national military practice.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_PICTISH_3_HISTORY">
-      <Text>Weapons, defended settlements, and external narratives show that warfare mattered in northern Britain, but details of Pictish military organization remain limited. Pictish Spearband is an explicitly descriptive formation. It avoids turning uncertain body decoration or imagined naked fighting into a universal national military practice.</Text>
+      <Text>Weapons, defended settlements, and external narratives show that warfare mattered in northern Britain, but details of Gaelic military organization remain limited. Gaelic Spearband is an explicitly descriptive formation. It avoids turning uncertain body decoration or imagined naked fighting into a universal national military practice.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_PICTISH_4_HISTORY">
-      <Text>Travel through northern hills and around firths depended on knowledge of routes, crossings, and neighboring communities. Northern Hill Guide represents this practical expertise. No surviving Pictish source documents a uniform scout office, and coastal connections were as important as movement through upland terrain.</Text>
+      <Text>Travel through northern hills and around firths depended on knowledge of routes, crossings, and neighboring communities. Northern Hill Guide represents this practical expertise. No surviving Gaelic source documents a uniform scout office, and coastal connections were as important as movement through upland terrain.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_PORTUGAL_1_HISTORY">
       <Text>Portuguese caçadores were light infantry associated particularly with the Peninsular War and subsequent military traditions. Their equipment and organization evolved. Native line-infantry progression provides approximate visuals and statistics; it does not recreate a particular caçador battalion, its characteristic uniform, or a permanent specialist formation across all tiers.</Text>
@@ -17855,13 +17855,13 @@
       <Text>Navajo Civics</Text>
     </Row>
     <Row Tag="LOC_TREE_ANTHRO_NORDIC_NAME">
-      <Text>Nordic Communities Civics</Text>
+      <Text>Nordic Civics</Text>
     </Row>
     <Row Tag="LOC_TREE_ANTHRO_PAPAL_STATES_NAME">
       <Text>Papal States Civics</Text>
     </Row>
     <Row Tag="LOC_TREE_ANTHRO_PICTISH_NAME">
-      <Text>Picts Civics</Text>
+      <Text>Gaels Civics</Text>
     </Row>
     <Row Tag="LOC_TREE_ANTHRO_PORTUGAL_NAME">
       <Text>Portugal Civics</Text>
@@ -18533,19 +18533,19 @@
       <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; Ignore Forest movement penalties; +5 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_PICTISH_1_NAME">
-      <Text>Pictish Spearband</Text>
+      <Text>Gaelic Spearband</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_PICTISH_2_DESCRIPTION">
       <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; Ignore Forest movement penalties; +5 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_PICTISH_2_NAME">
-      <Text>Pictish Spearband</Text>
+      <Text>Gaelic Spearband</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_PICTISH_3_DESCRIPTION">
       <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; Ignore Forest movement penalties; +5 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_PICTISH_3_NAME">
-      <Text>Pictish Spearband</Text>
+      <Text>Gaelic Spearband</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_PICTISH_4_DESCRIPTION">
       <Text>Unique Scout with +1 base [icon:Action_Move] Movement. +1 [icon:Action_Showall] Sight; Ignore Forest movement penalties; +10 [icon:Action_Heal] healing per turn.</Text>

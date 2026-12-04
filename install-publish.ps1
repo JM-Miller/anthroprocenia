@@ -31,6 +31,11 @@ if (Test-Path -LiteralPath $mods) {
         $duplicates += $file.FullName
     }
 }
+if (Test-Path -LiteralPath (Join-Path $Source 'maps\colossal-earth\anthro-colossal-earth-map.js')) {
+    if (@(Get-Process -Name 'Civ7*' -ErrorAction SilentlyContinue).Count) {
+        throw 'Close Civilization VII before installing Colossal Earth.'
+    }
+}
 New-Item -ItemType Directory -Force -Path $Destination | Out-Null
 & robocopy $Source $Destination /E /XD .git /NFL /NDL /NJH /NJS /NP | Out-Null
 if ($LASTEXITCODE -ge 8) { throw "Release installation failed: robocopy exit $LASTEXITCODE" }

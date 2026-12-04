@@ -17,6 +17,29 @@ const { CIV_ICON_CHOICES } = await loadModule('anthroprocenia-civ-icons.js');
 const { cultureOf, NAME_CULTURES, generatedGiven } = await loadModule('anthroprocenia-namegen.js');
 const base = process.env.CIV7_BASE_PATH || String.raw`C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization VII\Base`;
 
+test('Madagascar has an Exploration kit, Malagasy naming and declared detailed artwork reuse', async () => {
+  const civ = content.find(civ => civ.key === 'MADAGASCAR');
+  assert.equal(civ.age, 'EXPLORATION');
+  assert.equal(civ.name, 'Madagascar');
+  assert.equal(civ.artReuse.emblem, 'javanese');
+  assert.equal(civ.artReuse.scene, 'javanese');
+  assert.equal(cultureOf('ANTHRO_MADAGASCAR'), 'malagasy');
+  assert.equal(cultureOf('MADAGASCAR'), 'malagasy');
+  assert.equal(CIV_ICON_CHOICES.ANTHRO_MADAGASCAR.length, 4);
+  const folder = 'anthroprocenia/art/civilizations/';
+  for (const [target, source] of [
+    ['madagascar.png', 'javanese.png'],
+    ['scenes/scene_anthro_madagascar.png', 'scenes/scene_anthro_javanese.png'],
+    ...Object.entries(civ.artReuse.elements).map(([key, donor]) => {
+      const [kind, tier] = key.split('_');
+      return [`icons/${kind}_anthro_madagascar${tier ? '_' + tier : ''}.png`, `icons/${donor}.png`];
+    }),
+  ]) {
+    assert.deepEqual(await readFile(new URL(folder + target, root)),
+      await readFile(new URL(folder + source, root)), target);
+  }
+});
+
 test('native cards and reactive menu stages display original art without tiling or changing other civilizations', async () => {
   const styles = [];
   const source = await readFile(new URL('anthroprocenia/ui/map/anthroprocenia-civilization-backgrounds.js', root), 'utf8');
@@ -37,11 +60,13 @@ test('native cards and reactive menu stages display original art without tiling 
   });
   assert.equal(styles.length, 1);
   for (const { key } of content) for (const layout of ['card', 'panel']) {
-    const path = `fs://game/anthroprocenia_map_history/art/civilizations/scenes/scene_anthro_${key.toLowerCase()}.png`;
+    const path = `fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_${key.toLowerCase()}.png`;
     assert.ok(styles[0].includes(`.img-bg-${layout}-anthro_${key.toLowerCase()}, [style*="bg-${layout}-anthro_${key.toLowerCase()}"]`));
+    assert.ok(styles[0].includes(`.img-bg_${layout}_anthro_${key.toLowerCase()}, [style*="bg_${layout}_anthro_${key.toLowerCase()}"]`));
     assert.ok(styles[0].includes(`background-image: url("${path}") !important;`));
     assert.equal(civilizationBackgroundTexture(`bg-${layout}-anthro_${key.toLowerCase()}`), path);
     assert.equal(civilizationBackgroundTexture(`blp:bg-${layout}-anthro_${key.toLowerCase()}.png`), path);
+    assert.equal(civilizationBackgroundTexture(`blp:bg_${layout}_anthro_${key.toLowerCase()}.png`), path);
   }
   assert.equal(styles[0].split('\n').length, content.length * 3, 'only expansion background and emblem lookups are redirected');
   for (const { key } of content) {
@@ -62,6 +87,10 @@ test('native cards and reactive menu stages display original art without tiling 
   props.backgroundImage = 'bg-panel-anthro_taino';
   effects[0]();
   assert.match(background.style.backgroundImage, /scenes\/scene_anthro_taino.png/, 'art follows reused reactive stages');
+  props.backgroundImage = 'bg_panel_anthro_nahuatl.png';
+  effects[0]();
+  assert.match(background.style.backgroundImage, /scenes\/scene_anthro_nahuatl.png/,
+    'native underscore-form overview textures use original art too');
   props.backgroundImage = 'bg-panel-egypt';
   effects[0]();
   assert.equal(background.style.display, 'none', 'switching back restores native art');
@@ -72,7 +101,7 @@ test('native cards and reactive menu stages display original art without tiling 
 });
 
 test('existing custom civs retain alternate emblems and all custom civs have supported naming families', () => {
-  for (const { key } of content.slice(0, 8)) {
+  for (const { key } of content) {
     assert.equal(CIV_ICON_CHOICES['ANTHRO_' + key]?.length, 4, key);
   }
   assert.equal(CIV_ICON_CHOICES.ANTHRO_TAINO_EXPLORATION?.length, 4);
@@ -116,7 +145,7 @@ test('GoTurks retain compatible internal identities but use early Turkic names i
 });
 
 test('starter and land-privateer portraits use their native model donors without repeated requests', () => {
-  const donors = { LATCHED_REED_OARBOAT: 'GALLEY', CLUBMAN: 'WARRIOR', STONE_THROWER: 'SLINGER',
+  const donors = { WAR_CANOES: 'TANKWA', LATCHED_REED_OARBOAT: 'GALLEY', CLUBMAN: 'WARRIOR', STONE_THROWER: 'SLINGER',
     RAIDER: 'SPEARMAN', HIGHWAYMEN: 'SWORDSMAN', PARTISAN: 'RIFLEMAN' };
   for (const [key, donor] of Object.entries(donors)) {
     const actions = { component: { portraitImage: { style: { backgroundImage: '' } } } };

@@ -81,31 +81,78 @@ test('independent powers and barbarians retain their existing map styling and na
   assert.equal(ctx.playerBorderColor(0), '#5a1010');
 });
 
-test('a scene-wipe watchdog cannot discard the first-meet diplomacy hub handoff', () => {
-  for (const watchdog of [false, true]) {
-    const errors = [], calls = [];
-    const manager = {
-      requestSceneWipe(source, onCovered) { this.covered = onCovered; return source; },
-      endSceneWipe() { this.covered = null; return 'ended'; },
-    };
-    const ctx = vm.createContext({ LeaderModelManager: manager, err: message => errors.push(message) });
-    vm.runInContext(slice('installDiplomacySceneHandoff'), ctx);
-    ctx.installDiplomacySceneHandoff();
-    assert.equal(manager.requestSceneWipe('first-meet-to-hub', () => calls.push('hub')), 'first-meet-to-hub');
-    const delayedCallback = manager.covered;
-    if (!watchdog) delayedCallback();
-    assert.equal(manager.endSceneWipe(), 'ended');
-    delayedCallback(); manager.endSceneWipe();
-    assert.deepEqual(calls, ['hub'], 'native and watchdog paths must not replay the handoff');
-    assert.equal(errors.length, watchdog ? 1 : 0);
-    manager.requestSceneWipe('other-scene', () => calls.push('other'));
-    manager.endSceneWipe();
-    assert.deepEqual(calls, ['hub'], 'unrelated transition cancellation retains native behavior');
+test('all major colors contrast with every rendered terrain elevation, water, and river shade', t => {
+  const { ctx } = fixture();
+  const start = source.indexOf('const TERRAIN_RGB =');
+  ctx.ensureElevation = () => {};
+  ctx.landCodeUnderRiver = () => 5;
+  vm.runInContext(source.slice(start, source.indexOf('];', start) + 2)
+    + '\n' + source.match(/const ELEV_LEVELS = \d+;/)[0]
+    + '\nthis.levels = ELEV_LEVELS; this.baseTerrain = TERRAIN_RGB;\n' + slice('terrainRgbArr'), ctx);
+  ctx.terrain = [];
+  ctx.elevLevel = [];
+  for (let terrain = 0; terrain < ctx.baseTerrain.length; terrain++) {
+    for (let elevation = 0; elevation < ctx.levels; elevation++) {
+      ctx.terrain.push(terrain); ctx.elevLevel.push(elevation);
+    }
   }
-  const manager = {}, ctx = vm.createContext({ LeaderModelManager: manager });
+  const backgrounds = [...ctx.baseTerrain, ...ctx.terrain.map((_, index) => ctx.terrainRgbArr(index))].map(lab);
+  let primaryMinimum = Infinity, secondaryMinimum = Infinity;
+  for (let owner = 0; owner < 63; owner++) {
+    const colors = ctx.ownerColors(owner);
+    assert.ok(lab(Array.from(colors.primary))[0] >= 45, 'country colors must not disappear into near-black');
+    for (const background of backgrounds) {
+      primaryMinimum = Math.min(primaryMinimum, distance(lab(colors.primary), background));
+      secondaryMinimum = Math.min(secondaryMinimum, distance(lab(colors.secondary), background));
+    }
+  }
+  assert.ok(primaryMinimum >= 22, `primary/terrain CIE76 separation ${primaryMinimum}`);
+  assert.ok(secondaryMinimum >= 12, `secondary/terrain CIE76 separation ${secondaryMinimum}`);
+  t.diagnostic(`terrain/water minimum CIE76 primary ${primaryMinimum.toFixed(2)}, secondary ${secondaryMinimum.toFixed(2)}`);
+});
+
+test('finished introductions enter the normal diplomacy hub without waiting on another scene wipe', () => {
+  const calls = [];
+  const manager = {
+    requestSceneWipe(source, onCovered) { calls.push(source); this.covered = onCovered; return source; },
+  };
+  const ctx = vm.createContext({ LeaderModelManager: manager });
   vm.runInContext(slice('installDiplomacySceneHandoff'), ctx);
   ctx.installDiplomacySceneHandoff();
-  assert.deepEqual(manager, {}, 'the base-game manager without scene wipes is untouched');
+  const callback = function () { assert.equal(this, manager); calls.push('hub'); return 'entered'; };
+  assert.equal(manager.requestSceneWipe('first-meet-to-hub', callback), 'entered');
+  assert.deepEqual(calls, ['hub'], 'the first-meet callback runs immediately and only once');
+  assert.equal(manager.requestSceneWipe('other-scene', callback), 'other-scene');
+  assert.deepEqual(calls, ['hub', 'other-scene']);
+  assert.equal(manager.covered, callback, 'other cinematic wipes keep their native callback');
+  assert.equal(manager.requestSceneWipe('first-meet-to-hub', null), 'first-meet-to-hub');
+  const baseManager = {}, baseContext = vm.createContext({ LeaderModelManager: baseManager });
+  vm.runInContext(slice('installDiplomacySceneHandoff'), baseContext);
+  baseContext.installDiplomacySceneHandoff();
+  assert.deepEqual(baseManager, {}, 'the base-game manager without scene wipes is untouched');
+});
+test('the introduction watchdog adds no native update/RAF chains while animation frames are healthy', () => {
+  let time = 0, updates = 0;
+  const timers = [], manager = {
+    stepSceneWipe() {}, showLeadersFirstMeet() { this.pendingSequenceStart = () => {}; },
+    onUpdate() { updates++; if (time >= 800) this.pendingSequenceStart = null; },
+  };
+  const ctx = vm.createContext({ LeaderModelManager: manager, performance: { now: () => time },
+    setTimeout: callback => timers.push(callback), err: error => assert.fail(error) });
+  vm.runInContext(slice('installDiplomacyTransitionPump'), ctx); ctx.installDiplomacyTransitionPump();
+  manager.showLeadersFirstMeet();
+  for (time = 10; time <= 600; time += 10) {
+    manager.onUpdate(time);
+    if (time % 100 === 0) timers.shift()();
+  }
+  assert.equal(updates, 60, 'healthy frames must not receive extra timer-driven native updates');
+  manager.onUpdate(600); manager.onUpdate(590);
+  assert.equal(updates, 60, 'duplicate and delayed callbacks must not restart a frame chain');
+  time = 700; timers.shift()();
+  assert.equal(updates, 61, 'a stalled frame stream still receives fallback progress');
+  time = 800; timers.shift()();
+  assert.equal(manager.pendingSequenceStart, null);
+  assert.equal(timers.length, 0);
 });
 test('Classic diplomacy transitions advance without animation frames and coalesce duplicate frame updates', () => {
   const timers = [], errors = [], calls = [];

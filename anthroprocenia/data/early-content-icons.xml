@@ -7,6 +7,8 @@
     <Row ID="BUILDING_ANTHRO_BARTER_POST" Path="fs://game/anthroprocenia/art/official-icons/official_building_market.png" />
     <Row ID="BUILDING_ANTHRO_STORY_CIRCLE" Path="fs://game/anthroprocenia/art/official-icons/official_building_monument.png" />
     <Row ID="UNIT_ANTHRO_LATCHED_REED_OARBOAT" Path="fs://game/anthroprocenia/art/official-icons/official_unit_galley.png" />
+    <Row ID="UNIT_ANTHRO_WAR_CANOES" Path="fs://game/anthroprocenia/art/units/unit_anthro_war_canoes.png" />
+    <Row ID="UNIT_ANTHRO_WAR_CANOES" Context="FONTICON" Path="fs://game/anthroprocenia/art/units/unit_anthro_war_canoes.png" />
     <Row ID="UNIT_ANTHRO_CLUBMAN" Path="fs://game/anthroprocenia/art/official-icons/official_unit_warrior.png" />
     <Row ID="UNIT_ANTHRO_STONE_THROWER" Path="fs://game/anthroprocenia/art/official-icons/official_unit_slinger.png" />
     <Row ID="UNIT_ANTHRO_RAIDER" Path="fs://game/anthroprocenia/art/official-icons/official_unit_spearman.png" />

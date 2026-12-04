@@ -459,6 +459,18 @@ Map View colors:
     screen-space SVG and a three-pixel readability floor, not enlarged physical
     collision footprints. Keep their camera signature current; stale projected
     artwork must not remain at the old screen position during pan/zoom.
+    Retained SVG bounds describe the screen viewport, not transformed world
+    bounds. Project tile indicators with mapToScreen and pick tiles with
+    screenToMap; never infer either transform from background DOM bounds.
+    Preserve the deliberate isolation between Map View and the native camera.
+    Dotted hover outlines use six mapToScreen-projected vertices in a screen
+    SVG with constant-width strokes, never the retained background's CSS size.
+    Consume map clicks and call the native world-input plot handler with the
+    translated tile. Do not redispatch screen coordinates to the hidden world.
+    Deduplicate paired DOM/engine notifications and retain modal/drag guards.
+    Camera gestures must stop at native/mod UI and clear on released buttons,
+    blur, window exit and pointer cancellation. Clear drag state before any
+    selection-box completion path returns.
     Dated timeline cards use expandTimelineEvent for hover/focus expansion,
     shared by world, civilization, and family views. Keep manual collapse
     effective until the pointer leaves, and never seek a turn on hover.
@@ -637,6 +649,11 @@ Run commands from the repository root in PowerShell.
 13. BACK UP AND INSTALL FOR A LOCAL GAME TEST
 ---------------------------------------------
 1) Close Civilization VII.
+   Before any native new-game or save-load testing, copy the existing Saves
+   directory to a dated backup OUTSIDE the game's Saves directory and verify
+   the copied files. A new game can rotate auto\prev; never rely on that
+   folder to preserve an important autosave. Do not start testing if a
+   required save cannot first be protected.
 2) The usual local destination is:
 
    %LOCALAPPDATA%\Firaxis Games\Sid Meier's Civilization VII\Mods\anthroprocenia
@@ -883,6 +900,13 @@ B. Change the default number of countries
 
 19. WORKED EXAMPLES: CIV ARTWORK AND EARTH WATER NAMES
 -------------------------------------------------------
+New civilization kits must match the existing detailed engraved symbols and
+painted historical scenes. Flat procedural geometry is not finished artwork.
+Reuse import-requested-civilization-art.py mask extraction, normalization and
+rank-badge conventions; build-gaelic-dene-art.py imports the three newer kits.
+Keep symbol RGB white with transparent backgrounds, inspect at native icon
+sizes, and give every PNG a globally unique basename.
+
 A. Replace one alternative icon without changing selection
 
 1) Find the civilization in CIV_MOTIFS. Use the engine's civilization type,
@@ -1234,6 +1258,79 @@ at the dense/zoomed-in case that originally failed. Do not remove safety caps.
    - Whether native in-game behavior was tested and what remains uncertain.
 6) Do not use "fixed the crash" when only JavaScript/mock tests passed. Describe
    the verified defect and ask for the matching native reproduction check.
+
+25. QUICKLY EDIT UNIT AND CONSTRUCTIBLE STATS, TRAITS, AND REQUIREMENTS
+----------------------------------------------------------------------
+First find the stable type ID, not the translated display name. Search the
+source data and the installed game's age-specific data for that exact ID.
+Do not edit installed game files. Put overrides in the mod's data directory
+and register them with UpdateDatabase after the data they override.
+
+Units:
+- Units controls BaseMoves, BaseSightRange, Maintenance, Domain, TraitType,
+  CanTrain and CanPurchase. Unit_Stats controls Combat, RangedCombat,
+  Bombard and Range. Unit_Costs stores Cost for each YieldType.
+- Unit_Abilities links units to UnitAbilities; that table's traits and
+  modifiers implement special rules. TypeTags supplies unit-class tags.
+- UnitUpgrades connects an existing unit to its UpgradeUnit. Keep retired
+  type definitions for save compatibility; disable training/purchasing
+  rather than deleting IDs that an existing save may still reference.
+
+For example, an age-local SQL override for a native Slinger:
+  UPDATE Units SET BaseMoves=3 WHERE UnitType='UNIT_SLINGER';
+  UPDATE Unit_Stats SET RangedCombat=18 WHERE UnitType='UNIT_SLINGER';
+  UPDATE Unit_Costs SET Cost=35
+  WHERE UnitType='UNIT_SLINGER' AND YieldType='YIELD_PRODUCTION';
+Do not apply these illustrative values unless that balance change is wanted.
+
+Constructibles:
+- Constructibles holds Cost, Population, Age and RequiresUnlock.
+  Buildings holds Town, PurchaseYield and TraitType.
+- Constructible_YieldChanges adds flat yields; Constructible_ValidDistricts
+  controls placement. ConstructibleModifiers attaches gameplay modifiers.
+- For example, change a starter building's existing food-yield row:
+    UPDATE Constructible_YieldChanges SET YieldChange=2
+    WHERE ConstructibleType='BUILDING_ANTHRO_PASTURAL_ENCLOSURE'
+      AND YieldType='YIELD_FOOD';
+  UPDATE does not create missing rows. Use an explicit INSERT only when a
+  genuinely new yield or relationship is intended.
+
+Requirements and ownership:
+- ProgressionTreeNodeUnlocks links a stable node ID to TargetType,
+  TargetKind and UnlockDepth. Move the relevant row when changing a
+  technology/civic prerequisite; do not rename the item or its stable ID.
+- A constructible with RequiresUnlock=true needs a valid unlock path.
+  TraitType restricts an item to civilizations carrying that trait.
+  Preserve unique-civilization restrictions when moving research unlocks.
+- Requirements, RequirementSets and RequirementSetRequirements express
+  conditional modifiers. Reuse an installed native example with the same
+  effect and collection: a player collection is not a city collection.
+- PrereqConstructible on Projects and Unit_RequiredConstructibles provide
+  additional construction prerequisites. Read the actual table schema and
+  native examples before adding columns or requirement arguments.
+
+Generated civilization kits live in tools/civilization-kits*.json; regenerate
+them with tools/build-civilizations.py. Generated research applications live
+in tools/progression-content.py and tools/build-progression.py. Do not edit
+generated SQL as the only copy of a change.
+
+Civilization succession paths live in tools/civilization-predecessors.json.
+tools/build-civilizations.py also regenerates matching gameplay and setup
+rules through tools/build-civilization-transitions.py. Every available
+Antiquity/Exploration civilization needs a next-Age choice; every later-Age
+target needs a predecessor from the immediately preceding Age. The generator
+rejects gaps and Age-skipping edges. Leader recommendations are not unlocks.
+Use tests/civilization-transitions-native.py to check both database scopes,
+all installed DLC, removal of alternate requirements, and repeated loading.
+Native transition, direct-later-start and cached old-save unlock checks are
+still required before claiming complete gameplay acceptance.
+
+Validate against the real age/DLC schemas, not just a mocked SQL table.
+Run focused native-data tests, install the source explicitly, restart the
+game, and check construction availability, tooltips, costs and save/reload.
+The final research-cost pass runs after progression/calendar generation and
+multiplies technology/civic costs and additive repeat increments by ten;
+account for that final pass when inspecting base costs.
 
 QUICK CHECKLIST
 ---------------

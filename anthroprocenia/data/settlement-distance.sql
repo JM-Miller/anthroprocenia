@@ -1,1 +1,1 @@
-INSERT OR REPLACE INTO GlobalParameters (Name, Value) VALUES ('CITY_MIN_RANGE', '2');
+INSERT OR REPLACE INTO GlobalParameters (Name, Value) VALUES ('CITY_MIN_RANGE', '0');

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+  <LocalizedText>
+    <Row Tag="LOC_ANTHRO_EARTHLIKE_NAME" Language="en_US"><Text>Randomized</Text></Row>
+    <Row Tag="LOC_ANTHRO_EARTHLIKE_HELP" Language="en_US"><Text>A randomized Voronoi world with two major landmass groups: two New World and five Old World subgroups. Conical peninsulas, narrow straits and isthmuses, coast-following island chains and scattered oceanic chains shape its geography. Inland seas remain shallow and open to the ocean. Defaults to Colossal (128 x 128); other map sizes and normal setup options remain available. Uses randomized geographic names, not real-world true start locations.</Text></Row>
+  </LocalizedText>
+</Database>

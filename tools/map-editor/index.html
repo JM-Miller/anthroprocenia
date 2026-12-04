@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Colossal Earth · Map Atelier</title>
+  <link rel="stylesheet" href="editor.css">
+  <script type="module" src="editor.mjs"></script>
+</head>
+<body class="editor-root">
+  <header>
+    <div class="brand"><span class="crest" aria-hidden="true">✦</span><div><h1>Colossal Earth</h1><p>Anthroprocenia · Map Atelier</p></div></div>
+    <fieldset id="file-actions" disabled aria-label="Project actions">
+      <button id="reload" data-icon="history">Reload server</button>
+      <button id="open" data-icon="regions">Open JSON</button>
+      <button id="export" data-icon="territory">Export JSON</button>
+      <button id="save" data-icon="pin">Save Changes</button>
+    </fieldset>
+    <input id="file" type="file" accept=".json,application/json" hidden aria-label="Open map project JSON">
+  </header>
+  <div id="status" role="status" aria-live="polite">Loading project and catalogs…</div>
+  <main>
+    <aside class="panel tools" aria-label="Map tools">
+      <h2 class="anthro-panel-heading">Cartographer’s tools</h2>
+      <fieldset id="tools" disabled>
+        <label>Project name<input id="project-name" maxlength="160" autocomplete="off"></label>
+        <label>Tool<select id="tool">
+          <option value="terrain">Terrain</option><option value="biome">Biome</option>
+          <option value="feature">Feature</option><option value="resource">Resource</option>
+          <option value="effects">Plot effect</option><option value="continent">Continent</option>
+          <option value="elevation">Elevation</option><option value="river">River</option>
+          <option value="wonder">Natural wonder</option><option value="start">Civilization start</option>
+          <optgroup label="Geographic names">
+            <option value="regionName">Region name</option><option value="subregionName">Subregion name</option>
+            <option value="islandName">Island name</option><option value="archipelagoName">Archipelago name</option>
+            <option value="oceanName">Ocean name</option><option value="seaName">Sea name</option>
+            <option value="gulfName">Gulf name</option><option value="lakeName">Lake name</option>
+            <option value="riverName">River name</option><option value="mountainName">Mountain range name</option>
+          </optgroup>
+          <option value="inspect">Inspect (I)</option><option value="pan">Pan (P)</option>
+        </select></label>
+        <div class="mode-group" role="group" aria-label="Brush operation">
+          <button data-mode="paint" aria-pressed="true" data-icon="pin">Paint</button>
+          <button data-mode="erase" aria-pressed="false" data-icon="clear">Erase</button>
+          <button data-mode="restore" aria-pressed="false" data-icon="history">Restore</button>
+        </div>
+        <p id="tool-help" class="hint"></p>
+        <label id="place-name-label" hidden>Existing or custom name<input id="place-name" maxlength="120" autocomplete="off" placeholder="Type a name, then paint tiles"></label>
+        <label id="radius-label">Brush radius <output id="radius-value">0</output><input id="radius" type="range" min="0" max="8" value="0"></label>
+        <div id="palette-area">
+          <label>Search palette<input id="search" type="search" placeholder="Search names…" autocomplete="off"></label>
+          <label>Selected value<select id="palette" size="8" aria-label="Palette values"></select></label>
+          <p id="palette-count" class="hint"></p>
+        </div>
+        <label id="elevation-label" hidden>Elevation<input id="elevation" type="number" step="any" value="0"></label>
+        <div id="direction-options" hidden>
+          <label>Direction<select id="direction"></select></label>
+          <label id="navigable-label" class="check"><input id="navigable" type="checkbox"> Navigable river</label>
+        </div>
+        <label id="alternate-label" class="check" hidden><input id="alternate" type="checkbox"> Alternate start</label>
+        <div class="history-actions">
+          <button id="undo" data-icon="previous" title="Undo (Ctrl+Z)">Undo</button>
+          <button id="redo" data-icon="next" title="Redo (Ctrl+Shift+Z or Ctrl+Y)">Redo</button>
+        </div>
+      </fieldset>
+      <details class="instructions"><summary>Controls &amp; authorship</summary>
+        <p>Left drag paints one undoable stroke. Right or middle drag pans; right click inspects. Wheel zooms at cursor. P: pan; I: inspect; B: terrain brush; E: erase; F: fit; [ / ]: brush radius. Arrow keys move the selected hex, Enter paints it; +/- zoom.</p>
+        <p>Game Y=0 is south; north is up. East/west neighbors wrap cylindrically. Brushes do not wrap north/south.</p>
+        <p>Paint and Erase create explicit overrides. Erase clears optional values; terrain/biome use their loaded values. Restore returns a field and its authorship to the initial loaded state, not necessarily native defaults. Existing authored fields are preserved.</p>
+      </details>
+    </aside>
+    <section class="map-area" aria-label="Map viewport">
+      <fieldset id="view-controls" disabled aria-label="View controls">
+        <button id="fit" data-icon="fit" title="Fit map (F)">Fit</button>
+        <button id="zoom-out" data-icon="zoomOut" aria-label="Zoom out">−</button>
+        <output id="zoom-level">100%</output>
+        <button id="zoom-in" data-icon="zoomIn" aria-label="Zoom in">+</button>
+        <span id="map-size"></span>
+      </fieldset>
+      <div id="canvas-wrap">
+        <canvas id="map" tabindex="0" role="application" aria-label="Hex map editor. Arrow keys select a tile, Enter applies brush. Right or middle drag pans; wheel zooms."></canvas>
+        <div id="compass" aria-hidden="true">N<br>◆<br>S</div>
+        <div id="coordinate" aria-live="off">No tile selected</div>
+      </div>
+      <p class="preview-note">Schematic preview · Randomly generated features/resources are previews, not seed-exact. Unedited cells remain native generated. Cliffs are derived from elevation.</p>
+    </section>
+    <aside class="panel inspector" aria-label="Layers and tile inspector">
+      <h2 class="anthro-panel-heading">Chart layers</h2>
+      <fieldset id="layers" disabled>
+        <label class="check"><input type="checkbox" data-layer="features" checked> Features</label>
+        <label class="check"><input type="checkbox" data-layer="resources" checked> Resources</label>
+        <label class="check"><input type="checkbox" data-layer="rivers" checked> Rivers</label>
+        <label class="check"><input type="checkbox" data-layer="wonders" checked> Wonders</label>
+        <label class="check"><input type="checkbox" data-layer="starts" checked> Starts</label>
+        <label class="check"><input type="checkbox" data-layer="effects" checked> Effects</label>
+        <label class="check"><input type="checkbox" data-layer="continents"> Continents</label>
+        <label class="check"><input type="checkbox" data-layer="geography" checked> Place names</label>
+        <label class="check"><input type="checkbox" data-layer="grid" checked> Hex grid</label>
+        <label id="geography-layer-label">Geographic overlay<select id="geography-layer"></select></label>
+      </fieldset>
+      <p id="geography-key" class="hint"></p>
+      <h2 class="anthro-panel-heading">Tile inspector</h2>
+      <p id="selection" class="hint">Select a hex to inspect.</p>
+      <fieldset id="inspector-fields" disabled></fieldset>
+      <div id="tile-objects"></div>
+      <p class="hint"><span class="authored-key">● Authored</span> · ○ Automatic / native<br>Dashed outline: tile has explicit overrides.</p>
+    </aside>
+  </main>
+  <noscript>This editor requires JavaScript and the local map-editor server.</noscript>
+</body>
+</html>

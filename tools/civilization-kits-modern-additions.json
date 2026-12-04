@@ -1,4 +1,44 @@
 {
+  "IRELAND_MODERN": {
+    "ability": [["worker", "SCIENCE", 1], ["connected", "GOLD", 2]],
+    "buildings": [[["worker", "SCIENCE", 2], ["yield", "CULTURE", 2]], [["growth", 15], ["connected", "GOLD", 2]]],
+    "quarter": [["worker", "CULTURE", 2], ["connected", "HAPPINESS", 2]],
+    "military": [["combat", 5, "defend"], ["heal", 10]],
+    "scout": [["sight", 2], ["move", 1]],
+    "improvement": ["Cooperative Smallholding", "FARM", "FOOD", 3, ["connected", "GOLD", 1]],
+    "civics": [
+      ["Public Learning", [], [["worker", "SCIENCE", 1]]],
+      ["Reading Societies", [1], [["worker", "CULTURE", 2]]],
+      ["Rural Cooperation", [1], [["plot", "FOOD", 1, "farm"]]],
+      ["Cultural Revival", [2], [["connected", "CULTURE", 2]]],
+      ["Cooperative Enterprise", [3], [["resource", 2], ["connected", "GOLD", 2]]],
+      ["Independent Institutions", [4, 5], [["settlements", 1], ["worker", "SCIENCE", 2]]]
+    ],
+    "traditions": [
+      ["Reading Rooms", 2, [["worker", "SCIENCE", 2]]],
+      ["Shared Enterprise", 3, [["growth", 10], ["yield", "GOLD", 2]]],
+      ["Living Language", 4, [["connected", "CULTURE", 2]]],
+      ["Local Societies", 5, [["connected", "HAPPINESS", 2]]]
+    ],
+    "history": "Nineteenth-century Ireland experienced profound changes under British rule, including the Great Famine, mass emigration, land agitation, and expanding educational and associational life. Mechanics institutes and reading societies promoted practical learning, though access was unequal. Agricultural cooperatives and creameries developed from the late nineteenth century, linking dairy production to shared commercial institutions. Cultural revival movements encouraged Irish language, literature, and sport without representing all island communities in one way. The struggle over Home Rule and independence led through conflict to partition and the formation of the Irish Free State in 1922. Modern Ireland combines these changing institutions rather than treating an independent national state as present throughout the era. Its economic bonuses are gameplay incentives, not a denial of hardship or a claim that cooperation erased conflict.",
+    "elementHistory": {
+      "building1": "Mechanics institutes offered practical instruction and lectures. Their local histories and memberships varied; they were not simply modern research universities.",
+      "building2": "Cooperative creameries linked farmers to shared processing and marketing from the late nineteenth century.",
+      "quarter": "Civic Square is a gameplay grouping of educational and commercial institutions, not a uniform historical Irish administrative district.",
+      "improvement": "Cooperative Smallholding abstracts family farming and cooperative exchange without claiming all farms joined identical institutions.",
+      "military": "The Irish Volunteers were founded in 1913. Earlier tiers use a descriptive approximation, not a claim that this organization existed in the eighteenth century.",
+      "scout": "Coastal Surveyor represents mapping, observation, and local navigation. The functional label is not a named Irish military corps."
+    },
+    "civicHistory": [
+      "Public lectures and practical learning complemented changing formal education.",
+      "Reading societies and print culture supported debate and learning with uneven access.",
+      "Cooperative institutions sought to improve rural production and marketing.",
+      "Language and cultural revival involved many associations and competing political visions.",
+      "Shared processing and marketing connected small producers with larger markets.",
+      "Independent institutions emerged through conflict and partition, not a peaceful or universally agreed transition."
+    ],
+    "sources": ["https://www.museum.ie/", "https://www.nli.ie/"]
+  },
   "ASHANTI": {
     "ability": [["connected", "GOLD", 2], ["plot", "CULTURE", 1, "vegetated"], ["resource", 1]],
     "buildings": [
@@ -729,5 +769,69 @@
       "The republic established in 1889 changed the regime without creating universal democracy. Regional oligarchies, military influence, and contested citizenship shaped its early decades."
     ],
     "sources": ["https://whc.unesco.org/en/list/1548/", "https://www.britannica.com/place/Brazil/The-collapse-of-the-empire", "https://www.britannica.com/place/Brazil/The-coffee-presidents", "https://www.britannica.com/place/Santos", "https://museuimperial.museus.gov.br/", "https://museunacional.ufrj.br/guiaMN/Guia/paginas/1/amaisantiga.htm", "https://bdex.eb.mil.br/jspui/handle/123456789/14975", "https://www.turismosantos.com.br/pt-br/content/museu-do-cafe", "https://www.infopedia.pt/dicionarios/lingua-portuguesa/naturalista", "https://www.infopedia.pt/dicionarios/lingua-portuguesa/horto"]
+  },
+  "GUATEMALA": {
+    "ability": [["connected", "GOLD", 1], ["worker", "CULTURE", 1]],
+    "buildings": [[["resource", 2], ["worker", "GOLD", 2]], [["worker", "SCIENCE", 2], ["yield", "HAPPINESS", 2]]],
+    "quarter": [["connected", "CULTURE", 2], ["worker", "SCIENCE", 1]],
+    "military": [["combat", 5, "defend"], ["heal", 5]],
+    "scout": [["sight", 2], ["ignore", "FOREST"], ["move", 1]],
+    "improvement": ["Coffee Terrace", "PLANTATION", "GOLD", 3, ["yield", "FOOD", 2]],
+    "civics": [
+      ["Highland Exchange", [], [["connected", "GOLD", 1]]],
+      ["Coffee and Commerce", [1], [["resource", 2]]],
+      ["Textile Knowledge", [1], [["worker", "CULTURE", 1]]],
+      ["Public Schooling", [2], [["worker", "SCIENCE", 1]]],
+      ["Municipal Networks", [3], [["connected", "HAPPINESS", 1]]],
+      ["Public Institutions", [4, 5], [["trade", 1], ["connected", "CULTURE", 1]]]
+    ],
+    "traditions": [
+      ["Market Networks", 2, [["connected", "GOLD", 2]]],
+      ["Skilled Weaving", 3, [["worker", "CULTURE", 2]]],
+      ["Shared Learning", 4, [["worker", "SCIENCE", 2]]],
+      ["Municipal Stewardship", 5, [["connected", "HAPPINESS", 2]]]
+    ],
+    "history": "Modern Guatemala emerged through independence, regional federation, and contested state building in Central America. Its history cannot be reduced either to an ancient Maya past or to the institutions of a Spanish-speaking national elite. Maya communities continued to sustain languages, knowledge, textile traditions, and political relationships through changing circumstances. Nineteenth-century export agriculture, especially coffee, connected estates and merchants to international markets while concentrating land and imposing unequal burdens on labor. Public schooling and other institutions expanded unevenly rather than automatically serve the entire population. Highland markets linked many kinds of agricultural and manufactured goods, not coffee alone. This kit combines commercial connections, specialist knowledge, and public institutions without portraying coercion or dispossession as uncomplicated progress. Original architecture and military icons evoke a broad period, not an exact uniform or plan shared across Guatemala.",
+    "elementHistory": {
+      "building1": "Coffee exchange groups commercial offices, storage, and transactions into one building. Its benefits do not erase the coercive labor and land relations associated with export agriculture.",
+      "building2": "Public schooling developed within unequal social and political conditions. The schoolhouse is a civic aspiration in gameplay, not evidence of universal access in the nineteenth century.",
+      "quarter": "Markets and public institutions shared urban spaces without forming one standardized historical precinct. The original courtyard artwork is illustrative.",
+      "improvement": "Coffee cultivation helped reshape parts of the highlands and their labor arrangements. The terrace is a gameplay improvement, not a claim that all Guatemalan farming followed that form.",
+      "military": "Highland Rifleman represents a generic state infantry role across changing native unit tiers. The original icon is period-inspired rather than an exact reconstruction of a particular regiment.",
+      "scout": "Surveying and route knowledge supported travel, administration, and commerce. The title does not imply that official surveys were neutral in disputes over land."
+    },
+    "civicHistory": ["Highland markets connected different communities and products.", "Coffee brought export revenue alongside unequal land and labor relations.", "Weaving preserved and developed skilled knowledge.", "Public schooling expanded unevenly.", "Municipal institutions negotiated local and national relationships.", "State building remained contested rather than follow a single inevitable path."]
+  },
+  "HAIDA": {
+    "ability": [["plot", "PRODUCTION", 1, "vegetated"], ["production", "SEA", 20]],
+    "buildings": [[["worker", "CULTURE", 2], ["yield", "HAPPINESS", 2]], [["worker", "PRODUCTION", 2], ["production", "SEA", 20]]],
+    "quarter": [["connected", "GOLD", 2], ["worker", "CULTURE", 1]],
+    "military": [["combat", 5, "defend"], ["heal", 5]],
+    "scout": [["sight", 2], ["ignore", "FOREST"], ["move", 1]],
+    "improvement": ["Coastal Smokehouse", "WOODCUTTER", "FOOD", 3, ["yield", "CULTURE", 2]],
+    "civics": [
+      ["Cedar Households", [], [["plot", "PRODUCTION", 1, "vegetated"]]],
+      ["Ocean Canoes", [1], [["production", "SEA", 20]]],
+      ["Carving Knowledge", [1], [["worker", "CULTURE", 1]]],
+      ["Coastal Exchange", [2], [["trade", 1], ["connected", "GOLD", 1]]],
+      ["Household Obligations", [3], [["connected", "HAPPINESS", 1]]],
+      ["Coastal Sovereignty", [4, 5], [["settlements", 1], ["connected", "CULTURE", 1]]]
+    ],
+    "traditions": [
+      ["Canoe Makers", 2, [["production", "SEA", 25]]],
+      ["Carving Knowledge", 3, [["worker", "CULTURE", 2]]],
+      ["Maritime Relationships", 4, [["connected", "GOLD", 2]]],
+      ["Household Responsibilities", 5, [["connected", "HAPPINESS", 2]]]
+    ],
+    "history": "Haida communities are closely associated with Haida Gwaii and longstanding maritime relationships along the Northwest Coast. Cedar supported sophisticated construction of houses, canoes, equipment, and works carrying social and historical significance. Large ocean-going canoes connected villages and wider networks of exchange, travel, and conflict. Houses and named communities had particular histories; they should not be treated as interchangeable examples of an anonymous coastal culture. Epidemics, colonial intervention, displacement, and changing economies deeply affected Haida life without ending cultural knowledge or sovereignty. Haida artists and communities continue to create, govern, and maintain relationships with land and sea. The Modern placement emphasizes this changing history rather than freeze the people before contact. Original game motifs are newly made illustrative compositions, not reproductions of an identified family's crest or an existing artist's work.",
+    "elementHistory": {
+      "building1": "Cedar plank houses embodied skilled construction and particular household relationships. The game building does not reproduce an identified house or assign one meaning to all carved doorways.",
+      "building2": "Making ocean-going canoes required technical knowledge and substantial work. The original shed icon depicts that craft; the native factory model remains an engine approximation.",
+      "quarter": "A waterfront groups houses and canoe work into a gameplay district. It is not a standardized historical Haida administrative unit.",
+      "improvement": "Processing and preserving coastal foods supported households and gatherings. The smokehouse is an illustrative improvement, not a universal architectural reconstruction.",
+      "military": "Coastal Defender is a broad gameplay role using native infantry tiers. Its original trade-musket illustration does not represent every Haida fighting practice or century.",
+      "scout": "Coastal navigation joined practical skill with knowledge of routes and conditions. The navigator is descriptive rather than an asserted formal historical rank."
+    },
+    "civicHistory": ["Cedar construction depended on detailed material knowledge.", "Ocean-going canoes connected communities over substantial distances.", "Carving traditions developed through skilled practice and specific social relationships.", "Maritime exchange linked goods, people, and obligations.", "Households sustained responsibilities as well as privileges.", "Haida sovereignty and cultural life continue rather than belong only to the past."]
   }
 }

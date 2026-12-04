@@ -1,6 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Database>
   <IconDefinitions>
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ALGONQUIN_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_1_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ALGONQUIN_1_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_1_2_1" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ALGONQUIN_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_2_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_2_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ALGONQUIN_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_2_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_2_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ALGONQUIN_3_1" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_3_1_1" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_3_1_2" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ALGONQUIN_3_2" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_3_2_1" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_3_2_2" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ALGONQUIN_4_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_4_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ALGONQUIN_4_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_4_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ALGONQUIN_5_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_5_1_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ALGONQUIN_5_2" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_5_2_1" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ALGONQUIN_6_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_6_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_6_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ALGONQUIN_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ALGONQUIN_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ATHABASKANS_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_1_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ATHABASKANS_1_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_1_2_1" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ATHABASKANS_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_2_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_2_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ATHABASKANS_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_2_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_2_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ATHABASKANS_3_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_3_1_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_3_1_2" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ATHABASKANS_3_2" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_3_2_1" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_3_2_2" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ATHABASKANS_4_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_4_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ATHABASKANS_4_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_4_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ATHABASKANS_5_1" Path="fs://game/anthroprocenia/art/progression/coin-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_5_1_1" Path="fs://game/anthroprocenia/art/progression/coin-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ATHABASKANS_5_2" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_5_2_1" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ATHABASKANS_6_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_6_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_6_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_ATHABASKANS_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_ATHABASKANS_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_BRITONS_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_BRITONS_1_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_BRITONS_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
@@ -61,6 +121,36 @@
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_CARALANS_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CARALANS_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CARALANS_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GAELS_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_1_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GAELS_1_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_1_2_1" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GAELS_2_1" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_2_1_1" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_2_1_2" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GAELS_2_2" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_2_2_1" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_2_2_2" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GAELS_3_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_3_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_3_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GAELS_3_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_3_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_3_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GAELS_4_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_4_1_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GAELS_4_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_4_2_1" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GAELS_5_1" Path="fs://game/anthroprocenia/art/progression/coin-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_5_1_1" Path="fs://game/anthroprocenia/art/progression/coin-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GAELS_5_2" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_5_2_1" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GAELS_6_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_6_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_6_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GAELS_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GAELS_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_IBERIA_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IBERIA_1_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_IBERIA_1_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
@@ -91,6 +181,36 @@
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_IBERIA_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IBERIA_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IBERIA_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INNU_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_1_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INNU_1_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_1_2_1" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INNU_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_2_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_2_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INNU_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_2_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_2_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INNU_3_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_3_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_3_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INNU_3_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_3_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_3_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INNU_4_1" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_4_1_1" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INNU_4_2" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_4_2_1" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INNU_5_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_5_1_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INNU_5_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_5_2_1" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INNU_6_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_6_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_6_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INNU_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INNU_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_JAVANESE_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_JAVANESE_1_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_JAVANESE_1_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
@@ -121,6 +241,36 @@
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_JAVANESE_6_2" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_JAVANESE_6_2_1" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_JAVANESE_6_2_2" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_NAHUATL_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_1_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_NAHUATL_1_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_1_2_1" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_NAHUATL_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_2_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_2_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_NAHUATL_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_2_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_2_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_NAHUATL_3_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_3_1_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_3_1_2" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_NAHUATL_3_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_3_2_1" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_3_2_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_NAHUATL_4_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_4_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_NAHUATL_4_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_4_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_NAHUATL_5_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_5_1_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_NAHUATL_5_2" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_5_2_1" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_NAHUATL_6_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_6_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_6_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_NAHUATL_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NAHUATL_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_NORDIC_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_NORDIC_1_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_NORDIC_1_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
@@ -1039,6 +1189,36 @@
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_BYZANTIUM_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_BYZANTIUM_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_BYZANTIUM_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_CALEDONIA_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_1_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_CALEDONIA_1_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_1_2_1" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_CALEDONIA_2_1" Path="fs://game/anthroprocenia/art/progression/coin-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_2_1_1" Path="fs://game/anthroprocenia/art/progression/coin-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_2_1_2" Path="fs://game/anthroprocenia/art/progression/coin-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_CALEDONIA_2_2" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_2_2_1" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_2_2_2" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_CALEDONIA_3_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_3_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_3_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_CALEDONIA_3_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_3_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_3_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_CALEDONIA_4_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_4_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_CALEDONIA_4_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_4_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_CALEDONIA_5_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_5_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_CALEDONIA_5_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_5_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_CALEDONIA_6_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_6_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_6_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_CALEDONIA_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_CALEDONIA_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_FRANKS_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_FRANKS_1_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_FRANKS_1_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
@@ -1069,6 +1249,66 @@
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_FRANKS_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_FRANKS_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_FRANKS_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INUIT_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_1_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INUIT_1_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_1_2_1" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INUIT_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_2_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_2_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INUIT_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_2_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_2_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INUIT_3_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_3_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_3_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INUIT_3_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_3_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_3_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INUIT_4_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_4_1_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INUIT_4_2" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_4_2_1" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INUIT_5_1" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_5_1_1" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INUIT_5_2" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_5_2_1" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INUIT_6_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_6_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_6_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_INUIT_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INUIT_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_1_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_1_1_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_1_2" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_1_2_1" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_2_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_2_1_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_2_1_2" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_2_2" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_2_2_1" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_2_2_2" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_3_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_3_1_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_3_1_2" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_3_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_3_2_1" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_3_2_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_4_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_4_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_4_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_4_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_5_1" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_5_1_1" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_5_2" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_5_2_1" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_6_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_6_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_6_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_KHWARAZMIANS_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_KHWARAZMIANS_1_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_KHWARAZMIANS_1_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
@@ -1159,6 +1399,36 @@
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_LOMBARDS_6_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_LOMBARDS_6_2_1" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_LOMBARDS_6_2_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_MADAGASCAR_1_1" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_1_1_1" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_javanese.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_MADAGASCAR_1_2" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_1_2_1" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_javanese.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_MADAGASCAR_2_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_2_1_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_2_1_2" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_MADAGASCAR_2_2" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_2_2_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_2_2_2" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_MADAGASCAR_3_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_3_1_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_3_1_2" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_MADAGASCAR_3_2" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_3_2_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_3_2_2" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_MADAGASCAR_4_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_4_1_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_MADAGASCAR_4_2" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_4_2_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_MADAGASCAR_5_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_5_1_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_MADAGASCAR_5_2" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_5_2_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_MADAGASCAR_6_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_6_1_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_6_1_2" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_MADAGASCAR_6_2" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_6_2_1" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MADAGASCAR_6_2_2" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_javanese.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_MOHAWK_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_MOHAWK_1_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_MOHAWK_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
@@ -1249,6 +1519,36 @@
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_PAPAL_STATES_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PAPAL_STATES_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PAPAL_STATES_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_1_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_1_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_1_2_1" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_2_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_2_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_2_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_2_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_3_1" Path="fs://game/anthroprocenia/art/progression/coin-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_3_1_1" Path="fs://game/anthroprocenia/art/progression/coin-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_3_1_2" Path="fs://game/anthroprocenia/art/progression/coin-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_3_2" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_3_2_1" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_3_2_2" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_4_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_4_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_4_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_4_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_5_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_5_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_5_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_5_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_6_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_6_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_6_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_PURUPECHA_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_RUS_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_RUS_1_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_RUS_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
@@ -2151,6 +2451,66 @@
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_GRAN_COLOMBIA_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GRAN_COLOMBIA_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GRAN_COLOMBIA_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GUATEMALA_1_1" Path="fs://game/anthroprocenia/art/progression/coin-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_1_1_1" Path="fs://game/anthroprocenia/art/progression/coin-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GUATEMALA_1_2" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_1_2_1" Path="fs://game/anthroprocenia/art/progression/coin-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GUATEMALA_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_2_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_2_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GUATEMALA_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_2_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_2_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GUATEMALA_3_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_3_1_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_3_1_2" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GUATEMALA_3_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_3_2_1" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_3_2_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GUATEMALA_4_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_4_1_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GUATEMALA_4_2" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_4_2_1" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GUATEMALA_5_1" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_5_1_1" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GUATEMALA_5_2" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_5_2_1" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GUATEMALA_6_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_6_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_6_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_GUATEMALA_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_GUATEMALA_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_HAIDA_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_1_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_HAIDA_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_1_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_HAIDA_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_2_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_2_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_HAIDA_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_2_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_2_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_HAIDA_3_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_3_1_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_3_1_2" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_HAIDA_3_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_3_2_1" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_3_2_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_HAIDA_4_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_4_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_HAIDA_4_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_4_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_HAIDA_5_1" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_5_1_1" Path="fs://game/anthroprocenia/art/progression/council-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_HAIDA_5_2" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_5_2_1" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_HAIDA_6_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_6_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_6_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_HAIDA_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAIDA_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_HAITI_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_HAITI_1_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_HAITI_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
@@ -2241,6 +2601,36 @@
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_INDONESIA_6_2" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INDONESIA_6_2_1" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_INDONESIA_6_2_2" Path="fs://game/anthroprocenia/art/progression/council-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_1_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_1_1_1" Path="fs://game/anthroprocenia/art/progression/book-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_1_2" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_1_2_1" Path="fs://game/anthroprocenia/art/progression/book-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_2_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_2_1_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_2_1_2" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_2_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_2_2_1" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_2_2_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_3_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_3_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_3_1_2" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_3_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_3_2_1" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_3_2_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_4_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_4_1_1" Path="fs://game/anthroprocenia/art/progression/sun-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_4_2" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_4_2_1" Path="fs://game/anthroprocenia/art/progression/sun-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_5_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_5_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_5_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_5_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_6_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_6_1_1" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_6_1_2" Path="fs://game/anthroprocenia/art/progression/wheel-1.png" />
+    <Row ID="NODE_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_6_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_6_2_1" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
+    <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_IRELAND_MODERN_6_2_2" Path="fs://game/anthroprocenia/art/progression/wheel-2.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_KAZAKH_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
     <Row ID="TRADITION_ANTHRO_EXP_ANTHRO_KAZAKH_1_1_1" Path="fs://game/anthroprocenia/art/progression/grain-1.png" />
     <Row ID="NODE_ANTHRO_EXP_ANTHRO_KAZAKH_1_2" Path="fs://game/anthroprocenia/art/progression/grain-2.png" />

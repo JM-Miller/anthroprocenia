@@ -215,6 +215,73 @@ test('all unit glyphs use native owner tints in both icon modes without changing
   }
 });
 
+test('crowded unit circles keep 500 distinct units clickable without redundant icons, healthy SVGs or repeated texture writes', () => {
+  const slots = [], units = Array.from({ length: 500 }, (_, row) => ({ kind: 'unit', owner: row % 4, row, health: 100 }));
+  const points = units.map((item, row) => ({ x: 30 + row % 25 * 25, y: 50 + Math.floor(row / 25) * 25, s: 20, item }));
+  let svgNodes = 0, glyphWrites = 0, geometryWrites = 0;
+  const node = () => {
+    const el = element();
+    el.style = new Proxy({}, { set(target, property, value) {
+      if (property === 'backgroundImage' || property === 'fxsBackgroundImageTint') glyphWrites++;
+      if (['left', 'top', 'width', 'height', 'border', 'opacity'].includes(property)) geometryWrites++;
+      target[property] = value; return true;
+    } });
+    return el;
+  };
+  const ctx = context(['placeIcons', 'flagsActive', 'iconSlot', 'syncUnitIconHealth', 'mapToScreen'], {
+    iconDom: { el: element() }, iconPoints: points.flatMap(point => Array(10).fill(point)), unitFlagPoints: points,
+    iconHits: [], flagHits: [], iconSlots: slots, MAX_ICON_SLOTS: 500,
+    document: { createElement: node, createElementNS: () => { svgNodes++; return node(); } },
+    columnShiftMarkersStale: false, fogMarkersStale: false, showUnits: true, mapVisible: true,
+    mapPxW: 1000, mapPxH: 1000, mapX: 0, mapY: 0, mapPanX: 0, mapPanY: 0,
+    hexW: 30, viewZoom: 1, viewAspectY: 1, window: { innerWidth: 1000, innerHeight: 1000 },
+    iconModeActive: () => true, townscapeReady: () => false,
+    playerBorderColor: () => '#fedcba', unitColor: owner => `color-${owner}`,
+    RESOURCE_COLOR: {}, dimCss: value => value, itemIconCss: () => 'url("unit.png")', err: assert.fail,
+  });
+  ctx.placeIcons();
+  assert.equal(slots.length, 500);
+  assert.equal(new Set(ctx.iconHits.map(hit => hit.item.row)).size, 500, 'duplicate health dots must not consume the icon budget');
+  assert.equal(svgNodes, 0, 'full-health units allocate no SVG health geometry');
+  assert.equal(glyphWrites, 1000);
+  glyphWrites = 0;
+  ctx.placeIcons();
+  assert.equal(glyphWrites, 0, 'unchanged native textures and tints are never reassigned');
+  units[5].health = 30; ctx.placeIcons();
+  assert.equal(svgNodes, 3, 'only the damaged unit needs a ring');
+  assert.match(slots[5].healthSvg.attrs['aria-label'], /30%/);
+  units[5].health = 100; ctx.placeIcons();
+  assert.equal(slots[5].healthSvg.style.display, 'none');
+  ctx.iconModeActive = () => false; ctx.placeIcons();
+  assert.equal(ctx.flagHits.length, 500, 'floating flags keep the same hit targets');
+  assert.equal(svgNodes, 3);
+  assert.equal(glyphWrites, 0);
+  const oldX = ctx.flagHits[0].x, oldY = ctx.flagHits[0].y;
+  geometryWrites = 0;
+  ctx.mapPanX = 1; ctx.mapPanY = 2; ctx.placeIcons();
+  assert.equal(geometryWrites, 0, 'panning never rewrites individual circle geometry');
+  assert.equal(glyphWrites, 0);
+  assert.equal(ctx.iconDom.content.style.transform, 'translate(1px,2px)');
+  assert.equal(ctx.flagHits[0].x, oldX + 1);
+  assert.equal(ctx.flagHits[0].y, oldY + 2, 'screen-space hit targets follow the shared transform');
+  ctx.mapPanX = 5000; ctx.mapPanY = 5000; ctx.placeIcons();
+  assert.equal(ctx.flagHits.length, 0, 'offscreen flags lose their hit targets');
+  assert.ok(slots.every(slot => !slot.shown));
+  ctx.mapPanX = 0; ctx.mapPanY = 0; ctx.placeIcons();
+  assert.equal(ctx.flagHits.length, 500, 'returning to the viewport restores all units');
+  ctx.iconModeActive = () => true; ctx.placeIcons();
+  geometryWrites = 0;
+  ctx.mapPanX = 1; ctx.mapPanY = 2; ctx.placeIcons();
+  assert.equal(ctx.iconHits.length, 500);
+  assert.equal(geometryWrites, 0, 'icon-mode circles also share the pan transform');
+  ctx.viewZoom = 2; ctx.viewAspectY = 0.75; ctx.placeIcons();
+  assert.ok(ctx.iconHits.length > 0);
+  const hit = ctx.iconHits[0], projected = ctx.mapToScreen(hit.x, hit.y), radius = hit.r * ctx.viewZoom;
+  assert.equal(parseFloat(slots[0].el.style.left) + radius + ctx.mapPanX, projected.x);
+  assert.equal(parseFloat(slots[0].el.style.top) + radius + ctx.mapPanY, projected.y,
+    'zoom and aspect changes preserve alignment between the glyph and its map-space hit target');
+});
+
 test('all three panels start expanded and minimize/restore with window icons without discarding contents', () => {
   const body = element(), head = element();
   let now = 1000, clears = 0;
@@ -289,6 +356,16 @@ test('map scale preserves Giant Earth world area across native, Ludicrous and ex
   }
   ctx.manifest = { w: 0, h: 80 };
   assert.throws(() => ctx.mapScaleMetrics(70, 180), /valid map dimensions/);
+});
+
+test('equal-area Earth distance scale follows latitude instead of claiming uniform map distances', () => {
+  const ctx = context(['mapScaleMetrics'], { EARTH_RADIUS_KM: 6371.0088 });
+  ctx.manifest = { w: 128, h: 128, earthProjection: 'lambert-cylindrical-equal-area' };
+  const equator = ctx.mapScaleMetrics(70, 180, 63.5), north = ctx.mapScaleMetrics(70, 180, 119.5);
+  assert.ok(Math.abs(equator.tileMiles - 24901.46 / 128) < 0.3);
+  assert.ok(north.tileMiles < equator.tileMiles * 0.5);
+  assert.ok(Math.abs(north.pixels / 70 * north.tileMiles - north.miles) < 1e-8);
+  assert.throws(() => ctx.mapScaleMetrics(70, 180, NaN), /finite latitude row/);
 });
 
 test('scale placement stays within the viewport, clears expanded and minimized panels, and hides if no space exists', () => {
@@ -742,12 +819,19 @@ test('unit health rings reuse geometry, reflect damage and disappear when an ico
     assert.equal(draws, 1); assert.equal(cache.layout, null);
   });
   const slot = { el: element() };
+  ctx.syncUnitIconHealth(slot, { kind: 'unit', health: 100 });
+  assert.equal(created, 0, 'a healthy unit needs no ring');
   ctx.syncUnitIconHealth(slot, { kind: 'unit', health: 75 });
   assert.equal(created, 3); assert.match(slot.healthSvg.attrs['aria-label'], /75%/);
   ctx.syncUnitIconHealth(slot, { kind: 'unit', health: 20 });
   assert.equal(created, 3); assert.equal(slot.healthCircle.attrs.stroke, '#df5757');
   const [length] = slot.healthCircle.attrs['stroke-dasharray'].split(' ').map(Number);
   assert.ok(Math.abs(length / (2 * Math.PI * 46) - 0.2) < 1e-9);
+  ctx.syncUnitIconHealth(slot, { kind: 'unit', health: 100 });
+  assert.equal(slot.healthSvg.style.display, 'none');
+  ctx.syncUnitIconHealth(slot, { kind: 'unit', health: 20 });
+  assert.equal(slot.healthSvg.style.display, '', 'the cached damaged ring reappears after healing and renewed damage');
+  assert.equal(created, 3);
   ctx.syncUnitIconHealth(slot, { kind: 'building' });
   assert.equal(slot.healthSvg.style.display, 'none');
 });

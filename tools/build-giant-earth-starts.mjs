@@ -20,10 +20,12 @@ const distance = (a, b) => {
 const rows = [];
 for (const [, civ, xText, yText] of primarySql.matchAll(/\('GiantEarth', '(CIVILIZATION_ANTHRO_\w+)',\s*(\d+),\s*(\d+)\)/g)) {
   const primary = [Number(xText), Number(yText)], candidates = [];
+  const excluded = ['CIVILIZATION_ANTHRO_INNU', 'CIVILIZATION_ANTHRO_INUIT'].includes(civ)
+    ? /COAST|OCEAN|MOUNTAIN|SNOW/ : /COAST|OCEAN|MOUNTAIN|SNOW|TUNDRA/;
   for (let x = primary[0] - 4; x <= primary[0] + 4; x++) {
     for (let y = primary[1] - 4; y <= primary[1] + 4; y++) {
       const tile = terrain[x]?.[y], d = distance(primary, [x, y]);
-      if (d >= 2 && d <= 4 && tile && !/COAST|OCEAN|MOUNTAIN|SNOW|TUNDRA/.test(tile[0]) &&
+      if (d >= 2 && d <= 4 && tile && !excluded.test(tile[0]) &&
           tile[2] === terrain[primary[0]][primary[1]][2]) candidates.push([x, y]);
     }
   }

@@ -1,6 +1,6 @@
-"""Authored research applications; names describe practices rather than numbered filler."""
+"""Authored research precursors; names describe practices rather than numbered filler."""
 
-# Subject | application | institution | explanation | yield | icon motif
+# Original capstone subject | first precursor | second precursor | explanation | yield | icon motif
 SUBJECTS = """
 AGRICULTURE|Seed Selection|Crop Rotation|Reserve healthy seed and alternate cultivated ground to sustain harvests.|FOOD|grain
 POTTERY|Kiln Draughts|Glazed Vessels|Control the fire and seal porous vessels to keep stores fit for transport.|PRODUCTION|kiln
@@ -102,6 +102,105 @@ SYNCRETISM_CHOICE|Shared Observances|Comparative Traditions|Study how communitie
 
 SUBJECTS = {parts[0]: dict(zip(("first", "second", "history", "yield", "motif"), parts[1:]))
             for line in SUBJECTS.splitlines() for parts in [line.split("|")]}
+
+FOUNDATION_NAMES = dict(line.split("|", 1) for line in """
+AGRICULTURE|Early Cultivation
+POTTERY|Fired Clay
+ANIMAL_HUSBANDRY|Animal Domestication
+SAILING|Coastal Seafaring
+WRITING|Written Records
+IRRIGATION|Managed Waterways
+MASONRY|Stone Construction
+CURRENCY|Monetary Exchange
+BRONZE_WORKING|Bronze Metallurgy
+WHEEL|Wheeled Transport
+NAVIGATION|Open-water Navigation
+ENGINEERING|Practical Mechanics
+MILITARY_TRAINING|Organized Warfare
+MATHEMATICS|Number and Geometry
+IRON_WORKING|Iron Metallurgy
+FUTURE_TECH|Experimental Inquiry
+CHIEFDOM|Kinship Leadership
+MYSTICISM|Sacred Traditions
+DISCIPLINE|Collective Service
+PUBLIC_LIFE|Communal Deliberation
+CODE_OF_LAWS|Customary Law
+TACTICS|Battlefield Coordination
+ENTERTAINMENT|Public Performance
+CITIZENSHIP|Civic Membership
+ORG_MILITARY|Military Administration
+LITERACY|Written Learning
+SKILLED_TRADES|Organized Crafts
+PHILOSOPHY|Reasoned Inquiry
+COMMERCE|Organized Exchange
+FUTURE_CIVIC|Institutional Inquiry
+CARTOGRAPHY|Measured Geography
+ASTRONOMY|Systematic Astronomy
+MACHINERY|Mechanical Power
+GUILDS|Craft Associations
+FEUDALISM|Landed Obligations
+HERALDRY|Military Households
+CASTLES|Fortified Strongholds
+EDUCATION|Organized Scholarship
+SHIPBUILDING|Ocean-going Hulls
+METALLURGY|Advanced Smelting
+ARCHITECTURE|Architectural Design
+METAL_CASTING|Foundry Practice
+URBAN_PLANNING|Planned Settlements
+GUNPOWDER|Chemical Propellants
+ECONOMICS|Commercial Calculation
+PIETY|Religious Endowments
+MERCANTILISM|Regulated Trade
+AUTHORITY|Delegated Authority
+INSPIRATION|Artistic Patronage
+COLONIALISM|Overseas Expansion
+BUREAUCRACY|Recorded Administration
+DIPLOMATIC_SERVICE|Permanent Diplomacy
+SOCIETY|Civic Association
+IMPERIALISM|Provincial Government
+SOVEREIGNTY|Constitutional Authority
+SOCIAL_CLASS|Social Estates
+THEOLOGY|Religious Scholarship
+REFORMATION|Confessional Reform
+ACADEMICS|Scholarly Institutions
+STEAM_ENGINE|Steam Power
+MILITARY_SCIENCE|Operational Planning
+ELECTRICITY|Electrical Engineering
+URBANIZATION|Urban Infrastructure
+COMBUSTION|Internal Combustion
+INDUSTRIALIZATION|Mechanized Industry
+RADIO|Wireless Communication
+FLIGHT|Powered Flight
+MASS_PRODUCTION|Standardized Production
+COMPUTATION|Programmable Machines
+MOBILIZATION|National Mobilization
+ARMOR|Armored Vehicles
+AERODYNAMICS|Applied Aerodynamics
+ROCKETRY|Rocket Propulsion
+NUCLEAR_FISSION|Controlled Fission
+MODERNIZATION|Professional Administration
+NATURAL_HISTORY|Empirical Natural History
+SOCIAL_QUESTION|Industrial Society
+POLITICAL_THEORY|Comparative Government
+GLOBALISM|International Cooperation
+NATIONALISM|National Institutions
+CAPITALISM|Corporate Enterprise
+MILITARISM|Military Institutions
+HEGEMONY|International Order
+DEMOCRACY|Representative Government
+LIBERALISM|Constitutional Rights
+PROGRESSIVISM|Public-service Reform
+FASCISM|Authoritarian Mass Politics
+RADICALISM|Mass Political Organization
+AUTHORITARIANISM|Centralized Government
+COMMUNISM|Collective Production
+CENTRALISM|Central Planning
+SOCIALISM|Cooperative Institutions
+FOUNDATION|Founding Institutions
+HIERARCHY|Administrative Hierarchies
+ADMINISTRATION|Public Administration
+SYNCRETISM_CHOICE|Cultural Exchange
+""".strip().splitlines())
 
 for subject, histories in {
     "CURRENCY": ("Assay precious metal so that the value stamped on a coin can be trusted.",

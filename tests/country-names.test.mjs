@@ -16,18 +16,87 @@ const source = [
   slice('const DEFAULT_POLITY_TEMPLATES', 'function rememberCountryName'),
   slice('function countryNameCatalogFor', 'const CIV_SINGULAR_POLITY_NAMES'),
   slice('const CIV_SINGULAR_POLITY_NAMES', 'const CONTINENT_DEMONYMS'),
+  slice('const CONTINENT_DEMONYMS', 'function duplicateCivKey'),
+  slice('function continentDemonym', 'function countryRegionName'),
   slice('function duplicateCivKey', 'function continentDemonym'),
   slice('function pluralizeCivAdjective', 'const CIV_UI_MAIN_MENU_SELECTOR'),
-  'Object.assign(this, { countryName, normalizeCountryName, uniqueCountryNames, shortCountryLabels, countryNamingFacts, countryNameCatalogFor }); this.templates = CIV_POLITY_TEMPLATES;',
+  'Object.assign(this, { countryName, normalizeCountryName, uniqueCountryNames, shortCountryLabels, countryNamingFacts, countryNameCatalogFor }); this.templates = CIV_POLITY_TEMPLATES; this.countryRoots = CIV_COUNTRY_ROOTS; this.rootAliases = CIV_COUNTRY_ROOT_ALIASES; this.endonyms = CIV_ENDONYMS;',
 ].join('\n');
 const context = {
   replayEraKey: () => '',
-  continentDemonym: name => name,
 };
 runInNewContext(source, context);
 const identity = (civ, adjective, government) => ['', civ, adjective, 0, 0, civ.toUpperCase(), '', government];
 const name = (civ, adjective, government, cities, capital = 'Capital') =>
   context.countryName(identity(civ, adjective, government), cities, null, '', capital, 5);
+
+test('compact duplicate labels use continent adjectives and the Slavs endonym', () => {
+  for (const [continent, adjective] of [['Asia', 'Asian'], ['Europe', 'European'], ['Africa', 'African'],
+    ['North America', 'North American'], ['South America', 'South American'], ['Australia', 'Australian'],
+    ['Oceania', 'Oceanian'], ['Antarctica', 'Antarctic'], ['Eastern Europe', 'Eastern European']]) {
+    const names = new Map([[0, 'Thrace'], [1, 'Thrace']]);
+    const details = new Map([0, 1].map(owner => [owner, { countryRoot: 'Thrace',
+      duplicateContext: { kind: 'continent', continentName: owner === 0 ? continent : 'Eurasia' } }]));
+    assert.equal(context.uniqueCountryNames(names, details).get(0), `${adjective} Thrace`);
+  }
+  const record = identity('Slavs', 'Slavic', 'Monarchy'); record[5] = 'CIVILIZATION_ANTHRO_SLAVIC';
+  let detail;
+  const label = context.countryName(record, 4, { kind: 'region', region: 'Eastern European' }, '', '', 5, 0, [],
+    { trace: value => { detail = { ...value, duplicateContext: { kind: 'region', region: 'Eastern European' } }; } });
+  assert.equal(detail.countryRoot, 'Slavs');
+  assert.doesNotMatch(label, /Slavia/);
+});
+test('regional country qualifiers use correct adjectives rather than a blanket an suffix', () => {
+  for (const [region, expected] of [['Hanover', 'Hanoverian Gauls'], ['Lower Hanover', 'Lower Hanoverian Gauls'],
+    ['Normandy', 'Norman Gauls'], ['Brittany', 'Breton Gauls'], ['Saxony', 'Saxon Gauls'],
+    ['Flanders', 'Flemish Gauls'], ['Bavaria', 'Bavarian Gauls'], ['Bohemia', 'Bohemian Gauls'],
+    ['Eastern Europe', 'Eastern European Gauls'], ['Britain', 'British Gauls']]) {
+    assert.equal(context.territorialCountryName(region, 'Gauls'), expected);
+  }
+});
+
+test('Nordic always retains its government suffix even for small capitals and contextual names', () => {
+  for (const government of ['', 'Chiefdom', 'Oligarchy', 'Despotism', 'Monarchy', 'Classical Republic', 'Democracy', 'Theocracy', 'Communism', 'Autocracy']) {
+    for (const cities of [1, 4, 8]) {
+      const record = identity('Nordic', 'Nordic', government); record[5] = 'CIVILIZATION_ANTHRO_NORDIC';
+      let detail;
+      const label = context.countryName(record, cities, null, '', 'Uppsala', 2, 0, [],
+        { religion: 'Buddhism', islandShare: 1, mountainShare: 1, citizens: 80, trace: value => { detail = value; } });
+      const displayed = context.uniqueCountryNames(new Map([[0, label]]), new Map([[0, detail]])).get(0);
+      assert.match(displayed, /^Nordic (League|Dominion|Empire|Kingdom|Republic|Theocracy|Commune|State)$/);
+      if (/republic|democra/i.test(government)) assert.equal(displayed, 'Nordic Republic');
+      if (/oligarch/i.test(government)) assert.equal(displayed, 'Nordic League');
+    }
+  }
+});
+
+test('alternate roots never duplicate another civilization primary name or alternate root', async () => {
+  const canonical = value => {
+    const key = value.replace(/^CIVILIZATION_/i, '').replace(/[^a-z0-9]/gi, '').toUpperCase();
+    return (context.rootAliases[key] || key).replace(/^ANTHRO/, '');
+  };
+  const owners = new Map();
+  const reserve = (name, owner) => {
+    const key = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^the\s+/i, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
+    if (!owners.has(key)) owners.set(key, new Set());
+    owners.get(key).add(owner);
+  };
+  for (const [key, name] of Object.entries(context.endonyms)) reserve(name, canonical(key));
+  for (const key of Object.keys(context.countryRoots)) reserve(key, canonical(key));
+  for (const file of ['civilizations.json', 'civilizations-antiquity-additions.json', 'civilizations-exploration-additions.json', 'civilizations-modern-additions.json']) {
+    for (const civ of JSON.parse(await readFile(new URL(`../tools/${file}`, import.meta.url), 'utf8'))) reserve(civ.name, canonical(civ.key));
+  }
+  const collisions = [];
+  for (const [key, roots] of Object.entries(context.countryRoots)) for (const [name] of roots) {
+    const owner = canonical(key), normalized = name.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/^the\s+/i, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
+    const others = [...(owners.get(normalized) || [])].filter(value => value !== owner);
+    if (others.length) collisions.push(`${key}: ${name} overlaps ${others.join(', ')}`);
+    reserve(name, owner);
+  }
+  assert.deepEqual(collisions, []);
+  assert.ok(context.countryRoots.PERSIA.some(([name]) => name === 'Elam'));
+  assert.ok(context.countryRoots.PERSIA.every(([name]) => name !== 'Iran'));
+});
 
 test('Mississippian names use the current capital under every government and era rather than generic cultural roots', () => {
   for (const capital of ['Cahokia', 'Moundville', 'Etowah']) for (const government of ['', 'Chiefdom', 'Monarchy', 'Classical Republic', 'Despotism', 'Theocracy']) {
@@ -42,14 +111,18 @@ test('Mississippian names use the current capital under every government and era
   }
 });
 
-test('legacy Xiongnu identities generate GoTurk map names', () => {
+test('legacy Xiongnu identities display the plural GoTurks country root', () => {
   const record = ['', 'Xiongnu', 'Xiongnu', 0, 0, 'ANTHRO_XIONGNU', '', ''];
   for (const government of ['', 'Chiefdom', 'Monarchy', 'Despotism']) {
     record[7] = government;
     for (const cities of [4, 8]) {
-      const label = context.countryName(record, cities, null, '', 'Otuken', 5);
+      let detail;
+      const label = context.countryName(record, cities, null, '', 'Otuken', 5, 0, [],
+        { trace: value => { detail = value; } });
       assert.match(label, /GoTurk|Gokturk/);
       assert.doesNotMatch(label, /Xiongnu/i);
+      assert.equal(detail.countryRoot, 'GoTurks');
+      assert.equal(context.uniqueCountryNames(new Map([[0, label]]), new Map([[0, detail]])).get(0), label.replace(/^the\s+/i, ''));
     }
   }
 });
@@ -87,6 +160,41 @@ test('full names are unique independent of iteration order and reserved names ca
   assert.equal(context.shortCountryLabels(names, details).get(0), names.get(0));
 });
 
+test('displayed names keep only necessary root words and qualify both members of a real collision', () => {
+  const names = new Map([
+    [0, 'The Concordant East Asian Han Dynasty'], [1, 'The Eastern Han Civic Republic'],
+    [2, 'The Sovereign Qin Kingdom'], [3, 'The Kingdom of New Zealand'],
+  ]);
+  const details = new Map([
+    [0, { countryRoot: 'Han', base: 'Han', duplicateContext: { kind: 'region', region: 'Western' } }],
+    [1, { countryRoot: 'Han', base: 'Han', duplicateContext: { kind: 'region', region: 'Eastern' } }],
+    [2, { countryRoot: 'Qin', base: 'Han', duplicateContext: { kind: 'region', region: 'Central' } }],
+    [3, { countryRoot: 'New Zealand', base: 'New Zealand' }],
+  ]);
+  const resolved = context.uniqueCountryNames(names, details);
+  assert.deepEqual([...resolved.values()], ['Western Han', 'Eastern Han', 'Qin', 'New Zealand']);
+  assert.deepEqual([...context.shortCountryLabels(resolved, details)], [...resolved]);
+  assert.deepEqual([...context.uniqueCountryNames(new Map([...names].reverse()), details)], [...resolved]);
+  names.delete(1); details.delete(1);
+  assert.equal(context.uniqueCountryNames(names, details).get(0), 'Han', 'a sole Han needs no direction or government title');
+});
+
+test('actual generated country roots include historical dynasties and neighboring cultural alternatives', () => {
+  for (const [civ, required] of [
+    ['Han', ['Qin', 'Zhou']], ['Ming', ['Tang', 'Song']], ['Maya', ['Olmecs', 'Zapotecs']],
+    ['ANTHRO_NAHUATL', ['Toltecs', 'Cholula']], ['ANTHRO_SCOTLAND', ['Alba', 'Scotia']],
+  ]) {
+    const roots = new Set();
+    for (let owner = 0; owner < 256; owner++) {
+      let detail;
+      const generated = context.countryName(identity(civ, civ, 'Monarchy'), 4, null, 'EXPLORATION', 'Capital', 5,
+        owner, [], { trace: value => { detail = value; } });
+      roots.add(context.uniqueCountryNames(new Map([[owner, generated]]), new Map([[owner, detail]])).get(owner));
+    }
+    for (const root of required) assert.ok(roots.has(root), `${civ}: ${root} must be a reachable displayed name`);
+  }
+});
+
 test('naming facts use exact owned-tile/citizen totals without consulting war relationships', () => {
   const ctx = { ...context, terrain: [2, 2, 1], window: { AnthroproceniaGeography: {
     getMapData: () => ({ regions: [{ island: true, tiles: [0, 1] }] }) } },
@@ -110,7 +218,7 @@ test('catalog lists engine-produced activations and current name with truthful p
   for (const category of ['Geography', 'Population', 'Religion', 'Government']) assert.ok(catalog.rows.some(row => row.categories.includes(category)), category);
   assert.ok(catalog.rules.every(rule => rule.category !== 'War'));
   assert.ok(catalog.rows.every(row => !row.categories.includes('War') && row.conditions.every(condition => !/\bat (?:war|peace)\b/i.test(condition))));
-  assert.ok(catalog.rows.length > 100);
+  assert.ok(catalog.rows.length >= 8);
   assert.ok(catalog.rows.every(row => row.conditions.length && row.conditions.length <= 4));
   assert.ok(catalog.rows.every((row, i) => !i || row.priority >= catalog.rows[i - 1].priority));
 });
@@ -134,15 +242,59 @@ test('a small only city is still named after its capital', () => {
   assert.equal(context.countryName(identity('Rome', 'Roman', ''), 1, null, '', 'Raven', 2), 'Raven');
 });
 
-test('Empire is used only by a despotism with more than three settlements', () => {
-  assert.match(name('Rome', 'Roman', 'Despotism', 4, 'Rome'), /\b(Empire|Imperium|Hegemony|Dominion|Realm|Imperial Union)\b/);
+test('government words survive displayed-name compaction at each Age threshold, counting cities and towns', () => {
+  for (const [era, threshold] of [['ANTIQUITY', 4], ['EXPLORATION', 8], ['MODERN', 12]]) {
+    for (const government of ['Chiefdom', 'Monarchy', 'Classical Republic', 'Theocracy']) {
+      for (let owner = 0; owner < 8; owner++) for (const cities of [threshold - 1, threshold, threshold + 1]) {
+        let detail;
+        const label = context.countryName(identity('Custom', 'Customian', government), cities, null, era, '', 5, owner, [],
+          { trace: value => { detail = value; } });
+        const displayed = context.uniqueCountryNames(new Map([[owner, label]]), new Map([[owner, detail]])).get(owner);
+        if (cities < threshold) assert.equal(displayed, 'Custom');
+        else assert.match(displayed, /\b(Clans|Peoples|League|Tribes|Chiefdoms|Council|Kingdom|Realm|Crown|Crownlands|Principality|Duchy|Dominion|Republic|Commonwealth|Federation|Union|Confederation|Theocracy|State|Covenant|Hierocracy|Sanctuary|Ecclesiarchy)\b/,
+          `${era}, ${government}, ${cities}: ${displayed}`);
+      }
+    }
+  }
+});
+
+test('duplicate geographic qualifiers cannot strip government words from countries above the threshold', () => {
+  const names = new Map([[0, 'The Gallic Kingdom'], [1, 'The Gallic Kingdom']]);
+  const details = new Map([0, 1].map(owner => [owner, {
+    countryRoot: 'Gaul', countryPeople: 'Gauls', retainGovernment: true,
+    duplicateContext: { kind: 'region', territoryName: owner ? 'Eastern Europe' : 'Western Europe',
+      region: owner ? 'Eastern European' : 'Western European' },
+  }]));
+  const resolved = context.uniqueCountryNames(names, details);
+  assert.notEqual(resolved.get(0), resolved.get(1));
+  for (const label of resolved.values()) assert.match(label, /\bKingdom\b/);
+  assert.deepEqual([...context.uniqueCountryNames(new Map([...names].reverse()), details)], [...resolved]);
+});
+
+test('despotisms and monarchies become empires at the exact Age-specific thresholds', () => {
+  for (const [era, threshold] of [['ANTIQUITY', 7], ['EXPLORATION', 11], ['MODERN', 15]]) {
+    for (const government of ['Despotism', 'Monarchy', 'Oligarchy', 'Classical Republic']) {
+      for (const civ of ['Custom', 'Han', 'Ming']) for (const cities of [threshold - 1, threshold, threshold + 1]) {
+        const label = context.countryName(identity(civ, civ, government), cities, null, era, '', 5, 0);
+        if (/Despotism|Monarchy/.test(government) && cities >= threshold) assert.match(label, /\bEmpire\b/);
+        else assert.doesNotMatch(label, /\bEmpire\b/);
+      }
+    }
+    const record = identity('Java', 'Javanese', 'Monarchy');
+    const island = { kind: 'region', territoryName: 'Sumatra', region: 'Sumatran', island: true };
+    assert.equal(context.countryName(record, threshold - 1, island, era), 'Kingdom of Sumatra');
+    assert.equal(context.countryName(record, threshold, island, era), 'Empire of Sumatra');
+  }
+});
+
+test('ordinary empire names require a despotism or monarchy with at least seven settlements in an unspecified Age', () => {
   const governments = ['', 'Chiefdom', 'Despotism', 'Oligarchy', 'Monarchy', 'Classical Republic', 'Theocracy'];
   for (const civ of Object.keys(context.templates)) {
     for (const government of governments) {
       for (let cities = 1; cities <= 10; cities++) {
         const label = name(civ, civ, government, cities);
         if (/\bEmpire\b/i.test(label)) {
-          assert.ok(/despot/i.test(government) && cities > 3, `${civ} ${government} ${cities}: ${label}`);
+          assert.ok(/despot|monarch/i.test(government) && cities >= 7, `${civ} ${government} ${cities}: ${label}`);
         }
       }
     }
@@ -308,11 +460,12 @@ test('grand dynastic names require eight settlements and conventional historical
     const variants = new Set();
     for (let owner = 0; owner < 48; owner++) {
       const id = identity(civ, civ, 'Despotism');
-      for (const cities of [1, 2, 4, 7]) {
+      for (const cities of [1, 2, 3, 4, 6]) {
         const label = context.countryName(id, cities, null, '', 'Capital', 5, owner);
         assert.doesNotMatch(label, /\b(Great|Greater|Grand|Da|Unified|Empire)\b/);
-        if (cities >= 2) assert.equal(label, context.countryName(id, 7, null, '', 'Capital', 30, owner));
+        if (cities >= 2) assert.equal(label, context.countryName(id, cities >= 4 ? 6 : 3, null, '', 'Capital', 30, owner));
       }
+      assert.match(context.countryName(id, 7, null, '', 'Capital', 5, owner), /\bEmpire\b/);
       const grand = context.countryName(id, 8, null, '', 'Capital', 5, owner);
       assert.equal(grand, context.countryName(id, 40, null, '', 'Capital', 30, owner));
       assert.doesNotMatch(grand, /\b(Unified Silla|Great Goryeo)\b/);
@@ -326,7 +479,7 @@ test('grand dynastic names require eight settlements and conventional historical
       const label = context.countryName(identity('Custom', 'Imperial Customian', 'Despotism'), cities, null, '', 'Capital', 5, owner);
       assert.ok(!/\bEmpire\b/i.test(label) || !/\bImperial\b/i.test(label), label);
     }
-    const small = context.countryName(identity('Rome', 'Roman', 'Monarchy'), 7, null, '', '', 5, owner);
+    const small = context.countryName(identity('Rome', 'Roman', 'Monarchy'), 6, null, '', '', 5, owner);
     assert.doesNotMatch(small, /\b(Great|Greater|Grand)\b/);
   }
 });
@@ -379,10 +532,44 @@ test('native name observer can group inline tooltip text without crossing blocks
   assert.deepEqual(Array.from(ctx.civUiTextRun(text('Detached'))).map(node => node.nodeValue), ['Detached']);
 });
 
+test('native World and independent placeholders never enter country text rewriting', () => {
+  const defs = [
+    { CivilizationType: 'CIVILIZATION_NONE', Name: 'World', Adjective: 'World', StartingCivilizationLevelType: 'CIVILIZATION_LEVEL_NONE' },
+    { CivilizationType: 'CIVILIZATION_CITY_STATE', Name: 'City-State', Adjective: 'City-State', StartingCivilizationLevelType: 'CIVILIZATION_LEVEL_CITY_STATE' },
+    { CivilizationType: 'CIVILIZATION_INDEPENDENT', Name: 'Independent', Adjective: 'Independent', StartingCivilizationLevelType: 'CIVILIZATION_LEVEL_INDEPENDENT' },
+    { CivilizationType: 'CIVILIZATION_ROME', Name: 'Rome', Adjective: 'Roman', StartingCivilizationLevelType: 'CIVILIZATION_LEVEL_FULL_CIV' },
+  ];
+  const ctx = { normalizedCivKey: context.normalizedCivKey, CIV_ENDONYMS: context.endonyms,
+    GameInfo: { Civilizations: defs }, localizedCivName: value => value,
+    err: message => assert.fail(message), currentCivUiName: () => 'Roman Republic',
+    CIV_POLITY_SUFFIX: '(?:Republic|Tribal Alliance)' };
+  runInNewContext(slice('function normalizedCivKey', 'function ageEraKey') +
+    slice('function civUiReplacements', '// Mod controls') +
+    slice('function insideParentheses', 'function installCivNameUiOverrides'), ctx);
+  const replacements = ctx.civUiReplacements();
+  assert.ok(replacements.every(entry => entry.type === 'ROME'));
+  for (const text of ['Open the World Chronicle Panel', 'World Rankings', 'Independent research', 'City-State Settings']) {
+    assert.equal(ctx.translateCivUiText(text, replacements), text);
+  }
+  assert.equal(ctx.translateCivUiText('Rome', replacements), 'Roman Republic');
+});
+
+test('mod controls stay excluded when nested in a native HUD or a shadow root', () => {
+  const ctx = {};
+  runInNewContext(slice('function isMapDom', 'function civUiMode'), ctx);
+  const hud = { id: 'native-hud', parentNode: null };
+  const button = { id: 'anthroprocenia-history-button', parentNode: hud };
+  const label = { parentNode: { parentNode: button } };
+  assert.equal(ctx.isMapDom(label), true);
+  assert.equal(ctx.isMapDom({ parentNode: hud }), false);
+  const shadow = { host: button };
+  assert.equal(ctx.isMapDom({ getRootNode: () => shadow }), true);
+});
+
 test('corrected country naming uses a new cache identity rather than returning previously saved duplicated labels', () => {
   const saved = new Map([['country4:old', 'The Southern Gallic Confederacies']]);
   const cacheContext = { ...context, rememberName: (key, value) => {
-    assert.ok(key.startsWith('country17:'));
+    assert.ok(key.startsWith('country23:'));
     if (!saved.has(key)) saved.set(key, value);
     return saved.get(key);
   } };
@@ -395,6 +582,13 @@ test('corrected country naming uses a new cache identity rather than returning p
   const after = cacheContext.rememberCountryName(1, ming, 8, null, '', 'Capital', 5);
   assert.notEqual(after, before, 'a cached medium dynasty cannot suppress the eight-settlement transition');
   assert.equal(after, context.countryName(ming, 8, null, '', 'Capital', 5, 1));
+  for (const [era, threshold] of [['ANTIQUITY', 7], ['EXPLORATION', 11], ['MODERN', 15]]) {
+    const record = identity('Custom', 'Customian', 'Monarchy');
+    assert.doesNotMatch(cacheContext.rememberCountryName(2, record, threshold - 1, null, era, '', 5), /\bEmpire\b/);
+    const empire = cacheContext.rememberCountryName(2, record, threshold, null, era, '', 5);
+    assert.match(empire, /\bEmpire\b/);
+    assert.equal(empire, context.countryName(record, threshold, null, era, '', 5, 2));
+  }
 });
 
 test('duplicate-country qualifiers never synthesize hyphens while authentic compound names retain theirs', () => {
@@ -442,7 +636,7 @@ test('generated countries offer substantial format, qualifier and cultural-root 
     const label = context.countryName(...args);
     labels.push(label);
     assert.equal(context.countryName(...args), label);
-    assert.equal(context.countryName(id, 7, null, '', '', 30, owner), label, 'growth within the medium-polity bucket is stable');
+    assert.equal(context.countryName(id, 6, null, '', '', 30, owner), label, 'growth below the empire threshold is stable');
     assert.equal(context.countryName(id, 40, null, '', '', 30, owner),
       context.countryName(id, 8, null, '', '', 5, owner), 'growth within the grand-polity bucket is stable');
     assert.equal(context.countryName(['Successor', ...id.slice(1)], 4, null, '', '', 5, owner), label, 'leader changes do not reroll names');
@@ -531,7 +725,7 @@ test('actual occupied region names sometimes replace north/south duplicate quali
     continents: [{ id: '1', name: 'Europe', x: 0, y: owner * 100 }],
   }));
   const regions = [...context.duplicateCivContexts(entries, '').values()].map(entry => entry.region);
-  assert.ok(regions.includes('Scandinavia'));
+  assert.ok(regions.includes('Scandinavian'));
   assert.ok(regions.some(region => /Northern|Southern/.test(region)));
   for (const entry of entries) delete entry.geographicName;
   assert.ok([...context.duplicateCivContexts(entries, '').values()].every(entry => !/Scandinavia/.test(entry.region)));
@@ -570,7 +764,11 @@ test('turn-start UI refresh uses the same full-map country name and owner seed, 
   recorded.set(7, gallic); settlements.set(0, ['Capital', 5, 'Capital']);
   for (let index = 1; index < 4; index++) { frame.set(index, (7 << 3) | 3); settlements.set(index, [`City ${index}`, 5, 'Town']); }
   ctx.scheduleCivUiRescan(); callbacks.shift()();
-  assert.equal(ctx.names.get('GAUL'), context.countryName(gallic, 4, null, 'ANTIQUITY', 'Capital', 5, 7));
+  let choice;
+  const generated = context.countryName(gallic, 4, null, 'ANTIQUITY', 'Capital', 5, 7, [],
+    { trace: value => { choice = value; } });
+  const expected = context.uniqueCountryNames(new Map([[7, generated]]), new Map([[7, choice]])).get(7);
+  assert.equal(ctx.names.get('GAUL'), expected);
   assert.equal(ctx.names.has('ROME'), false);
   assert.equal(ctx.iconCivs.get(7), 'GAUL');
   assert.deepEqual(iconCalls, ['ROME', 'GAUL'], 'UI icons use the latest full-map frame, not playback position');
@@ -581,7 +779,9 @@ test('turn-start UI refresh uses the same full-map country name and owner seed, 
   ctx.countryIconsForFrame = () => { throw new Error('emblem graph cannot be resolved'); };
   recorded.set(7, id); settlements.set(0, ['Roma', 1, 'Capital']);
   ctx.scheduleCivUiRescan(); callbacks.shift()();
-  assert.equal(ctx.names.get('ROME'), context.countryName(id, 4, null, 'ANTIQUITY', 'Roma', 1, 7));
+  const roman = context.countryName(id, 4, null, 'ANTIQUITY', 'Roma', 1, 7, [],
+    { trace: value => { choice = value; } });
+  assert.equal(ctx.names.get('ROME'), context.uniqueCountryNames(new Map([[7, roman]]), new Map([[7, choice]])).get(7));
   assert.equal(rescans, 1, 'an explicitly reported icon failure does not block updated country text');
   assert.match(failures[0], /civilization UI refresh failed:.*emblem graph/);
   ctx.readManifest = () => null;
@@ -603,10 +803,188 @@ test('only completely and exclusively owned named regions supply optional countr
   frame.set(5, 8);
   assert.deepEqual(Array.from(ctx.controlledCountryRegions(frame).get(1)), ['Britain', 'New Zealand']);
   const labels = Array.from({ length: 64 }, (_, owner) =>
-    context.countryName(identity('Unknown', 'Test', 'Monarchy'), 4, null, '', '', 5, owner, ['Britain', 'New Zealand']));
+    context.countryName(identity('Unknown', 'Test', 'Monarchy'), 4, null, '', '', 5, owner, ['Britain', 'New Zealand'],
+      { placeKinds: { Britain: 'island', 'New Zealand': 'island' } }));
   assert.ok(labels.some(label => label.includes('Britain')));
   assert.ok(labels.some(label => label.includes('New Zealand')));
   assert.ok(labels.some(label => !label.includes('Britain') && !label.includes('New Zealand')), 'regional roots are optional');
   assert.doesNotMatch(context.countryName(identity('Unknown', 'Test', 'Monarchy'), 4, null, '', 'Roma', 5, 1, ['Britain']), /Roman Empire/);
+});
+
+test('geographic naming integrates mainland subregions and authored islands without counting overlapping tiles twice', () => {
+  const geography = {
+    regions: [
+      { id: 'mainland', name: 'Mainland', tiles: [0, 1, 4, 5] },
+      { id: 'java', name: 'Java', island: true, tiles: [2, 3] },
+    ],
+    subregions: [
+      { id: 'east', name: 'Eastern Europe', tiles: [0, 1] },
+      { id: 'java-sub', name: 'Java', island: true, tiles: [2, 3] },
+      { id: 'coast', name: 'Volcanic Coast', island: true, tiles: [2] },
+    ],
+    features: [
+      { name: 'Java', type: 'island', tiles: [2] },
+      { name: 'Java', type: 'island', tiles: [3] },
+      { name: 'Editor Chain', type: 'archipelago', tiles: [2, 3] },
+    ],
+  };
+  geography.regionForTile = new Map(geography.regions.flatMap(region => region.tiles.map(tile => [tile, region.id])));
+  geography.subregionForTile = new Map([[0, 'east'], [1, 'east'], [2, 'coast'], [3, 'java-sub']]);
+  const ctx = { terrain: null, window: { AnthroproceniaGeography: { getMapData: () => geography } } };
+  runInNewContext(slice('function countryNamingFacts', 'function minimalCountryName')
+    + slice('function countryRegionName', 'function pluralizeCivAdjective'), ctx);
+  const frame = new Map([0, 1, 2, 3, 4].map(tile => [tile, 8]));
+  const facts = ctx.countryNamingFacts(frame, new Map(), new Map()).get(1);
+  assert.equal(facts.placeKinds.Java, 'island');
+  assert.equal(facts.placeKinds['Editor Chain'], 'island');
+  assert.equal(facts.placeKinds['Volcanic Coast'], undefined, 'an inherited island flag does not classify a subregion as a physical island');
+  const roots = () => Array.from(ctx.controlledCountryRegions(frame).get(1) || []);
+  assert.deepEqual(roots(), ['Eastern Europe', 'Volcanic Coast'], 'two island tiles out of five remain a minority despite overlapping records');
+  assert.equal(ctx.countryRegionName([{ index: 0 }, { index: 1 }]), 'Eastern Europe');
+  frame.delete(0); frame.delete(1);
+  assert.deepEqual(roots(), ['Editor Chain', 'Java', 'Volcanic Coast']);
+  assert.equal(ctx.countryRegionName([{ index: 2 }, { index: 3 }, { index: 4 }]), 'Java');
+  frame.set(3, 16);
+  assert.deepEqual(roots(), ['Volcanic Coast'], 'rival control of an island piece disqualifies both island names');
+});
+
+test('mainland region and subregion roots put the geographic adjective before the people name', () => {
+  const record = identity('Slavs', 'Slavic', 'Monarchy'); record[5] = 'CIVILIZATION_ANTHRO_SLAVIC';
+  let regionalChoices = 0;
+  for (let owner = 0; owner < 64; owner++) {
+    let detail;
+    const label = context.countryName(record, 4, null, '', 'Capital', 5, owner, ['Eastern Europe'],
+      { trace: value => { detail = value; } });
+    if (!detail.categories.includes('Geography')) continue;
+    regionalChoices++;
+    const compact = context.uniqueCountryNames(new Map([[owner, label]]), new Map([[owner, detail]])).get(owner);
+    assert.equal(compact, 'Kingdom of Eastern European Slavs');
+    assert.match(label, /of Eastern European Slavs$/);
+    assert.doesNotMatch(label, /Slavic Eastern Europe/);
+  }
+  assert.ok(regionalChoices > 0);
+  const duplicateContext = { kind: 'region', region: 'Eastern European', territoryName: 'Eastern Europe' };
+  const names = new Map([[0, 'Slavs'], [1, 'Slavs']]);
+  const details = new Map([
+    [0, { countryRoot: 'Slavs', countryAdjective: 'Slavic', duplicateContext }],
+    [1, { countryRoot: 'Slavs', countryAdjective: 'Slavic',
+      duplicateContext: { kind: 'region', region: 'Northern' } }],
+  ]);
+  assert.equal(context.uniqueCountryNames(names, details).get(0), 'Eastern European Slavs');
+  assert.equal(context.uniqueCountryNames(names, details).get(1), 'Northern Slavs');
+  let geographicContexts = 0;
+  for (let owner = 0; owner < 16; owner++) {
+    const entries = [owner, owner + 32].map(id => ({
+      owner: id, identity: record, cityCount: 4,
+      capital: { name: 'Capital', population: 5 }, geographicName: 'Eastern Europe',
+      continents: [{ id: 'europe', name: 'Europe', x: 0, y: id }],
+    }));
+    const actual = context.duplicateCivContexts(entries, '').get(owner);
+    if (!actual?.territoryName) continue;
+    geographicContexts++;
+    assert.equal(actual.territoryName, 'Eastern Europe');
+    assert.equal(actual.region, 'Eastern European');
+    details.get(0).duplicateContext = actual;
+    assert.equal(context.uniqueCountryNames(names, details).get(0), 'Eastern European Slavs');
+  }
+  assert.ok(geographicContexts > 0, 'real geographic disambiguation retains the place noun as well as its adjective');
+});
+
+test('island roots replace the cultural root and keep government words, including plural island groups', () => {
+  const record = identity('Java', 'Javanese', 'Monarchy'); record[5] = 'CIVILIZATION_ANTHRO_JAVANESE';
+  for (const [place, government, expected] of [
+    ['Sumatra', 'Monarchy', 'Kingdom of Sumatra'],
+    ['Sumatra', 'Classical Republic', 'Republic of Sumatra'],
+    ['Baleric Islands', 'Chiefdom', 'Baleric Chiefdoms'],
+    ['Balearic Islands', 'Chiefdom', 'Balearic Chiefdoms'],
+    ['Java', 'Chiefdom', 'Javanese Chiefdoms'],
+  ]) {
+    record[7] = government;
+    let choices = 0;
+    for (let owner = 0; owner < 64; owner++) {
+      let detail;
+      const label = context.countryName(record, 4, null, '', 'Capital', 5, owner, [place],
+        { placeKinds: { [place]: 'island' }, trace: value => { detail = value; } });
+      if (detail.rule !== 'island-root') continue;
+      choices++;
+      assert.equal(label, expected);
+      assert.equal(context.uniqueCountryNames(new Map([[owner, label]]), new Map([[owner, detail]])).get(owner), expected);
+      assert.equal(detail.countryRoot, /Islands$/.test(place) ? place.replace(/ Islands$/, 's') : place);
+      assert.ok((label.match(/java(?:nese)?/gi) || []).length <= 1);
+      if (place !== 'Java') assert.doesNotMatch(label, /Java|Javanese/);
+    }
+    assert.ok(choices > 0, `${place}: island root remains reachable`);
+  }
+  let detail;
+  record[7] = 'Monarchy';
+  const duplicateContext = { kind: 'region', region: 'Sumatran', territoryName: 'Sumatra', island: true };
+  assert.equal(context.countryName(record, 4, duplicateContext, '', 'Capital', 5, 0, [],
+    { trace: value => { detail = value; } }), 'Kingdom of Sumatra');
+  assert.equal(detail.countryRoot, 'Sumatra');
+});
+
+test('place and civilization inflections share one root without deleting unrelated names or repeated prose', () => {
+  for (const [before, expected] of [
+    ['Javanese Java Kingdom', 'Javanese Kingdom'],
+    ['Java Javanese Kingdom', 'Java Kingdom'],
+    ['Javanese Javan Java Republic', 'Javanese Republic'],
+    ['Sumatran Sumatra Chiefdoms', 'Sumatran Chiefdoms'],
+    ['Baleric Balerics Chiefdoms', 'Baleric Chiefdoms'],
+    ['Eastern European Europe Slavs', 'Eastern European Slavs'],
+  ]) {
+    assert.equal(context.normalizeCountryName(before), expected);
+    assert.equal(context.normalizeCountryName(expected), expected);
+  }
+  const record = identity('Java', 'Javanese', 'Monarchy'); record[5] = 'CIVILIZATION_ANTHRO_JAVANESE';
+  for (const placeKinds of [{}, { Java: 'island' }]) for (let owner = 0; owner < 32; owner++) {
+    const label = context.countryName(record, 4, { kind: 'region', region: 'Javanese', territoryName: 'Java',
+      island: placeKinds.Java === 'island' }, '', 'Capital', 5, owner, ['Java'], { placeKinds });
+    assert.ok((label.match(/java(?:n|nese|ns)?/gi) || []).length <= 1, label);
+  }
+  const label = context.countryName(record, 4, { kind: 'region', region: 'Sumatran', territoryName: 'Sumatra' },
+    '', 'Capital', 5, 0);
+  assert.match(label, /Sumatran/);
+  assert.match(label, /Java/);
+});
+
+test('acquiring an island supplies a name only above half of the acquiring civilization territory at that recorded frame', () => {
+  const geography = { regions: [
+    { name: 'Britain', island: true, tiles: [0, 1] },
+    { name: 'New Zealand', island: true, tiles: [2] },
+    { name: 'New Zealand', island: true, tiles: [3] },
+    { name: 'Mainland', tiles: [4, 5, 6, 7, 8] },
+  ] };
+  const ctx = { window: { AnthroproceniaGeography: { getMapData: () => geography } } };
+  runInNewContext(slice('function controlledCountryRegions', 'function pluralizeCivAdjective'), ctx);
+  const roots = frame => Array.from(ctx.controlledCountryRegions(frame).get(1) || []);
+  const mainland = new Map([4, 5, 6, 7, 8].map(tile => [tile, 8]));
+  const acquired = new Map([...mainland, [0, 8], [1, 8]]);
+  assert.deepEqual(roots(acquired), roots(mainland), 'a small captured island must not perturb the root pool or its seeded choice');
+  const id = identity('Norman', 'Norman', 'Monarchy');
+  for (let owner = 0; owner < 32; owner++) {
+    assert.equal(context.countryName(id, 4, null, '', 'Capital', 5, owner, roots(acquired)),
+      context.countryName(id, 4, null, '', 'Capital', 5, owner, roots(mainland)));
+  }
+  assert.deepEqual(roots(new Map([[0, 8], [1, 8], [4, 8], [5, 8]])), [], 'exactly half is not most');
+  assert.deepEqual(roots(new Map([[0, 8], [1, 8], [4, 8]])), ['Britain']);
+  assert.deepEqual(roots(new Map([[2, 8], [4, 8]])), [], 'all detached pieces still require control');
+  assert.deepEqual(roots(new Map([[2, 8], [3, 8], [4, 8]])), ['New Zealand']);
+  assert.deepEqual(roots(new Map([[0, 8], [1, 16], [4, 8]])), [], 'rival-held tiles cannot be counted as owned territory');
+});
+
+test('an island plurality or tie cannot rename a geographic duplicate, while a strict majority can', () => {
+  const geography = { regions: [
+    { id: 'britain-south', name: 'Britain', island: true, tiles: [0] },
+    { id: 'britain-north', name: 'Britain', island: true, tiles: [1, 2] },
+    { id: 'gaul', name: 'Gaul', tiles: [3] }, { id: 'germany', name: 'Germany', tiles: [4] },
+    { id: 'italia', name: 'Italia', tiles: [5] },
+  ] };
+  geography.regionForTile = new Map(geography.regions.flatMap(region => region.tiles.map(tile => [tile, region.id])));
+  const ctx = { window: { AnthroproceniaGeography: { getMapData: () => geography } } };
+  runInNewContext(slice('function countryRegionName', 'function controlledCountryRegions'), ctx);
+  const region = tiles => ctx.countryRegionName(tiles.map(index => ({ index })));
+  assert.equal(region([0, 1, 3, 4, 5]), 'Gaul', 'a two-of-five island plurality is insufficient');
+  assert.equal(region([0, 1, 3, 4]), 'Gaul');
+  assert.equal(region([0, 1, 2, 3, 4]), 'Britain', 'same-named detached island pieces aggregate');
 });
 

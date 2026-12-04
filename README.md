@@ -23,9 +23,576 @@ alongside the `config`, `data`, `ui`, and `text` directories. Remove or disable 
 Anthroprocenia installations so that only one manifest with the mod ID remains.
 Fully restart the game and enable the mod in **Add-Ons**.
 
+Version 143 corrects Slavia to **Slavs**, uses continent adjectives in country
+qualifiers (Asian, European, North American, etc.), replaces Persia's Iran root
+with **Elam**, and separates alternate roots shared by different civilizations.
+Nordic country names always retain a government suffix, including small capitals.
+The GoTurks root is plural. Mainland region/subregion names put the geographic
+adjective before the people name, for example **Eastern European Slavs**.
+Island-derived names replace the previous cultural root and retain government
+words: **Kingdom of Sumatra**, not Javanese Sumatra; **Baleric Chiefdoms**, using
+the collective root Balerics. Shared geographic/cultural roots and their
+inflections appear only once, including Java/Javanese. An island name is eligible
+only when that island accounts for more than half of the civilization's recorded
+territory at that turn; fully controlled geographic roots still require every
+detached piece to be owned.
+
+Country names retain government words once their combined **city and town**
+count reaches the Age's threshold. Despotisms and monarchies use **Empire**
+forms at the higher threshold:
+
+| Age | Government words | Empire (despotism/monarchy) |
+| --- | --- | --- |
+| Antiquity | 4+ | 7+ |
+| Exploration | 8+ | 11+ |
+| Modern | 12+ | 15+ |
+
+These counts use the recorded turn's ownership and Age. Existing Roman, Nordic
+and island-root title exceptions remain.
+Native non-player civilization definitions are excluded from UI name replacement:
+the engine's `CIVILIZATION_NONE` is named "World", not a country to rename.
+Mod controls nested inside native HUDs or shadow roots are also excluded.
+
+New-game map selection is limited to **Colossal Earth** (restored from the short
+label Earth, still the default) and **Randomized** (formerly Earthlike). Internal script IDs, map-scoped
+options and legacy map files are retained for existing saves. Version 145 makes Colossal
+Earth self-contained: **YnAMP is not required and may remain disabled or uninstalled**.
+Its setup, terrain/climate conversion, rivers, continents, geographic resources,
+wonders, historical/duplicate starts, discoveries and advanced starts now run inside
+Anthroprocenia using native game APIs. The two maps remain available without other map mods.
+Version 146 also fixes a native-only logging error that could abort Earth generation
+at a rejected wonder before historical starts were assigned. Every assigned start
+is now checked against the native start-position API.
+
+**Randomized** is a Voronoi map, defaulting to **Colossal 128 x 128**. Two major
+world groups contain two New World and five Old World subgroups. The northwestern
+Old World cone points mostly westward and slightly southward, separated by water;
+the northeastern subgroup has an additional south-facing peninsula. Other
+subgroup junctions use single coastal hexes between narrow peninsula tips.
+Southern mainland tips vary by seed from three to eight rows above the bottom.
+Nearshore island chains follow coastlines, with mostly single-tile islands and
+some pairs; five sparse offshore chains are linked by coastal water. Inland seas
+stay shallow and connect to the ocean through open-water straits. All geographic
+layers use procedural names rather than Earth's names, including legacy Earthlike
+save identities. Normal setup options and adjacent duplicate-civilization starts remain available.
+Multi-seed geometry and native-script simulation tests pass, including 63-player
+regions and YnAMP compatibility; live rendering and final engine resource/wonder
+placement still require in-game acceptance.
+
+Regions Panel disclosure controls consistently use plain plus/minus symbols.
+Every map tile belongs to exactly one region and one connected subregion within
+that region, including water, tiny islands and disconnected geographic names.
+Physical partitions respect authored continent boundaries; same-named records
+still merge into one visible panel row without losing their parent, statistics
+or highlight targets. Invalid topology reports an error instead of hiding tiles.
+
+Production now targets **60 turns at Realistic x1** for no-research-unlock
+Antiquity starter units (except Settlers and naval units) and queue-built buildings, using the
+native palace-only
+capital's **5 production per turn**, before worked-tile, civilization, leader,
+policy, difficulty and city modifiers. Starters are equalized, not globally
+forced to take 60 turns regardless of city output. A first settler's native
+one-settlement surcharge is included; later settlement/copy escalation remains.
+Settlers and all naval units are now **75% cheaper than their previous costs**
+to produce and purchase, at every speed and in every Age. Settler production's
+previous one-tenth discount is retained and compounded to **one-fortieth** of
+the normally scaled production cost; naval production uses one-quarter.
+Positive costs round down with a minimum of one. Native purchases derived from
+production inherit the reduction; separately priced unit purchases are quartered
+through an Age-specific ledger. Population requirements remain unchanged.
+Other positive unit, constructible and project costs use the same calibration
+ratio: 30 base-production Scout x 300% speed becomes 300 effective production,
+so base costs scale by **10/3**, then divide by the chosen Realistic factor.
+Starter turns round up: x2 = 30, x3 = 20, x4 = 15, x6 = 10, x12 = 5,
+x24 = 3, x48 = 2 and **x60 = 1**. Positive integer costs have a minimum of one;
+automatic/free improvements are not transformed into production queue items.
+Other units' purchase prices, growth, maintenance and other non-production speed
+scalings remain unchanged. The idempotent cost ledgers are age-specific, and the
+AI settler recruitment allowance stays long enough for the slower starter build.
+Changing production costs can change remaining build times in existing saves;
+start a new game to select a different speed.
+
+Naval transport replaces land embarkation, including navigable-river
+embarkation, with native fleet-commander packing in every Age. Buildable and
+player-controlled ships (including generated treasure fleets) gain native
+packing commands; automated trade-route ships are excluded. Military hulls keep
+their military CoreClass, combat statistics, movement and costs; existing
+commanders retain their promotion specializations. Use the native packing and
+unpacking commands and native legal deployment locations. Capacity follows native
+commander defaults and progression, with **no custom per-hull cargo caps**.
+Ordinary river-edge crossing and naval terrain movement are unchanged.
+The default-capacity native prototype has tested Galley loading and legal-land
+deployment of a civilian Settler, bulk loading of a Warrior and Scout, and
+Warrior deployment. Commander boarding was also observed. The Scout remained
+packed when adjacent legal land was occupied; the individual deployment command
+reported no legal destination, not a demonstrated transport failure.
+Installed-source native testing also confirmed automatic land-packing activation,
+Settler boarding, cargo persistence through save/reload, and subsequent legal-land
+deployment with embarkation disabled. Unpromoted Galley and Quadrireme capacities
+were 4 combat and 1 noncombat unit; both retained native naval-attack operation
+availability. Actual combat, AI transport, aircraft-carrier interactions, other
+civilian types and legacy-save migration remain unverified.
+Four noncombat slots were requested, but three native modifier approaches
+(unit-owned, player-army-scoped, and global unit-scoped) did not increase the
+measured capacity. Those ineffective modifiers are not shipped. The shared
+one-slot civilian limit, including the reported Scout/Settler boarding conflict,
+remains unresolved; fresh-game tests also retained the 4-combat/1-noncombat
+capacities. This is not a four-civilian transport implementation.
+The save UI displayed an error during this test, although the engine reported a
+successful save and reload preserved the cargo. The native save dialog has a
+10-second timeout, and this save completed after approximately 11 seconds;
+the warning alone therefore did not establish a serialization failure.
+**Start a new game for this replacement**; legacy-save migration is unverified.
+
+**War Canoes** are inexpensive Antiquity naval units available without research
+or trait unlocks at a legal coastal deployment location. They have 15 Combat
+Strength, 2 Movement, native naval cargo, a unique engraved icon and the native
+Tankwa canoe model. They upgrade to a Galley when its requirements are met.
+Fragile hulls take **10-25 damage per owner turn**, including AI turns, and can
+sink. Damage is reproducible from the saved game seed, turn and unit identity;
+turn reactivation is ignored, and upgraded Galleys no longer suffer attrition.
+Multiplayer damage is issued only by the host; live multiplayer remains untested.
+Installed-source native tests confirmed Settler boarding and legal-land deployment,
+health and cargo persistence after reload, human and AI turn damage, and lethal
+sinking. Three seeded human-turn draws of 20, 12 and 15 matched the measured
+47 HP loss exactly. The packed Settler survived the sinking test; cargo loss is
+not guaranteed. The Galley upgrade relationship is validated in data, but an
+actual native upgrade has not yet been exercised.
+
+For **Colossal Earth**, install current source with
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\install-publish.ps1 -Source .\anthroprocenia`.
+The installer no longer patches another mod's loader. The bundled
+`tools/colossal-earth-calibration.json` preserves the previously calibrated Earth
+climate and geographic anchors; rebuilding with `node .\tools\build-colossal-earth.mjs`
+also needs no YnAMP installation. Historical YnAMP calibration attribution is
+retained, but no YnAMP code is imported by Colossal Earth.
+
+## Standalone Colossal Earth editor
+
+Double-click `Open Map Editor.bat` in the source repository, or run
+`powershell -NoProfile -ExecutionPolicy Bypass -File .\tools\map-editor\start.ps1`.
+It opens a local browser editor; **Civ VII does not need to be running**.
+Node.js 22+ and the installed game's data files are required. For a non-default
+Steam library, set `ANTHRO_CIV7_PATH` to the Civilization VII installation folder
+before launching. Keep the launcher window open while editing.
+
+The ornate 2D hex view includes searchable palettes for terrain, biomes, native
+features, natural wonders, resources, plot effects and continents; river
+directions/classes, elevation and civilization starts are editable too.
+Paint or erase with brushes, inspect individual tiles, toggle layers, pan and
+zoom, and undo/redo strokes. Coordinates match the game: Y=0 is south and X wraps.
+Cliffs are rebuilt by the native engine from edited elevation, not independently
+painted edges. Native vegetation/decorations follow terrain, biome and feature
+definitions; individual art props, cities, units and buildings are not included.
+Explicitly painted terrain takes precedence over the automatic coastal-mountain
+buffer; untouched geography retains its normal generation rules.
+
+The **Geographic names** tools assign tiles to regions, subregions, islands,
+archipelagos, oceans, seas, gulfs, lakes, rivers and mountain ranges. Choose an
+existing name or type a custom name, then paint its membership; the tile inspector
+also supports individual name edits. **Place names** and **Geographic overlay**
+show named memberships and boundaries. Erase or **Clear (authored)** explicitly
+removes an assignment; **Restore loaded** recovers the loaded value and authorship.
+All name edits support undo/redo and JSON export/import.
+
+Water names require water tiles; island/archipelago names require land, mountain
+names require mountains or volcanoes, and river names require a river channel or
+an endpoint of a placed river. Invalid brush footprints are rejected without
+partially painting that application. Subregions stay within their parent region
+and split into connected pieces; paint a region name to change the parent.
+Custom names retain their spelling in the native geographic labels and panels.
+The offline defaults use the shoreline atlas for regions/subregions and named
+island groups. Other unassigned names remain native-generated; the preview is
+not a full simulation of native water, river or mountain naming.
+
+**Open JSON** loads an exported project without executing code; **Export JSON**
+saves a portable project without changing the mod. **Save Changes** validates the
+complete project, creates and verifies a timestamped backup of the old map in
+`tools/map-editor/backups/`, then atomically replaces and verifies the authored map
+module in both source and the installed mod. Close Civ VII first and install
+current source before the first save. Stale/conflicting installations are refused
+rather than overwritten. Edited terrain and placements apply to new Colossal
+Earth games. The geographic UI also reads name assignments on recognized existing
+128 x 128 Colossal Earth maps; the editor never rewrites save files. An unsaved
+browser session is not persisted.
+
+The preview shows authored geography, not a seed-exact simulation of Civ VII.
+Unedited feature/resource cells retain native generation. Explicitly clearing
+a cell suppresses its generated feature/resource; **Restore** restores the loaded
+value and its original authorship. River cycles and unknown definitions are rejected.
+Palettes include installed DLC and all Ages, which must also be enabled/available
+in the game being created. Authored features infer their native-required biome
+when the biome has not been explicitly edited. Native-invalid decorations are
+omitted with an `ANTHROPROCENIA WARNING` naming the feature and coordinates, so
+one incompatible decoration cannot abort Historical Homelands start placement.
+Authored terrain and explicit biome choices are preserved. Unknown definitions,
+invalid resource placements and invalid multi-tile wonder footprints still
+produce an `ANTHROPROCENIA EDITOR` error.
+Native acceptance testing completed all 63 historical start assignments: 32 of
+35 distinct civilizations used their exact authored primary, while the Gaels,
+Assyria and Babylon used nearby legal fallback sites. Duplicate civilizations
+received separate starts. Six incompatible authored decorations were reported
+and omitted without aborting generation.
+
+To restore a backup, close the game and editor, reopen its `project.json` with
+**Open JSON**, then use **Save Changes** (which creates another backup).
+The backup's `source-editor-map.js` and `installed-editor-map.js` also preserve
+the exact previous modules for manual recovery. Rebuilding the base Earth map
+does not overwrite the separate authored editor module.
+
+After changing coastlines, run `node .\tools\map-editor\reconcile.mjs` to preview
+civilization-start cleanup. Add `--apply` to back up and save through the same
+verified source/installed-map workflow. Valid primary starts are preserved;
+flooded or mountainous primaries move to nearby passable homeland tiles, and
+alternates stay on the same connected landmass and named region. Random native
+resources are relocated off active historical primary starts; explicitly painted
+resources still take precedence and may require moving a start yourself.
+Island/region names and source calibration now follow the live shoreline, including
+existing saves; added land inherits nearby authored geography rather than stale
+ocean coordinates. New-game continent seeds also follow the edited coastline.
+
+The native city-border ownership handler is guarded against allocating orphan
+GPU overlays for already-unowned land, and defers unsettled ownership until its
+city is available. The December crash logs report an Intel DX12 GPU failure
+with command-set/render-job exhaustion. Regression tests verify the allocation
+fix, but do not establish that it eliminates that native GPU crash; replaying the
+affected save still requires an in-game acceptance test after a verified full
+Saves backup outside the game's save tree.
+
+Version 134 introduces **Colossal Earth**, a separate 128 x 128 map entry and
+the new default when YnAMP is enabled. Legacy Giant Earth identifiers and
+180 x 94 data remain unchanged for existing saves.
+
+The new map uses a Lambert cylindrical equal-area projection with a
+52.68035-degree standard parallel for the native hex-grid aspect ratio.
+Every tile represents approximately 31,132 square kilometres. Natural Earth
+50m public-domain coastlines, lakes, and river geometry provide the geographic
+base; 582 matched city anchors calibrate imported YnAMP terrain/climate and
+source-coordinate metadata. This is not a stretched 180 x 94 raster.
+Relative areas are preserved by the base projection, not shapes or distances.
+Version 148 refines those gameplay exaggerations: Baja California tapers from
+three tiles at its northern root to two below it and a one-tile tail. Italia's
+leg slopes southeast into a Calabrian toe and distinct Apulian heel, separated
+by an Ionian coastal notch. Its northern attachment moves one tile northwest,
+and Greece's northern attachment moves one tile east to preserve water between
+them. Malaya has a one-tile shaft and a two-by-two southern tip. Japan follows
+a southwest-to-northeast Honshu arc with a compact Kyushu, horizontal Shikoku
+and separate northern Hokkaido. Iberia connects to Europe through a two-wide
+Basque corridor. The Philippines and Sulawesi use connected, one-tile-thick
+branches with water between their arms; Sulawesi is two columns narrower and the Philippine island groups have
+explicit narrow land joins. Corsica, Cyprus, Bali, Malta and the Balearic Islands
+are single tiles; Crete is two horizontal tiles and the Lesser Sundas form a
+four-by-one strip. Britain's northwestern and northeastern corners become
+coastal water. Florida and mainland Scandinavia extend one row. Mainland Mexico
+beside Baja gains one or two tiles of width without closing the Gulf of California.
+Africa moves two columns east with its climate, rivers, historical starts,
+wonders and resource-region bounds. Sicily is adjusted south/east to retain
+water separation from both Africa and the Italian boot. Denmark and Sinai are three-hex
+triangles with coastal water around their non-mainland edges; Brittany gains
+one western coastal tile. The Hedjaz gains one western coastal tile per row;
+the Red Sea channel shifts locally west, trimming only the adjacent African
+coastal edge while preserving the surrounding outlines and the Sinai triangle.
+The sea remains connected to the Gulf of Aden. Panama connects North and South
+America through a one-tile-wide neck.
+
+Hawaii has a four-tile Big Island and single-tile outer islands. New Zealand's
+North Island loses one tile of width per row and its South Island gains two
+southern rows. Both main New Zealand islands join coastal-water migration
+routes through Micronesia, Melanesia, Tonga, Samoa and Tahiti, with additional
+Indian Ocean and eastern Pacific island stops. Minor ocean islands are single
+tiles. Eighty-two marine connectors use seeded bends and varying one-, two-
+and three-tile cross-sections. Additional routes connect the Indian, Pacific,
+Caribbean, Mediterranean and North Atlantic island chains to nearby landmasses.
+Routes and width changes are baked deterministically into the Earth map, so
+multiplayer clients receive identical geography rather than independent rolls.
+Routes remain water and do not
+alter naval movement rules. Starts and alternates remain on their assigned
+island or peninsula. These terrain changes require a **new Colossal Earth game**;
+loading an existing save does not rewrite its terrain.
+
+Both Earth and Randomized demote shoreline mountains to hills, including
+mountains reintroduced during native generation. Inland mountains remain, with
+at least one non-mountain land tile between mountains and marine water.
+
+Madagascar unlocks in Exploration from Achaemenid Persia, Aksum, or Javanese.
+Its Malagasy civic and unit/building kit uses existing detailed Javanese and
+Zimbabwe artwork. Buganda supplies a nonhistorical Modern gameplay continuation.
+
+River widths remain Civilization
+VII gameplay representations rather than literal real-world widths.
+
+The data build includes geographic starts for all supported civilizations,
+projected city names, natural-wonder positions, resource/cultural-region extents,
+and geographically projected directed river channels. Existing YnAMP map-scoped setup options are
+cloned from the native setup schema. Anthroprocenia's authored region hierarchy
+uses the recorded geographic calibration; the distance scale follows the
+viewport's latitude instead of claiming uniform distances.
+Native v135 reached actual playable turn 1 with all 63 geographic starts and
+the Anthroprocenia Map View visible. Fifteen wonders were placed in that run.
+Loading can wait for frontend readiness while the game is in the background;
+foregrounding it allowed Begin Game and gameplay to appear.
+Version 135 assigns continents to coastal cells changed by native terrain
+validation and gives all nineteen supported natural wonders direct geographic
+anchors, checked to within one coarse world tile rather than inheriting
+distorted source-raster positions.
+Version 136 additionally checks wonder-anchor land/water domains and includes
+the real Hvita channel required by Gullfoss. Its native run placed seventeen
+of nineteen wonders and all 63 true starts.
+The experimental v137 post-finalization river-class change did not fix the
+remaining sites and has been removed. Version 138 instead prepares the
+upstream river-edge elevation drop and southern Tonga coastal-cliff geometry
+before native river finalization, keeping the native placement constraints.
+Native acceptance of these last two site corrections is still in progress.
+
+Version 139 replaces the repeatedly painted terrain, territory, and fog canvases
+with retained, bounded SVG path batches, addressing the observed 49,152-item
+native renderer exhaustion. Natural-wonder holes remain intact across batch
+boundaries, and retained map viewports reset when returning to the minimap.
+The small, layout-dependent natural-wonder canvas remains; a long native
+session is still required to accept the renderer change.
+
+Version 140 removes the old canvas-bound assumptions from tile picking and
+selection arrows. Both use the same world/screen transform as the retained
+map, including pan, zoom and vertical aspect. Native 3D camera isolation stays
+intact. Hovering native or mod UI blocks camera input and clears queued zoom;
+button-state checks, capture-phase releases, blur, window exit and pointer
+cancellation stop abandoned drags. Completed selection boxes also release
+their drag state before consuming the click.
+
+Version 141 projects the dotted tile cursor through the same screen transform,
+including vertical aspect; the outline follows the actual tile boundary rather
+than inheriting the retained background's viewport size. Map clicks are consumed
+and routed to the native world-input handler using the corresponding plot,
+instead of reaching the hidden native map at an unrelated screen coordinate.
+Paired DOM/engine click notifications submit only once, and drag releases and
+native UI retain their existing input guards.
+
+Oversized starting rosters resolve random civilizations within the selected
+Age's owned civilization pool, repeating that pool rather than admitting later
+Ages. The host verifies every assignment before launch. On random maps,
+duplicate civilizations occupy connected groups of literally adjacent legal
+starting tiles; this intentionally overrides their usual starting separation.
+Unique-civilization starts and authored Earth TSL placement are preserved.
+These setup and input changes have regression coverage, but still require a
+fresh 63-player native game and live mouse/controller acceptance.
+
+Diplomacy keeps committed map geometry allocated but hidden, suspends expensive
+panel/town work during leader scenes, and delays resumption until the transition
+settles. Quiet cameras warm up to twelve nearest revealed town geometry caches,
+one town per scheduled slice, without spawning hidden scenes or changing gameplay.
+The Regions Panel adds fog-safe civilization territories, validates subregion
+parents (including numeric ID zero), and orders coordinate-bearing rows by
+wrapped geographic proximity while retaining their parent hierarchy.
+Country labels receive a subtle dark text shadow.
+During horizontal map wrapping, old river, route, border and label geometry stays
+hidden until each layer has rebuilt for the new columns; failed layers remain
+hidden and report an error rather than briefly appearing at the wrong location.
+Stale roots also suppress opacity so explicitly visible child labels cannot
+escape the wrap gate; only a successful redraw removes that suppression.
+
+Crowded unit circles share a pan-translated layer, avoiding per-circle geometry
+updates while moving the map. Unchanged native icon textures and owner tints
+are reused. Full-health units allocate no SVG health ring; damaged units retain
+their colored percentage ring, which hides on healing and restores on renewed
+damage. Icon mode draws one circle per actual unit instead of repeating its
+ten health-dot anchors, allowing 500 distinct units within the existing DOM
+budget. Selection, owner colors, damaged-health labels and the source anchors
+used by townscapes, roads and population locations are preserved. These changes
+do not reduce icon resolution or increase the renderer's object budget.
+
+Realistic calendar age caps now compensate for native Marathon's 300% cap
+multiplier: turn 4,200 in Antiquity at 1x corresponds to approximately 95%,
+not 32%. Tech/civic/event progress stays disabled. Existing accrued points are
+not rewritten; saves beyond the corrected cap may transition on resumption.
+Native integer caps can move an endpoint up to two turns later than the calendar
+budget. These database/regression checks are not yet native save acceptance.
+
+Gaels and Athabaskans join Antiquity; Eire and Caledonia join Exploration, and
+Ireland joins Modern. Exploration Eire retains its former Ireland internal ID
+for save compatibility. Caledonia represents the Scottish Highlands and western
+seaboard, with a separate path from Picts/Gaels to modern Scotland. Modern Ireland
+follows Eire and emphasizes practical learning and agricultural cooperation.
+The prior
+Pictish slot is restored to Picts, retaining its IDs and northern Scottish kit.
+Each added civilization includes six branching civics (also expanded by the
+tripled research generator), four traditions, two buildings, a quarter, an
+improvement, military upgrades, a scout, histories, original engraved symbols
+and painted landscape illustrations, naming support, transitions, and both
+legacy and Colossal Earth starts. Native 3D assets remain explicit approximations.
+Athabaskans focuses on northern Dene communities, not a single timeless state;
+its whole-name pools include later recorded names, not an Antiquity census.
+Narration recording remains paused.
+
+Version 140 replaces the initial Gaels/Dene/Ireland geometric artwork with
+original detailed engraved symbols and painted scenes, matching the other
+added kits. Future kits must use that established artwork style, transparent
+recolorable white symbol masks, and globally unique asset basenames. Import
+the three kits with `tools/build-gaelic-dene-art.py --art-atlas <atlas>
+--scene-atlas <scenes> --scene-cuts <row1> <row2>`; the importer rejects atlas
+cuts through foreground artwork rather than silently clipping symbols.
+For another atlas, pass `--keys CALEDONIA IRELAND_MODERN` and one
+`--scene-cuts` row between the two painted scenes.
+
+Settlers require population 3 and retain their native settlement-count cost
+model with 3% escalation per settlement instead of 20%. The requested one-eighth
+rate would be 2.5%; the native integer field uses the explicitly selected 3%
+approximation. Base production now follows the calibration above. The native touching-borders
+relationship event changes from -10 to -50, making border contact five times
+as damaging without forcing wars or changing unrelated diplomatic events.
+
+### Settlement capacity
+
+The base Settlement Limit and every positive native/DLC/mod settlement-cap
+bonus are tripled, including technologies, civics, policies, legacies,
+civilizations, leaders, attributes, mementos and generated research effects.
+Native starting caps of 3/8/16 become 9/24/48; later-age minimum semantics stay
+intact. Negative penalties (including Babylon's age-scaled penalty), city-only
+limits, over-cap unhappiness and unrelated yields are unchanged.
+An always-on load-order-25000 gameplay pass matches the native
+`EFFECT_PLAYER_ADJUST_SETTLEMENT_CAP`, after research/content generation, and
+records original arguments so repeat application does not compound scaling.
+English shell/game descriptions update only literal positive Settlement Limit
+bonuses; native parameterized descriptions use the scaled Amount directly.
+Database changes do not retroactively replay already-consumed permanent
+modifiers in existing saves; a new game is the reliable way to receive all
+scaled unlocks. Native gameplay/save/multiplayer acceptance remains outstanding.
+Validate against installed native Base/DLC data with
+`python .\tests\settlement-cap-native.py`.
+
+AI settlement diagnosis: the captured AI already
+has sufficient population and spare settlement capacity, but its founding
+operation cannot recruit a settler while its capital builds a wonder. Version
+140 extends the native three-turn allowance on its two initial settler
+recruitment nodes to 30: the native military production-recruitment allowance
+of ten, tripled for Marathon production. The allowance stays positive and
+bounded, like native explicit unit-creation requests, rather than assuming
+the in-progress node's -1 setting also works for new-unit production.
+This is a targeted slow-production compatibility correction; native gameplay
+acceptance is still required. No free units, population-rule bypass, or global
+AI balance changes are included in that recruitment patch itself. Version 141's
+separate settler/cap/border adjustments are described above. Live AI settlement, diplomacy timings,
+new-civilization gameplay, save/reload, and multiplayer still need acceptance.
+The native smoke test reached live Map View and unit selection from a turn-65
+Colossal Earth save. Desktop input interruptions blocked the full camera/AI
+run; no post-change AI settler production or new settlement is yet accepted.
+
+Major-civilization AI now receives additional native expansion-budget and
+new-city-value biases of 300, plus a Settler-production bias of 600. Trainable
+or purchase-only naval units receive a production bias of 400, with naval-unit
+and naval-combat-value biases of 300. City Founding can self-start and run up to
+six concurrent operations instead of one. Existing Naval Superiority operations
+also allow six concurrent operations. Both use priority 3, still below City
+Defense's 4. Native valid-site
+checks, recruitment/escort behavior, population requirements, settlement rules
+and civilization-specific biases remain in place; no free units are granted.
+The bindings, operation limits, unchanged costs outside the separate discount pass and repeat-application
+safety are checked against all three installed Age databases with
+`python .\tests\ai-settlement-native.py`. Increased settlement and ship counts still
+require native gameplay acceptance.
+
+Rebuild map data with `node .\tools\build-colossal-earth.mjs`. The tool reads the
+installed original YnAMP source, caches public-domain Natural Earth inputs in
+the temporary build-data directory, and records their SHA256 digests in the
+generated metadata. `YNAMP_PATH`, `CIV7_BASE`, and `ANTHRO_GEODATA` can select
+existing local inputs/cache locations. No map data is downloaded during play.
+
 Version 107 fixes loading-screen icon feedback and scopes custom unit abilities
 to their native unit classes to prevent new-game initialization stalls.
 Fully restart Civ VII after installing; no civilization features need disabling.
+
+Version 129 adds the authored Giant Earth region/subregion hierarchy, compact
+country roots, terrain-contrasting identity colors, zero minimum settlement
+spacing, branching research with tenfold final costs, and six city development
+projects. Prehistoric production is retired with save-compatible ancient upgrade
+paths. This batch does **not** resolve the outstanding native 180 x 94 Giant Earth
+new-game initialization error; data/schema tests are not proof of native loading.
+
+Version 131 adds Nahuatl, Algonquin, and Innu in Antiquity; Purepecha and Inuit
+in Exploration; and Guatemala and Haida in Modern. Scotland and Afghanistan
+already exist and are not duplicated. Each new civilization has an authored
+kit, history, city/personal naming support, original 2D scene/emblem/unit/
+construction art, and five terrain-checked Giant Earth start candidates.
+Native 3D models are reused through visual remaps, not newly authored meshes.
+The seven new civic trees are included in the tripled research expansion.
+Native schema and automated checks pass; new-civilization live gameplay and
+multiplayer acceptance remain unverified.
+
+Version 132 supplies four original-art alternate emblems for all 104 supported
+native/DLC/custom civilizations: 416 alternatives plus their default emblems.
+It reuses each culture's original unit/construction illustrations and, for
+small rosters, composes paired or stacked versions of that same culture's art.
+Lakhota and Navajo also receive 18 original engraved replacements for their
+older prototype icons; their scene art is preserved. Country emblems use
+cached PNG masks instead of per-instance engraved SVG geometry. This is a
+rendering-path improvement, not a claim of measured native FPS gains; native
+visual acceptance and full multiplayer testing remain outstanding.
+
+Version 133 recognizes both hyphenated and underscore-form native
+civilization backdrop names. The current overview requests names such as
+`bg_panel_anthro_nahuatl.png`; these now resolve to the same original scene
+as selection/details instead of requesting a nonexistent BLP asset.
+Town refresh requests also coalesce once the camera is quiet, so repeated
+requests cannot indefinitely postpone the next incremental work slice.
+Fresh camera input still retains the 250 ms quiet-period debounce.
+
+The v132 Antiquity Nahuatl/Tiny/Pangaea control reached actual native turn 1
+with Map View and working unit/settlement-location selection, and was saved
+under a new control name. This does not certify every kit action or multiplayer.
+The same v132 content also reached actual turn 1 on native Pangaea/Colossal
+128 x 128 with 63 players, including the three new Antiquity civilizations
+as initialized AI players; that control was saved separately too.
+Protected native controls also reproduced error `5c1317d7` before terrain
+generation on original 180 x 94 Giant Earth with only two major players,
+and on native Pangaea at that same grid with 63 valid major players.
+The failure is therefore neither Giant Earth's authored terrain alone nor
+a 63-player-only case. Its original dimensions remain unchanged; no
+resampled map is presented as a fix.
+
+The v129 Tiny/Pangaea and Islands native control reached actual turn 1 with
+responsive Map View. A matched gameplay/provider 180 x 90 diagnostic still
+failed during native Giant Earth initialization, before terrain generation;
+this is not explained by a 16,384-tile budget alone. The original provider and
+180 x 94 gameplay definition were restored byte-for-byte without changing the
+source terrain. Native test launches can rotate autosaves: back up and verify
+the entire Saves directory outside the game's save tree before testing.
+
+## Historical civilization succession
+
+Version 130 adds these succession rules and the original-terrain Greenland
+and California atlas corrections.
+
+The authored paths in
+[`tools/civilization-predecessors.json`](tools/civilization-predecessors.json)
+replace civilization-unlock requirements and their setup explanations together.
+All 71 supported base-game, DLC, and added Exploration/Modern civilizations
+have paths from the immediately preceding Age. This includes the new
+Purepecha, Inuit, Guatemala, and Haida definitions rather than placeholder
+entries for future civilizations.
+
+Examples: Byzantium follows Rome, Greece, or Thrace; Majapahit follows Khmer,
+Javanese, or Tonga. Leader recommendations remain recommendations, not unlocks.
+Leader, resource, and other gameplay alternatives are removed from these
+civilization unlocks. The bypass setup option is hidden and saved bypass values
+are reset and checked before a new single-player or host multiplayer launch.
+Direct starts in later Ages retain native starting-civilization selection.
+
+These are gameplay succession paths, including regional, territorial, and
+maritime connections, not claims that distinct peoples descend from one
+another. Where the roster lacks a literal predecessor, broader regional
+handoffs are used: for example Iberian/Andean/Atlantic paths to Brazil,
+Iberian/Maghrebi paths to Portugal, and a northern maritime path to Haida.
+Venetian territories provide an additional territorial path to the Ottomans.
+Every currently available Antiquity and Exploration civilization has at least
+one next-Age choice. Regenerate rules with
+`python -B .\tools\build-civilization-transitions.py` after editing the paths.
+The civilization generator also rebuilds and validates succession automatically.
+
+The rules are verified against the installed schemas and DLC, including
+matching setup/gameplay paths and repeat loading. Actual age-transition,
+old-save cached-unlock, and multiplayer acceptance checks remain outstanding;
+do not treat schema checks as complete native gameplay certification.
+A native v130 direct Exploration/Tiny start reached turn 1 and responsive Map
+View, confirming that the later-era start exception worked in that control.
 
 ## Map View startup (version 122)
 
@@ -121,25 +688,28 @@ untouched.
 
 ## Settlement spacing
 
-Anthroprocenia sets the native `CITY_MIN_RANGE` parameter to **2** instead of
-the default **3**, in every Age and game mode. This is the native hex-range
+Anthroprocenia sets the native `CITY_MIN_RANGE` parameter to **0** instead of
+the default **3**, in every Age and game mode. Other native placement restrictions
+(such as occupied city-center tiles) remain in effect. This is the native hex-range
 setting, not a separate simulated-settlement rule. Existing settlements are
 not moved. Fully restart Civ VII and reload your game after installation;
 multiplayer participants must all install the same change.
 
 ## Geographic and population update (version 125)
 
-Realistic x10 and x20 are available in single-player and multiplayer setup.
-Their Antiquity / Exploration / Modern turn budgets are respectively
-440 / 540 / 240 and 220 / 270 / 120. Research, civics, celebrations and calendar
-increments follow the selected multiplier; other costs retain Marathon pacing.
+Realistic x1, x2, x3, x4, x6, x12, x24, x48 and x60 are available in single-player
+and multiplayer setup. The retired x5, x10 and x20 identifiers remain supported
+for loading existing saves but are no longer offered. Research, civics, celebrations and calendar
+increments and production follow the selected multiplier; other costs retain Marathon pacing.
 Start a new game to select a different speed.
 
-Colossal is an explicitly experimental **256 x 160** option, with twice
-Ludicrous's width and height (four times its tile area). The native 1.5.1
-oversized-width failure is not fixed by registering this option; it is expected
-to fail native generation. Ludicrous remains the tested 128 x 80 option, and
-Giant Earth retains its original 180 x 94 dimensions.
+Colossal uses **128 x 128** (16,384 tiles), 60% more tiles than Ludicrous.
+It completed native 1.5.1 Continents and Islands generation and loading with
+**63 players**, then entered gameplay. This is the largest configuration verified
+here, not a guarantee for every machine or map script. Increasing either axis
+to 129 failed at native map initialization; even-sized 130 x 128 and 128 x 130
+controls failed there too. Ludicrous remains 128 x 80, and Giant Earth retains
+its original 180 x 94 dimensions.
 
 Map scale is anchored to Giant Earth at 100 miles across a tile. Other recorded
 dimensions use `100 * sqrt((180 * 94) / (width * height))` miles per tile,
@@ -152,13 +722,36 @@ Nearby duplicate names can use geographically justified Eastern/Western or
 Northern/Southern pairs; remote duplicates get distinct invented place stems.
 Single-tile procedural peaks use Mount names. Native Earth names are preserved.
 
-Regions of at least eight land tiles have deterministic connected sub-regions.
+Procedural regions of at least eight land tiles have deterministic connected sub-regions.
 They appear below their parent in the Regions and Population panels, with
 independent known-tile populations, settlements and territorial statistics.
 The Regions panel provides a Sub-regions filter and separate expansion arrows,
 leaving parent selection available. Sub-regions reuse map labels, boundaries,
 hover shading and offscreen selection arrows. Expansion and background
 statistics refresh preserve scrolling; searches, filters and page changes reset it.
+
+Giant Earth and its correctly projected regional crops instead use an authored
+parent/subregion atlas in the original 180 x 94 source coordinates. Egypt/Nubia
+remain in Eastern North Africa and Maghreb/Sahara in Western North Africa.
+The requested European, Asian, Australian, Oceanian, Greenland, North American,
+Amazonian and Andean groups have named children rather than generic compass
+splits. Even a small surviving child is retained; children without any land
+in the selected crop are not fabricated. Every parent land tile belongs to
+exactly one child, including detached islands. Atlas parents may therefore be
+multipart; ordinary unlisted mainland regions remain connected.
+
+Obvious spellings are corrected (Ethiopia, Aquitaine, Ontario, Newfoundland,
+Massachusetts, Louisiana, Mississippi, Arctic and Australia). Malaya replaces
+The Malayan Peninsula at the subregion level. Sakhalin and Aotearoa resolve the
+requested Sakhil/Aoreta labels; the supplied Zagrab label is retained. Latvia
+is placed in Eastern Europe rather than Scandinavia. Duplicate Arizona is
+removed. Unlisted necessary geography and natural island, river, water and
+mountain features are retained separately. The older version-specific region
+layouts documented below are superseded by this authored hierarchy.
+An optional local regression evaluates the original YnAMP tile data, ensuring
+every authored child has nearby real land rather than passing only synthetic
+geometry fixtures. Greenland uses its actual source-continent footprint,
+including the wrapped northern tip, without absorbing Arctic Canada.
 
 Completed native unit production records the originating settlement and unit
 identity in the observer-scoped save. Its modeled manpower is deducted once
@@ -275,12 +868,17 @@ urban building placement and purchase rules.
 | Barter Post | +2 Gold |
 | Story Circle | +1 Culture, +1 Happiness |
 
-Three unrestricted Antiquity units supplement, rather than replace, native units:
-**Latched Reed Oarboat** (25 Production, 15 Combat/10 Ranged/5 Bombard,
-2 Movement), **Clubman** (20 Production, 12 Combat), and **Stone Thrower**
-(20 Production, 3 Combat/10 Ranged/3 Bombard, range 1). They are deliberately
-cheaper and weaker than the Galley, Warrior and Slinger respectively.
-The oarboat still needs a legal naval deployment location.
+The prehistoric Latched Reed Oarboat, Clubman, and Stone Thrower are retired:
+they cannot be trained or purchased. Use the native **Galley**, **Warrior**,
+and **Slinger**, with their normal unlocks and deployment rules. Legacy unit
+IDs remain for save compatibility, with upgrade paths to those counterparts.
+
+Six repeatable **city development projects** improve Food, Production, Gold,
+Science, Culture, or Happiness. Each completion adds +1 of its yield per turn
+to the constructing city. Base cost is 180 Production, with an additional
+120 per completed copy before native game-speed scaling. These use native
+project/completion modifiers, not client-side yield edits. Native completion
+and save/reload verification is still pending.
 
 Every civilization also gains a **gold-purchase-only land unit** in each Age:
 
@@ -301,18 +899,23 @@ On Giant Earth, Italia also includes all land-connected South Europe tiles;
 water-separated islands retain their own names. Diplomacy's hanging cloth
 banners are hidden, while leaders, lighting and diplomacy controls remain.
 
-## Expanded civilizations (versions 106-119)
+## Expanded civilizations (versions 106-141)
 
-The expansion contains **47 civilizations** across all three Ages:
+The expansion contains **59 civilizations** across all three Ages:
 
-- **Antiquity (13):** Britons, Suebi, GoTurks, Caralans, Wagadu, Javanese,
-  Slavic, Orinoco, Iberia, Thrace, Scythia, Nordic, and Pictish.
-- **Exploration (17):** Lakhota, Navajo, Zimbabwe, Byzantium, Ayutthaya, Aztec, Mohawk, Franks,
+- **Antiquity (18):** Britons, Suebi, GoTurks, Caralans, Wagadu, Javanese,
+  Slavic, Orinoco, Iberia, Thrace, Scythia, Nordic, Picts, Gaels, Athabaskans, Nahuatl, Algonquin, and Innu.
+- **Exploration (21):** Eire, Caledonia, Lakhota, Navajo, Zimbabwe, Byzantium, Ayutthaya, Aztec, Mohawk, Franks,
   Seljuk Turks, Rus, Lombards, Timurids, Venice, Almohads, Khwarazmians,
-  Papal States, and Taino.
-- **Modern (17):** Ashanti, Wafdist Egypt, Serbia, Indonesia, Portugal,
+  Papal States, Taino, Purepecha, and Inuit.
+- **Modern (20):** Ireland, Ashanti, Wafdist Egypt, Serbia, Indonesia, Portugal,
   Hungary, Tahiti, Gran Colombia, Vatican, Berber, Sweden, Afghanistan,
-  Kazakh, Scotland, Dominican, Haiti, and Brazil.
+  Kazakh, Scotland, Dominican, Haiti, Brazil, Guatemala, and Haida.
+
+Algonquin is not a synonym for all Algonquian-speaking peoples, and Innu and
+Inuit are distinct. These kits document compressed chronology, descriptive
+English element titles, and approximate native models. Some personal-name
+pools include later or post-contact names, not an Antiquity census.
 
 The former Antiquity Taino identity is now **Orinoco**, with an Orinoco-basin
 history and kit; its internal `TAINO` key remains for compatibility.
@@ -336,11 +939,12 @@ not claims of an Exploration-era census or archaeological reconstruction.
 Each has a civilization ability, a unique military replacement line and
 Scout (Explorer in Modern), two
 ageless unique buildings forming a unique quarter, a unique rural improvement,
-and six branching civics with three additional masteries and four slottable
-traditions. The two research branches converge at a final civic; masteries
+and six branching foundation civics with three additional masteries and four
+base slottable traditions. The research expansion triples each six-node tree
+to eighteen subject-following nodes. The two foundation branches converge at a final civic; masteries
 provide an additional application of the indicated civic's first bonus.
 The mod also supplies city names, alternate
-map emblems and culturally supported personal-name families.
+map emblems where implemented and culturally supported personal-name families.
 
 Original painted settlement scenes replace unrelated native civilization
 backgrounds in the menu and loading screen. Individually authored white,
@@ -425,8 +1029,20 @@ Map View applies the primary color through native Gameface image tinting rather
 than CSS masks. Native unit flags use the contrasting secondary color above
 their primary-color interiors. Health rings and non-unit icons are unchanged.
 Generated country names avoid artificial hyphens while
-preserving authentic hyphenated names. Native tooltips no longer recursively
-expand already-replaced civilization names. War-front markers are many-pointed
+preserving authentic hyphenated names. Regional qualifiers use established
+adjectives such as Hanoverian, Norman, Breton, Saxon and Flemish, with the shared
+city-adjective rules for other names, rather than indiscriminately appending "an".
+Native tooltips no longer recursively
+expand already-replaced civilization names. Displayed countries now use the
+shortest selected cultural, era, or capital root below the Age's government-title
+threshold (4/8/12 cities and towns); at or above it, government words remain.
+Only actual duplicate roots receive geographic qualifiers: Western Han
+and Eastern Han, but simply Han when it stands alone. Protected Roman historical
+titles remain. Alternate presentation roots include Qin/Zhou for Han, Tang/Song
+for Ming, Olmecs/Zapotecs for Maya, and Toltecs/Mexica for Nahuatl. These do not
+change civilization identity, kits, or unlock ancestry. The naming catalog uses
+the same compact labels, and cached older labels refresh.
+War-front markers are many-pointed
 stars, military locations are triangles, and the independent Unit dots and
 Building dots settings also control their map markers and hit targets.
 
@@ -462,8 +1078,11 @@ distance from the original start, which remains YnAMP's first choice.
 | Orinoco | Orinoco basin, South America | 161, 39 |
 | Thrace | Upper Hebros, Plovdiv region | 29, 60 |
 | Scythia | Lower Dnieper steppe, Kamyanka region | 37, 67 |
-| Nordic Communities | Funen, Voldtofte/Odense region | 20, 74 |
+| Nordic | Funen, Voldtofte/Odense region | 20, 74 |
 | Picts | Moray Firth/Inverness region | 9, 81 |
+| Gaels | Tara / eastern Ireland | 6, 75 |
+| Athabaskans | Great Slave Lake regional approximation | 133, 78 |
+| Ireland | Armagh / northern Ireland | 6, 76 |
 | Zimbabwe | Great Zimbabwe/Masvingo | 30, 16 |
 | Byzantium | European shore of the Bosporus, Constantinople region | 31, 60 |
 | Ayutthaya | Chao Phraya basin, Ayutthaya | 75, 42 |
@@ -496,6 +1115,18 @@ distance from the original start, which remains YnAMP's first choice.
 | Dominican Republic | Santo Domingo, eastern Hispaniola | 156, 47 |
 | Haiti | Port-au-Prince, western Hispaniola | 155, 46 |
 | Brazil | Rio de Janeiro | 167, 22 |
+| Nahuatl | Nahua highlands, Pachuca/Tollan regional approximation | 139, 51 |
+| Algonquin | Ottawa River | 153, 71 |
+| Innu | Uashat/Sept-Iles, Nitassinan | 158, 74 |
+| Purepecha | Western Mexican lake-basin highlands | 136, 49 |
+| Inuit | Labrador Inuit, Lake Melville coastal region | 163, 75 |
+| Guatemala | Guatemala highlands | 145, 44 |
+| Haida | Haida Gwaii, source Queen Charlotte marker | 128, 73 |
+
+Innu and Inuit candidates may occupy ordinary source tundra, which YnAMP
+converts to Tundra-biome land. Source snow, water, and mountains remain
+excluded. The Inuit primary uses the Labrador coast rather than a
+permanent-snow Iqaluit cell; no terrain is resampled or altered.
 
 These are map-scale homeland approximations, not claims of exact ancient
 capital coordinates. Early Slavic origins and the identification of Koumbi
@@ -762,7 +1393,11 @@ in the Regions panel without changing their physical partitions.
 
 Advanced Setup defaults remain **Score Victory off** and **Apex Civilization
 Transition**. Boolean defaults are stored numerically for the native setup UI.
-Saved setups and player-selected options are not forcibly reset.
+Opening New Game reapplies these two defaults and enables **Historical Homelands**
+where the map supports it, after native saved-settings restoration. The native
+setup parameter API updates both the configuration and its displayed controls.
+Starting-civilization selection, seeds and other saved settings are preserved;
+players can then change all three options. Existing saves are unaffected.
 
 ## Setup, map layers and accelerated speeds (version 90)
 
@@ -776,11 +1411,11 @@ without hiding building or resource icons. Required Giant Earth regions now
 include North Africa, Western/Central/Eastern Europe, The Balkans, The Malayan
 Peninsula, Corsica and The Balearic Isles.
 
-**Realistic x2** through **Realistic x6** advance calendar time N times faster
+**Realistic x2, x3, x4, x6, x12, x24, x48 and x60** advance calendar time N times faster
 and scale research, civics and celebrations to 1/N of Realistic, with integer
-rounding. Age turn budgets are rounded up. Production, growth and other
-speed-adjusted costs use **Marathon-equivalent pacing on all Realistic speeds**,
-including the base speed; movement points are not multiplied. Skip Ahead dates,
+rounding. Age turn budgets are rounded up. Production follows the version-143
+60-turn starter calibration divided by N; growth and other speed-adjusted costs
+retain Marathon-equivalent pacing. Movement points are not multiplied. Skip Ahead dates,
 the native calendar and recorded life-years follow the selected multiplier.
 Choose a speed when starting a new game; existing recordings retain their dates.
 
@@ -908,8 +1543,8 @@ with four or more. Duplicate countries can sometimes use their occupied region
 or island instead of a north/south qualifier. Wars use the regions on both sides
 of the involved land border.
 
-Country icons choose between the native emblem and four original, civ-specific
-silhouettes for each of the 50 built-in/DLC civilizations, with no repeated
+Country icons choose between the default emblem and four original, civ-specific
+illustrations for all 50 built-in/DLC and 54 custom civilizations, with no repeated
 alternative artwork across civs. One seed is saved per game. Adjacent countries
 of the same culture receive different alternatives, using the native emblem
 as a fifth choice only when four alternatives are insufficient. Selection uses
@@ -917,10 +1552,12 @@ the full border graph, not visible territory, camera position, government, or
 country name. It is deterministic on reload and replay; border or civilization
 changes can require reassigning icons. Graphs needing more than five emblems
 are reported rather than silently assigning conflicting neighbors.
-Rome's alternatives are a tower shield,
-a crested helmet, the Colosseum, and an SPQR standard. Unknown modded
-civilizations retain their native emblem. Alternatives use pooled inline SVG,
-not repeatedly registered engine images, and follow the Civilization icons
+Rome's alternatives use its original Legatus, Legion, Basilica, and Temple of
+Jupiter illustrations. Smaller official rosters receive same-culture paired
+or stacked compositions rather than unrelated fallback art. Unknown modded
+civilizations retain their default emblem. Alternatives reuse mounted PNG
+alpha masks, without registering images or rebuilding SVG paths per country,
+and follow the Civilization icons
 checkbox and existing fog/territory placement.
 During active games, existing native civilization-icon surfaces use the same
 selected artwork. Player-tagged diplomacy entries, district emblems, diplomacy
@@ -932,9 +1569,19 @@ Leader, unit, building and resource
 art is unchanged, and main-menu/save-load icons retain their native artwork.
 Native UI emblems are independent of the Map View visibility checkbox.
 
+`python -B .\tools\build-civilizations.py` regenerates both custom and official
+alternate registries, validates the original official artwork, and builds the
+small-roster compositions. It does not import native stock textures. The
+Lakhota/Navajo original-art importer accepts a new two-column, seven-row atlas:
+`python -B .\tools\build-plains-southwest-art.py --art-atlas <original-atlas.png>`.
+
 The 63 default major-player slots have distinct, stable Map View colors,
 including duplicate civilizations. Both territory fills and secondary
-icon/border colors are tested for perceptual spacing. Native leader/civ UI now
+icon/border colors are tested for perceptual spacing. All 63 primaries have
+CIE76 separation of at least 20 from each other and 22 from every rendered
+terrain/elevation/water shade; secondary colors meet 12 against both sets.
+Primary lightness is at least L*=45, avoiding near-black identity colors.
+Native leader/civ UI now
 shares that palette; engine world-map colors and independent-power/barbarian
 styling are unchanged. With 63 colors, icons and
 labels remain important identification cues, particularly for color-blind users.
@@ -1109,8 +1756,12 @@ panels is scaled to 75%; ribbons, other screens, and native emblems retain their
 size. UI country replacement consumes repeated government suffixes, including
 the Maurya Tribal Alliance case, without changing leader titles. Country names
 keep only one government noun. Fully and exclusively controlled named land
-regions become optional country-name roots, considering every detached piece
-and unclaimed tile; Roman-capital and historical overrides remain authoritative.
+regions, subregions and island/archipelago features become optional country-name
+roots, considering every detached piece and unclaimed tile. Overlapping records
+count each tile once. Island roots additionally require a strict territorial
+majority, replace the cultural root and keep government wording; mainland roots
+use geographic adjective + people. Existing Roman-capital overrides remain
+authoritative.
 
 Townscape decoration previews start twice as far out as in v80. Close-up scenes
 can display up to 1,024 complete silhouettes instead of 512, using actual path
@@ -1138,8 +1789,9 @@ settlement-size bucket, not rerolled by redraws or leader changes. Historical
 pre-state/dynastic forms, era overrides, small capital states and distinct
 capital-derived roots are retained. Geographic qualifiers still compare canonical
 roots, regardless of alternate names or government titles; directional terms
-are not chosen at random. Outside the Roman-capital override, only despotisms
-with more than three settlements can receive an Empire title.
+are not chosen at random. Outside the Roman-capital override, despotisms and
+monarchies use Empire titles at 7/11/15 cities and towns in
+Antiquity/Exploration/Modern, respectively.
 
 Fully restart Civ VII after updating.
 
@@ -1385,11 +2037,18 @@ including paused autoplay, and waits for native player control to return before
 opening the native diplomacy menu. If control cannot be confirmed, an explicit
 error is shown instead of opening diplomacy in observer mode.
 The map's loading cover releases when the leader scene is showing. When Classic
-Leader Screens is enabled, a scene-wipe timeout also preserves its pending
-first-meet-to-hub handoff instead of leaving every diplomacy panel hidden.
+Leader Screens is enabled, a finished first-meeting introduction enters the normal
+diplomacy hub immediately, without a second opaque scene wipe/model-load gate.
+The introduction's animation and voice are retained; other cinematic wipes are
+unchanged.
+Regression tests cover this handoff and stalled-frame fallback; live
+first-introduction latency remains unmeasured because the isolated contact
+fixture did not trigger an introduction.
 Version 115 coalesces Classic Leader Screens' duplicate animation-frame updates
 and supplies a single, bounded timer fallback for its native transition updates
-when rendering frames stall. It does not force diplomatic actions or report
+when rendering frames stall. The fallback now invokes native updates only after
+100 ms without frame progress, so healthy introduction frames do not acquire
+extra timer-driven animation-frame chains. It does not force diplomatic actions or report
 failed scene/resource loading as success. The loading cover also releases after
 ten seconds with an explicit diagnostic, rather than indefinitely covering the
 native controls. During diplomacy, complete Map View render roots are suspended
@@ -1925,8 +2584,8 @@ are not converted between calendar modes. The date HUD checks the gameplay marke
 so games without the realistic-calendar database changes retain their native dates.
 
 **Start a new game after installing this version.** The mod now affects gameplay and saved games,
-not just the map UI. **Realistic** replaces Standard and remains the default,
-including for multiplayer; x2 through x6, x10 and x20 alternatives are available.
+not just the map UI. **Realistic x1** replaces Standard and remains the default,
+including for multiplayer; x2, x3, x4, x6, x12, x24, x48 and x60 alternatives are available.
 Its internal ID remains `GAMESPEED_STANDARD`.
 
 - **Antiquity:** 4,400 annual turns, from 4000 BCE through 400 CE, without a year zero.
@@ -1948,6 +2607,10 @@ does not triple research/civic costs. Integer rounding still applies.
 Agriculture and Chiefdom start from their immediate successors' base costs before
 the age multiplier; their final scaled costs are then divided by ten and rounded.
 Native cost scaling can round these opening costs by a few points.
+A final, late-loaded pass now multiplies all technology and civic costs by
+**10**, including added nodes and additive future-research increments. The
+calendar, promotion trees, and multiplicative progression parameters are not
+multiplied. Frontend research previews receive the matching cost adjustment.
 Celebration defaults absent from the database are supplied from the installed engine's native defaults.
 Other gameplay-overhaul mods can conflict with these settings.
 
@@ -1972,11 +2635,17 @@ default to **63 total players**, with their setup player ceilings raised to at l
 Smaller and unrelated provider sizes retain their original player defaults and limits;
 all existing human-player limits are preserved. Fewer players may still be chosen manually.
 Large maps with 63 players can substantially increase memory use and turn times.
+When participating players outnumber the available leader pool, random leaders
+are assigned deterministically from each player's valid choices before launch,
+balancing unavoidable repeats. Explicit selections remain unchanged. Normal
+player counts retain native random selection. Multiplayer assignment runs on
+the host; live multiplayer validation remains pending.
 The countdown setting does not remove the native age-progression rules.
 
 Ludicrous now uses **128 x 80** instead of YnAMP's 230 x 116, with matching setup
-labels. Native 1.5.1 tests reached generation at 128 x 94 but failed before generation
-at 130 x 94 and 180 x 80, with 63 players in each test. Giant Earth remains **180 x 94**
+labels. Earlier native 1.5.1 tests reached generation at 128 x 94 but failed before generation
+at 130 x 94 and 180 x 80, with 63 players in each test; those older failures did
+not isolate map dimensions from random-leader setup failures. Giant Earth remains **180 x 94**
 as requested; its full-width native initialization failure is unresolved. Changing
 Ludicrous dimensions does not rescale or crop Giant Earth's geography.
 The 128 x 116 candidate generated terrain and placed 63 players but crashed during
@@ -1992,8 +2661,11 @@ native generator reads its built-in size tables; without this, Giant could fail 
 sea-level options, start-position rules and restrictions are preserved. Provider-specific scripts
 such as YnAMP's Giant Earth are not replaced. No installed game files are modified.
 Restart and choose a map again in a fresh setup; older saved presets can retain the original
-unwrapped script path. Automated checks cover map initialization, not a complete native
-63-player terrain generation or full campaign, which still require live-game verification.
+unwrapped script path. Version 128 uses uniquely prefixed wrapper filenames to avoid
+native module-name collisions and native-compatible map-context logging. The installer
+removes only known, unmodified obsolete wrappers. Tiny completed native loading and
+entered turn-1 gameplay; Colossal completed native 63-player generation and loading.
+Full campaigns and live multiplayer still require verification.
 
 The starting age defaults to Antiquity, with Apex-only randomized civilizations. AI defaults to
 **Apex Civilization Transition**, with historical leader association and normal civilization
@@ -2077,9 +2749,10 @@ Country labels use the capital's name while it is the only settlement and has
 population two or less. Once it grows or a second town or city is founded,
 government and civilization naming rules apply. A civilization with no
 government yet uses a historical pre-state name, such as the Latin League for
-Rome or the Gallic Tribes for the Gauls. "Empire" is used only by a despotism
-with more than three settlements; larger oligarchies and monarchies are named
-as leagues, confederations or kingdoms. Oligarchic Gauls form a tribe
+Rome or the Gallic Tribes for the Gauls. Outside the Roman-capital override,
+despotisms and monarchies use "Empire" at 7/11/15 cities and towns in
+Antiquity/Exploration/Modern; large oligarchies remain leagues or confederations.
+Oligarchic Gauls form a tribe
 or, with four settlements, a tribal alliance; an oligarchic Greece with at
 least four settlements and an Athens or Sparta capital becomes the Delian or
 Peloponnesian League. Greek and Roman names can also derive from their capital.
@@ -2639,27 +3312,49 @@ Upload steps are in [Publish/PUBLISHING.md](Publish/PUBLISHING.md).
 
 Every installed native/DLC research tree and every Anthroprocenia civilization
 civic tree now has exactly three times its original node count. Attribute trees
-are deliberately unchanged. Each original subject is followed by two related
-applications or institutions; successors retain their original AND/OR choice
-semantics through those applications. Original node IDs, names, icons, quotes,
+are deliberately unchanged. Each original subject now follows its two related
+precursors as its cluster's prerequisite-dependent capstone; branches between
+subjects retain their original AND/OR choice semantics. Original node IDs, icons, quotes,
 unlock rows, civilization traits and tree-reveal modifiers are retained.
 
 With all currently installed official DLC, the counts are:
 
 | Age | Technologies | Common main civics | Other common civic branches | Test of Time civics | Civilization-specific civics |
 | --- | ---: | ---: | ---: | ---: | --- |
-| Antiquity | 16 → **48** | 14 → **42** | — | 35 → **105** | 12 native/DLC trees: 3 → **9** each; 5 native/DLC trees: 4 → **12** each; 13 Anthroprocenia trees: 6 → **18** each |
-| Exploration | 15 → **45** | 13 → **39** | Theology: 2 → **6** | 34 → **102** | 13 native/DLC trees: 3 → **9** each; 5 native/DLC trees: 4 → **12** each; 17 Anthroprocenia trees: 6 → **18** each |
-| Modern | 17 → **51** | 10 → **30** | Democracy, Fascism, Communism: 3 → **9** each | 37 → **111** | 6 native/DLC trees: 3 → **9** each; 9 native/DLC trees: 4 → **12** each; 17 Anthroprocenia trees: 6 → **18** each |
+| Antiquity | 16 → **48** | 14 → **42** | — | 35 → **105** | 12 native/DLC trees: 3 → **9** each; 5 native/DLC trees: 4 → **12** each; 18 Anthroprocenia trees: 6 → **18** each |
+| Exploration | 15 → **45** | 13 → **39** | Theology: 2 → **6** | 34 → **102** | 13 native/DLC trees: 3 → **9** each; 5 native/DLC trees: 4 → **12** each; 21 Anthroprocenia trees: 6 → **18** each |
+| Modern | 17 → **51** | 10 → **30** | Democracy, Fascism, Communism: 3 → **9** each | 37 → **111** | 6 native/DLC trees: 3 → **9** each; 9 native/DLC trees: 4 → **12** each; 20 Anthroprocenia trees: 6 → **18** each |
 
 Total civic nodes, including common branches and Test of Time: Antiquity
-**183 → 549**, Exploration **210 → 630**, Modern **212 → 636**. There are
-**1,306 new nodes** across **110 research trees**. Optional DLC is not required:
+**213 → 639**, Exploration **234 → 702**, Modern **230 → 690**. There are
+**1,450 expansion nodes** across **122 research trees**, or **725 → 2,175**
+research nodes overall. This ordering change adds no nodes. Optional DLC is not required:
 an extension is created only if its original node is present.
 
-### Exactly retained budgets, useful additional unlocks
+### Precursor clusters, branching research, and useful additional unlocks
 
-The original raw integer research budget is split across each expanded tree.
+Native technology/civic display names now describe their foundational stage
+(for example, Agriculture becomes **Early Cultivation**). Stable IDs,
+original descriptions, unlocks, mastery, and civilization restrictions remain
+intact, including the current renamed display text. The actual dependency order is
+**Seed Selection → Crop Rotation → Early Cultivation (original Agriculture ID)**.
+Every cluster uses this two-precursor chain, including civilization civics.
+Original incoming prerequisites now enter its first precursor; outgoing branches
+still depart from the original capstone. Serial requirements inside a cluster
+ensure both precursors are required even in native OR-format trees, without
+changing those trees' alternative choices between clusters.
+
+Each Age's Future Tech and Future Civic repeatable is the final node in its
+respective native technology/main civic tree. All ordinary capstones in that
+tree gate its first precursor, then both Future precursors gate the repeatable.
+This includes every ordinary expansion node transitively, not just the former
+terminal branch. Civilization-specific, Test of Time, theology and mutually
+exclusive ideology trees are not pulled into the main-tree Future gate.
+Topological columns place every prerequisite before its dependent, including
+previously automatic-layout nodes; native row choices and automatic row layout
+are retained. The complete all-Age first-pass graph remains acyclic.
+
+Before final cost scaling, the original raw integer research budget is split across each expanded tree.
 Both the base-research sum and the cost-weighted mastery budget are exactly
 retained. Costs remain positive; one-point starting nodes remain one point.
 Repeatable originals keep their original cost, repeat flag and escalation
@@ -2667,11 +3362,27 @@ parameters, with the two minimum-cost companions funded from the same tree's
 finite budget. Existing mastery unlock depths are unchanged. New companions
 have mastery only where the loaded original has mastery, including DLC-specific
 mastery additions. Difficulty/speed multipliers and engine per-node rounding
-can still cause small differences in actual turn counts.
+can still cause small differences in actual turn counts. The final research
+pass multiplies every resulting technology/civic cost and additive repeat
+increment by **10/9**, rounded to an integer: approximately one ninth of the
+version-139 final costs. Existing calendar/game-speed scaling is retained,
+including x2, x3, x4, x6, x12, x24, x48 and x60; research still awards no age progress.
+Masteries can be deferred, and branching choices remain available between
+clusters, but all ordinary main-tree research is required before Future research.
+
+Calendar scaling now runs **after** progression generation: the old order let
+the generator overwrite scaled costs with raw budgets, breaking accelerated
+research pacing. A native-schema benchmark checks at least 90% of first-pass
+nodes, without Masteries or boosts, using an affordable prerequisite-respecting
+research order at every offered speed. Its illustrative whole-Age average
+science/culture yields are 40/55 (Antiquity), 180/185 (Exploration), and 500/500
+(Modern), with the main civic tree plus one added civilization's kit. These
+are calibration assumptions, not a guarantee for every player or civilization;
+lower yields, Masteries and different research choices consume more time.
 
 New content includes **12 trainable units** and **18 ordinary urban buildings**
-(four units and six buildings per Age), plus **1,726 policy definitions** when
-all DLC and all Ages are represented, including **420 mastery refinements**.
+(four units and six buildings per Age), plus **1,942 policy definitions** when
+all DLC and all Ages are represented, including **492 mastery refinements**.
 Companion policies provide different, complementary yields from a named
 building, not unbounded empire-wide flat yields; their effects apply only
 while slotted. Refinements obsolete their own earlier policy. New units trade
@@ -2687,7 +3398,7 @@ Every new node has a unique `VO_ANTHRO_*` TypeQuotes identifier and authored
 quote localization. Its `LOC_NODE_ANTHRO_*_NAME` and matching `_DESCRIPTION`,
 along with new unit/building/policy descriptions and Civilopedia histories,
 are automatically included in `tools\build-narration.py`'s existing inventory.
-This adds **4,398 authored recording scripts** (descriptions and histories).
+This adds authored recording scripts (descriptions and histories).
 Generating this content does not record or overwrite narration audio.
 Original Anthroprocenia civic nodes also register unique
 `VO_ANTHRO_ORIGINAL_*` TypeQuotes identifiers. Their quotes reference only
@@ -2710,24 +3421,27 @@ generator does not overwrite this bridge or its manifest UIScript registration.
 ```powershell
 python tools\build-progression.py
 python tests\progression-native.py
-node --test tests\progression-icons.test.mjs
+node --test tests\progression-icons.test.mjs tests\research-costs.test.mjs
 ```
 
 Both commands default to the installed Steam game's `Base` directory; the
 generator accepts `--base PATH`, and the tests accept `PATH` as their first
 argument. `tools\progression-inventory.json` records every original/added node,
-its tree, costs and unlocks; authored subjects are in
+its tree, costs, unlocks, prerequisite edges and topological layout; authored subjects are in
 `tools\progression-content.py`. Generated gameplay files are
 `anthroprocenia\data\progression-expansion.sql` and the three
 `progression-content-AGE.sql` files; localization/art registrations are
 `ProgressionExpansion.xml`, `progression-icons.xml` and `progression-remaps.xml`.
 `anthroprocenia\config\ProgressionExpansion.sql` keeps registered civilization
-selection-screen research previews at the same expanded counts and budgets,
-without changing existing civilization items or native frontend node IDs.
+selection-screen research previews at the same expanded counts, budgets and
+topological positions, without changing existing civilization items or native
+frontend node IDs. The native frontend schema has no prerequisite table:
+gameplay owns the executable graph; previews receive its corresponding layout.
 
 Focused tests load installed native schemas/data for all three Ages with and
 without DLC, verify exact per-tree tripling and budgets, retained unlocks and
-traits, DAG reachability, original AND/OR prerequisite order, functional policy
+traits, single-pass all-Age DAG reachability, original-after-both-precursors,
+Future-after-all-main-tree research, original AND/OR branching order, functional policy
 effect/argument contracts, unit statistics/upgrades, building placement/yields,
 art mounts, narration inventory and stable save/replay type IDs. They also
 verify that rerunning the generated SQL is idempotent. Native cross-Age

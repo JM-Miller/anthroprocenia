@@ -136,7 +136,7 @@ banners are hidden, while leaders, lighting and diplomacy controls remain.
 The expansion contains **47 civilizations** across all three Ages:
 
 - **Antiquity (13):** Britons, Suebi, GoTurks, Caralans, Wagadu, Javanese,
-  Slavic, Orinoco, Iberia, Thrace, Scythia, Nordic, and Pictish.
+  Slavic, Orinoco, Iberia, Thrace, Scythia, Nordic, and Gaelic.
 - **Exploration (17):** Lakhota, Navajo, Zimbabwe, Byzantium, Ayutthaya, Aztec, Mohawk, Franks,
   Seljuk Turks, Rus, Lombards, Timurids, Venice, Almohads, Khwarazmians,
   Papal States, and Taino.
@@ -292,8 +292,8 @@ distance from the original start, which remains YnAMP's first choice.
 | Orinoco | Orinoco basin, South America | 161, 39 |
 | Thrace | Upper Hebros, Plovdiv region | 29, 60 |
 | Scythia | Lower Dnieper steppe, Kamyanka region | 37, 67 |
-| Nordic Communities | Funen, Voldtofte/Odense region | 20, 74 |
-| Picts | Moray Firth/Inverness region | 9, 81 |
+| Nordic | Funen, Voldtofte/Odense region | 20, 74 |
+| Gaels | Moray Firth/Inverness region | 9, 81 |
 | Zimbabwe | Great Zimbabwe/Masvingo | 30, 16 |
 | Byzantium | European shore of the Bosporus, Constantinople region | 31, 60 |
 | Ayutthaya | Chao Phraya basin, Ayutthaya | 75, 42 |

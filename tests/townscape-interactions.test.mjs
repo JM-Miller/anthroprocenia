@@ -173,6 +173,7 @@ test('unit circle selection owns both DOM and native click routes without select
     measureArea: () => ({}), pointInRect: () => true, expansionWorldTarget: () => true, overControlPanels: () => false,
     selectFlagUnit: () => selected++, hexAt: () => 1, localCityAt: () => 'city beneath the unit',
     selectMapCity: () => false, mapCameraAction: () => false, lastMapDragEnd: -Infinity,
+    dispatchMapPlotInput: event => { event.preventDefault(); event.stopImmediatePropagation(); return true; },
     InterfaceMode: { getCurrent: () => 'INTERFACEMODE_UNIT_SELECTED' },
     err: message => assert.fail(message),
   });
@@ -203,7 +204,7 @@ test('unit circle selection owns both DOM and native click routes without select
   assert.equal(selected, 3);
   flag = false; point.x = 100;
   const background = native(2); ctx.mapGamepadAction(background);
-  assert.equal(background.defaultPrevented, undefined, 'a different world click retains normal native behavior');
+  assert.equal(background.defaultPrevented, true, 'a different world click uses explicit translated native dispatch');
   time += 1000; flag = true; point.x = 50;
   ctx.selectFlagUnit = () => { selected++; time += 1500; ctx.Cursor.position = null; ctx.gameOverlayActive = () => true; ctx.mapPlotSelectionActive = () => true; };
   const press = dom(); ctx.onUnitIconPress(press);

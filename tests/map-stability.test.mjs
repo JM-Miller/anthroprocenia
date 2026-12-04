@@ -290,9 +290,18 @@ test('fog masks retained overhangs and missing visibility before a deferred togg
   ctx.fogLocked = true; ctx.setFogVisibility(true);
   assert.equal(ctx.fogMode, false);
 });
-test('wrapping commits fog-filtered terrain before yielding and coalesces only the later marker redraw', () => {
+function wrappedOverlay(visibility = '') {
+  const classes = new Set(visibility ? ['anthro-column-shift-stale'] : []);
+  return { el: { style: { visibility }, classList: {
+    add: name => classes.add(name), remove: name => classes.delete(name), contains: name => classes.has(name),
+  } } };
+}
+test('wrapping commits terrain but hides old rivers and labels before the deferred redraw', () => {
   const callbacks = [], paints = [], fog = [0, 2, 1], frame = new Map();
-  const ctx = context(['applyColumnShift'], {
+  const overlays = Object.fromEntries(['riverDom', 'tradeRouteDom', 'routeDom', 'regionBorderDom', 'regionLabelDom',
+    'geographicLabelDom', 'countryDom', 'civIconDom', 'settlementDom'].map(name => [name, wrappedOverlay()]));
+  const ctx = context(['applyColumnShift', 'commitColumnShiftOverlays', 'syncMapLabelVisibility'], {
+    ...overlays, columnShiftOverlayStale: new Set(), hideTownLabels() {}, townscapeActive: () => false,
     basePos: [{ x: 0, y: 0 }, { x: 10, y: 0 }], colOfIndex: [0, 1], rowOfIndex: [0, 0],
     layoutCols: 4, colShift: 0, hexW: 10, bgLayer: { el: { style: {} } }, stateLayer: { el: { style: {} } },
     terrainMarkerDom: { el: { style: {} } }, iconDom: { el: { style: {} } },
@@ -309,12 +318,46 @@ test('wrapping commits fog-filtered terrain before yielding and coalesces only t
   assert.equal(ctx.bgLayer.el.style.visibility, '');
   assert.equal(ctx.stateLayer.el.style.visibility, '');
   assert.equal(ctx.columnShiftCanvasStale, false);
+  ctx.syncMapLabelVisibility();
+  for (const layer of Object.values(overlays)) {
+    assert.equal(layer.el.style.visibility, 'hidden');
+    assert.equal(layer.el.classList.contains('anthro-column-shift-stale'), true);
+  }
   ctx.applyColumnShift(-1);
   assert.equal(callbacks.length, 1);
   assert.equal(ctx.colShift, 3);
   callbacks[0]();
   assert.equal(paints.at(-1), 'markers');
   assert.equal(ctx.columnShiftRedrawPending, false);
+});
+test('wrapped overlays are revealed only after their current geometry is successfully rebuilt', () => {
+  const errors = [], frame = new Map();
+  let geographyFails = true;
+  const overlays = Object.fromEntries(['riverDom', 'tradeRouteDom', 'routeDom', 'regionBorderDom', 'regionLabelDom',
+    'geographicLabelDom', 'countryDom', 'civIconDom', 'settlementDom'].map(name => [name, wrappedOverlay('hidden')]));
+  const ctx = context(['drawMap', 'commitColumnShiftOverlays'], {
+    ...overlays, columnShiftOverlayStale: new Set(Object.values(overlays)),
+    bgLayer: { ctx: {}, el: { style: {} } }, stateLayer: { ctx: {}, el: { style: {} } },
+    unitDom: { el: {} }, basePos: [{}], HB: { draws: 0 }, fogMode: false, showWonders: false,
+    miniMapVisible: false, columnShiftCanvasStale: false, cancelPendingMapDraws() {}, ensureBackground() {},
+    drawFogLayer() {}, drawStateLayer() {}, syncLayerDisplays() {}, drawDotLayer() {}, drawRiverLayer() {},
+    drawMapDetails() {}, drawUnitLayer() {}, drawTradeRouteLayer() {}, drawRouteLayer() {},
+    drawGeographyLayers() { if (geographyFails) throw new Error('geography unavailable'); },
+    drawCountryLabelLayer() {}, drawSettlementLabelLayer() {}, err: error => errors.push(error),
+  });
+  ctx.drawMap(frame);
+  for (const [name, layer] of Object.entries(overlays)) {
+    const stale = ['regionBorderDom', 'regionLabelDom', 'geographicLabelDom'].includes(name);
+    assert.equal(layer.el.style.visibility, stale ? 'hidden' : '', name);
+    assert.equal(layer.el.classList.contains('anthro-column-shift-stale'), stale, name);
+  }
+  assert.match(errors[0], /geography unavailable/);
+  geographyFails = false; ctx.drawMap(frame);
+  for (const layer of Object.values(overlays)) {
+    assert.equal(layer.el.style.visibility, '');
+    assert.equal(layer.el.classList.contains('anthro-column-shift-stale'), false);
+  }
+  assert.equal(ctx.columnShiftOverlayStale.size, 0);
 });
 test('region labels retain their names through zoom tiers without allocating per-character DOM', () => {
   let created = 0, tier = 1;

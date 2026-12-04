@@ -1,6 +1,29 @@
 import { formatThousands } from './anthroprocenia-population-panel.js';
 import { uiGlyph } from './anthroprocenia-ui.js';
 
+export function proximityRows(rows) {
+  const pending = rows.filter(row => row.center), ordered = [];
+  if (!pending.length) return rows;
+  const tie = (a, b) => a.name.localeCompare(b.name) || String(a.id).localeCompare(String(b.id));
+  pending.sort((a, b) => b.center.y - a.center.y || a.center.x - b.center.x || tie(a, b));
+  ordered.push(pending.shift());
+  while (pending.length) {
+    const previous = ordered[ordered.length - 1], width = previous.mapWidth || 0;
+    const distance = row => {
+      let dx = Math.abs(row.center.x - previous.center.x);
+      if (width) { dx %= width; dx = Math.min(dx, width - dx); }
+      return dx * dx + (row.center.y - previous.center.y) ** 2;
+    };
+    let nearest = 0;
+    for (let i = 1; i < pending.length; i++) {
+      const delta = distance(pending[i]) - distance(pending[nearest]);
+      if (delta < 0 || delta === 0 && tie(pending[i], pending[nearest]) < 0) nearest = i;
+    }
+    ordered.push(pending.splice(nearest, 1)[0]);
+  }
+  return ordered.concat(rows.filter(row => !row.center));
+}
+
 export function regionRows(geography, frame, settlements, tree, visibility, ownerName) {
   const rows = new Map(), named = new Map(), populations = new Map(), stack = [...tree];
   const continentForTile = new Map();
@@ -13,7 +36,7 @@ export function regionRows(geography, frame, settlements, tree, visibility, owne
     else stack.push(...(node.children || []));
   }
   const add = (record, type, collection) => {
-    const key = record.parentId ? `${record.parentId}|${record.name}` : record.name;
+    const key = record.parentId != null ? `${record.parentId}|${record.name}` : type === 'Territory' ? `territory:${record.id}` : record.name;
     let row = named.get(key);
     if (!row) {
       row = { id: record.id, name: record.name, type, types: [], regionIds: [], featureIds: [], continentIds: [],
@@ -34,9 +57,18 @@ export function regionRows(geography, frame, settlements, tree, visibility, owne
     const row = rows.get(id);
     if (row) row.indices.add(index);
   }
+  const subregionTiles = new Set();
   for (const subregion of geography.subregions || []) {
-    const row = add(subregion, 'Sub-region', 'featureIds');
-    row.parentId = rows.get(subregion.parentId)?.id;
+    if (!rows.has(subregion.parentId)) throw new Error(`Sub-region ${subregion.id} has no parent region: ${subregion.parentId}`);
+    for (const index of subregion.tiles || []) {
+      if (geography.regionForTile.get(index) !== subregion.parentId || subregionTiles.has(index)) {
+        throw new Error(`Invalid sub-region ${subregion.id} at tile ${index}`);
+      }
+      subregionTiles.add(index);
+    }
+    const parentId = rows.get(subregion.parentId).id;
+    const row = add({ ...subregion, parentId }, 'Sub-region', 'featureIds');
+    row.parentId = parentId;
   }
   for (const feature of geography.features || []) {
     if (feature.type === 'river' || feature.type === 'mountains') {
@@ -44,12 +76,27 @@ export function regionRows(geography, frame, settlements, tree, visibility, owne
     }
   }
   for (const continent of geography.continents || []) add(continent, 'Continent', 'continentIds');
+  const territories = new Map(), ownerNames = new Map();
+  const nameFor = owner => {
+    if (!ownerNames.has(owner)) ownerNames.set(owner, ownerName(owner));
+    return ownerNames.get(owner);
+  };
+  for (const [index, value] of frame) {
+    if (visibility && !visibility[index]) continue;
+    const owner = (value >> 3) & 63, name = nameFor(owner);
+    if (!name) continue;
+    if (!territories.has(owner)) territories.set(owner, { id: `territory:${owner}`, name, tiles: [] });
+    territories.get(owner).tiles.push(index);
+  }
+  for (const territory of territories.values()) add(territory, 'Territory', 'featureIds');
   for (const row of named.values()) {
     row.tileIndices = [];
-    const membership = new Map();
+    const membership = new Map(), centers = [];
     for (const index of row.indices) {
       if (visibility && (visibility[index] || 0) === 0) continue;
       row.tileIndices.push(index);
+      const location = geography.locations?.get(index) || (geography.width ? { x: index % geography.width, y: Math.floor(index / geography.width) } : null);
+      if (location) centers.push(location);
       const continent = continentForTile.get(index);
       if (continent) membership.set(continent, (membership.get(continent) || 0) + 1);
       row.tiles++; row.population += populations.get(index) || 0;
@@ -57,7 +104,7 @@ export function regionRows(geography, frame, settlements, tree, visibility, owne
       if (settlement) row.settlements.push({ name: settlement[0] || 'Settlement', citizens: settlement[1] });
       const value = frame.get(index);
       if (value !== undefined) {
-        const owner = (value >> 3) & 63, name = ownerName(owner);
+        const owner = (value >> 3) & 63, name = nameFor(owner);
         if (name) {
           const previous = row.owners.get(owner);
           row.owners.set(owner, { name, tiles: (previous ? previous.tiles : 0) + 1 });
@@ -65,18 +112,26 @@ export function regionRows(geography, frame, settlements, tree, visibility, owne
       }
     }
     row.continent = [...membership].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] || null;
+    if (centers.length) {
+      const width = geography.width || 0, anchor = centers[0].x;
+      row.center = { x: centers.reduce((sum, point) => sum + (width
+        ? anchor + ((point.x - anchor + width * 1.5) % width) - width / 2 : point.x), 0) / centers.length,
+      y: centers.reduce((sum, point) => sum + point.y, 0) / centers.length };
+      if (width) row.center.x = (row.center.x + width) % width;
+      row.mapWidth = width;
+    }
     delete row.indices;
   }
-  return [...named.values()].filter(row => row.tiles).sort((a, b) => a.name.localeCompare(b.name)).map(row => ({
+  return proximityRows([...named.values()].filter(row => row.tiles).sort((a, b) => a.name.localeCompare(b.name)).map(row => ({
     ...row, settlements: row.settlements.sort((a, b) => a.name.localeCompare(b.name)),
     owners: [...row.owners.values()].sort((a, b) => b.tiles - a.tiles || a.name.localeCompare(b.name)),
-  }));
+  })));
 }
 
 const PAGE = 40;
 const REGION_TYPES = [['Region', 'Regions', 'regions'], ['Island', 'Islands', 'island'], ['Water', 'Water', 'water'],
   ['Mountains', 'Mountains', 'mountains'], ['River', 'Rivers', 'river'], ['Continent', 'Continents', 'continent'],
-  ['Sub-region', 'Sub-regions', 'regions']];
+  ['Sub-region', 'Sub-regions', 'regions'], ['Territory', 'Civilizations', 'territory']];
 export class RegionsPanel {
   constructor({ document, scale, className, onHighlight }) {
     this.document = document; this.scale = scale; this.onHighlight = onHighlight;
@@ -214,6 +269,7 @@ export class RegionsPanel {
     const matches = row => included(row) &&
       (!this.query || [row.name, ...row.settlements.map(city => city.name), ...row.owners.map(owner => owner.name)].join(' ').toLowerCase().includes(this.query));
     const continents = this.rows.filter(row => (row.types || [row.type]).includes('Continent'));
+    const parents = new Map(this.rows.map(row => [row.id, row]));
     let rows;
     if (continents.length) {
       const groups = continents.map(row => ({ ...row, group: true, children: [] }));
@@ -222,35 +278,35 @@ export class RegionsPanel {
         tiles: 0, population: 0, settlements: [], owners: [], children: [] };
       for (const row of this.rows) {
         if (continents.includes(row)) continue;
-        const group = byName.get(row.continent) || other;
+        const group = byName.get((row.parentId != null ? parents.get(row.parentId)?.continent : row.continent) || row.continent) || other;
         if (matches(row) || this.query && group !== other && group.name.toLowerCase().includes(this.query) &&
           included(row)) group.children.push(row);
       }
       rows = [];
-      for (const group of [...groups.sort((a, b) => a.name.localeCompare(b.name)), other]) {
+      for (const group of [...proximityRows(groups.sort((a, b) => a.name.localeCompare(b.name))), other]) {
         if (!group.children.length && (group === other || !matches(group))) continue;
         group.expanded = this.query ? !this.searchCollapsed.has(group.id) : this.expanded.has(group.id);
-        group.children.sort((a, b) => b.population - a.population || a.name.localeCompare(b.name));
+        group.children = proximityRows(group.children.sort((a, b) => b.population - a.population || a.name.localeCompare(b.name)));
         rows.push(group);
         if (group.expanded) rows.push(...group.children);
       }
-    } else rows = this.rows.filter(matches);
-    const parents = new Map(this.rows.map(row => [row.id, row])), children = new Map();
-    for (const row of rows.slice()) if (row.parentId && !rows.some(parent => parent.id === row.parentId)) {
+    } else rows = proximityRows(this.rows.filter(matches));
+    const children = new Map();
+    for (const row of rows.slice()) if (row.parentId != null && !rows.some(parent => parent.id === row.parentId)) {
       const parent = parents.get(row.parentId);
       if (parent) rows.push(parent);
     }
-    for (const row of rows) if (row.parentId && parents.has(row.parentId)) {
+    for (const row of rows) if (row.parentId != null && parents.has(row.parentId)) {
       if (!children.has(row.parentId)) children.set(row.parentId, []);
       children.get(row.parentId).push(row);
     }
     const nested = [];
     for (const row of rows) {
-      if (row.parentId && rows.some(parent => parent.id === row.parentId)) continue;
+      if (row.parentId != null && rows.some(parent => parent.id === row.parentId)) continue;
       const parts = children.get(row.id);
       nested.push(parts ? { ...row, subregions: parts, expanded: this.query ? !this.searchCollapsed.has(row.id) : this.expanded.has(row.id) } : row);
       if (parts && (this.query ? !this.searchCollapsed.has(row.id) : this.expanded.has(row.id))) {
-        nested.push(...parts.sort((a, b) => b.population - a.population || a.name.localeCompare(b.name)));
+        nested.push(...proximityRows(parts.sort((a, b) => b.population - a.population || a.name.localeCompare(b.name))));
       }
     }
     rows = nested;
@@ -272,11 +328,11 @@ export class RegionsPanel {
         lines[0].style.fontWeight = '700';
         const container = this.document.createElement('div'), expand = this.document.createElement('button');
         container.style.cssText = 'position:relative;';
-        expand.style.cssText = `position:absolute;left:${p(4)}px;top:${p(8)}px;width:${p(24)}px;height:${p(24)}px;color:#e1c58e;background:#1a2638;border:1px solid #6a88bb;cursor:pointer;`;
+        expand.style.cssText = `position:absolute;left:${p(4)}px;top:${p(8)}px;width:${p(24)}px;height:${p(24)}px;color:#eef3fb;background:transparent;border:0;cursor:pointer;font:${p(13)}px sans-serif;`;
         container.append(button, expand);
         slot = { button, lines, expand, container, row: null }; this.slots.push(slot); this.list.appendChild(container);
         this.activate(expand, () => {
-          if (!slot.row?.subregions) return;
+          if (!slot.row?.subregions && !slot.row?.group) return;
           const state = this.query ? this.searchCollapsed : this.expanded;
           if (state.has(slot.row.id)) state.delete(slot.row.id); else state.add(slot.row.id);
           this.render();
@@ -298,13 +354,13 @@ export class RegionsPanel {
         for (const type of ['mouseleave', 'blur']) button.addEventListener(type, () => { if (slot.row && this.hover === slot.row.id) { this.hover = null; this.syncHighlight(); } });
       }
       const row = shown[i]; slot.row = row; slot.button.style.display = 'block'; slot.container.style.display = 'block';
-      slot.expand.style.display = row.subregions ? 'block' : 'none';
-      slot.expand.innerHTML = uiGlyph(row.expanded ? 'previous' : 'next', false, p(16));
-      slot.expand.setAttribute('aria-label', `${row.expanded ? 'Collapse' : 'Expand'} sub-regions of ${row.name}`);
+      slot.expand.style.display = row.subregions || row.group ? 'block' : 'none';
+      slot.expand.textContent = row.expanded ? '-' : '+';
+      slot.expand.setAttribute('aria-label', `${row.expanded ? 'Collapse' : 'Expand'} ${row.group ? 'areas' : 'sub-regions'} of ${row.name}`);
       slot.expand.setAttribute('aria-expanded', String(!!row.expanded));
-      slot.button.style.paddingLeft = p(row.subregions || row.parentId ? 36 : row.group || !continents.length ? 8 : 24) + 'px';
-      slot.button.setAttribute('aria-expanded', row.group ? String(row.expanded) : 'false');
-      slot.lines[0].textContent = row.group ? `${row.expanded ? '-' : '+'} ${row.name} (${row.children.length} areas)`
+      slot.button.style.paddingLeft = p(row.subregions || row.group || row.parentId != null ? 36 : !continents.length ? 8 : 24) + 'px';
+      slot.button.setAttribute('aria-expanded', row.group || row.subregions ? String(row.expanded) : 'false');
+      slot.lines[0].textContent = row.group ? `${row.name} (${row.children.length} areas)`
         : `${row.name} (${(row.types || [row.type]).join(', ')})`;
       slot.lines[1].textContent = `${formatThousands(row.tiles)} known tiles; population: ${this.populationStatus || formatThousands(row.population)}`;
       slot.lines[2].textContent = `Settlements (${row.settlements.length}): ${row.settlements.map(city => `${city.name} (${city.citizens} citizens)`).join(', ') || 'None'}`;
@@ -318,7 +374,7 @@ export class RegionsPanel {
     }
     for (let i = shown.length; i < this.slots.length; i++) { this.slots[i].button.style.display = 'none'; this.slots[i].container.style.display = 'none'; this.slots[i].row = null; }
     this.hover = hovered && hovered.row && hovered.row.id === hover ? hover : null;
-    this.status.textContent = !this.rows.length ? 'No known regions available.' : !rows.length ? 'No regions match these filters.' : 'Expand continents and region arrows to browse areas. Hover to highlight; click an area to select.';
+    this.status.textContent = !this.rows.length ? 'No known regions available.' : !rows.length ? 'No regions match these filters.' : 'Use + and - to expand or collapse areas. Hover to highlight; click an area to select.';
     this.counter.textContent = `${rows.length ? this.page * PAGE + 1 : 0}-${this.page * PAGE + shown.length} of ${rows.length}`;
     this.previous.disabled = this.page === 0; this.next.disabled = (this.page + 1) * PAGE >= rows.length;
     this.list.scrollTop = resetScroll ? 0 : scrollTop;

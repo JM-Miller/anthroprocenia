@@ -32,7 +32,7 @@ test('duration converts whole years, seasons and months into actual turns and re
   assert.throws(() => skipDuration('calendar', 'unknown', 0, 1, 0));
 });
 test('accelerated date and duration targets round forward to reachable simulation turns', () => {
-  for (const factor of [2,3,4,5,6]) {
+  for (const factor of [1,2,3,4,6,12,24,48,60,5,10,20]) {
     assert.equal(skipDuration('calendar', 'AGE_MODERN', 0, 2, 11, factor), Math.ceil(35 / factor));
     assert.equal(skipTargetTurn('AGE_MODERN', '1751 CE', 5, factor), Math.ceil(17 / factor) + 1);
     assert.equal(skipTargetTurn('AGE_ANTIQUITY', '1 CE', 0, factor), Math.ceil(4000 / factor) + 1);

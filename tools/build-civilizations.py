@@ -1,5 +1,6 @@
 """Generate original civilization definitions and references to installed native art."""
 import argparse
+import importlib.util
 import json
 import re
 from pathlib import Path
@@ -22,6 +23,18 @@ AGE_ROOTS = {
     "MODERN": "NODE_CIVIC_MO_MAIN_MODERNIZATION",
 }
 LEADER_MATCHES = {
+    "GAELS": [("CATHERINE", "CULTURAL"), ("CHARLEMAGNE", "GEOGRAPHIC")],
+    "ATHABASKANS": [("HARRIET_TUBMAN", "GEOGRAPHIC"), ("IBN_BATTUTA", "GEOGRAPHIC")],
+    "IRELAND": [("CATHERINE", "CULTURAL"), ("BENJAMIN_FRANKLIN", "SCIENTIFIC")],
+    "CALEDONIA": [("CHARLEMAGNE", "MILITARISTIC"), ("CATHERINE", "GEOGRAPHIC")],
+    "IRELAND_MODERN": [("BENJAMIN_FRANKLIN", "SCIENTIFIC"), ("LAFAYETTE", "DIPLOMATIC")],
+    "NAHUATL": [("PACHACUTI", "GEOGRAPHIC"), ("HATSHEPSUT", "CULTURAL")],
+    "ALGONQUIN": [("HARRIET_TUBMAN", "GEOGRAPHIC"), ("LAFAYETTE", "DIPLOMATIC")],
+    "INNU": [("HARRIET_TUBMAN", "GEOGRAPHIC"), ("JOSE_RIZAL", "CULTURAL")],
+    "PURUPECHA": [("PACHACUTI", "GEOGRAPHIC"), ("AMINA", "ECONOMIC")],
+    "INUIT": [("HARRIET_TUBMAN", "GEOGRAPHIC"), ("IBN_BATTUTA", "GEOGRAPHIC")],
+    "GUATEMALA": [("LAFAYETTE", "DIPLOMATIC"), ("BENJAMIN_FRANKLIN", "SCIENTIFIC")],
+    "HAIDA": [("HARRIET_TUBMAN", "GEOGRAPHIC"), ("JOSE_RIZAL", "ECONOMIC")],
     "BRITONS": [("CATHERINE", "CULTURAL"), ("CHARLEMAGNE", "MILITARISTIC")],
     "SUEBI": [("FRIEDRICH", "MILITARISTIC"), ("CHARLEMAGNE", "EXPANSIONIST")],
     "XIONGNU": [("XERXES", "EXPANSIONIST"), ("AMINA", "ECONOMIC")],
@@ -36,6 +49,7 @@ LEADER_MATCHES = {
     "NORDIC": [("CHARLEMAGNE", "GEOGRAPHIC"), ("HATSHEPSUT", "ECONOMIC")],
     "PICTISH": [("CHARLEMAGNE", "MILITARISTIC"), ("CATHERINE", "CULTURAL")],
     "ZIMBABWE": [("AMINA", "ECONOMIC"), ("HATSHEPSUT", "CULTURAL")],
+    "MADAGASCAR": [("AMINA", "ECONOMIC"), ("IBN_BATTUTA", "ECONOMIC")],
     "BYZANTIUM": [("AUGUSTUS", "GEOGRAPHIC"), ("MACHIAVELLI", "CULTURAL")],
     "AYUTTHAYA": [("TRUNG_TRAC", "GEOGRAPHIC"), ("HATSHEPSUT", "ECONOMIC")],
     "AZTEC": [("PACHACUTI", "MILITARISTIC"), ("XERXES", "EXPANSIONIST")],
@@ -108,6 +122,23 @@ def xml(root):
 
 
 def generate(base):
+    for civ in CONTENT:
+        reuse = civ.get("artReuse")
+        if not reuse:
+            continue
+        key = civ["key"].lower()
+        folder = MOD / "art" / "civilizations"
+        copies = {
+            folder / f"{key}.png": folder / (reuse["emblem"] + ".png"),
+            folder / "scenes" / f"scene_anthro_{key}.png":
+                folder / "scenes" / ("scene_anthro_" + reuse["scene"] + ".png"),
+        }
+        for target, source in reuse["elements"].items():
+            kind, _, tier = target.partition("_")
+            filename = f"{kind}_anthro_{key}" + ("_" + tier if tier else "") + ".png"
+            copies[folder / "icons" / filename] = folder / "icons" / (source + ".png")
+        for target, source in copies.items():
+            target.write_bytes(source.read_bytes())
     db = sqlite3.connect(":memory:")
     db.executescript((base / "Assets/schema/gameplay/01_GameplaySchema.sql").read_text(encoding="utf-8-sig"))
     icons = []
@@ -304,7 +335,6 @@ def generate(base):
         if not path.is_file():
             raise FileNotFoundError(f"Import the original historical emblem before generating {key}: {path}")
         emblem_bytes = path.read_bytes()
-        path.write_bytes(emblem_bytes)
         # Some native image consumers strip the file extension before lookup.
         path.with_suffix("").write_bytes(emblem_bytes)
         row(art, "IconDefinitions", ID=civ_id, Path="fs://game/anthroprocenia/" + image)
@@ -316,9 +346,11 @@ def generate(base):
         # Native selection cards and panels use filenames, bypassing IconDefinitions.
         for layout in ["card", "panel"]:
             target_image = f"bg-{layout}-anthro_{key.lower()}"
+            underscore_image = f"bg_{layout}_anthro_{key.lower()}"
             donor_image = f"fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_{key.lower()}.png"
             menu_styles.append(
-                f'.img-{target_image}, [style*="{target_image}"] {{ '
+                f'.img-{target_image}, [style*="{target_image}"], '
+                f'.img-{underscore_image}, [style*="{underscore_image}"] {{ '
                 f'background-image: url("{donor_image}") !important; '
                 'background-size: cover !important; background-position: center !important; '
                 'background-repeat: no-repeat !important; }')
@@ -355,18 +387,6 @@ def generate(base):
                        Description="LOC_UNLOCK_" + era + "_CIV_DESCRIPTION", Icon=civ_id,
                        UnlockRewardType=civ_id, UnlockRewardKind="KIND_CIVILIZATION"),
             ])
-            for requirement in native_tables.get("UnlockRequirements", []):
-                if requirement.get("UnlockType") == "UNLOCK_" + donor and str(requirement.get("GameplayUnlock")).lower() == "true":
-                    shared.append(insert("UnlockRequirements", UnlockType=unlock,
-                                         RequirementSetId=requirement["RequirementSetId"],
-                                         Description=requirement.get("Description"), GameplayUnlock=1))
-            for leader, _ in LEADER_MATCHES[key]:
-                shared.append(insert("UnlockRequirements", UnlockType=unlock,
-                                     RequirementSetId="REQSET_LEADER_IS_" + leader,
-                                     Description="LOC_UNLOCK_PLAY_AS_" + leader + "_DESCRIPTION"))
-                row(shell, "LeaderUnlocks", LeaderDomain="StandardLeaders", LeaderType="LEADER_" + leader,
-                    AgeType=age_type, Type=civ_id, Kind="KIND_CIVILIZATION", Name=name,
-                    Description="LOC_UNLOCK_" + era + "_CIV_DESCRIPTION", Icon=civ_id)
         for target, target_kind in [(civ_id, "CIVILIZATION"), (trait, "TRAIT"), (ability, "TRAIT"), (tree, "TREE")]:
             kind(target, target_kind)
         capital = loc(prefix + "_CITY_1", civ["cities"][0])
@@ -567,6 +587,19 @@ def generate(base):
     portrait_map = {f"UNIT_ANTHRO_{c['key']}_{i}": "UNIT_" + donor
                     for c in CONTENT for i, donor in enumerate(c.get("models", c["donors"]) + [
                         "EXPLORER" if c.get("age") == "MODERN" else "SCOUT"], 1)}
+    emblem_choices = {"ANTHRO_" + c["key"]: [
+        {"name": name, "texture": f"fs://game/anthroprocenia/art/civilizations/icons/{target.lower()}.png"}
+        for name, target in [
+            (c["buildings"][0][0], f"BUILDING_ANTHRO_{c['key']}_1"),
+            (c["buildings"][1][0], f"BUILDING_ANTHRO_{c['key']}_2"),
+            (KITS[c["key"]]["improvement"][0], f"IMPROVEMENT_ANTHRO_{c['key']}"),
+            (c["quarter"], f"QUARTER_ANTHRO_{c['key']}"),
+        ]] for c in CONTENT}
+    official_spec = importlib.util.spec_from_file_location("official_icons", ROOT / "tools" / "build-official-icons.py")
+    official = importlib.util.module_from_spec(official_spec)
+    official_spec.loader.exec_module(official)
+    official_emblems = official.make_alternate_emblems(
+        json.loads((ROOT / "tools" / "official-icon-catalog.json").read_text(encoding="utf-8")), base)
     outputs = {
         "config/Civilizations.xml": xml(shell),
         "data/civilizations.sql": "-- Generated by tools/build-civilizations.py; edit tools/civilizations.json.\n" + "\n".join(shared) + "\n",
@@ -577,7 +610,9 @@ def generate(base):
             "export const UNIT_ART_DONORS = " + json.dumps(portrait_map, indent=2) + ";\n"
             "export const CIVILIZATION_BACKGROUNDS = " + json.dumps({
                 "anthro_" + c["key"].lower(): f"fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_{c['key'].lower()}.png"
-                for c in CONTENT}, indent=2) + ";\n",
+                for c in CONTENT}, indent=2) + ";\n"
+            "export const CUSTOM_CIV_EMBLEM_CHOICES = " + json.dumps(emblem_choices, indent=2) + ";\n"
+            "export const OFFICIAL_CIV_EMBLEM_CHOICES = " + json.dumps(official_emblems, indent=2) + ";\n",
         "ui/map/anthroprocenia-civilization-backgrounds.js":
             "// Generated by tools/build-civilizations.py.\n"
             "import '/core/ui-next/screens/create-game/create-game-stage.js';\n"
@@ -661,4 +696,8 @@ if __name__ == "__main__":
                 ET.SubElement(imported, "{ModInfo}Item").text = relative
     ET.indent(manifest, space="\t")
     manifest.write(manifest_path, encoding="utf-8", xml_declaration=True)
+    spec = importlib.util.spec_from_file_location("civilization_transitions", ROOT / "tools" / "build-civilization-transitions.py")
+    transitions = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(transitions)
+    transitions.generate(args.base)
     print(f"Generated {len(CONTENT)} civilizations, {len(outputs)} definition files and {len(CONTENT)} original emblems.")

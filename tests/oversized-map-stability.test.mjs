@@ -24,13 +24,13 @@ test('settlement spacing overrides the native default without requiring another 
     db.exec("INSERT INTO GlobalParameters VALUES ('CITY_MIN_RANGE', '3'), ('UNRELATED_RULE', '7');");
     for (let load = 0; load < 2; load++) {
       db.exec(spacing);
-      assert.equal(db.prepare("SELECT Value FROM GlobalParameters WHERE Name='CITY_MIN_RANGE'").get().Value, '2');
+      assert.equal(db.prepare("SELECT Value FROM GlobalParameters WHERE Name='CITY_MIN_RANGE'").get().Value, '0');
       assert.equal(db.prepare("SELECT Value FROM GlobalParameters WHERE Name='UNRELATED_RULE'").get().Value, '7');
       assert.equal(db.prepare('SELECT COUNT(*) AS n FROM GlobalParameters').get().n, 2);
     }
     db.exec("DELETE FROM GlobalParameters WHERE Name='CITY_MIN_RANGE';");
     db.exec(spacing);
-    assert.equal(db.prepare("SELECT Value FROM GlobalParameters WHERE Name='CITY_MIN_RANGE'").get().Value, '2');
+    assert.equal(db.prepare("SELECT Value FROM GlobalParameters WHERE Name='CITY_MIN_RANGE'").get().Value, '0');
   } finally {
     db.close();
   }
@@ -181,7 +181,7 @@ test('shell remapping preserves all map options, constraints, labels and non-nat
   } finally { db.close(); }
 });
 
-test('Ludicrous gameplay dimensions fit the native width boundary without changing Giant Earth or provider settings', async () => {
+test('oversized gameplay dimensions match native-tested sizes without changing Giant Earth or provider settings', async () => {
   const dimensionsSql = await readFile(new URL('data/ludicrous-map-dimensions.sql', root), 'utf8');
   const db = new DatabaseSync(':memory:');
   try {
@@ -208,9 +208,9 @@ test('Ludicrous gameplay dimensions fit the native width boundary without changi
     assert.equal(db.prepare("SELECT GridHeight FROM Maps WHERE MapSizeType='MAPSIZE_GIANT'").get().GridHeight, 94);
     assert.equal(db.prepare("SELECT GridWidth FROM Maps WHERE MapSizeType='MAPSIZE_HUGE'").get().GridWidth, 106);
     const colossal = db.prepare("SELECT * FROM Maps WHERE MapSizeType='MAPSIZE_ANTHRO_COLOSSAL'").get();
-    assert.equal(colossal.GridWidth, ludicrous.GridWidth * 2);
-    assert.equal(colossal.GridHeight, ludicrous.GridHeight * 2);
-    assert.equal(colossal.GridWidth * colossal.GridHeight, 4 * ludicrous.GridWidth * ludicrous.GridHeight);
+    assert.equal(colossal.GridWidth, 128);
+    assert.equal(colossal.GridHeight, 128);
+    assert.equal(colossal.GridWidth * colossal.GridHeight, 16384);
     assert.equal(colossal.DefaultPlayers, ludicrous.DefaultPlayers);
     assert.equal(colossal.Continents, ludicrous.Continents);
   } finally { db.close(); }

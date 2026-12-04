@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+  <EnglishText>
+    <Row Tag="LOC_PROJECT_ANTHRO_DEVELOP_FOOD_NAME"><Text>Agricultural Improvement</Text></Row>
+    <Row Tag="LOC_PROJECT_ANTHRO_DEVELOP_FOOD_DESCRIPTION"><Text>Permanently adds +1 [icon:YIELD_FOOD] Food per turn to this city on completion. Organize field drainage, seed stores, and irrigation maintenance. Repeatable; each completion increases the Production cost of later copies by 120 before game-speed scaling.</Text></Row>
+    <Row Tag="LOC_PROJECT_ANTHRO_DEVELOP_PRODUCTION_NAME"><Text>Workshop Improvement</Text></Row>
+    <Row Tag="LOC_PROJECT_ANTHRO_DEVELOP_PRODUCTION_DESCRIPTION"><Text>Permanently adds +1 [icon:YIELD_PRODUCTION] Production per turn to this city on completion. Improve tools, workshop layouts, and the delivery of materials. Repeatable; each completion increases the Production cost of later copies by 120 before game-speed scaling.</Text></Row>
+    <Row Tag="LOC_PROJECT_ANTHRO_DEVELOP_GOLD_NAME"><Text>Market Improvement</Text></Row>
+    <Row Tag="LOC_PROJECT_ANTHRO_DEVELOP_GOLD_DESCRIPTION"><Text>Permanently adds +1 [icon:YIELD_GOLD] Gold per turn to this city on completion. Standardize market measures and improve local trading facilities. Repeatable; each completion increases the Production cost of later copies by 120 before game-speed scaling.</Text></Row>
+    <Row Tag="LOC_PROJECT_ANTHRO_DEVELOP_SCIENCE_NAME"><Text>Scholarly Endowment</Text></Row>
+    <Row Tag="LOC_PROJECT_ANTHRO_DEVELOP_SCIENCE_DESCRIPTION"><Text>Permanently adds +1 [icon:YIELD_SCIENCE] Science per turn to this city on completion. Equip places of study and preserve scholars' observations. Repeatable; each completion increases the Production cost of later copies by 120 before game-speed scaling.</Text></Row>
+    <Row Tag="LOC_PROJECT_ANTHRO_DEVELOP_CULTURE_NAME"><Text>Arts Endowment</Text></Row>
+    <Row Tag="LOC_PROJECT_ANTHRO_DEVELOP_CULTURE_DESCRIPTION"><Text>Permanently adds +1 [icon:YIELD_CULTURE] Culture per turn to this city on completion. Support local artists, performances, and the preservation of shared history. Repeatable; each completion increases the Production cost of later copies by 120 before game-speed scaling.</Text></Row>
+    <Row Tag="LOC_PROJECT_ANTHRO_DEVELOP_HAPPINESS_NAME"><Text>Civic Amenities</Text></Row>
+    <Row Tag="LOC_PROJECT_ANTHRO_DEVELOP_HAPPINESS_DESCRIPTION"><Text>Permanently adds +1 [icon:YIELD_HAPPINESS] Happiness per turn to this city on completion. Improve public meeting places, sanitation, and communal facilities. Repeatable; each completion increases the Production cost of later copies by 120 before game-speed scaling.</Text></Row>
+  </EnglishText>
+</Database>

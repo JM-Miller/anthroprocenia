@@ -1,5 +1,20 @@
 [
   {
+    "key": "IRELAND_MODERN", "name": "Ireland", "adjective": "Irish", "age": "MODERN", "donor": "AMERICA",
+    "attributes": ["CULTURAL", "ECONOMIC"], "ability": ["Learning and Cooperation", "CULTURE", 3],
+    "cities": ["Dublin", "Cork", "Limerick", "Galway", "Waterford", "Sligo", "Dundalk", "Kilkenny"],
+    "unit": "Irish Volunteer", "donors": ["LINE_INFANTRY", "RIFLEMAN", "INFANTRY_COMPANY"],
+    "scout": "Coastal Surveyor",
+    "buildings": [["Mechanics Institute", "SCHOOLHOUSE", "SCIENCE"], ["Cooperative Creamery", "GROCER", "FOOD"]],
+    "quarter": "Civic Square", "quarterYield": "CULTURE",
+    "civics": ["Public Learning", "Rural Cooperation", "Independent Institutions"],
+    "traditions": [["Reading Societies", "SCIENCE"], ["Cooperative Enterprise", "GOLD"], ["Cultural Revival", "CULTURE"]],
+    "motif": "harp",
+    "intro": "Reading rooms open their doors as dairy carts arrive at a cooperative creamery. Across the island, voices debate language, land, and the promise of self-government. Join practical learning to shared enterprise, sustain a living culture, and build institutions that can answer the needs of your communities.",
+    "overview": "Modern Ireland combines nineteenth-century educational associations, agricultural cooperation, cultural revival, and the creation of independent institutions. Specialist learning and productive countryside support connected towns. Its historical scope includes colonial rule, famine, migration, contested independence, and partition rather than uninterrupted national prosperity.",
+    "note": "The kit spans nineteenth- and early twentieth-century Ireland and the emergence of the Irish state, not a claim that one independent polity governed the entire island throughout Modern. Irish Volunteer is a gameplay label inspired by the 1913 movement; earlier military tiers are anachronistic abstractions. Native donor models do not reconstruct Irish architecture or uniforms."
+  },
+  {
     "key": "ASHANTI", "name": "Ashanti", "adjective": "Asante", "age": "MODERN", "donor": "BUGANDA",
     "attributes": ["ECONOMIC", "CULTURAL"], "ability": ["Gold and the Golden Stool", "GOLD", 3],
     "cities": ["Kumasi", "Ejisu", "Juaben", "Mampong", "Bekwai", "Kokofu", "Nsuta", "Offinso"],
@@ -236,5 +251,35 @@
     "intro": "Rails descend toward Atlantic warehouses while naturalists assemble collections that promise to describe a vast and inhabited land. Guide Brazil from empire toward republic without confusing export wealth with shared freedom. Let abolition, learning, and civic participation reach beyond the privileges that once defined the nation's public life.",
     "overview": "Imperial and early republican Brazil connects coffee railways, Atlantic ports, and scientific institutions across unequal regional economies. Enslaved people's resistance and abolitionist mobilization transform society, while the end of monarchy leaves contested citizenship and concentrated power unresolved.",
     "note": "Brazil's Empire and early republic, chiefly 1822–1930, distinct from Gran Colombia's short-lived revolutionary federation. No slavery mechanic or romanticized plantation bonus is supplied. Native infantry, explorer and constructible models are visual approximations rather than Brazilian reconstructions."
+  },
+  {
+    "key": "GUATEMALA", "name": "Guatemala", "adjective": "Guatemalan", "age": "MODERN", "donor": "MEXICO",
+    "attributes": ["ECONOMIC", "CULTURAL"], "ability": ["Highland Markets", "GOLD", 3],
+    "cities": ["Guatemala City", "Antigua", "Quetzaltenango", "Totonicapan", "Chichicastenango", "Coban", "Solola", "Huehuetenango"],
+    "unit": "Highland Rifleman", "donors": ["LINE_INFANTRY", "RIFLEMAN", "INFANTRY_COMPANY"],
+    "scout": "Highland Surveyor",
+    "buildings": [["Coffee Exchange", "STOCK_EXCHANGE", "GOLD"], ["Public Schoolhouse", "SCHOOLHOUSE", "SCIENCE"]],
+    "quarter": "Civic Market Precinct", "quarterYield": "CULTURE",
+    "civics": ["Highland Exchange", "Coffee and Commerce", "Public Institutions"],
+    "traditions": [["Market Networks", "GOLD"], ["Skilled Weaving", "CULTURE"], ["Shared Learning", "SCIENCE"]],
+    "motif": "quetzal",
+    "intro": "Between volcanic highlands and busy markets, Guatemala enters a difficult age of independence and state building. Coffee links estates to distant buyers, while weaving and exchange sustain other measures of value. Build schools worthy of the people they should serve, and seek prosperity without concealing the unequal burdens through which it was often pursued.",
+    "overview": "Guatemala combines highland markets, agricultural exchange, textile skill, and contested public institutions. Connected settlements support commercial and cultural specialists, while schools strengthen scientific development. Its modern economy is presented alongside Indigenous continuity and the inequalities of export-led growth.",
+    "note": "This kit concerns nineteenth- and early twentieth-century Guatemala, not a replacement name for ancient Maya civilizations. Export agriculture involved coercion and dispossession as well as commerce. Generic native Mexican models are approximations; original architectural and unit icons are illustrative rather than exact reconstructions."
+  },
+  {
+    "key": "HAIDA", "name": "Haida", "adjective": "Haida", "age": "MODERN", "donor": "AMERICA",
+    "attributes": ["CULTURAL", "ECONOMIC"], "ability": ["Cedar and Coastal Exchange", "CULTURE", 3],
+    "cities": ["Skidegate", "Old Massett", "Ninstints", "Skedans", "Tanu", "Cumshewa", "Hiellen", "Yan"],
+    "unit": "Coastal Defender", "donors": ["LINE_INFANTRY", "RIFLEMAN", "INFANTRY_COMPANY"],
+    "scout": "Cedar-Coast Navigator",
+    "buildings": [["Cedar Plank House", "MUSEUM", "CULTURE"], ["Canoe-Carving Shed", "FACTORY", "PRODUCTION"]],
+    "quarter": "Cedar Waterfront", "quarterYield": "GOLD",
+    "civics": ["Cedar Households", "Ocean Canoes", "Coastal Sovereignty"],
+    "traditions": [["Carving Knowledge", "CULTURE"], ["Canoe Makers", "PRODUCTION"], ["Maritime Relationships", "GOLD"]],
+    "motif": "raven",
+    "intro": "Along the forested inlets of Haida Gwaii, cedar becomes house, canoe, and a lasting record of skilled hands. Ocean routes carry visitors, goods, and obligations between communities. Sustain the knowledge behind that craftsmanship, defend the sovereignty of your households, and meet a changing coast without surrendering the right to shape its future.",
+    "overview": "Haida communities join monumental cedar architecture, ocean-going canoes, carving traditions, and coastal exchange. Vegetated land supports craft specialists and maritime production. The kit treats the Haida as a living people with continuing sovereignty rather than as an anonymous Northwest Coast culture.",
+    "note": "Village labels include historical communities and current English transliterations, not interchangeable clan identities. The Inuit predecessor path is a broad northern maritime gameplay connection, not linguistic or genealogical descent. Original carved motifs do not reproduce an identified family crest; native American 3D models remain approximations."
   }
 ]

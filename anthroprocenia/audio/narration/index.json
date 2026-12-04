@@ -1170,14 +1170,14 @@
     },
     {
       "tag": "LOC_CIVILIZATION_ANTHRO_NORDIC_DESCRIPTION",
-      "text": "Nordic Communities. Pre-Viking Scandinavian communities combine household agriculture with maritime metal exchange. Workshops and coastal yields reward connected settlement, while burial landscapes sustain cultural memory. Bronze and Iron Age evidence is presented without importing Viking institutions or conquests.",
+      "text": "Nordic. Pre-Viking Scandinavian communities combine household agriculture with maritime metal exchange. Workshops and coastal yields reward connected settlement, while burial landscapes sustain cultural memory. Bronze and Iron Age evidence is presented without importing Viking institutions or conquests.",
       "file": "loc_civilization_anthro_nordic_description.wav",
       "script_sha256": "26fd8a660fd02314297f2429375359df5f4da3c51acf706d1a72740cf7f2b61c",
       "duration_seconds": 19.955
     },
     {
       "tag": "LOC_CIVILIZATION_ANTHRO_NORDIC_INTRO",
-      "text": "Nordic Communities. Across narrow sounds, boats carry metal to farms beneath the northern light. Bronze gleams beside wool and grain, while carved ships travel over stone. Raise longhouses, maintain distant friendships, and let the rhythm of fields and waterways sustain communities long before the Viking sail.",
+      "text": "Nordic. Across narrow sounds, boats carry metal to farms beneath the northern light. Bronze gleams beside wool and grain, while carved ships travel over stone. Raise longhouses, maintain distant friendships, and let the rhythm of fields and waterways sustain communities long before the Viking sail.",
       "file": "loc_civilization_anthro_nordic_intro.wav",
       "script_sha256": "717a1425727e1e512bba7fab87e466afa4c50a0ba945f649c5c9c6a2ec8e8f42",
       "duration_seconds": 18.75
@@ -1198,14 +1198,14 @@
     },
     {
       "tag": "LOC_CIVILIZATION_ANTHRO_PICTISH_DESCRIPTION",
-      "text": "Picts. Pictish strongholds anchor defensive armies and skilled workshops. Symbol carving, imported luxuries, and royal gatherings connect northern communities to wider networks. Antiquity placement is a gameplay convention for an essentially late antique and early medieval setting.",
+      "text": "Gaels. Gaelic strongholds anchor defensive armies and skilled workshops. Symbol carving, imported luxuries, and royal gatherings connect northern communities to wider networks. Antiquity placement is a gameplay convention for an essentially late antique and early medieval setting.",
       "file": "loc_civilization_anthro_pictish_description.wav",
       "script_sha256": "608a857e60102e09c7b209feb716fb89891b9e38c8c854eaf6b9c1102a58cd3f",
       "duration_seconds": 17.465
     },
     {
       "tag": "LOC_CIVILIZATION_ANTHRO_PICTISH_INTRO",
-      "text": "Picts. Beyond the northern firths, strongholds rise above fields and sea roads. Carved beasts and paired signs mark stones whose full meanings remain guarded by time. Build halls worthy of distant visitors, protect your communities, and give lasting form to the authority of emerging kings.",
+      "text": "Gaels. Beyond the northern firths, strongholds rise above fields and sea roads. Carved beasts and paired signs mark stones whose full meanings remain guarded by time. Build halls worthy of distant visitors, protect your communities, and give lasting form to the authority of emerging kings.",
       "file": "loc_civilization_anthro_pictish_intro.wav",
       "script_sha256": "7c17a94ef6a5a281ffeef06c941a5e7da54e1a02e219a0df75c9372c724d05aa",
       "duration_seconds": 17.89
@@ -4726,14 +4726,14 @@
     },
     {
       "tag": "LOC_PEDIA_BUILDING_ANTHRO_PICTISH_1_HISTORY",
-      "text": "Fort Hall. Excavated timber buildings within northern fortified sites reveal domestic and political activity behind substantial defenses. Fort Hall represents a place for an elite household and its visitors. Its exact ceremonial functions are reconstructed rather than supplied by an extensive surviving body of Pictish written descriptions. English element labels avoid unattested Pictish terminology throughout.",
+      "text": "Fort Hall. Excavated timber buildings within northern fortified sites reveal domestic and political activity behind substantial defenses. Fort Hall represents a place for an elite household and its visitors. Its exact ceremonial functions are reconstructed rather than supplied by an extensive surviving body of Gaelic written descriptions. English element labels avoid unattested Gaelic terminology throughout.",
       "file": "loc_pedia_building_anthro_pictish_1_history.wav",
       "script_sha256": "3883b7d64255c8bcc5c6dcc4be9e8224c6b212e08ea59bdf841ee3b1ea062887",
       "duration_seconds": 25.343
     },
     {
       "tag": "LOC_PEDIA_BUILDING_ANTHRO_PICTISH_2_HISTORY",
-      "text": "Carvers Workshop. Pictish stone carving required practiced design and working skills, visible in recurring symbols and later Christian sculpture. Carvers Workshop represents those makers rather than a known guild. The survival of finished stones does not usually reveal the precise locations or organization of their workshops.",
+      "text": "Carvers Workshop. Gaelic stone carving required practiced design and working skills, visible in recurring symbols and later Christian sculpture. Carvers Workshop represents those makers rather than a known guild. The survival of finished stones does not usually reveal the precise locations or organization of their workshops.",
       "file": "loc_pedia_building_anthro_pictish_2_history.wav",
       "script_sha256": "d4c26bd14fc967799eb81d3e94648c8bb1bd8d2ed2253a15cfaea3e4d40f43a2",
       "duration_seconds": 19.539
@@ -5132,7 +5132,7 @@
     },
     {
       "tag": "LOC_PEDIA_CIVILIZATION_ANTHRO_NORDIC_HISTORY",
-      "text": "Nordic Communities. Scandinavian Bronze and Iron Age communities supported farming households while participating in exchanges far beyond the north. In Denmark the Bronze Age conventionally runs from about 1700 to 500 BCE. Copper and tin had to arrive through wider European networks, making bronze objects evidence of both craftsmanship and sustained connections. Burial mounds, preserved woolen clothing, metal offerings, and rock carvings reveal varied forms of wealth and ritual. Ships, horses, and solar imagery recur, although their exact narratives cannot be recovered with certainty. Later Iron Age settlements show changing household arrangements, larger farms, and increasingly prominent centers such as Gudme and Uppakra. This long span is a deliberate archaeological composite, not a continuous Nordic kingdom. Site labels use modern names, and proposed religious interpretations remain reconstructed. Viking raiding, medieval Norse literary mythology, and later royal titles are not projected backward as established Bronze Age institutions.",
+      "text": "Nordic. Scandinavian Bronze and Iron Age communities supported farming households while participating in exchanges far beyond the north. In Denmark the Bronze Age conventionally runs from about 1700 to 500 BCE. Copper and tin had to arrive through wider European networks, making bronze objects evidence of both craftsmanship and sustained connections. Burial mounds, preserved woolen clothing, metal offerings, and rock carvings reveal varied forms of wealth and ritual. Ships, horses, and solar imagery recur, although their exact narratives cannot be recovered with certainty. Later Iron Age settlements show changing household arrangements, larger farms, and increasingly prominent centers such as Gudme and Uppakra. This long span is a deliberate archaeological composite, not a continuous Nordic kingdom. Site labels use modern names, and proposed religious interpretations remain reconstructed. Viking raiding, medieval Norse literary mythology, and later royal titles are not projected backward as established Bronze Age institutions.",
       "file": "loc_pedia_civilization_anthro_nordic_history.wav",
       "script_sha256": "378dab81a36da5548542cd40057d2c820d3ca7d87143f2fdca7d53960a250dad",
       "duration_seconds": 68.072
@@ -5146,7 +5146,7 @@
     },
     {
       "tag": "LOC_PEDIA_CIVILIZATION_ANTHRO_PICTISH_HISTORY",
-      "text": "Picts. Pictish communities occupied much of northern and eastern Scotland during late antiquity and the early Middle Ages. Their kingdoms changed considerably, and the outside name Picts should not conceal local differences. Excavations at Rhynie, Burghead, and Dunnicaer have revealed fortified settlements, elite craft activity, and contacts reaching beyond Britain. Imported glass and Mediterranean containers show participation in wider networks rather than an isolated northern society. Carved symbol stones form an especially distinctive body of evidence, but the precise meanings and social uses of their signs remain debated. Christian institutions and sculpture later became important within this changing landscape. The kit places these societies in Antiquity for gameplay while acknowledging their largely early medieval chronology. Modern archaeological names identify sites whose original names are often unknown; royal status at particular centers is an interpretation built from converging evidence rather than a surviving Pictish administrative record.",
+      "text": "Gaels. Gaelic communities occupied much of northern and eastern Scotland during late antiquity and the early Middle Ages. Their kingdoms changed considerably, and the outside name Gaels should not conceal local differences. Excavations at Rhynie, Burghead, and Dunnicaer have revealed fortified settlements, elite craft activity, and contacts reaching beyond Britain. Imported glass and Mediterranean containers show participation in wider networks rather than an isolated northern society. Carved symbol stones form an especially distinctive body of evidence, but the precise meanings and social uses of their signs remain debated. Christian institutions and sculpture later became important within this changing landscape. The kit places these societies in Antiquity for gameplay while acknowledging their largely early medieval chronology. Modern archaeological names identify sites whose original names are often unknown; royal status at particular centers is an interpretation built from converging evidence rather than a surviving Gaelic administrative record.",
       "file": "loc_pedia_civilization_anthro_pictish_history.wav",
       "script_sha256": "db33c33c79db0813746cacffc8b4638b62374c7cbe759b19b5a9fcd7a3b66c59",
       "duration_seconds": 65.181
@@ -5454,7 +5454,7 @@
     },
     {
       "tag": "LOC_PEDIA_IMPROVEMENT_ANTHRO_PICTISH_HISTORY",
-      "text": "Promontory Stronghold. Dunnicaer occupied a dramatic coastal position and preserved evidence of ramparts, structures, and early activity associated with Pictish symbols. Promontory Stronghold draws on such defended sites. It is not a reconstruction of the later medieval castle at neighboring Dunnottar or a universal Pictish settlement form.",
+      "text": "Promontory Stronghold. Dunnicaer occupied a dramatic coastal position and preserved evidence of ramparts, structures, and early activity associated with Gaelic symbols. Promontory Stronghold draws on such defended sites. It is not a reconstruction of the later medieval castle at neighboring Dunnottar or a universal Gaelic settlement form.",
       "file": "loc_pedia_improvement_anthro_pictish_history.wav",
       "script_sha256": "e3a281bc84b4466f2916ef1f8703c21ea3ec4af1151baacc236fe76ff5fc76e8",
       "duration_seconds": 21.479
@@ -6574,7 +6574,7 @@
     },
     {
       "tag": "LOC_PEDIA_NODE_ANTHRO_PICTISH_6_HISTORY",
-      "text": "Northern Kingship. Pictish kingship developed over centuries alongside religious and political change. Later unification narratives do not supply a simple map of earlier kingdoms.",
+      "text": "Northern Kingship. Gaelic kingship developed over centuries alongside religious and political change. Later unification narratives do not supply a simple map of earlier kingdoms.",
       "file": "loc_pedia_node_anthro_pictish_6_history.wav",
       "script_sha256": "2cc2a8ab78af12300de651e2f2e8a939ef4c6afc3d76fd10729a965c7b589eeb",
       "duration_seconds": 10.899
@@ -7414,7 +7414,7 @@
     },
     {
       "tag": "LOC_PEDIA_QUARTER_ANTHRO_PICTISH_HISTORY",
-      "text": "Royal Enclosure. Rhynie combines enclosure evidence, exceptional metalworking, imported objects, and a suggestive place name. Together these support an interpretation as an important royal center. Royal Enclosure evokes that case without claiming that every Pictish stronghold had the same layout or degree of political authority.",
+      "text": "Royal Enclosure. Rhynie combines enclosure evidence, exceptional metalworking, imported objects, and a suggestive place name. Together these support an interpretation as an important royal center. Royal Enclosure evokes that case without claiming that every Gaelic stronghold had the same layout or degree of political authority.",
       "file": "loc_pedia_quarter_anthro_pictish_history.wav",
       "script_sha256": "575d49b2bf05d9614f5441d5f659d502d3694f6b4b33ba4bb7a6a66d7cca6438",
       "duration_seconds": 20.33
@@ -8177,28 +8177,28 @@
     },
     {
       "tag": "LOC_PEDIA_UNIT_ANTHRO_PICTISH_1_HISTORY",
-      "text": "Pictish Spearband. Weapons, defended settlements, and external narratives show that warfare mattered in northern Britain, but details of Pictish military organization remain limited. Pictish Spearband is an explicitly descriptive formation. It avoids turning uncertain body decoration or imagined naked fighting into a universal national military practice.",
+      "text": "Gaelic Spearband. Weapons, defended settlements, and external narratives show that warfare mattered in northern Britain, but details of Gaelic military organization remain limited. Gaelic Spearband is an explicitly descriptive formation. It avoids turning uncertain body decoration or imagined naked fighting into a universal national military practice.",
       "file": "loc_pedia_unit_anthro_pictish_1_history.wav",
       "script_sha256": "122ab27ae58e69153e67212f612bff35acd906ff1d6b59a7fa115e49a664bc43",
       "duration_seconds": 22.217
     },
     {
       "tag": "LOC_PEDIA_UNIT_ANTHRO_PICTISH_2_HISTORY",
-      "text": "Pictish Spearband. Weapons, defended settlements, and external narratives show that warfare mattered in northern Britain, but details of Pictish military organization remain limited. Pictish Spearband is an explicitly descriptive formation. It avoids turning uncertain body decoration or imagined naked fighting into a universal national military practice.",
+      "text": "Gaelic Spearband. Weapons, defended settlements, and external narratives show that warfare mattered in northern Britain, but details of Gaelic military organization remain limited. Gaelic Spearband is an explicitly descriptive formation. It avoids turning uncertain body decoration or imagined naked fighting into a universal national military practice.",
       "file": "loc_pedia_unit_anthro_pictish_2_history.wav",
       "script_sha256": "122ab27ae58e69153e67212f612bff35acd906ff1d6b59a7fa115e49a664bc43",
       "duration_seconds": 22.217
     },
     {
       "tag": "LOC_PEDIA_UNIT_ANTHRO_PICTISH_3_HISTORY",
-      "text": "Pictish Spearband. Weapons, defended settlements, and external narratives show that warfare mattered in northern Britain, but details of Pictish military organization remain limited. Pictish Spearband is an explicitly descriptive formation. It avoids turning uncertain body decoration or imagined naked fighting into a universal national military practice.",
+      "text": "Gaelic Spearband. Weapons, defended settlements, and external narratives show that warfare mattered in northern Britain, but details of Gaelic military organization remain limited. Gaelic Spearband is an explicitly descriptive formation. It avoids turning uncertain body decoration or imagined naked fighting into a universal national military practice.",
       "file": "loc_pedia_unit_anthro_pictish_3_history.wav",
       "script_sha256": "122ab27ae58e69153e67212f612bff35acd906ff1d6b59a7fa115e49a664bc43",
       "duration_seconds": 22.217
     },
     {
       "tag": "LOC_PEDIA_UNIT_ANTHRO_PICTISH_4_HISTORY",
-      "text": "Northern Hill Guide. Travel through northern hills and around firths depended on knowledge of routes, crossings, and neighboring communities. Northern Hill Guide represents this practical expertise. No surviving Pictish source documents a uniform scout office, and coastal connections were as important as movement through upland terrain.",
+      "text": "Northern Hill Guide. Travel through northern hills and around firths depended on knowledge of routes, crossings, and neighboring communities. Northern Hill Guide represents this practical expertise. No surviving Gaelic source documents a uniform scout office, and coastal connections were as important as movement through upland terrain.",
       "file": "loc_pedia_unit_anthro_pictish_4_history.wav",
       "script_sha256": "9999f913f8027816045f7b6a5909761f1f4c19865957204cc82d644b4d6166e4",
       "duration_seconds": 19.525
@@ -11019,21 +11019,21 @@
     },
     {
       "tag": "LOC_UNIT_ANTHRO_PICTISH_1_DESCRIPTION",
-      "text": "Pictish Spearband. Unique military unit with plus 1 base Combat Strength. plus 6 Combat Strength when defending; Ignore Forest movement penalties; plus 5 healing per turn.",
+      "text": "Gaelic Spearband. Unique military unit with plus 1 base Combat Strength. plus 6 Combat Strength when defending; Ignore Forest movement penalties; plus 5 healing per turn.",
       "file": "loc_unit_anthro_pictish_1_description.wav",
       "script_sha256": "86f552bd64629dad92f89f3ed1a3791bc618b48da6274ad052b29e45f4ad9fe3",
       "duration_seconds": 11.124
     },
     {
       "tag": "LOC_UNIT_ANTHRO_PICTISH_2_DESCRIPTION",
-      "text": "Pictish Spearband. Unique military unit with plus 1 base Combat Strength. plus 6 Combat Strength when defending; Ignore Forest movement penalties; plus 5 healing per turn.",
+      "text": "Gaelic Spearband. Unique military unit with plus 1 base Combat Strength. plus 6 Combat Strength when defending; Ignore Forest movement penalties; plus 5 healing per turn.",
       "file": "loc_unit_anthro_pictish_2_description.wav",
       "script_sha256": "86f552bd64629dad92f89f3ed1a3791bc618b48da6274ad052b29e45f4ad9fe3",
       "duration_seconds": 11.124
     },
     {
       "tag": "LOC_UNIT_ANTHRO_PICTISH_3_DESCRIPTION",
-      "text": "Pictish Spearband. Unique military unit with plus 1 base Combat Strength. plus 6 Combat Strength when defending; Ignore Forest movement penalties; plus 5 healing per turn.",
+      "text": "Gaelic Spearband. Unique military unit with plus 1 base Combat Strength. plus 6 Combat Strength when defending; Ignore Forest movement penalties; plus 5 healing per turn.",
       "file": "loc_unit_anthro_pictish_3_description.wav",
       "script_sha256": "86f552bd64629dad92f89f3ed1a3791bc618b48da6274ad052b29e45f4ad9fe3",
       "duration_seconds": 11.124

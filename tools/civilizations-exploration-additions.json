@@ -1,5 +1,63 @@
 [
   {
+    "key": "MADAGASCAR", "name": "Madagascar", "adjective": "Malagasy", "age": "EXPLORATION", "donor": "MAJAPAHIT",
+    "attributes": ["ECONOMIC", "CULTURAL"], "ability": ["Fields and Ocean Crossings", "FOOD", 3],
+    "cities": ["Mahilaka", "Vohemar", "Ambohimanga", "Antananarivo", "Fenoarivo", "Mahajanga", "Marovoay", "Toamasina"],
+    "unit": "Malagasy Spear Guard", "donors": ["SWORDSMAN", "MAN_AT_ARMS", "PIKEMAN"],
+    "scout": "Coastal Wayfinder",
+    "buildings": [["Village Council", "TEMPLE", "HAPPINESS"], ["Port Market", "BAZAAR", "GOLD"]],
+    "quarter": "Exchange Village", "quarterYield": "CULTURE",
+    "civics": ["Rice Landscapes", "Zebu Husbandry", "Ocean Exchanges"],
+    "traditions": [["Water Stewardship", "FOOD"], ["Cattle Wealth", "PRODUCTION"], ["Port Communities", "GOLD"]],
+    "motif": "outrigger",
+    "artReuse": {
+      "emblem": "javanese", "scene": "javanese",
+      "elements": {
+        "building_1": "building_anthro_zimbabwe_1",
+        "building_2": "building_anthro_javanese_2",
+        "improvement": "improvement_anthro_javanese",
+        "quarter": "quarter_anthro_javanese",
+        "unit_1": "unit_anthro_zimbabwe_1",
+        "unit_2": "unit_anthro_zimbabwe_2",
+        "unit_3": "unit_anthro_zimbabwe_3",
+        "unit_4": "unit_anthro_zimbabwe_4"
+      }
+    },
+    "intro": "Across the ocean, voyagers bring knowledge that takes root in new soil. Rice fields and cattle pastures sustain households, while coastal markets connect the island to distant shores. Tend the waters, nurture the work of your communities, and let exchange carry prosperity between coast and highland.",
+    "overview": "Madagascar joins rice cultivation, zebu husbandry, and Indian Ocean exchange. Productive fields sustain growing settlements, while port markets and village councils reward connected communities. The kit represents varied Malagasy societies across the medieval and early modern island, not one timeless unified kingdom.",
+    "note": "The three Antiquity unlocks are requested gameplay paths, not claims that Achaemenid Persia or Aksum founded Madagascar, or that Malagasy ancestry is specifically Javanese. Malagasy history includes Austronesian and African connections; dates and routes of settlement remain debated. City labels span different regions and periods. Native Majapahit culture and generic infantry models are approximations. The detailed Javanese engraved emblems and painted scene, plus Zimbabwe infantry and court icons, are reused thematic stand-ins, not bespoke Malagasy art. Name pools include later historical Malagasy people and are not a medieval census. The Modern Buganda successor is a regional gameplay continuation, not a historical succession."
+  },
+  {
+    "key": "CALEDONIA", "name": "Caledonia", "adjective": "Caledonian", "age": "EXPLORATION", "donor": "NORMAN",
+    "attributes": ["ECONOMIC", "MILITARISTIC"], "ability": ["Lochs and Lordships", "GOLD", 3],
+    "cities": ["Inverness", "Dingwall", "Dunvegan", "Dunstaffnage", "Tarbert", "Inverlochy", "Dornoch", "Tain"],
+    "unit": "Highland Retainer", "donors": ["SWORDSMAN", "MAN_AT_ARMS", "PIKEMAN"],
+    "scout": "Hill Guide",
+    "buildings": [["Tower House", "TEMPLE", "HAPPINESS"], ["Cattle Market", "BAZAAR", "GOLD"]],
+    "quarter": "Lochside Burgh", "quarterYield": "PRODUCTION",
+    "civics": ["Seasonal Pastures", "Sea Lordships", "Burgh Charters"],
+    "traditions": [["Summer Grazing", "FOOD"], ["Lochside Exchange", "GOLD"], ["Household Retinues", "PRODUCTION"]],
+    "motif": "stag",
+    "intro": "Sea lochs reach between mountains, carrying ships to halls of stone. Cattle cross the upland pastures, and traders gather beneath the shelter of a tower. Sustain the households whose labor gives the hills their wealth, guard the sea roads, and bind distant communities through exchange.",
+    "overview": "Caledonia represents the medieval and early modern Scottish Highlands and western seaboard. Pastoral resources, coastal exchange, tower houses, and burghs support an economy defended by household retainers. Lordships and communities overlap rather than forming one timeless clan state.",
+    "note": "Caledonia is used as the requested regional gameplay name, not a claim that Roman Caledonians survived unchanged into Exploration. This kit covers Highland and western Scottish institutions within the kingdom of Scots and the Lordship of the Isles. Native Norman buildings and infantry are visual approximations; the late basket-hilt sword emblem does not date every unit tier."
+  },
+  {
+    "key": "IRELAND", "name": "Eire", "adjective": "Irish", "age": "EXPLORATION", "donor": "NORMAN",
+    "attributes": ["CULTURAL", "SCIENTIFIC"], "ability": ["Schools Across the Sea", "CULTURE", 3],
+    "cities": ["Armagh", "Clonmacnoise", "Kells", "Derry", "Dublin", "Cork", "Kilkenny", "Galway"],
+    "unit": "Galloglass", "donors": ["SWORDSMAN", "MAN_AT_ARMS", "PIKEMAN"],
+    "scout": "Coastal Envoy",
+    "buildings": [["Scriptorium", "TEMPLE", "SCIENCE"], ["Bardic School", "BAZAAR", "CULTURE"]],
+    "quarter": "Learned Precinct", "quarterYield": "HAPPINESS",
+    "civics": ["Monastic Networks", "Learned Households", "Regional Lordships"],
+    "traditions": [["Manuscript Craft", "SCIENCE"], ["Poetic Patronage", "CULTURE"], ["Maritime Connections", "GOLD"]],
+    "motif": "harp",
+    "intro": "Across the sea, books and scholars carry learning between distant shores. At home, poets remember the deeds of patrons while ports gather the languages of traders and newcomers. Protect the places of learning, sustain the work of skilled hands, and guide your communities through an age of changing powers.",
+    "overview": "Eire links monastic scholarship, bardic patronage, regional lordships, and maritime exchange. Learned buildings reward specialists and connected settlements. Galloglass retinues provide defense while diplomacy reflects a politically plural island shaped by Gaelic, Norse, and Anglo-Norman communities.",
+    "note": "This kit spans early medieval scholarship and later medieval institutions, not one uninterrupted unified Irish state. Galloglass arrived from the Hebrides and western Scotland from the thirteenth century; earlier unit tiers are gameplay approximations. Some listed ports have Norse or Anglo-Norman foundations. Native Norman architecture and weapon models are not exact reconstructions."
+  },
+  {
     "key": "LAKHOTA", "name": "Lakhota", "adjective": "Lakota", "age": "EXPLORATION", "donor": "INCA",
     "attributes": ["EXPANSIONIST", "CULTURAL"], "ability": ["Kinship Across the Plains", "FOOD", 3],
     "cities": ["Black Hills", "Bear Butte", "Cheyenne River", "White River", "Bad River", "Moreau River", "Grand River", "Little Missouri"],
@@ -251,5 +309,35 @@
     "intro": "Across warm channels, canoes carry visitors, news, and carefully made gifts. Around cultivated gardens and open plazas, households gather for work, ceremony, and remembered histories. Nurture relationships between distinct island communities, sustain the harvest, and let your people's voices endure beyond the violence of arriving empires.",
     "overview": "Taíno communities combine cassava cultivation, interisland exchange, and ceremonial gathering. Household prosperity supports cultural authority rather than mainland river administration. Diverse cacicazgos and surviving Indigenous identities remain central, without imagining a single Caribbean empire or an extinct people.",
     "note": "A separate Exploration identity, not internal Antiquity key TAINO, now The Orinoco. Labels mix Hispaniolan regional polities and archaeological ceremonial sites, not eight simultaneous capitals; Tibes represents an earlier ceremonial heritage, not an exclusively late Taíno foundation. Local terms use established unaccented spellings; poorly attested unit titles remain explicit English descriptions. Base-game Inca visual cultures are an asset-only approximation, not Caribbean architecture, dress, or ancestry. Caribbean models are not newly authored."
+  },
+  {
+    "key": "PURUPECHA", "name": "Purépecha", "adjective": "Purépecha", "age": "EXPLORATION", "donor": "INCA",
+    "attributes": ["ECONOMIC", "MILITARISTIC"], "ability": ["Copper and the Lake", "PRODUCTION", 3],
+    "cities": ["Tzintzuntzan", "Ihuatzio", "Patzcuaro", "Zacapu", "Uruapan", "Angahuan", "Tingambato", "Cheran"],
+    "unit": "Lake Archer", "donors": ["HEAVY_ARCHER", "CROSSBOWMAN", "ARQUEBUSIER"], "models": ["HEAVY_ARCHER", "HEAVY_ARCHER", "HEAVY_ARCHER"],
+    "scout": "Lake Route Guide",
+    "buildings": [["Copperworkers Court", "BAZAAR", "PRODUCTION"], ["Lake Market", "TEMPLE", "GOLD"]],
+    "quarter": "Lake Capital Precinct", "quarterYield": "PRODUCTION",
+    "civics": ["Lake Communities", "Copperworking Courts", "Regional Provisioning"],
+    "traditions": [["Metalworking Skill", "PRODUCTION"], ["Lake Exchange", "GOLD"], ["Community Orchards", "FOOD"]],
+    "motif": "bell",
+    "intro": "Above Lake Patzcuaro, rounded stone platforms overlook towns, gardens, and the routes of boats. Copper passes through the hands of skilled workers while provisions gather around an influential capital. Sustain the households behind that power, defend the approaches to the lake, and shape a future distinct from the empires beyond its hills.",
+    "overview": "The Purépecha combine western Mexican lake exchange, copperworking, regional provisioning, and strong defenses. Connected markets and specialist workshops support productive settlements. Lake archers and route guides provide a distinct cultural kit without treating the Purépecha as an Aztec faction.",
+    "note": "Purépecha is the requested civilization, also associated with the historical state often called Tarascan. Towns span different periods and relationships. Native Inca architecture and generic ranged models approximate gameplay roles; original art depicts rounded yacata platforms and western Mexican lake settings rather than Andean monuments."
+  },
+  {
+    "key": "INUIT", "name": "Inuit", "adjective": "Inuit", "age": "EXPLORATION", "donor": "HAWAII",
+    "attributes": ["EXPANSIONIST", "ECONOMIC"], "ability": ["Sea Routes of the North", "FOOD", 3],
+    "cities": ["Iqaluit", "Pangnirtung", "Igloolik", "Kinngait", "Arviat", "Kugluktuk", "Naujaat", "Ulukhaktok"],
+    "unit": "Arctic Bow Guard", "donors": ["HEAVY_ARCHER", "CROSSBOWMAN", "ARQUEBUSIER"], "models": ["HEAVY_ARCHER", "HEAVY_ARCHER", "HEAVY_ARCHER"],
+    "scout": "Sea-Ice Wayfinder",
+    "buildings": [["Provision House", "TEMPLE", "FOOD"], ["Skin-Boat Workshop", "BAZAAR", "PRODUCTION"]],
+    "quarter": "Coastal Gathering", "quarterYield": "HAPPINESS",
+    "civics": ["Coastal Households", "Skin-Boat Construction", "Northern Sea Routes"],
+    "traditions": [["Shared Provisions", "FOOD"], ["Boatmaking Knowledge", "PRODUCTION"], ["Reading Sea and Ice", "SCIENCE"]],
+    "motif": "boat",
+    "intro": "Where sea and ice continually redraw the shore, knowledge must travel with the people. Skin boats carry households and hunters; carefully prepared stores sustain the return of another season. Read the weather, share the work of provision, and make the northern waters a network of relationships rather than an edge of the world.",
+    "overview": "Inuit communities emphasize coastal knowledge, skin-boat construction, provisioning, and movement between seasonal gathering places. Coast yields and maritime production sustain a northern economy, while wayfinders provide exceptional sight and mobility. The kit represents diverse communities rather than a unified Arctic empire.",
+    "note": "Inuit and Innu are distinct peoples; their succession link is a regional gameplay handoff, not a descent claim. Modern settlement names are used without assigning modern founding dates to Exploration. Original art includes sod houses and skin boats; native Inca architecture and archer models remain approximations."
   }
 ]

@@ -163,6 +163,106 @@
     <Row ID="UNIT_ANTHRO_PICTISH_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_pictish_2.png" />
     <Row ID="UNIT_ANTHRO_PICTISH_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_pictish_3.png" />
     <Row ID="UNIT_ANTHRO_PICTISH_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_pictish_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_GAELS" Path="fs://game/anthroprocenia/art/civilizations/gaels.png" />
+    <Row ID="cult_anthro_gaels" Path="fs://game/anthroprocenia/art/civilizations/gaels.png" />
+    <Row ID="CIVILIZATION_ANTHRO_GAELS" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_gaels.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_GAELS" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_gaels.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_GAELS" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_gaels.png" />
+    <Row ID="BUILDING_ANTHRO_GAELS_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_gaels_1.png" />
+    <Row ID="BUILDING_ANTHRO_GAELS_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_gaels_2.png" />
+    <Row ID="QUARTER_ANTHRO_GAELS" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_gaels.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_GAELS" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_gaels.png" />
+    <Row ID="UNIT_ANTHRO_GAELS_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_gaels_1.png" />
+    <Row ID="UNIT_ANTHRO_GAELS_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_gaels_2.png" />
+    <Row ID="UNIT_ANTHRO_GAELS_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_gaels_3.png" />
+    <Row ID="UNIT_ANTHRO_GAELS_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_gaels_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_ATHABASKANS" Path="fs://game/anthroprocenia/art/civilizations/athabaskans.png" />
+    <Row ID="cult_anthro_athabaskans" Path="fs://game/anthroprocenia/art/civilizations/athabaskans.png" />
+    <Row ID="CIVILIZATION_ANTHRO_ATHABASKANS" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_athabaskans.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_ATHABASKANS" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_athabaskans.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_ATHABASKANS" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_athabaskans.png" />
+    <Row ID="BUILDING_ANTHRO_ATHABASKANS_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_athabaskans_1.png" />
+    <Row ID="BUILDING_ANTHRO_ATHABASKANS_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_athabaskans_2.png" />
+    <Row ID="QUARTER_ANTHRO_ATHABASKANS" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_athabaskans.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_ATHABASKANS" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_athabaskans.png" />
+    <Row ID="UNIT_ANTHRO_ATHABASKANS_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_athabaskans_1.png" />
+    <Row ID="UNIT_ANTHRO_ATHABASKANS_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_athabaskans_2.png" />
+    <Row ID="UNIT_ANTHRO_ATHABASKANS_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_athabaskans_3.png" />
+    <Row ID="CIVILIZATION_ANTHRO_NAHUATL" Path="fs://game/anthroprocenia/art/civilizations/nahuatl.png" />
+    <Row ID="cult_anthro_nahuatl" Path="fs://game/anthroprocenia/art/civilizations/nahuatl.png" />
+    <Row ID="CIVILIZATION_ANTHRO_NAHUATL" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_nahuatl.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_NAHUATL" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_nahuatl.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_NAHUATL" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_nahuatl.png" />
+    <Row ID="BUILDING_ANTHRO_NAHUATL_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_nahuatl_1.png" />
+    <Row ID="BUILDING_ANTHRO_NAHUATL_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_nahuatl_2.png" />
+    <Row ID="QUARTER_ANTHRO_NAHUATL" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_nahuatl.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_NAHUATL" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_nahuatl.png" />
+    <Row ID="UNIT_ANTHRO_NAHUATL_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_nahuatl_1.png" />
+    <Row ID="UNIT_ANTHRO_NAHUATL_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_nahuatl_2.png" />
+    <Row ID="UNIT_ANTHRO_NAHUATL_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_nahuatl_3.png" />
+    <Row ID="CIVILIZATION_ANTHRO_ALGONQUIN" Path="fs://game/anthroprocenia/art/civilizations/algonquin.png" />
+    <Row ID="cult_anthro_algonquin" Path="fs://game/anthroprocenia/art/civilizations/algonquin.png" />
+    <Row ID="CIVILIZATION_ANTHRO_ALGONQUIN" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_algonquin.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_ALGONQUIN" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_algonquin.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_ALGONQUIN" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_algonquin.png" />
+    <Row ID="BUILDING_ANTHRO_ALGONQUIN_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_algonquin_1.png" />
+    <Row ID="BUILDING_ANTHRO_ALGONQUIN_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_algonquin_2.png" />
+    <Row ID="QUARTER_ANTHRO_ALGONQUIN" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_algonquin.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_ALGONQUIN" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_algonquin.png" />
+    <Row ID="UNIT_ANTHRO_ALGONQUIN_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_algonquin_1.png" />
+    <Row ID="UNIT_ANTHRO_ALGONQUIN_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_algonquin_2.png" />
+    <Row ID="UNIT_ANTHRO_ALGONQUIN_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_algonquin_3.png" />
+    <Row ID="CIVILIZATION_ANTHRO_INNU" Path="fs://game/anthroprocenia/art/civilizations/innu.png" />
+    <Row ID="cult_anthro_innu" Path="fs://game/anthroprocenia/art/civilizations/innu.png" />
+    <Row ID="CIVILIZATION_ANTHRO_INNU" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_innu.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_INNU" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_innu.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_INNU" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_innu.png" />
+    <Row ID="BUILDING_ANTHRO_INNU_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_innu_1.png" />
+    <Row ID="BUILDING_ANTHRO_INNU_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_innu_2.png" />
+    <Row ID="QUARTER_ANTHRO_INNU" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_innu.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_INNU" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_innu.png" />
+    <Row ID="UNIT_ANTHRO_INNU_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_innu_1.png" />
+    <Row ID="UNIT_ANTHRO_INNU_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_innu_2.png" />
+    <Row ID="UNIT_ANTHRO_INNU_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_innu_3.png" />
+    <Row ID="CIVILIZATION_ANTHRO_MADAGASCAR" Path="fs://game/anthroprocenia/art/civilizations/madagascar.png" />
+    <Row ID="cult_anthro_madagascar" Path="fs://game/anthroprocenia/art/civilizations/madagascar.png" />
+    <Row ID="CIVILIZATION_ANTHRO_MADAGASCAR" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_madagascar.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_MADAGASCAR" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_madagascar.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_MADAGASCAR" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_madagascar.png" />
+    <Row ID="BUILDING_ANTHRO_MADAGASCAR_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_madagascar_1.png" />
+    <Row ID="BUILDING_ANTHRO_MADAGASCAR_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_madagascar_2.png" />
+    <Row ID="QUARTER_ANTHRO_MADAGASCAR" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_madagascar.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_MADAGASCAR" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_madagascar.png" />
+    <Row ID="UNIT_ANTHRO_MADAGASCAR_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_madagascar_1.png" />
+    <Row ID="UNIT_ANTHRO_MADAGASCAR_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_madagascar_2.png" />
+    <Row ID="UNIT_ANTHRO_MADAGASCAR_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_madagascar_3.png" />
+    <Row ID="UNIT_ANTHRO_MADAGASCAR_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_madagascar_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_CALEDONIA" Path="fs://game/anthroprocenia/art/civilizations/caledonia.png" />
+    <Row ID="cult_anthro_caledonia" Path="fs://game/anthroprocenia/art/civilizations/caledonia.png" />
+    <Row ID="CIVILIZATION_ANTHRO_CALEDONIA" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_caledonia.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_CALEDONIA" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_caledonia.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_CALEDONIA" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_caledonia.png" />
+    <Row ID="BUILDING_ANTHRO_CALEDONIA_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_caledonia_1.png" />
+    <Row ID="BUILDING_ANTHRO_CALEDONIA_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_caledonia_2.png" />
+    <Row ID="QUARTER_ANTHRO_CALEDONIA" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_caledonia.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_CALEDONIA" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_caledonia.png" />
+    <Row ID="UNIT_ANTHRO_CALEDONIA_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_caledonia_1.png" />
+    <Row ID="UNIT_ANTHRO_CALEDONIA_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_caledonia_2.png" />
+    <Row ID="UNIT_ANTHRO_CALEDONIA_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_caledonia_3.png" />
+    <Row ID="UNIT_ANTHRO_CALEDONIA_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_caledonia_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_IRELAND" Path="fs://game/anthroprocenia/art/civilizations/ireland.png" />
+    <Row ID="cult_anthro_ireland" Path="fs://game/anthroprocenia/art/civilizations/ireland.png" />
+    <Row ID="CIVILIZATION_ANTHRO_IRELAND" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_ireland.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_IRELAND" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_ireland.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_IRELAND" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_ireland.png" />
+    <Row ID="BUILDING_ANTHRO_IRELAND_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_ireland_1.png" />
+    <Row ID="BUILDING_ANTHRO_IRELAND_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_ireland_2.png" />
+    <Row ID="QUARTER_ANTHRO_IRELAND" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_ireland.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_IRELAND" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_ireland.png" />
+    <Row ID="UNIT_ANTHRO_IRELAND_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_ireland_1.png" />
+    <Row ID="UNIT_ANTHRO_IRELAND_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_ireland_2.png" />
+    <Row ID="UNIT_ANTHRO_IRELAND_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_ireland_3.png" />
+    <Row ID="UNIT_ANTHRO_IRELAND_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_ireland_4.png" />
     <Row ID="CIVILIZATION_ANTHRO_LAKHOTA" Path="fs://game/anthroprocenia/art/civilizations/lakhota.png" />
     <Row ID="cult_anthro_lakhota" Path="fs://game/anthroprocenia/art/civilizations/lakhota.png" />
     <Row ID="CIVILIZATION_ANTHRO_LAKHOTA" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_lakhota.png" IconSize="1080" />
@@ -384,6 +484,45 @@
     <Row ID="UNIT_ANTHRO_TAINO_EXPLORATION_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_taino_exploration_2.png" />
     <Row ID="UNIT_ANTHRO_TAINO_EXPLORATION_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_taino_exploration_3.png" />
     <Row ID="UNIT_ANTHRO_TAINO_EXPLORATION_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_taino_exploration_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_PURUPECHA" Path="fs://game/anthroprocenia/art/civilizations/purupecha.png" />
+    <Row ID="cult_anthro_purupecha" Path="fs://game/anthroprocenia/art/civilizations/purupecha.png" />
+    <Row ID="CIVILIZATION_ANTHRO_PURUPECHA" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_purupecha.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_PURUPECHA" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_purupecha.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_PURUPECHA" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_purupecha.png" />
+    <Row ID="BUILDING_ANTHRO_PURUPECHA_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_purupecha_1.png" />
+    <Row ID="BUILDING_ANTHRO_PURUPECHA_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_purupecha_2.png" />
+    <Row ID="QUARTER_ANTHRO_PURUPECHA" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_purupecha.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_PURUPECHA" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_purupecha.png" />
+    <Row ID="UNIT_ANTHRO_PURUPECHA_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_purupecha_1.png" />
+    <Row ID="UNIT_ANTHRO_PURUPECHA_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_purupecha_2.png" />
+    <Row ID="UNIT_ANTHRO_PURUPECHA_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_purupecha_3.png" />
+    <Row ID="UNIT_ANTHRO_PURUPECHA_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_purupecha_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_INUIT" Path="fs://game/anthroprocenia/art/civilizations/inuit.png" />
+    <Row ID="cult_anthro_inuit" Path="fs://game/anthroprocenia/art/civilizations/inuit.png" />
+    <Row ID="CIVILIZATION_ANTHRO_INUIT" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_inuit.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_INUIT" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_inuit.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_INUIT" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_inuit.png" />
+    <Row ID="BUILDING_ANTHRO_INUIT_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_inuit_1.png" />
+    <Row ID="BUILDING_ANTHRO_INUIT_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_inuit_2.png" />
+    <Row ID="QUARTER_ANTHRO_INUIT" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_inuit.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_INUIT" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_inuit.png" />
+    <Row ID="UNIT_ANTHRO_INUIT_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_inuit_1.png" />
+    <Row ID="UNIT_ANTHRO_INUIT_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_inuit_2.png" />
+    <Row ID="UNIT_ANTHRO_INUIT_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_inuit_3.png" />
+    <Row ID="UNIT_ANTHRO_INUIT_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_inuit_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_IRELAND_MODERN" Path="fs://game/anthroprocenia/art/civilizations/ireland_modern.png" />
+    <Row ID="cult_anthro_ireland_modern" Path="fs://game/anthroprocenia/art/civilizations/ireland_modern.png" />
+    <Row ID="CIVILIZATION_ANTHRO_IRELAND_MODERN" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_ireland_modern.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_IRELAND_MODERN" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_ireland_modern.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_IRELAND_MODERN" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_ireland_modern.png" />
+    <Row ID="BUILDING_ANTHRO_IRELAND_MODERN_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_ireland_modern_1.png" />
+    <Row ID="BUILDING_ANTHRO_IRELAND_MODERN_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_ireland_modern_2.png" />
+    <Row ID="QUARTER_ANTHRO_IRELAND_MODERN" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_ireland_modern.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_IRELAND_MODERN" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_ireland_modern.png" />
+    <Row ID="UNIT_ANTHRO_IRELAND_MODERN_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_ireland_modern_1.png" />
+    <Row ID="UNIT_ANTHRO_IRELAND_MODERN_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_ireland_modern_2.png" />
+    <Row ID="UNIT_ANTHRO_IRELAND_MODERN_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_ireland_modern_3.png" />
+    <Row ID="UNIT_ANTHRO_IRELAND_MODERN_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_ireland_modern_4.png" />
     <Row ID="CIVILIZATION_ANTHRO_ASHANTI" Path="fs://game/anthroprocenia/art/civilizations/ashanti.png" />
     <Row ID="cult_anthro_ashanti" Path="fs://game/anthroprocenia/art/civilizations/ashanti.png" />
     <Row ID="CIVILIZATION_ANTHRO_ASHANTI" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_ashanti.png" IconSize="1080" />
@@ -605,5 +744,31 @@
     <Row ID="UNIT_ANTHRO_BRAZIL_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_brazil_2.png" />
     <Row ID="UNIT_ANTHRO_BRAZIL_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_brazil_3.png" />
     <Row ID="UNIT_ANTHRO_BRAZIL_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_brazil_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_GUATEMALA" Path="fs://game/anthroprocenia/art/civilizations/guatemala.png" />
+    <Row ID="cult_anthro_guatemala" Path="fs://game/anthroprocenia/art/civilizations/guatemala.png" />
+    <Row ID="CIVILIZATION_ANTHRO_GUATEMALA" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_guatemala.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_GUATEMALA" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_guatemala.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_GUATEMALA" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_guatemala.png" />
+    <Row ID="BUILDING_ANTHRO_GUATEMALA_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_guatemala_1.png" />
+    <Row ID="BUILDING_ANTHRO_GUATEMALA_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_guatemala_2.png" />
+    <Row ID="QUARTER_ANTHRO_GUATEMALA" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_guatemala.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_GUATEMALA" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_guatemala.png" />
+    <Row ID="UNIT_ANTHRO_GUATEMALA_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_guatemala_1.png" />
+    <Row ID="UNIT_ANTHRO_GUATEMALA_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_guatemala_2.png" />
+    <Row ID="UNIT_ANTHRO_GUATEMALA_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_guatemala_3.png" />
+    <Row ID="UNIT_ANTHRO_GUATEMALA_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_guatemala_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_HAIDA" Path="fs://game/anthroprocenia/art/civilizations/haida.png" />
+    <Row ID="cult_anthro_haida" Path="fs://game/anthroprocenia/art/civilizations/haida.png" />
+    <Row ID="CIVILIZATION_ANTHRO_HAIDA" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_haida.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_HAIDA" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_haida.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_HAIDA" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_haida.png" />
+    <Row ID="BUILDING_ANTHRO_HAIDA_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_haida_1.png" />
+    <Row ID="BUILDING_ANTHRO_HAIDA_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_haida_2.png" />
+    <Row ID="QUARTER_ANTHRO_HAIDA" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_haida.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_HAIDA" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_haida.png" />
+    <Row ID="UNIT_ANTHRO_HAIDA_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_haida_1.png" />
+    <Row ID="UNIT_ANTHRO_HAIDA_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_haida_2.png" />
+    <Row ID="UNIT_ANTHRO_HAIDA_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_haida_3.png" />
+    <Row ID="UNIT_ANTHRO_HAIDA_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_haida_4.png" />
   </IconDefinitions>
 </Database>

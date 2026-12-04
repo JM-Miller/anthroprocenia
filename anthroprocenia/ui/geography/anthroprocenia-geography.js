@@ -1,4 +1,9 @@
 import LensManager from "/core/ui/lenses/lens-manager.js";
+import { sourceTiles as colossalEarthSources, gameplayRegionNames as colossalEarthRegions } from "../../maps/colossal-earth/anthro-colossal-earth-source.js";
+import { earthPlotToGeographic } from "./anthroprocenia-earth-projection.js";
+import { GetMap as colossalEarthBaseMap } from "../../maps/colossal-earth/anthro-colossal-earth-data.js";
+import { reconcileEarthRegions, GIANT_EARTH_ATLAS, nearestEarthAtlasAnchor, applyEditorRegions, applyEditorSubregions, applyEditorFeatures } from "../../maps/colossal-earth/anthro-colossal-earth-geography.js";
+import { editorMap as colossalEarthEditorMap } from "../../maps/colossal-earth/anthro-colossal-earth-editor-map.js";
 
 const TAG = "[ANTHROPROCENIA]";
 const LAYER_TYPES = {
@@ -174,7 +179,7 @@ function canAddGeographicQualifier(name, qualifier) {
 }
 function normalizeGeographicQualifiers(name) {
   const pattern = new RegExp(`^((?:War of\\s+)?(?:(?:The|Lake|Rio)\\s+)?)((?:(?:${GEOGRAPHIC_QUALIFIERS.join("|")})\\s+){2,})`, "i");
-  return String(name).replace(/\b(?:Misty|Windswept|Hidden|Rocky|Shimmering|Fabled|Remote|Distant|Ashen|Bright|Golden|Silver|Swift|Verdant|Wild|Azure|Calm|Cerulean|Quiet|Shining|Silent|Tranquil|Endless)\s+/gi, "").replace(pattern, (_, prefix, adjectives) => {
+  return String(name).replace(/\s*\bVala[a-z]*\b/gi, "").replace(/\b(?:Misty|Windswept|Hidden|Rocky|Shimmering|Fabled|Remote|Distant|Ashen|Bright|Golden|Silver|Swift|Verdant|Wild|Azure|Calm|Cerulean|Quiet|Shining|Silent|Tranquil|Endless)\s+/gi, "").replace(pattern, (_, prefix, adjectives) => {
     const kept = [];
     for (const word of adjectives.trim().split(/\s+/)) {
       const group = GEOGRAPHIC_QUALIFIER_GROUPS.find(values => values.some(value => value.toLowerCase() === word.toLowerCase()));
@@ -186,31 +191,38 @@ function normalizeGeographicQualifiers(name) {
     return prefix + kept.join(" ") + " ";
   });
 }
+function geographicRoot(number) {
+  const starts = ["Ar", "Bel", "Cor", "Dar", "El", "Fen", "Gal", "Har", "Is", "Jar", "Kel", "Lor", "Mor", "Nor", "Or", "Pel",
+    "Quel", "Rav", "Sar", "Tor", "Ul", "Ver", "Wen", "Yl", "Zar", "Bran", "Cyr", "Drav", "Esh", "Fjor", "Gwyn", "Hal"];
+  const middles = ["a", "e", "i", "o", "u", "ae", "ia", "io"];
+  const endings = ["dan", "dor", "len", "mar", "nor", "reth", "ria", "sen", "tan", "thas", "ven", "wyn", "yra", "zan", "ron", "ris"];
+  let value = number, root = starts[value % starts.length];
+  value = Math.floor(value / starts.length);
+  root += middles[value % middles.length];
+  value = Math.floor(value / middles.length);
+  root += endings[value % endings.length];
+  value = Math.floor(value / endings.length);
+  while (value > 0) {
+    value--;
+    root += middles[value % middles.length] + endings[Math.floor(value / middles.length) % endings.length];
+    value = Math.floor(value / (middles.length * endings.length));
+  }
+  return root;
+}
+
+function geographicNameWithRoot(name, root) {
+  const feature = String(name).match(/\b(River|Mountains?|Islands?|Archipelago|Sea|Ocean|Gulf|Lake|Bay|Strait|Peninsula|Range|Gorge|Plateau|Desert|Forest|Coast)\b/i);
+  if (/^Mount\s/i.test(name)) return `Mount ${root}`;
+  return feature ? `${root} ${feature[0]}` : root;
+}
+
 function uniqueGeographicName(base, used, normalize = value => value, cursors = null) {
   base = normalizeGeographicQualifiers(base);
-  const qualifiers = ["", ...GEOGRAPHIC_QUALIFIERS];
-  const modifiers = ["Central", "Interior", "Coastal", "Inland", "Upper", "Lower", "Near", "Far"];
-  const words = base.toLowerCase().split(/[^a-z]+/);
   const cursorKey = normalize(base), cursor = cursors && cursors.get(cursorKey);
   let name = base, round = cursor && used.has(normalize(cursor.name)) ? cursor.round : 0;
+  const start = deterministicIndex(base, 4096);
   while (used.has(normalize(name))) {
-    const qualifier = qualifiers[round % qualifiers.length];
-    let variant = Math.floor(round / qualifiers.length);
-    round++;
-    if (qualifier && !canAddGeographicQualifier(base, qualifier)) continue;
-    const extras = [];
-    for (let i = 0; i < modifiers.length; i++) {
-      if ((variant & (1 << i)) && !words.includes(modifiers[i].toLowerCase())) extras.push(modifiers[i]);
-    }
-    variant = Math.floor(variant / (1 << modifiers.length));
-    if (qualifier) extras.push(qualifier);
-    const stem = extras.length && /^the\s+/i.test(base) ? base.replace(/^the\s+/i, `The ${extras.join(" ")} `)
-      : extras.length ? `${extras.join(" ")} ${base}` : base;
-    if (variant) {
-      let suffix = "";
-      while (variant > 0) { variant--; suffix = String.fromCharCode(97 + variant % 26) + suffix; variant = Math.floor(variant / 26); }
-      name = `${stem} Vala${suffix}`;
-    } else name = stem;
+    name = geographicNameWithRoot(base, geographicRoot(start + round++));
   }
   if (cursors) cursors.set(cursorKey, { name, round });
   return name;
@@ -219,6 +231,7 @@ function uniqueGeographicName(base, used, normalize = value => value, cursors = 
 function validateGeographicNames(entries, locations, width, reservedNames = []) {
   const qualifierPattern = new RegExp(`\\b(?:${GEOGRAPHIC_QUALIFIERS.join("|")})\\b`, "gi");
   const parsed = entries.filter(entry => !entry.nativeEarthName).map(entry => {
+    entry.name = normalizeGeographicQualifiers(entry.name);
     const qualifiers = String(entry.name).match(qualifierPattern) || [];
     const base = String(entry.name).replace(qualifierPattern, "").replace(/\s+/g, " ").trim();
     return { entry, qualifiers, base, center: locations.get(entry.center) };
@@ -280,7 +293,7 @@ function validateGeographicNames(entries, locations, width, reservedNames = []) 
       if (!item.entry.name) item.entry.name = item.base;
     }
   }
-  const usedByKind = new Map(), nextDuplicateByKind = new Map();
+  const usedByKind = new Map(), cursorsByKind = new Map();
   for (const name of reservedNames) {
     if (!usedByKind.has("river")) usedByKind.set("river", new Set());
     usedByKind.get("river").add(name.toLowerCase());
@@ -290,18 +303,8 @@ function validateGeographicNames(entries, locations, width, reservedNames = []) 
     const kind = entry.type || "regions";
     if (!usedByKind.has(kind)) usedByKind.set(kind, new Set());
     const used = usedByKind.get(kind);
-    if (used.has(entry.name.toLowerCase())) {
-      const base = entry.name;
-      if (!nextDuplicateByKind.has(kind)) nextDuplicateByKind.set(kind, new Map());
-      const nextByBase = nextDuplicateByKind.get(kind), baseKey = base.toLowerCase();
-      let n = nextByBase.get(baseKey) || 1;
-      do {
-        let suffix = "", value = n++;
-        while (value > 0) { value--; suffix = String.fromCharCode(97 + value % 26) + suffix; value = Math.floor(value / 26); }
-        entry.name = `${base} Vala${suffix}`;
-      } while (used.has(entry.name.toLowerCase()));
-      nextByBase.set(baseKey, n);
-    }
+    if (!cursorsByKind.has(kind)) cursorsByKind.set(kind, new Map());
+    entry.name = uniqueGeographicName(entry.name, used, value => value.toLowerCase(), cursorsByKind.get(kind));
     used.add(entry.name.toLowerCase());
   }
 }
@@ -337,11 +340,17 @@ function locationFor(index) {
   return apiValue("plot location lookup", () => GameplayMap.getLocationFromIndex(index), null);
 }
 
+function usesEarthGeography(mapName, localizedName = "") {
+  const identity = `${mapName || ""} ${localizedName || ""}`;
+  if (/earthlike|randomized/i.test(identity)) return false;
+  return /earth/i.test(identity);
+}
+
 function continentNameForMap(id, nativeName, namedEarth) {
   if (namedEarth === undefined) {
     const mapName = apiValue("map name lookup", () => Configuration.getMap?.()?.mapName, "");
     const localized = mapName ? apiValue("map name localization", () => Locale.compose(mapName), "") : "";
-    namedEarth = /earth/i.test(String(mapName)) || /earth/i.test(String(localized));
+    namedEarth = usesEarthGeography(mapName, localized);
   }
   if (namedEarth) return String(nativeName).trim().replace(/^Antartica$/i, "Antarctica");
   const starts = ["Ael", "Vor", "Kel", "Syr", "Dren", "Oth", "Mer", "Tal"];
@@ -510,7 +519,7 @@ const EARTH_WATER_ANCHORS = [
 // Giant Earth source coordinates. Island naming skips the mainland polygons.
 const GIANT_EARTH_LAND_AREAS = [
   ["Britain", 7, 70, 12, 83], ["Ireland", 3, 73, 6, 77],
-  ["Iceland", 1, 83, 4, 86], ["Greenland", 168, 82, 2, 93],
+  ["Iceland", 1, 83, 4, 86],
   ["Madagascar", 35, 13, 39, 21], ["Borneo", 81, 28, 86, 35],
   ["Sumatra", 72, 27, 78, 34], ["Java", 80, 24, 85, 26],
   ["Philippines", 86, 35, 92, 45], ["Taiwan", 87, 47, 88, 50],
@@ -565,8 +574,13 @@ function giantEarthTundraBoundary(sourcePlot, width, height) {
   }
   return boundary;
 }
+const GIANT_EARTH_GREENLAND_BOUNDS = [[169, 171], [167, 172], [165, 173], [165, 173], [163, 175], [163, 173],
+  [162, 178], [161, 178], [161, 179], [160, 179], [160, 182], [160, 182]];
 function giantEarthLandName({ x, y }, islandsOnly = false, tundraBoundary = null) {
   if (y === 0) return "Antarctica";
+  // Source-continent bounds separate Greenland from the land-connected Arctic ice cap.
+  const greenland = GIANT_EARTH_GREENLAND_BOUNDS[y - 82];
+  if (greenland && (x < greenland[0] ? x + 180 : x) <= greenland[1]) return "Greenland";
   if (!islandsOnly && giantEarthAlaska(x, y)) return "Western Arctic America";
   for (const [name, polygon] of islandsOnly ? [] : GIANT_EARTH_PENINSULAS) {
     let inside = false;
@@ -593,6 +607,27 @@ function fixedGiantEarthRegionLookup(mapName, width, height) {
   lookup.sourceMapName = "GiantEarth";
   lookup.sourcePlot = plot => plot;
   lookup.tundraBoundary = tundraBoundary;
+  return lookup;
+}
+function colossalEarthRegionLookup(mapName, width, height) {
+  if (!/COLOSSAL.*EARTH|EARTH.*COLOSSAL/i.test(String(mapName)) || width !== 128 || height !== 128) return null;
+  const geography = reconcileEarthRegions(colossalEarthBaseMap(), colossalEarthRegions, colossalEarthSources,
+    (x, y) => !GameplayMap.isWater(x, y) || GameplayMap.isNavigableRiver(x, y));
+  const sourcePlot = plot => {
+    const source = geography.sources[plot.y * width + plot.x];
+    if (!Number.isInteger(source)) throw new Error("Colossal Earth geographic calibration is incomplete.");
+    return { x: source % 180, y: Math.floor(source / 180) };
+  };
+  const tundraBoundary = giantEarthTundraBoundary(sourcePlot, width, height);
+  const authoredRegion = plot => geography.names[plot.y * width + plot.x] || "";
+  const lookup = plot => authoredRegion(plot) || (earthPlotToGeographic(plot.x, plot.y).latitude < -63
+    ? "Antarctica" : giantEarthLandName(sourcePlot(plot), true, tundraBoundary) ||
+      giantEarthLandName(sourcePlot(plot), false, tundraBoundary));
+  lookup.sourceMapName = "GiantEarth";
+  lookup.sourcePlot = sourcePlot;
+  lookup.tundraBoundary = tundraBoundary;
+  lookup.projection = "lambert-cylindrical-equal-area";
+  lookup.authoredRegion = authoredRegion;
   return lookup;
 }
 const GIANT_EARTH_LAND_ANCHORS = [
@@ -653,6 +688,76 @@ function earthLandRegionName(plot, regionLookup) {
     if (distance < nearest) { nearest = distance; region = candidate; }
   }
   return mergedGiantEarthRegionName(region, source, regionLookup.tundraBoundary);
+}
+function giantEarthAtlasParent(source, physicalName) {
+  const { x, y } = source;
+  if (physicalName === "Greenland" || physicalName === "Antarctica") return physicalName;
+  if (physicalName !== "Madagascar" && x >= 16 && x <= 35 && y >= 2 && y < 18) return "South Africa";
+  if (physicalName !== "Korea" && x >= 74 && x <= 104 && y >= 50 && y <= 70) return "East Asia";
+  if (x >= 61 && x <= 73 && y >= 55 && y <= 63) return "South Asia";
+  if (x >= 106 && x <= 130 && y >= 20 && y <= 45) return "Oceania";
+  if (x >= 153 && x <= 179 && y >= 2 && y <= 40 && !(x >= 164 && y < 19)) {
+    return nearestEarthAtlasAnchor(source, ["Western Amazon", "Eastern Amazon", "Northern Andes", "Southern Andes"]).parent;
+  }
+  if (physicalName === "Melanesia" || physicalName === "Micronesia") return "Oceania";
+  if (["Taiwan", "Hawaiian Islands", "New Zealand", "Oceania"].includes(physicalName)) return "Oceania";
+  if (physicalName.endsWith(" Australia")) {
+    return nearestEarthAtlasAnchor(source, ["Eastern Australia", "Western Australia", "Northern Australia", "Southern Australia"]).parent;
+  }
+  if (["Java", "Sumatra", "Borneo", "Sulawesi", "The Malayan Peninsula", "Southeast Asia"].includes(physicalName)) return "Southeast Asia";
+  if (physicalName === "Japanese Archipelago") return "East Asia";
+  if (physicalName === "India") return "South Asia";
+  if (["Greece", "The Balkans", "Western Siberia"].includes(physicalName)) return "Eastern Europe";
+  if (["Eastern Siberia", "Western North Asia", "Eastern North Asia", "Northeast Asia"].includes(physicalName)) return "North Asia";
+  if (physicalName.includes("Arctic America")) return "Arctic North America";
+  if (/^(Western|Eastern) North America$/.test(physicalName)) {
+    return nearestEarthAtlasAnchor(source, ["Great Plains", "Great Lakes", "Northeast", "Atlantic Southeast",
+      "Southern North America", "Southwest", "North Pacific Coast"]).parent;
+  }
+  if (/South America$/.test(physicalName) && !(x >= 164 && y < 19)) {
+    return nearestEarthAtlasAnchor(source, ["Western Amazon", "Eastern Amazon", "Northern Andes", "Southern Andes"]).parent;
+  }
+  if (["Southern Africa", "East Africa", "West Africa"].includes(physicalName)) {
+    return y < 18 ? "South Africa" : x < 25 ? "Western Central Africa" : "Eastern Central Africa";
+  }
+  return physicalName;
+}
+function applyGiantEarthAtlas(regions, features, locations, regionLookup, regionForTile) {
+  if (regionLookup?.sourceMapName !== "GiantEarth") return;
+  const original = new Map(regions.map(region => [region.id, region]));
+  for (const feature of features) {
+    if (feature.type !== "island" || feature.nativeEarthName) continue;
+    const region = original.get(regionForTile.get(feature.center));
+    if (region?.nativeEarthName) { feature.name = region.name; feature.nativeEarthName = true; }
+  }
+  const groups = new Map(), unchanged = [];
+  for (const region of regions) {
+    if (region.water) { unchanged.push(region); continue; }
+    for (const index of region.tiles) {
+      const plot = locations.get(index), source = regionLookup.sourcePlot(plot);
+      if (!source) throw new Error(`Earth atlas has no source coordinate for land tile ${index}`);
+      const authored = regionLookup.authoredRegion?.(plot);
+      const physical = authored || (region.name === "Antarctica" || region.island ? region.name
+        : earthLandRegionName(plot, regionLookup) || region.name);
+      const parent = authored || giantEarthAtlasParent(source, physical);
+      const key = authored || GIANT_EARTH_ATLAS[parent] ? `${region.continentId}|${parent}` : region.id;
+      if (!groups.has(key)) groups.set(key, { ...region, name: authored || GIANT_EARTH_ATLAS[parent] ? parent : region.name,
+        earthAtlas: !!GIANT_EARTH_ATLAS[parent], nativeEarthName: !!authored || region.nativeEarthName,
+        tiles: [], boundary: [], island: true });
+      const group = groups.get(key);
+      group.tiles.push(index); group.island = group.island && region.island;
+    }
+  }
+  const rebuilt = [...groups.values()].flatMap(region => region.earthAtlas || region.island || region.name === "Antarctica"
+    ? [region] : splitConnectedBy(region.tiles, locations, () => null).map(tiles => ({ ...region, tiles }))).map(region => {
+    region.tiles.sort((a, b) => a - b);
+    region.id = `land:${region.tiles[0]}`;
+    region.center = centerIndex(region.tiles, locations);
+    if (region.earthAtlas) region.requiredEarthName = true;
+    for (const index of region.tiles) regionForTile.set(index, region.id);
+    return region;
+  });
+  regions.splice(0, regions.length, ...rebuilt, ...unchanged);
 }
 function includeConnectedItaliaTiles(regionLookup, records, locations) {
   if (regionLookup?.sourceMapName !== "GiantEarth") return regionLookup;
@@ -1288,33 +1393,92 @@ function splitRegionTiles(tiles, locations) {
   return [a, b];
 }
 
-function buildSubregions(regions, locations) {
+function partitionRegionsByContinent(regions, records, locations, regionForTile) {
+  const partition = [], seen = new Set();
+  for (const region of regions) {
+    if (!region.tiles.length) throw new Error(`Invalid geographic region ${region.id}`);
+    const groups = new Map();
+    for (const index of region.tiles) {
+      const record = records.get(index);
+      if (!record || seen.has(index) || !!record.water !== !!region.water) {
+        throw new Error(`Invalid region partition at tile ${index} in ${region.id}`);
+      }
+      seen.add(index);
+      const continentId = record.continent ? `continent:${record.continent.id}` : null;
+      if (!groups.has(continentId)) groups.set(continentId, []);
+      groups.get(continentId).push(index);
+    }
+    for (const [continentId, tiles] of groups) {
+      tiles.sort((a, b) => a - b);
+      partition.push({ ...region, continentId, tiles, id: `${region.water ? "water" : "land"}:${tiles[0]}`,
+        center: centerIndex(tiles, locations), boundary: [] });
+    }
+  }
+  if (seen.size !== records.size) throw new Error(`Region partition covers ${seen.size} of ${records.size} map tiles`);
+  regions.splice(0, regions.length, ...partition);
+  regionForTile.clear();
+  for (const region of regions) for (const index of region.tiles) regionForTile.set(index, region.id);
+}
+
+function validateRegionPartition(regions, records, regionForTile) {
+  const seen = new Set(), ids = new Set();
+  for (const region of regions) {
+    if (!region.tiles.length || ids.has(region.id)) throw new Error(`Invalid geographic region ${region.id}`);
+    ids.add(region.id);
+    for (const index of region.tiles) {
+      const record = records.get(index);
+      const continentId = record?.continent ? `continent:${record.continent.id}` : null;
+      if (!record || seen.has(index) || regionForTile.get(index) !== region.id ||
+          !!record.water !== !!region.water || continentId !== region.continentId) {
+        throw new Error(`Invalid region partition at tile ${index} in ${region.id}`);
+      }
+      seen.add(index);
+    }
+  }
+  if (seen.size !== records.size || regionForTile.size !== seen.size) {
+    throw new Error(`Region partition covers ${seen.size} of ${records.size} map tiles`);
+  }
+}
+
+function buildSubregions(regions, locations, regionLookup = null) {
     const subregions = [], subregionForTile = new Map();
+    const parents = new Set();
     for (const parent of regions) {
-      if (parent.water || parent.tiles.length < 8) continue;
-      let parts = splitConnectedBy(parent.tiles, locations, () => null);
+      if (!parent.tiles.length || parents.has(parent.id)) throw new Error(`Invalid subregion parent ${parent.id}`);
+      parents.add(parent.id);
+      const sorted = parent.tiles.slice().sort((a, b) => a - b), parentMembership = new Set(sorted);
+      if (parentMembership.size !== sorted.length) throw new Error(`Repeated tile in subregion parent ${parent.id}`);
+      for (const index of sorted) {
+        if (!locations.has(index) || subregionForTile.has(index)) throw new Error(`Invalid subregion parent tile ${index}`);
+      }
+      const authored = parent.earthAtlas && regionLookup?.sourceMapName === "GiantEarth";
+      const names = new Map();
+      if (authored) for (const index of sorted) {
+        const source = regionLookup.sourcePlot(locations.get(index));
+        if (!source) throw new Error(`Earth atlas has no source coordinate for subregion tile ${index}`);
+        const { name } = nearestEarthAtlasAnchor(source, [parent.name]);
+        names.set(index, name);
+      }
+      const parts = splitConnectedBy(sorted, locations, index => names.get(index));
       const target = Math.max(parts.length, Math.min(4, Math.floor(parent.tiles.length / 8)));
-      while (parts.length < Math.max(2, target)) {
+      while (!authored && parent.tiles.length >= 8 && parts.length < Math.max(2, target)) {
         const biggest = parts.reduce((a, b) => a.length > b.length ? a : b);
         if (biggest.length < 2) break;
         parts.splice(parts.indexOf(biggest), 1, ...splitRegionTiles(biggest, locations));
       }
       const centers = parts.map(tiles => centerIndex(tiles, locations));
-      const names = new Set();
       for (let n = 0; n < parts.length; n++) {
         const tiles = parts[n].slice().sort((a, b) => a - b), center = centers[n];
         const at = locations.get(center), peers = centers.filter((_, i) => i !== n).map(index => locations.get(index));
         const north = peers.every(point => at.y > point.y), south = peers.every(point => at.y < point.y);
         const offsets = peers.map(point => ((point.x - at.x + mapWidth * 1.5) % mapWidth) - mapWidth / 2);
         const west = offsets.every(dx => dx > 0), east = offsets.every(dx => dx < 0);
-        const qualifier = north && west ? 'Northwestern' : north && east ? 'Northeastern'
+        const qualifier = !peers.length ? '' : north && west ? 'Northwestern' : north && east ? 'Northeastern'
           : south && west ? 'Southwestern' : south && east ? 'Southeastern'
           : north ? 'Northern' : south ? 'Southern' : west ? 'Western' : east ? 'Eastern' : '';
         const stem = parent.nativeEarthName ? parent.name : normalizeGeographicQualifiers(parent.name);
-        let name = qualifier ? (/^the\s+/i.test(stem) ? stem.replace(/^the\s+/i, `The ${qualifier} `) : `${qualifier} ${stem}`)
-          : `${stem} ${NAME_PARTS.islands[deterministicIndex(`${parent.id}|${tiles[0]}`, NAME_PARTS.islands.length)]}`;
-        if (names.has(name)) name += ` ${NAME_PARTS.islands[n % NAME_PARTS.islands.length]}`;
-        names.add(name);
+        const name = authored ? names.get(tiles[0])
+          : qualifier ? (/^the\s+/i.test(stem) ? stem.replace(/^the\s+/i, `The ${qualifier} `) : `${qualifier} ${stem}`) : stem;
         const membership = new Set(tiles), boundary = [];
         for (const index of tiles) {
           const adjacent = new Map(neighborsOf(locations.get(index)).map(neighbor => [neighbor.direction, neighbor]));
@@ -1324,11 +1488,16 @@ function buildSubregions(regions, locations) {
           }
         }
         const entry = { id: `subregion:${parent.id}:${tiles[0]}`, parentId: parent.id, name, center, tiles, boundary,
-          water: false, island: parent.island, type: 'subregion' };
+          water: !!parent.water, continentId: parent.continentId, island: parent.island, type: 'subregion', nativeEarthName: !!parent.nativeEarthName };
         subregions.push(entry);
-        for (const index of tiles) subregionForTile.set(index, entry.id);
+        for (const index of tiles) {
+          if (!parentMembership.has(index) || subregionForTile.has(index)) throw new Error(`Invalid subregion partition at tile ${index}`);
+          subregionForTile.set(index, entry.id);
+        }
       }
+      for (const index of sorted) if (!subregionForTile.has(index)) throw new Error(`Subregion partition misses tile ${index}`);
     }
+    validateGeographicNames(subregions, locations, mapWidth);
     return { subregions, subregionForTile };
 }
 
@@ -1411,13 +1580,15 @@ function buildGeography() {
   const seed = gameSeed();
   const mapName = apiValue("map name lookup", () => Configuration.getMap?.()?.mapName, "");
   const localizedMapName = mapName ? apiValue("map name localization", () => Locale.compose(mapName), "") : "";
-  const namedEarth = /earth/i.test(String(mapName)) || /earth/i.test(String(localizedMapName));
+  const namedEarth = usesEarthGeography(mapName, localizedMapName);
   const nativeEarthRivers = namedEarth && !/random.*earth|earth.*random/i.test(String(mapName));
+  const editorProject = width === 128 && height === 128 && /COLOSSAL.*EARTH|EARTH.*COLOSSAL/i.test(String(mapName))
+    ? colossalEarthEditorMap : null;
   const cacheKey = `${width}x${height}|${seed ?? "unseeded"}|${mapName || ""}`;
   if (geographyCache && geographyCacheKey === cacheKey) return geographyCache;
   neighborCache = new Map();
   let earthRegionAt = namedEarth
-    ? earthRegionLookup(mapName, width, height) || fixedGiantEarthRegionLookup(mapName, width, height) ||
+    ? colossalEarthRegionLookup(mapName, width, height) || earthRegionLookup(mapName, width, height) || fixedGiantEarthRegionLookup(mapName, width, height) ||
       stockEarthRegionLookup(mapName, width, height) : null;
   const earthWaterAt = earthWaterLookup(earthRegionAt);
   const earthMountainAt = earthMountainLookup(earthRegionAt);
@@ -1597,6 +1768,18 @@ function buildGeography() {
   addRegions(finalEntries.filter(entry => !entry.water), false);
   addRegions(finalEntries.filter(entry => entry.water), true);
 
+  partitionRegionsByContinent(regions, records, locations, regionForTile);
+  applyGiantEarthAtlas(regions, features, locations, earthRegionAt, regionForTile);
+  const editorHelpers = {
+    center: tiles => centerIndex(tiles, locations),
+    connected: tiles => splitConnectedBy(tiles, locations, () => null),
+    neighbors: index => {
+      const adjacent = new Map(neighborsOf(locations.get(index)).map(neighbor => [neighbor.direction, neighbor]));
+      return Array.from({ length: 6 }, (_, direction) => ({ index: null, direction, ...adjacent.get(direction) }));
+    },
+  };
+  applyEditorRegions(regions, regionForTile, editorProject, editorHelpers);
+  validateRegionPartition(regions, records, regionForTile);
   for (const region of regions) {
     for (const index of region.tiles) {
       const plot = locations.get(index);
@@ -1611,10 +1794,6 @@ function buildGeography() {
       }
     }
   }
-  if (regionForTile.size !== records.size) {
-    reportError(`region partition covers ${regionForTile.size} of ${records.size} map tiles`);
-  }
-
   const mountainComponents = collectComponents(records, record => record.mountain, locations, 1);
   for (const component of mountainComponents) {
     const named = new Map();
@@ -1704,46 +1883,33 @@ function buildGeography() {
     }
     if (feature.type !== "island" && feature.type !== "archipelago") continue;
     const region = nativeRegions.get(regionForTile.get(feature.center));
-    if (region && !(feature.type === "archipelago" && feature.nativeEarthName)) {
+    if (region && !feature.nativeEarthName) {
       feature.name = region.name; feature.nativeEarthName = true;
     }
     if (nativeEarthRivers && !feature.nativeEarthName) { feature.name = ""; feature.nativeEarthName = true; }
   }
   const boundary = [];
-  const namesByKind = new Map(), nameCursorsByKind = new Map();
   const reservedEarthRivers = new Set([...earthRivers.values()].map(river => river.name.toLowerCase()));
-  const saveUniqueName = (entry, kind, key) => {
-    let used = namesByKind.get(kind);
-    if (!used) { used = new Set(); namesByKind.set(kind, used); }
-    let cursors = nameCursorsByKind.get(kind);
-    if (!cursors) { cursors = new Map(); nameCursorsByKind.set(kind, cursors); }
-    if (entry.nativeEarthName) { used.add(entry.name.toLowerCase()); return; }
-    {
-      entry.name = uniqueGeographicName(entry.name, used, value => value.toLowerCase(), cursors);
-      used.add(entry.name.toLowerCase());
-      return;
-    }
-  };
-  for (const region of regions) saveUniqueName(region, "regions", `region2:${region.id}`);
-  for (const feature of features) saveUniqueName(feature, feature.type, `feature2:${feature.id}`);
   validateGeographicNames(regions, locations, width);
   validateGeographicNames(features, locations, width, reservedEarthRivers);
+  const nameVersion = /earthlike|randomized/i.test(`${mapName} ${localizedMapName}`) ? "name8" : "name7";
   for (const region of regions) {
-    if (!region.nativeEarthName) region.name = rememberValidatedName(`name7:region2:${region.id}`, region.name);
+    if (!region.nativeEarthName) region.name = rememberValidatedName(`${nameVersion}:region2:${region.id}`, region.name);
   }
   for (const feature of features) {
-    if (!feature.nativeEarthName) feature.name = rememberValidatedName(`name7:feature2:${feature.id}`, feature.name);
+    if (!feature.nativeEarthName) feature.name = rememberValidatedName(`${nameVersion}:feature2:${feature.id}`, feature.name);
   }
   for (const feature of features) {
     if (feature.type !== "island" && feature.type !== "lake") continue;
     const region = regions.find(region => region.id === regionForTile.get(feature.center));
-    if (region && region.tiles.length === feature.tiles.length) feature.name = region.name;
+    if (region && (!feature.nativeEarthName || !feature.name) && region.tiles.length === feature.tiles.length) feature.name = region.name;
   }
   if (earthRegionAt?.sourceMapName === "GiantEarth") {
     const required = new Set(["Antarctica", "Western Siberia", "Eastern Siberia", "Western North Asia", "Eastern North Asia",
-      ...GIANT_EARTH_LAND_AREAS.map(area => area[0]),
-      ...GIANT_EARTH_PENINSULAS.map(area => area[0]).filter(name => name !== "Siberia" && name !== "North Asia")]);
-    for (const entry of regions.concat(features)) entry.requiredEarthName = required.has(entry.name);
+      ...Object.keys(GIANT_EARTH_ATLAS), ...GIANT_EARTH_LAND_AREAS.map(area => area[0]),
+      ...GIANT_EARTH_PENINSULAS.map(area => area[0]).filter(name => name !== "Siberia" && name !== "North Asia"),
+      ...(earthRegionAt.authoredRegion ? Object.values(colossalEarthRegions) : [])]);
+    for (const entry of regions.concat(features)) entry.requiredEarthName = !!entry.earthAtlas || required.has(entry.name);
   }
   for (const region of regions) boundary.push(...region.boundary.map(edge => ({ ...edge, regionId: region.id })));
   const continents = new Map();
@@ -1753,8 +1919,10 @@ function buildGeography() {
     if (!continents.has(id)) continents.set(id, { id: `continent:${id}`, name, tiles: [] });
     continents.get(id).tiles.push(index);
   }
-  geographyCache = { width, height, regions, ...buildSubregions(regions, locations), continents: [...continents.values()],
-    features: features.filter(feature => feature.name), boundary, regionForTile, locations };
+  const subregions = applyEditorSubregions(buildSubregions(regions, locations, earthRegionAt), editorProject, editorHelpers);
+  geographyCache = { width, height, regions, ...subregions, continents: [...continents.values()],
+    features: applyEditorFeatures(features.filter(feature => feature.name), editorProject, editorHelpers),
+    boundary, regionForTile, locations };
   geographyCacheKey = cacheKey;
   return geographyCache;
 }

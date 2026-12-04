@@ -1,11 +1,16 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { existsSync } from 'node:fs';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import { loadModule } from './load.mjs';
 
 const { CIV_ICON_CHOICES, countryIconChoice, countryIconAssignments } = await loadModule('anthroprocenia-civ-icons.js');
 const { CivIconUi, civUiArtwork, civilizationFromIconSource } = await loadModule('anthroprocenia-civ-icon-ui.js');
+const vectorChoices = {
+  ROME: ['M4 4H60V60H4Z', 'M32 4L60 60H4Z', 'M8 16H56V48H8Z', 'M16 8H48V56H16Z'].map(path => ({ path })),
+  GREECE: ['M4 32L32 4L60 32L32 60Z', 'M8 8H56V56H8Z'].map(path => ({ path })),
+};
 const source = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-playback.js', import.meta.url), 'utf8');
 function slice(name) {
   const start = source.indexOf(`function ${name}(`);
@@ -46,7 +51,7 @@ function uiFixture(resolveArtwork, diplomacyMode = () => false) {
   const observed = new Set();
   let observer, resolves = 0;
   const ui = new CivIconUi({
-    document: { body: nativeElement(), createElementNS: () => nativeElement() },
+    document: { body: nativeElement(), createElement: () => nativeElement(), createElementNS: () => nativeElement() },
     MutationObserver: class {
       constructor(callback) { this.callback = callback; observer = this; }
       observe(node) { observed.add(node); }
@@ -73,7 +78,7 @@ test('native UI uses owner-specific choices and the lowest-numbered country for 
 });
 
 test('custom diplomacy icons shrink to three quarters without resizing ribbons or native artwork', () => {
-  const fixture = uiFixture(() => CIV_ICON_CHOICES.ROME[0], node => !!node.diplomacy);
+  const fixture = uiFixture(() => vectorChoices.ROME[0], node => !!node.diplomacy);
   const node = nativeElement("url('blp:civ_sym_rome')");
   node.diplomacy = true;
   fixture.ui.sync(node);
@@ -87,13 +92,13 @@ test('custom diplomacy icons shrink to three quarters without resizing ribbons o
 });
 
 test('native civilization glyphs are replaced without replacing leader, unit, building or resource icons', () => {
-  const fixture = uiFixture(() => CIV_ICON_CHOICES.ROME[0]);
+  const fixture = uiFixture(() => vectorChoices.ROME[0]);
   const node = nativeElement('url("blp:registered-roman-symbol")');
   node.attrs.title = 'Roman country';
   node.style.fxsBackgroundImageTint = '#ffaa33';
   fixture.ui.sync(node);
   const svg = node.children[0];
-  assert.equal(svg.children[0].getAttribute('d'), CIV_ICON_CHOICES.ROME[0].path);
+  assert.equal(svg.children[0].getAttribute('d'), vectorChoices.ROME[0].path);
   assert.equal(svg.style.color, '#ffaa33');
   assert.equal(svg.getAttribute('aria-hidden'), 'true');
   assert.match(svg.style.cssText, /pointer-events:none/);
@@ -111,22 +116,22 @@ test('native civilization glyphs are replaced without replacing leader, unit, bu
 test('native UI slots reuse SVG, follow player and civilization changes, and restore native artwork', () => {
   const fixture = uiFixture((type, node) => node.choice);
   const node = nativeElement("url('blp:civ_sym_rome.png')");
-  node.choice = CIV_ICON_CHOICES.ROME[0];
+  node.choice = vectorChoices.ROME[0];
   fixture.ui.sync(node);
   const svg = node.children[0];
-  node.choice = CIV_ICON_CHOICES.ROME[2];
+  node.choice = vectorChoices.ROME[2];
   fixture.ui.sync(node);
   assert.equal(node.children.length, 1);
   assert.equal(svg.children[0].getAttribute('d'), node.choice.path);
   node.style.backgroundImage = "url('blp:civ_sym_greece')";
-  node.choice = CIV_ICON_CHOICES.GREECE[0];
+  node.choice = vectorChoices.GREECE[0];
   fixture.observer.callback([{ target: node }]);
   assert.equal(svg.children[0].getAttribute('d'), node.choice.path);
   node.choice = null;
   fixture.ui.sync(node);
   assert.equal(node.style.backgroundImage, "url('blp:civ_sym_greece')");
   assert.equal(svg.style.display, 'none');
-  node.choice = CIV_ICON_CHOICES.GREECE[1];
+  node.choice = vectorChoices.GREECE[1];
   fixture.ui.sync(node);
   node.mode = 'save-load';
   fixture.ui.sync(node);
@@ -145,7 +150,7 @@ test('native UI slots reuse SVG, follow player and civilization changes, and res
 });
 
 test('native icon mutation handling skips its own writes and observes only glyph styles', () => {
-  const fixture = uiFixture(() => CIV_ICON_CHOICES.ROME[1]);
+  const fixture = uiFixture(() => vectorChoices.ROME[1]);
   const node = nativeElement("url('blp:civ_sym_rome')");
   fixture.ui.sync(node);
   fixture.observer.callback([{ target: node }, { target: node }]);
@@ -160,16 +165,16 @@ test('native icon mutation handling skips its own writes and observes only glyph
 });
 
 test('CSS-variable civilization icons follow changes in native endgame context', () => {
-  const fixture = uiFixture(type => CIV_ICON_CHOICES[type.replace('CIVILIZATION_', '')][0]);
+  const fixture = uiFixture(type => vectorChoices[type.replace('CIVILIZATION_', '')][0]);
   const parent = nativeElement();
   parent.style['--civ-symbol'] = "url('blp:civ_sym_rome')";
   const node = nativeElement('', true);
   parent.appendChild(node);
   fixture.ui.sync(node);
-  assert.equal(node.children[0].children[0].getAttribute('d'), CIV_ICON_CHOICES.ROME[0].path);
+  assert.equal(node.children[0].children[0].getAttribute('d'), vectorChoices.ROME[0].path);
   parent.style['--civ-symbol'] = "url('blp:civ_sym_greece')";
   fixture.observer.callback([{ target: parent }]);
-  assert.equal(node.children[0].children[0].getAttribute('d'), CIV_ICON_CHOICES.GREECE[0].path);
+  assert.equal(node.children[0].children[0].getAttribute('d'), vectorChoices.GREECE[0].path);
   assert.equal(fixture.observed.has(parent), true);
   assert.equal(fixture.observed.has(fixture.ui.document.body), false);
 });
@@ -207,13 +212,21 @@ test('every supported civilization can select four distinct silhouettes or its o
     const selected = new Set();
     for (let seed = 0; seed < 256; seed++) selected.add(countryIconChoice(`CIVILIZATION_${civ}`, seed));
     assert.deepEqual(selected, new Set([null, ...choices]), civ);
-    assert.equal(new Set(choices.map(choice => choice.path)).size, 4, civ);
+    assert.equal(new Set(choices.map(choice => choice.path || choice.texture)).size, 4, civ);
     for (const choice of choices) {
-      assert.equal(artworkOwners.has(choice.path), false, `${civ} reuses artwork from ${artworkOwners.get(choice.path)}`);
-      artworkOwners.set(choice.path, civ);
-      assert.match(choice.path, /^M/);
-      assert.doesNotMatch(choice.path, /NaN|Infinity|undefined|<|>/);
-      assert.ok(choice.path.length < 4096 && (choice.path.match(/[MLHVQCTSAZ]/gi) || []).length < 512);
+      const artwork = choice.path || choice.texture;
+      assert.equal(artworkOwners.has(artwork), false, `${civ} reuses artwork from ${artworkOwners.get(artwork)}`);
+      artworkOwners.set(artwork, civ);
+      assert.notEqual(!!choice.path, !!choice.texture, 'one rendering representation per emblem');
+      if (choice.texture) {
+        assert.match(choice.texture, /^fs:\/\/game\/anthroprocenia\/art\/(?:civilizations\/(?:icons|alternates)|official-icons)\/[a-z0-9_]+\.png$/);
+        assert.ok(existsSync(new URL('../anthroprocenia/' +
+          choice.texture.replace('fs://game/anthroprocenia/', ''), import.meta.url)), civ);
+      } else {
+        assert.match(choice.path, /^M/);
+        assert.doesNotMatch(choice.path, /NaN|Infinity|undefined|<|>/);
+        assert.ok(choice.path.length < 4096 && (choice.path.match(/[MLHVQCTSAZ]/gi) || []).length < 512);
+      }
     }
     assert.equal(countryIconChoice(civ.toLowerCase(), 42), countryIconChoice(`CIVILIZATION_${civ}`, 42));
   }
@@ -284,7 +297,7 @@ test('a game icon seed persists, restores on loading and never depends on govern
 
 test('country icons reuse SVG nodes, restore the native mask and obey the icons checkbox without enabling labels', () => {
   const native = { kind: 'major' }, slots = [];
-  let selection = CIV_ICON_CHOICES.ROME[0], nativeCalls = 0, seedCalls = 0, created = 0;
+  let selection = vectorChoices.ROME[0], nativeCalls = 0, seedCalls = 0, created = 0;
   const ctx = vm.createContext({
     countryDom: { el: element() }, civIconDom: { el: element() }, countryLabelSlots: slots,
     document: { createElement: element, createElementNS: () => { created++; return element(); } },
@@ -308,10 +321,17 @@ test('country icons reuse SVG nodes, restore the native mask and obey the icons 
   assert.equal(slot.icon.style.backgroundColor, 'transparent');
   assert.equal(slot.icon.style.opacity, '1'); assert.equal(slot.el.style.opacity, '0');
   assert.equal(nativeCalls, 0, 'alternative art does not register an engine image');
-  selection = CIV_ICON_CHOICES.ROME[1];
+  selection = vectorChoices.ROME[1];
   ctx.drawCountryLabelLayer(new Map(), null);
   assert.equal(slot.alternatePath.attrs.d, selection.path);
   assert.equal(created, 2, 'one SVG and one path per reusable country slot');
+  selection = CIV_ICON_CHOICES.ANTHRO_HAIDA[0];
+  ctx.drawCountryLabelLayer(new Map(), null);
+  assert.equal(slot.alternateSvg.style.display, 'none');
+  assert.equal(slot.icon.style.maskImage, `url("${selection.texture}")`);
+  assert.equal(slot.icon.style.backgroundColor, '#ffcc00');
+  assert.equal(created, 2, 'engraved PNG masks do not create extra SVG geometry');
+  assert.equal(nativeCalls, 0, 'raster alternatives do not fall back to an unrelated native emblem');
   selection = null;
   ctx.drawCountryLabelLayer(new Map(), null);
   assert.equal(slot.alternateSvg.style.display, 'none');
@@ -321,4 +341,38 @@ test('country icons reuse SVG nodes, restore the native mask and obey the icons 
   const calls = seedCalls; ctx.drawCountryLabelLayer(new Map(), null);
   assert.equal(slot.icon.style.opacity, '0');
   assert.equal(seedCalls, calls);
+});
+
+test('engraved native UI masks preserve tint, reuse nodes across variants and restore SVG or native artwork', () => {
+  const fixture = uiFixture((type, node) => node.choice, node => !!node.diplomacy);
+  const node = nativeElement("url('blp:civ_sym_anthro_haida')");
+  node.choice = CIV_ICON_CHOICES.ANTHRO_HAIDA[0];
+  node.diplomacy = true;
+  node.style.fxsBackgroundImageTint = '#aabbcc';
+  fixture.ui.sync(node);
+  const raster = node.children[0];
+  assert.equal(raster.style.maskImage, `url("${node.choice.texture}")`);
+  assert.equal(raster.style.webkitMaskImage, raster.style.maskImage);
+  assert.equal(raster.style.backgroundColor, '#aabbcc');
+  assert.equal(raster.style.transform, 'scale(0.75)');
+  assert.equal(fixture.ui.owns(raster), true);
+  node.choice = CIV_ICON_CHOICES.ANTHRO_HAIDA[1];
+  fixture.ui.sync(node);
+  assert.equal(node.children.length, 1);
+  assert.equal(raster.style.maskImage, `url("${node.choice.texture}")`);
+  node.choice = vectorChoices.ROME[0];
+  fixture.ui.sync(node);
+  const svg = node.children[1];
+  assert.equal(raster.style.display, 'none');
+  assert.equal(svg.style.display, 'block');
+  node.choice = CIV_ICON_CHOICES.ANTHRO_HAIDA[2];
+  fixture.ui.sync(node);
+  assert.equal(node.children.length, 2);
+  assert.equal(svg.style.display, 'none');
+  assert.equal(raster.style.display, 'block');
+  node.choice = null;
+  fixture.ui.sync(node);
+  assert.equal(raster.style.display, 'none');
+  assert.equal(svg.style.display, 'none');
+  assert.equal(node.style.backgroundImage, "url('blp:civ_sym_anthro_haida')");
 });

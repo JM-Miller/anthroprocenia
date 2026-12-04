@@ -8,8 +8,8 @@
  * SECONDARY, the outer border SECONDARY, the city-center dot/star PRIMARY. Opens at the most
  * recent frame (applyOpenPosition); reopening within the same game turn keeps the position.
  *
- * Rendering (Coherent/Gameface): the map is a small fixed set of stacked <canvas> layers (bg
- * terrain, per-turn state and per-game natural wonders) plus SVG/DOM marker layers
+ * Rendering (Coherent/Gameface): terrain, per-turn state and fog use retained SVG paths;
+ * per-game natural wonders use an aged canvas, alongside SVG/DOM marker layers
  * (terrain triangles, trade routes, man-made wonders, city dots, units) — see ensureMapRoot. The chrome
  * (panel, scrubber, tooltips) is position:FIXED DOM styled via individual style setters.
  * Native <input type=range> is dead in Gameface — the scrubber is a div track + mouse drag.
@@ -21,6 +21,7 @@
  */
 
 import { Icon } from '/core/ui/utilities/utilities-image.js';
+import { EARTH_RADIUS_KM } from '../geography/anthroprocenia-earth-projection.js';
 import { CivSwitchPicker, syncCivSwitchPauseMenu, CIV_SWITCH_PAUSE_STYLES } from './anthroprocenia-civ-switch.js';
 import { syncCivilizationUnitPortrait } from './anthroprocenia-civilization-art.js';
 import { DialogBoxManager } from '/core/ui/dialog-box/manager-dialog-box.js';
@@ -39,6 +40,8 @@ import { BuildingPlacementManager } from '/base-standard/ui/building-placement/b
 import WorldInput from '/base-standard/ui/world-input/world-input.js';
 import ViewManager from '/core/ui/views/view-manager.js';
 import LensManager from '/core/ui/lenses/lens-manager.js';
+import '/base-standard/ui/lenses/layer/city-borders-layer.js';
+import { installCityBorderGuard } from './anthroprocenia-native-borders.js';
 import { createComponent } from '/core/vendor/solid-js/dist/solid.js';
 import { render } from '/core/vendor/solid-js/web/dist/web.js';
 import { PlotTooltipContent, IsPlotTooltipVisible, SetIsPlotTooltipVisible } from '/base-standard/ui-next/tooltips/plot-tooltip/plot-tooltip.js';
@@ -49,6 +52,7 @@ import { WalkerClumps, CLUMP_SPLIT_SCREENS, formationPoint, nearestEncampment, r
 import { familyTreeLayout, FAMILY_COHORT_SIZE, simulateFamilies, ageCategory, lifeYearsPerTurn, seedNumber, mix as lifeMix, homeHazard, startLife, stepLife, expectedChange } from './anthroprocenia-demography.js';
 import { PeopleSelection, leaderRows, PAGE_SIZE, ROW_HEIGHT, formatThousands, buildPopulationTree, visibleRows, showMore, windowRows, wheelStep, scrollToRow, ancestorIds, isSelectableNode, personKey, personBaseId, stablePersonKey, revealPerson, personRowIndex, centerScroll, iconNodeId, rowHovered, nextSortMode, SORT_LABELS, occupationCounts, occupationTipLines, searchPopulation, withPinnedSection, normalizeQuery, buildingHousing, buildingPopulationRows } from './anthroprocenia-population-panel.js';
 import { RegionsPanel, regionRows } from './anthroprocenia-regions-panel.js';
+import { RetainedMapPaint } from './anthroprocenia-map-paint.js';
 import { MAX_RECORD_CHARS, MAX_LIBRARY_ENTRIES, MAX_PLACEMENTS_PER_FRAME, encodeShapes, decodeShapes, encodePlacement, decodePlacement, encodePanelFrame, decodePanelFrame, trackRecord, createWriteQueue } from './anthroprocenia-persist.js';
 import { planTownLinks, segmentIntersection, nearestOnSegment, waterfrontLayout, bridgeRoadGaps, deckEdgeAllowed } from './anthroprocenia-townlinks.js';
 import { navigableRiverCourses, riverEndpoints, riverDelta, visibleRiverDeltas } from './anthroprocenia-river-deltas.js';
@@ -619,15 +623,15 @@ function frameFor(gi) {
 
 // --- colors ------------------------------------------------------------------
 const PALETTE = [
-  '#ee2244', '#00ff00', '#33ddff', '#bb22ff', '#ffcc11', '#338833', '#ffaaee',
-  '#0077ff', '#aa7755', '#ff00aa', '#00ffcc', '#ff7700', '#aaee55', '#6677aa',
-  '#ccddaa', '#aa55cc', '#448877', '#cc5577', '#998811', '#ffcccc', '#00ee77',
-  '#ff0000', '#ffcc77', '#ff8866', '#bbccff', '#00aaff', '#22aa00', '#88dd88',
-  '#aa99ff', '#ff33ee', '#aa7788', '#88eedd', '#bb6611', '#ff0077', '#dddd55',
-  '#889955', '#aa66aa', '#8855ff', '#ee66bb', '#3399bb', '#00bb99', '#88aa00',
-  '#ffaa33', '#ff99aa', '#ccee00', '#ff88ff', '#66dd00', '#dd4422', '#aaddee',
-  '#bb99cc', '#bbaa88', '#00bb66', '#ff6677', '#eeaa88', '#4488ee', '#ccee88',
-  '#88bbaa', '#bb9955', '#cc33bb', '#66aa77', '#dd66ff', '#9977ff', '#22bbbb',
+  '#ea1e42', '#00fc00', '#1e5afc', '#18deea', '#fcc600', '#fcb4f0', '#367e00',
+  '#fc00d8', '#a8784e', '#defcae', '#18fc96', '#f67200', '#ccfc36', '#c0307e',
+  '#726684', '#a200fc', '#247866', '#7e96fc', '#a24ec6', '#fc8490', '#bad8fc',
+  '#968a00', '#54c084', '#48c624', '#fcc06c', '#fc0000', '#ba4e24', '#dede5a',
+  '#fc78de', '#bafce4', '#fcbaa2', '#fc0078', '#00fcd8', '#a2546c', '#9c6cb4',
+  '#c0780c', '#c6a2b4', '#84ae00', '#d24efc', '#fc0ca8', '#fc9666', '#c03c4e',
+  '#fcf000', '#5a60d8', '#a2a2de', '#cc90fc', '#24fc60', '#e478ae', '#c018a8',
+  '#8afc30', '#fc5a36', '#3cb4a2', '#fca212', '#8442f0', '#90fcae', '#8a660c',
+  '#c67e78', '#fcd8f6', '#f05484', '#f000fc', '#f0665a', '#d2a21e', '#ba54a8',
 ];
 function hexToRgb(h) { const n = parseInt(h.slice(1), 16); return [(n >> 16) & 255, (n >> 8) & 255, n & 255]; }
 function intToRgb(c) { return [c & 255, (c >> 8) & 255, (c >> 16) & 255]; }   // R,G,B low->high
@@ -785,19 +789,15 @@ function mkArea(x, y, w, h) {
   return a;
 }
 let layoutDims = '';
-// The map is drawn across a FIXED, small set of canvases plus DOM layers for the per-tile markers. Every
-// canvas paint call permanently consumes ~1 item of Coherent's per-process 49,152 static-resource pool
-// (see the KNOWN ISSUE note), while clears, display swaps, and DOM mutation are measured FREE — so paints
-// happen only where recorded content actually changed:
+// Changing map layers reuse SVG path slots to avoid the native canvas static-resource pool:
 //   bg    — static terrain (fog off) / flat hidden fill (fog on); repainted only on layout or fog change.
 //   state — territory fills + fog dim + borders + capital stars, plus (fog on only) the vis-gated resource
-//           overlay and natural-wonder rings; repainted per position change, with a sequential-advance
-//           SKIP gate and a color-batched PARTIAL repaint (only the changed tiles) before any wholesale.
+//           overlay and natural-wonder rings; replaced in color batches when recorded content changes.
 //   natw  — one canvas per game, painted once; shown when fog is OFF (winding-hole rings show the live
 //           map through the hole). Fog ON hides natw and draws its content in the state layer.
 //   DOM   — man-made wonders, city dots, unit markers: diffed per frame via certified-free style writes
 //           (position/color/opacity), never recreated.
-// A module-level mapCtx points at the canvas being painted, so the low-level path builders stay
+// A module-level mapCtx points at the paint adapter or aged canvas, so the low-level path builders stay
 // unchanged. mapRoot aliases the bg element for existence/geometry guards.
 const bgLayer    = { id: 'anthroprocenia-map-bg',    z: 100002, el: null, ctx: null };
 const stateLayer = { id: 'anthroprocenia-map-state', z: 100003, el: null, ctx: null };
@@ -838,7 +838,7 @@ const geographyLabelCache = { regions: null, rivers: null };
 let riverPath = null, minorRiverPath = null, coastRiverPath = null, oceanRiverPath = null, lakeRiverPath = null, riverPathKey = '';
 const riverTwins = new Map();
 let mapRoot = null, mapFrame = null, mapVisible = false, miniMapVisible = false, miniMapScale = 1, backdropEl = null;
-let hitBox = null, expansionSvg = null, expansionPaths = null, expansionYields = null, expansionKey = '', expansionErrorLogged = false;
+let expansionSvg = null, expansionPaths = null, expansionYields = null, expansionKey = '', expansionErrorLogged = false;
 let placementYieldToken = 0;
 // Movement path shown while the right mouse button is held with a unit selected.
 const pathPreview = { active: false, unitId: null, dest: -1, plots: null, turns: null, svg: null, under: null, line: null, arrows: null, badges: null, errorLogged: false };
@@ -950,6 +950,7 @@ function syncOverlayState() {
   syncNativePlotTooltip();
   const leader = mapVisible && !!LeaderModelManager.isLeaderShowing;
   const closing = mapVisible && !!(LeaderModelManager.isClosing || LeaderModelManager.isClosingFallback);
+  if (!leader && leaderSceneShown) diplomacyTransition.resumeAt = Date.now() + 250;
   if (leader !== leaderSceneShown || closing && !diplomacyTransition.closing) showDiplomacyLoading();
   diplomacyTransition.closing = closing;
   if (leader !== leaderSceneShown) {
@@ -966,6 +967,14 @@ function syncOverlayState() {
   if (on !== overlayShown) { overlayShown = on; document.body.classList.toggle('anthro-game-overlay', on); }
   if (document.body.classList.contains('anthro-leader-scene') !== leader) document.body.classList.toggle('anthro-leader-scene', leader);
   syncHistoryFocus();
+  if (on || closing || Date.now() < (diplomacyTransition.resumeAt || 0)) {
+    hideRegionHover();
+    return;
+  }
+  if (diplomacyTransition.resumeAt) {
+    diplomacyTransition.resumeAt = 0;
+    scheduleTownRefresh();
+  }
   syncExpansionOverlay();
   if (routeDom.el && !leader && !closing) syncRouteWidths();
   try { syncPopulationUi(); } catch (e) { if (!popState.errorLogged) err(`population panel sync failed: ${e}`); popState.errorLogged = true; }
@@ -1002,7 +1011,8 @@ function ensureChromeOverlayStyle() {
   if (!document.head || document.getElementById('anthro-chrome-overlay-style')) return;
   const st = document.createElement('style'); st.id = 'anthro-chrome-overlay-style';
   // Suspend entire render roots instead of restyling every explicitly visible map label.
-  st.textContent = `body.anthro-game-overlay .${MAP_CHROME_CLASS} { display: none !important; } body.anthro-leader-scene .anthro-map-render-layer { display: none !important; }
+  st.textContent = `body.anthro-game-overlay .${MAP_CHROME_CLASS} { display: none !important; } body.anthro-leader-scene .anthro-map-render-layer { opacity: 0 !important; pointer-events: none !important; }
+.anthro-column-shift-stale { opacity:0!important;pointer-events:none!important; }
 .anthro-history-hidden, .anthro-history-hidden * { visibility:hidden!important;pointer-events:none!important; }`;
   document.head.appendChild(st);
 }
@@ -1136,7 +1146,7 @@ function isLocalGameOver() {
 }
 let bgDirty = true, bgFog = null;                // bg needs a (re)render; bgFog = the fog state the bg was last drawn with
 function makeLayerEl(L) {
-  const c = document.createElement('canvas'); c.id = L.id;
+  const c = document.createElementNS('http://www.w3.org/2000/svg', 'svg'); c.id = L.id;
   c.classList.add('anthro-map-render-layer');
   // Canvases pass pointer events through; the unit container above them is the map's pointer target.
   // The bg layer carries the deep-ocean backfill + frame; upper layers are transparent.
@@ -1160,9 +1170,8 @@ function ensureMapFrame() {
 // BACKGROUND — Coherent canvas static-resource leak: every canvas fill()/stroke() call permanently
 // registers ~1 item of the per-process 49,152 "static resource" pool (dense real workloads amortize to
 // ~0.23/call) and nothing ever frees it; see the KNOWN ISSUE note at the canvas-draw section. The renderer
-// minimizes paint calls (DOM markers for volatile content, skip gate + color-batched partial repaints for
-// the state canvas) so a normal session stays far under the cap. There is no runtime budget guard — if a
-// user somehow scrubs enough to exhaust the pool the game crashes, same as any canvas-heavy Gameface mod.
+// uses retained SVG paths for changing terrain/state/fog layers instead of consuming this finite pool
+// on every redraw. The aged natural-wonder canvas remains a small, layout-dependent paint cost.
 // Leak-hunt instrumentation + on-screen test panel (the "LEAK TEST" strip + [ANTHROPROCENIA] HB heartbeat), kept
 // behind this flag for easy re-enabling. Set false for release: contexts are then left un-instrumented
 // (zero per-call overhead) and the HB.* counters stay idle.
@@ -1432,7 +1441,7 @@ function ensureMapRoot() {
     if (!L.el) {
       L.el = makeLayerEl(L);
       document.body.appendChild(L.el);
-      try { L.ctx = L.el.getContext('2d'); if (L.ctx) instrumentCtx(L.ctx); } catch (e) { err(`canvas ctx ${L.id}: ${e}`); }
+      L.ctx = new RetainedMapPaint(document, L.el);
     }
   }
   for (const dom of [wonDom, dotDom, terrainMarkerDom, riverDom, tradeRouteDom, routeDom, regionBorderDom, regionLabelDom, civIconDom, countryDom, settlementDom, geographicLabelDom]) {
@@ -1704,14 +1713,15 @@ function computeLayout(w, h, area) {
 function applyLayerBox(L) {
   const cv = L.el; if (!cv) return;
   L.paintKey = '';
-  cv.width = Math.max(1, Math.round(mapPxW * mapDpr)); cv.height = Math.max(1, Math.round(mapPxH * mapDpr));
+  if (L.ctx?.retained) L.ctx.resize(mapPxW, mapPxH);
+  else { cv.width = Math.max(1, Math.round(mapPxW * mapDpr)); cv.height = Math.max(1, Math.round(mapPxH * mapDpr)); }
   cv.style.left = mapX + 'px'; cv.style.top = mapY + 'px';
   cv.style.width = mapPxW + 'px'; cv.style.height = mapPxH + 'px';
   if (L === bgLayer) {
     cv.style.backgroundColor = `rgb(${TERRAIN_RGB[0][0]},${TERRAIN_RGB[0][1]},${TERRAIN_RGB[0][2]})`;
     cv.style.border = '0'; cv.style.borderRadius = '0';
   }
-  if (L.ctx) L.ctx.setTransform(mapDpr, 0, 0, mapDpr, 0, 0);
+  if (L.ctx && !L.ctx.retained) L.ctx.setTransform(mapDpr, 0, 0, mapDpr, 0, 0);
 }
 function applyUnitBox() {
   for (const dom of [unitDom, dotDom, wonDom, terrainMarkerDom, riverDom, tradeRouteDom, routeDom, regionBorderDom, regionLabelDom, civIconDom, countryDom, settlementDom, geographicLabelDom]) {
@@ -1742,7 +1752,6 @@ function applyMapView() {
   syncCrowdVisibility();
   syncTownVisibility();
   syncMapLabelVisibility();
-  hitBox = null;
   hideHoverOutline();
   try { applyLayerDepth(); } catch (e) {}
   if (miniMapVisible && !mapVisible) {
@@ -1772,7 +1781,7 @@ function applyMapView() {
   // Inverse-transform the content pane bounds so the fixed layers stay clipped to the Victories body.
   const clip = `rect(${top}px, ${right}px, ${bottom}px, ${left}px)`;
   for (const el of elements) {
-    if (el === riverDom.el) { syncMapSvgViewport(el); continue; }
+    if (el === riverDom.el || LAYERS.some(layer => layer.el === el && layer.ctx?.retained)) { syncMapSvgViewport(el); continue; }
     el.style.transformOrigin = `${mapPxW / 2}px ${mapPxH / 2}px`;
     el.style.transform = transform;
     el.style.clip = clip;
@@ -1946,6 +1955,7 @@ function applyMiniMapView() {
   const clipTop = Math.max(0, -top / scale), clipBottom = Math.min(mapPxH, (box.height - top) / scale);
   for (const el of miniMapLayers()) {
     if (el.parentNode !== host) host.appendChild(el);
+    if (LAYERS.some(layer => layer.el === el && layer.ctx?.retained)) syncMapSvgViewport(el);
     const style = el.style;
     const values = {
       position: 'absolute', left: '0px', top: top + 'px', transformOrigin: '0px 0px',
@@ -1989,6 +1999,13 @@ function clampMapPan() {
   }
 }
 let columnShiftRedrawPending = false, columnShiftCanvasStale = false, columnShiftMarkersStale = false;
+const columnShiftOverlayStale = new Set();
+function commitColumnShiftOverlays(...layers) {
+  for (const layer of layers) if (columnShiftOverlayStale.delete(layer) && layer.el) {
+    layer.el.classList.remove('anthro-column-shift-stale');
+    layer.el.style.visibility = '';
+  }
+}
 function applyColumnShift(newShift) {
   if (!basePos || !colOfIndex || !layoutCols) return;
   const W = layoutCols;
@@ -1998,6 +2015,15 @@ function applyColumnShift(newShift) {
   columnShiftCanvasStale = true;
   columnShiftMarkersStale = true;
   for (const layer of [bgLayer, stateLayer, terrainMarkerDom, iconDom]) if (layer.el) layer.el.style.visibility = 'hidden';
+  for (const layer of [riverDom, tradeRouteDom, routeDom, regionBorderDom, regionLabelDom,
+    geographicLabelDom, countryDom, civIconDom, settlementDom]) {
+    columnShiftOverlayStale.add(layer);
+    if (layer.el) {
+      layer.el.classList.add('anthro-column-shift-stale');
+      layer.el.style.visibility = 'hidden';
+    }
+  }
+  hideTownLabels();
   improvementDotPos.clear();
   iconHits.length = 0;
   colShift = shift;
@@ -2363,14 +2389,14 @@ function edgePanVector() {
   if (!camInput.mouseIn || mapDrag || heldView.active) return [0, 0];
   const x = camInput.mx, y = camInput.my, a = measureArea(), band = ps(EDGE_PAN_BAND);
   if (x < a.x || y < a.y || x > a.x + a.w || y > a.y + a.h) return [0, 0];
-  if (overControlPanels(x, y)) return [0, 0];
   const ramp = d => Math.max(0, Math.min(1, 1 - d / band));
   return [ramp(x - a.x) - ramp(a.x + a.w - x), ramp(y - a.y) - ramp(a.y + a.h - y)];
 }
 function camLoopStep() {
-  if (!mapVisible || LeaderModelManager.isLeaderShowing) {
-    camInput.running = false; camInput.keys.clear(); camInput.wheel = 0;
-    camInput.stick.x = 0; camInput.stick.y = 0; camInput.trigger = 0; camInput.pinchDelta = null;
+  if (!mapVisible || LeaderModelManager.isLeaderShowing || camInput.blurred ||
+      (camInput.mouseIn && mapCameraPointerBlocked(camInput.mx, camInput.my))) {
+    camInput.running = false;
+    cancelMapCameraInput();
     return;
   }
   const now = Date.now();
@@ -2415,6 +2441,7 @@ function kickCamLoop() {
 }
 function onCamKeyDown(e) {
   if (!mapVisible || LeaderModelManager.isLeaderShowing || !CAM_KEYS[e.key] || isEditableMapTarget(e.target) || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (camInput.mouseIn && mapCameraPointerBlocked(camInput.mx, camInput.my)) return;
   e.preventDefault(); e.stopPropagation();
   camInput.keys.add(e.key);
   kickCamLoop();
@@ -2423,6 +2450,7 @@ function onCamKeyUp(e) { if (CAM_KEYS[e.key]) camInput.keys.delete(e.key); }
 function onMapZoomKeyDown(e) {
   if (!mapVisible || LeaderModelManager.isLeaderShowing || e.defaultPrevented ||
       isEditableMapTarget(e.target) || e.ctrlKey || e.altKey || e.metaKey) return;
+  if (camInput.mouseIn && mapCameraPointerBlocked(camInput.mx, camInput.my)) return;
   const zoomIn = e.code === 'NumpadAdd' || e.key === '+' || e.key === '=';
   const zoomOut = e.code === 'NumpadSubtract' || e.key === '-' || e.key === '_';
   if (!zoomIn && !zoomOut) return;
@@ -2433,9 +2461,7 @@ function onMapZoomKeyDown(e) {
 }
 function onCamWheel(e) {
   if (!mapVisible || LeaderModelManager.isLeaderShowing) return;
-  const a = measureArea();
-  if (!pointInRect(e.clientX, e.clientY, a)) return;
-  if (overControlPanels(e.clientX, e.clientY)) return;
+  if (mapCameraPointerBlocked(e.clientX, e.clientY)) { cancelMapCameraInput(); return; }
   const dy = +e.deltaY || (e.wheelDelta ? -e.wheelDelta : 0) || (e.detail ? e.detail * 40 : 0);
   const dxRaw = +e.deltaX || 0;
   if (!dy && !dxRaw) return;
@@ -2462,9 +2488,7 @@ function onCamWheel(e) {
 // Touchscreen: one finger drags the map, two fingers pinch-zoom (and pan with their midpoint).
 const touchState = { mode: 0, blocked: false, x: 0, y: 0, d: 0 };
 function touchBlocked(t) {
-  if (!pointInRect(t.clientX, t.clientY, measureArea())) return true;
-  if (overControlPanels(t.clientX, t.clientY)) return true;
-  return false;
+  return mapCameraPointerBlocked(t.clientX, t.clientY);
 }
 function touchBegin(e) {
   const ts = e.touches;
@@ -2474,13 +2498,14 @@ function touchBegin(e) {
 }
 function onTouchStart(e) {
   if (!mapVisible || LeaderModelManager.isLeaderShowing || !e.touches || !e.touches.length) return;
-  if (touchState.blocked || touchBlocked(e.touches[0])) { touchState.blocked = true; return; }
+  if (touchState.blocked || Array.from(e.touches).some(touchBlocked)) { touchState.blocked = true; return; }
   e.preventDefault();
   hideTip();
   touchBegin(e);
 }
 function onTouchMove(e) {
   if (!mapVisible || LeaderModelManager.isLeaderShowing || !touchState.mode || !e.touches || !e.touches.length) return;
+  if (Array.from(e.touches).some(touchBlocked)) { cancelMapCameraInput(); touchState.blocked = true; return; }
   e.preventDefault();
   const ts = e.touches;
   if (ts.length >= 2) {
@@ -2502,20 +2527,47 @@ function onTouchEnd(e) {
   if (!touchState.mode) return;
   if (e.touches && e.touches.length) touchBegin(e); else touchState.mode = 0;
 }
-function onCamMouseMove(e) { camInput.mx = e.clientX; camInput.my = e.clientY; camInput.mouseIn = true; if (mapVisible && !LeaderModelManager.isLeaderShowing) kickCamLoop(); }
-function onCamMouseLeave() { camInput.mouseIn = false; }
+function mapCameraPointerBlocked(x, y) {
+  return !pointInRect(x, y, measureArea()) || overControlPanels(x, y) ||
+    !expansionWorldTarget(document.elementFromPoint(x, y));
+}
+function cancelMapDrag() {
+  if (!mapDrag) return;
+  lastMapDragEnd = Date.now();
+  mapDrag = null;
+  cmdHideBox();
+}
+function cancelMapCameraInput() {
+  camInput.keys.clear(); camInput.wheel = 0;
+  camInput.stick.x = 0; camInput.stick.y = 0; camInput.trigger = 0; camInput.pinchDelta = null;
+  touchState.mode = 0;
+  cancelMapDrag();
+  stopHeldView();
+}
+function onCamMouseMove(e) {
+  camInput.mx = e.clientX; camInput.my = e.clientY; camInput.mouseIn = true;
+  if (!mapVisible) return;
+  if (mapDrag && mapCameraPointerBlocked(e.clientX, e.clientY)) { cancelMapCameraInput(); return; }
+  if (mapDrag && typeof e.buttons === 'number' && !(e.buttons & (mapDrag.middle ? 4 : 1))) cancelMapDrag();
+  if (!LeaderModelManager.isLeaderShowing) kickCamLoop();
+}
+function onCamMouseLeave() { camInput.mouseIn = false; cancelMapCameraInput(); }
 try {
   window.addEventListener('keydown', onCamKeyDown, true);
   window.addEventListener('keydown', onMapZoomKeyDown, true);
   window.addEventListener('keyup', onCamKeyUp, true);
-  window.addEventListener('blur', () => { camInput.keys.clear(); camInput.mouseIn = false; });
+  window.addEventListener('blur', () => { camInput.blurred = true; onCamMouseLeave(); });
+  window.addEventListener('focus', () => { camInput.blurred = false; });
+  window.addEventListener('pointercancel', cancelMapCameraInput, true);
+  window.addEventListener('lostpointercapture', cancelMapCameraInput, true);
   window.addEventListener('wheel', onCamWheel, { passive: false, capture: true });
   window.addEventListener('mousewheel', onCamWheel, true);
   window.addEventListener('touchstart', onTouchStart, { passive: false, capture: true });
   window.addEventListener('touchmove', onTouchMove, { passive: false, capture: true });
   window.addEventListener('touchend', onTouchEnd, true);
-  window.addEventListener('touchcancel', onTouchEnd, true);
-  window.addEventListener('mousemove', onCamMouseMove);
+  window.addEventListener('touchcancel', () => { cancelMapCameraInput(); touchState.blocked = false; }, true);
+  window.addEventListener('mousemove', onCamMouseMove, true);
+  window.addEventListener('mouseup', onMapDragEnd, true);
   document.addEventListener('mouseleave', onCamMouseLeave);
 } catch (e) {}
 // Hold-to-repeat camera buttons: while pressed, a frame loop zooms/pans continuously and smoothly.
@@ -2654,10 +2706,14 @@ function edgeSubpath(i, dir) { const vp = EDGE_VERTS[dir], a = hexVert(i, vp[0])
 function circleSubpath(cx, cy, r) { mapCtx.moveTo(cx + r, cy); mapCtx.arc(cx, cy, r, 0, 2 * Math.PI); }
 const STAR_PTS = [[0.50, 0.00], [0.61, 0.35], [0.98, 0.35], [0.68, 0.57], [0.79, 0.91], [0.50, 0.70], [0.21, 0.91], [0.32, 0.57], [0.02, 0.35], [0.39, 0.35]];
 function starSubpath(cx, cy, r) { const x0 = cx - r, y0 = cy - r, d = 2 * r; for (let k = 0; k < STAR_PTS.length; k++) { const px = x0 + STAR_PTS[k][0] * d, py = y0 + STAR_PTS[k][1] * d; if (k === 0) mapCtx.moveTo(px, py); else mapCtx.lineTo(px, py); } mapCtx.closePath(); }
-function triSubpath(cx, cy, r) { const h = Math.round(2 * r * TRI_RATIO), top = cy - 2 * h / 3; mapCtx.moveTo(cx, top); mapCtx.lineTo(cx + r, top + h); mapCtx.lineTo(cx - r, top + h); mapCtx.closePath(); }
-// Counter-clockwise twin: appended after a CW triangle in the same path it punches a HOLE (works under
-// both winding rules), so the natural-wonder ring shows the live map through its center.
-function triSubpathCCW(cx, cy, r) { const h = Math.round(2 * r * TRI_RATIO), top = cy - 2 * h / 3; mapCtx.moveTo(cx, top); mapCtx.lineTo(cx - r, top + h); mapCtx.lineTo(cx + r, top + h); mapCtx.closePath(); }
+function triRingSubpath(cx, cy, outer, inner) {
+  const oh = Math.round(2 * outer * TRI_RATIO), ot = cy - 2 * oh / 3;
+  const ih = Math.round(2 * inner * TRI_RATIO), it = cy - 2 * ih / 3;
+  mapCtx.moveTo(cx, ot); mapCtx.lineTo(cx + outer, ot + oh); mapCtx.lineTo(cx - outer, ot + oh);
+  mapCtx.lineTo(cx, ot); mapCtx.lineTo(cx, it);
+  mapCtx.lineTo(cx - inner, it + ih); mapCtx.lineTo(cx + inner, it + ih);
+  mapCtx.lineTo(cx, it); mapCtx.lineTo(cx, ot); mapCtx.closePath();
+}
 function pushGroup(map, key, val) { let g = map.get(key); if (!g) { g = []; map.set(key, g); } g.push(val); }
 // collect a tile's border edges + center marker into color-keyed groups (drawn batched later); city-state
 // ring edges go to edgesTop (a top layer) so they aren't overwritten at boundaries with other owners.
@@ -2769,6 +2825,7 @@ function renderBackground() {
     for (let i = 0; i < basePos.length; i++) { if (terrain && terrain[i] === 0) continue; pushGroup(fills, terrainCss(i), i); }   // deep ocean shows via the canvas backfill
     for (const color of [...fills.keys()].sort()) { fillHexGroup(fills.get(color), color); }
   }
+  if (mapCtx.retained) mapCtx.commit();
   bgDirty = false; bgFog = fogMode;
 }
 function ensureBackground() { if (bgDirty || bgFog !== fogMode) renderBackground(); }
@@ -2827,7 +2884,7 @@ function showAgedSlot(L, w) {
   if (L.el && L.el !== w.el) L.el.style.display = 'none';
   L.el = w.el;
 }
-// Natural-wonder ring subpaths (CW outer + CCW inner hole) for the given tiles; one fill call.
+// Keep each ring and its hole in one bridged subpath so SVG batch boundaries cannot separate them.
 // Ring thickness factor 0.30 (user preference — thicker than the original 0.22).
 // NATW_DX: optical horizontal nudge (px) for natural-wonder rings. The triangle is geometrically centered
 // on the hex center, but the un-rounded center sat up to 0.5px LEFT of the (rounded) man-made wonders, and
@@ -2842,8 +2899,7 @@ function natWonderRings(vis, only) {
     if (only && !only.has(idx)) continue;
     any = true;
     const cx = Math.round(basePos[idx].x + hexW / 2) + NATW_DX, cy = Math.round(basePos[idx].y + hexH / 2 + yo);
-    triSubpath(cx, cy, wr);
-    triSubpathCCW(cx, cy, wr - lw);
+    triRingSubpath(cx, cy, wr, wr - lw);
   }
   if (any) { mapCtx.fillStyle = '#101418'; mapCtx.fill(); }
 }
@@ -2890,6 +2946,7 @@ function drawFogLayer(vis) {
     }
     // Cover retained SVG geometry and labels that extend beyond their revealed anchor tile.
     if (hidden) { mapCtx.fillStyle = FOG_HIDDEN; mapCtx.fill(); }
+    if (mapCtx.retained) mapCtx.commit();
     fogLayer.paintKey = key; fogLayer.vis = vis; fogLayer.base = basePos;
   } finally { mapCtx = previousCtx; }
 }
@@ -2926,6 +2983,8 @@ function cancelPendingMapDraws() {
   if (decorRefreshTimer) { clearTimeout(decorRefreshTimer); decorRefreshTimer = 0; }
   if (scatterContinueTimer) { clearTimeout(scatterContinueTimer); scatterContinueTimer = 0; }
   if (townRender.timer) { clearTimeout(townRender.timer); townRender.timer = 0; }
+  if (townRender.preloadTimer) { clearTimeout(townRender.preloadTimer); townRender.preloadTimer = 0; }
+  townRender.preloadJob = null; townRender.preloadKey = '';
   if (townInterturn.timer) { clearTimeout(townInterturn.timer); townInterturn.timer = 0; }
   scatterJob = null;
 }
@@ -2944,13 +3003,15 @@ function drawMap(frame) {
   if (showWonders) drawWonderLayer(frame, vis);
   drawDotLayer(frame, vis);
   drawRiverLayer(vis, frame);   // before units: unit placement steers around the river lines
+  commitColumnShiftOverlays(riverDom);
   try { drawMapDetails(vis); } catch (error) { err(`map details failed: ${error}`); }
   drawUnitLayer(frame, vis);
   drawTradeRouteLayer(vis);
-  try { drawRouteLayer(vis); } catch (error) { err(`route layer failed: ${error}`); }
-  try { drawGeographyLayers(frame, vis); } catch (error) { err(`geography layers failed: ${error}`); }
-  try { drawCountryLabelLayer(frame, vis); } catch (error) { err(`country labels failed: ${error}`); }
-  try { drawSettlementLabelLayer(vis, frame); } catch (error) { err(`settlement labels failed: ${error}`); }
+  commitColumnShiftOverlays(tradeRouteDom);
+  try { drawRouteLayer(vis); commitColumnShiftOverlays(routeDom); } catch (error) { err(`route layer failed: ${error}`); }
+  try { drawGeographyLayers(frame, vis); commitColumnShiftOverlays(regionBorderDom, regionLabelDom, geographicLabelDom); } catch (error) { err(`geography layers failed: ${error}`); }
+  try { drawCountryLabelLayer(frame, vis); commitColumnShiftOverlays(countryDom, civIconDom); } catch (error) { err(`country labels failed: ${error}`); }
+  try { drawSettlementLabelLayer(vis, frame); commitColumnShiftOverlays(settlementDom); } catch (error) { err(`settlement labels failed: ${error}`); }
   curFrame = frame;
   if (columnShiftCanvasStale) {
     for (const layer of [bgLayer, stateLayer]) if (layer.el) layer.el.style.visibility = '';
@@ -3348,6 +3409,7 @@ function identColorsEqual(a, b) {
   return true;
 }
 function tryPartialState(frame, vis) {
+  if (stateLayer.ctx?.retained) return false;
   if (!lastStateFrame || lastStatePos < 0) return false;
   if (stateSignature() !== lastStateSig) return false;                        // toggles/fog changed → wholesale
   if (!identColorsEqual(lastStateIdent, identityForPos())) return false;      // an owner's colors changed → wholesale
@@ -3420,6 +3482,7 @@ function drawStateLayer(frame, vis) {
   }
   // natural-wonder rings under FOG only (vis-gated; the hole shows the state fill painted above)
   if (showWonders && vis) natWonderRings(vis);
+  if (mapCtx.retained) mapCtx.commit();
   lastStatePos = pos; lastStateSig = stateSignature(); lastSuzeSig = suzeSig(pos);
   noteStateDrawn(frame, vis);
 }
@@ -3930,19 +3993,22 @@ function iconSlot(n) {
   if (!m) {
     const el = document.createElement('div');
     el.style.cssText = 'position:absolute;pointer-events:none;box-sizing:border-box;border-radius:50%;background-repeat:no-repeat;background-position:center;background-size:78% 78%;background-color:rgba(16,22,34,0.82);';
-    iconDom.el.appendChild(el);
+    (iconDom.content || iconDom.el).appendChild(el);
     m = { el, k: '', shown: true };
     iconSlots[n] = m;
   }
   return m;
 }
 function syncIconGlyph(slot, css, item) {
-  slot.el.style.backgroundImage = css || 'none';
-  slot.el.style.fxsBackgroundImageTint = item.kind === 'unit' ? unitColor(item.owner) : '';
+  const image = css || 'none', tint = item.kind === 'unit' ? unitColor(item.owner) : '';
+  if (slot.glyphImage !== image) { slot.el.style.backgroundImage = image; slot.glyphImage = image; }
+  if (slot.glyphTint !== tint) { slot.el.style.fxsBackgroundImageTint = tint; slot.glyphTint = tint; }
 }
 function syncUnitIconHealth(slot, item) {
-  if (item.kind !== 'unit') {
-    if (slot.healthSvg) slot.healthSvg.style.display = 'none';
+  const health = item.kind === 'unit' ? Math.max(0, Math.min(100, item.health)) : 100;
+  if (!Number.isFinite(health)) err('invalid unit icon health');
+  if (health === 100 || !Number.isFinite(health)) {
+    if (slot.healthSvg && slot.healthSvg.style.display !== 'none') slot.healthSvg.style.display = 'none';
     return;
   }
   if (!slot.healthSvg) {
@@ -3955,19 +4021,17 @@ function syncUnitIconHealth(slot, item) {
       svg.appendChild(circle);
       slot.healthCircle = circle;
     }
+    slot.healthCircle.setAttribute('transform', 'rotate(-90 50 50)');
     slot.el.appendChild(svg); slot.healthSvg = svg;
   }
-  const health = Math.max(0, Math.min(100, item.health));
-  if (!Number.isFinite(health)) { err('invalid unit icon health'); slot.healthSvg.style.display = 'none'; return; }
   if (slot.healthValue !== health) {
     const circumference = 2 * Math.PI * 46;
     slot.healthCircle.setAttribute('stroke-dasharray', `${circumference * health / 100} ${circumference}`);
-    slot.healthCircle.setAttribute('transform', 'rotate(-90 50 50)');
     slot.healthCircle.setAttribute('stroke', health > 60 ? '#69c46d' : health > 30 ? '#e7b94b' : '#df5757');
     slot.healthSvg.setAttribute('aria-label', `Unit health: ${health}%`);
     slot.healthValue = health;
   }
-  slot.healthSvg.style.display = '';
+  if (slot.healthSvg.style.display !== '') slot.healthSvg.style.display = '';
 }
 // Per-tile scatter results, reused while a tile's markers, rivers and islets are unchanged (the common case when scrubbing).
 const scatterCache = new Map();
@@ -4287,30 +4351,44 @@ function placeIcons() {
   flagHits.length = 0;
   if (!iconDom.el) return;
   if (columnShiftMarkersStale || fogMarkersStale) { iconDom.el.style.display = 'none'; return; }
+  if (!iconDom.content) {
+    iconDom.content = document.createElement('div');
+    iconDom.content.style.cssText = 'position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none;';
+    iconDom.el.appendChild(iconDom.content);
+  }
+  // Pan the shared layer, not every glyph's geometry and native texture.
+  const pan = `${mapPanX}|${mapPanY}`;
+  if (iconDom.pan !== pan) {
+    iconDom.content.style.transform = `translate(${mapPanX}px,${mapPanY}px)`;
+    iconDom.pan = pan;
+  }
   iconDom.el.style.display = iconModeActive() || flagsActive() ? 'block' : 'none';
   let n = 0;
   const iconScale = townscapeReady() ? 0.1 : 1;
   const townscapeOn = townscapeActive();
   const townIcons = visibleTownscapeIconKeys();
+  const drawnUnits = new Set();
   if (iconModeActive() && iconPoints.length && mapPxW) {
     const iw = window.innerWidth, ih = window.innerHeight, cx = mapPxW / 2, cy = mapPxH / 2;
     const x0 = (0 - mapX - mapPanX - cx) / viewZoom + cx, x1 = (iw - mapX - mapPanX - cx) / viewZoom + cx;
     const y0 = (0 - mapY - mapPanY - cy) / (viewZoom * viewAspectY) + cy, y1 = (ih - mapY - mapPanY - cy) / (viewZoom * viewAspectY) + cy;
     for (const p of iconPoints) {
-      if (townIcons.has(townscapeIconKey(p.item, p.x, p.y))) continue;
+      if (townIcons.size && townIcons.has(townscapeIconKey(p.item, p.x, p.y))) continue;
       if (p.item.kind === 'unit' && (!showUnits || !townscapeOn && !showUnitDots)) continue;
       if (p.item.kind === 'building' && !townscapeOn && !showBuildingDots) continue;
       if (p.x < x0 - p.s || p.x > x1 + p.s || p.y < y0 - p.s || p.y > y1 + p.s) continue;
+      if (p.item.kind === 'unit' && drawnUnits.has(p.item)) continue;
       if (n >= MAX_ICON_SLOTS) break;
+      if (p.item.kind === 'unit') drawnUnits.add(p.item);
       const css = itemIconCss(p.item), m = iconSlot(n++);
       const owner = p.item.kind === 'unit' ? p.item.owner : -1;
       const border = owner >= 0 ? playerBorderColor(owner) : p.item.kind === 'resource' ? (RESOURCE_COLOR[p.item.code] || '#dddddd') : '#d9a441';
-      const screen = mapToScreen(p.x, p.y), size = Math.max(16, p.s * viewZoom * iconScale);
-      const k = `${css}|${border}|${screen.x.toFixed(1)}|${screen.y.toFixed(1)}|${size.toFixed(1)}|${p.fog ? 1 : 0}`;
+      const { x, y } = mapToScreen(p.x, p.y, false), size = Math.max(16, p.s * viewZoom * iconScale);
+      const k = `${css}|${border}|${x.toFixed(1)}|${y.toFixed(1)}|${size.toFixed(1)}|${p.fog ? 1 : 0}`;
       if (m.k !== k) {
         m.k = k;
         const st = m.el.style;
-        st.left = (screen.x - size / 2) + 'px'; st.top = (screen.y - size / 2) + 'px'; st.width = st.height = size + 'px';
+        st.left = (x - size / 2) + 'px'; st.top = (y - size / 2) + 'px'; st.width = st.height = size + 'px';
         st.border = Math.max(1, size * 0.06) + 'px solid ' + (p.fog ? dimCss(border) : border);
         st.opacity = p.fog ? '0.45' : '1';
       }
@@ -4325,21 +4403,23 @@ function placeIcons() {
     const iw = window.innerWidth, ih = window.innerHeight, size = Math.max(16, Math.min(30, hexW * viewZoom * 0.7));
     for (const p of unitFlagPoints) {
       if (n >= MAX_ICON_SLOTS) break;
-      const screen = mapToScreen(p.x, p.y), cy = screen.y - size * 0.95 - Math.max(2, p.s * viewZoom * 0.5);
-      if (screen.x < -size || screen.x > iw + size || cy < -size || cy > ih + size) continue;
+      const screen = mapToScreen(p.x, p.y, false), cy = screen.y - size * 0.95 - Math.max(2, p.s * viewZoom * 0.5);
+      const screenX = screen.x + mapPanX, screenY = cy + mapPanY;
+      if (screenX < -size || screenX > iw + size || screenY < -size || screenY > ih + size) continue;
       const css = itemIconCss(p.item), m = iconSlot(n++), border = playerBorderColor(p.item.owner);
-      const k = `${css}|${border}|${screen.x.toFixed(1)}|${cy.toFixed(1)}|${size.toFixed(1)}|${p.fog ? 1 : 0}`;
+      const x = screen.x, y = cy;
+      const k = `${css}|${border}|${x.toFixed(1)}|${y.toFixed(1)}|${size.toFixed(1)}|${p.fog ? 1 : 0}`;
       if (m.k !== k) {
         m.k = k;
         const st = m.el.style;
-        st.left = (screen.x - size / 2) + 'px'; st.top = (cy - size / 2) + 'px'; st.width = st.height = size + 'px';
+        st.left = (x - size / 2) + 'px'; st.top = (y - size / 2) + 'px'; st.width = st.height = size + 'px';
         st.border = Math.max(1, size * 0.06) + 'px solid ' + (p.fog ? dimCss(border) : border);
         st.opacity = p.fog ? '0.45' : '1';
       }
       syncIconGlyph(m, css, p.item);
       if (!m.shown) { m.el.style.display = 'block'; m.shown = true; }
       syncUnitIconHealth(m, p.item);
-      flagHits.push({ x: screen.x, y: cy, r: size / 2, item: p.item });
+      flagHits.push({ x: screenX, y: screenY, r: size / 2, item: p.item });
     }
   }
   for (let s = n; s < iconSlots.length; s++) if (iconSlots[s] && iconSlots[s].shown) { iconSlots[s].el.style.display = 'none'; iconSlots[s].shown = false; }
@@ -4625,6 +4705,47 @@ function syncTownVisibility() {
     hideTownLabels();
     clearPeopleVisuals();
   }
+  scheduleTownPreload();
+}
+function scheduleTownPreload() {
+  const key = townViewKey();
+  if (townRender.preloadKey === key) return;
+  if (townRender.preloadTimer) clearTimeout(townRender.preloadTimer);
+  townRender.preloadJob = null;
+  townRender.preloadKey = key;
+  if (!mapVisible || townscapeActive()) { townRender.preloadTimer = 0; return; }
+  const step = () => {
+    townRender.preloadTimer = 0;
+    if (!mapVisible || townscapeActive() || key !== townViewKey()) return;
+    if (gameOverlayActive() || townInterturn.active) { townRender.preloadKey = ''; return; }
+    const quiet = Date.now() - lastMapInputTs;
+    if (quiet < 500 || scatterJob) {
+      townRender.preloadTimer = setTimeout(step, Math.max(100, 500 - quiet));
+      return;
+    }
+    try {
+      if (!townRender.preloadJob) {
+        const area = measureArea(), cx = area.x + area.w / 2, cy = area.y + area.h / 2;
+        const visibility = fogMode ? visForPos() || [] : null;
+        townRender.preloadJob = iconPoints.filter(point => {
+          if (point.item.kind === 'resource' || visibility && !visibility[point.item.index]) return false;
+          const at = mapToScreen(point.x, point.y);
+          return at.x >= area.x && at.x <= area.x + area.w && at.y >= area.y && at.y <= area.y + area.h;
+        }).map(point => {
+          const at = mapToScreen(point.x, point.y);
+          return { point, distance: Math.hypot(at.x - cx, at.y - cy) };
+        }).sort((a, b) => a.distance - b.distance || a.point.item.index - b.point.item.index).slice(0, 12);
+      }
+      const next = townRender.preloadJob.shift();
+      if (next) townscapeCached(next.point);
+      if (townRender.preloadJob.length) townRender.preloadTimer = setTimeout(step, 16);
+      else townRender.preloadJob = null;
+    } catch (error) {
+      townRender.preloadJob = null;
+      err(`idle townscape preload failed: ${error}`);
+    }
+  };
+  townRender.preloadTimer = setTimeout(step, 500);
 }
 function syncTownElementVisibility() {
   if (townPaths) for (const [name, , paths] of TOWN_ELEMENT_OPTIONS) {
@@ -4636,13 +4757,17 @@ function syncTownElementVisibility() {
   if (peopleSvg && peopleSvg.headwearLayer && peopleSvg.headwearLayer.style.display !== hats) peopleSvg.headwearLayer.style.display = hats;
 }
 function scheduleTownRefresh() {
-  if (townRender.timer) clearTimeout(townRender.timer);
+  const quietFor = Date.now() - Math.max(lastMapInputTs, townRender.changedAt);
+  if (townRender.timer) {
+    if (quietFor >= 250) return;
+    clearTimeout(townRender.timer);
+  }
   townRender.timer = setTimeout(() => {
     townRender.timer = 0;
     if (!mapVisible) return;
     try { syncTownscapes(); }
     catch (e) { err(`settled townscape refresh failed: ${e}`); }
-  }, Math.max(townRender.accessJob || townRender.walkJob || townRender.decoJob ? 16 : 1, 250 - (Date.now() - Math.max(lastMapInputTs, townRender.changedAt))));
+  }, Math.max(townRender.accessJob || townRender.walkJob || townRender.decoJob ? 16 : 1, 250 - quietFor));
 }
 function submitTownGeometry(paths, maxCommands = 8192, maxChars = 262144) {
   const cost = d => (d.match(/[MLHVQCTSAZ]/gi) || []).length;
@@ -8147,6 +8272,7 @@ function townBridgeRoads(entries, plan, incremental = false) {
   for (let result = steps.next(); !result.done; result = steps.next()) {}
 }
 function syncTownscapes() {
+  if (LeaderModelManager.isLeaderShowing || LeaderModelManager.isClosing || LeaderModelManager.isClosingFallback) return;
   syncTownVisibility();
   syncRiverDeltas();
   syncMapLabelVisibility();
@@ -10611,8 +10737,9 @@ function drawCountryLabelLayer(frame, vis) {
     m.el.style.transform = `rotate(${geometry.angle}deg) scale(${townLabelScale() / CS})`;
     const civType = minor ? '' : (id[5] || '');
     const alternative = iconsOn && !minor && !detached ? iconChoices.get(owner) : null;
-    const artwork = alternative ? alternative.path : '';
-    const symbol = iconsOn && !minor && !detached && !artwork ? civSymbolFor(civType) : '';
+    const artwork = alternative && alternative.path || '';
+    const symbol = iconsOn && !minor && !detached && !artwork
+      ? alternative && alternative.texture || civSymbolFor(civType) : '';
     const iconOffset = labelsOn ? height / 2 + 4 : 0;   // icon sits under its label, or at the territory center when labels are off
     const iconTargetX = x - Math.sin(geometry.angle * Math.PI / 180) * iconOffset;
     const iconTargetY = y + Math.cos(geometry.angle * Math.PI / 180) * iconOffset;
@@ -10782,8 +10909,10 @@ function majorCountryNames(frame, territories, identity = identityForPos(), sett
     if (ownerMeta(owner).kind !== 'major') continue;
     const id = identity.get(owner);
     if (!id) continue;
+    const geographicName = countryRegionName(tiles);
     duplicateEntries.push({ owner, identity: id, cityCount: settlementCounts.get(owner) || 0,
-      continents: territoryContinents(tiles), capital: capitals.get(owner), geographicName: countryRegionName(tiles) });
+      continents: territoryContinents(tiles), capital: capitals.get(owner), geographicName,
+      geographicIsland: facts.get(owner)?.placeKinds?.[geographicName] === 'island' });
   }
   const duplicateContexts = duplicateCivContexts(duplicateEntries, eraKey);
   const names = new Map();
@@ -10863,7 +10992,7 @@ function setArchedLines(el, lines, width, height, size, lineGap = size * 1.05) {
       else segments.push(character);
     }
     const chunkSize = Math.max(1, Math.ceil(segments.length / 8));
-    row.style.cssText = `position:relative;display:flex;justify-content:center;align-items:center;flex-shrink:0;width:${width}px;height:${size * 1.15}px;overflow:visible;white-space:pre;text-align:center;letter-spacing:normal;font-kerning:normal;font-size:${size}px;line-height:${size * 1.15}px;text-shadow:none;-webkit-text-stroke:${size * 0.045}px #111;`;
+    row.style.cssText = `position:relative;display:flex;justify-content:center;align-items:center;flex-shrink:0;width:${width}px;height:${size * 1.15}px;overflow:visible;white-space:pre;text-align:center;letter-spacing:normal;font-kerning:normal;font-size:${size}px;line-height:${size * 1.15}px;text-shadow:0 1px 2px rgba(0,0,0,0.65);-webkit-text-stroke:${size * 0.045}px #111;`;
     if (lineIndex) row.style.marginTop = lineGap + 'px';
     const runs = [];
     for (let start = 0; start < segments.length; start += chunkSize) {
@@ -11500,8 +11629,8 @@ function distanceToSegment(x, y, ax, ay, bx, by) {
   return Math.sqrt(px * px + py * py);
 }
 const CIV_ENDONYMS = {
-  ANTHROBRITONS: 'Britannia', ANTHROSUEBI: 'Suebia', ANTHROXIONGNU: 'GoTurk', ANTHROCARALANS: 'Caral',
-  ANTHROWAGADU: 'Wagadu', ANTHROJAVANESE: 'Java', ANTHROSLAVIC: 'Slavia', ANTHROTAINO: 'Taino',
+  ANTHROBRITONS: 'Britannia', ANTHROSUEBI: 'Suebia', ANTHROXIONGNU: 'GoTurks', ANTHROCARALANS: 'Caral',
+  ANTHROWAGADU: 'Wagadu', ANTHROJAVANESE: 'Java', ANTHROSLAVIC: 'Slavs', ANTHROTAINO: 'Taino',
   AKSUM: 'Aksum', AKSUMITE: 'Aksum',
   EGYPT: 'Kemet', EGYPTIAN: 'Kemet',
   GREECE: 'Hellas', GREEK: 'Hellas',
@@ -11509,7 +11638,7 @@ const CIV_ENDONYMS = {
   MAURYA: 'Maurya',
   MAYA: 'Maya', MAYAN: 'Maya',
   HAN: 'Han',
-  PERSIA: 'Iran', PERSIAN: 'Iran',
+  PERSIA: 'Elam', PERSIAN: 'Elam',
   ROME: 'Roma', ROMAN: 'Roma',
   MISSISSIPPIAN: 'Misi-ziibi',
   CARTHAGE: 'Qart Hadasht', CARTHAGINIAN: 'Qart Hadasht',
@@ -11618,7 +11747,7 @@ const CIV_POLITY_TEMPLATES = {
   ANTHROCARALANS: ['Caral', 'The {adj} Assembly', 'The {adj} League'],
   ANTHROWAGADU: ['Wagadu', 'The {adj} Kingdom', 'The {adj} Empire'],
   ANTHROJAVANESE: ['Java', 'The {adj} Kingdom', 'The {adj} Mandala'],
-  ANTHROSLAVIC: ['Slavia', 'The {adj} League', 'The {adj} Confederation'],
+  ANTHROSLAVIC: ['Slavs', 'The {adj} League', 'The {adj} Confederation'],
   ANTHROTAINO: ['Taino', 'The {adj} Chiefdom', 'The {adj} Confederation'],
   ROME: ['{capital}', 'The {adj} Principate', 'The {adj} Empire'],
   HAN: ['Han', ['Han', 'The Han Dynasty'], ['Great Han', 'The Han Dynasty', 'The Han Empire']],
@@ -11746,12 +11875,12 @@ const CIV_COUNTRY_ROOTS = {
   ROME: [['Latium', 'Latin'], ['Roma', 'Roman']],
   GREECE: [['Hellas', 'Hellenic'], ['Hellenes', 'Hellenic']],
   EGYPT: [['Kemet', 'Kemetic'], ['Egypt', 'Egyptian']],
-  PERSIA: [['Iran', 'Iranian'], ['Persis', 'Persian']],
-  HAN: [['Huaxia', 'Huaxia'], ['Zhongguo', 'Han']],
+  PERSIA: [['Elam', 'Elamite'], ['Persis', 'Persian']],
+  HAN: [['Qin', 'Qin'], ['Zhou', 'Zhou'], ['Huaxia', 'Huaxia'], ['Zhongguo', 'Han']],
   AKSUM: [['Aksum', 'Aksumite'], ['Axum', 'Axumite']],
   KHMER: [['Kambuja', 'Kambujan'], ['Kambujadesa', 'Khmer']],
   MAURYA: [['Magadha', 'Magadhan'], ['Bharata', 'Bharatiya']],
-  MAYA: [['Mayab', 'Maya'], ['Maya Lands', 'Mayan']],
+  MAYA: [['Olmecs', 'Olmec'], ['Zapotecs', 'Zapotec'], ['Mayab', 'Maya'], ['Maya Lands', 'Mayan']],
   MISSISSIPPIAN: [['Misi-ziibi', 'Mississippian'], ['Cahokia', 'Cahokian']],
   CARTHAGE: [['Qart Hadasht', 'Punic'], ['Carthage', 'Carthaginian']],
   ASSYRIA: [['Ashshur', 'Assyrian'], ['Assur', 'Assyrian']],
@@ -11759,7 +11888,7 @@ const CIV_COUNTRY_ROOTS = {
   GAUL: [['Gallia', 'Gallic'], ['Gaul', 'Gaulish']],
   ABBASID: [['al-Abbasiyyun', 'Abbasid'], ['Abbasid Lands', 'Abbasid']],
   CHOLA: [['Cola', 'Chola'], ['Cholamandalam', 'Tamil']],
-  MING: [['Da Ming', 'Ming'], ['Zhongguo', 'Ming']],
+  MING: [['Tang', 'Tang'], ['Song', 'Song'], ['Sui', 'Sui'], ['Da Ming', 'Ming'], ['Jiangnan', 'Jiangnan']],
   QING: [['Daicing Gurun', 'Manchu'], ['Da Qing', 'Qing']],
   SONGHAI: [['Songhay', 'Songhay'], ['Gao', 'Songhai']],
   MONGOLIA: [['Mongol Uls', 'Mongol'], ['Mongolia', 'Mongolian']],
@@ -11772,20 +11901,21 @@ const CIV_COUNTRY_ROOTS = {
   MAJAPAHIT: [['Wilwatikta', 'Javanese'], ['Majapahit', 'Majapahit']],
   TONGA: [['Tonga', 'Tongan'], ['Tongan Islands', 'Tongan']],
   AMERICA: [['America', 'American'], ['United States', 'American']],
-  FRANCE: [['France', 'French'], ['Francia', 'Frankish']],
-  GREATBRITAIN: [['Britannia', 'Britannic'], ['Britain', 'British']],
+  FRANCE: [['France', 'French'], ['Bourbonnais', 'Bourbonnais']],
+  GREATBRITAIN: [['United Kingdom', 'British'], ['Britain', 'British']],
   ENGLAND: [['England', 'English'], ['Anglia', 'Anglian']],
   PRUSSIA: [['Preussen', 'Prussian'], ['Prussia', 'Prussian']],
-  RUSSIA: [['Rus', 'Rus'], ['Rossiya', 'Russian']],
-  JAPAN: [['Nihon', 'Japanese'], ['Nippon', 'Yamato']],
+  RUSSIA: [['Russia', 'Russian'], ['Rossiya', 'Russian']],
+  MEIJI: [['Nihon', 'Japanese'], ['Nippon', 'Japanese']],
+  HEIAN: [['Heian-kyo', 'Heian'], ['Heian Japan', 'Heian']],
+  SENGOKU: [['Azuchi', 'Azuchi'], ['Momoyama', 'Momoyama']],
   MEXICO: [['Mexico', 'Mexican'], ['Anahuac', 'Anahuac']],
   MUGHAL: [['Hindustan', 'Hindustani'], ['Hind', 'Mughal']],
   NEPAL: [['Nepal', 'Nepali'], ['Nepala', 'Nepalese']],
   OTTOMANS: [['Osmanli', 'Ottoman'], ['Devlet-i Aliyye', 'Osmanli']],
   QAJAR: [['Iran', 'Iranian'], ['Qajar Persia', 'Qajar']],
   SIAM: [['Siam', 'Siamese'], ['Prathet Thai', 'Thai']],
-  KOREA: [['Joseon', 'Joseon'], ['Hanguk', 'Korean']],
-  JOSEON: [['Joseon', 'Joseon'], ['Choson', 'Korean']],
+  JOSEON: [['Joseon', 'Joseon'], ['Choson', 'Korean'], ['Hanguk', 'Korean']],
   GORYEO: [['Goryeo', 'Goryeo'], ['Koryo', 'Korean']],
   SILLA: [['Silla', 'Silla'], ['Seorabeol', 'Sillan']],
   ICELAND: [['Island', 'Icelandic'], ['Iceland', 'Icelandic']],
@@ -11797,12 +11927,27 @@ const CIV_COUNTRY_ROOTS = {
   SWEDEN: [['Sverige', 'Swedish'], ['Svea', 'Swedish']],
   NETHERLANDS: [['Nederland', 'Dutch'], ['Netherlands', 'Netherlandish']],
   PORTUGAL: [['Portugal', 'Portuguese'], ['Lusitania', 'Lusitanian']],
+  ANTHRONAHUATL: [['Nahuatl', 'Nahua'], ['Toltecs', 'Toltec'], ['Cholula', 'Cholultec'], ['Acolhua', 'Acolhua']],
+  ANTHROAZTEC: [['Mexica', 'Mexica'], ['Tenochtitlan', 'Tenochca'], ['Tenochca', 'Tenochca']],
+  ANTHROALGONQUIN: [['Anishinaabe', 'Anishinaabe'], ['Omamiwinini', 'Algonquin']],
+  ANTHROINNU: [['Innu', 'Innu'], ['Nitassinan', 'Innu']],
+  ANTHROGAELS: [['Gaels', 'Gaelic'], ['Eriu', 'Gaelic']],
+  ANTHROIRELAND: [['Hibernia', 'Hibernian'], ['Eire', 'Irish']],
+  ANTHROATHABASKANS: [['Athabaskans', 'Athabaskan'], ['Dene', 'Dene']],
+  ANTHROPURUPECHA: [['Purepecha', 'Purepecha'], ['Irechekua', 'Purepecha']],
+  ANTHROINUIT: [['Inuit', 'Inuit'], ['Inuit Nunangat', 'Inuit']],
+  ANTHROGUATEMALA: [['Guatemala', 'Guatemalan'], ['Kaqchikel', 'Kaqchikel'], ['Kiche', 'Kiche']],
+  ANTHROHAIDA: [['Haida', 'Haida'], ['Haida Gwaii', 'Haida']],
+  ANTHROSCOTLAND: [['Scotland', 'Scottish'], ['Alba', 'Scottish'], ['Scotia', 'Scottish']],
+  ANTHROAFGHANISTAN: [['Afghanistan', 'Afghan'], ['Durrani', 'Durrani'], ['Khorasan', 'Khorasani']],
+  ANTHROBYZANTIUM: [['Byzantium', 'Byzantine'], ['Rhomania', 'Rhomaioi']],
+  ANTHROFRANKS: [['Francia', 'Frankish'], ['Austrasia', 'Austrasian'], ['Neustria', 'Neustrian']],
 };
 const EXTRA_COUNTRY_ROOTS = {
   ROME: [['Ausonia', 'Ausonian'], ['Latinia', 'Latin']],
   GREECE: [['Achaia', 'Achaean'], ['Aegea', 'Aegean']],
   EGYPT: [['Ta-Mery', 'Egyptian'], ['Tawy', 'Egyptian']],
-  PERSIA: [['Eranshahr', 'Iranian'], ['Aryana', 'Aryan']],
+  PERSIA: [['Anshan', 'Anshanite'], ['Aryana', 'Aryan']],
   HAN: [['Shenzhou', 'Chinese'], ['Zhonghua', 'Chinese']],
   AKSUM: [['Habasha', 'Habesha'], ['Dmt', 'Aksumite']],
   KHMER: [['Kambujanagara', 'Khmer'], ['Nokor Khmer', 'Khmer']],
@@ -11815,12 +11960,12 @@ const EXTRA_COUNTRY_ROOTS = {
   GAUL: [['Celtica', 'Celtic'], ['Gallia Celtica', 'Gallic']],
   ABBASID: [['Abbasiyya', 'Abbasid'], ['al-Iraq', 'Iraqi']],
   CHOLA: [['Tamilakam', 'Tamil'], ['Choladesa', 'Chola']],
-  MING: [['Zhonghua', 'Chinese'], ['Shenzhou', 'Chinese']],
-  QING: [['Manchuria', 'Manchu'], ['Zhonghua', 'Chinese']],
+  MING: [['Jiangdong', 'Jiangdong'], ['Yingtian', 'Yingtian']],
+  QING: [['Manchuria', 'Manchu'], ['Liaodong', 'Manchu']],
   SONGHAI: [['Kawkaw', 'Songhai'], ['Dendi', 'Dendi']],
   MONGOLIA: [['Mongolistan', 'Mongolian'], ['Mongol Oron', 'Mongol']],
-  NORMAN: [['Neustria', 'Neustrian'], ['Normannia', 'Norman']],
-  SPAIN: [['Iberia', 'Iberian'], ['Castilla', 'Castilian']],
+  NORMAN: [['Cotentin', 'Cotentinais'], ['Normannia', 'Norman']],
+  SPAIN: [['Tarraconensis', 'Tarraconensian'], ['Castilla', 'Castilian']],
   INCA: [['Qullasuyu', 'Andean'], ['Intipampa', 'Inca']],
   SHAWNEE: [['Shawano', 'Shawnee'], ['Shawanwa', 'Shawnee']],
   BUGANDA: [['Buganda Lands', 'Ganda'], ['Ganda Country', 'Ganda']],
@@ -11828,21 +11973,22 @@ const EXTRA_COUNTRY_ROOTS = {
   MAJAPAHIT: [['Javadvipa', 'Javanese'], ['Yawadwipa', 'Javanese']],
   TONGA: [['Puleanga Tonga', 'Tongan'], ['Friendly Islands', 'Tongan']],
   AMERICA: [['Columbia', 'Columbian'], ['Columbian Lands', 'American']],
-  FRANCE: [['Gallia', 'Gallic'], ['La France', 'French']],
+  FRANCE: [['Ile-de-France', 'Francilien'], ['La France', 'French']],
   GREATBRITAIN: [['Albion', 'Albionic'], ['Prydain', 'Britannic']],
   ENGLAND: [['Englaland', 'English'], ['Angleland', 'Anglian']],
   PRUSSIA: [['Borussia', 'Borussian'], ['Brandenburg', 'Brandenburgian']],
   RUSSIA: [['Ruthenia', 'Ruthenian'], ['Muscovy', 'Muscovite']],
-  JAPAN: [['Yamato', 'Yamato'], ['Wa', 'Japanese']],
+  MEIJI: [['Akitsushima', 'Japanese'], ['Toyoashihara', 'Japanese']],
+  HEIAN: [['Yamato', 'Yamato'], ['Wa', 'Japanese']],
+  SENGOKU: [['Owari', 'Owari'], ['Mikawa', 'Mikawa']],
   MEXICO: [['Mexihco', 'Mexican'], ['Aztlan', 'Aztec']],
   MUGHAL: [['Mughalistan', 'Mughal'], ['Hindustan Lands', 'Hindustani']],
   NEPAL: [['Gorkha', 'Gorkhali'], ['Himavat', 'Himalayan']],
   OTTOMANS: [['Osmaneli', 'Ottoman'], ['Rum', 'Rumi']],
-  QAJAR: [['Eranshahr', 'Iranian'], ['Persia', 'Persian']],
+  QAJAR: [['Eranshahr', 'Iranian'], ['Qajaristan', 'Qajar']],
   SIAM: [['Thailand', 'Thai'], ['Mueang Thai', 'Thai']],
-  KOREA: [['Samhan', 'Korean'], ['Haedong', 'Korean']],
   JOSEON: [['Samhan', 'Korean'], ['Haedong', 'Korean']],
-  GORYEO: [['Haedong', 'Korean'], ['Samhan', 'Korean']],
+  GORYEO: [['Taebong', 'Korean'], ['Songak', 'Korean']],
   SILLA: [['Gyerim', 'Sillan'], ['Saro', 'Sillan']],
   ICELAND: [['Thule', 'Icelandic'], ['Islandia', 'Icelandic']],
   DAIVIET: [['Van Lang', 'Viet'], ['Au Lac', 'Viet']],
@@ -11862,12 +12008,15 @@ const CAPITAL_COUNTRY_ROOTS = {
   KHMER: [['Angkor', 'Angkorian'], ['Yasodharapura', 'Angkorian']],
   MAURYA: [['Pataliputra', 'Pataliputran'], ['Taxila', 'Taxilan']],
   FRANCE: [['Paris', 'Parisian'], ['Orleans', 'Orleanais']],
-  JAPAN: [['Kyoto', 'Kyoto'], ['Edo', 'Edo']],
-  SIAM: [['Ayutthaya', 'Ayutthayan'], ['Sukhothai', 'Sukhothai']],
+  MEIJI: [['Tokyo', 'Tokyo']],
+  HEIAN: [['Kyoto', 'Kyoto']],
+  SENGOKU: [['Edo', 'Edo']],
+  SIAM: [['Phitsanulok', 'Phitsanulok'], ['Sukhothai', 'Sukhothai']],
   MONGOLIA: [['Karakorum', 'Karakorum']],
 };
 const COUNTRY_NOUNS = { oligarchy: 'League', despotism: 'Dominion', imperial: 'Empire', monarchy: 'Kingdom',
   republic: 'Republic', theocracy: 'Theocracy', communal: 'Commune', authoritarian: 'State' };
+const CIV_POLITY_SUFFIX = '(?:Empire|Kingdom|Republic|Monarchy|Confederation|Confederacy|Commonwealth|Sultanate|Caliphate|Dynasty|Federation|Principality|Crownlands|Crown|Realm|Duchy|Dominion|League|Council|Compact|Patriciate|Assembly|Principate|Autocracy|Imperium|Hegemony|Union|Theocracy|Temple State|Temple Council|Hierocracy|Sanctuary|Ecclesiarchy|Covenant|Commune|Cooperative|State|Directorate|Authority|Alliance|Chiefdom|Tribes|Tribe|Clans|Peoples)';
 const COUNTRY_CONTEXT_RULES = [
   { id: 'religion', category: 'Religion', priority: 3, description: 'Theocracy with a recorded founded or majority religion',
     matches: context => context.family === 'theocracy' && !!context.religion,
@@ -11885,12 +12034,15 @@ const COUNTRY_CONTEXT_RULES = [
 function countryNamingFacts(frame, settlements, identities) {
   const geography = window.AnthroproceniaGeography?.getMapData();
   const islands = geography ? new Set(geography.regions.filter(region => region.island).flatMap(region => region.tiles)) : null;
+  const placeKinds = Object.fromEntries((geography?.regions || []).filter(region => region.island)
+    .concat((geography?.features || []).filter(feature => feature.type === 'island' || feature.type === 'archipelago'))
+    .map(place => [place.name, 'island']));
   const facts = new Map();
   const ensure = owner => {
     if (!facts.has(owner)) {
       const identity = identities.get(owner);
       facts.set(owner, { citizens: 0, religion: String(identity?.[9] || identity?.[10] || '').split('|')[0].trim(),
-        tiles: 0, islands: 0, mountains: 0, islandShare: null, mountainShare: null });
+        tiles: 0, islands: 0, mountains: 0, islandShare: null, mountainShare: null, placeKinds });
     }
     return facts.get(owner);
   };
@@ -11906,14 +12058,35 @@ function countryNamingFacts(frame, settlements, identities) {
   }
   return facts;
 }
+function minimalCountryName(name, detail) {
+  if (!detail?.countryRoot) return name;
+  if (detail.retainGovernment || detail.rule === 'roman' || detail.rule === 'nordic-government' || detail.rule === 'island-root') return name.replace(/^the\s+/i, '');
+  return String(detail.countryRoot).replace(/^the\s+/i, '').replace(/^Da\s+(?=Ming\b|Qing\b)/i, '')
+    .replace(/\s+(?:Lands|Country)$/i, '').trim() || name;
+}
 function uniqueCountryNames(names, details = null) {
   const key = name => name.toLowerCase().replace(/^the\s+/, '').replace(/\s+/g, ' ').trim();
+  const compact = new Map([...names].map(([owner, name]) => [owner, minimalCountryName(name, details?.get(owner))]));
+  const counts = new Map();
+  for (const name of compact.values()) counts.set(key(name), (counts.get(key(name)) || 0) + 1);
+  names = new Map([...compact].map(([owner, name]) => {
+    const detail = details?.get(owner), context = detail?.duplicateContext;
+    if (!detail?.countryRoot || counts.get(key(name)) < 2) return [owner, name];
+    if (detail.retainGovernment || detail.rule === 'island-root') return [owner, name];
+    if (context?.territoryName) return [owner, territorialCountryName(context.territoryName,
+      detail.countryPeople || detail.countryRoot)];
+    const qualifier = context?.kind === 'region' ? context.region
+      : context?.kind === 'continent' ? continentDemonym(context.continentName)
+      : context?.kind === 'capital' ? context.capitalName : '';
+    return [owner, qualifier && !key(name).includes(key(qualifier)) ? `${qualifier} ${name}` : name];
+  }));
   const reserved = new Set([...names.values()].map(key)), used = new Set(), result = new Map();
   for (const [owner, name] of [...names].sort((a, b) => a[0] - b[0])) {
     let text = name;
     if (used.has(key(text))) {
       const detail = details?.get(owner), context = detail?.duplicateContext;
-      const qualifiers = [context?.region, context?.continentName, detail?.capital?.name, detail?.regionalRoots?.[0]].filter(Boolean);
+      const qualifiers = [context?.region, context?.continentName && continentDemonym(context.continentName),
+        detail?.capital?.name, detail?.regionalRoots?.[0]].filter(Boolean);
       let candidate = qualifiers.map(qualifier => {
         const extra = normalizeCountryName(`${name} ${qualifier}`).slice(name.length).trim();
         return normalizeCountryName(name.replace(/^(The\s+)?/i, (match, article) => `${article || ''}${extra} `));
@@ -11932,6 +12105,7 @@ function uniqueCountryNames(names, details = null) {
 function shortCountryLabels(names, details) {
   const result = new Map(names);
   for (const [owner, name] of names) {
+    if (details.get(owner)?.countryRoot) continue;
     const base = String(details.get(owner)?.base || '').trim();
     if (!base || /\s/.test(base)) continue;
     const word = base.toLowerCase();
@@ -11947,9 +12121,9 @@ const CIV_COUNTRY_ROOT_ALIASES = {
   AKSUMITE: 'AKSUM', MAYAN: 'MAYA', CARTHAGINIAN: 'CARTHAGE', ASSYRIAN: 'ASSYRIA',
   GAULS: 'GAUL', MONGOL: 'MONGOLIA', SPANISH: 'SPAIN', AMERICAN: 'AMERICA',
   FRENCH: 'FRANCE', FRENCHEMPIRE: 'FRANCE', BRITAIN: 'GREATBRITAIN', BRITISH: 'GREATBRITAIN',
-  ENGLISH: 'ENGLAND', PRUSSIAN: 'PRUSSIA', RUSSIAN: 'RUSSIA', JAPANESE: 'JAPAN',
-  MEIJI: 'JAPAN', HEIAN: 'JAPAN', SENGOKU: 'JAPAN', MEXICAN: 'MEXICO',
-  OTTOMAN: 'OTTOMANS', THAI: 'SIAM', KOREAN: 'KOREA', VIETNAM: 'DAIVIET',
+  ENGLISH: 'ENGLAND', PRUSSIAN: 'PRUSSIA', RUSSIAN: 'RUSSIA',
+  JAPAN: 'MEIJI', JAPANESE: 'MEIJI', MEXICAN: 'MEXICO', KOREA: 'JOSEON', KOREAN: 'JOSEON',
+  OTTOMAN: 'OTTOMANS', THAI: 'SIAM', VIETNAM: 'DAIVIET',
   VIETNAMESE: 'DAIVIET', POLISH: 'POLAND', INDONESIAN: 'INDONESIA',
   BRAZILIAN: 'BRAZIL', SWEDISH: 'SWEDEN', PORTUGUESE: 'PORTUGAL',
 };
@@ -12085,14 +12259,19 @@ const COUNTRY_WORD_ROOTS = (() => {
 })();
 function countryWordRoot(word, roots = COUNTRY_WORD_ROOTS) {
   const lower = word.toLowerCase().replace(/['\u2019]s?$/, '');
-  if (roots.has(lower)) return roots.get(lower);
+  const resolve = value => {
+    let next = roots.get(value);
+    while (next && next !== value) { value = next; next = roots.get(value); }
+    return value;
+  };
+  if (roots.has(lower)) return resolve(lower);
   if (!/^[a-z]{4,}$/.test(lower)) return lower;
   const singular = /[^aeiou]ies$/.test(lower) ? lower.slice(0, -3) + 'y'
     : /(?:s|x|z|ch|sh)es$/.test(lower) ? lower.slice(0, -2)
       : /s$/.test(lower) && !/(?:ss|us|is)$/.test(lower) ? lower.slice(0, -1) : lower;
-  return roots.get(singular) || singular;
+  return roots.has(singular) ? resolve(singular) : singular;
 }
-function normalizeCountryName(name) {
+function normalizeCountryName(name, families = []) {
   let label = String(name || '').replace(/\s+/g, ' ').trim();
   label = label.replace(/\bConfederacies\b/gi, 'Confederacy');
   label = label.replace(/\b(the|a|an)(?:\s+\1\b)+/gi, '$1');
@@ -12118,11 +12297,21 @@ function normalizeCountryName(name) {
   });
   if (/\bEmpires?\b/i.test(label)) label = label.replace(/\bImperial\b/gi, '');
   const words = new Set(), roots = new Map(COUNTRY_WORD_ROOTS);
+  for (const [native, adjective] of families) {
+    const place = String(native || '').trim().split(/\s+/).pop()?.toLowerCase();
+    const people = String(adjective || '').trim().split(/\s+/).pop()?.toLowerCase();
+    if (!place || !people) continue;
+    const root = countryWordRoot(place, roots);
+    roots.set(place, root); roots.set(people, root);
+  }
   // Gameface lacks Unicode property escapes; split on punctuation without stripping non-Latin names.
   const wordPattern = /[^\s!-/:-@\[-`{-~\u00a0-\u00b1\u00b4\u00b6-\u00bf\u00d7\u00f7\u060c\u061b\u061f\u066a-\u066d\u2000-\u206f\u2e00-\u2e7f\u3000-\u303f]+(?:['\u2019][^\s!-/:-@\[-`{-~\u00a0-\u00b1\u00b4\u00b6-\u00bf\u00d7\u00f7\u060c\u061b\u061f\u066a-\u066d\u2000-\u206f\u2e00-\u2e7f\u3000-\u303f]+)?/g;
   for (const word of label.match(wordPattern) || []) if (/^[a-z]{3,}$/i.test(word)) {
-    const adjective = cityAdjective(word).toLowerCase();
-    if (!roots.has(adjective)) roots.set(adjective, countryWordRoot(word));
+    for (const adjective of new Set([cityAdjective(word), continentDemonym(word)])) {
+      const lower = adjective.toLowerCase();
+      if (roots.has(lower)) roots.set(word.toLowerCase(), countryWordRoot(lower, roots));
+      else roots.set(lower, countryWordRoot(word, roots));
+    }
   }
   const titleRoot = countryWordRoot(titleWord, roots);
   label = label.replace(wordPattern, word => {
@@ -12136,15 +12325,24 @@ function normalizeCountryName(name) {
   if (titleSeen) label = label.replace(/\s+Tribal\s*$/i, '');
   return label.replace(/\s+/g, ' ').replace(/-\s+/g, ' ').trim().replace(/(?:\s+(?:of|the))+$/i, '').trim();
 }
+function countryNameThresholds(eraKey) {
+  const government = eraKey === 'MODERN' ? 12 : eraKey === 'EXPLORATION' ? 8 : 4;
+  return { government, empire: government + 3 };
+}
 function countryName(identity, cityCount = 0, duplicateContext = null, eraKey = replayEraKey(), capitalName = '', capitalPopulation, owner = null, regionalRoots = [], facts = {}) {
   const civ = nativeCivName(identity, eraKey);
   const civKey = normalizedCivKey(identity[5]);
   const cleanCapital = String(capitalName || '').replace(/\s*-\s*\d+\s*$/, '').trim();
-  let base = civ, rule = 'government', priority = 7, category = 'Government';
+  const thresholds = countryNameThresholds(eraKey), retainGovernment = cityCount >= thresholds.government;
+  let governmentTitle = '', imperial = false;
+  let base = civ, countryRoot = null, countryAdjective = '', rule = 'government', priority = 7, category = 'Government';
   const categories = [];
   const finish = label => {
-    const name = normalizeCountryName(label);
-    if (facts.trace) facts.trace({ name, base, rule, priority, category, categories: [...new Set([category, ...categories])] });
+    if (imperial) label = label.replace(new RegExp(`\\b${CIV_POLITY_SUFFIX}s?\\b`, 'i'), 'Empire');
+    // Normalization keeps an existing government noun and removes the fallback when redundant.
+    const name = normalizeCountryName(retainGovernment && governmentTitle ? `${label} ${governmentTitle}` : label,
+      [[civ, identity[2]], [countryRoot, countryAdjective]]);
+    if (facts.trace) facts.trace({ name, base, countryRoot: countryRoot || base, countryAdjective, countryPeople: civ, retainGovernment, rule, priority, category, categories: [...new Set([category, ...categories])] });
     return name;
   };
   if (/^(ROME|ROMAN)$/.test(civKey) && cityCount >= 5 && /^(?:Roma|Rome)$/i.test(cleanCapital)) {
@@ -12152,7 +12350,7 @@ function countryName(identity, cityCount = 0, duplicateContext = null, eraKey = 
     if (/republic/i.test(String(identity[7] || ''))) return finish('Roman Republic');
     return finish('The Roman Empire');
   }
-  if (cleanCapital && cityCount === 1 && Number.isFinite(capitalPopulation) && capitalPopulation <= 2) {
+  if (civKey !== 'ANTHRONORDIC' && cleanCapital && cityCount === 1 && Number.isFinite(capitalPopulation) && capitalPopulation <= 2) {
     base = cleanCapital; rule = 'small-capital'; priority = 1; category = 'Population'; return finish(cleanCapital);
   }
   const eraName = eraNameForCiv(civKey, eraKey);
@@ -12181,6 +12379,7 @@ function countryName(identity, cityCount = 0, duplicateContext = null, eraKey = 
   };
   let label;
   const despotic = /despot/i.test(government);
+  imperial = (despotic || /monarch/i.test(government)) && cityCount >= thresholds.empire;
   if (!government || /^(?:chiefdom|empire)$/i.test(government)) {
     const template = CIV_PREGOV_TEMPLATES[civKey] || DEFAULT_PREGOV_TEMPLATE;
     label = fillPolityTemplate(template, {
@@ -12201,8 +12400,8 @@ function countryName(identity, cityCount = 0, duplicateContext = null, eraKey = 
     const tier = cityCount >= (historical ? 8 : 4) ? 2 : cityCount > 1 ? 1 : 0;
     const choices = templates[tier];
     let template = Array.isArray(choices) ? choices[hashString(`${seed}|polity|${tier}`) % choices.length] : choices;
-    // Only a despotism that has grown past three settlements is an empire; an oligarchy that large is a league or confederation.
-    if (!despotic && /\bEmpire\b/.test(template)) template = CIV_OLIGARCH_LARGE_TEMPLATES[civKey] || DEFAULT_OLIGARCH_LARGE_TEMPLATE;
+    if (!imperial && /\bEmpire\b/.test(template)) template = despotic ? 'The {adj} Dominion'
+      : CIV_OLIGARCH_LARGE_TEMPLATES[civKey] || DEFAULT_OLIGARCH_LARGE_TEMPLATE;
     label = template === 'The {plural}' ? collective()
       : fillPolityTemplate(template, { adj: polityAdjective, plural: pluralizeCivAdjective(adjective || civ), native: capitalDerived ? capital : civ, capital: capital || (capitalBased ? defaultCapital : civ) });
   }
@@ -12211,13 +12410,15 @@ function countryName(identity, cityCount = 0, duplicateContext = null, eraKey = 
   else label = `The ${polityAdjective} ${government}`;
   const preState = !government || /^(?:chiefdom|empire)$/i.test(government);
   const family = preState ? 'tribal'
+    : imperial ? 'imperial'
     : /oligarch/i.test(government) ? 'oligarchy'
-    : despotic ? cityCount > 3 ? 'imperial' : 'despotism'
+    : despotic ? 'despotism'
     : /monarch/i.test(government) ? 'monarchy'
     : /republic|democra/i.test(government) ? 'republic'
     : /theocra/i.test(government) ? 'theocracy'
     : /communis/i.test(government) ? 'communal'
     : /fascis|dictator|autocra|authoritarian|totalitarian/i.test(government) ? 'authoritarian' : '';
+  governmentTitle = COUNTRY_NOUNS[family] || (preState ? 'Chiefdoms' : government);
   const historicalForm = (preState && CIV_PREGOV_TEMPLATES[civKey])
     || (/oligarch|despot/i.test(government) && (
       /^(HAN|MING|QING|JOSEON|GORYEO|SILLA)$/.test(civKey)
@@ -12229,13 +12430,32 @@ function countryName(identity, cityCount = 0, duplicateContext = null, eraKey = 
   if (capitalDerived) base = capital;
   const rootKey = CIV_COUNTRY_ROOT_ALIASES[civKey] || civKey;
   const capitalRoots = (CAPITAL_COUNTRY_ROOTS[rootKey] || []).filter(root => root[0].toLowerCase() === cleanCapital.toLowerCase());
-  const roots = [...(CIV_COUNTRY_ROOTS[rootKey] || []), ...capitalRoots, ...regionalRoots.map(name => [name, name])];
+  const geographicRoots = regionalRoots.map(name => {
+    if (facts.placeKinds?.[name] === 'island') {
+      const island = islandCountryRoot(name);
+      return [island.native, island.adjective, 'island'];
+    }
+    return [territorialCountryName(name, CIV_SINGULAR_POLITY_NAMES[civKey] || civ), adjective, 'region'];
+  });
+  const roots = [...(CIV_COUNTRY_ROOTS[rootKey] || []), ...capitalRoots, ...geographicRoots];
   const root = !eraName && !capitalDerived
     ? roots[hashString(`${seed}|root`) % (roots.length + 1)] : null;
+  countryRoot = root ? root[0] : base;
   if (capitalRoots.includes(root)) categories.push('Capital');
-  if (root && regionalRoots.includes(root[0])) categories.push('Geography');
+  if (geographicRoots.includes(root)) categories.push('Geography');
   const native = String(root ? root[0] : base).replace(/^the\s+/i, '');
   const adj = root ? root[1] : adjective;
+  countryAdjective = adj;
+  const island = root?.[2] === 'island' ? { native, adjective: adj }
+    : duplicateContext?.island && duplicateContext.territoryName ? islandCountryRoot(duplicateContext.territoryName) : null;
+  if (island) {
+    base = countryRoot = island.native; countryAdjective = island.adjective;
+    rule = 'island-root'; priority = 4; category = 'Geography'; categories.push('Government');
+    const title = COUNTRY_NOUNS[family] || (/^empire$/i.test(government) ? 'Empire' : government || 'Chiefdoms');
+    if (family === 'tribal' && !/^empire$/i.test(government)) return finish(`${island.adjective} Chiefdoms`);
+    return finish(['Kingdom', 'Republic', 'Empire'].includes(title)
+      ? `${title} of ${island.native}` : `${island.adjective} ${title}`);
+  }
   const loc = locationAdjective ? locationAdjective + ' ' : '';
   const values = { adj: loc + adj, native: loc + native, plural: loc + pluralizeCivAdjective(adj), qual: '', noun: COUNTRY_NOUNS[family], religion: facts.religion || '' };
   if (formats && !historicalForm && !/^the\b/i.test(adjective)) {
@@ -12261,7 +12481,7 @@ function countryName(identity, cityCount = 0, duplicateContext = null, eraKey = 
       label = fillPolityTemplate(selected.templates[hashString(`${seed}|${selected.id}`) % selected.templates.length], values);
     }
   }
-  if (/\bEmpire\b/i.test(label) && !(despotic && cityCount > 3)) label = label.replace(/\bEmpire\b/gi, 'Kingdom');
+  if (/\bEmpire\b/i.test(label) && !imperial) label = label.replace(/\bEmpire\b/gi, 'Kingdom');
   if (locationAdjective) {
     if (!label.toLowerCase().includes(locationAdjective.toLowerCase())) {
       label = label.replace(/^(The\s+)?(Great(?:er)?\s+)?/i, (_, article, greatness) =>
@@ -12274,14 +12494,24 @@ function countryName(identity, cityCount = 0, duplicateContext = null, eraKey = 
       if (style % 3 === 1) label = `The ${noun} of the ${locationAdjective} ${CIV_SINGULAR_POLITY_NAMES[civKey] || pluralizeCivAdjective(adjective || civ)}`;
     }
   }
+  const namedTerritory = geographicRoots.includes(root) ? native
+    : duplicateContext?.territoryName ? territorialCountryName(duplicateContext.territoryName, CIV_SINGULAR_POLITY_NAMES[civKey] || civ) : '';
+  if (namedTerritory && !historicalForm && civKey !== 'ANTHRONORDIC') {
+    label = `The ${COUNTRY_NOUNS[family] || (preState ? 'Tribes' : government)} of ${namedTerritory}`;
+  }
+  if (civKey === 'ANTHRONORDIC') {
+    rule = 'nordic-government'; priority = 2; category = 'Government';
+    label = `${locationAdjective ? locationAdjective + ' ' : ''}Nordic ${COUNTRY_NOUNS[family] || (preState ? 'League' : government)}`;
+  }
   return finish(label);
 }
 function rememberCountryName(owner, identity, cityCount, duplicateContext, eraKey, capitalName, capitalPopulation, regionalRoots = [], facts = {}) {
-  const size = cityCount >= 8 ? 8 : Math.min(cityCount, 4);
+  const size = Math.min(cityCount, Math.max(8, countryNameThresholds(eraKey).empire));
   const capitalSize = Number.isFinite(capitalPopulation) ? capitalPopulation <= 2 ? 'small' : 'grown' : null;
-  const key = 'country17:' + JSON.stringify([owner, identity[1], identity[2], identity[5], identity[7], size,
+  const key = 'country23:' + JSON.stringify([owner, identity[1], identity[2], identity[5], identity[7], size,
     duplicateContext || null, eraKey, capitalName, capitalSize, regionalRoots, cityCount >= 5, facts.religion,
-    facts.citizens >= 40, facts.islandShare >= 0.75, facts.mountainShare >= 0.35]);
+    facts.citizens >= 40, facts.islandShare >= 0.75, facts.mountainShare >= 0.35,
+    regionalRoots.map(name => facts.placeKinds?.[name] || 'region')]);
   return rememberName(key, countryName(identity, cityCount, duplicateContext, eraKey, capitalName, capitalPopulation, owner, regionalRoots, facts));
 }
 function countryNameCatalogFor(detail, currentName) {
@@ -12301,8 +12531,9 @@ function countryNameCatalogFor(detail, currentName) {
   ];
   const evaluate = (identity, cities, era, capital, population, facts, current = false) => {
     let choice;
-    const name = countryName(identity, cities, detail.duplicateContext, era, capital, population, detail.owner,
-      detail.regionalRoots, { ...facts, trace: value => { choice = value; } });
+    const generated = countryName(identity, cities, detail.duplicateContext, era, capital, population, detail.owner,
+      detail.regionalRoots, { placeKinds: detail.facts.placeKinds, ...facts, trace: value => { choice = value; } });
+    const name = minimalCountryName(generated, choice);
     const resolved = current ? currentName : name, key = `${choice.priority}|${resolved}`;
     const conditions = `Government: ${identity[7] || 'none'}; capital: ${capital || 'unnamed'}; ${cities} settlements; capital citizens: ${population ?? 'unknown'}; era: ${era || 'unspecified'}; total citizens: ${facts.citizens ?? 'unknown'}; island tiles: ${facts.islandShare == null ? 'unknown' : Math.round(facts.islandShare * 100) + '%'}; mountain tiles: ${facts.mountainShare == null ? 'unknown' : Math.round(facts.mountainShare * 100) + '%'}; religion: ${facts.religion || 'none'}.`;
     if (!rows.has(key)) rows.set(key, { name: resolved, priority: choice.priority, categories: choice.categories, conditions: [], current: false });
@@ -12318,7 +12549,9 @@ function countryNameCatalogFor(detail, currentName) {
   evaluate(detail.identity, detail.cityCount, detail.eraKey, detail.capital?.name || '', detail.capital?.population, detail.facts, true);
   for (const government of governments) for (const era of ['', 'ANTIQUITY', 'EXPLORATION', 'MODERN']) for (const capital of capitals) {
     const identity = [...detail.identity]; identity[7] = government;
-    for (const cities of [1, 2, 4, 5, 8]) for (const facts of scenarios) evaluate(identity, cities, era, capital, 5, facts);
+    const thresholds = countryNameThresholds(era);
+    const sizes = new Set([1, 2, 4, 5, 8, thresholds.government - 1, thresholds.government, thresholds.empire - 1, thresholds.empire]);
+    for (const cities of sizes) for (const facts of scenarios) evaluate(identity, cities, era, capital, 5, facts);
     if (capital) evaluate(identity, 1, era, capital, 2, scenarios[0]);
   }
   return {
@@ -12330,7 +12563,7 @@ function countryNameCatalogFor(detail, currentName) {
       ...COUNTRY_CONTEXT_RULES,
       { priority: 7, description: 'Government-compatible cultural/capital/era/controlled-region roots and seeded title variants' },
     ],
-    note: 'Examples are evaluated by the actual naming engine for your civilization, current and recognized historical capitals, all eras and government families, and representative settlement sizes and conditions. Earlier priorities win. Examples list sufficient conditions, not every combination. Equal-priority wording is selected deterministically for your player, civilization, capital and era. Custom capital or religion names can produce additional names; [Religion] is a placeholder. Citizens are native settlement citizens, not simulated population. Final country names are disambiguated when necessary.',
+    note: 'Government wording is retained at 4/8/12 cities and towns in Antiquity/Exploration/Modern; despotisms and monarchies use imperial forms at 7/11/15. Otherwise names use the shortest cultural, historical, era, or capital root. Island roots replace the old culture root and retain government wording; Nordic and protected historical names also retain their titles. Mainland geographic names use a geographic adjective before the people name. Named islands must contain more than half of the country territory at the recorded turn to supply roots or qualifiers. Examples use the actual naming engine. Alternate roots change presentation, not civilization identity. Citizens are native settlement citizens, not simulated population.',
   };
 }
 function countryNamesCatalog() {
@@ -12344,7 +12577,9 @@ function countryNamesCatalog() {
   return countryNameCatalogFor(detail, names.get(owner));
 }
 const CIV_SINGULAR_POLITY_NAMES = { CHOLA: 'Chola', KOREA: 'Joseon', KOREAN: 'Joseon' };
-const CONTINENT_DEMONYMS = { ANTARCTICA: 'Antarctic' };
+const CONTINENT_DEMONYMS = { AFRICA: 'African', ASIA: 'Asian', EUROPE: 'European',
+  AMERICA: 'American', NORTHAMERICA: 'North American', SOUTHAMERICA: 'South American',
+  AUSTRALIA: 'Australian', OCEANIA: 'Oceanian', EURASIA: 'Eurasian', ANTARCTICA: 'Antarctic', ANTARTICA: 'Antarctic' };
 function duplicateCivKey(entry, eraKey) {
   const capital = entry.capital;
   const identity = entry.identity, civKey = normalizedCivKey(identity[5]);
@@ -12478,7 +12713,9 @@ function duplicateCivContexts(entries, eraKey = replayEraKey()) {
           else region = `${i / (sorted.length - 1) < 0.5 ? first : last} Central`;
           if (/Northern|Southern/.test(region) && entry.geographicName &&
               hashString(`${entry.owner}|${entry.geographicName}|country-region`) % 2 === 0) {
-            region = continentDemonym(entry.geographicName);
+            contexts.set(entry.owner, { kind: 'region', region: continentDemonym(entry.geographicName),
+              territoryName: entry.geographicName, ...(entry.geographicIsland ? { island: true } : {}) });
+            continue;
           }
           contexts.set(entry.owner, { kind: 'region', region });
           continue;
@@ -12493,42 +12730,71 @@ function duplicateCivContexts(entries, eraKey = replayEraKey()) {
 }
 function continentDemonym(continentName) {
   const key = normalizedCivKey(continentName);
-  const regions = { ITALY: 'Italian', GAUL: 'Gallic', FRANCE: 'French', GREATBRITAIN: 'British',
-    IRELAND: 'Irish', CARIBBEAN: 'Caribbean', JAPANESEARCHIPELAGO: 'Japanese', HAWAIIANISLANDS: 'Hawaiian' };
+  const regions = { ITALY: 'Italian', GAUL: 'Gallic', FRANCE: 'French', BRITAIN: 'British', GREATBRITAIN: 'British',
+    IRELAND: 'Irish', CARIBBEAN: 'Caribbean', JAPANESEARCHIPELAGO: 'Japanese', HAWAIIANISLANDS: 'Hawaiian',
+    JAVA: 'Javanese', SUMATRA: 'Sumatran', BALI: 'Balinese', BORNEO: 'Bornean',
+    HANOVER: 'Hanoverian', NORMANDY: 'Norman', BRITTANY: 'Breton', SAXONY: 'Saxon', FLANDERS: 'Flemish',
+    BALEARICISLANDS: 'Balearic', BALERICISLANDS: 'Baleric' };
   if (regions[key]) return regions[key];
   if (CONTINENT_DEMONYMS[key]) return CONTINENT_DEMONYMS[key];
   const words = String(continentName || '').trim().split(/\s+/);
   const last = words.pop() || '';
-  const adjective = /a$/i.test(last) ? `${last.slice(0, -1)}an` : `${last}an`;
+  const adjective = regions[normalizedCivKey(last)] || CONTINENT_DEMONYMS[normalizedCivKey(last)] || cityAdjective(last);
   words.push(adjective);
   return words.join(' ');
+}
+function territorialCountryName(place, adjective) {
+  return `${continentDemonym(place)} ${String(adjective || '').replace(/^the\s+/i, '')}`.replace(/\s+/g, ' ').trim();
+}
+function islandCountryRoot(place) {
+  const name = String(place).replace(/^the\s+/i, '').replace(/^(?:islands?|isles?)\s+of\s+/i, '').trim();
+  const stem = name.replace(/\s+(?:Islands|Isles|Archipelago)$/i, '');
+  if (stem !== name) return { native: pluralizeCivAdjective(stem),
+    adjective: /(ic|ese|ish|ian|an)$/i.test(stem) ? stem : cityAdjective(stem) };
+  const known = { BRITAIN: 'British', GREATBRITAIN: 'British', IRELAND: 'Irish', ICELAND: 'Icelandic',
+    GREENLAND: 'Greenlandic', JAVA: 'Javanese', NEWZEALAND: 'New Zealand', HAWAII: 'Hawaiian' };
+  return { native: name, adjective: known[normalizedCivKey(name)] || cityAdjective(name) };
 }
 function countryRegionName(tiles) {
   const geography = typeof window !== 'undefined' && window.AnthroproceniaGeography?.getMapData();
   if (!geography) return '';
-  const counts = new Map();
+  const counts = new Map(), regions = new Map(geography.regions.map(region => [region.id, region]));
+  const subregions = new Map((geography.subregions || []).map(region => [region.id, region]));
+  const islands = new Set(geography.regions.filter(region => region.island).map(region => region.name));
   for (const tile of tiles) {
-    const id = geography.regionForTile.get(tile.index);
-    if (id) counts.set(id, (counts.get(id) || 0) + 1);
+    const parent = regions.get(geography.regionForTile.get(tile.index));
+    const region = parent?.island ? parent : subregions.get(geography.subregionForTile?.get(tile.index)) || parent;
+    if (region?.name) counts.set(region.name, (counts.get(region.name) || 0) + 1);
   }
-  const id = [...counts].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
-  return geography.regions.find(region => region.id === id)?.name || '';
+  return [...counts].filter(([name, count]) => !islands.has(name) || count > tiles.length / 2)
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0] || '';
 }
 function controlledCountryRegions(frame) {
   const geography = typeof window !== 'undefined' && window.AnthroproceniaGeography?.getMapData();
   const result = new Map();
   if (!geography) return result;
-  const places = new Map();
-  for (const region of geography.regions) {
-    if (region.water || !region.name) continue;
-    if (!places.has(region.name)) places.set(region.name, []);
-    places.get(region.name).push(...region.tiles);
+  const places = new Map(), territorySizes = new Map();
+  for (const value of frame.values()) {
+    const owner = (value >> 3) & 63;
+    territorySizes.set(owner, (territorySizes.get(owner) || 0) + 1);
   }
-  for (const [name, tiles] of places) {
+  const regions = geography.regions.concat((geography.subregions || []).map(region => ({ ...region, island: false })),
+    (geography.features || []).filter(feature => feature.type === 'island' || feature.type === 'archipelago')
+      .map(feature => ({ ...feature, island: true })));
+  for (const region of regions) {
+    if (region.water || !region.name) continue;
+    if (!places.has(region.name)) places.set(region.name, { tiles: new Set(), island: false });
+    const place = places.get(region.name);
+    for (const index of region.tiles) place.tiles.add(index);
+    place.island = place.island || !!region.island;
+  }
+  for (const [name, place] of places) {
+    const { island } = place, tiles = [...place.tiles];
     const first = frame.get(tiles[0]);
     if (first === undefined) continue;
     const owner = (first >> 3) & 63;
     if (!tiles.every(index => frame.has(index) && ((frame.get(index) >> 3) & 63) === owner)) continue;
+    if (island && tiles.length <= territorySizes.get(owner) / 2) continue;
     if (!result.has(owner)) result.set(owner, []);
     result.get(owner).push(name);
   }
@@ -12550,7 +12816,6 @@ function pluralizeCivAdjective(value) {
 const CIV_UI_MAIN_MENU_SELECTOR = 'fxs-main-menu, [id*="main-menu"], [class*="main-menu"], [data-screen-name*="main-menu"]';
 const CIV_UI_SAVE_LOAD_SELECTOR = 'fxs-save-load-screen, fxs-screen-save-load, fxs-save-screen, fxs-load-screen, [id*="save-load"], [class*="save-load"], [id*="save-screen"], [class*="save-screen"], [id*="load-screen"], [class*="load-screen"], [data-screen-name*="save"], [data-screen-name*="load"]';
 const CIV_UI_ATTRIBUTES = ['alt', 'aria-description', 'aria-label', 'caption', 'data-tooltip-content', 'data-tooltip-text', 'placeholder', 'title', 'value'];
-const CIV_POLITY_SUFFIX = '(?:Empire|Kingdom|Republic|Monarchy|Confederation|Confederacy|Commonwealth|Sultanate|Caliphate|Dynasty|Federation|Principality|Crownlands|Crown|Realm|Duchy|Dominion|League|Council|Compact|Patriciate|Assembly|Principate|Autocracy|Imperium|Hegemony|Union|Theocracy|Temple State|Temple Council|Hierocracy|Sanctuary|Ecclesiarchy|Covenant|Commune|Cooperative|State|Directorate|Authority|Alliance|Chiefdom|Tribes|Tribe|Clans|Peoples)';
 let civUiObserver = null;
 function localizedCivName(value) {
   if (typeof value !== 'string' || !value) return '';
@@ -12604,6 +12869,7 @@ function civUiReplacements() {
   const defs = new Map();
   const addDefinition = def => {
     if (!def) return;
+    if (def.StartingCivilizationLevelType !== 'CIVILIZATION_LEVEL_FULL_CIV') return;
     const type = normalizedCivKey(def.CivilizationType || def.Type || def.CivType);
     const name = localizedCivName(def.Name || def.CivilizationName);
     const adjective = localizedCivName(def.Adjective || def.CivilizationAdjective);
@@ -12629,12 +12895,15 @@ function civUiReplacements() {
   if (!replacements.length) err('no civilization name replacements were resolved');
   return replacements;
 }
-// The map's own layers and controls (direct children of <body> with an anthroprocenia- id) are never civ UI text.
-// Scanning them would re-translate every label glyph the map draws.
+// Mod controls can also be mounted inside native HUDs or shadow roots.
 function isMapDom(node) {
   let el = node;
-  while (el && el.parentNode && el.parentNode !== document.body) el = el.parentNode;
-  return !!el && el.parentNode === document.body && typeof el.id === 'string' && el.id.indexOf('anthroprocenia-') === 0;
+  while (el) {
+    if (typeof el.id === 'string' && el.id.indexOf('anthroprocenia-') === 0) return true;
+    const root = el.getRootNode && el.getRootNode();
+    el = el.parentNode || (root && root.host) || null;
+  }
+  return false;
 }
 function civUiMode(node) {
   if (isMapDom(node)) return 'excluded';
@@ -12733,34 +13002,18 @@ function civUiTextRun(node) {
   return runs.find(run => run.includes(node)) || [node];
 }
 function installDiplomacySceneHandoff() {
-  const request = LeaderModelManager.requestSceneWipe, end = LeaderModelManager.endSceneWipe;
-  if (typeof request !== 'function' || typeof end !== 'function') return;
-  let pending = null;
+  const request = LeaderModelManager.requestSceneWipe;
+  if (typeof request !== 'function') return;
   LeaderModelManager.requestSceneWipe = function (source, onCovered, ...args) {
     if (source !== 'first-meet-to-hub' || typeof onCovered !== 'function') return request.call(this, source, onCovered, ...args);
-    let completed = false;
-    const complete = function (...callbackArgs) {
-      if (completed) return;
-      completed = true;
-      if (pending === complete) pending = null;
-      return onCovered.apply(this, callbackArgs);
-    };
-    pending = complete;
-    return request.call(this, source, complete, ...args);
-  };
-  LeaderModelManager.endSceneWipe = function (...args) {
-    const result = end.apply(this, args);
-    if (pending) {
-      err('Diplomacy scene wipe ended before its hub handoff; resuming the pending native diplomacy panel.');
-      pending();
-    }
-    return result;
+    // The introduction is already finished; enter the normal hub without a second model-load/wipe gate.
+    return onCovered.call(this);
   };
 }
 function installDiplomacyTransitionPump() {
   const manager = LeaderModelManager, update = manager.onUpdate;
   if (typeof manager.stepSceneWipe !== 'function' || typeof update !== 'function') return;
-  let active = false, blocked = false, deadline = 0, lastTimestamp = null;
+  let active = false, blocked = false, deadline = 0, lastTimestamp = null, lastUpdateAt = -Infinity;
   const busy = () => manager.transitionPhase || manager.isClosing || manager.isClosingFallback ||
     manager.cameraDollyQueued || manager.cameraDollyDelayed || manager.pendingSequenceStart;
   const start = () => {
@@ -12772,7 +13025,7 @@ function installDiplomacyTransitionPump() {
   };
   const tick = () => {
     if (!busy()) { active = false; blocked = false; return; }
-    try { manager.onUpdate(performance.now()); }
+    try { if (performance.now() - lastUpdateAt >= 100) manager.onUpdate(performance.now()); }
     catch (error) {
       active = false; blocked = true;
       err(`Diplomacy transition update failed: ${error}`);
@@ -12788,8 +13041,9 @@ function installDiplomacyTransitionPump() {
   };
   // Native entry points can queue several self-perpetuating RAF chains in one frame.
   manager.onUpdate = function (timestamp) {
-    if (timestamp === lastTimestamp) return;
+    if (lastTimestamp !== null && timestamp <= lastTimestamp) return;
     lastTimestamp = timestamp;
+    lastUpdateAt = performance.now();
     const result = update.call(this, timestamp);
     start();
     return result;
@@ -12970,6 +13224,9 @@ function installCivNameUiOverrides() {
     for (const child of root.childNodes) scan(child);
   };
   civUiObserver = new MutationObserver(records => {
+    records = records.filter(record => !icons.owns(record.target) && !isMapDom(record.target) &&
+      !(record.target === document.body && record.type === 'attributes' && record.attributeName === 'class'));
+    if (!records.length) return;
     names.clear();
     wars = nativeWarUiReplacements();
     for (const record of records) {
@@ -13173,7 +13430,7 @@ function isWaterTile(i) { const t = terrain ? terrain[i] : 8; return t === 0 || 
 function allocCells() {
   cellByIndex = basePos; curFrame = null; prebuilt = false; building = false; buildToken++;
   markBgDirty();                                                        // new geometry → repaint the static bg
-  for (const L of LAYERS) if (L.ctx) L.ctx.clearRect(0, 0, mapPxW, mapPxH);
+  for (const L of LAYERS) if (L.ctx) { L.ctx.clearRect(0, 0, mapPxW, mapPxH); if (L.ctx.retained) L.ctx.commit(); }
   lastStatePos = -2; lastStateSig = ''; lastSuzeSig = ''; lastStateFrame = null;   // force a full state repaint on the new layout
   recycleAllLayers();                                                  // new geometry → per-age canvases stale
   resetUnitDom(); resetDotDom(); resetWonDom();
@@ -13662,6 +13919,11 @@ function mapCameraAction(event) {
   const d = event.detail, name = d.name, st = d.status;
   const live = typeof InputActionStatuses === 'undefined' ? true : (st === InputActionStatuses.START || st === InputActionStatuses.UPDATE);
   const fin = typeof InputActionStatuses !== 'undefined' && st === InputActionStatuses.FINISH;
+  if (camInput.mouseIn && mapCameraPointerBlocked(camInput.mx, camInput.my) &&
+      (NAV_KEY_NAMES[name] || name.startsWith('camera-') || name.startsWith('touch-pinch') || name.startsWith('mousewheel-'))) {
+    cancelMapCameraInput();
+    return false;
+  }
   if (name === 'touch-begin') {
     camInput.pinchDelta = null;
     return false;
@@ -13699,8 +13961,7 @@ function mapCameraAction(event) {
   if (name === 'mousewheel-up' || name === 'mousewheel-down') {
     if (!fin) return true;
     if (camInput.mouseIn) {
-      if (!pointInRect(camInput.mx, camInput.my, measureArea())) return false;
-      if (overControlPanels(camInput.mx, camInput.my)) return false;
+      if (mapCameraPointerBlocked(camInput.mx, camInput.my)) return false;
     }
     if (Date.now() - camInput.domWheelTs > 150) {
       camInput.engineWheelTs = Date.now();
@@ -13810,16 +14071,6 @@ function mapGamepadAction(event) {
     event.preventDefault(); event.stopImmediatePropagation(); return;
   }
   if (event.detail.name === 'mousebutton-left' && mapUnitIconInput(event)) return;
-  if (event.detail.name === 'mousebutton-left' && event.detail.status === InputActionStatuses.FINISH) {
-    const p = Cursor.position;
-    if (p && pointInRect(p.x, p.y, measureArea()) &&
-        expansionWorldTarget(document.elementFromPoint(p.x, p.y)) &&
-        !overControlPanels(p.x, p.y) && (!mapDrag || !mapDrag.moved) && Date.now() - lastMapDragEnd > 150 &&
-        selectMapCity(p.x, p.y)) {
-      if (mapDrag) mapDrag.citySelected = true;
-      event.preventDefault(); event.stopImmediatePropagation(); return;
-    }
-  }
   if (InterfaceMode.getCurrent() === 'INTERFACEMODE_UNIT_SELECTED' && event.detail.name === 'mousebutton-right') {
     const p = Cursor.position;
     if (p && pointInRect(p.x, p.y, measureArea()) &&
@@ -13833,6 +14084,7 @@ function mapGamepadAction(event) {
       else if (typeof InputActionStatuses !== 'undefined' && status === InputActionStatuses.FINISH) stopPathPreview();
     } catch (e) { err(`movement path preview input: ${e}`); }
   }
+  if (dispatchMapPlotInput(event)) return;
   if (mapCameraAction(event)) {
     const d = event.detail;
     dispatchedCameraInput = { name: d.name, status: d.status, x: d.x, y: d.y, time: Date.now() };
@@ -14067,10 +14319,8 @@ function playerName(id) {
 // Reverse the rendered map transform and test the actual hex polygons around the cursor.
 function hexAt(clientX, clientY) {
   if (!basePos || !idxByCR || !layoutW || !bgLayer.el) return -1;
-  if (!hitBox) hitBox = bgLayer.el.getBoundingClientRect();
-  if (!(hitBox.width > 0) || !(hitBox.height > 0)) return -1;
-  const px = (clientX - hitBox.left) * mapPxW / hitBox.width;
-  const py = (clientY - hitBox.top) * mapPxH / hitBox.height;
+  if (!(mapPxW > 0) || !(mapPxH > 0) || !(viewZoom > 0) || !(viewAspectY > 0)) return -1;
+  const { x: px, y: py } = screenToMap(clientX, clientY);
   if (px < 0 || py < 0 || px > mapPxW || py > mapPxH) return -1;
   const rApprox = maxRow - (py - hexH / 2) / rowStep;
   let best = -1, bestD = Infinity;
@@ -14238,17 +14488,20 @@ function prepareExpansionSelection(event, allowRight = false) {
   const d = event.detail;
   if (!['mousebutton-left', 'mousebutton-right', 'touch-tap', 'accept'].includes(d.name)) return;
   if (d.name === 'mousebutton-right' && !allowRight) return;
-  if (d.name !== 'mousebutton-right' &&
-      typeof InputActionStatuses !== 'undefined' && d.status !== InputActionStatuses.FINISH) return;
   if (d.name === 'accept' && !FocusManager.get().isWorldFocused()) return;
   const p = d.name === 'touch-tap' ? { x: d.x, y: d.y } : Cursor.position;
   if (p && Number.isFinite(p.x) && Number.isFinite(p.y) &&
       (!expansionWorldTarget(document.elementFromPoint(p.x, p.y)) || (!overlayShown && overControlPanels(p.x, p.y)))) return;
+  if (d.name !== 'mousebutton-right' &&
+      typeof InputActionStatuses !== 'undefined' && d.status !== InputActionStatuses.FINISH) {
+    if (p && pointInRect(p.x, p.y, measureArea())) {
+      event.preventDefault(); event.stopImmediatePropagation();
+    }
+    return;
+  }
   try {
     if (p && Number.isFinite(p.x) && Number.isFinite(p.y) && setExpansionCursor(p.x, p.y)) {
-      const mode = InterfaceMode.getCurrent();
-      if ((d.name === 'mousebutton-left' || d.name === 'touch-tap') &&
-          (mode === 'INTERFACEMODE_ACQUIRE_TILE' || mode === 'INTERFACEMODE_PLACE_BUILDING')) {
+      if (d.name !== 'mousebutton-right') {
         dispatchPlacementSelection(event, PlotCursor.plotCursorCoords, WorldInput, ViewManager.isPlotSelectionAllowed);
       }
       return;
@@ -14257,6 +14510,50 @@ function prepareExpansionSelection(event, allowRight = false) {
   } catch (e) { err(`map plot selection blocked: ${e}`); }
   event.preventDefault();
   event.stopImmediatePropagation();
+}
+let lastMapPlotDispatch = { index: -1, button: '', source: '', time: -Infinity };
+function dispatchMapPlotInput(event) {
+  const detail = event.detail || {};
+  const name = detail.name || (event.button === 0 ? 'mousebutton-left' : '');
+  if (!['mousebutton-left', 'mousebutton-right', 'touch-tap', 'accept'].includes(name)) return false;
+  if (name === 'accept' && !FocusManager.get().isWorldFocused()) return false;
+  const point = detail.name === 'touch-tap' ? { x: detail.x, y: detail.y } :
+    detail.name ? Cursor.position : { x: event.clientX, y: event.clientY };
+  if (!point || !pointInRect(point.x, point.y, measureArea()) ||
+      !expansionWorldTarget(document.elementFromPoint(point.x, point.y)) ||
+      overControlPanels(point.x, point.y)) return false;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if (name === 'mousebutton-left' &&
+      (cmdInputActive() || townscapeActive() || personClickActive(point))) return true;
+  if (mapDrag?.moved || Date.now() - lastMapDragEnd <= 150) return true;
+  if (detail.name && detail.status !== InputActionStatuses.FINISH && name !== 'mousebutton-right') return true;
+  const index = hexAt(point.x, point.y), source = detail.name ? 'engine' : 'dom';
+  if (index < 0) { err('map click blocked: no corresponding tile'); return true; }
+  const now = Date.now();
+  const finished = !detail.name || detail.status === InputActionStatuses.FINISH;
+  if (finished && lastMapPlotDispatch.index === index && lastMapPlotDispatch.button === name &&
+      lastMapPlotDispatch.source !== source && now - lastMapPlotDispatch.time < 250) {
+    lastMapPlotDispatch.index = -1;
+    return true;
+  }
+  try {
+    if (frames.length && pos !== frames.length - 1) { pause(); goToIndex(frames.length - 1); }
+    if (!setExpansionCursor(point.x, point.y)) throw new Error('translated native plot cursor was rejected');
+    if (finished) lastMapPlotDispatch = { index, button: name, source, time: now };
+    if (name === 'mousebutton-right') WorldInput.actionMouseRightButton(event);
+    else if (ViewManager.isWorldInputAllowed && ViewManager.isPlotSelectionAllowed) {
+      WorldInput.selectPlot(PlotCursor.plotCursorCoords);
+    }
+  } catch (error) { err(`map click dispatch failed: ${error}`); }
+  return true;
+}
+function consumeMapDomClick(event) {
+  if (!mapVisible || LeaderModelManager.isLeaderShowing || gameOverlayActive() && !mapPlotSelectionActive()) return;
+  if (pointInRect(event.clientX, event.clientY, measureArea()) &&
+      expansionWorldTarget(event.target) && !overControlPanels(event.clientX, event.clientY)) {
+    event.preventDefault(); event.stopImmediatePropagation();
+  }
 }
 // Civilization adjective/demonym for a player (e.g. "Egyptian"), resolved live. civilizationAdjective
 // lives on the Players object (not the Configuration player); fall back to the civ name if absent.
@@ -15028,9 +15325,14 @@ function openItemUi(item) {
     } catch (e) {}
   }, 500);
 }
-function mapToScreen(x, y) {
+function mapToScreen(x, y, includePan = true) {
   const cx = mapPxW / 2, cy = mapPxH / 2;
-  return { x: mapX + mapPanX + cx + (x - cx) * viewZoom, y: mapY + mapPanY + cy + (y - cy) * viewZoom * viewAspectY };
+  return { x: mapX + (includePan ? mapPanX : 0) + cx + (x - cx) * viewZoom,
+    y: mapY + (includePan ? mapPanY : 0) + cy + (y - cy) * viewZoom * viewAspectY };
+}
+function screenToMap(x, y) {
+  const cx = mapPxW / 2, cy = mapPxH / 2;
+  return { x: cx + (x - mapX - mapPanX - cx) / viewZoom, y: cy + (y - mapY - mapPanY - cy) / (viewZoom * viewAspectY) };
 }
 // --- movement path preview: while the right mouse button is held with a unit selected, a semi-transparent arrow line
 // follows the game's own path to the hovered tile, with the number of turns marked along it.
@@ -18633,10 +18935,9 @@ function updateTileArrow(arrow, idx, spot) {
     if (!p) { hide(); return; }
     const area = measureArea();
     if (!bgLayer.el || !mapPxW || !mapPxH) { hide(); return; }
-    const bounds = bgLayer.el.getBoundingClientRect();
-    if (!(bounds.width > 0) || !(bounds.height > 0)) { hide(); return; }
-    const sx = bounds.width / mapPxW, sy = bounds.height / mapPxH;
-    const left = bounds.left + p.x * sx, top = bounds.top + p.y * sy;
+    const sx = viewZoom, sy = viewZoom * viewAspectY;
+    const origin = mapToScreen(p.x, p.y);
+    const left = origin.x, top = origin.y;
     const controls = arrowControlRects();
     const target = spot ? { x: left, y: top } : { x: left + hexW * sx / 2, y: top + hexH * sy / 2 };
     const halfHeight = spot ? spotHalfHeight(spot) : hexH * sy / 2;
@@ -18772,16 +19073,14 @@ function updateHoverOutline(idx) {
     hoverSvg.appendChild(hoverUnder); hoverSvg.appendChild(hoverDots);
     document.body.appendChild(hoverSvg);
   }
-  const layer = bgLayer.el;
-  if (!layer) { hideHoverOutline(); return; }
-  const s = Array.from({ length: 6 }, (_, k) => hexVert(idx, k).join(',')).join(' ');
-  hoverSvg.setAttribute('width', String(mapPxW)); hoverSvg.setAttribute('height', String(mapPxH));
-  hoverSvg.setAttribute('viewBox', `0 0 ${mapPxW} ${mapPxH}`);
-  for (const property of ['left', 'top', 'width', 'height', 'transformOrigin', 'transform', 'clip']) hoverSvg.style[property] = layer.style[property];
-  const zoom = Math.max(0.001, viewZoom);
-  hoverUnder.setAttribute('stroke-width', String(4 / zoom));
-  hoverDots.setAttribute('stroke-width', String(2 / zoom));
-  hoverDots.setAttribute('stroke-dasharray', `${0.1 / zoom} ${5 / zoom}`);
+  const s = Array.from({ length: 6 }, (_, k) => {
+    const [x, y] = hexVert(idx, k), point = mapToScreen(x, y);
+    return `${point.x},${point.y}`;
+  }).join(' ');
+  sizeScreenSvg(hoverSvg);
+  hoverUnder.setAttribute('stroke-width', '4');
+  hoverDots.setAttribute('stroke-width', '2');
+  hoverDots.setAttribute('stroke-dasharray', '0.1 5');
   hoverUnder.setAttribute('points', s); hoverDots.setAttribute('points', s);
   hoverSvg.style.display = 'block';
 }function hideTip() { clearMapPlotTip(); hideHoverOutline(); if (els.tip) els.tip.style.display = 'none'; lastHoverIdx = -2; lastTipText = ''; }
@@ -18963,7 +19262,9 @@ function onMapDragStart(e) {
 }
 function onMapDragMove(e) {
   if (!mapDrag || !mapVisible) return;
-  if (LeaderModelManager.isLeaderShowing || settlementExpansionActive() && !mapDrag.middle) { mapDrag = null; cmdHideBox(); return; }
+  if (LeaderModelManager.isLeaderShowing || settlementExpansionActive() && !mapDrag.middle ||
+      (typeof e.buttons === 'number' && !(e.buttons & (mapDrag.middle ? 4 : 1))) ||
+      mapCameraPointerBlocked(e.clientX, e.clientY)) { cancelMapDrag(); return; }
   const dx = e.clientX - mapDrag.x, dy = e.clientY - mapDrag.y;
   if (Math.hypot(e.clientX - mapDrag.startX, e.clientY - mapDrag.startY) > 4) mapDrag.moved = true;
   mapDrag.x = e.clientX;
@@ -19005,30 +19306,32 @@ function selectMapCity(x, y) {
   } catch (e) { err(`map city selection failed: ${e}`); return false; }
 }
 function onMapDragEnd(e) {
-  if (cmdInputActive()) { mapDrag = null; return; }
-  if (mapDrag && mapDrag.box) {
+  if (!mapDrag || (typeof e.button === 'number' && e.button !== (mapDrag.middle ? 1 : 0))) return;
+  const drag = mapDrag;
+  mapDrag = null;
+  if (cmdInputActive()) { cmdHideBox(); return; }
+  if (drag.box) {
     cmdHideBox();
-    if (mapDrag.moved) {
+    if (drag.moved) {
       lastMapDragEnd = Date.now();
-      try { cmdSelectBox(mapDrag.startX, mapDrag.startY, e.clientX, e.clientY, mapDrag.add); } catch (error) { err(`selection box failed: ${error}`); }
+      try { cmdSelectBox(drag.startX, drag.startY, e.clientX, e.clientY, drag.add); } catch (error) { err(`selection box failed: ${error}`); }
       cmdConsumeInput();
       return;
     }
-    if (mapDrag.building) {
-      try { popSelectBuilding(mapDrag.building); } catch (error) { err(`building selection failed: ${error}`); }
+    if (drag.building) {
+      try { popSelectBuilding(drag.building); } catch (error) { err(`building selection failed: ${error}`); }
       cmdConsumeInput();
       return;
     }
     // Deselecting walkers is not a request to open the city behind them.
-    if (!mapDrag.add && cmdState.chosen.size) { cmdState.chosen.clear(); cmdUpdateStatus(); if (popState.open) popRender(); cmdConsumeInput(); return; }
+    if (!drag.add && cmdState.chosen.size) { cmdState.chosen.clear(); cmdUpdateStatus(); if (popState.open) popRender(); cmdConsumeInput(); return; }
   }
-  if (mapDrag && mapDrag.middle) { if (mapDrag.moved) lastMapDragEnd = Date.now(); mapDrag = null; return; }
-  if (mapDrag && mapDrag.moved) lastMapDragEnd = Date.now();
-  if (mapDrag && !mapDrag.moved && !mapDrag.citySelected && mapVisible && !mapPlotSelectionActive() &&
+  if (drag.middle) { if (drag.moved) lastMapDragEnd = Date.now(); return; }
+  if (drag.moved) lastMapDragEnd = Date.now();
+  if (!drag.moved && !drag.citySelected && mapVisible && !mapPlotSelectionActive() &&
       pointInRect(e.clientX, e.clientY, measureArea()) && expansionWorldTarget(e.target)) {
-    selectMapCity(e.clientX, e.clientY);
+    dispatchMapPlotInput(e);
   }
-  mapDrag = null;
 }
 try {
   window.addEventListener('mousemove', onSeekMove);
@@ -19046,12 +19349,12 @@ try {
   window.addEventListener('click', onCmdConsumedClick, true);
   window.addEventListener('mouseup', onUnitIconConsumedClick, true);
   window.addEventListener('click', onUnitIconConsumedClick, true);
+  window.addEventListener('click', consumeMapDomClick, true);
   window.addEventListener('mousedown', onUnitIconPress, true);
   window.addEventListener('contextmenu', e => { if (cmdRightActive()) { e.preventDefault(); e.stopPropagation(); } }, true);
   window.addEventListener('keydown', e => { if (cmdState.menu && (e.key === 'Escape' || e.keyCode === 27)) { e.preventDefault(); e.stopPropagation(); cmdCloseMenu(); } }, true);
   window.addEventListener('mousedown', onMapDragStart);
   window.addEventListener('mousemove', onMapDragMove);
-  window.addEventListener('mouseup', onMapDragEnd);
   window.addEventListener('mousemove', e => { if (pathPreview.active) updatePathPreviewAt(e.clientX, e.clientY); });
   window.addEventListener('mousedown', e => { if (e.button === 2 && mapVisible) { try { startPathPreview(e.clientX, e.clientY); } catch (error) { err(`movement path preview: ${error}`); } } });
   window.addEventListener('mouseup', e => { if (e.button === 2) stopPathPreview(); });
@@ -19212,10 +19515,17 @@ function pointInRect(x, y, r) {
   const right = r.right == null ? left + r.w : r.right, bottom = r.bottom == null ? top + r.h : r.bottom;
   return x >= left && x <= right && y >= top && y <= bottom;
 }
-function mapScaleMetrics(tilePixels, targetPixels) {
+function mapScaleMetrics(tilePixels, targetPixels, projectedRow = null) {
   const area = typeof manifest !== 'undefined' && manifest ? manifest.w * manifest.h : 180 * 94;
   if (!Number.isFinite(area) || area <= 0) throw new Error('Map scale requires valid map dimensions.');
-  const tileMiles = 100 * Math.sqrt(180 * 94 / area);
+  let tileMiles = 100 * Math.sqrt(180 * 94 / area);
+  if (typeof manifest !== 'undefined' && manifest?.earthProjection === 'lambert-cylindrical-equal-area') {
+    if (projectedRow != null && !Number.isFinite(projectedRow)) throw new Error('Projected map scale requires a finite latitude row.');
+    const row = projectedRow == null ? (manifest.h - 1) / 2 : Math.max(0, Math.min(manifest.h - 1, projectedRow));
+    const sineLatitude = 2 * (row + 0.5) / manifest.h - 1;
+    const cosineLatitude = Math.sqrt(Math.max(0, 1 - sineLatitude * sineLatitude));
+    tileMiles = 2 * EARTH_RADIUS_KM * Math.asin(cosineLatitude * Math.sin(Math.PI / manifest.w)) / 1.609344;
+  }
   const rawMiles = targetPixels * tileMiles / tilePixels;
   const feet = rawMiles < 1, raw = feet ? rawMiles * 5280 : rawMiles;
   const power = Math.pow(10, Math.floor(Math.log10(raw)));
@@ -19225,7 +19535,12 @@ function mapScaleMetrics(tilePixels, targetPixels) {
   return { miles, pixels: miles * tilePixels / tileMiles, tileMiles, label: `${Number(value.toPrecision(3))} ${unit}` };
 }
 function mapScaleForView() {
-  return mapScaleMetrics(hexW * viewZoom, Math.min(ps(180), measureArea().w * 0.3));
+  const area = measureArea();
+  let row = null;
+  if (typeof manifest !== 'undefined' && manifest?.earthProjection === 'lambert-cylindrical-equal-area') {
+    row = manifest.h - 1 - (popCameraCenter().y - hexH / 2) / (hexH * 0.75);
+  }
+  return mapScaleMetrics(hexW * viewZoom, Math.min(ps(180), area.w * 0.3), row);
 }
 function mapScalePosition(area, width, height, obstacles, gap) {
   const left = area.x + gap, right = area.x + area.w - width - gap;
@@ -19841,6 +20156,11 @@ try { installNativePopulationDisplays(); }
 catch (e) { err(`native population integration failed: ${e}`); }
 try { installMiniMapIntegration(); }
 catch (e) { err(`mini-map integration failed: ${e}`); }
+try {
+  installCityBorderGuard(LensManager.layers.get('fxs-city-borders-layer'), {
+    engine, map: GameplayMap, players: Players, noPlayer: PlayerIds.NO_PLAYER, report: err,
+  });
+} catch (e) { err(`native city-border renderer guard failed: ${e}`); }
 
 log('playback UI module loaded — binding lifecycle events');
 

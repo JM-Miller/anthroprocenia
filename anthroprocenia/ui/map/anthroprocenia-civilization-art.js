@@ -1,6 +1,7 @@
 import { UNIT_ART_DONORS, CIVILIZATION_BACKGROUNDS } from './anthroprocenia-unit-art.js';
 
 const ADDITIONAL_UNIT_ART_DONORS = {
+  UNIT_ANTHRO_WAR_CANOES: 'UNIT_TANKWA',
   UNIT_ANTHRO_LATCHED_REED_OARBOAT: 'UNIT_GALLEY',
   UNIT_ANTHRO_CLUBMAN: 'UNIT_WARRIOR',
   UNIT_ANTHRO_STONE_THROWER: 'UNIT_SLINGER',
@@ -11,7 +12,7 @@ const ADDITIONAL_UNIT_ART_DONORS = {
 
 export function civilizationBackgroundTexture(texture) {
   if (typeof texture !== 'string') return texture;
-  const match = /^(?:(?:blp:|fs:\/\/game\/))?bg-(?:panel|card)-(anthro_[a-z_]+)(?:\.png)?$/.exec(texture);
+  const match = /^(?:(?:blp:|fs:\/\/game\/))?bg[-_](?:panel|card)[-_](anthro_[a-z_]+)(?:\.png)?$/.exec(texture);
   return match && CIVILIZATION_BACKGROUNDS[match[1]] || texture;
 }
 

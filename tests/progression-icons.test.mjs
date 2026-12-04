@@ -75,7 +75,10 @@ test('all original and added Anthro research icons resolve through registered mo
 
 test('Anthro civilization tree emblems resolve through IconDefinitions rather than blp', () => {
     const { icon, calls } = harness();
-    assert.equal(trees.length, 47);
+    const catalog = ['', '-antiquity-additions', '-exploration-additions', '-modern-additions']
+        .flatMap(suffix => JSON.parse(fs.readFileSync(path.join(root, 'tools', `civilizations${suffix}.json`), 'utf8')));
+    assert.deepEqual(new Set(trees.map(row => row.ProgressionTreeType)),
+        new Set(catalog.map(civ => `TREE_ANTHRO_${civ.key}`)));
     for (const row of trees) {
         const url = icon.getCultureIconFromProgressionTreeDefinition(row);
         assert.equal(url, registered.get(row.IconString), row.ProgressionTreeType);
@@ -137,7 +140,7 @@ test('bridge installation is idempotent and changes only the three research help
     for (const name of Object.keys(installed)) assert.equal(icon[name], installed[name]);
     const manifest = fs.readFileSync(path.join(mod, 'anthroprocenia.modinfo'), 'utf8');
     const group = manifest.match(/<ActionGroup id="progression-expansion"[\s\S]*?<\/ActionGroup>/)?.[0];
-    assert.match(group, /<UIScripts><Item>ui\/progression\/anthroprocenia-progression-icons\.js<\/Item><\/UIScripts>/);
+    assert.match(group, /<UIScripts>\s*<Item>ui\/progression\/anthroprocenia-progression-icons\.js<\/Item>\s*<\/UIScripts>/);
 });
 
 test('installed tree-grid consumers delegate research images to the patched shared helpers', () => {

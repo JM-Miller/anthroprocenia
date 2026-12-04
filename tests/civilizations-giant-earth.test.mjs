@@ -113,6 +113,7 @@ test('installed YnAMP consumes the homeland starts on real, settleable terrain',
   const cityMarkers = [...cityData.matchAll(/<Replace\b[^>]*\/>/g)].map(([row]) =>
     Object.fromEntries([...row.matchAll(/(\w+)="([^"]*)"/g)].map(([, key, value]) => [key, value])));
   const homelandCities = {
+    CALEDONIA: 'INVERNESS', IRELAND_MODERN: 'DUBLIN',
     THRACE: 'PLOVDIV', SCYTHIA: 'KHERSON', NORDIC: 'ODENSE', PICTISH: 'INVERNESS',
     ZIMBABWE: 'MASVINGO', BYZANTIUM: 'ISTANBUL', AYUTTHAYA: 'AYUTTHAYA', AZTEC: 'MEXICO_CITY',
     MOHAWK: 'USA_ALBANY', FRANKS: 'AACHEN', SELJUK: 'ANKARA', RUS: 'KIEV',
@@ -122,11 +123,15 @@ test('installed YnAMP consumes the homeland starts on real, settleable terrain',
     TAHITI: 'TAHITI', GRAN_COLOMBIA: 'BOGOTA', VATICAN: 'ROME', BERBER: 'ERFOUD',
     SWEDEN: 'STOCKHOLM', AFGHANISTAN: 'KABUL', KAZAKH: 'TURKISTAN', SCOTLAND: 'EDINBURGH',
     DOMINICAN: 'SANTO_DOMINGO', HAITI: 'PORT_PRINCE', BRAZIL: 'RIO_DE_JANEIRO',
+    NAHUATL: 'PACHUCA', ALGONQUIN: 'OTTAWA', INNU: 'SEPT_ILES',
+    PURUPECHA: 'MEX_GUADALAJARA', INUIT: 'HAPPY_VALLEY_GOOSE_BAY', GUATEMALA: 'GUATEMALA', HAIDA: 'QUEEN_CHARLOTTE',
   };
   const context = vm.createContext({ GameInfo: { StartPosition: starts } });
   vm.runInContext((await readFile(join(ynamp, 'maps', 'earth-map-context.js'), 'utf8')).replace(/^export /gm, ''), context);
   const candidates = context.buildTSLCandidateMap();
   const continents = {
+    CALEDONIA: 'BRITTANIA', IRELAND_MODERN: 'BRITTANIA',
+    GAELS: 'BRITTANIA', IRELAND: 'BRITTANIA', ATHABASKANS: 'NORTH_AMERICA',
     BRITONS: 'BRITTANIA', SUEBI: 'GERMANIA', XIONGNU: 'CENTRAL_ASIA', CARALANS: 'SOUTH_AMERICA',
     WAGADU: 'SAHARA', JAVANESE: 'SOUTH_EAST_ASIA', SLAVIC: 'EUROPE', TAINO: 'SOUTH_AMERICA',
     TAINO_EXPLORATION: 'CARIBBEANIA', IBERIA: 'IBERIA',
@@ -139,13 +144,18 @@ test('installed YnAMP consumes the homeland starts on real, settleable terrain',
     HUNGARY: 'BALKANIA', TAHITI: 'MELANESIA', GRAN_COLOMBIA: 'SOUTH_AMERICA', VATICAN: 'ITALIA',
     BERBER: 'SAHARA', SWEDEN: 'SCANDINAVIA', AFGHANISTAN: 'KAZAKHSTANIA', KAZAKH: 'KAZAKHSTANIA',
     SCOTLAND: 'BRITTANIA', DOMINICAN: 'CARIBBEANIA', HAITI: 'CARIBBEANIA', BRAZIL: 'SOUTH_AMERICA',
+    NAHUATL: 'MESO_AMERICA', ALGONQUIN: 'LABRADORIA', INNU: 'LABRADORIA',
+    PURUPECHA: 'MESO_AMERICA', INUIT: 'LABRADORIA', GUATEMALA: 'MESO_AMERICA', HAIDA: 'NORTH_AMERICA',
   };
   assert.deepEqual(new Set(starts.map(row => row.Civilization)), new Set(civs));
   for (const row of starts) {
     const key = row.Civilization.replace('CIVILIZATION_ANTHRO_', '');
     const tile = terrain[row.X]?.[row.Y];
     assert.ok(tile, `${row.Civilization}: source tile exists`);
-    assert.doesNotMatch(tile[0], /COAST|OCEAN|MOUNTAIN|SNOW|TUNDRA/, `${row.Civilization}: playable land`);
+    const coldHomeland = ['INNU', 'INUIT'].includes(key);
+    assert.doesNotMatch(tile[0], coldHomeland ? /COAST|OCEAN|MOUNTAIN|SNOW/ : /COAST|OCEAN|MOUNTAIN|SNOW|TUNDRA/,
+      `${row.Civilization}: non-water, non-mountain, non-permanent-snow land`);
+    if (coldHomeland && !row.AlternateStart) assert.match(tile[0], /TUNDRA/, `${key}: retains its northern homeland`);
     assert.equal(tile[2], `CONTINENT_${continents[key]}`, `${row.Civilization}: correct geographic region`);
     if (!row.AlternateStart && homelandCities[key]) {
       assert.ok(cityMarkers.some(marker => marker.MapName === 'GiantEarth' &&

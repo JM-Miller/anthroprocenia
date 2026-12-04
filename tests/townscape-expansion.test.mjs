@@ -222,6 +222,8 @@ test('command gestures consume DOM click tails and engine mouse input before cit
     personClickActive: () => false, mapUnitIconInput: () => false, townscapeActive: () => false, Cursor: { position: { x: 5, y: 5 } }, InputActionStatuses: { FINISH: 2 },
     measureArea: () => ({}), pointInRect: () => true, document: { elementFromPoint: () => ({}) }, expansionWorldTarget: () => true,
     overControlPanels: () => false, lastMapDragEnd: 0, selectMapCity: () => { citySelects++; return true; },
+    InterfaceMode: { getCurrent: () => 'INTERFACEMODE_DEFAULT' },
+    dispatchMapPlotInput: event => { citySelects++; event.preventDefault(); event.stopImmediatePropagation(); return true; },
   });
   const event = name => ({ button: 0, detail: { name, status: 2 }, preventDefault() { this.prevented = true; }, stopImmediatePropagation() { this.stopped = true; } });
   context.cmdConsumeInput();

@@ -1,4 +1,84 @@
 {
+  "GAELS": {
+    "ability": [["plot", "FOOD", 1, "pasture"], ["worker", "CULTURE", 1]],
+    "buildings": [[["connected", "CULTURE", 1], ["yield", "HAPPINESS", 2]], [["growth", 15], ["plot", "PRODUCTION", 1, "pasture"]]],
+    "quarter": [["connected", "HAPPINESS", 2], ["worker", "CULTURE", 1]],
+    "military": [["combat", 5, "defend"], ["ignore", "FOREST"]],
+    "scout": [["sight", 2], ["move", 1]],
+    "improvement": ["Rath", "HILLFORT", "FOOD", 3, ["yield", "CULTURE", 1]],
+    "civics": [
+      ["Pastoral Households", [], [["plot", "FOOD", 1, "pasture"]]],
+      ["Hospitality and Obligation", [1], [["connected", "HAPPINESS", 2]]],
+      ["Metalworking Households", [1], [["worker", "PRODUCTION", 1]]],
+      ["Ogham Inscriptions", [2], [["worker", "CULTURE", 2]]],
+      ["Sea-Road Alliances", [3], [["connected", "GOLD", 2]]],
+      ["Regional Kingship", [4, 5], [["settlements", 1], ["connected", "CULTURE", 2]]]
+    ],
+    "traditions": [
+      ["Cattle Wealth", 2, [["plot", "FOOD", 1, "pasture"], ["yield", "GOLD", 2]]],
+      ["Skilled Metalwork", 3, [["worker", "PRODUCTION", 2]]],
+      ["Learned Memory", 4, [["worker", "CULTURE", 2]]],
+      ["Sea Connections", 5, [["connected", "GOLD", 2]]]
+    ],
+    "history": "Gaelic-speaking communities developed in Ireland and spread across sea connections to western Britain. Late prehistoric royal landscapes such as Tara and Emain Macha differ from the farm enclosures commonly called ringforts, most of which belong to the early medieval period. Cattle, household production, kinship, clientship, hospitality, and regional kingship shaped social life, though surviving legal and literary sources are later than many of the sites they describe. Ogham inscriptions preserve the earliest substantial written evidence of the Irish language from late Antiquity onward. Fine metalwork attests to skilled craft and elite patronage without defining a uniform timeless Celtic culture. Connections with Dal Riata and western Britain do not make Gaels interchangeable with Picts. The kit compresses these developments for the requested Age and does not claim that Ireland was one centralized kingdom.",
+    "elementHistory": {
+      "building1": "Timber Hall is a descriptive household and hospitality building, not a standardized excavated Gaelic palace. Archaeology and later sources illuminate differing forms of elite residence.",
+      "building2": "Cattle supplied food and wealth and figured prominently in later Irish legal relationships. Cattle Enclosure represents husbandry, not a single universal institution.",
+      "quarter": "Royal Rath combines residence, craft, and husbandry as a gameplay district. Not all ringforts were royal, and most excavated examples belong to the early medieval period.",
+      "improvement": "Rath denotes an enclosed settlement, usually with an earthen bank and ditch. It models a farmstead landscape rather than a dense network of ancient cities.",
+      "military": "Gaelic Spear Retinue is a descriptive defensive force. Its Roman donor upgrades do not reproduce Gaelic equipment, formations, or a permanent national army.",
+      "scout": "Sea-Road Guide represents local route knowledge between Ireland and western Britain. It is not a claimed historical military office."
+    },
+    "civicHistory": [
+      "Pastoral resources supported households alongside crops and other foodways. Later written laws give detailed but historically situated evidence for cattle wealth.",
+      "Hospitality and reciprocal obligations connected households and elites. Their importance did not eliminate inequality or political conflict.",
+      "Metalworkers made practical and prestigious objects, including personal ornaments. Surviving elite objects are not representative of every household.",
+      "Ogham inscriptions record names in an early form of Irish. They do not prove widespread literacy or the exact date of language origins.",
+      "Sea travel linked Ireland and western Britain through movement, exchange, and political relationships. These routes were not fixed imperial borders.",
+      "Regional kingship was plural and changing. Later claims about ancient high kings require critical reading rather than literal projection into prehistory."
+    ],
+    "sources": ["https://www.museum.ie/en-IE/Collections-Research/Irish-Antiquities-Division-Collections/Collections-List-(1)/Early-Medieval"]
+  },
+  "ATHABASKANS": {
+    "ability": [["plot", "FOOD", 1, "river"], ["growth", 15]],
+    "buildings": [[["yield", "HAPPINESS", 3], ["growth", 15]], [["worker", "PRODUCTION", 2], ["yield", "FOOD", 2]]],
+    "quarter": [["connected", "GOLD", 2], ["connected", "HAPPINESS", 1]],
+    "military": [["combat", 4, "defend"], ["ignore", "TAIGA"]],
+    "scout": [["sight", 2], ["ignore", "TAIGA"], ["move", 1]],
+    "improvement": ["Seasonal Fish Camp", "HILLFORT", "FOOD", 3, ["connected", "GOLD", 1]],
+    "civics": [
+      ["Seasonal Provisioning", [], [["plot", "FOOD", 1, "river"]]],
+      ["Preserved Foodways", [1], [["growth", 15]]],
+      ["Snowshoe Travel", [1], [["worker", "SCIENCE", 1]]],
+      ["Skilled Household Crafts", [2], [["worker", "PRODUCTION", 2]]],
+      ["River Relationships", [3], [["connected", "GOLD", 2]]],
+      ["Gathering Networks", [4, 5], [["settlements", 1], ["connected", "HAPPINESS", 2]]]
+    ],
+    "traditions": [
+      ["Stored Provisions", 2, [["yield", "FOOD", 2], ["growth", 10]]],
+      ["Travel Knowledge", 3, [["worker", "SCIENCE", 2]]],
+      ["Skilled Materials", 4, [["worker", "PRODUCTION", 2]]],
+      ["Reciprocal Exchange", 5, [["connected", "GOLD", 2]]]
+    ],
+    "history": "Athabaskan identifies related languages and many distinct peoples, not a single political or cultural nation. This civilization focuses on northern Dene homelands around the great lakes and river systems of the western subarctic. Communities adapted fishing, hunting, food preservation, clothing, shelter, and travel to local environments. Canoes, snowshoes, and sleds supported different seasons, while households and wider gatherings maintained changing relationships. Dwelling forms and the balance between mobility and longer residence varied by place. Navajo and Apache languages are related, but a precise migration chronology or direct descent from one named northern state is not asserted here. Modern community histories cannot be projected unchanged through all of Antiquity. Geographic labels avoid inventing an ancient urban network, and the people represented remain diverse living communities.",
+    "elementHistory": {
+      "building1": "Seasonal Lodge represents varied dwellings adapted to travel and local materials. It does not claim that all northern Dene peoples used one architectural type.",
+      "building2": "Fish-Drying Shelter evokes the practical preservation of seasonal harvests. Fishing and storage practices varied between watersheds and communities.",
+      "quarter": "Lakeside Gathering models visiting, provision, and exchange between households. Its urban-quarter form is a gameplay abstraction, not a reconstructed capital.",
+      "improvement": "Seasonal Fish Camp represents the repeated use of productive fishing places. Permanent map placement should not imply year-round residence everywhere.",
+      "military": "Northern Bow Defender is a descriptive gameplay role. Generic native archers do not reproduce the equipment or clothing of particular Dene nations.",
+      "scout": "Snowshoe Wayfinder evokes learned winter travel and landscape knowledge. It is not an invented Indigenous title or a standardized professional office."
+    },
+    "civicHistory": [
+      "Seasonal resource use required detailed local knowledge. No one subsistence pattern describes the entire Athabaskan language family.",
+      "Drying and other preservation practices helped households bridge seasonal availability. The importance of fish and large game varied regionally.",
+      "Snowshoes supported travel over deep snow. Designs and techniques were adapted to different terrain and snow conditions.",
+      "Working hides, wood, bark, bone, and other materials required skilled labor. Domestic production supported both mobility and residence.",
+      "Waterways linked households and gathering places. Trade and visiting did not require a centralized territorial state.",
+      "Gatherings renewed relationships and shared knowledge. Later colonial displacement must not be mistaken for the end of northern Indigenous histories."
+    ],
+    "sources": ["https://thecanadianencyclopedia.ca/en/article/dene"]
+  },
   "IBERIA": {
     "ability": [["plot", "GOLD", 1, "farm"], ["trade", 1]],
     "buildings": [
@@ -213,5 +293,102 @@
       "Pictish kingship developed over centuries alongside religious and political change. Later unification narratives do not supply a simple map of earlier kingdoms."
     ],
     "sources": ["https://www.abdn.ac.uk/stories/shedding-new-light-on-the-picts/index.html", "https://www.abdn.ac.uk/news/25331/"]
+  },
+  "NAHUATL": {
+    "ability": [["plot", "FOOD", 1, "farm"], ["worker", "CULTURE", 1]],
+    "buildings": [[["worker", "CULTURE", 2], ["yield", "SCIENCE", 1]], [["growth", 15], ["resource", 1]]],
+    "quarter": [["connected", "CULTURE", 2], ["yield", "HAPPINESS", 2]],
+    "military": [["combat", 4, "defend"], ["sight", 1]],
+    "scout": [["sight", 2], ["move", 1]],
+    "improvement": ["Canal Garden", "FARM", "FOOD", 3, ["yield", "CULTURE", 1]],
+    "civics": [
+      ["Highland Fields", [], [["plot", "FOOD", 1, "farm"]]],
+      ["Stored Harvests", [1], [["growth", 10]]],
+      ["Painted Memory", [1], [["worker", "CULTURE", 1]]],
+      ["Market Obligations", [2], [["trade", 1], ["connected", "GOLD", 1]]],
+      ["Town Histories", [3], [["worker", "SCIENCE", 1], ["yield", "CULTURE", 2]]],
+      ["Altepetl Relationships", [4, 5], [["settlements", 1], ["connected", "HAPPINESS", 1]]]
+    ],
+    "traditions": [
+      ["Maize Stewardship", 2, [["plot", "FOOD", 1, "farm"]]],
+      ["Painted Annals", 3, [["worker", "CULTURE", 2]]],
+      ["Market Obligations", 4, [["connected", "GOLD", 2]]],
+      ["Community Learning", 5, [["worker", "SCIENCE", 2]]]
+    ],
+    "history": "Nahua communities speak varieties of Nahuatl and have diverse histories across central Mexico and neighboring regions. They should not be reduced to the Mexica rulers of Tenochtitlan or treated as a single timeless nation. In the later pre-Hispanic highlands, towns combined cultivated lands, markets, political households, and religious institutions. Painted manuscripts and other records preserved accounts of lineage, tribute, places, and remembered events, although many surviving examples belong to the colonial period. The histories associated with Tollan and the Toltecs mix archaeological questions with later political traditions; the language of Teotihuacan is not established by this kit. Settlement labels span centuries rather than form a contemporary league. Antiquity placement is a requested gameplay convention, while the separate Exploration Aztec civilization focuses on a later political setting.",
+    "elementHistory": {
+      "building1": "Painted manuscripts preserved historical, ritual, and administrative knowledge in varied settings. Painted Book House is a descriptive gameplay building, not a universally attested Nahua institution with one architectural plan.",
+      "building2": "Securing maize and other produce supported households and political obligations. Terrace Storehouse groups different storage arrangements without asserting uniform centralized ownership.",
+      "quarter": "An altepetl was a historically situated political community, not simply a European city-state under another name. This precinct models concentrated institutions without reproducing every community's organization.",
+      "improvement": "Raised cultivation and managed water sustained intensive agriculture in suitable central Mexican settings. Canal Garden is illustrative; its native field model is an engine approximation rather than a reconstruction of a chinampa.",
+      "military": "Dart throwers, bows, and shields belong to changing Mesoamerican military traditions. The two ranged gameplay tiers approximate these roles and do not claim a standardized Nahua national regiment.",
+      "scout": "Travelers and messengers connected settlements across highland routes. Highland Pathfinder is an invented descriptive role, not an asserted indigenous office."
+    },
+    "civicHistory": ["Cultivation depended on local soils, labor, and water.", "Stored food supported households and exchanges through seasonal uncertainty.", "Painted records carried knowledge through visual conventions rather than alphabetic text alone.", "Markets connected communities without eliminating rival jurisdictions.", "Historical accounts could support political claims as well as preserve memory.", "Towns maintained changing relationships of exchange, alliance, and conflict."],
+    "sources": ["https://mna.inah.gob.mx/"]
+  },
+  "ALGONQUIN": {
+    "ability": [["plot", "GOLD", 1, "river"], ["connected", "FOOD", 1]],
+    "buildings": [[["connected", "HAPPINESS", 1], ["yield", "CULTURE", 2]], [["worker", "PRODUCTION", 2], ["resource", 1]]],
+    "quarter": [["connected", "GOLD", 2], ["plot", "FOOD", 1, "river"]],
+    "military": [["combat", 5, "defend"], ["ignore", "FOREST"]],
+    "scout": [["sight", 2], ["ignore", "FOREST"], ["move", 1]],
+    "improvement": ["River Fishing Weir", "FISHING_BOAT", "FOOD", 3, ["yield", "GOLD", 1]],
+    "civics": [
+      ["River Households", [], [["plot", "FOOD", 1, "river"]]],
+      ["Birchbark Craft", [1], [["worker", "PRODUCTION", 1]]],
+      ["Gathering Councils", [1], [["connected", "HAPPINESS", 1]]],
+      ["Canoe Routes", [2], [["trade", 1], ["connected", "GOLD", 1]]],
+      ["Shared River Knowledge", [3], [["worker", "SCIENCE", 1]]],
+      ["Reciprocal Networks", [4, 5], [["settlements", 1], ["connected", "CULTURE", 1]]]
+    ],
+    "traditions": [
+      ["Skilled Canoe Makers", 2, [["worker", "PRODUCTION", 2]]],
+      ["Council Relationships", 3, [["connected", "HAPPINESS", 2]]],
+      ["Reciprocal Exchange", 4, [["connected", "GOLD", 2]]],
+      ["Shared River Knowledge", 5, [["worker", "SCIENCE", 2]]]
+    ],
+    "history": "Algonquin communities are associated especially with the Ottawa River watershed and adjoining lands. Algonquin is not interchangeable with Algonquian, the much broader language-family designation that includes many distinct peoples. Waterways connected households, fishing places, seasonal resources, and exchange networks long before colonial borders divided these relationships. Birchbark canoes and knowledge of portages made movement possible across a landscape that outsiders sometimes wrongly described as empty. Political authority and collective decisions operated through relationships rather than a single permanent imperial capital. Contact, the fur trade, missionization, displacement, and imposed boundaries transformed circumstances without ending Algonquin identity or political life. The settlement list uses modern community names as recognizable labels, not as evidence for an ancient urban federation. Antiquity placement therefore represents historical continuity through an explicitly compressed game chronology.",
+    "elementHistory": {
+      "building1": "A council dwelling represents a place for meeting and renewing relationships. Its English title is descriptive and does not assign one universal form of government to all Algonquin communities.",
+      "building2": "Birchbark canoe construction drew on detailed knowledge of bark, wood, roots, and waterways. The workshop groups household and communal craft into a gameplay building.",
+      "quarter": "Seasonal gatherings connected households and visitors. River Gathering Place is not a claim that every community maintained a monumental permanent administrative center.",
+      "improvement": "Fishing weirs and other techniques helped communities obtain water resources where local conditions allowed. This coastal or navigable-water improvement uses an approximate native fishing-boat model, not the depicted woven structure.",
+      "military": "Bows supported hunting and defense in woodland settings. Native archer models and the earlier ranged chassis approximate this role without reconstructing a national uniform.",
+      "scout": "Canoe routes required knowledge of currents, landing places, and portages. The scout represents that practical expertise rather than a documented formal corps."
+    },
+    "civicHistory": ["Households drew on seasonally changing resources.", "Canoe construction depended on locally informed material knowledge.", "Councils renewed social and political relationships.", "River routes linked communities without making them one centralized state.", "Knowledge of waterways passed through practice and teaching.", "Exchange involved reciprocal obligations as well as goods."]
+  },
+  "INNU": {
+    "ability": [["plot", "FOOD", 1, "vegetated"], ["connected", "CULTURE", 1]],
+    "buildings": [[["growth", 15], ["yield", "HAPPINESS", 2]], [["worker", "PRODUCTION", 2], ["resource", 1]]],
+    "quarter": [["connected", "FOOD", 2], ["worker", "CULTURE", 1]],
+    "military": [["combat", 4, "defend"], ["heal", 5]],
+    "scout": [["sight", 2], ["ignore", "FOREST"], ["move", 1]],
+    "improvement": ["Drying Racks", "CAMP", "FOOD", 3, ["yield", "PRODUCTION", 1]],
+    "civics": [
+      ["Seasonal Routes", [], [["plot", "FOOD", 1, "vegetated"]]],
+      ["Provisioning Knowledge", [1], [["growth", 10]]],
+      ["Hideworking Skill", [1], [["worker", "PRODUCTION", 1]]],
+      ["Gathered Households", [2], [["connected", "HAPPINESS", 1]]],
+      ["Land and Memory", [3], [["worker", "CULTURE", 1], ["worker", "SCIENCE", 1]]],
+      ["Nitassinan Relationships", [4, 5], [["settlements", 1], ["connected", "FOOD", 1]]]
+    ],
+    "traditions": [
+      ["Caribou Provisioning", 2, [["yield", "FOOD", 3]]],
+      ["Hideworking Skill", 3, [["worker", "PRODUCTION", 2]]],
+      ["Gathering Obligations", 4, [["connected", "HAPPINESS", 2]]],
+      ["Land and Memory", 5, [["worker", "CULTURE", 2]]]
+    ],
+    "history": "The Innu are an Algonquian-speaking people whose homeland, Nitassinan, includes extensive areas of what are now Quebec and Labrador. They are distinct from Inuit communities, despite the similarity of the English names. Seasonal movement connected families with caribou, fish, forests, and waters through learned routes and sustained relationships. Canoes, snowshoes, clothing, shelter, and preserved provisions required skilled work and practical knowledge rather than an absence of technology. Colonial trade, missions, settlement policies, and resource development altered these circumstances and imposed new constraints. Innu communities continue to maintain cultural knowledge and political claims rather than belong solely to a distant past. The kit's settlements use recognizable modern community labels without claiming an Antiquity network of cities or a centralized Innu kingdom. Its chronology and permanent construction mechanics are deliberate gameplay abstractions.",
+    "elementHistory": {
+      "building1": "Seasonal shelters responded to materials, weather, and travel. Seasonal Lodge is a gameplay concentration of household provisioning rather than a standardized ancient public building.",
+      "building2": "Preparing hides required knowledge and labor across several stages. Hideworking Shelter represents skilled household work without assigning one fixed workshop plan to every community.",
+      "quarter": "Gatherings brought households together while routes and resources changed with the season. The quarter does not assert permanent urban concentration across Nitassinan.",
+      "improvement": "Drying and other preservation methods helped turn seasonal fish and meat into provisions for later use. The original icon is illustrative; its native improvement model remains approximate.",
+      "military": "Hunting and defense drew on knowledge of animals and terrain. Generic ranged unit chassis approximate a boreal bow defender without claiming a historically uniform Innu army.",
+      "scout": "Snowshoes and route knowledge supported travel in suitable winter conditions; canoes served other seasons. The wayfinder represents expertise, not an attested professional rank."
+    },
+    "civicHistory": ["Seasonal routes linked families to changing resources.", "Provisioning required preparation as well as access to animals and fish.", "Clothing and equipment depended on skilled hideworking.", "Gatherings renewed relationships and shared work.", "Place and memory informed travel and responsibility.", "Nitassinan cannot be reduced to empty land between colonial settlements."]
   }
 }

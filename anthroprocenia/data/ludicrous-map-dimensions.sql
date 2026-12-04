@@ -9,7 +9,7 @@ INSERT OR REPLACE INTO Maps (MapSizeType, AllOnLargestLandmass, Continents, Defa
     Description, GridHeight, GridWidth, LakeGenerationFrequency, LakeSizeCutoff, Name,
     NumNaturalWonders, OceanWidth, PlayersLandmass1, PlayersLandmass2, StartSectorCols, StartSectorRows)
 SELECT 'MAPSIZE_ANTHRO_COLOSSAL', AllOnLargestLandmass, Continents, DefaultPlayers,
-    'LOC_ANTHRO_COLOSSAL_MAP_SIZE_HELP', 129, 128, LakeGenerationFrequency, LakeSizeCutoff,
+    'LOC_ANTHRO_COLOSSAL_MAP_SIZE_HELP', 128, 128, LakeGenerationFrequency, LakeSizeCutoff,
     'LOC_ANTHRO_COLOSSAL_MAP_SIZE', NumNaturalWonders, OceanWidth, PlayersLandmass1,
     PlayersLandmass2, StartSectorCols, StartSectorRows
 FROM Maps WHERE MapSizeType = 'MAPSIZE_LUDICROUS';

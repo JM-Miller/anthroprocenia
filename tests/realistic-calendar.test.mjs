@@ -11,6 +11,9 @@ const root = new URL('../anthroprocenia/', import.meta.url);
 const sql = await readFile(new URL('data/realistic-calendar.sql', root), 'utf8');
 const speedSql = await readFile(new URL('data/realistic-speeds.sql', root), 'utf8');
 const recorder = await readFile(new URL('ui/history/anthroprocenia-recorder.js', root), 'utf8');
+const offeredFactors = [1, 2, 3, 4, 6, 12, 24, 48, 60];
+const legacyFactors = [5, 10, 20];
+const supportedFactors = [...offeredFactors, ...legacyFactors];
 test('realistic calendar action groups load for every age', async () => {
   const manifest = await readFile(new URL('anthroprocenia.modinfo', root), 'utf8');
   const active = manifest.replace(/<!--[\s\S]*?-->/g, '');
@@ -119,9 +122,11 @@ for (const [age, file, turns, months] of [
     db.exec(await readFile(new URL(`data/calendar-${file}.sql`, root), 'utf8'));
     db.exec(sql);
     const timer = db.prepare("SELECT * FROM AgeProgressions WHERE AgeProgressionType='end'").get();
-    assert.deepEqual([timer.MaxPoints_Abbreviated, timer.MaxPoints_Standard, timer.MaxPoints_Long], [turns, turns, turns]);
+    assert.deepEqual([timer.MaxPoints_Abbreviated, timer.MaxPoints_Standard, timer.MaxPoints_Long], Array(3).fill(Math.ceil(turns / 3)));
     assert.deepEqual([...Object.values(db.prepare("SELECT MonthIncrement,TurnsPerIncrement FROM GameSpeed_Turns WHERE Age=?").get(age))], [months, turns]);
-    assert.equal(db.prepare("SELECT SUM(Points) n FROM AgeProgressionTurns WHERE AgeProgressionType='end'").get().n, 1);
+    const points = db.prepare("SELECT SUM(Points) n FROM AgeProgressionTurns WHERE AgeProgressionType='end'").get().n;
+    assert.equal(points, 1);
+    assert.ok(timer.MaxPoints_Standard * 3 - turns < 3, 'native 300% cap reaches the endpoint within two turns of integer rounding');
     assert.equal(db.prepare("SELECT Points FROM AgeProgressionEvents WHERE AgeProgressionEventType='milestone'").get().Points, 0);
     assert.equal(db.prepare("SELECT Points FROM AgeProgressionEventMapSizeOverrides WHERE AgeProgressionEventType='milestone'").get().Points, 0);
     assert.equal(db.prepare("SELECT Points FROM AgeProgressionEvents WHERE AgeProgressionEventType='other'").get().Points, 2);
@@ -134,6 +139,17 @@ for (const [age, file, turns, months] of [
     assert.equal(param('GOLDEN_AGE_DURATION_IN_TURNS'), Math.round(6 * turns / 140));
     assert.ok(Math.abs(param('GOLDEN_AGE_HAPPINESS_CURVE_C') - 80 * turns / 140) < 1e-8);
     assert.ok(Math.abs(param('GOLDEN_AGE_HAPPINESS_CURVE_B') - turns) < 1e-8);
+  } finally { db.close(); }
+});
+test('4200 Antiquity turns at Realistic 1x report about 95%, not the previous 32%', async () => {
+  const db = database();
+  try {
+    db.exec("INSERT INTO AgeProgressions VALUES ('end','AGE_ANTIQUITY',1,120,140,160); INSERT INTO AgeProgressionTurns VALUES ('AGE_PROGRESSION_PER_TURN_BASE','end',1,0);");
+    db.exec(await readFile(new URL('data/calendar-antiquity.sql', root), 'utf8'));
+    db.exec(sql);
+    const points = db.prepare('SELECT Points FROM AgeProgressionTurns').get().Points;
+    const cap = db.prepare('SELECT MaxPoints_Standard FROM AgeProgressions').get().MaxPoints_Standard * 3;
+    assert.equal(Math.round(4200 * points / cap * 100), 95);
   } finally { db.close(); }
 });
 test('Agriculture and Chiefdom cost one tenth of the previous scaled cost without changing successor tiers', async () => {
@@ -153,36 +169,44 @@ test('Agriculture and Chiefdom cost one tenth of the previous scaled cost withou
     assert.equal(cost('mysticism'), 1310);
   } finally { db.close(); }
 });
-test('shell setup offers Realistic, x2 through x6, x10 and x20 for single-player and multiplayer', async () => {
+test('shell setup offers only the replacement speeds in every domain and defaults SP/MP to x1', async () => {
   const db = new DatabaseSync(':memory:');
   try {
     db.exec(`CREATE TABLE GameSpeeds(Domain TEXT,GameSpeedType TEXT,Name TEXT,Description TEXT,SortIndex INTEGER DEFAULT 30);
       CREATE TABLE Parameters(Key1 TEXT,ParameterID TEXT,DefaultValue TEXT);
-      INSERT INTO GameSpeeds(Domain,GameSpeedType,Name,Description) VALUES ('StandardGameSpeeds','GAMESPEED_STANDARD','Standard',''),('StandardGameSpeeds','GAMESPEED_ONLINE','Online','');
+      INSERT INTO GameSpeeds(Domain,GameSpeedType,Name,Description) VALUES
+      ('StandardGameSpeeds','GAMESPEED_STANDARD','Standard',''),('StandardGameSpeeds','GAMESPEED_ONLINE','Online',''),
+      ('AlternateGameSpeeds','GAMESPEED_STANDARD','Standard',''),('AlternateGameSpeeds','GAMESPEED_ANTHRO_REALISTIC_X5','Old','');
       INSERT INTO Parameters VALUES ('SP','GameSpeeds','GAMESPEED_STANDARD'),('MP','GameSpeeds','GAMESPEED_ONLINE');`);
     db.exec(await readFile(new URL('config/RealisticSpeed.sql', root), 'utf8'));
-    const speeds = db.prepare('SELECT GameSpeedType,Name FROM GameSpeeds').all();
-    assert.equal(speeds.length, 8);
-    assert.equal(speeds[0].Name, 'LOC_ANTHRO_REALISTIC_SPEED');
-    assert.deepEqual(speeds.slice(1).map(row => row.GameSpeedType), [2,3,4,5,6,10,20].map(n => `GAMESPEED_ANTHRO_REALISTIC_X${n}`));
+    const text = await readFile(new URL('text/en_us/AnthroproceniaText.xml', root), 'utf8');
+    for (const domain of ['StandardGameSpeeds', 'AlternateGameSpeeds']) {
+      const speeds = db.prepare('SELECT GameSpeedType,Name,Description FROM GameSpeeds WHERE Domain=? ORDER BY SortIndex').all(domain);
+      assert.equal(speeds.length, 9);
+      assert.deepEqual(speeds.map(row => row.GameSpeedType), offeredFactors.map(n => n === 1 ? 'GAMESPEED_STANDARD' : `GAMESPEED_ANTHRO_REALISTIC_X${n}`));
+      for (const [i, speed] of speeds.entries()) {
+        assert.ok(text.includes(`Tag="${speed.Name}"><Text>Realistic x${offeredFactors[i]}</Text>`));
+        assert.ok(text.includes(`Tag="${speed.Description}"`));
+      }
+    }
     assert.ok(db.prepare('SELECT DefaultValue FROM Parameters').all().every(row => row.DefaultValue === 'GAMESPEED_STANDARD'));
   } finally { db.close(); }
 });
-test('all accelerated speeds use matching native calendars, research fractions and Marathon non-research scaling in every Age', async () => {
+test('offered and legacy speeds use matching native calendars, research fractions and Marathon non-research scaling in every Age', async () => {
   for (const [file, age, turns, months] of [
     ['antiquity', 'AGE_ANTIQUITY', 4400, 12], ['exploration', 'AGE_EXPLORATION', 5400, 3], ['modern', 'AGE_MODERN', 2400, 1],
-  ]) for (const factor of [2,3,4,5,6,10,20]) {
+  ]) for (const factor of supportedFactors) {
     const db = database();
     try {
       db.prepare('INSERT INTO AgeProgressions VALUES (?,?,1,120,140,160)').run('end', age);
-      db.exec(await readFile(new URL(`data/realistic-x${factor}.sql`, root), 'utf8'));
+      if (factor !== 1) db.exec(await readFile(new URL(`data/realistic-x${factor}.sql`, root), 'utf8'));
       db.exec(await readFile(new URL(`data/calendar-${file}.sql`, root), 'utf8'));
       db.exec(sql);
-      const speed = `GAMESPEED_ANTHRO_REALISTIC_X${factor}`;
+      const speed = factor === 1 ? 'GAMESPEED_STANDARD' : `GAMESPEED_ANTHRO_REALISTIC_X${factor}`;
       const native = db.prepare('SELECT * FROM GameSpeed_Turns WHERE Age=? AND GameSpeedType=?').get(age, speed);
       assert.equal(native.MonthIncrement, months * factor);
       assert.equal(native.TurnsPerIncrement, Math.ceil(turns / factor));
-      assert.equal(db.prepare("SELECT MaxPoints_Long n FROM AgeProgressions WHERE AgeProgressionType='end'").get().n, Math.ceil(turns / factor));
+      assert.equal(db.prepare("SELECT MaxPoints_Long n FROM AgeProgressions WHERE AgeProgressionType='end'").get().n, Math.ceil(turns / (factor * 3)));
       const multiplier = db.prepare('SELECT CostMultiplier n FROM GameSpeeds WHERE GameSpeedType=?').get(speed).n;
       assert.equal(multiplier, 300);
       const cost = db.prepare("SELECT Cost n FROM ProgressionTreeNodes WHERE ProgressionTreeNodeType='tech'").get().n;
@@ -197,18 +221,43 @@ test('all accelerated speeds use matching native calendars, research fractions a
 });
 
 test('accelerated date labels and selected speed metadata agree without year zero', async () => {
-  for (const factor of [2,3,4,5,6,10,20]) {
+  const source = await readFile(new URL('ui/map/anthroprocenia-calendar.js', root), 'utf8');
+  for (const factor of supportedFactors) {
+    const ctx = vm.createContext({ GameInfo: { GlobalParameters: { lookup: () => ({ Value: String(factor) }) } } });
+    vm.runInContext(source.replace(/^export /gm, ''), ctx);
+    assert.equal(ctx.realisticSpeedMultiplier(), factor);
     for (const age of Object.keys(calendar.REALISTIC_AGES)) {
       assert.equal(calendar.realisticDate(age, 20, factor), calendar.realisticDate(age, 1 + 19 * factor, 1));
+      assert.equal(ctx.realisticAgeTurns(age), Math.ceil(calendar.REALISTIC_AGES[age].turns / factor));
+      assert.equal(ctx.realisticDate(age, 20), calendar.realisticDate(age, 20, factor));
     }
   }
-  const source = await readFile(new URL('ui/map/anthroprocenia-calendar.js', root), 'utf8');
   const ctx = vm.createContext({ GameInfo: { GlobalParameters: { lookup: () => ({ Value: '6' }) } } });
   vm.runInContext(source.replace(/^export /gm, ''), ctx);
   assert.equal(ctx.realisticSpeedMultiplier(), 6);
   assert.equal(ctx.realisticAgeTurns('AGE_ANTIQUITY'), 734);
   assert.equal(ctx.realisticDate('AGE_MODERN', 2), 'July 1750 CE');
   assert.equal(calendar.realisticDate('AGE_ANTIQUITY', 2001, 2), '1 CE');
+  assert.throws(() => calendar.realisticDate('AGE_MODERN', 1, 7), /Invalid/);
+});
+
+test('offered and legacy speed criteria select their factor files before calendar scaling', async () => {
+  const manifest = await readFile(new URL('anthroprocenia.modinfo', root), 'utf8');
+  const groups = [...manifest.matchAll(/<ActionGroup\b[^>]*>[\s\S]*?<\/ActionGroup>/g)].map(match => match[0]);
+  const definitions = groups.find(group => group.includes('id="realistic-speed-definitions"'));
+  const order = group => Number(group.match(/<LoadOrder>(\d+)<\/LoadOrder>/)[1]);
+  for (const factor of supportedFactors.filter(n => n !== 1)) {
+    const id = `realistic-x${factor}`;
+    const criterion = manifest.match(new RegExp(`<Criteria id="${id}">[\\s\\S]*?<\\/Criteria>`))?.[0];
+    assert.ok(criterion?.includes('<Group>Game</Group>'));
+    assert.ok(criterion.includes('<ConfigurationId>SpeedType</ConfigurationId>'));
+    assert.ok(criterion.includes(`<Value>GAMESPEED_ANTHRO_REALISTIC_X${factor}</Value>`));
+    const group = groups.find(group => group.includes(`id="${id}"`));
+    assert.ok(group.includes(`scope="game" criteria="${id}"`));
+    assert.ok(group.includes(`<Item>data/${id}.sql</Item>`));
+    assert.ok(order(group) > order(definitions));
+    assert.ok(order(group) < 20002);
+  }
 });
 
 test('recorder lookup indexes long histories incrementally and invalidates when histories are replaced or cleared', () => {

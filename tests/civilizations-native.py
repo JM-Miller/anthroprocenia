@@ -40,10 +40,13 @@ def action_files(scope, action, criteria):
                 "config/Civilizations.xml", "data/civilizations.sql", *[
                     f"data/civilizations-{era}.sql" for era in roots],
                 "data/civilization-icons.xml", "data/civilization-visual-remaps.xml", "text/en_us/Civilizations.xml",
-                "data/starter-content.xml", "data/land-privateers-common.xml",
+                "data/starter-content.xml", "data/ancient-unit-replacements.sql", "data/land-privateers-common.xml",
+                "data/city-development-projects.sql", "data/city-project-icons.xml", "text/en_us/CityProjects.xml",
                 *[f"data/land-privateers-{era}.xml" for era in roots],
                 "data/early-content-icons.xml", "data/early-content-remaps.xml", "text/en_us/EarlyContent.xml",
                 "data/immediate-peace.sql",
+                "config/CivilizationTransitions.sql", "data/civilization-transitions.sql",
+                "text/en_us/CivilizationTransitions.xml",
             }]
 
 
@@ -72,7 +75,10 @@ def load_xml(db, path, strict=False):
             if not values:
                 continue
             operation = "INSERT" if strict else "INSERT OR IGNORE"
-            db.execute(f'{operation} INTO "{table.tag}" ({",".join(values)}) VALUES ({",".join("?" for _ in values)})', list(values.values()))
+            try:
+                db.execute(f'{operation} INTO "{table.tag}" ({",".join(values)}) VALUES ({",".join("?" for _ in values)})', list(values.values()))
+            except sqlite3.IntegrityError as error:
+                raise AssertionError(f"{path}: {table.tag} {values}: {error}") from error
 
 
 game = sqlite3.connect(":memory:")
@@ -101,7 +107,10 @@ original_recommendations = set(map(tuple, shell.execute("SELECT * FROM LeaderCiv
 shell.commit()
 shell.execute("PRAGMA foreign_keys=ON")
 for path in action_files("shell", "UpdateDatabase", {"always"}):
-    load_xml(shell, path, strict=True)
+    if path.suffix == ".sql":
+        shell.executescript(path.read_text(encoding="utf-8"))
+    else:
+        load_xml(shell, path, strict=True)
 localized = {}
 art, remaps = [], []
 for scope in ["shell", "game"]:
@@ -208,8 +217,10 @@ for key, donor_key in starter_units.items():
     if active_age != "antiquity":
         check(unit is None, target + ": only added to Antiquity")
         continue
-    check(unit is not None and unit["CanTrain"] and unit["CanPurchase"] and not unit["MustPurchase"],
-          target + ": buildable starter")
+    check(unit is not None and not unit["CanTrain"] and not unit["CanPurchase"],
+          target + ": retired starter cannot be trained or purchased")
+    check(one(game, "SELECT UpgradeUnit FROM UnitUpgrades WHERE Unit=?", target)[0] == donor,
+          target + ": saved units can upgrade to the native ancient counterpart")
     check(unit["TraitType"] is None and unit["StrategicResource"] is None and not unit["PrereqPopulation"],
           target + ": no civilization, resource or population unlock")
     check(not game.execute("SELECT 1 FROM ProgressionTreeNodeUnlocks WHERE TargetType=?", (target,)).fetchone()
@@ -224,6 +235,30 @@ for key, donor_key in starter_units.items():
     cost = one(game, "SELECT Cost FROM Unit_Costs WHERE UnitType=? AND YieldType='YIELD_PRODUCTION'", target)[0]
     check(0 < cost < one(game, "SELECT Cost FROM Unit_Costs WHERE UnitType=? AND YieldType='YIELD_PRODUCTION'", donor)[0],
           target + ": cheaper than native counterpart")
+development_projects = game.execute(
+    "SELECT * FROM Projects WHERE ProjectType GLOB 'PROJECT_ANTHRO_DEVELOP_*'").fetchall()
+check(len(development_projects) == 6, "six city development projects load in every age")
+for project in development_projects:
+    target = project["ProjectType"]
+    check(project["CityOnly"] and not project["TownOnly"] and not project["RequiresUnlock"],
+          target + ": available in cities without an extra unlock")
+    check(project["Cost"] == 180 and project["CostProgressionModel"] == "COST_PROGRESSION_PREVIOUS_COPIES"
+          and project["CostProgressionParam1"] == 120,
+          target + ": repeatable with increasing cost")
+    completion = one(game, """SELECT m.* FROM ProjectCompletionModifiers p JOIN Modifiers m
+        ON m.ModifierId=p.ModifierId WHERE p.ProjectType=?""", target)
+    effect = one(game, "SELECT * FROM DynamicModifiers WHERE ModifierType=?", completion["ModifierType"])
+    args = dict(game.execute("SELECT Name,Value FROM ModifierArguments WHERE ModifierId=?", (completion["ModifierId"],)))
+    check(completion["Permanent"] and effect["CollectionType"] == "COLLECTION_OWNER"
+          and effect["EffectType"] == "EFFECT_CITY_ADJUST_YIELD"
+          and args == {"Amount": "1", "YieldType": target.replace("PROJECT_ANTHRO_DEVELOP_", "YIELD_")},
+          target + ": permanent completion yield is local to the constructing city")
+    check(not game.execute("SELECT 1 FROM ProjectModifiers WHERE ProjectType=?", (target,)).fetchone(),
+          target + ": no temporary or empire-wide construction bonus")
+    check(project["Name"] in localized["game"] and project["Description"] in localized["game"]
+          and any(row["ID"] == target for row in art),
+          target + ": text and project art registered")
+
 land_privateers = {
     "antiquity": ("RAIDER", "NODE_TECH_AQ_BRONZE_WORKING"),
     "exploration": ("HIGHWAYMEN", "NODE_TECH_EX_HERALDRY"),
@@ -470,6 +505,21 @@ for key, value in translations.items():
 check(len({image.name.casefold() for image in images}) == len(images),
       "original image basenames are unique across scene, emblem and item folders")
 element_silhouettes = set()
+reused_elements = {}
+for civ in content:
+    reuse = civ.get("artReuse")
+    if not reuse:
+        continue
+    folder = mod / "art" / "civilizations"
+    key = civ["key"].lower()
+    reused_elements[folder / f"{key}.png"] = folder / (reuse["emblem"] + ".png")
+    scene = folder / "scenes" / f"scene_anthro_{key}.png"
+    check(scene.read_bytes() == (folder / "scenes" / ("scene_anthro_" + reuse["scene"] + ".png")).read_bytes(),
+          key + ": declared painted scene reuse preserved exactly")
+    for target, source in reuse["elements"].items():
+        kind, _, tier = target.partition("_")
+        filename = f"{kind}_anthro_{key}" + ("_" + tier if tier else "") + ".png"
+        reused_elements[folder / "icons" / filename] = folder / "icons" / (source + ".png")
 for file in [*(mod / "art/civilizations").glob("*.png"),
              *(mod / "art/civilizations/icons").glob("*.png")]:
     image = Image.open(file).convert("RGBA")
@@ -479,8 +529,12 @@ for file in [*(mod / "art/civilizations").glob("*.png"),
     check(image.getpixel((0, 0))[3] == 0 and sum(pixel[3] > 128 for pixel in pixels) > 40,
           file.name + ": transparent background and visible artwork")
     silhouette = hashlib.sha256(image.getchannel("A").tobytes()).digest()
-    check(silhouette not in element_silhouettes, file.name + ": individually drawn silhouette")
-    element_silhouettes.add(silhouette)
+    if file in reused_elements:
+        check(file.read_bytes() == reused_elements[file].read_bytes(),
+              file.name + ": declared engraved artwork reuse preserved exactly")
+    else:
+        check(silhouette not in element_silhouettes, file.name + ": individually drawn silhouette")
+        element_silhouettes.add(silhouette)
 for icon in art:
     path = icon["Path"]
     if path.startswith("fs://game/anthroprocenia/"):

@@ -44,6 +44,258 @@ function world() {
   return { ctx, state, nativeCalls, canceled, timers, warnings, renders: () => renders, advance: () => { now += 20; } };
 }
 
+  test('dotted hover outline uses the exact six screen-projected tile corners at every zoom and aspect', () => {
+    const node = () => ({ attrs: {}, style: {}, classList: { add() {} },
+      setAttribute(name, value) { this.attrs[name] = value; }, appendChild() {} });
+    const ctx = vm.createContext({
+      basePos: [{ x: 25, y: 30 }], hexW: 40, hexH: 48,
+      mapX: 310, mapY: 240, mapPanX: 0, mapPanY: 0, mapPxW: 150, mapPxH: 120,
+      viewZoom: 1, viewAspectY: 1, hoverSvg: null, hoverUnder: null, hoverDots: null,
+      window: { innerWidth: 1920, innerHeight: 1080 },
+      document: { createElementNS: node, body: { appendChild() {} } },
+      hideHoverOutline: () => assert.fail('valid outline must remain visible'),
+    });
+    vm.runInContext(['hexVert', 'mapToScreen', 'sizeScreenSvg', 'updateHoverOutline'].map(slice).join('\n'), ctx);
+    for (const [viewZoom, viewAspectY, mapPanX, mapPanY] of [[0.2, 0.6, -80, 60], [1, 1, 0, 0], [8, 1.5, 120, -40]]) {
+      Object.assign(ctx, { viewZoom, viewAspectY, mapPanX, mapPanY });
+      ctx.updateHoverOutline(0);
+      const actual = ctx.hoverDots.attrs.points.split(' ').map(value => value.split(',').map(Number));
+      for (let k = 0; k < 6; k++) {
+        const [x, y] = ctx.hexVert(0, k), expected = ctx.mapToScreen(x, y);
+        assert.deepEqual(actual[k], [expected.x, expected.y]);
+      }
+      assert.equal(ctx.hoverSvg.attrs.viewBox, '0 0 1920 1080');
+      assert.equal(ctx.hoverSvg.style.transform, 'none');
+      assert.equal(ctx.hoverDots.attrs['stroke-width'], '2');
+    }
+  });
+
+  test('map tile clicks are consumed and translated once through native world selection, never hidden screen picking', () => {
+    let now = 1000, hit = null, index = 37;
+    const calls = [], body = {};
+    const ctx = vm.createContext({
+      lastMapPlotDispatch: { index: -1, time: -Infinity }, mapDrag: null, lastMapDragEnd: 0,
+      cmdInputActive: () => false, townscapeActive: () => false, personClickActive: () => false,
+      Date: { now: () => now }, frames: [], pos: 0,
+      InputActionStatuses: { START: 1, FINISH: 2 }, Cursor: { position: { x: 120, y: 80 } },
+      document: { body, documentElement: {}, elementFromPoint: () => hit || body },
+      pointInRect: () => true, measureArea: () => ({}), overControlPanels: () => false,
+      hexAt: () => index, GameplayMap: { getLocationFromIndex: () => ({ x: 7, y: 3 }) }, PlotCursor: {},
+      InterfaceMode: { getCurrent: () => 'INTERFACEMODE_DEFAULT' },
+      ViewManager: { isPlotSelectionAllowed: true, isWorldInputAllowed: true },
+      FocusManager: { get: () => ({ isWorldFocused: () => true }) },
+      WorldInput: { selectPlot: loc => calls.push(['select', loc.x, loc.y]),
+        actionMouseRightButton: event => calls.push(['right', event.detail.status]) },
+      err: error => calls.push(['error', error]),
+    });
+    vm.runInContext(['expansionWorldTarget', 'setExpansionCursor', 'dispatchMapPlotInput'].map(slice).join('\n'), ctx);
+    const event = (name = 'mousebutton-left', status = 2) => ({
+      detail: { name, status }, preventDefault() { this.prevented = true; },
+      stopImmediatePropagation() { this.stopped = true; },
+    });
+    const start = event('mousebutton-left', 1);
+    assert.equal(ctx.dispatchMapPlotInput(start), true);
+    assert.ok(start.prevented && start.stopped);
+    assert.deepEqual(calls, []);
+    const finish = event();
+    ctx.dispatchMapPlotInput(finish);
+    assert.deepEqual(calls, [['select', 7, 3]]);
+    assert.ok(finish.prevented && finish.stopped);
+    const dom = { button: 0, clientX: 120, clientY: 80, preventDefault() {}, stopImmediatePropagation() {} };
+    ctx.dispatchMapPlotInput(dom);
+    assert.equal(calls.length, 1, 'paired DOM release cannot duplicate native engine click');
+    now += 20; ctx.dispatchMapPlotInput(event());
+    assert.equal(calls.length, 2, 'a second click is not suppressed with its paired DOM event');
+    hit = {}; assert.equal(ctx.dispatchMapPlotInput(event()), false);
+    hit = null; ctx.ViewManager.isPlotSelectionAllowed = false; now += 300;
+    ctx.dispatchMapPlotInput(event());
+    assert.equal(calls.length, 2, 'native modal selection guard is respected');
+    ctx.mapDrag = { moved: true };
+    ctx.dispatchMapPlotInput(event());
+    assert.equal(calls.length, 2, 'drag release cannot select a hidden tile');
+    ctx.mapDrag = null;
+    ctx.dispatchMapPlotInput(event('mousebutton-right'));
+    assert.deepEqual(calls.at(-1), ['right', 2]);
+  });
+test('tile picking and both arrow update paths agree with retained SVG projection after pan, zoom and aspect changes', () => {
+  const points = Array.from({ length: 35 }, (_, i) => {
+    const r = Math.floor(i / 7), c = i % 7;
+    return { x: c * 20 + (r & 1) * 10, y: (4 - r) * 18 };
+  });
+  let placed;
+  const context = vm.createContext({
+    mapVisible: true, basePos: points, idxByCR: points.map((_, i) => i), layoutW: 7, layoutCols: 7,
+    maxRow: 4, hexW: 20, hexH: 24, rowStep: 18, colShift: 0,
+    mapPxW: 150, mapPxH: 96, mapX: 310, mapY: 240, mapPanX: 0, mapPanY: 0,
+    viewZoom: 1, viewAspectY: 1,
+    bgLayer: { el: { getBoundingClientRect() { assert.fail('SVG viewport bounds are not world bounds'); } } },
+    measureArea: () => ({ x: 0, y: 0, w: 1920, h: 1080 }),
+    arrowControlRects: () => [], indicatorPointAvailable: () => true,
+    placeArrowAbove: (_arrow, x, y, height) => { placed = { x, y, height }; },
+    hideTileArrow: () => assert.fail('visible tile arrow must not disappear'),
+    err: error => assert.fail(error),
+  });
+  vm.runInContext(['mapToScreen', 'screenToMap', 'hexAt', 'updateTileArrow', 'followArrowAbove'].map(slice).join('\n'), context);
+  for (const [zoom, aspect, panX, panY] of [[1, 1, 0, 0], [2.25, 0.65, 123, -70], [0.2, 1.8, -90, 110]]) {
+    Object.assign(context, { viewZoom: zoom, viewAspectY: aspect, mapPanX: panX, mapPanY: panY });
+    for (const [index, p] of points.entries()) {
+      const x = 310 + panX + 75 + (p.x + 10 - 75) * zoom;
+      const y = 240 + panY + 48 + (p.y + 12 - 48) * zoom * aspect;
+      assert.equal(context.hexAt(x, y), index, `zoom ${zoom}, tile ${index}`);
+      const arrow = {};
+      context.updateTileArrow(arrow, index);
+      assert.ok(Math.abs(placed.x - x) < 1e-8 && Math.abs(placed.y - y) < 1e-8);
+      assert.ok(Math.abs(placed.height - 12 * zoom * aspect) < 1e-8);
+      context.followArrowAbove(arrow);
+      assert.ok(Math.abs(placed.x - x) < 1e-8 && Math.abs(placed.y - y) < 1e-8, 'no jump on the slower full update');
+    }
+    const outside = context.mapToScreen(-30, -30);
+    assert.equal(context.hexAt(outside.x, outside.y), -1);
+  }
+});
+
+function inputWorld() {
+  let hovered, draws = 0, selections = 0, boxes = 0;
+  const body = {};
+  const context = vm.createContext({
+    document: { body, documentElement: {}, elementFromPoint: () => hovered || body },
+    pointInRect: (x, y, a) => x >= a.x && x <= a.x + a.w && y >= a.y && y <= a.y + a.h,
+    measureArea: () => ({ x: 0, y: 0, w: 500, h: 500 }), overControlPanels: () => false,
+    camInput: { keys: new Set(['ArrowLeft']), mx: 100, my: 100, mouseIn: true, wheel: 1,
+      stick: { x: 1, y: -1 }, trigger: 1, pinchDelta: 0.2, running: true },
+    touchState: { mode: 2 }, mapVisible: true, mapDrag: null, mapPanX: 0, mapPanY: 0,
+    LeaderModelManager: { isLeaderShowing: false }, settlementExpansionActive: () => false,
+    lastMapDragEnd: 0, cmdHideBox() {}, stopHeldView() {}, requestViewApply: () => draws++,
+    cmdInputActive: () => false, cmdSelectBox: () => boxes++, cmdConsumeInput() {},
+    mapPlotSelectionActive: () => false, selectMapCity: () => selections++,
+    readGamepadCamera: () => assert.fail('blocked UI must not poll or apply camera input'),
+    kickCamLoop() {}, err: error => assert.fail(error),
+  });
+  vm.runInContext(['expansionWorldTarget', 'mapCameraPointerBlocked', 'cancelMapDrag', 'cancelMapCameraInput',
+    'onCamMouseMove', 'onCamMouseLeave', 'onMapDragMove', 'onMapDragEnd', 'onCamWheel', 'camLoopStep',
+    'touchBlocked', 'onTouchMove'].map(slice).join('\n'), context);
+  return { context, hover: target => { hovered = target; }, draws: () => draws, selections: () => selections, boxes: () => boxes };
+}
+
+test('hovered native UI stops queued wheel, keyboard, controller and touch camera input, but passthrough map surfaces do not block', () => {
+  const { context: ctx, hover, draws } = inputWorld();
+  assert.equal(ctx.mapCameraPointerBlocked(100, 100), false);
+  hover({ hasAttribute: name => name === 'data-pointer-passthrough' });
+  assert.equal(ctx.mapCameraPointerBlocked(100, 100), false);
+  hover({ tagName: 'FXS-BUTTON' });
+  ctx.mapDrag = { x: 10, y: 10 };
+  ctx.camLoopStep();
+  assert.equal(ctx.camInput.running, false);
+  assert.equal(ctx.camInput.keys.size, 0);
+  assert.equal(ctx.camInput.wheel, 0);
+  assert.equal(ctx.camInput.stick.x, 0);
+  assert.equal(ctx.camInput.trigger, 0);
+  assert.equal(ctx.mapDrag, null);
+  assert.equal(ctx.touchState.mode, 0);
+  ctx.onCamWheel({ clientX: 100, clientY: 100, deltaY: 30, preventDefault: () => assert.fail('UI keeps its own wheel') });
+  ctx.touchState.mode = 1;
+  ctx.onTouchMove({ touches: [{ clientX: 100, clientY: 100 }], preventDefault: () => assert.fail('UI keeps its own touch') });
+  assert.equal(ctx.touchState.mode, 0);
+  assert.equal(ctx.touchState.blocked, true);
+  assert.equal(draws(), 0);
+});
+
+test('lost releases, UI crossings and leaving the window cancel drags without moving or selecting behind controls', () => {
+  const { context: ctx, hover, draws, selections } = inputWorld();
+  const drag = middle => ({ x: 10, y: 10, startX: 10, startY: 10, middle });
+  for (const middle of [false, true]) {
+    ctx.mapDrag = drag(middle);
+    ctx.onMapDragMove({ clientX: 12, clientY: 13, buttons: middle ? 4 : 1 });
+    assert.equal(ctx.mapPanX, middle ? 4 : 2);
+    ctx.onMapDragMove({ clientX: 300, clientY: 300, buttons: 0 });
+    assert.equal(ctx.mapDrag, null);
+    ctx.onMapDragMove({ clientX: 400, clientY: 400, buttons: 0 });
+  }
+  assert.equal(draws(), 2);
+  hover({});
+  ctx.mapDrag = drag(false);
+  ctx.onCamMouseMove({ clientX: 200, clientY: 200, buttons: 1 });
+  assert.equal(ctx.mapDrag, null);
+  hover(null);
+  ctx.mapDrag = drag(false);
+  ctx.onCamMouseLeave();
+  ctx.onMapDragEnd({ button: 0, clientX: 10, clientY: 10 });
+  assert.equal(ctx.mapDrag, null);
+  assert.equal(ctx.camInput.mouseIn, false);
+  assert.equal(selections(), 0);
+});
+
+test('selection-box completion clears drag state before consuming the release, and unrelated mouse releases do not end a middle drag', () => {
+  const { context: ctx, boxes } = inputWorld();
+  ctx.mapDrag = { box: true, moved: true, startX: 10, startY: 10 };
+  ctx.onMapDragEnd({ button: 0, clientX: 30, clientY: 30 });
+  assert.equal(boxes(), 1);
+  assert.equal(ctx.mapDrag, null);
+  ctx.mapDrag = { middle: true, moved: true };
+  ctx.onMapDragEnd({ button: 0 });
+  assert.ok(ctx.mapDrag);
+  ctx.onMapDragEnd({ button: 1 });
+  assert.equal(ctx.mapDrag, null);
+});
+
+test('retained map layers restore their full viewBox before minimap scaling after a fullscreen zoom', () => {
+  const attributes = {};
+  const host = { getBoundingClientRect: () => ({ width: 256, height: 128 }), appendChild() {} };
+  const el = { parentNode: host, style: {}, setAttribute: (name, value) => { attributes[name] = value; } };
+  const context = vm.createContext({
+    miniMapHost: host, mapPxW: 1280, mapPxH: 1280, miniMapScale: 0,
+    mapVisible: false, mapX: 70, mapY: 40, miniMapVisible: false, curFrame: null,
+    LAYERS: [{ el, ctx: { retained: true } }], miniMapLayers: () => [el],
+    naturalDetailActive: () => false, naturalDecorActive: () => false,
+    syncNaturalVisibility: () => true, updateMiniMapViewport() {},
+  });
+  vm.runInContext(['syncMapSvgViewport', 'applyMiniMapView'].map(slice).join('\n'), context);
+  attributes.viewBox = '400 300 10 5';
+  context.applyMiniMapView();
+  assert.equal(attributes.viewBox, '0 0 1280 1280');
+  assert.equal(el.style.width, '1280px');
+  assert.equal(el.style.transform, 'scale(0.2)');
+  assert.equal(el.style.top, '-64px');
+});
+
+test('diplomacy skips expensive map synchronization until the leader closing transition has settled', () => {
+  let now = 1000, updates = 0, refreshes = 0;
+  const classes = new Set();
+  const context = vm.createContext({
+    document: { body: { classList: {
+      contains: key => classes.has(key),
+      toggle(key, on) { if (on) classes.add(key); else classes.delete(key); },
+    } } },
+    mapVisible: true, leaderSceneShown: false, overlayShown: false,
+    diplomacyTransition: {}, LeaderModelManager: { isLeaderShowing: true },
+    Date: { now: () => now }, mapDrag: {}, touchState: { mode: 1 }, gameCamTimer: 0,
+    camInput: { keys: new Set(), wheel: 0, stick: { x: 0, y: 0 }, trigger: 0 },
+    routeDom: { el: {} }, popState: {}, els: {},
+    syncNativePlotTooltip() {}, showDiplomacyLoading() {}, stopHeldView() {}, clearHover() {},
+    kickCamLoop() {}, closeGamepadControls() {}, syncHistoryFocus() {}, hideRegionHover() {},
+    gameOverlayActive: () => false, scheduleTownRefresh: () => refreshes++,
+    syncExpansionOverlay: () => updates++, syncRouteWidths: () => updates++,
+    syncPopulationUi: () => updates++, syncRegionsUi: () => updates++,
+    syncMapScale: () => updates++, syncUnitHighlights: () => updates++,
+    syncMapLoadingStatus: () => updates++, syncWorldTimeline: () => updates++,
+    err: error => assert.fail(error),
+  });
+  vm.runInContext(slice('syncOverlayState'), context);
+  context.syncOverlayState();
+  assert.equal(updates, 0);
+  context.LeaderModelManager.isLeaderShowing = false;
+  context.LeaderModelManager.isClosing = true;
+  context.syncOverlayState();
+  assert.equal(updates, 0);
+  context.LeaderModelManager.isClosing = false;
+  now = 1249; context.syncOverlayState();
+  assert.equal(updates, 0);
+  now = 1250; context.syncOverlayState();
+  assert.equal(updates, 8);
+  assert.equal(refreshes, 1);
+  assert.equal(context.diplomacyTransition.resumeAt, 0);
+});
+
 test('rapid camera input defers turn capture and pending detail drawing, then catches up once without moving historical playback', () => {
   const { ctx, canceled } = world();
   let now = 1000, pending, captures = 0, details = 0, available = 6;
@@ -95,8 +347,11 @@ for (const first of ['turn', 'detail', 'capture']) test(`zooming out across turn
     syncLayerDisplays() {}, drawDotLayer() {}, drawRiverLayer() {}, drawMapDetails() {},
     drawUnitLayer() {}, drawTradeRouteLayer() {}, drawRouteLayer() {}, drawGeographyLayers() {},
     drawCountryLabelLayer() {}, drawSettlementLabelLayer() {}, err: message => assert.fail(message),
+    columnShiftOverlayStale: new Set(), riverDom: {}, tradeRouteDom: {}, routeDom: {}, regionBorderDom: {},
+    regionLabelDom: {}, geographicLabelDom: {}, countryDom: {}, civIconDom: {}, settlementDom: {},
   });
-  vm.runInContext(['setTownInterturn', 'scheduleViewDetailRedraw', 'syncToLatestCapture', 'cancelPendingMapDraws', 'drawMap', 'redraw']
+  vm.runInContext(['setTownInterturn', 'scheduleViewDetailRedraw', 'syncToLatestCapture', 'cancelPendingMapDraws',
+    'commitColumnShiftOverlays', 'drawMap', 'redraw']
     .map(slice).join('\n'), ctx);
   const advance = ms => {
     now += ms;

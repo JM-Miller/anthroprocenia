@@ -209,7 +209,7 @@ export class CivIconUi {
       this.restore(element, state);
       return;
     }
-    if (!state.svg) {
+    if (!artwork.texture && !state.svg) {
       const namespace = 'http://www.w3.org/2000/svg';
       state.svg = this.document.createElementNS(namespace, 'svg');
       state.svg.setAttribute('viewBox', '0 0 64 64');
@@ -224,18 +224,34 @@ export class CivIconUi {
       this.artworkNodes.add(state.path);
       state.svg.appendChild(state.path);
     }
-    if (state.svg.parentNode !== element) element.appendChild(state.svg);
-    const scale = this.diplomacyMode(element) ? 'scale(0.75)' : '';
-    if (state.svg.style.transform !== scale) {
-      state.svg.style.transform = scale;
-      state.svg.style.transformOrigin = '50% 50%';
+    if (artwork.texture && !state.raster) {
+      state.raster = this.document.createElement('div');
+      state.raster.style.cssText = 'width:100%;height:100%;display:block;pointer-events:none;mask-size:contain;-webkit-mask-size:contain;mask-repeat:no-repeat;-webkit-mask-repeat:no-repeat;mask-position:center;-webkit-mask-position:center;';
+      state.raster.setAttribute('aria-hidden', 'true');
+      this.artworkNodes.add(state.raster);
     }
-    if (state.path.getAttribute('d') !== artwork.path) state.path.setAttribute('d', artwork.path);
+    const active = artwork.texture ? state.raster : state.svg;
+    if (active.parentNode !== element) element.appendChild(active);
+    const vectorDisplay = artwork.texture ? 'none' : 'block';
+    const rasterDisplay = artwork.texture ? 'block' : 'none';
+    if (state.svg && state.svg.style.display !== vectorDisplay) state.svg.style.display = vectorDisplay;
+    if (state.raster && state.raster.style.display !== rasterDisplay) state.raster.style.display = rasterDisplay;
+    const scale = this.diplomacyMode(element) ? 'scale(0.75)' : '';
+    if (active.style.transform !== scale) {
+      active.style.transform = scale;
+      active.style.transformOrigin = '50% 50%';
+    }
+    if (artwork.texture) {
+      const mask = `url("${artwork.texture}")`;
+      if (active.style.maskImage !== mask) active.style.maskImage = mask;
+      if (active.style.webkitMaskImage !== mask) active.style.webkitMaskImage = mask;
+    } else if (state.path.getAttribute('d') !== artwork.path) state.path.setAttribute('d', artwork.path);
     const computed = this.computedStyle(element);
     const tint = element.style.fxsBackgroundImageTint || computed.fxsBackgroundImageTint ||
       computed.getPropertyValue('fxs-background-image-tint') || computed.color || 'currentColor';
-    if (state.svg.style.color !== tint) state.svg.style.color = tint;
-    if (state.svg.style.display !== 'block') state.svg.style.display = 'block';
+    if (artwork.texture) {
+      if (active.style.backgroundColor !== tint) active.style.backgroundColor = tint;
+    } else if (active.style.color !== tint) active.style.color = tint;
     for (const property of imageProperties) {
       if (element.style[property] !== 'none') element.style[property] = 'none';
       state.writes[property] = element.style[property] || '';
@@ -245,6 +261,7 @@ export class CivIconUi {
 
   restore(element, state) {
     if (state.svg && state.svg.style.display !== 'none') state.svg.style.display = 'none';
+    if (state.raster && state.raster.style.display !== 'none') state.raster.style.display = 'none';
     for (const property of imageProperties) {
       if ((element.style[property] || '') !== state.original[property]) element.style[property] = state.original[property];
       state.writes[property] = element.style[property] || '';

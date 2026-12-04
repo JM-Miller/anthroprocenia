@@ -365,6 +365,61 @@ def validate_art(catalog, mod=MOD):
         raise ValueError("\n".join(errors) + f"\nOriginal art validation failed ({len(errors)} files); no integration files written.")
 
 
+def make_alternate_emblems(catalog, base):
+    from PIL import Image, ImageChops
+
+    validate_art(catalog)
+    tables, _ = installed_tables(base)
+    by_id = {kind: entry for entry in catalog["entries"] if entry["category"] != "civ" for kind in entry["ids"]}
+    members = defaultdict(dict)
+    for data, _, _ in tables["CivilizationItems"]:
+        entry = by_id.get(data.get("Type"))
+        if entry:
+            members[data["CivilizationType"]][entry["art"]] = entry
+    result, outputs = {}, {}
+    priority = {"unit": 0, "building": 1, "improvement": 2, "quarter": 3}
+    for civ in catalog["entries"]:
+        if civ["category"] != "civ" or civ["key"] == "CIVILIZATION_RANDOM":
+            continue
+        assets = sorted(members[civ["key"]].values(), key=lambda entry: (priority[entry["category"]], entry["key"]))
+        if len(assets) < 2:
+            raise ValueError(f"{civ['key']}: fewer than two distinct original kit illustrations")
+        key = civ["key"].removeprefix("CIVILIZATION_")
+        choices = [{"name": entry["name"], "texture": "fs://game/anthroprocenia/" + entry["art"]}
+                   for entry in assets[:4]]
+        for index in range(len(choices), 4):
+            alpha = Image.new("L", (512, 512))
+            vertical = index == 3 and len(assets) == 2
+            for position, entry in enumerate((assets[0], assets[-1])):
+                with Image.open(MOD / entry["art"]) as source:
+                    mask = source.getchannel("A")
+                box = mask.getbbox()
+                if not box:
+                    raise ValueError(f"{entry['art']}: empty original artwork")
+                mask = mask.crop(box)
+                limit = (400, 208) if vertical else (208, 400)
+                scale = min(limit[0] / mask.width, limit[1] / mask.height)
+                mask = mask.resize((max(1, round(mask.width * scale)), max(1, round(mask.height * scale))),
+                                   Image.Resampling.LANCZOS)
+                x = (512 - mask.width) // 2 if vertical else 32 + position * 240 + (208 - mask.width) // 2
+                y = 32 + position * 240 + (208 - mask.height) // 2 if vertical else (512 - mask.height) // 2
+                layer = Image.new("L", alpha.size)
+                layer.paste(mask, (x, y))
+                alpha = ImageChops.lighter(alpha, layer)
+            image = Image.new("RGBA", alpha.size, (255, 255, 255, 0))
+            image.putalpha(alpha)
+            relative = f"art/civilizations/alternates/alternate_official_{key.lower()}_{index + 1}.png"
+            outputs[MOD / relative] = image
+            choices.append({"name": f"{assets[0]['name']} and {assets[-1]['name']}" +
+                            (" stacked emblem" if vertical else " paired emblem"),
+                            "texture": "fs://game/anthroprocenia/" + relative})
+        result[key] = choices
+    for path, image in outputs.items():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        image.save(path)
+    return result
+
+
 def make_overrides(catalog):
     root = ET.Element("Database")
     icons = ET.SubElement(root, "IconDefinitions")

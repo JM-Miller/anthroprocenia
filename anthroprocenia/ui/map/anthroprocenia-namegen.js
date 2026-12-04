@@ -53,10 +53,18 @@ const FAMILIES = {
 
 // These smaller pools retain whole attested names instead of combining unrelated language families.
 for (const [family, male, female, surnames, places] of [
+  ['irish', ['Aed', 'Niall', 'Colman', 'Brian', 'Diarmait'], ['Brigid', 'Ite', 'Muirenn', 'Gormlaith'], ['Ui Neill', 'Eoganachta', 'Dal gCais', 'Ui Briuin'], ['Tara', 'Cashel', 'Armagh', 'Kells']],
+  ['dene', ['Matonabbee', 'Akaitcho', 'Edzo', 'Eregli'], ['Mary', 'Catherine', 'Lucy', 'Alice'], ['Beaulieu', 'Neyelle', 'Erasmus', 'Bonnetrouge'], ['Great Slave Lake', 'Great Bear Lake', 'Liard River', 'Dehcho']],
   ['lakota', ['Red Cloud', 'Crazy Horse', 'Sitting Bull', 'Spotted Tail'], ['Moving Robe Woman', 'Eagle Woman', 'Her Eagle Robe', 'Iron Cedar Woman'], ['Red Cloud', 'Standing Bear', 'Black Elk'], ['Black Hills', 'Cheyenne River', 'White River', 'Grand River']],
   ['navajo', ['Manuelito', 'Barboncito', 'Narbona', 'Delgadito'], ['Juanita', 'Annie', 'Clara', 'Laura'], ['Begay', 'Nez', 'Yazzie', 'Benally'], ['Dinetah', 'Chuska', 'Black Mesa', 'Canyon de Chelly']],
   ['gokturk', ['Bumin', 'Istemi', 'Mugan', 'Taspar', 'Bilge', 'Tonyukuk', 'Kul Tigin'], ['Elbilge', 'Qutlug Sebag'], ['Ashina', 'Ashide'], ['Otuken', 'Orkhon', 'Altai', 'Talas']],
   ['nahuatl', ['Nezahualcoyotl', 'Cuauhtemoc', 'Itzcoatl', 'Cuitlahuac'], ['Atotoztli', 'Tecuichpo', 'Miahuaxochitl'], ['Xochitl', 'Tecpatl', 'Mazatl'], ['Texcoco', 'Tlacopan', 'Tlatelolco']],
+  ['algonquin', ['William', 'Gabriel', 'Dominique', 'Antoine'], ['Marie', 'Cecile', 'Catherine', 'Marguerite'], ['Commanda', 'Whiteduck', 'Pizandewatch', 'Chabot'], ['Kitigan Zibi', 'Pikwakanagan', 'Kebaowek', 'Kitcisakik']],
+  ['innu', ['Mathieu', 'Jean', 'Gregoire', 'Joseph'], ['Annie', 'Marie', 'Christine', 'Josephine'], ['Pinette', 'Bellefleur', 'Dominique', 'Bacon'], ['Uashat', 'Pessamit', 'Ekuanitshit', 'Sheshatshiu']],
+  ['inuit', ['Malik', 'Inuk', 'Minik', 'Nuka'], ['Naja', 'Pipaluk', 'Paninnguaq', 'Maliina'], ['Petersen', 'Hansen', 'Lynge', 'Kleist'], ['Iqaluit', 'Igloolik', 'Kinngait', 'Naujaat']],
+  ['purupecha', ['Tariacuri', 'Tangaxoan', 'Hiripan', 'Ticatame'], ['Maria', 'Juana', 'Catalina', 'Ana'], ['Cuiriz', 'Tzintzun', 'Huerta', 'Ramos'], ['Tzintzuntzan', 'Ihuatzio', 'Patzcuaro', 'Cheran']],
+  ['guatemalan', ['Pablo', 'Mateo', 'Jacinto', 'Juan'], ['Maria', 'Juana', 'Antonia', 'Petrona'], ['Ajpop', 'Caal', 'Choc', 'Perez'], ['Quetzaltenango', 'Totonicapan', 'Coban', 'Solola']],
+  ['haida', ['Charles', 'John', 'Robert', 'William'], ['Florence', 'Isabella', 'Eda', 'Mary'], ['Edenshaw', 'Davidson', 'Reid', 'Brown'], ['Skidegate', 'Old Massett', 'Tanu', 'Hiellen']],
   ['kanienkeha', ['Thayendanegea', 'Teyoninhokarawen', 'Ayonwahta'], ['Konwatsiatsienni', 'Tekakwitha', 'Kateri'], ['Karonghyontye', 'Orenhyatekha', 'Satekariwate'], ['Kahnawake', 'Kanatsiohareke', 'Akwesasne']],
   ['akan', ['Kofi', 'Kwame', 'Kwesi', 'Kwadwo', 'Yaw'], ['Akua', 'Abena', 'Afia', 'Ama', 'Yaa'], ['Bonsu', 'Osei', 'Opoku', 'Agyeman'], ['Kumasi', 'Mampong', 'Bekwai', 'Ejisu']],
   ['magyar', ['Istvan', 'Lajos', 'Ferenc', 'Laszlo'], ['Ilona', 'Erzsebet', 'Judit', 'Eszter'], ['Nagy', 'Kovacs', 'Szabo', 'Toth'], ['Szeged', 'Debrecen', 'Pecs', 'Gyor']],
@@ -64,11 +72,16 @@ for (const [family, male, female, surnames, places] of [
   ['portuguese', ['Joaquim', 'Manuel', 'Antonio', 'Pedro'], ['Maria', 'Ana', 'Isabel', 'Teresa'], ['Silva', 'Santos', 'Pereira', 'Costa'], ['Braga', 'Coimbra', 'Evora', 'Guimaraes']],
   ['italian', ['Giovanni', 'Lorenzo', 'Francesco', 'Marco'], ['Giulia', 'Lucia', 'Caterina', 'Chiara'], ['Rossi', 'Conti', 'Moretti', 'Bianchi'], ['Viterbo', 'Ancona', 'Perugia', 'Treviso']],
   ['swedish', ['Erik', 'Johan', 'Karl', 'Gustav'], ['Anna', 'Karin', 'Ingrid', 'Astrid'], ['Lindberg', 'Andersson', 'Lindgren', 'Bergstrom'], ['Uppsala', 'Lund', 'Vasteras', 'Orebro']],
+  ['malagasy', ['Andrianampoinimerina', 'Radama', 'Andriamasinavalona', 'Rainilaiarivony'], ['Rangita', 'Rafohy', 'Rasoherina', 'Ranavalona'], ['Rakoto', 'Rabe', 'Ranaivo', 'Rasoa'], ['Mahilaka', 'Vohemar', 'Ambohimanga', 'Marovoay']],
 ]) FAMILIES[family] = { a: [''], b: [''], m: male, f: female, s: surnames, p: places };
 
 const CULTURE_BY_CIV = {
+  ANTHROGAELS: 'irish', ANTHROIRELAND: 'irish', ANTHROIRELANDMODERN: 'irish', ANTHROCALEDONIA: 'celtic', ANTHROATHABASKANS: 'dene',
+  ANTHRONAHUATL: 'nahuatl', ANTHROALGONQUIN: 'algonquin', ANTHROINNU: 'innu',
+  ANTHROPURUPECHA: 'purupecha', ANTHROINUIT: 'inuit', ANTHROGUATEMALA: 'guatemalan', ANTHROHAIDA: 'haida',
   ANTHROBRITONS: 'celtic', ANTHROSUEBI: 'germanic', ANTHROWAGADU: 'mande',
   ANTHROJAVANESE: 'austronesian', ANTHROSLAVIC: 'slavic',
+  ANTHROMADAGASCAR: 'malagasy', MADAGASCAR: 'malagasy',
   ANTHROXIONGNU: 'gokturk', ANTHROGOTURKS: 'gokturk', ANTHROGOKTURKS: 'gokturk', ANTHROCARALANS: 'caralan', ANTHROTAINO: 'taino',
   ANTHROIBERIA: 'iberian', ANTHROTHRACE: 'greek', ANTHROSCYTHIA: 'persian',
   ANTHRONORDIC: 'norse', ANTHROPICTISH: 'celtic', ANTHROZIMBABWE: 'bantu',

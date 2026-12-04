@@ -2,7 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadModule } from './load.mjs';
 
-const { regionRows, RegionsPanel } = await loadModule('anthroprocenia-regions-panel.js');
+const { regionRows: allRegionRows, RegionsPanel, proximityRows } = await loadModule('anthroprocenia-regions-panel.js');
+const regionRows = (...args) => allRegionRows(...args).filter(row => row.type !== 'Territory');
 test('region statistics aggregate people, settlements and each territorial civilization without hidden-tile leaks', () => {
   const geography = { regions: [{ id: 0, name: 'Italia' }, { id: 1, name: 'Sicily', island: true }, { id: 2, name: 'Hidden' }, { id: 3, name: 'Sea', water: true }],
     regionForTile: new Map([[0, 0], [1, 0], [2, 0], [3, 1], [4, 2], [5, 3]]) };
@@ -124,6 +125,70 @@ test('sub-regions retain independent fog-safe statistics, nesting, highlighting 
   assert.equal(panel.slots.length, 3);
 });
 
+test('same-name physical children merge under the same-name visible parent without losing statistics or highlight targets', () => {
+  const geography = {
+    regions: [{ id: 'north', name: 'Oceania', tiles: [0, 1] }, { id: 'south', name: 'Oceania', tiles: [2, 3] }],
+    regionForTile: new Map([[0, 'north'], [1, 'north'], [2, 'south'], [3, 'south']]),
+    subregions: [{ id: 'island1', parentId: 'north', name: 'Melanesia', tiles: [0, 1] },
+      { id: 'island2', parentId: 'south', name: 'Melanesia', tiles: [2, 3] }],
+  };
+  const rows = regionRows(geography, new Map(), new Map(),
+    [10, 20, 30, 1000].map((total, tile) => ({ kind: 'tile', tile, total })), [2, 2, 1, 0], () => '');
+  const child = rows.find(row => row.type === 'Sub-region');
+  assert.equal(rows.length, 2);
+  assert.equal(child.parentId, 'north');
+  assert.equal(child.population, 60);
+  assert.deepEqual(child.tileIndices, [0, 1, 2]);
+  assert.deepEqual(child.featureIds, ['island1', 'island2']);
+  assert.throws(() => regionRows({ ...geography, subregions: [{ ...geography.subregions[0], tiles: [2] }] },
+    new Map(), new Map(), [], null, () => ''), /Invalid sub-region/);
+  assert.throws(() => regionRows({ ...geography, subregions: [geography.subregions[0],
+    { ...geography.subregions[0], id: 'overlap' }] }, new Map(), new Map(), [], null, () => ''), /Invalid sub-region/);
+});
+
+test('continents, region kinds and unassigned sections share plain plus/minus controls with accessible expansion', t => {
+  let time = 1000;
+  t.mock.method(Date, 'now', () => time);
+  const geography = {
+    continents: [{ id: 'continent', name: 'Continent', tiles: [0, 1] }],
+    regions: [{ id: 'land', name: 'Mainland', tiles: [0] }, { id: 'island', name: 'Island', island: true, tiles: [1] },
+      { id: 'sea', name: 'Sea', water: true, tiles: [2] }],
+    regionForTile: new Map([[0, 'land'], [1, 'island'], [2, 'sea']]),
+    subregions: ['land', 'island', 'sea'].map((parentId, tile) => ({
+      id: `${parentId}:child`, name: `${parentId} child`, parentId, tiles: [tile],
+    })),
+  };
+  const panel = new RegionsPanel({ document: { body: element(), createElement: element }, scale: n => n, className: 'chrome', onHighlight() {} });
+  panel.update(regionRows(geography, new Map(), new Map(), [], null, () => ''));
+  const expand = id => {
+    const slot = panel.slots.find(slot => slot.row?.id === id);
+    assert.ok(slot, `${id} is visible`);
+    assert.equal(slot.expand.textContent, '+');
+    assert.equal(slot.expand.style.display, 'block');
+    assert.equal(slot.expand.attrs['aria-expanded'], 'false');
+    assert.match(slot.expand.attrs['aria-label'], /^Expand /);
+    assert.match(slot.expand.style.cssText, /background:transparent;border:0/);
+    assert.equal(slot.expand.innerHTML, undefined, 'no square chevron glyph');
+    time += 400; fire(slot.expand, 'keydown', { key: 'Enter' });
+    const open = panel.slots.find(slot => slot.row?.id === id);
+    assert.equal(open.expand.textContent, '-');
+    assert.equal(open.expand.attrs['aria-expanded'], 'true');
+    assert.equal(open.button.attrs['aria-expanded'], 'true');
+  };
+  expand('continent');
+  expand('land'); expand('island');
+  expand('geography:unassigned'); expand('sea');
+  for (const id of ['land', 'island', 'sea']) {
+    assert.ok(panel.slots.some(slot => slot.row?.id === `${id}:child`));
+  }
+  const sea = panel.slots.find(slot => slot.row?.id === 'sea');
+  time += 400; fire(sea.button, 'click');
+  time += 400; fire(sea.expand, 'click');
+  assert.equal(panel.selected, 'sea', 'collapsing preserves area selection');
+  assert.equal(panel.slots.find(slot => slot.row?.id === 'sea').expand.textContent, '+');
+  assert.ok(!panel.slots.some(slot => slot.row?.id === 'sea:child'));
+});
+
 test('regions panel toolbar placement, hover/selection precedence, paging and lifecycle reuse bounded row slots', t => {
   let time = 1000;
   t.mock.method(Date, 'now', () => time);
@@ -205,13 +270,13 @@ test('region-type toggles compose with search, reset paging and preserve selecti
   assert.equal(panel.counter.textContent, '0-0 of 0');
   assert.match(panel.status.textContent, /No regions match/);
   toggle('Region');
-  for (const type of ['Mountains', 'River', 'Continent', 'Sub-region']) toggle(type);
+  for (const type of ['Mountains', 'River', 'Continent', 'Sub-region', 'Territory']) toggle(type);
   assert.equal(panel.types.size, 0);
   toggle('Island');
   assert.equal(panel.slots[0].row.id, 4, 're-enabling a type still honors the search');
   assert.equal(panel.slots.length, 40, 'filtering reuses the bounded row pool');
   panel.reset();
-  assert.deepEqual([...panel.types], ['Region', 'Island', 'Water', 'Mountains', 'River', 'Continent', 'Sub-region']);
+  assert.deepEqual([...panel.types], ['Region', 'Island', 'Water', 'Mountains', 'River', 'Continent', 'Sub-region', 'Territory']);
   assert.ok(panel.typeButtons.every(({ button }) => button.attrs['aria-pressed'] === 'true'));
   panel.update(rows);
   assert.match(panel.counter.textContent, /of 95$/);
@@ -293,4 +358,38 @@ test('continent membership uses only known tiles and groups cross-continent feat
   assert.equal(rows.find(row => row.id === 'river').continent, 'Asia', 'ties are stable by continent name');
   const hidden = regionRows(geography, new Map(), new Map(), [], [2, 2, 0, 0, 2], () => '');
   assert.equal(hidden.find(row => row.id === 'river').continent, 'Europe', 'unseen Asian tiles cannot affect grouping');
+});
+
+test('civilization territories include only known owned tiles and numeric parent zero remains expandable', () => {
+  const geography = { width: 10, regions: [{ id: 0, name: 'Homeland', tiles: [0, 1, 2] }],
+    regionForTile: new Map([[0, 0], [1, 0], [2, 0]]),
+    subregions: [{ id: 'west', parentId: 0, name: 'West', tiles: [0] }] };
+  const rows = allRegionRows(geography, new Map([[0, 1], [1, 9], [2, 17]]),
+    new Map([[0, ['Capital', 4]], [2, ['Hidden', 12]]]),
+    [{ kind: 'tile', tile: 0, total: 120 }], [2, 1, 0], owner => {
+      assert.notEqual(owner, 2); return ['Gaels', 'Ireland'][owner];
+    });
+  const gaels = rows.find(row => row.id === 'territory:0');
+  assert.deepEqual(gaels.tileIndices, [0]); assert.equal(gaels.population, 120);
+  assert.equal(gaels.settlements[0].name, 'Capital');
+  assert.equal(rows.find(row => row.id === 'west').parentId, 0);
+  assert.equal(rows.filter(row => row.type === 'Territory').length, 2);
+  const panel = new RegionsPanel({ document: { body: element(), createElement: element }, scale: n => n, className: 'chrome', onHighlight() {} });
+  panel.update(rows);
+  const slot = panel.slots.find(slot => slot.row?.id === 0);
+  fire(slot.expand, 'click');
+  assert.equal(panel.slots.findIndex(slot => slot.row?.id === 'west'), panel.slots.findIndex(slot => slot.row?.id === 0) + 1);
+  assert.throws(() => allRegionRows({ ...geography, subregions: [{ id: 'orphan', parentId: 99, name: 'Orphan' }] },
+    new Map(), new Map(), [], null, () => ''), /no parent region/);
+});
+
+test('proximity traversal respects map wrapping and applies independently to nested rows', () => {
+  const row = (id, x, y) => ({ id, name: id, center: { x, y }, mapWidth: 100,
+    type: 'Region', tiles: 1, population: 0, settlements: [], owners: [] });
+  const rows = [row('A', 1, 10), row('B', 45, 0), row('C', 99, 9), row('D', 90, 8)];
+  assert.deepEqual(proximityRows(rows).map(row => row.id), ['A', 'C', 'D', 'B']);
+  assert.deepEqual(proximityRows(rows.slice().reverse()).map(row => row.id), ['A', 'C', 'D', 'B']);
+  const panel = new RegionsPanel({ document: { body: element(), createElement: element }, scale: n => n, className: 'chrome', onHighlight() {} });
+  panel.update(rows);
+  assert.deepEqual(panel.slots.map(slot => slot.row.id), ['A', 'C', 'D', 'B']);
 });

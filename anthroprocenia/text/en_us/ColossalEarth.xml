@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+  <LocalizedText>
+    <Replace Tag="LOC_ANTHRO_COLOSSAL_EARTH_NAME" Language="en_US">
+      <Text>Colossal Earth</Text>
+    </Replace>
+    <Replace Tag="LOC_ANTHRO_COLOSSAL_EARTH_HELP" Language="en_US">
+      <Text>A complete 128 x 128 Earth with exaggerated playable islands and two-tile-wide peninsulas, geographic starts, rivers, natural wonders, resources, and historical regions. Includes separated island homelands, a connected Red Sea and Central America, triangular Denmark and Sinai, and Brittany. Expanded Hawaii, New Zealand, Micronesian and Melanesian islands, Tonga and Tahiti join coastal-water migration routes. The equal-area base projection is locally enlarged for gameplay. Included entirely in Anthroprocenia; no other map mod is required.</Text>
+    </Replace>
+    <Replace Tag="LOC_ANTHRO_EARTH_TSL" Language="en_US"><Text>Historical Homelands</Text></Replace>
+    <Replace Tag="LOC_ANTHRO_EARTH_TSL_HELP" Language="en_US"><Text>Start civilizations in their geographic homelands. Duplicate civilizations begin on adjacent legal tiles. Disable for distributed starts.</Text></Replace>
+    <Replace Tag="LOC_ANTHRO_EARTH_WONDERS" Language="en_US"><Text>Earth's Natural Wonders</Text></Replace>
+    <Replace Tag="LOC_ANTHRO_EARTH_WONDERS_HELP" Language="en_US"><Text>Choose geographic wonder placement, random placement, or geographic placement with random additions.</Text></Replace>
+    <Replace Tag="LOC_ANTHRO_EARTH_WONDERS_REAL" Language="en_US"><Text>Geographic locations</Text></Replace>
+    <Replace Tag="LOC_ANTHRO_EARTH_WONDERS_RANDOM" Language="en_US"><Text>Random locations</Text></Replace>
+    <Replace Tag="LOC_ANTHRO_EARTH_WONDERS_MIXED" Language="en_US"><Text>Geographic and random</Text></Replace>
+  </LocalizedText>
+</Database>
