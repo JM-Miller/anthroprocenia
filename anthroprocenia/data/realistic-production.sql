@@ -53,9 +53,10 @@ CROSS JOIN GlobalParameters AS factor JOIN GameSpeeds AS speed
         ELSE 'GAMESPEED_ANTHRO_REALISTIC_X' || factor.Value END
 WHERE factor.Name = 'ANTHRO_REALISTIC_SPEED_FACTOR';
 UPDATE Unit_Costs SET Cost = (
-    SELECT CASE WHEN Type = 'UNIT_SETTLER' THEN MAX(1, ScaledCost / 40)
+    SELECT CASE WHEN Type IN ('UNIT_SETTLER', 'UNIT_ANTHRO_FOOD_SHIPMENT', 'UNIT_ANTHRO_WEAPONS_SHIPMENT')
+        THEN 10 * MAX(1, ScaledCost / 40)
         WHEN EXISTS (SELECT 1 FROM Units WHERE UnitType = Type AND Domain = 'DOMAIN_SEA')
-        THEN MAX(1, ScaledCost / 4) ELSE ScaledCost END
+        THEN 2 * MAX(1, ScaledCost / 4) ELSE MAX(1, ScaledCost / 2) END
     FROM AnthroProductionCosts WHERE Kind = 'UNIT' AND Type = Unit_Costs.UnitType)
 WHERE YieldType = 'YIELD_PRODUCTION' AND EXISTS (
     SELECT 1 FROM AnthroProductionCosts WHERE Kind = 'UNIT' AND Type = Unit_Costs.UnitType);
@@ -67,10 +68,13 @@ CREATE TABLE IF NOT EXISTS AnthroUnitPurchaseBaseCosts (
 INSERT OR IGNORE INTO AnthroUnitPurchaseBaseCosts
 SELECT calendar.Age, cost.UnitType, cost.YieldType, cost.Cost
 FROM Unit_Costs AS cost JOIN Units AS unit USING (UnitType) CROSS JOIN AnthroCalendar AS calendar
-WHERE cost.YieldType <> 'YIELD_PRODUCTION' AND cost.Cost > 0
-    AND (unit.UnitType = 'UNIT_SETTLER' OR unit.Domain = 'DOMAIN_SEA');
+WHERE cost.YieldType <> 'YIELD_PRODUCTION' AND cost.Cost > 0;
 UPDATE Unit_Costs SET Cost = (
-    SELECT MAX(1, original.Cost / 4) FROM AnthroUnitPurchaseBaseCosts AS original
+    SELECT CASE WHEN original.UnitType IN ('UNIT_SETTLER', 'UNIT_ANTHRO_FOOD_SHIPMENT', 'UNIT_ANTHRO_WEAPONS_SHIPMENT')
+        THEN 10 * MAX(1, original.Cost / 4)
+        WHEN Units.Domain = 'DOMAIN_SEA' THEN 2 * MAX(1, original.Cost / 4)
+        ELSE MAX(1, original.Cost / 2) END FROM AnthroUnitPurchaseBaseCosts AS original
+    JOIN Units ON Units.UnitType = original.UnitType
     JOIN AnthroCalendar AS calendar ON calendar.Age = original.Age
     WHERE original.UnitType = Unit_Costs.UnitType AND original.YieldType = Unit_Costs.YieldType)
 WHERE YieldType <> 'YIELD_PRODUCTION' AND EXISTS (
@@ -78,20 +82,20 @@ WHERE YieldType <> 'YIELD_PRODUCTION' AND EXISTS (
     JOIN AnthroCalendar AS calendar ON calendar.Age = original.Age
     WHERE original.UnitType = Unit_Costs.UnitType AND original.YieldType = Unit_Costs.YieldType);
 UPDATE Units SET CostProgressionParam1 = (
-    SELECT CASE WHEN Units.Domain = 'DOMAIN_SEA' THEN ScaledIncrement / 4 ELSE ScaledIncrement END
+    SELECT CASE WHEN Units.Domain = 'DOMAIN_SEA' THEN 2 * (ScaledIncrement / 4) ELSE ScaledIncrement / 2 END
     FROM AnthroProductionCosts WHERE Kind = 'UNIT' AND Type = Units.UnitType)
 WHERE CostProgressionModel = 'COST_PROGRESSION_PREVIOUS_COPIES' AND EXISTS (
     SELECT 1 FROM AnthroProductionCosts WHERE Kind = 'UNIT' AND Type = Units.UnitType);
 UPDATE Constructibles SET Cost = (
-    SELECT ScaledCost FROM AnthroProductionCosts WHERE Kind = 'CONSTRUCTIBLE' AND Type = Constructibles.ConstructibleType),
+    SELECT MAX(1, ScaledCost / 2) FROM AnthroProductionCosts WHERE Kind = 'CONSTRUCTIBLE' AND Type = Constructibles.ConstructibleType),
     CostProgressionParam1 = CASE WHEN CostProgressionModel = 'COST_PROGRESSION_PREVIOUS_COPIES' THEN (
-        SELECT ScaledIncrement FROM AnthroProductionCosts WHERE Kind = 'CONSTRUCTIBLE' AND Type = Constructibles.ConstructibleType)
+        SELECT ScaledIncrement / 2 FROM AnthroProductionCosts WHERE Kind = 'CONSTRUCTIBLE' AND Type = Constructibles.ConstructibleType)
         ELSE CostProgressionParam1 END
 WHERE EXISTS (SELECT 1 FROM AnthroProductionCosts WHERE Kind = 'CONSTRUCTIBLE' AND Type = Constructibles.ConstructibleType);
 UPDATE Projects SET Cost = (
-    SELECT ScaledCost FROM AnthroProductionCosts WHERE Kind = 'PROJECT' AND Type = Projects.ProjectType),
+    SELECT MAX(1, ScaledCost / 2) FROM AnthroProductionCosts WHERE Kind = 'PROJECT' AND Type = Projects.ProjectType),
     CostProgressionParam1 = CASE WHEN CostProgressionModel = 'COST_PROGRESSION_PREVIOUS_COPIES' THEN (
-        SELECT ScaledIncrement FROM AnthroProductionCosts WHERE Kind = 'PROJECT' AND Type = Projects.ProjectType)
+        SELECT ScaledIncrement / 2 FROM AnthroProductionCosts WHERE Kind = 'PROJECT' AND Type = Projects.ProjectType)
         ELSE CostProgressionParam1 END
 WHERE EXISTS (SELECT 1 FROM AnthroProductionCosts WHERE Kind = 'PROJECT' AND Type = Projects.ProjectType);
 DROP VIEW AnthroProductionCosts;

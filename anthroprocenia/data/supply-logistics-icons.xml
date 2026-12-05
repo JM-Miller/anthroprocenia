@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+  <IconDefinitions>
+    <Row ID="UNIT_ANTHRO_SUPPLY_LINE" Path="fs://game/anthroprocenia/art/official-icons/official_unit_merchant.png"/>
+    <Row ID="UNIT_ANTHRO_SUPPLY_LINE" Context="FONTICON" Path="fs://game/anthroprocenia/art/official-icons/official_unit_merchant.png"/>
+    <Row ID="UNIT_ANTHRO_FOOD_SHIPMENT" Path="fs://game/anthroprocenia/art/official-icons/official_building_granary.png"/>
+    <Row ID="UNIT_ANTHRO_FOOD_SHIPMENT" Context="FONTICON" Path="fs://game/anthroprocenia/art/official-icons/official_building_granary.png"/>
+    <Row ID="UNIT_ANTHRO_WEAPONS_SHIPMENT" Path="fs://game/anthroprocenia/art/official-icons/official_building_blacksmith.png"/>
+    <Row ID="UNIT_ANTHRO_WEAPONS_SHIPMENT" Context="FONTICON" Path="fs://game/anthroprocenia/art/official-icons/official_building_blacksmith.png"/>
+    <Row ID="PROMOTION_ANTHRO_PACK_ANIMALS" Path="fs://game/anthroprocenia/art/official-icons/official_unit_merchant.png"/>
+    <Row ID="PROMOTION_ANTHRO_BAGGAGE_TRAIN" Path="fs://game/anthroprocenia/art/official-icons/official_unit_merchant.png"/>
+    <Row ID="PROMOTION_ANTHRO_WAYFINDERS" Path="fs://game/anthroprocenia/art/official-icons/official_unit_army_commander.png"/>
+    <Row ID="PROMOTION_ANTHRO_FIELD_MEDICINE" Path="fs://game/anthroprocenia/art/official-icons/official_building_granary.png"/>
+    <Row ID="PROMOTION_ANTHRO_RESERVE_WAGONS" Path="fs://game/anthroprocenia/art/official-icons/official_unit_merchant.png"/>
+    <Row ID="PROMOTION_ANTHRO_SEASONED_QUARTERMASTERS" Path="fs://game/anthroprocenia/art/official-icons/official_unit_army_commander.png"/>
+  </IconDefinitions>
+</Database>

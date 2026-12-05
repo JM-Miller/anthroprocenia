@@ -1,4 +1,4 @@
-export function getPlacementGroups(mode, handler, building, workers, cities) {
+export function getPlacementGroups(mode, handler, building, workers, cities, population) {
   if (mode === 'INTERFACEMODE_ACQUIRE_TILE') {
     if (!handler || !Array.isArray(handler.validPlots) || !Array.isArray(handler.validNeighborPlots)) {
       throw new Error('settlement expansion plot data is unavailable');
@@ -13,6 +13,7 @@ export function getPlacementGroups(mode, handler, building, workers, cities) {
         handler.validNeighborPlots
       ],
       yieldPlots: [...new Set([...handler.validPlots, ...workers.workablePlotIndexes])],
+      improvements: population.getExpandPlots(),
       mode: 'growth'
     };
   }
@@ -49,6 +50,17 @@ export function placementYields(state, plot, building, workers, gameplayMap, gam
       else yields.push({ type, amount, delta: true });
     });
     return yields.filter(value => value.type && Number.isFinite(value.amount) && value.amount !== 0);
+  }
+
+  const improvement = state.improvements.find(data => data.plotIndex === plot);
+  if (improvement) {
+    const definition = gameInfo.Constructibles.lookup(improvement.constructibleType);
+    if (!definition) throw new Error(`Settlement improvement definition is unavailable for plot ${plot}.`);
+    const placement = building.getImprovementYieldChanges(definition.$hash, plot);
+    if (!placement) throw new Error(`Settlement improvement yield projection is unavailable for plot ${plot}.`);
+    return placement.yieldChanges.map((amount, index) => ({
+      type: gameInfo.Yields[index]?.YieldType, amount, delta: true
+    })).filter(value => value.type && Number.isFinite(value.amount) && value.amount !== 0);
   }
 
   const yields = state.cityID ? gameplayMap.getYieldsWithCity(plot, state.cityID) : gameplayMap.getYields(plot, playerID);

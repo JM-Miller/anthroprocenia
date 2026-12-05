@@ -22,6 +22,9 @@
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_AZTEC">
       <Text>Play as Aztec in the immediately preceding Age.</Text>
     </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_BELGAE">
+      <Text>Play as Belgae in the immediately preceding Age.</Text>
+    </Row>
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_BRITONS">
       <Text>Play as Britons in the immediately preceding Age.</Text>
     </Row>
@@ -33,6 +36,12 @@
     </Row>
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_CARALANS">
       <Text>Play as Caralans in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_DUTCH">
+      <Text>Play as Dutch in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_FLORENCE">
+      <Text>Play as Florence in the immediately preceding Age.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_FRANKS">
       <Text>Play as Franks in the immediately preceding Age.</Text>
@@ -80,10 +89,13 @@
       <Text>Play as Nordic in the immediately preceding Age.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_PAPAL_STATES">
-      <Text>Play as Papal States in the immediately preceding Age.</Text>
+      <Text>Play as Papacy in the immediately preceding Age.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_PICTISH">
       <Text>Play as Picts in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_PUEBLO">
+      <Text>Play as Pueblo in the immediately preceding Age.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_PURUPECHA">
       <Text>Play as Purépecha in the immediately preceding Age.</Text>
@@ -114,6 +126,9 @@
     </Row>
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_TIMURIDS">
       <Text>Play as Timurids in the immediately preceding Age.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_TYRE">
+      <Text>Play as Tyre in the immediately preceding Age.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_VENICE">
       <Text>Play as Venice in the immediately preceding Age.</Text>

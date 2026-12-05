@@ -23,6 +23,12 @@ AGE_ROOTS = {
     "MODERN": "NODE_CIVIC_MO_MAIN_MODERNIZATION",
 }
 LEADER_MATCHES = {
+    "FLORENCE": [("MACHIAVELLI", "HISTORICAL"), ("CATHERINE", "CULTURAL")],
+    "TYRE": [("HATSHEPSUT", "ECONOMIC"), ("IBN_BATTUTA", "ECONOMIC")],
+    "PUEBLO": [("HARRIET_TUBMAN", "GEOGRAPHIC"), ("HATSHEPSUT", "CULTURAL")],
+    "DUTCH": [("MACHIAVELLI", "DIPLOMATIC"), ("IBN_BATTUTA", "ECONOMIC")],
+    "BELGAE": [("CHARLEMAGNE", "GEOGRAPHIC"), ("XERXES", "MILITARISTIC")],
+    "BELGIUM": [("BENJAMIN_FRANKLIN", "SCIENTIFIC"), ("LAFAYETTE", "DIPLOMATIC")],
     "GAELS": [("CATHERINE", "CULTURAL"), ("CHARLEMAGNE", "GEOGRAPHIC")],
     "ATHABASKANS": [("HARRIET_TUBMAN", "GEOGRAPHIC"), ("IBN_BATTUTA", "GEOGRAPHIC")],
     "IRELAND": [("CATHERINE", "CULTURAL"), ("BENJAMIN_FRANKLIN", "SCIENTIFIC")],
@@ -121,7 +127,7 @@ def xml(root):
     return '<?xml version="1.0" encoding="utf-8"?>\n' + ET.tostring(root, encoding="unicode") + "\n"
 
 
-def generate(base):
+def generate(base, allow_missing_art=False):
     for civ in CONTENT:
         reuse = civ.get("artReuse")
         if not reuse:
@@ -294,7 +300,7 @@ def generate(base):
     def original_icon(target):
         image = f"art/civilizations/icons/{target.lower()}.png"
         path = MOD / image
-        if not path.is_file():
+        if not path.is_file() and not allow_missing_art:
             raise FileNotFoundError(f"Import the original white element icon before generating {target}: {path}")
         row(art, "IconDefinitions", ID=target, Path="fs://game/anthroprocenia/" + image)
 
@@ -325,6 +331,9 @@ def generate(base):
         tree, ability = "TREE_ANTHRO_" + key, trait + "_ABILITY"
         prefix = "LOC_" + civ_id
         name = loc(prefix + "_NAME", civ["name"])
+        full_name = loc(prefix + "_FULL_NAME", civ["fullName"]) if civ.get("fullName") else name
+        for number, alternate in enumerate(civ.get("alternateNames", []), 1):
+            loc(prefix + f"_ALTERNATE_NAME_{number}", alternate)
         adjective = loc(prefix + "_ADJECTIVE", civ["adjective"])
         description = loc(prefix + "_DESCRIPTION", civ["overview"])
         intro = loc(prefix + "_INTRO", civ["intro"])
@@ -332,11 +341,11 @@ def generate(base):
         image = f"art/civilizations/{key.lower()}.png"
         path = MOD / image
         path.parent.mkdir(parents=True, exist_ok=True)
-        if not path.is_file():
+        if not path.is_file() and not allow_missing_art:
             raise FileNotFoundError(f"Import the original historical emblem before generating {key}: {path}")
-        emblem_bytes = path.read_bytes()
         # Some native image consumers strip the file extension before lookup.
-        path.with_suffix("").write_bytes(emblem_bytes)
+        if path.is_file():
+            path.with_suffix("").write_bytes(path.read_bytes())
         row(art, "IconDefinitions", ID=civ_id, Path="fs://game/anthroprocenia/" + image)
         row(art, "IconDefinitions", ID="cult_anthro_" + key.lower(), Path="fs://game/anthroprocenia/" + image)
         for icon in icons:
@@ -361,7 +370,7 @@ def generate(base):
             'background-size: contain !important; background-position: center !important; '
             'background-repeat: no-repeat !important; }')
         row(shell, "Civilizations", Domain=domain, CivilizationType=civ_id,
-            CivilizationName=name, CivilizationFullName=name, CivilizationDescription=description,
+            CivilizationName=name, CivilizationFullName=full_name, CivilizationDescription=description,
             CivilizationIcon="fs://game/anthroprocenia/" + image, CivilizationIntroText=intro)
         for tag in ["TAG_APEX_" + age_type] + ["TAG_TRAIT_" + a for a in civ["attributes"]]:
             row(shell, "CivilizationTags", CivilizationDomain=domain, CivilizationType=civ_id, TagType=tag)
@@ -390,13 +399,13 @@ def generate(base):
         for target, target_kind in [(civ_id, "CIVILIZATION"), (trait, "TRAIT"), (ability, "TRAIT"), (tree, "TREE")]:
             kind(target, target_kind)
         capital = loc(prefix + "_CITY_1", civ["cities"][0])
-        shared.append(insert("Civilizations", CivilizationType=civ_id, Name=name, FullName=name, Description=description,
+        shared.append(insert("Civilizations", CivilizationType=civ_id, Name=name, FullName=full_name, Description=description,
                              Adjective=adjective, StartingCivilizationLevelType="CIVILIZATION_LEVEL_FULL_CIV",
                              ApexAge=age_type, CapitalName=capital, RandomCityNameDepth=len(civ["cities"]),
                              UniqueCultureProgressionTree=tree))
         for number, city in enumerate(civ["cities"], 1):
             shared.append(insert("CityNames", CivilizationType=civ_id, CityName=loc(prefix + f"_CITY_{number}", city), SortIndex=number))
-        shared.append(insert("LegacyCivilizations", CivilizationType=civ_id, Name=name, FullName=name, Adjective=adjective, Age=age_type))
+        shared.append(insert("LegacyCivilizations", CivilizationType=civ_id, Name=name, FullName=full_name, Adjective=adjective, Age=age_type))
         shared.append(insert("LegacyCivilizationTraits", CivilizationType=civ_id, TraitType=trait))
         for target in [trait, ability]:
             shared.append(insert("Traits", TraitType=target, Name=name, Description=description, InternalOnly=1))
@@ -645,6 +654,8 @@ def generate(base):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base", type=Path, default=DEFAULT_BASE)
+    parser.add_argument("--allow-missing-art", action="store_true",
+                        help="Generate gameplay and asset references before bespoke art is imported; never creates substitute images.")
     parser.add_argument("--art-atlas", type=Path, help="Original 4-column, 2-row artwork atlas; cropped once into eight scenes.")
     parser.add_argument("--atlas-era", choices=["original", *[era.lower() for era in AGE_ROOTS]], default="original")
     parser.add_argument("--atlas-keys", nargs="+", help="Explicit civilization keys in artwork reading order.")
@@ -673,7 +684,7 @@ if __name__ == "__main__":
             legacy = folder / (civ["key"].lower() + ".png")
             if legacy.exists():
                 legacy.unlink()
-    outputs = generate(args.base)
+    outputs = generate(args.base, allow_missing_art=args.allow_missing_art)
     for relative, content in outputs.items():
         path = MOD / relative
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -700,4 +711,4 @@ if __name__ == "__main__":
     transitions = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(transitions)
     transitions.generate(args.base)
-    print(f"Generated {len(CONTENT)} civilizations, {len(outputs)} definition files and {len(CONTENT)} original emblems.")
+    print(f"Generated {len(CONTENT)} civilizations and {len(outputs)} definition files.")

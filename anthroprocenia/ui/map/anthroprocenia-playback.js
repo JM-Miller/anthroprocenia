@@ -37,6 +37,7 @@ import DiplomacyManager from '/base-standard/ui/diplomacy/diplomacy-manager.js';
 import { CivColorUi, CivIconUi, civUiArtwork } from './anthroprocenia-civ-icon-ui.js';
 import { ComponentID } from '/core/ui/utilities/utilities-component-id.js';
 import { BuildingPlacementManager } from '/base-standard/ui/building-placement/building-placement-manager.js';
+import { PlacePopulation } from '/base-standard/ui/place-population/model-place-population.js';
 import WorldInput from '/base-standard/ui/world-input/world-input.js';
 import ViewManager from '/core/ui/views/view-manager.js';
 import LensManager from '/core/ui/lenses/lens-manager.js';
@@ -59,6 +60,7 @@ import { navigableRiverCourses, riverEndpoints, riverDelta, visibleRiverDeltas }
 import { validBuildingPolygon, buildingGroundClear, clearMinorRoads, buildingDoorPoint, quarterBuildingGroups, approachPath, nearestNodeLookup, majorRoadWidth } from './anthroprocenia-townscape.js';
 import { townLineName, townBuildingName, localFeatureName } from './anthroprocenia-linenames.js';
 import { familyEventDateLabel, familyEvents, CivilizationTimeline, LiveTimelineFeed, groupTimelineEvents, timelineDateLabel } from './anthroprocenia-timeline.js';
+import { MapEventOverlay, acceptsWorldText } from './anthroprocenia-map-events.js';
 import { createSkipAheadPanel, installSkipAheadDiplomacy } from './anthroprocenia-skipahead.js';
 import { calendarDateLabel, realisticCalendarEnabled } from './anthroprocenia-calendar.js';
 import { mapDetailPaths, FOG_FRONTIER_BANDS } from './anthroprocenia-map-details.js';
@@ -68,6 +70,7 @@ import { countryIconAssignments } from './anthroprocenia-civ-icons.js';
 import { YIELDS, YIELD_LABELS, YIELD_COLORS, GAME_YIELDS, FULL_CROWD, commandMenu, resolveCommand, commandChance, commandsPerTurn, familyActions, ambientActions, familyInteraction, actionFits, yieldTotals, yieldShare, formatYield, meanderPath } from './anthroprocenia-commands.js';
 import { createReplayStore } from './anthroprocenia-storage.js';
 import { unitNamesForTile, unitSubcategory, estimatedWorldPopulation, parseGameYear, iconPopulation, homePopulation, formatCount, PILLAGED_FACTOR, unitPopulationFactor, settlementDamageFactor, populationWeight, populationVariation } from './anthroprocenia-units.js';
+import { territorialCountryIdentities } from './anthroprocenia-territorial-identities.js';
 import { generateTownscape, townscapePaths, townRadiusHex, townEra, TOWN_CLASSES, polygonBounds, polygonsOverlap, pointInPolygon, polygonNearSegment, polygonNearCircle, pointNearSegment, walkEdgeCost, walkCreekAllowed, stepWalker, stepCommanded, routeTree, routeFromTree, visibleQuota, WALKER_FADE_SECONDS, townDecorations, viewportVegetation, townRoadWidths, decorationPath, decorationGroup, decorationTouchesWater, DECO_GROUPS, DECORATION_STROKE_FEET, DecorationIndex } from './anthroprocenia-townscape.js';
 
 const TAG = '[ANTHROPROCENIA]';
@@ -181,7 +184,7 @@ function syncUnitHighlights() {
   const lens = LensManager.getLensForUnit(unit);
   const targets = state.targets && state.targets.id === ComponentID.toLogString(id) ? state.targets : null;
   if (!definition.FoundCity && !definition.MakeTradeRoute && !(definition.SpreadCharges > 0) &&
-      lens !== 'fxs-discovery-lens' && lens !== 'fxs-continent-lens' && !targets) {
+      lens !== 'fxs-discovery-lens' && lens !== 'fxs-continent-lens' && !unit.isCommanderUnit && !targets) {
     cancelUnitHighlightJob();
     for (const path of Object.values(state.paths)) path.style.display = 'none';
     state.key = ''; state.groups = null; return;
@@ -200,9 +203,11 @@ function syncUnitHighlights() {
       state.styles = { ...UNIT_DESTINATION_STYLES };
       if (continents) for (const [index, continent] of continents.entries()) {
         const color = continent.color;
-        state.styles[`continent${index}`] = { color: `rgb(${color & 255},${color >>> 8 & 255},${color >>> 16 & 255})`, opacity: (color >>> 24) / 255, label: 'Native continent classification' };
+        state.styles[`continent${index}`] = { color: `rgb(${color & 255},${color >>> 8 & 255},${color >>> 16 & 255})`, opacity: (color >>> 24) / 255, label: 'Continent' };
       }
-      return unitDestinationGroupSteps({ unit, definition, lens, targets, continents, player: Players.get(unit.owner), map: GameplayMap,
+      return unitDestinationGroupSteps({ unit, definition, lens, targets, continents,
+        commandPlots: unit.isCommanderUnit ? Units.getCommandRadiusPlots(unit.id) : null,
+        player: Players.get(unit.owner), map: GameplayMap,
         districts: Districts, constructibles: MapConstructibles, cities: Cities, success: TradeRouteStatus.SUCCESS,
         definitions: { wilderness: DistrictTypes.WILDERNESS, rural: DistrictTypes.RURAL,
           getConstructible: component => Constructibles.getByComponentID(component), lookupConstructible: hash => GameInfo.Constructibles.lookup(hash) } });
@@ -220,7 +225,7 @@ function syncUnitHighlights() {
     const center = mapToScreen(basePos[index].x + hexW / 2, basePos[index].y + hexH / 2);
     return center.x + hexW * viewZoom / 2 >= area.x && center.x - hexW * viewZoom / 2 <= area.x + area.w
       && center.y + hexH * viewZoom * viewAspectY / 2 >= area.y && center.y - hexH * viewZoom * viewAspectY / 2 <= area.y + area.h;
-  }));
+  }, index => neighborsByIndex[index]));
   if (!result) return;
   state.geometry = geometry;
   const labels = [];
@@ -720,6 +725,10 @@ let viewZoom = DEFAULT_VIEW_ZOOM, mapPanX = 0, mapPanY = 0;
 let viewAspectY = 1;
 function viewTransformCss() { return `translate(${mapPanX}px,${mapPanY}px) scale(${viewZoom},${viewZoom * viewAspectY})`; }
 const MIN_VIEW_ZOOM = 0.01;
+function minViewZoom() {
+  return mapVisible && mapPxH > 0 && viewAspectY > 0
+    ? Math.max(MIN_VIEW_ZOOM, measureArea().h / (mapPxH * viewAspectY)) : MIN_VIEW_ZOOM;
+}
 const WALKER_MIN_DIAMETER_MILES = 0.0003;
 function walkerDotRadius(zoom = viewZoom) {
   return Math.max(1.6, ps(1.6), hexW * zoom * WALKER_MIN_DIAMETER_MILES / mapScaleMetrics(hexW, hexW).tileMiles / 2);
@@ -854,11 +863,12 @@ function ensurePopupStyle() {
   if (!document.head) return;
   let style = document.getElementById('anthroprocenia-popup-layer-style');
   if (!style) { style = document.createElement('style'); style.id = 'anthroprocenia-popup-layer-style'; document.head.appendChild(style); }
-  style.textContent = `body.anthroprocenia-map-visible ${POPUP_SELECTOR}, body.anthroprocenia-map-open panel-place-population { z-index: 100050 !important; }`;
+  style.textContent = `body.anthroprocenia-map-visible ${POPUP_SELECTOR}, body.anthroprocenia-map-open panel-place-population { z-index: 100050 !important; }
+body.anthroprocenia-map-open world-anchor-texts,body.anthroprocenia-map-open world-anchor-text { display:none!important; }`;
 }
 try { ensurePopupStyle(); } catch (e) { err(`popup layering: ${e}`); }
 let showTerritory = true, showBorders = false;   // layer toggles: cell fills / boundary segments + center markers
-let civSwitchPicker = null, civPickerSnapshot = null, civPickerGeography = null, civPickerTiles = null;
+let civSwitchPicker = null, civPickerSnapshot = null, civPickerGeography = null, civPickerTiles = null, civPickerNames = null;
 // The map's control chrome (toggle panel, scrubber, camera buttons, close button) sits above the
 // game's DOM, so it is hidden while a game screen or popup (pause menu, diplomacy, city view...) is open.
 const MAP_CHROME_CLASS = 'anthro-map-chrome';
@@ -948,6 +958,7 @@ function syncHistoryFocus(active = mapVisible && historyControlsExpanded && !gam
 function syncOverlayState() {
   if (!document.body) return;
   syncNativePlotTooltip();
+  syncMapEvents();
   const leader = mapVisible && !!LeaderModelManager.isLeaderShowing;
   const closing = mapVisible && !!(LeaderModelManager.isClosing || LeaderModelManager.isClosingFallback);
   if (!leader && leaderSceneShown) diplomacyTransition.resumeAt = Date.now() + 250;
@@ -967,6 +978,7 @@ function syncOverlayState() {
   if (on !== overlayShown) { overlayShown = on; document.body.classList.toggle('anthro-game-overlay', on); }
   if (document.body.classList.contains('anthro-leader-scene') !== leader) document.body.classList.toggle('anthro-leader-scene', leader);
   syncHistoryFocus();
+  syncExpansionOverlay();
   if (on || closing || Date.now() < (diplomacyTransition.resumeAt || 0)) {
     hideRegionHover();
     return;
@@ -975,7 +987,6 @@ function syncOverlayState() {
     diplomacyTransition.resumeAt = 0;
     scheduleTownRefresh();
   }
-  syncExpansionOverlay();
   if (routeDom.el && !leader && !closing) syncRouteWidths();
   try { syncPopulationUi(); } catch (e) { if (!popState.errorLogged) err(`population panel sync failed: ${e}`); popState.errorLogged = true; }
   try { syncRegionsUi(); els.regionErrorLogged = false; }
@@ -1033,8 +1044,9 @@ let showCivIcons = true;
 let showTradeRoutes = false;
 let showSettlements = true;
 let showBuildingLabels = false;                  // per-building/district/quarter labels, off by default (dense)
-let showRegionLabels = true, showRegionBorders = false, showGeographicLabels = true, showRiverNames = true;
-let showIslandNames = true, showWaterNames = true, showMountainNames = true;
+let showRegionLabels = false, showRegionNames = false, showRegionBorders = false, showGeographicLabels = true, showRiverNames = false;
+let showIslandNames = false, showWaterNames = false, showMountainNames = false;
+let showDisasters = true;
 let showWarNames = true;
 const warBorderState = { group: null };
 let showRivers = true, showRoads = true, showBuildingDots = true, showUnitDots = true;
@@ -1055,14 +1067,14 @@ const TOWN_ELEMENT_OPTIONS = [
 ];
 const townElementVisibility = Object.fromEntries(TOWN_ELEMENT_OPTIONS.map(([name]) => [name, true]));
 let showNaturalFeatures = true;                  // hills, cliffs, mountains, forests, reefs, atolls, ice and other terrain-feature shapes
-let showResources = false;                       // resource markers, tinted by class
+let showResources = true;                        // resource markers, tinted by class
 const DEFAULT_MAP_OPTIONS = {
   territory: true, borders: false, units: true, wonders: true,
   countryLabels: true, civIcons: true,   tradeRoutes: false, settlements: true, buildingLabels: false,
-  regionLabels: true, regionBorders: false, geographicLabels: true, riverNames: true, naturalFeatures: true,
+  regionLabels: false, regionNames: false, regionBorders: false, geographicLabels: true, riverNames: false, naturalFeatures: true,
   previousMovement: true, regionBoundaries: false, labelArches: true,
-  islandNames: true, waterNames: true, mountainNames: true, rivers: true, roads: true, buildingDots: true, unitDots: true,
-  resources: false, fog: true, townLabels: true, warNames: true,
+  islandNames: false, waterNames: false, mountainNames: false, rivers: true, roads: true, buildingDots: true, unitDots: true,
+  resources: true, disasters: true, fog: true, townLabels: true, warNames: true,
 };
 let fogMode = DEFAULT_MAP_OPTIONS.fog, suppressFog = false;
 let showFogFootprint = true;
@@ -1568,6 +1580,7 @@ function applyLayerDepth() {
 }
 function setMapVisible(on) {
   mapVisible = on; ensureMapRoot();
+  if (!on) mapEventOverlay.clear();
   if (!on) hideRegionHover(true);
   syncNativePlotTooltip();
   if (!on) {
@@ -1626,7 +1639,7 @@ function setMapVisible(on) {
   if (tradeRouteDom.el) tradeRouteDom.el.style.opacity = visible && showTradeRoutes ? '1' : '0';
   if (routeDom.el) routeDom.el.style.opacity = visible ? '1' : '0';
   if (regionBorderDom.el) regionBorderDom.el.style.opacity = visible && (showRegionBorders || showRegionBoundaries || showWarNames) ? '1' : '0';
-  if (regionLabelDom.el) regionLabelDom.el.style.opacity = visible && showRegionLabels ? '1' : '0';
+  if (regionLabelDom.el) regionLabelDom.el.style.opacity = visible && (showRegionLabels || showRegionNames) ? '1' : '0';
   if (geographicLabelDom.el) geographicLabelDom.el.style.opacity = visible && (showGeographicLabels || showRiverNames || showWarNames) ? '1' : '0';
   if (unitDom.el) { unitDom.el.style.opacity = visible ? '1' : '0'; unitDom.el.style.pointerEvents = on ? 'auto' : 'none'; }
   if (iconDom.el && !on) iconDom.el.style.display = 'none';
@@ -1787,6 +1800,7 @@ function applyMapView() {
     el.style.clip = clip;
   }
   syncGeographyLabelViewport();
+  syncMapEvents();
   syncTownCompass();
   if (routePaths) syncRouteStatus(fogMode ? visForPos() : null);
   if (mapVisible) scheduleGeographyLabelRefresh();
@@ -1971,7 +1985,7 @@ function clampMapPan() {
   if (!isFinite(mapPanX)) mapPanX = 0;
   if (!isFinite(mapPanY)) mapPanY = 0;
   if (!isFinite(viewZoom) || viewZoom <= 0) viewZoom = 1;
-  // Keep a small part of the map reachable while allowing the black backdrop to fill the rest.
+  if (mapVisible) viewZoom = Math.max(minViewZoom(), Math.min(maxViewZoom(), viewZoom));
   const area = measureArea();
   const limit = (mapSize, mapPos, areaPos, areaSize, zoom) => {
     const extent = mapSize * zoom;
@@ -1980,7 +1994,10 @@ function clampMapPan() {
     return [offset - slack, offset + slack];
   };
   const [minX, maxX] = limit(mapPxW, mapX, area.x, area.w, viewZoom);
-  const [minY, maxY] = limit(mapPxH, mapY, area.y, area.h, viewZoom * viewAspectY);
+  const scaledHeight = mapPxH * viewZoom * viewAspectY, centerY = mapY + mapPxH / 2;
+  const [minY, maxY] = mapVisible && mapPxH > 0
+    ? [area.y + area.h - centerY - scaledHeight / 2, area.y - centerY + scaledHeight / 2]
+    : limit(mapPxH, mapY, area.y, area.h, viewZoom * viewAspectY);
   mapPanY = Math.max(minY, Math.min(maxY, mapPanY));
   if (mapPxW * viewZoom >= area.w && layoutCols > 0 && basePos) {
     // The map is a cylinder: instead of clamping, rotate the columns when the view leaves the map horizontally.
@@ -2072,7 +2089,7 @@ function syncFullscreenState() {
 function changeMapZoom(factor, defer) {
   popStopCameraTrip();
   if (!(factor > 0) || !isFinite(factor)) return;
-  const next = Math.max(MIN_VIEW_ZOOM, Math.min(maxViewZoom(), viewZoom * factor));
+  const next = Math.max(minViewZoom(), Math.min(maxViewZoom(), viewZoom * factor));
   // Zoom about the center of the visible area so the content under it stays put as the panned view scales.
   const area = measureArea();
   const dx = area.x + area.w / 2 - (mapX + mapPxW / 2), dy = area.y + area.h / 2 - (mapY + mapPxH / 2);
@@ -2200,7 +2217,7 @@ function fitGameCameraProjection() {
 // Puts the map at the fitted placement, then measures where the browser really drew the map layer and corrects any
 // difference from the game's true tile positions (an offset or scale introduced by the page, not by the maths).
 function placeMapFromFit(fit) {
-  viewZoom = Math.max(MIN_VIEW_ZOOM, Math.min(maxViewZoom(), fit.ax));
+  viewZoom = Math.max(minViewZoom(), Math.min(maxViewZoom(), fit.ax));
   const aspect = fit.ay / viewZoom;
   viewAspectY = validCameraAspect(aspect) ? aspect : 1;
   mapPanX = fit.bx - mapX - (mapPxW / 2) * (1 - viewZoom);
@@ -2249,7 +2266,7 @@ function applyGameCameraFit(fit) {
     const cx = mapPxW / 2, cy = mapPxH / 2, zy = viewZoom * viewAspectY;
     const kx = mapX + mapPanX + cx * (1 - viewZoom), ky = mapY + mapPanY + cy * (1 - zy);
     const zoom2 = viewZoom * m.gx.a, zy2 = zy * m.gy.a;
-    const nextZoom = Math.max(MIN_VIEW_ZOOM, Math.min(maxViewZoom(), zoom2));
+    const nextZoom = Math.max(minViewZoom(), Math.min(maxViewZoom(), zoom2));
     const aspect = zy2 / nextZoom;
     if (!validCameraAspect(aspect)) break;
     viewZoom = nextZoom;
@@ -2264,7 +2281,7 @@ function adoptGameCamera() {
   try {
     if (typeof Camera === 'undefined' || !basePos || !mapPxW) return false;
     let fit = fitGameCameraProjection();
-    if (fit && validCameraAspect(fit.ay / Math.max(MIN_VIEW_ZOOM, Math.min(maxViewZoom(), fit.ax)))) {
+    if (fit && validCameraAspect(fit.ay / Math.max(minViewZoom(), Math.min(maxViewZoom(), fit.ax)))) {
       applyingFromGame = true;
       try { applyGameCameraFit(fit); }
       finally { applyingFromGame = false; }
@@ -2274,7 +2291,7 @@ function adoptGameCamera() {
     if (!m || !basePos[m.idx] || m.w < 8) return false;
     applyingFromGame = true;
     try {
-      viewZoom = Math.max(MIN_VIEW_ZOOM, Math.min(maxViewZoom(), m.w / hexW));
+      viewZoom = Math.max(minViewZoom(), Math.min(maxViewZoom(), m.w / hexW));
       const pitch = measureGameRowPitch(m), aspect = pitch > 0 ? pitch / (rowStep * viewZoom) : 1;
       viewAspectY = aspect > 0.3 && aspect < 1.5 ? aspect : 1;
       const tx = basePos[m.idx].x + hexW / 2, ty = basePos[m.idx].y + hexH / 2;
@@ -2655,11 +2672,12 @@ function positionPanel() {
 function fitViewRow() {
   if (!els.viewRow || !els.panel) return;
   placePlaybackPanel();
-  els.viewRow.style.bottom = (els.panel.offsetHeight + (els.playbackPanel ? els.playbackPanel.offsetHeight : 0) + ps(150)) + 'px';
+  const playbackHeight = els.playbackPanel ? els.playbackPanel.offsetHeight : 0;
+  els.viewRow.style.bottom = (historyControlsExpanded ? playbackHeight + ps(12) : els.panel.offsetHeight + playbackHeight + ps(150)) + 'px';
 }
 // True when the point is over the toggle panel or the playback panel.
 function overControlPanels(x, y) {
-  const panels = historyControlsExpanded ? [els.playbackPanel, els.historyButton]
+  const panels = historyControlsExpanded ? [els.playbackPanel, els.historyButton, els.viewRow]
     : [els.panel, els.playbackPanel, els.popPanel, els.popBtn, els.regionPanel, els.regionBtn, els.leadPanel, els.leadBtn, els.walkerPause, els.walkerSpeed, els.civTimelineButton, els.skipAheadButton, els.skipAheadPanel, els.skipAheadPause, els.townCompass, els.civTimelinePanel, els.cmdPanel, els.familyPanel, els.clumpPanel, els.mapScale];
   for (const panel of panels) {
     if (panel && panel.style.display !== 'none' && pointInRect(x, y, panel.getBoundingClientRect())) return true;
@@ -3300,6 +3318,7 @@ function paintEdgeFringe(set, frame, vis, fullSet) {
   if (!fringeTier()) return;
   prepareFringeScene();
   const memo = new Map(), done = new Set(), groups = new Map(), amp = hexW * 0.33;
+  const relief = [[], [], []], reliefColors = ['rgba(35,38,42,0.14)', 'rgba(35,38,42,0.075)', 'rgba(35,38,42,0.025)'];
   const edges = [];
   for (const i of set) {
     const nb = neighborsByIndex[i]; if (!nb || !basePos[i]) continue;
@@ -3336,6 +3355,23 @@ function paintEdgeFringe(set, frame, vis, fullSet) {
       const t = j / S, taper = j === 0 || j === S ? 0 : Math.pow(Math.sin(Math.PI * t), 0.5);
       ex.push(a[0] + (b[0] - a[0]) * t); ey.push(a[1] + (b[1] - a[1]) * t);
       dd.push(amp * (coastNoise(lo, hi, t, octaves) + coastBias) * taper);
+    }
+    const shoreline = isWaterTile(lo) !== isWaterTile(hi);
+    const cliff = typeof terrain !== 'undefined' && terrain && (terrain[lo] === 2) !== (terrain[hi] === 2);
+    if (mapVisible && (shoreline || cliff)) {
+      const side = shoreline ? (isWaterTile(lo) ? -1 : 1) : terrain[lo] === 2 ? 1 : -1;
+      const width = hexW * 0.018;
+      for (let band = 0; band < relief.length; band++) {
+        const inner = [], outer = [];
+        for (let j = 0; j <= S; j++) {
+          const taper = Math.sin(Math.PI * j / S);
+          const near = dd[j] + side * width * band / relief.length * taper;
+          const far = dd[j] + side * width * (band + 1) / relief.length * taper;
+          inner.push(ex[j] + nx * near, ey[j] + ny * near);
+          outer.push([ex[j] + nx * far, ey[j] + ny * far]);
+        }
+        relief[band].push([...inner, ...outer.reverse().flat()]);
+      }
     }
     let lobe = null;
     const flushLobe = () => {
@@ -3377,6 +3413,17 @@ function paintEdgeFringe(set, frame, vis, fullSet) {
       mapCtx.closePath();
     }
     mapCtx.fillStyle = color; mapCtx.fill();
+  }
+  // Three color-batched fades sit outside the same noisy shoreline, without per-edge SVG filters.
+  for (let band = 0; band < relief.length; band++) {
+    if (!relief[band].length) continue;
+    mapCtx.beginPath();
+    for (const points of relief[band]) {
+      mapCtx.moveTo(points[0], points[1]);
+      for (let j = 2; j < points.length; j += 2) mapCtx.lineTo(points[j], points[j + 1]);
+      mapCtx.closePath();
+    }
+    mapCtx.fillStyle = reliefColors[band]; mapCtx.fill();
   }
 }
 // Fill exact hexes without strokes that can show through another layer as coloured outlines. An entry is a tile
@@ -10484,7 +10531,7 @@ function drawCivBorderLabels(frame, vis, placements) {
 function drawGeographyLayers(frame, vis) {
   if (!regionLabelDom.el || !regionBorderPath || !geographicLabelDom.el) return;
   drawWarBorders(frame, vis);
-  regionLabelDom.el.style.opacity = (mapVisible || miniMapVisible) && showRegionLabels ? '1' : '0';
+  regionLabelDom.el.style.opacity = (mapVisible || miniMapVisible) && (showRegionLabels || showRegionNames) ? '1' : '0';
   geographicLabelDom.el.style.opacity = (mapVisible || miniMapVisible) && (showGeographicLabels || showRiverNames || showWarNames) ? '1' : '0';
   const service = typeof window !== 'undefined' ? window.AnthroproceniaGeography : null;
   if (!service || typeof service.getMapData !== 'function') throw new Error('Geographic naming service is unavailable');
@@ -10501,13 +10548,15 @@ function drawGeographyLayers(frame, vis) {
     placeBorderLabels('continent', new Map());
     return;
   }
-  const labelKey = `${hexW}|${hexH}|${colShift}|${labelTier()}|${townLabelScale()}|${viewZoom}|${mapPanX}|${mapPanY}|${viewAspectY}|${window.innerWidth}|${window.innerHeight}|${showLabelArches}|${showRegionLabels}|${showGeographicLabels}|${showIslandNames}|${showWaterNames}|${showMountainNames}|${showRiverNames}|${showWarNames}|${showWarNames ? pos : -1}`;
+  const labelKey = `${hexW}|${hexH}|${colShift}|${labelTier()}|${townLabelScale()}|${viewZoom}|${mapPanX}|${mapPanY}|${viewAspectY}|${window.innerWidth}|${window.innerHeight}|${showLabelArches}|${showRegionLabels}|${showRegionNames}|${showGeographicLabels}|${showIslandNames}|${showWaterNames}|${showMountainNames}|${showRiverNames}|${showWarNames}|${showWarNames ? pos : -1}`;
   const cachedLabels = geographyLabelCache.layout;
   if (!cachedLabels || cachedLabels.geography !== geography || cachedLabels.positions !== basePos ||
       cachedLabels.vis !== vis || cachedLabels.frame !== frame || cachedLabels.key !== labelKey) {
   const occupied = makeLabelBoxIndex(Math.max(16, hexW * 4));
-  if (showRegionLabels) placeGeographyLabels('regions', geography.regions.filter(region => !region.island && !region.id.startsWith('water:'))
-    .concat(hexW * viewZoom >= 30 ? (geography.subregions || []).filter(region => !region.island) : []), vis, 15, occupied);
+  if (showRegionLabels || showRegionNames) placeGeographyLabels('regions',
+    (showRegionNames ? geography.regions.filter(region => !region.island && !region.water)
+      .concat(hexW * viewZoom < 30 ? geography.subcontinents || [] : []) : [])
+      .concat(showRegionLabels ? (geography.subregions || []).filter(region => !region.island && !region.water) : []), vis, 15, occupied);
   else {
     geographyLabelCache.regions = null;
     for (const slot of geographyLabelSlots.regions) if (slot && slot.visible) { slot.el.style.opacity = '0'; slot.visible = false; }
@@ -10683,7 +10732,9 @@ function drawCountryLabelLayer(frame, vis) {
     return;
   }
   const territories = countryTerritories(frame, vis), details = new Map(), identity = identityForPos();
-  const names = shortCountryLabels(majorCountryNames(frame, countryTerritories(frame, null), identity, settlementsForPos(), replayEraKey(), pos, details), details);
+  const fullNames = majorCountryNames(frame, countryTerritories(frame, null), identity, settlementsForPos(), replayEraKey(), pos, details);
+  const names = civSwitchPicker?.active ? fullNames : shortCountryLabels(fullNames, details);
+  if (civSwitchPicker?.active) civPickerNames = fullNames;
   const iconSeed = iconsOn ? countryIconSeed() : 0;
   const iconChoices = iconsOn ? countryIconsForFrame(frame, identity, iconSeed) : null;
   const placements = [];
@@ -12033,7 +12084,10 @@ const COUNTRY_CONTEXT_RULES = [
 ];
 function countryNamingFacts(frame, settlements, identities) {
   const geography = window.AnthroproceniaGeography?.getMapData();
-  const islands = geography ? new Set(geography.regions.filter(region => region.island).flatMap(region => region.tiles)) : null;
+  const islands = geography ? new Set(geography.regions.filter(region => region.island)
+    .concat((geography.features || []).filter(feature => feature.type === 'island' || feature.type === 'archipelago'))
+    .flatMap(region => region.tiles)) : null;
+  const territorial = geography && terrain ? territorialCountryIdentities(frame, geography, terrain, identities) : new Map();
   const placeKinds = Object.fromEntries((geography?.regions || []).filter(region => region.island)
     .concat((geography?.features || []).filter(feature => feature.type === 'island' || feature.type === 'archipelago'))
     .map(place => [place.name, 'island']));
@@ -12042,7 +12096,8 @@ function countryNamingFacts(frame, settlements, identities) {
     if (!facts.has(owner)) {
       const identity = identities.get(owner);
       facts.set(owner, { citizens: 0, religion: String(identity?.[9] || identity?.[10] || '').split('|')[0].trim(),
-        tiles: 0, islands: 0, mountains: 0, islandShare: null, mountainShare: null, placeKinds });
+        tiles: 0, islands: 0, mountains: 0, islandShare: null, mountainShare: null, placeKinds,
+        territorialIdentity: territorial.get(owner) });
     }
     return facts.get(owner);
   };
@@ -12342,9 +12397,17 @@ function countryName(identity, cityCount = 0, duplicateContext = null, eraKey = 
     // Normalization keeps an existing government noun and removes the fallback when redundant.
     const name = normalizeCountryName(retainGovernment && governmentTitle ? `${label} ${governmentTitle}` : label,
       [[civ, identity[2]], [countryRoot, countryAdjective]]);
-    if (facts.trace) facts.trace({ name, base, countryRoot: countryRoot || base, countryAdjective, countryPeople: civ, retainGovernment, rule, priority, category, categories: [...new Set([category, ...categories])] });
+    if (facts.trace) facts.trace({ name, base, countryRoot: countryRoot || base, countryAdjective,
+      countryPeople: facts.territorialIdentity?.people || civ, retainGovernment, rule, priority, category,
+      categories: [...new Set([category, ...categories])] });
     return name;
   };
+  if (facts.territorialIdentity) {
+    base = countryRoot = facts.territorialIdentity.name;
+    countryAdjective = facts.territorialIdentity.adjective;
+    rule = 'territorial-identity'; priority = 0; category = 'Geography';
+    return finish(base);
+  }
   if (/^(ROME|ROMAN)$/.test(civKey) && cityCount >= 5 && /^(?:Roma|Rome)$/i.test(cleanCapital)) {
     base = 'Rome'; rule = 'roman'; priority = 0; category = 'Capital';
     if (/republic/i.test(String(identity[7] || ''))) return finish('Roman Republic');
@@ -12508,9 +12571,9 @@ function countryName(identity, cityCount = 0, duplicateContext = null, eraKey = 
 function rememberCountryName(owner, identity, cityCount, duplicateContext, eraKey, capitalName, capitalPopulation, regionalRoots = [], facts = {}) {
   const size = Math.min(cityCount, Math.max(8, countryNameThresholds(eraKey).empire));
   const capitalSize = Number.isFinite(capitalPopulation) ? capitalPopulation <= 2 ? 'small' : 'grown' : null;
-  const key = 'country23:' + JSON.stringify([owner, identity[1], identity[2], identity[5], identity[7], size,
+  const key = 'country24:' + JSON.stringify([owner, identity[1], identity[2], identity[5], identity[7], size,
     duplicateContext || null, eraKey, capitalName, capitalSize, regionalRoots, cityCount >= 5, facts.religion,
-    facts.citizens >= 40, facts.islandShare >= 0.75, facts.mountainShare >= 0.35,
+    facts.citizens >= 40, facts.islandShare >= 0.75, facts.mountainShare >= 0.35, facts.territorialIdentity,
     regionalRoots.map(name => facts.placeKinds?.[name] || 'region')]);
   return rememberName(key, countryName(identity, cityCount, duplicateContext, eraKey, capitalName, capitalPopulation, owner, regionalRoots, facts));
 }
@@ -12563,7 +12626,7 @@ function countryNameCatalogFor(detail, currentName) {
       ...COUNTRY_CONTEXT_RULES,
       { priority: 7, description: 'Government-compatible cultural/capital/era/controlled-region roots and seeded title variants' },
     ],
-    note: 'Government wording is retained at 4/8/12 cities and towns in Antiquity/Exploration/Modern; despotisms and monarchies use imperial forms at 7/11/15. Otherwise names use the shortest cultural, historical, era, or capital root. Island roots replace the old culture root and retain government wording; Nordic and protected historical names also retain their titles. Mainland geographic names use a geographic adjective before the people name. Named islands must contain more than half of the country territory at the recorded turn to supply roots or qualifiers. Examples use the actual naming engine. Alternate roots change presentation, not civilization identity. Citizens are native settlement citizens, not simulated population.',
+    note: 'Government titles are retained at 4/8/12 cities and towns in Antiquity/Exploration/Modern; despotisms and monarchies take imperial titles at 7/11/15. Smaller realms favor cultural, historical, regional, or capital names. Island names take precedence when their lands form more than half of a realm. Nordic and protected historical names retain their titles.',
   };
 }
 function countryNamesCatalog() {
@@ -13062,6 +13125,12 @@ function installDiplomacyTransitionPump() {
 let diplomacyBannersInstalled = false;
 function installDiplomacyBannerVisibility() {
   if (diplomacyBannersInstalled) return;
+  const sceneType = LeaderModelManager.constructor, sceneEnv = sceneType && sceneType.sceneEnv;
+  if (typeof sceneEnv === 'function') {
+    sceneType.sceneEnv = function (...args) {
+      return { ...sceneEnv.apply(this, args), skyboxGlobal: false };
+    };
+  }
   for (const method of [
     'showLeaderModels', 'showLeftLeaderModel', 'showRightLeaderModel', 'showRightIndLeaderModel',
     'showLeadersFirstMeet', 'showLeadersDeclareWar', 'showLeadersAcceptPeace',
@@ -13074,6 +13143,9 @@ function installDiplomacyBannerVisibility() {
       // Preserve native animation handles and hide only their hanging cloth.
       for (const banner of [this.leader3DBannerLeft, this.leader3DBannerRight]) {
         if (banner) banner.setAlpha(0);
+      }
+      for (const background of [this.leader3DBackgroundLeft, this.leader3DBackgroundRight]) {
+        if (background) background.setAlpha(1);
       }
       return result;
     };
@@ -13606,7 +13678,7 @@ function rememberMiniMapOptions() {
   miniMapSavedOptions = {
     showTerritory, showBorders, showCountryLabels, showCivIcons, showTradeRoutes, showSettlements, showBuildingLabels, showRegionLabels, showRegionBorders,
     showGeographicLabels, showRiverNames, showNaturalFeatures, showResources, showUnits, showWonders, fogMode,
-    showPreviousMovement, showRegionBoundaries, showLabelArches,
+    showPreviousMovement, showRegionBoundaries, showLabelArches, showRegionNames, showDisasters,
     showIslandNames, showWaterNames, showMountainNames, showRivers, showRoads, showBuildingDots, showUnitDots, showWarNames,
   };
   showBuildingLabels = false;
@@ -13617,7 +13689,8 @@ function rememberMiniMapOptions() {
   showCivIcons = false;
   showTradeRoutes = false;
   showSettlements = true;
-  showRegionLabels = true;
+  showRegionLabels = false;
+  showRegionNames = false;
   showRegionBorders = false;
   showGeographicLabels = false;
   showRiverNames = false;
@@ -13632,7 +13705,7 @@ function restoreMiniMapOptions() {
   if (!miniMapSavedOptions) return;
   ({ showTerritory, showBorders, showCountryLabels, showCivIcons, showTradeRoutes, showSettlements, showBuildingLabels, showRegionLabels, showRegionBorders,
     showGeographicLabels, showRiverNames, showNaturalFeatures, showResources, showUnits, showWonders, fogMode,
-    showPreviousMovement, showRegionBoundaries, showLabelArches,
+    showPreviousMovement, showRegionBoundaries, showLabelArches, showRegionNames, showDisasters,
     showIslandNames, showWaterNames, showMountainNames, showRivers, showRoads, showBuildingDots, showUnitDots, showWarNames } = miniMapSavedOptions);
   miniMapSavedOptions = null;
 }
@@ -13654,6 +13727,8 @@ function resetMapOptions() {
   showSettlements = DEFAULT_MAP_OPTIONS.settlements;
   showBuildingLabels = DEFAULT_MAP_OPTIONS.buildingLabels;
   showRegionLabels = DEFAULT_MAP_OPTIONS.regionLabels;
+  showRegionNames = DEFAULT_MAP_OPTIONS.regionNames;
+  showDisasters = DEFAULT_MAP_OPTIONS.disasters;
   showRegionBorders = DEFAULT_MAP_OPTIONS.regionBorders;
   showPreviousMovement = DEFAULT_MAP_OPTIONS.previousMovement; showRegionBoundaries = DEFAULT_MAP_OPTIONS.regionBoundaries; showLabelArches = DEFAULT_MAP_OPTIONS.labelArches;
   showGeographicLabels = DEFAULT_MAP_OPTIONS.geographicLabels;
@@ -13664,6 +13739,7 @@ function resetMapOptions() {
   showFogFootprint = true;
   const values = {
     territory: showTerritory, borders: showBorders, units: showUnits, wonders: showWonders,
+    regionNames: showRegionNames, disasters: showDisasters,
     islandNames: showIslandNames, waterNames: showWaterNames, mountainNames: showMountainNames,
     rivers: showRivers, roads: showRoads, buildingDots: showBuildingDots, unitDots: showUnitDots, warNames: showWarNames,
     countryLabels: showCountryLabels, civIcons: showCivIcons, tradeRoutes: showTradeRoutes,
@@ -14391,7 +14467,7 @@ function buildPlacementYields(state) {
 }
 function syncExpansionOverlay() {
   const mode = InterfaceMode.getCurrent();
-  if (!mapVisible || (mode !== 'INTERFACEMODE_ACQUIRE_TILE' && mode !== 'INTERFACEMODE_PLACE_BUILDING') || !bgLayer.el || !basePos) {
+  if (!mapVisible || LeaderModelManager.isLeaderShowing || (mode !== 'INTERFACEMODE_ACQUIRE_TILE' && mode !== 'INTERFACEMODE_PLACE_BUILDING') || !bgLayer.el || !basePos) {
     if (expansionSvg) expansionSvg.style.display = 'none';
     if (expansionYields) expansionYields.style.display = 'none';
     if (expansionKey) placementYieldToken++;
@@ -14401,7 +14477,7 @@ function syncExpansionOverlay() {
   const started = nowMs();
   try {
     const handler = InterfaceMode.getInterfaceModeHandler(mode);
-    const state = getPlacementGroups(mode, handler, BuildingPlacementManager, PlotWorkersManager, Cities);
+    const state = getPlacementGroups(mode, handler, BuildingPlacementManager, PlotWorkersManager, Cities, PlacePopulation);
     const groups = state.groups;
     if (!expansionSvg) {
       const ns = 'http://www.w3.org/2000/svg';
@@ -14424,7 +14500,8 @@ function syncExpansionOverlay() {
       document.head.appendChild(placementYieldStyle);
     }
     const key = [mode, state.cityID?.owner, state.cityID?.id, Game.turn, BuildingPlacementManager.currentConstructible?.ConstructibleType,
-      mapPxW, mapPxH, hexW, hexH, colShift, ...groups.map(g => g.join(','))].join('|');
+      mapPxW, mapPxH, hexW, hexH, colShift, ...groups.map(g => g.join(',')),
+      (state.improvements || []).map(data => `${data.plotIndex}:${data.constructibleType}`).join(',')].join('|');
     if (key !== expansionKey) {
       expansionSvg.setAttribute('width', String(mapPxW)); expansionSvg.setAttribute('height', String(mapPxH));
       expansionSvg.setAttribute('viewBox', `0 0 ${mapPxW} ${mapPxH}`);
@@ -15330,6 +15407,57 @@ function mapToScreen(x, y, includePan = true) {
   return { x: mapX + (includePan ? mapPanX : 0) + cx + (x - cx) * viewZoom,
     y: mapY + (includePan ? mapPanY : 0) + cy + (y - cy) * viewZoom * viewAspectY };
 }
+const mapEventOverlay = new MapEventOverlay(document, 100038 - MAP_DEPTH);
+function mapDisasterPath(plot) {
+  if (!mapEventPoint(plot)) return '';
+  return Array.from({ length: 6 }, (_, index) => {
+    const [x, y] = hexVert(plot, index), point = mapToScreen(x, y);
+    return `${index ? 'L' : 'M'}${point.x},${point.y}`;
+  }).join('') + 'Z';
+}
+function mapEventPoint(plot) {
+  if (columnShiftMarkersStale || fogMarkersStale) return null;
+  const point = basePos[plot];
+  if (!point) return null;
+  const screen = mapToScreen(point.x + hexW / 2, point.y + hexH / 2);
+  const area = measureArea();
+  return screen.x >= area.x && screen.x <= area.x + area.w &&
+    screen.y >= area.y && screen.y <= area.y + area.h ? screen : null;
+}
+function syncMapEvents() {
+  try {
+    const active = mapVisible && !gameOverlayActive() && !LeaderModelManager.isLeaderShowing;
+    const vis = active && fogMode ? visForPos() : null;
+    mapEventOverlay.sync({
+      active, live: active && !playing && pos === frames.length - 1, now: nowMs(),
+      disasters: active && showDisasters && pos >= 0 ? readTurnCached(pos)?.dis || [] : [],
+      project: mapEventPoint, visible: plot => !vis || vis[plot] > 0,
+      pathForPlot: mapDisasterPath,
+      compose: name => Locale.compose(name), iconUrl: eventClass => UI.getIconURL(eventClass), scale: ps(1),
+    });
+    mapEventOverlay.errorLogged = false;
+  } catch (error) {
+    mapEventOverlay.clear();
+    if (!mapEventOverlay.errorLogged) err(`map disaster/event display failed: ${error}`);
+    mapEventOverlay.errorLogged = true;
+  }
+}
+engine.on('GameStarted', () => mapEventOverlay.clear());
+engine.on('LoadComplete', () => mapEventOverlay.clear());
+function receiveMapWorldText(data) {
+  if (!mapVisible || playing || pos !== frames.length - 1 || gameOverlayActive() || LeaderModelManager.isLeaderShowing) return;
+  try {
+    if (!data?.location) throw new Error('Native world text has no location.');
+    const { x, y } = data.location;
+    if (!acceptsWorldText(data, GameContext.localObserverID, Autoplay.isActive,
+      GameplayMap.getRevealedState(GameContext.localPlayerID, x, y))) return;
+    const plot = GameplayMap.getIndexFromXY(x, y);
+    if (fogMode && !(visForPos()[plot] > 0)) return;
+    mapEventOverlay.receive(data, plot, nowMs());
+  } catch (error) { err(`map-view world text failed: ${error}`); }
+}
+engine.on('WorldTextMessage', receiveMapWorldText);
+window.addEventListener('anthroprocenia-unit-damage', event => receiveMapWorldText(event.detail));
 function screenToMap(x, y) {
   const cx = mapPxW / 2, cy = mapPxH / 2;
   return { x: cx + (x - mapX - mapPanX - cx) / viewZoom, y: cy + (y - mapY - mapPanY - cy) / (viewZoom * viewAspectY) };
@@ -17020,7 +17148,7 @@ function buildWalkerControls() {
   els.skipAheadButton = make(() => toggleSkipAhead());
   els.skipAheadButton.id = 'anthroprocenia-skip-ahead-button';
   els.skipAheadButton.setAttribute('aria-label', 'Skip Ahead');
-  els.skipAheadButton.setAttribute('title', 'Skip Ahead: simulate real turns with AI control');
+  els.skipAheadButton.setAttribute('title', 'Skip Ahead: entrust your civilization to its council while the years pass');
   const worldIcon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
   worldIcon.setAttribute('viewBox', '0 0 24 24'); worldIcon.setAttribute('width', String(ps(24))); worldIcon.setAttribute('height', String(ps(24)));
   worldIcon.setAttribute('aria-hidden', 'true'); worldIcon.style.pointerEvents = 'none';
@@ -17409,6 +17537,8 @@ function civTimelinePlaceName(plot) {
 function civTimelineExtras(turn) {
   let names;
   return { suzerains: readSuzerainTurn(turn),
+    disasterName: disaster => Locale.compose(disaster.name),
+    disasterVisible: plot => !fogMode || reconstructVisibility(turn)[plot] > 0,
     occupationCounts: (plot, at) => at >= 0 ? settlementPopulationSnapshot(at).get(plot)?.occupations : null,
     placeName: civTimelinePlaceName,
     civilizationName: (identity, owner) => {
@@ -17491,7 +17621,7 @@ function civTimelineWarName(pair, territory) {
   if (!geography) return 'A war';
   return service.warNameForPlayers(pair[0], pair[1], territory, geography) || 'A war';
 }
-function civTimelineEvents(state = civTimelineState, first = 0, owner = cmdLocalPlayer(), target = pos) {
+function civTimelineEvents(state = civTimelineState, first = 0, owner = cmdLocalPlayer(), target = pos, deadline = Infinity) {
   if (!state.model || state.model.owner !== owner || state.next > target) {
     state.model = new CivilizationTimeline(owner); state.next = first;
   }
@@ -17499,29 +17629,37 @@ function civTimelineEvents(state = civTimelineState, first = 0, owner = cmdLocal
     const type = PEOPLE_PROGRESSION_NODES[id], definition = type && GameInfo.ProgressionTreeNodes.lookup(type);
     return definition ? Locale.compose(definition.Name) : type || `discovery ${id}`;
   };
+  state.pending = false;
   while (state.next < target) {
     const t = state.next++;
     state.model.observe(t, frames[t], readTurnCached(t), readPlayersRec(t), discoveryName, civTimelineWarName, civTimelineExtras(t));
+    if (deadline !== Infinity && nowMs() >= deadline) {
+      // Yield only after a complete frame; the newest frame stays provisional until a later slice.
+      state.pending = true;
+      return state.model.events;
+    }
   }
   const current = state.model.clone();
   if (frames[target]) current.observe(target, frames[target], readTurnCached(target), readPlayersRec(target), discoveryName, civTimelineWarName, civTimelineExtras(target));
   return current.events;
 }
-function worldTimelineRowsHtml(events, start, expanded = new Set()) {
-  return datedTimelineRowsHtml(events, start, 40, expanded, true);
+function worldTimelineRowsHtml(events, start, expanded = new Set(), groups = null) {
+  return datedTimelineRowsHtml(events, start, 40, expanded, true, groups || groupTimelineEvents(events, true));
 }
-function datedTimelineRowsHtml(events, start, count, expanded, horizontal) {
-  const groups = groupTimelineEvents(events).slice(start, start + Math.min(40, count));
+function datedTimelineRowsHtml(events, start, count, expanded, horizontal, grouped = null) {
+  const groups = (grouped || groupTimelineEvents(events)).slice(start, start + Math.min(40, count));
   const escape = value => escHtml(String(value)).replace(/"/g, '&quot;').replace(/'/g, '&#39;');
-  if (!groups.length) return '<div>No events recorded yet.</div>';
-  return `<div role="list" aria-label="Dated events" style="display:flex;flex-direction:${horizontal ? 'row' : 'column'};align-items:stretch;">` + groups.map(group => {
+  if (!groups.length) return '<div>No events have reached the chronicles.</div>';
+  return `<div role="list" aria-label="${horizontal ? 'Events by significance' : 'Dated events'}" style="display:flex;flex-direction:${horizontal ? 'row' : 'column'};align-items:stretch;">` + groups.map(group => {
     const open = expanded.has(group.key);
     return `<div role="listitem" data-history-date="${escape(group.key)}" style="${horizontal ? `flex:0 0 ${ps(220)}px;width:${ps(220)}px;` : ''}box-sizing:border-box;border:1px solid #9d8760;padding:${ps(6)}px;">`
-      + `<button type="button" data-history-group="${escape(group.key)}" aria-expanded="${open}" style="width:100%;text-align:left;white-space:normal;color:#e5d2ac;background:#172031;border:0;padding:${ps(6)}px;cursor:pointer;">${open ? '-' : '+'} ${escape(timelineDateLabel(group))} (${group.events.length})</button>`
+      + `<button type="button" data-history-group="${escape(group.key)}" aria-expanded="${open}" style="width:100%;text-align:left;white-space:normal;color:#e5d2ac;background:#172031;border:0;padding:${ps(6)}px;cursor:pointer;">${open ? '-' : '+'} ${group.importance ? `${group.importance.toUpperCase()} SIGNIFICANCE — ` : ''}${escape(timelineDateLabel(group))} (${group.events.length})</button>`
       + `<div style="display:${open ? 'block' : 'none'};">` + group.events.map(event => {
-        const detail = `${event.text}\n${event.details || ''}`;
+        const importance = ['low', 'medium', 'high'].includes(event.importance) ? event.importance : 'medium';
+        const detail = `${importance.toUpperCase()} significance\n${event.text}\n${event.details || ''}`;
         const plots = (event.plots || []).filter(Number.isInteger).join(',');
         return `<div tabindex="0" role="button" ${Number.isInteger(event.turn) ? `data-history-turn="${event.turn}"` : ''} data-history-plots="${plots}" data-tooltip-content="${escape(detail)}" title="${escape(detail)}" style="padding:${ps(8)}px;border-top:2px solid #6a88bb;white-space:normal;overflow-wrap:break-word;cursor:pointer;">`
+          + `<span data-importance="${importance}" style="color:${importance === 'high' ? '#ffb08a' : importance === 'low' ? '#acb7c8' : '#e5d2ac'};font-size:${ps(10)}px;">${importance.toUpperCase()} SIGNIFICANCE</span>`
           + `<strong style="display:block;color:#d4deeb;">${escape(event.text)}</strong>`
           + `<div style="display:block;white-space:pre-wrap;color:#b8aa91;margin-top:${ps(6)}px;line-height:1.4;">${escape(event.details || event.text)}</div></div>`;
       }).join('') + '</div></div>';
@@ -17587,20 +17725,35 @@ function worldTimelineEventAt(events, turn) {
     if (events[middle].turn <= turn) low = middle + 1;
     else high = middle;
   }
-  return Math.max(0, low - 1);
+  const index = Math.max(0, low - 1);
+  return events[index].index ?? index;
 }
 function syncWorldTimelineHighlights() {
   const frame = frames[pos];
   const livePaused = !playing && frame && frame[0] === Game.age && frame[1] === Game.turn;
   const turn = frame && !livePaused ? pos : -1;
-  for (const element of els.worldTimelineRows.querySelectorAll('[data-history-turn]')) {
-    const current = Number(element.getAttribute('data-history-turn')) === turn;
-    if (element.__worldEventCurrent === current) continue;
-    element.__worldEventCurrent = current;
-    element.setAttribute('data-history-current', String(current));
-    if (current) element.setAttribute('aria-current', 'step'); else element.removeAttribute('aria-current');
-    element.style.background = current ? 'rgba(211,176,103,0.20)' : 'transparent';
-    element.style.boxShadow = current ? 'inset 0 0 0 1px #d4b778' : 'none';
+  const rows = els.worldTimelineRows;
+  if (!rows.__worldEventElements) {
+    const byTurn = new Map();
+    for (const element of rows.querySelectorAll('[data-history-turn]')) {
+      const at = Number(element.getAttribute('data-history-turn'));
+      if (!byTurn.has(at)) byTurn.set(at, []);
+      byTurn.get(at).push(element);
+    }
+    rows.__worldEventElements = { byTurn, current: [] };
+    rows.__worldHighlightTurn = undefined;
+  }
+  if (rows.__worldHighlightTurn === turn) return;
+  rows.__worldHighlightTurn = turn;
+  const cache = rows.__worldEventElements;
+  for (const element of cache.current) {
+    element.setAttribute('data-history-current', 'false'); element.removeAttribute('aria-current');
+    element.style.background = 'transparent'; element.style.boxShadow = 'none';
+  }
+  cache.current = cache.byTurn.get(turn) || [];
+  for (const element of cache.current) {
+    element.setAttribute('data-history-current', 'true'); element.setAttribute('aria-current', 'step');
+    element.style.background = 'rgba(211,176,103,0.20)'; element.style.boxShadow = 'inset 0 0 0 1px #d4b778';
   }
 }
 function syncWorldScrollbar() {
@@ -17674,8 +17827,9 @@ function syncWorldTimeline() {
   if (state.errorLogged && state.key === key) return;
   if (fogMode) {
     state.key = ''; state.html = '';
-    els.worldTimelineRows.textContent = 'The combined world timeline requires Fog of War off. Close history to change Visibility settings.';
-    els.worldTimelinePage.textContent = fogLocked ? 'World events hidden in multiplayer' : 'World events hidden by Fog of War';
+    els.worldTimelineRows.__worldEventElements = null;
+    els.worldTimelineRows.textContent = 'Lift Fog of War in Visibility to read the world chronicles.';
+    els.worldTimelinePage.textContent = fogLocked ? 'Distant chronicles remain veiled' : 'World chronicles veiled by Fog of War';
     els.worldTimelinePrev.disabled = els.worldTimelineNext.disabled = true;
     if (els.worldTimelineScrollTrack) els.worldTimelineScrollTrack.style.display = 'none';
     return;
@@ -17683,15 +17837,34 @@ function syncWorldTimeline() {
   try {
     if (state.key !== key || !state.complete) {
       const last = frames.length - 1, target = Math.min(last, state.next + 15);
-      state.events = last >= 0 ? civTimelineEvents(state, 0, null, target) : [];
-      state.complete = target === last; state.key = key; state.errorLogged = false;
+      state.events = last >= 0 ? civTimelineEvents(state, 0, null, target, nowMs() + 8) : [];
+      state.complete = last < 0 || target === last && !state.pending; state.key = key; state.errorLogged = false;
     }
-    const groups = groupTimelineEvents(state.events);
-    const following = playing && !state.scrollDrag ? worldTimelineEventAt(groups, pos) : -1;
+    if (state.groupedEvents !== state.events || state.groupedLength !== state.events.length) {
+      // Completed history is polled alongside map input. Rebuild projections only when its records change.
+      state.groups = groupTimelineEvents(state.events, true);
+      const byTurn = new Map();
+      state.groups.forEach((group, index) => {
+        for (const event of group.events) if (Number.isInteger(event.turn) && !byTurn.has(event.turn)) byTurn.set(event.turn, index);
+      });
+      state.followGroups = [...byTurn].map(([turn, index]) => ({ turn, index })).sort((a, b) => a.turn - b.turn);
+      state.groupedEvents = state.events; state.groupedLength = state.events.length;
+      state.renderKey = '';
+    }
+    const groups = state.groups;
+    const following = playing && !state.scrollDrag ? worldTimelineEventAt(state.followGroups, pos) : -1;
     if (following >= 0) state.start = Math.floor(following / 40) * 40;
     state.start = Math.max(0, Math.min(state.start, Math.floor(Math.max(0, groups.length - 1) / 40) * 40));
-    const html = worldTimelineRowsHtml(state.events, state.start, state.expanded || new Set());
-    if (html !== state.html) { highlightChronicleEvent(null); els.worldTimelineRows.innerHTML = html; state.html = html; }
+    const renderKey = `${state.start}|${ps(1)}`;
+    if (state.renderKey !== renderKey || !state.html) {
+      const html = worldTimelineRowsHtml(state.events, state.start, state.expanded || new Set(), groups);
+      if (html !== state.html) {
+        highlightChronicleEvent(null); els.worldTimelineRows.innerHTML = html; state.html = html;
+        els.worldTimelineRows.__worldEventElements = null;
+        if (els.viewRow) fitViewRow();
+      }
+      state.renderKey = renderKey;
+    }
     syncWorldTimelineHighlights();
     if (following >= 0) {
       const rows = els.worldTimelineRows;
@@ -17699,15 +17872,17 @@ function syncWorldTimeline() {
       if (Math.abs(rows.scrollLeft - left) > 0.5) rows.scrollLeft = left;
     }
     const count = groups.length, page = `${count ? state.start + 1 : 0}-${Math.min(count, state.start + 40)} / ${count}`;
-    els.worldTimelinePage.textContent = state.complete ? `World events: ${page}` : `Building world events: ${page} (frame ${state.next + 1}/${frames.length})`;
-    els.worldTimelinePrev.disabled = state.start === 0;
-    els.worldTimelineNext.disabled = state.start + 40 >= count;
+    const label = state.complete ? `World events by significance: ${page}` : `Gathering world chronicles: ${page}`;
+    if (els.worldTimelinePage.textContent !== label) els.worldTimelinePage.textContent = label;
+    if (els.worldTimelinePrev.disabled !== (state.start === 0)) els.worldTimelinePrev.disabled = state.start === 0;
+    if (els.worldTimelineNext.disabled !== (state.start + 40 >= count)) els.worldTimelineNext.disabled = state.start + 40 >= count;
     syncWorldScrollbar();
   } catch (error) {
     if (!state.errorLogged) err(`world timeline failed: ${error}`);
     state.errorLogged = true; state.complete = true; state.key = key; state.html = '';
-    els.worldTimelineRows.textContent = 'World events could not be loaded. Close and reopen map history to retry.';
-    els.worldTimelinePage.textContent = 'World timeline unavailable';
+    els.worldTimelineRows.__worldEventElements = null;
+    els.worldTimelineRows.textContent = 'These chronicles are unavailable. Close and reopen the World Chronicle to consult them again.';
+    els.worldTimelinePage.textContent = 'Chronicles unavailable';
     els.worldTimelinePrev.disabled = els.worldTimelineNext.disabled = true;
     if (els.worldTimelineScrollTrack) els.worldTimelineScrollTrack.style.display = 'none';
   }
@@ -17894,7 +18069,7 @@ function popFamilyMemberName(node, member) {
 function popFamilySummary(node, index) {
   const data = popFamilyData(node, index), life = popPerson(node, index).life;
   const member = life && data.members.get(`${index}:${life.state.gen}`);
-  if (!member) return 'No modeled family links';
+  if (!member) return 'No known family links';
   const spouse = member.spouse && data.members.get(member.spouse);
   const status = spouse ? spouse.deathYear === undefined ? 'Married' : 'Widowed' : 'Unmarried';
   return `${status}${spouse ? ': ' + popFamilyMemberName(node, spouse) : ''} | Children: ${member.children.length}`;
@@ -19670,7 +19845,9 @@ function syncMapScale() {
 let visibilityControlsExpanded = true, historyControlsExpanded = false;
 function resetWorldTimeline() {
   highlightChronicleEvent(null);
-  Object.assign(worldTimelineState, { key: '', model: null, next: 0, events: [], start: 0, complete: false, html: '', errorLogged: false, scrollDrag: null });
+  Object.assign(worldTimelineState, { key: '', model: null, next: 0, events: [], start: 0, complete: false, html: '', errorLogged: false, scrollDrag: null,
+    groupedEvents: null, groupedLength: 0, groups: null, followGroups: null, renderKey: '', pending: false });
+  if (els.worldTimelineRows) els.worldTimelineRows.__worldEventElements = null;
   if (els.worldTimelineTooltip) els.worldTimelineTooltip.style.display = 'none';
 }
 function toggleMapHistory() {
@@ -19704,6 +19881,7 @@ function updatePanelControls() {
   els.controlRow.style.display = visibilityControlsExpanded ? 'flex' : 'none';
   els.playbackPanel.style.display = mapVisible && historyControlsExpanded ? 'flex' : 'none';
   els.playbackPanel.style.visibility = mapVisible && historyControlsExpanded ? 'visible' : '';
+  if (els.viewRow) els.viewRow.style.display = mapVisible && historyControlsExpanded ? 'flex' : 'none';
   setPanelIconState(els.visibilityButton, visibilityControlsExpanded ? 'Hide visibility controls' : 'Show visibility controls', visibilityControlsExpanded);
   document.body.classList.toggle('anthro-history-focused', historyControlsExpanded);
   const button = els.historyButton;
@@ -19768,19 +19946,21 @@ function buildPanel() {
   const bord = mkToggle('Borders', showBorders, (on) => { showBorders = on; redraw(); });
   const unit = mkToggle('Units', showUnits, (on) => { showUnits = on; placeIcons(); redraw(); });
   const wond = mkToggle('Wonders', showWonders, (on) => { showWonders = on; redraw(); });
-  const countries = mkToggle('Civilization labels', showCountryLabels, (on) => { showCountryLabels = on; redraw(); });
+  const countries = mkToggle('Civilization Names', showCountryLabels, (on) => { showCountryLabels = on; redraw(); });
   const civIcons = mkToggle('Civilization icons', showCivIcons, (on) => { showCivIcons = on; redraw(); });
   const tradeRoutes = mkToggle('Trade routes', showTradeRoutes, on => { showTradeRoutes = on; redraw(); });
   const settlements = mkToggle('Settlements', showSettlements, (on) => { showSettlements = on; redraw(); });
-  const buildingLabels = mkToggle('Building and improvement labels', showBuildingLabels, (on) => { showBuildingLabels = on; redraw(); });
+  const buildingLabels = mkToggle('Building and Improvement Names', showBuildingLabels, (on) => { showBuildingLabels = on; redraw(); });
   const fog = mkToggle('Fog of War', fogMode, setFogVisibility);
   els.fogToggleCb = fog.querySelector('fxs-checkbox');
   els.fogToggleWrap = fog;
   const rsrc = mkToggle('Resources', showResources, (on) => { showResources = on; redraw(); });
-  const regionLabels = mkToggle('Subcontinent and region names', showRegionLabels, on => { showRegionLabels = on; redraw(); });
-  const islandNames = mkToggle('Island names', showIslandNames, on => { showIslandNames = on; redraw(); });
-  const waterNames = mkToggle('Body of Water names', showWaterNames, on => { showWaterNames = on; redraw(); });
-  const mountainNames = mkToggle('Mountain names', showMountainNames, on => { showMountainNames = on; redraw(); });
+  const regionLabels = mkToggle('Subregion Names', showRegionLabels, on => { showRegionLabels = on; redraw(); });
+  const regionNames = mkToggle('Region Names', showRegionNames, on => { showRegionNames = on; redraw(); });
+  const islandNames = mkToggle('Island Names', showIslandNames, on => { showIslandNames = on; redraw(); });
+  const waterNames = mkToggle('Body of Water Names', showWaterNames, on => { showWaterNames = on; redraw(); });
+  const mountainNames = mkToggle('Mountain Range Names', showMountainNames, on => { showMountainNames = on; redraw(); });
+  const disasters = mkToggle('Disasters', showDisasters, on => { showDisasters = on; syncMapEvents(); });
   const rivers = mkToggle('Rivers', showRivers, on => { showRivers = on; redraw(); });
   const roads = mkToggle('Roads', showRoads, on => { showRoads = on; syncTownElementVisibility(); redraw(); });
   const buildingDots = mkToggle('Building dots/squares', showBuildingDots, on => { showBuildingDots = on; placeIcons(); redraw(); });
@@ -19789,10 +19969,10 @@ function buildPanel() {
   const regionBoundaries = mkToggle('Region Boundaries', showRegionBoundaries, on => { showRegionBoundaries = on; redraw(); });
   const previousMovement = mkToggle('Unit previous movement arrows', showPreviousMovement, on => { showPreviousMovement = on; redraw(); });
   const labelArches = mkToggle('Country/geographic text arching', showLabelArches, on => { showLabelArches = on; redraw(); });
-  const riverNames = mkToggle('River names', showRiverNames, on => { showRiverNames = on; redraw(); });
-  const warNames = mkToggle('War names', showWarNames, on => { showWarNames = on; redraw(); });
+  const riverNames = mkToggle('River Names', showRiverNames, on => { showRiverNames = on; redraw(); });
+  const warNames = mkToggle('War Names', showWarNames, on => { showWarNames = on; redraw(); });
   warNames.setAttribute('title', 'Show war names and red shared territorial borders between civilizations at war.');
-  const townLabels = mkToggle('Townscape labels', showTownLabels, on => { showTownLabels = on; redraw(); });
+  const townLabels = mkToggle('Townscape Names', showTownLabels, on => { showTownLabels = on; redraw(); });
   const naturalFeatures = mkToggle('Natural features', showNaturalFeatures, on => { showNaturalFeatures = on; if (!on) hideNaturalMarkers(); redraw(); });
   const fogFootprint = mkToggle('Revealed terrain', showFogFootprint, on => { showFogFootprint = on; redraw(); });
   fogFootprint.setAttribute('title', 'When fog is off: dark gray gradients mark unexplored terrain boundaries; light gray gradients mark current line of sight.');
@@ -19814,6 +19994,8 @@ function buildPanel() {
     settlements: settlements.querySelector('fxs-checkbox'),
     buildingLabels: buildingLabels.querySelector('fxs-checkbox'),
     regionLabels: regionLabels.querySelector('fxs-checkbox'),
+    regionNames: regionNames.querySelector('fxs-checkbox'),
+    disasters: disasters.querySelector('fxs-checkbox'),
     islandNames: islandNames.querySelector('fxs-checkbox'), waterNames: waterNames.querySelector('fxs-checkbox'), mountainNames: mountainNames.querySelector('fxs-checkbox'),
     rivers: rivers.querySelector('fxs-checkbox'), roads: roads.querySelector('fxs-checkbox'),
     buildingDots: buildingDots.querySelector('fxs-checkbox'), unitDots: unitDots.querySelector('fxs-checkbox'),
@@ -19830,7 +20012,7 @@ function buildPanel() {
     fogFootprint: fogFootprint.querySelector('fxs-checkbox'),
     ...Object.fromEntries(TOWN_ELEMENT_OPTIONS.map(([name], i) => [name, townToggles[i].querySelector('fxs-checkbox')])),
   };
-  const toggleCols = [[terr, bord, regionBorders, regionBoundaries, fog, fogFootprint], [countries, civIcons, settlements, naturalFeatures, labelArches, buildingDots], [unit, unitDots, previousMovement, wond, rsrc, tradeRoutes], [regionLabels, islandNames, waterNames, mountainNames, riverNames, warNames], [rivers, roads, buildingLabels, townLabels], townToggles.slice(0, 5), townToggles.slice(5)];
+  const toggleCols = [[terr, bord, regionBorders, regionBoundaries, fog, fogFootprint], [countries, civIcons, settlements, naturalFeatures, labelArches, buildingDots], [unit, unitDots, previousMovement, wond, rsrc, tradeRoutes], [regionNames, regionLabels, islandNames, waterNames, mountainNames, riverNames, warNames], [rivers, roads, buildingLabels, townLabels, disasters], townToggles.slice(0, 5), townToggles.slice(5)];
   els.visibilityGrid = visibilityToggleGrid(toggleCols);
   controlRow.append(els.visibilityGrid);
   const centerGroup = document.createElement('div'); centerGroup.style.cssText = `display:flex;align-items:center;justify-content:center;flex-wrap:wrap;padding:0 ${ps(10)}px;`;
@@ -19842,6 +20024,7 @@ function buildPanel() {
   els.speedBtn = mkFxsBtn(PLAY_SPEED_LABELS[speedIdx], cycleSpeed);   // cycles 1x → 2x → 4x → 0.5x
   els.playbackRow = centerGroup;
   const viewRow = document.createElement('div'); els.viewRow = viewRow;
+  viewRow.classList.add('anthro-history-ui');
   viewRow.style.cssText = `display:flex;align-items:center;justify-content:center;width:100%;gap:${ps(12)}px;`;
   const zoomGroup = document.createElement('div');
   zoomGroup.style.cssText = `display:flex;align-items:center;gap:${ps(4)}px;`;
@@ -19997,7 +20180,7 @@ function reveal(frameAlreadyDrawn) {
   els.panel.style.visibility = 'hidden';
   els.panel.style.display = 'flex';
   if (els.playbackPanel) { els.playbackPanel.style.visibility = 'hidden'; els.playbackPanel.style.display = historyControlsExpanded ? 'flex' : 'none'; }
-  if (els.viewRow) els.viewRow.style.display = 'none';   // camera buttons are hidden; keys, wheel, edge-pan and gamepad still move the view
+  if (els.viewRow) els.viewRow.style.display = historyControlsExpanded ? 'flex' : 'none';
   // Scale the control cluster to fit the map width. Setting display:flex forces a synchronous layout, so we
   // can measure + apply the scale RIGHT NOW, in the same frame — this avoids the glitch where a rAF-only fit
   // set the transform but it wasn't painted until the next repaint (a mouse-move), leaving controls briefly
@@ -20081,7 +20264,7 @@ function requestShow(usePlacard) {
       if (frames.length && cellByIndex) { revealWhenBuilt = true; buildChunked(pos); }
       else {
         mapOpenPending = false;
-        if (usePlacard) showLoading('No replay data is available for this game.');
+        if (usePlacard) showLoading('No earlier chronicles are available.');
         else hideLoading();
         updateControls();
         err('map not shown: no recorded frames or map layout is unavailable');
@@ -20204,7 +20387,7 @@ function prepareCivPickerMap() {
 function leaveCivPickerMap() {
   const saved = civPickerSnapshot;
   civPickerSnapshot = null;
-  hideRegionHover(true); civPickerGeography = null; civPickerTiles = null;
+  hideRegionHover(true); civPickerGeography = null; civPickerTiles = null; civPickerNames = null;
   if (!saved) return;
   if (!saved.visible) closePanel();
   civPickerMapOptions(saved.options);
@@ -20230,7 +20413,7 @@ function installCivSwitchPicker() {
     document, scale: ps, getApi: () => Autoplay, getSession: civSwitchSession,
     resume: () => InterfaceMode.switchToDefault(),
     returnToPause: () => InterfaceMode.switchTo('INTERFACEMODE_PAUSE_MENU'),
-    label: id => Locale.compose(Players.get(id).civilizationFullName),
+    label: id => civPickerNames?.get(id) || Locale.compose(Players.get(id).civilizationFullName),
     reportError: message => {
       err(`civilization switching: ${message}`);
       if (!civSwitchPicker.active) DialogBoxManager.createDialog_Confirm({ title: 'Civilization switching', body: message });
@@ -20244,6 +20427,7 @@ function installCivSwitchPicker() {
           alive: new Set(civSwitchSession().alive), local: GameContext.localPlayerID };
         const options = Object.fromEntries(Object.keys(civPickerSnapshot.options).map(key => [key, false]));
         options.showTerritory = options.showCountryLabels = options.showCivIcons = true;
+        options.showLabelArches = true;
         historyControlsExpanded = false; syncHistoryFocus(false);
         territoryTownAuto = false;
         for (const name of Object.keys(townElementVisibility)) townElementVisibility[name] = false;
@@ -20253,7 +20437,7 @@ function installCivSwitchPicker() {
         suppressFog = true;
         try {
           for (const [name, checkbox] of Object.entries(els.mapToggleCheckboxes)) {
-            checkbox.setAttribute('selected', ['territory', 'countryLabels', 'civIcons'].includes(name) ? 'true' : 'false');
+            checkbox.setAttribute('selected', ['territory', 'countryLabels', 'civIcons', 'labelArches'].includes(name) ? 'true' : 'false');
           }
         } finally { suppressFog = false; }
         if (mapVisible && !mapOpenPending) { prepareCivPickerMap(); applyMapView(); redraw(); }

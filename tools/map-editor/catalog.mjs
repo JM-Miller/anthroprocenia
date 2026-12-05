@@ -1,7 +1,8 @@
 import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { directions, terrains, projectGeography } from './project.mjs';
-import { geographyFields, GIANT_EARTH_ATLAS } from '../../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-geography.js';
+import { geographyFields } from '../../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-geography.js';
+import { geographyPalette } from '../../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-hierarchy.js';
 
 async function children(path) {
   try { return await readdir(path, { withFileTypes: true }); }
@@ -60,7 +61,6 @@ export async function loadCatalog(gameDirectory, modDirectory, base) {
   const geography = projectGeography(base);
   const names = Object.fromEntries(Object.keys(geographyFields).map(field => [field,
     [...new Set(Object.values(geography[field]))].sort()]));
-  names.regionName = [...new Set([...names.regionName, ...Object.keys(GIANT_EARTH_ATLAS)])].sort();
-  names.subregionName = [...new Set([...names.subregionName, ...Object.values(GIANT_EARTH_ATLAS).flat().map(([name]) => name)])].sort();
+  for (const [field, values] of Object.entries(geographyPalette())) names[field] = [...new Set([...names[field], ...values])].sort();
   return { terrain: terrains, ...Object.fromEntries(Object.entries(groups).map(([key, values]) => [key, [...values].sort()])), ...names, directions };
 }

@@ -200,7 +200,7 @@ async function fixture(t) {
     await mkdir(join(directory, 'ui', 'geography'), { recursive: true });
     await writeFile(join(directory, 'ui', 'geography', 'anthroprocenia-geography.js'), 'fixture integration');
     await writeFile(join(directory, relative), emptyModule);
-    for (const file of ['anthroprocenia.modinfo', ...['map', 'generation', 'editor', 'data', 'geography', 'source']
+    for (const file of ['anthroprocenia.modinfo', ...['map', 'generation', 'editor', 'data', 'geography', 'hierarchy', 'geography-data', 'source']
       .map(name => join('maps', 'colossal-earth', `anthro-colossal-earth-${name}.js`))]) {
       await writeFile(join(directory, file), 'fixture integration');
     }

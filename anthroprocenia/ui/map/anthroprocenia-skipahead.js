@@ -122,16 +122,16 @@ export class SkipAheadController {
     this.api = api;
     this.active = true;
     this.reason = '';
-    this.state = { phase: 'running', paused: false, elapsed: 0, requested: turns, message: 'AI simulation is running. Processing real turns can take time.' };
+    this.state = { phase: 'running', paused: false, elapsed: 0, requested: turns, message: 'Your council governs while the years pass. This may take time.' };
     try {
       this.listen('TurnBegin', () => {
-        if (!this.progress()) this.stop('Age transition: return to the game for your Age choices.');
+        if (!this.progress()) this.stop('A new Age dawns. Return to choose your civilization’s path.');
         else if (this.state.elapsed >= turns) this.stop('target');
         else this.publish();
       });
       this.listen('AutoplayEnded', () => this.finish());
-      this.listen('GameAgeEnded', () => this.stop('Age ended: return to the game for your Age choices.'));
-      this.listen('TeamVictory', () => this.stop('The game ended.'));
+      this.listen('GameAgeEnded', () => this.stop('The Age has ended. Return to choose your civilization’s path.'));
+      this.listen('TeamVictory', () => this.stop('Victory has been declared.'));
       this.listen('PlayerDefeat', data => { if (data && data.player === start.player) this.stop('Your civilization was defeated.'); });
       for (const name of ['LoadComplete', 'GameStarted']) this.listen(name, () => this.stop('The game session changed.'));
       api.setTurns(turns);
@@ -151,7 +151,7 @@ export class SkipAheadController {
       const paused = !this.state.paused;
       this.api.setPause(paused);
       this.state.paused = paused;
-      this.state.message = paused ? 'Autoplay paused. Press the center button to resume.' : 'AI simulation is running. Processing real turns can take time.';
+      this.state.message = paused ? 'The chronicle is paused. Press the center button to resume.' : 'Your council governs while the years pass. This may take time.';
       this.publish();
     } catch (error) { this.fail(error); }
   }
@@ -330,7 +330,7 @@ export function createSkipAheadPanel({ document, scale, getBounds, getState, eng
       if (updateInput) yearInput.value = yearText;
       yearInput.disabled = controller.active;
       const turns = validate ? duration(state) : Math.max(0, targetTurn - state.turn);
-      estimate.textContent = `Target: ${calendarDateLabel(date, targetTurn)}. ${turns} real turns.`;
+      estimate.textContent = `Target: ${calendarDateLabel(date, targetTurn)}. ${turns} turns to pass.`;
       submit.setAttribute('aria-disabled', String(controller.active || !state.realistic || targetAge !== state.age || targetTurn <= state.turn));
       errors.textContent = ''; lastError = '';
     } catch (error) { estimate.textContent = ''; submit.setAttribute('aria-disabled', 'true'); showError(error); }

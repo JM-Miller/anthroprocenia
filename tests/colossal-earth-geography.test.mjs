@@ -6,6 +6,67 @@ import { reconcileEarthRegions, reconcileEarthStarts } from '../anthroprocenia/m
 import { earthEditorHooks } from '../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-editor.js';
 import { parseProjectModule } from '../tools/map-editor/project.mjs';
 import { reconcileProjectStarts } from '../tools/map-editor/reconcile.mjs';
+import { editorMap } from '../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-editor-map.js';
+import { geographyTiles, hierarchyTileNames, prepareHierarchyPaint, projectHierarchy } from '../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-hierarchy.js';
+
+test('shared geography exactly partitions all authored tiles through four contained hierarchy levels', () => {
+  const geography = projectHierarchy(editorMap);
+  let parents = null;
+  for (const layer of ['continents', 'subcontinents', 'regions', 'subregions']) {
+    const coverage = new Set(), records = new Map(geography[layer].map(area => [area.id, new Set(area.tiles)]));
+    for (const area of geography[layer]) for (const plot of area.tiles) {
+      assert.ok(!coverage.has(plot), `${layer} overlap at ${plot}`);
+      coverage.add(plot);
+      if (parents) assert.ok(parents.get(area.parentId)?.has(plot), `${area.name} escapes its parent`);
+    }
+    assert.equal(coverage.size, 16384);
+    parents = records;
+  }
+  for (const [plot, tile] of editorMap.tiles.entries()) if (tile.authored.includes('subregionName')) {
+    assert.equal(geography.fieldMaps.subregionName[plot], tile.subregionName || '');
+    assert.equal(geography.subregions.find(area => area.id === geography.subregionForTile.get(plot)).name, tile.subregionName || '');
+  }
+  for (const name of ['Provence', 'Aquitaine', 'Brittany']) {
+    const leaf = geography.subregions.find(area => area.name === name);
+    assert.ok(leaf?.tiles.length);
+    assert.deepEqual(hierarchyTileNames(editorMap.tiles[leaf.tiles[0]], leaf.tiles[0]).map(area => area.name),
+      ['Europe', 'Western Europe', 'France', name]);
+  }
+  for (const name of ['Western Siberia', 'Eastern Siberia', 'Eastern Steppe']) {
+    const leaf = geography.subregions.find(area => area.name === name);
+    assert.ok(leaf?.tiles.length, name);
+    assert.deepEqual(hierarchyTileNames(editorMap.tiles[leaf.tiles[0]], leaf.tiles[0]).map(area => area.name),
+      ['Asia', 'North Asia', 'Siberia', name]);
+  }
+});
+
+test('painting a hierarchy child moves its complete ancestry and changing a parent never invents named descendants', () => {
+  const tile = { terrain: 'TERRAIN_GRASS', authored: [] }, plot = 7525;
+  prepareHierarchyPaint(tile, 'subregionName', 'Provence');
+  tile.subregionName = 'Provence'; tile.authored.push('subregionName');
+  assert.deepEqual(hierarchyTileNames(tile, plot).map(area => area.name), ['Europe', 'Western Europe', 'France', 'Provence']);
+  prepareHierarchyPaint(tile, 'regionName', 'Siberia');
+  tile.regionName = 'Siberia';
+  assert.deepEqual(hierarchyTileNames(tile, plot).map(area => area.name), ['Asia', 'North Asia', 'Siberia', '']);
+  tile.continentName = 'Europe';
+  assert.throws(() => hierarchyTileNames(tile, plot), /Conflicting geographic parent/);
+});
+
+test('painting an existing island name replaces its complete footprint with exactly the painted tiles', () => {
+  const project = structuredClone(editorMap);
+  for (const tile of project.tiles) tile.authored = tile.authored.filter(field => field !== 'islandName');
+  const plots = [7525, 7526];
+  for (const plot of plots) {
+    project.tiles[plot].islandName = 'Sumatra';
+    project.tiles[plot].authored.push('islandName');
+  }
+  const geography = projectHierarchy(project);
+  assert.deepEqual(geography.features.find(feature => feature.name === 'Sumatra' && feature.type === 'island').tiles, plots);
+  assert.deepEqual(Object.keys(geography.fieldMaps.islandName).filter(plot => geography.fieldMaps.islandName[plot] === 'Sumatra').map(Number), plots);
+  assert.throws(() => geographyTiles('1-3,3', 10), /Repeated/);
+  assert.throws(() => geographyTiles('8-10', 10), /outside/);
+  assert.throws(() => geographyTiles('4-2', 10), /outside/);
+});
 
 function world() {
   const width = 12, height = 8, plot = (x, y) => y * width + x;

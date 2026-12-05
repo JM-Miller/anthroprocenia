@@ -7,6 +7,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { createProject, validateProject, serializeProject, parseProjectModule, projectGeography } from './project.mjs';
 import { loadCatalog } from './catalog.mjs';
+import { geographyDefinition } from '../../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-geography-data.js';
 
 const exec = promisify(execFile);
 const directory = fileURLToPath(new URL('.', import.meta.url));
@@ -20,6 +21,8 @@ const runtimeFiles = ['anthroprocenia.modinfo', join('maps', 'colossal-earth', '
   join('maps', 'colossal-earth', 'anthro-colossal-earth-generation.js'),
   join('maps', 'colossal-earth', 'anthro-colossal-earth-editor.js'),
   join('maps', 'colossal-earth', 'anthro-colossal-earth-geography.js'),
+  join('maps', 'colossal-earth', 'anthro-colossal-earth-hierarchy.js'),
+  join('maps', 'colossal-earth', 'anthro-colossal-earth-geography-data.js'),
   join('maps', 'colossal-earth', 'anthro-colossal-earth-source.js'),
   join('maps', 'colossal-earth', 'anthro-colossal-earth-data.js')];
 
@@ -100,6 +103,8 @@ export function createEditorServer(options) {
     ['/editor.css', [join(directory, 'editor.css'), 'text/css']],
     ['/editor.mjs', [join(directory, 'editor.mjs'), 'text/javascript']],
     ['/geography.mjs', [join(options.sourceDirectory, 'maps', 'colossal-earth', 'anthro-colossal-earth-geography.js'), 'text/javascript']],
+    ['/hierarchy.mjs', [join(options.sourceDirectory, 'maps', 'colossal-earth', 'anthro-colossal-earth-hierarchy.js'), 'text/javascript']],
+    ['/anthro-colossal-earth-geography-data.js', [join(options.sourceDirectory, 'maps', 'colossal-earth', 'anthro-colossal-earth-geography-data.js'), 'text/javascript']],
     ['/shared/anthroprocenia-ui.js', [join(options.sourceDirectory, 'ui', 'map', 'anthroprocenia-ui.js'), 'text/javascript']],
   ]);
   return createServer(async (request, response) => {
@@ -113,6 +118,11 @@ export function createEditorServer(options) {
       const expected = `127.0.0.1:${serverPort(response)}`;
       if (request.headers.host !== expected || (request.headers.origin && request.headers.origin !== `http://${expected}`)) {
         throw statusError('Only the local editor may access this server.', 403);
+      }
+      if (options.hierarchyRevision && ['/api/project', '/api/save'].includes(request.url) &&
+          (hash(await readFile(join(options.sourceDirectory, 'data', 'geography-hierarchy.xml'))) !== options.hierarchyRevision ||
+           hash(await readFile(join(options.sourceDirectory, 'maps', 'colossal-earth', 'anthro-colossal-earth-geography-data.js'))) !== options.hierarchyModuleRevision)) {
+        throw statusError('The geographic hierarchy changed. Export unsaved work, rebuild the geography, then restart the editor.', 409);
       }
       if (request.method === 'GET' && request.url === '/api/session') return send(200, { token });
       if (request.method === 'GET' && request.url === '/api/catalog') return send(200, options.catalog);
@@ -160,10 +170,15 @@ async function main() {
   const gameDirectory = process.env.ANTHRO_CIV7_PATH ||
     "C:\\Program Files (x86)\\Steam\\steamapps\\common\\Sid Meier's Civilization VII";
   if (!process.env.LOCALAPPDATA) throw new Error('LOCALAPPDATA is required to locate the installed mod.');
+  const hierarchyRevision = hash(await readFile(join(modDirectory, 'data', 'geography-hierarchy.xml')));
+  if (hierarchyRevision !== geographyDefinition.sourceHash) {
+    throw new Error('Geography XML changed. Run python .\\tools\\build-geography.py before starting the editor.');
+  }
+  const hierarchyModuleRevision = hash(await readFile(join(modDirectory, 'maps', 'colossal-earth', 'anthro-colossal-earth-geography-data.js')));
   const baseProject = createProject(await readFile(join(modDirectory, 'maps', 'colossal-earth', 'anthro-colossal-earth-coordinates.sql'), 'utf8'));
   const catalog = await loadCatalog(gameDirectory, modDirectory, baseProject);
   validateProject(baseProject, catalog);
-  const options = { sourceDirectory: modDirectory,
+  const options = { sourceDirectory: modDirectory, hierarchyRevision, hierarchyModuleRevision,
     installedDirectory: join(process.env.LOCALAPPDATA, 'Firaxis Games', "Sid Meier's Civilization VII", 'Mods', 'anthroprocenia'),
     backupDirectory: join(directory, 'backups'), baseProject, catalog, isGameRunning: gameRunning };
   const server = createEditorServer(options);

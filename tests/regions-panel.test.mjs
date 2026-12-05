@@ -91,6 +91,25 @@ function element() {
 function fire(element, type, extra = {}) {
   for (const fn of element.events[type] || []) fn({ type, button: 0, preventDefault() {}, stopPropagation() {}, ...extra });
 }
+test('four geographic levels remain nested, independently selectable and searchable through their full ancestry', () => {
+  const geography = {
+    continents: [{ id: 'eu', name: 'Europe', tiles: [0, 1] }],
+    subcontinents: [{ id: 'we', parentId: 'eu', name: 'Western Europe', tiles: [0, 1] }],
+    regions: [{ id: 'fr', parentId: 'we', name: 'France', tiles: [0, 1] }],
+    subregions: [{ id: 'pr', parentId: 'fr', name: 'Provence', tiles: [0, 1] }],
+    regionForTile: new Map([[0, 'fr'], [1, 'fr']]),
+  };
+  const panel = new RegionsPanel({ document: { body: element(), createElement: element }, scale: n => n, className: 'chrome', onHighlight() {} });
+  const rows = regionRows(geography, new Map(), new Map(), [], [2, 0], () => '');
+  assert.ok(rows.every(row => row.tiles === 1 && row.tileIndices.length === 1 && row.tileIndices[0] === 0));
+  panel.update(rows);
+  assert.deepEqual(panel.slots.filter(slot => slot.row).map(slot => slot.row.id), ['eu']);
+  panel.search.value = 'Provence'; fire(panel.search, 'input');
+  assert.deepEqual(panel.slots.filter(slot => slot.row).map(slot => slot.row.id), ['eu', 'we', 'fr', 'pr']);
+  assert.deepEqual(panel.slots.filter(slot => slot.row).map(slot => slot.row.depth), [0, 1, 2, 3]);
+  fire(panel.slots[1].button, 'click');
+  assert.equal(panel.selected, 'we');
+});
 test('sub-regions retain independent fog-safe statistics, nesting, highlighting and scroll through updates and expansion', t => {
   let time = 1000;
   t.mock.method(Date, 'now', () => time);
@@ -270,13 +289,13 @@ test('region-type toggles compose with search, reset paging and preserve selecti
   assert.equal(panel.counter.textContent, '0-0 of 0');
   assert.match(panel.status.textContent, /No regions match/);
   toggle('Region');
-  for (const type of ['Mountains', 'River', 'Continent', 'Sub-region', 'Territory']) toggle(type);
+  for (const type of ['Mountains', 'River', 'Continent', 'Subcontinent', 'Sub-region', 'Territory']) toggle(type);
   assert.equal(panel.types.size, 0);
   toggle('Island');
   assert.equal(panel.slots[0].row.id, 4, 're-enabling a type still honors the search');
   assert.equal(panel.slots.length, 40, 'filtering reuses the bounded row pool');
   panel.reset();
-  assert.deepEqual([...panel.types], ['Region', 'Island', 'Water', 'Mountains', 'River', 'Continent', 'Sub-region', 'Territory']);
+  assert.deepEqual([...panel.types], ['Region', 'Island', 'Water', 'Mountains', 'River', 'Continent', 'Subcontinent', 'Sub-region', 'Territory']);
   assert.ok(panel.typeButtons.every(({ button }) => button.attrs['aria-pressed'] === 'true'));
   panel.update(rows);
   assert.match(panel.counter.textContent, /of 95$/);

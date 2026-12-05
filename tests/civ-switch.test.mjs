@@ -1,8 +1,62 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFile } from 'node:fs/promises';
+import { runInNewContext } from 'node:vm';
 import { loadModule } from './load.mjs';
 
 const { switchLocalCivilization, CivSwitchPicker, syncCivSwitchPauseMenu } = await loadModule('anthroprocenia-civ-switch.js');
+const playback = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-playback.js', import.meta.url), 'utf8');
+function playbackFunction(name) {
+  const start = playback.indexOf(`function ${name}(`);
+  return playback.slice(start, playback.indexOf('\n}', start) + 2);
+}
+test('picker entry enables arching regardless of saved visibility settings and restores those settings on exit', () => {
+  const savedOptions = { showTerritory: false, showCountryLabels: false, showCivIcons: false, showLabelArches: false };
+  let options = { ...savedOptions };
+  const checkbox = { setAttribute() {} };
+  const context = {
+    CivSwitchPicker: class { constructor(config) { Object.assign(this, config); this.active = false; } },
+    document: { body: {}, head: { appendChild() {} }, getElementById: () => null, querySelector: () => null,
+      createElement: () => ({}) },
+    window: { addEventListener() {} }, engine: { on() {} }, ps: n => n,
+    Autoplay: {}, civSwitchSession: () => ({ alive: [0, 1] }), GameContext: { localPlayerID: 0 },
+    InterfaceMode: {}, Locale: { compose: value => value }, CIV_SWITCH_PAUSE_STYLES: '',
+    els: { panel: {}, mapToggleCheckboxes: { labelArches: checkbox } }, mapVisible: false,
+    townElementVisibility: { towns: true }, historyControlsExpanded: true, territoryTownAuto: true,
+    viewZoom: 3, mapPanX: 4, mapPanY: 5, viewAspectY: 0.8,
+    civPickerMapOptions(value) { if (value) options = value; return options; },
+    deactivateMiniMap() {}, syncHistoryFocus() {}, requestShow() {}, syncTownElementVisibility() {},
+    hideRegionHover() {}, closePanel() {}, updatePanelControls() {}, invalidateGameOverlayCache() {},
+    civPickerGeography: {}, civPickerTiles: {}, civPickerNames: new Map(),
+    syncCivSwitchPauseMenu() {},
+  };
+  runInNewContext(playbackFunction('leaveCivPickerMap') + '\n' + playbackFunction('installCivSwitchPicker'), context);
+  context.installCivSwitchPicker();
+  context.civSwitchPicker.map.enter();
+  assert.equal(options.showLabelArches, true);
+  assert.equal(options.showCountryLabels, true);
+  context.civSwitchPicker.map.leave();
+  assert.deepEqual(options, savedOptions);
+  assert.equal(context.viewZoom, 3);
+  assert.equal(context.civPickerNames, null);
+});
+test('picker country labels retain complete country titles while normal map labels retain abbreviations', () => {
+  const full = 'The Grand Confederation of Gaulia Celtia', captured = [];
+  const context = {
+    countryDom: { el: {} }, showCountryLabels: false, showCivIcons: false, showBorders: true,
+    frames: [{}], countryLabelSlots: [], civSwitchPicker: { active: true },
+    countryTerritories: () => new Map([[1, [10]]]), identityForPos: () => new Map([[1, ['Leader', 'Gaulia Celtia']]]),
+    settlementsForPos: () => new Map(), replayEraKey: () => 'AGE_ANTIQUITY', pos: 0,
+    majorCountryNames: () => new Map([[1, full]]), shortCountryLabels: () => new Map([[1, 'Gaulia Celtia']]),
+    ownerMeta: () => ({ kind: 'major' }), drawCivBorderLabels: (frame, vis, placements) => captured.push(placements[0].text),
+  };
+  runInNewContext(playbackFunction('drawCountryLabelLayer'), context);
+  context.drawCountryLabelLayer(new Map(), null);
+  assert.equal(context.civPickerNames.get(1), full);
+  context.civSwitchPicker.active = false;
+  context.drawCountryLabelLayer(new Map(), null);
+  assert.deepEqual(captured, [full, 'Gaulia Celtia']);
+});
 function session() {
   let state = { multiplayer: false, hotseat: false, autoplay: false, local: 0, observer: 0, humans: [0], alive: [0, 1, 2], turn: 7 };
   const calls = [];

@@ -35,6 +35,27 @@ function database(schema = `CREATE TABLE StartPosition (
   return db;
 }
 
+test('requested six civilization homelands reload with distinct local starts', t => {
+  const db = database();
+  t.after(() => db.close());
+  const points = {
+    PUEBLO: [138, 61], DUTCH: [15, 71], BELGAE: [15, 68],
+    BELGIUM: [15, 70], FLORENCE: [20, 60], TYRE: [36, 53],
+  };
+  db.exec(sql);
+  db.exec(sql);
+  for (const [key, [x, y]] of Object.entries(points)) {
+    const starts = db.prepare('SELECT X,Y,AlternateStart FROM StartPosition WHERE Civilization=?')
+      .all(`CIVILIZATION_ANTHRO_${key}`);
+    assert.equal(starts.length, 5, key);
+    assert.deepEqual(starts.filter(point => !point.AlternateStart).map(point => [point.X, point.Y]), [[x, y]], key);
+    for (let i = 0; i < starts.length; i++) for (let j = i + 1; j < starts.length; j++) {
+      const distance = hexDistance(starts[i], starts[j]);
+      assert.ok(distance >= 2 && distance <= 4, `${key}: pairwise nearby candidates`);
+    }
+  }
+});
+
 test('every expansion civilization retains its primary and nearby alternate starts on reload', async t => {
   const db = database();
   t.after(() => db.close());
@@ -113,6 +134,8 @@ test('installed YnAMP consumes the homeland starts on real, settleable terrain',
   const cityMarkers = [...cityData.matchAll(/<Replace\b[^>]*\/>/g)].map(([row]) =>
     Object.fromEntries([...row.matchAll(/(\w+)="([^"]*)"/g)].map(([, key, value]) => [key, value])));
   const homelandCities = {
+    PUEBLO: 'SANTA_FE', DUTCH: 'AMSTERDAM', BELGAE: 'REIMS', BELGIUM: 'BRUSSELS',
+    FLORENCE: 'FIRENZE',
     CALEDONIA: 'INVERNESS', IRELAND_MODERN: 'DUBLIN',
     THRACE: 'PLOVDIV', SCYTHIA: 'KHERSON', NORDIC: 'ODENSE', PICTISH: 'INVERNESS',
     ZIMBABWE: 'MASVINGO', BYZANTIUM: 'ISTANBUL', AYUTTHAYA: 'AYUTTHAYA', AZTEC: 'MEXICO_CITY',
@@ -130,6 +153,8 @@ test('installed YnAMP consumes the homeland starts on real, settleable terrain',
   vm.runInContext((await readFile(join(ynamp, 'maps', 'earth-map-context.js'), 'utf8')).replace(/^export /gm, ''), context);
   const candidates = context.buildTSLCandidateMap();
   const continents = {
+    PUEBLO: 'NORTH_AMERICA', DUTCH: 'GERMANIA', BELGAE: 'FRANCIA', BELGIUM: 'FRANCIA',
+    FLORENCE: 'ITALIA', TYRE: 'ANATOLIA',
     CALEDONIA: 'BRITTANIA', IRELAND_MODERN: 'BRITTANIA',
     GAELS: 'BRITTANIA', IRELAND: 'BRITTANIA', ATHABASKANS: 'NORTH_AMERICA',
     BRITONS: 'BRITTANIA', SUEBI: 'GERMANIA', XIONGNU: 'CENTRAL_ASIA', CARALANS: 'SOUTH_AMERICA',

@@ -26,6 +26,14 @@ export const UNIT_ART_DONORS = {
   "UNIT_ANTHRO_TAINO_2": "UNIT_WARRIOR",
   "UNIT_ANTHRO_TAINO_3": "UNIT_WARRIOR",
   "UNIT_ANTHRO_TAINO_4": "UNIT_SCOUT",
+  "UNIT_ANTHRO_TYRE_1": "UNIT_WARRIOR",
+  "UNIT_ANTHRO_TYRE_2": "UNIT_SPEARMAN",
+  "UNIT_ANTHRO_TYRE_3": "UNIT_PHALANX",
+  "UNIT_ANTHRO_TYRE_4": "UNIT_SCOUT",
+  "UNIT_ANTHRO_BELGAE_1": "UNIT_WARRIOR",
+  "UNIT_ANTHRO_BELGAE_2": "UNIT_SPEARMAN",
+  "UNIT_ANTHRO_BELGAE_3": "UNIT_PHALANX",
+  "UNIT_ANTHRO_BELGAE_4": "UNIT_SCOUT",
   "UNIT_ANTHRO_IBERIA_1": "UNIT_WARRIOR",
   "UNIT_ANTHRO_IBERIA_2": "UNIT_SPEARMAN",
   "UNIT_ANTHRO_IBERIA_3": "UNIT_PHALANX",
@@ -60,6 +68,18 @@ export const UNIT_ART_DONORS = {
   "UNIT_ANTHRO_INNU_1": "UNIT_ARCHER",
   "UNIT_ANTHRO_INNU_2": "UNIT_ARCHER",
   "UNIT_ANTHRO_INNU_3": "UNIT_SCOUT",
+  "UNIT_ANTHRO_FLORENCE_1": "UNIT_SWORDSMAN",
+  "UNIT_ANTHRO_FLORENCE_2": "UNIT_MAN_AT_ARMS",
+  "UNIT_ANTHRO_FLORENCE_3": "UNIT_PIKEMAN",
+  "UNIT_ANTHRO_FLORENCE_4": "UNIT_SCOUT",
+  "UNIT_ANTHRO_PUEBLO_1": "UNIT_HEAVY_ARCHER",
+  "UNIT_ANTHRO_PUEBLO_2": "UNIT_HEAVY_ARCHER",
+  "UNIT_ANTHRO_PUEBLO_3": "UNIT_HEAVY_ARCHER",
+  "UNIT_ANTHRO_PUEBLO_4": "UNIT_SCOUT",
+  "UNIT_ANTHRO_DUTCH_1": "UNIT_SWORDSMAN",
+  "UNIT_ANTHRO_DUTCH_2": "UNIT_MAN_AT_ARMS",
+  "UNIT_ANTHRO_DUTCH_3": "UNIT_PIKEMAN",
+  "UNIT_ANTHRO_DUTCH_4": "UNIT_SCOUT",
   "UNIT_ANTHRO_MADAGASCAR_1": "UNIT_SWORDSMAN",
   "UNIT_ANTHRO_MADAGASCAR_2": "UNIT_MAN_AT_ARMS",
   "UNIT_ANTHRO_MADAGASCAR_3": "UNIT_PIKEMAN",
@@ -148,6 +168,10 @@ export const UNIT_ART_DONORS = {
   "UNIT_ANTHRO_INUIT_2": "UNIT_HEAVY_ARCHER",
   "UNIT_ANTHRO_INUIT_3": "UNIT_HEAVY_ARCHER",
   "UNIT_ANTHRO_INUIT_4": "UNIT_SCOUT",
+  "UNIT_ANTHRO_BELGIUM_1": "UNIT_LINE_INFANTRY",
+  "UNIT_ANTHRO_BELGIUM_2": "UNIT_RIFLEMAN",
+  "UNIT_ANTHRO_BELGIUM_3": "UNIT_INFANTRY_COMPANY",
+  "UNIT_ANTHRO_BELGIUM_4": "UNIT_EXPLORER",
   "UNIT_ANTHRO_IRELAND_MODERN_1": "UNIT_LINE_INFANTRY",
   "UNIT_ANTHRO_IRELAND_MODERN_2": "UNIT_RIFLEMAN",
   "UNIT_ANTHRO_IRELAND_MODERN_3": "UNIT_INFANTRY_COMPANY",
@@ -238,6 +262,8 @@ export const CIVILIZATION_BACKGROUNDS = {
   "anthro_javanese": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_javanese.png",
   "anthro_slavic": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_slavic.png",
   "anthro_taino": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_taino.png",
+  "anthro_tyre": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_tyre.png",
+  "anthro_belgae": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_belgae.png",
   "anthro_iberia": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_iberia.png",
   "anthro_thrace": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_thrace.png",
   "anthro_scythia": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_scythia.png",
@@ -248,6 +274,9 @@ export const CIVILIZATION_BACKGROUNDS = {
   "anthro_nahuatl": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_nahuatl.png",
   "anthro_algonquin": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_algonquin.png",
   "anthro_innu": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_innu.png",
+  "anthro_florence": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_florence.png",
+  "anthro_pueblo": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_pueblo.png",
+  "anthro_dutch": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_dutch.png",
   "anthro_madagascar": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_madagascar.png",
   "anthro_caledonia": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_caledonia.png",
   "anthro_ireland": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_ireland.png",
@@ -270,6 +299,7 @@ export const CIVILIZATION_BACKGROUNDS = {
   "anthro_taino_exploration": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_taino_exploration.png",
   "anthro_purupecha": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_purupecha.png",
   "anthro_inuit": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_inuit.png",
+  "anthro_belgium": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_belgium.png",
   "anthro_ireland_modern": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_ireland_modern.png",
   "anthro_ashanti": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_ashanti.png",
   "anthro_wafdist_egypt": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_wafdist_egypt.png",
@@ -434,6 +464,42 @@ export const CUSTOM_CIV_EMBLEM_CHOICES = {
     {
       "name": "Riverbank Settlement",
       "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_taino.png"
+    }
+  ],
+  "ANTHRO_TYRE": [
+    {
+      "name": "Dye Workshop",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_tyre_1.png"
+    },
+    {
+      "name": "Merchant Warehouse",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_tyre_2.png"
+    },
+    {
+      "name": "Coastal Vineyard",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_tyre.png"
+    },
+    {
+      "name": "Harbor Quarter",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_tyre.png"
+    }
+  ],
+  "ANTHRO_BELGAE": [
+    {
+      "name": "Raised Granary",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_belgae_1.png"
+    },
+    {
+      "name": "Metalworking Hall",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_belgae_2.png"
+    },
+    {
+      "name": "Enclosed Farmstead",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_belgae.png"
+    },
+    {
+      "name": "Oppidum Ward",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_belgae.png"
     }
   ],
   "ANTHRO_IBERIA": [
@@ -614,6 +680,60 @@ export const CUSTOM_CIV_EMBLEM_CHOICES = {
     {
       "name": "Seasonal Gathering",
       "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_innu.png"
+    }
+  ],
+  "ANTHRO_FLORENCE": [
+    {
+      "name": "Guildhall",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_florence_1.png"
+    },
+    {
+      "name": "Art Workshop",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_florence_2.png"
+    },
+    {
+      "name": "Villa Garden",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_florence.png"
+    },
+    {
+      "name": "Artisan Quarter",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_florence.png"
+    }
+  ],
+  "ANTHRO_PUEBLO": [
+    {
+      "name": "Terraced House",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_pueblo_1.png"
+    },
+    {
+      "name": "Pottery Workshop",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_pueblo_2.png"
+    },
+    {
+      "name": "Runoff Garden",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_pueblo.png"
+    },
+    {
+      "name": "Plaza Neighborhood",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_pueblo.png"
+    }
+  ],
+  "ANTHRO_DUTCH": [
+    {
+      "name": "Exchange House",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_dutch_1.png"
+    },
+    {
+      "name": "Printing Workshop",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_dutch_2.png"
+    },
+    {
+      "name": "Polder",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_dutch.png"
+    },
+    {
+      "name": "Canal Ward",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_dutch.png"
     }
   ],
   "ANTHRO_MADAGASCAR": [
@@ -1010,6 +1130,24 @@ export const CUSTOM_CIV_EMBLEM_CHOICES = {
     {
       "name": "Coastal Gathering",
       "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_inuit.png"
+    }
+  ],
+  "ANTHRO_BELGIUM": [
+    {
+      "name": "Engineering Institute",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_belgium_1.png"
+    },
+    {
+      "name": "Industrial Exchange",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_belgium_2.png"
+    },
+    {
+      "name": "Market Garden",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_belgium.png"
+    },
+    {
+      "name": "Industrial Borough",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_belgium.png"
     }
   ],
   "ANTHRO_IRELAND_MODERN": [

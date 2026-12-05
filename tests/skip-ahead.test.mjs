@@ -171,7 +171,7 @@ test('target-year input and season slider synchronize, begin exact native autopl
   assert.equal(season.getAttribute('aria-valuetext'), 'Winter');
   assert.equal(input.value, '401 CE');
   assert.equal(h.byId('anthro-skip-target-year').getAttribute('aria-valuetext'), '401 CE (Turn 8)');
-  assert.ok(h.panel.element.children[1].children.some(element => element.textContent === 'Target: Winter 401 CE (Turn 8). 7 real turns.'));
+  assert.ok(h.panel.element.children[1].children.some(element => element.textContent === 'Target: Winter 401 CE (Turn 8). 7 turns to pass.'));
   h.fire(h.byLabel('Begin Autoplay'), 'keydown', { key: 'Enter' });
   assert.equal(h.panel.controller.state.requested, 7);
   assert.equal(h.panel.element.children[1].style.display, 'none');

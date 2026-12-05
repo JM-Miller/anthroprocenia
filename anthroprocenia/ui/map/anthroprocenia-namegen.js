@@ -53,6 +53,9 @@ const FAMILIES = {
 
 // These smaller pools retain whole attested names instead of combining unrelated language families.
 for (const [family, male, female, surnames, places] of [
+  ['pueblo', ['Pope', 'Juan', 'Diego', 'Luis'], ['Maria', 'Isabel', 'Ana', 'Catalina'], ['Naranjo', 'Chavez', 'Romero', 'Garcia'], ['Taos', 'Acoma', 'Zuni', 'Hopi Mesa']],
+  ['dutch', ['Willem', 'Johan', 'Pieter', 'Hendrick'], ['Maria', 'Anna', 'Judith', 'Cornelia'], ['de Vries', 'van Rijn', 'de Witt', 'Huygens'], ['Leiden', 'Delft', 'Haarlem', 'Hoorn']],
+  ['belgian', ['Adolphe', 'Emile', 'Jan', 'Jules'], ['Marie', 'Isala', 'Helene', 'Anna'], ['de Smet', 'Peeters', 'Lambert', 'Dubois'], ['Brussel', 'Gent', 'Liege', 'Namur']],
   ['irish', ['Aed', 'Niall', 'Colman', 'Brian', 'Diarmait'], ['Brigid', 'Ite', 'Muirenn', 'Gormlaith'], ['Ui Neill', 'Eoganachta', 'Dal gCais', 'Ui Briuin'], ['Tara', 'Cashel', 'Armagh', 'Kells']],
   ['dene', ['Matonabbee', 'Akaitcho', 'Edzo', 'Eregli'], ['Mary', 'Catherine', 'Lucy', 'Alice'], ['Beaulieu', 'Neyelle', 'Erasmus', 'Bonnetrouge'], ['Great Slave Lake', 'Great Bear Lake', 'Liard River', 'Dehcho']],
   ['lakota', ['Red Cloud', 'Crazy Horse', 'Sitting Bull', 'Spotted Tail'], ['Moving Robe Woman', 'Eagle Woman', 'Her Eagle Robe', 'Iron Cedar Woman'], ['Red Cloud', 'Standing Bear', 'Black Elk'], ['Black Hills', 'Cheyenne River', 'White River', 'Grand River']],
@@ -76,6 +79,9 @@ for (const [family, male, female, surnames, places] of [
 ]) FAMILIES[family] = { a: [''], b: [''], m: male, f: female, s: surnames, p: places };
 
 const CULTURE_BY_CIV = {
+  ANTHROFLORENCE: 'italian', FLORENCE: 'italian', ANTHROTYRE: 'punic', TYRE: 'punic',
+  ANTHROPUEBLO: 'pueblo', PUEBLO: 'pueblo', ANTHRODUTCH: 'dutch', DUTCH: 'dutch',
+  ANTHROBELGAE: 'celtic', BELGAE: 'celtic', ANTHROBELGIUM: 'belgian', BELGIUM: 'belgian',
   ANTHROGAELS: 'irish', ANTHROIRELAND: 'irish', ANTHROIRELANDMODERN: 'irish', ANTHROCALEDONIA: 'celtic', ANTHROATHABASKANS: 'dene',
   ANTHRONAHUATL: 'nahuatl', ANTHROALGONQUIN: 'algonquin', ANTHROINNU: 'innu',
   ANTHROPURUPECHA: 'purupecha', ANTHROINUIT: 'inuit', ANTHROGUATEMALA: 'guatemalan', ANTHROHAIDA: 'haida',

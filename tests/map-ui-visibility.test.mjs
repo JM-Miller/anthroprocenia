@@ -24,7 +24,7 @@ function context(names, state) {
   if (names.includes('syncMapScale')) names = [...names, 'mapScaleForView'];
   if (names.includes('worldTimelineRowsHtml')) names = [...names, 'datedTimelineRowsHtml'];
   if (names.includes('buildWorldTimelineUi')) names = [...names, 'activateTimelineEvent', 'expandTimelineEvent'];
-  const ctx = vm.createContext({ ...ui, ...timeline, showUnitDots: true, showBuildingDots: true, townscapeActive: () => false, GameContext: { localPlayerID: 0 }, document: { createElement: element }, highlightChronicleEvent() {}, playing: false, syncHistoryFocus() {}, lastMapInputTs: 0, syncWorldScrollbar() {}, syncWorldTimelineHighlights() {}, cmdConsumeInput() {}, historyControlsExpanded: false, townElementVisibility: { walkerDots: true, walkerHats: true }, ...state });
+  const ctx = vm.createContext({ ...ui, ...timeline, showUnitDots: true, showBuildingDots: true, townscapeActive: () => false, GameContext: { localPlayerID: 0 }, document: { createElement: element }, highlightChronicleEvent() {}, playing: false, syncHistoryFocus() {}, nowMs: () => 0, lastMapInputTs: 0, syncWorldScrollbar() {}, syncWorldTimelineHighlights() {}, cmdConsumeInput() {}, historyControlsExpanded: false, townElementVisibility: { walkerDots: true, walkerHats: true }, ...state });
   vm.runInContext(names.map(slice).join('\n'), ctx);
   return ctx;
 }
@@ -552,28 +552,41 @@ test('world ruler pages are horizontal, escaped, tooltip-detailed and bounded to
   assert.match(html, /data-history-turn="40"/); assert.match(html, /data-history-turn="79"/);
   assert.match(html, /Historical evidence/); assert.match(html, /&quot;quoted&quot;/);
   assert.doesNotMatch(html, /text-overflow:ellipsis|max-height:48px/);
-  assert.match(html, /data-history-group="40 BCE" aria-expanded="false"/);
+  assert.match(html, /data-history-group="medium\|40 BCE" aria-expanded="false"/);
   assert.match(html, /white-space:pre-wrap[^>]*>Historical evidence<\/div>/);
   assert.doesNotMatch(html, /<script>|data-history-turn="80"/);
+});
+
+test('World Chronicle pages put every high-significance event before medium and low events across dates', () => {
+  const ctx = context(['worldTimelineRowsHtml'], { ps: n => n, escHtml: String });
+  const events = Array.from({ length: 50 }, (_, turn) =>
+    ['low', 'medium', 'high'].map(importance => ({ turn, date: `${turn} CE`, importance, text: `${importance} event ${turn}`, details: 'From the chronicles.' }))).flat();
+  const pages = [0, 40, 80, 120].map(start => ctx.worldTimelineRowsHtml(events, start));
+  const badges = pages.join('').match(/data-importance="(high|medium|low)"/g);
+  assert.deepEqual(badges, ['high', 'medium', 'low'].flatMap(level => Array(50).fill(`data-importance="${level}"`)));
+  assert.match(pages[0], /HIGH SIGNIFICANCE/); assert.doesNotMatch(pages[0], /data-importance="(?:medium|low)"/);
+  const turns = [...pages.join('').matchAll(/data-history-turn="(\d+)"/g)].map(match => Number(match[1]));
+  assert.deepEqual(turns, Array.from({ length: 3 }, () => Array.from({ length: 50 }, (_, turn) => turn)).flat());
+  assert.doesNotMatch(pages.join(''), /\bpriority\b|actual gameplay|simulated|debug|\bmod\b/i);
 });
 
 test('date groups expand once per press, retain full narratives and never split matching dates across pages', () => {
   const ctx = context(['worldTimelineRowsHtml', 'activateTimelineEvent'], { ps: n => n, escHtml: String });
   const events = Array.from({ length: 42 }, (_, turn) => ({ turn, date: `${turn} CE`, text: `Event ${turn}`, details: 'A complete long description without truncation.' }));
   events.splice(40, 0, { turn: 39, date: '39 CE', text: 'Second event at the same date', details: 'Second full narrative', plots: [9] });
-  const state = {}, header = { getAttribute: () => '39 CE' }, target = { closest: selector => selector === '[data-history-group]' ? header : null };
+  const state = {}, header = { getAttribute: () => 'medium|39 CE' }, target = { closest: selector => selector === '[data-history-group]' ? header : null };
   let refreshed = 0;
   ctx.activateTimelineEvent(event('mouseup', { target }), state, () => { refreshed++; });
   ctx.activateTimelineEvent(event('click', { target }), state, () => { refreshed++; });
-  assert.equal(refreshed, 1); assert.ok(state.expanded.has('39 CE'));
+  assert.equal(refreshed, 1); assert.ok(state.expanded.has('medium|39 CE'));
   const html = ctx.worldTimelineRowsHtml(events, 0, state.expanded);
-  assert.match(html, /data-history-group="39 CE" aria-expanded="true"/);
+  assert.match(html, /data-history-group="medium\|39 CE" aria-expanded="true"/);
   assert.match(html, /Second full narrative/); assert.match(html, /data-history-plots="9"/);
   assert.equal((html.match(/data-history-group=/g) || []).length, 40);
   assert.equal((html.match(/data-history-turn="39"/g) || []).length, 2);
   assert.doesNotMatch(ctx.worldTimelineRowsHtml(events, 40), /Second event at the same date/);
   ctx.activateTimelineEvent(event('keydown', { key: 'Enter', target }), state, () => { refreshed++; });
-  assert.equal(state.expanded.has('39 CE'), false);
+  assert.equal(state.expanded.has('medium|39 CE'), false);
 });
 test('timeline hover and focus expand a date once, preserving click-to-collapse until the pointer leaves', () => {
   const ctx = context(['expandTimelineEvent', 'activateTimelineEvent'], {
@@ -658,13 +671,13 @@ test('world history builds in bounded frame batches, retains all events, and doe
       return Array.from({ length: target + 1 }, (_, turn) => ({ turn, text: `Event ${turn}` }));
     },
   });
-  ctx.syncWorldTimeline(); assert.equal(state.complete, false); assert.match(page.textContent, /Building/);
+  ctx.syncWorldTimeline(); assert.equal(state.complete, false); assert.match(page.textContent, /Gathering world chronicles/);
   while (!state.complete) ctx.syncWorldTimeline();
   assert.equal(state.events.length, 101); assert.equal(targets.at(-1), 100); assert.equal(targets.length, 7);
   const count = targets.length; ctx.syncWorldTimeline(); assert.equal(targets.length, count);
   state.start = 40; ctx.syncWorldTimeline(); assert.match(rows.innerHTML, /data-history-turn="40"/);
   ctx.fogMode = ctx.fogLocked = true; ctx.syncWorldTimeline();
-  assert.match(rows.textContent, /requires Fog of War off/); assert.match(page.textContent, /hidden in multiplayer/);
+  assert.match(rows.textContent, /Lift Fog of War/); assert.match(page.textContent, /chronicles remain veiled/);
   assert.equal(targets.length, count);
 });
 
@@ -677,6 +690,63 @@ test('hidden toolbar controls cannot intercept map input while history focus is 
   assert.equal(ctx.walkerControlAt({ x: 20, y: 20 }), null);
   assert.equal(ctx.overControlPanels(20, 20), false);
   assert.equal(ctx.walkerControlAt({ x: 210, y: 210 }), ctx.els.historyButton);
+});
+
+test('Chronicle camera controls remain visible above the dock without exposing the hidden native HUD', () => {
+  const body = element(), camera = element(), hud = element(), panel = element();
+  camera.classList.add('anthro-history-ui'); panel.classList.add('anthro-history-ui');
+  for (const child of [hud, camera, panel]) body.appendChild(child);
+  panel.offsetHeight = 300;
+  const ctx = context(['syncHistoryFocus', 'updatePanelControls', 'fitViewRow'], {
+    document: { body }, mapVisible: true, historyControlsExpanded: true, visibilityControlsExpanded: true,
+    historyFocusObserver: null, LeaderModelManager: { isLeaderShowing: false }, gameOverlayActive: () => false,
+    ps: n => n, placePlaybackPanel() {}, setPanelIconState() {}, onTrackLeave() {},
+    els: { visibilityButton: element(), controlRow: element(), playbackPanel: panel, viewRow: camera, panel: { offsetHeight: 200 } },
+  });
+  ctx.updatePanelControls(); ctx.fitViewRow();
+  assert.equal(camera.style.display, 'flex');
+  assert.equal(camera.style.bottom, '312px', 'only the visible Chronicle dock contributes to camera control placement');
+  assert.equal(camera.classList.contains('anthro-history-hidden'), false);
+  assert.equal(hud.classList.contains('anthro-history-hidden'), true);
+  ctx.historyControlsExpanded = false; ctx.updatePanelControls();
+  assert.equal(camera.style.display, 'none'); assert.equal(hud.classList.contains('anthro-history-hidden'), false);
+});
+
+test('an open Chronicle allows map pan, wheel and touch outside its controls, while controls keep their own input', () => {
+  const body = element(), panel = element(), camera = element();
+  panel.style.display = camera.style.display = 'flex';
+  panel.getBoundingClientRect = () => ({ left: 200, top: 600, right: 1000, bottom: 800 });
+  camera.getBoundingClientRect = () => ({ left: 1100, top: 500, right: 1200, bottom: 600 });
+  let draws = 0, canceled = 0, hovered = body;
+  const ctx = context(['overControlPanels', 'pointInRect', 'expansionWorldTarget', 'mapCameraPointerBlocked',
+    'onCamWheel', 'onMapDragStart', 'onMapDragMove', 'touchBlocked', 'touchBegin', 'onTouchStart', 'onTouchMove'], {
+    mapVisible: true, historyControlsExpanded: true, LeaderModelManager: { isLeaderShowing: false },
+    document: { body, documentElement: {}, elementFromPoint: () => hovered },
+    els: { playbackPanel: panel, viewRow: camera }, measureArea: () => ({ x: 0, y: 0, w: 1200, h: 800 }),
+    camInput: { engineWheelTs: 0, domWheelTs: 0, wheel: 0 }, ps: n => n,
+    mapPlotSelectionActive: () => false, cmdInputActive: () => false, settlementExpansionActive: () => false,
+    mapDrag: null, mapPanX: 0, mapPanY: 0, touchState: { mode: 0, blocked: false },
+    hideTip() {}, requestViewApply: () => draws++, kickCamLoop() {},
+    cancelMapCameraInput: () => canceled++, cancelMapDrag() { ctx.mapDrag = null; },
+  });
+  assert.equal(ctx.mapCameraPointerBlocked(100, 100), false);
+  ctx.onCamWheel(event('wheel', { clientX: 100, clientY: 100, deltaY: -100 }));
+  assert.ok(ctx.camInput.wheel > 0, 'map wheel input still schedules a zoom');
+  ctx.onMapDragStart(event('mousedown', { button: 1, target: body, clientX: 100, clientY: 100 }));
+  ctx.onMapDragMove(event('mousemove', { buttons: 4, clientX: 130, clientY: 140 }));
+  assert.equal(ctx.mapPanX, 30); assert.equal(ctx.mapPanY, 40);
+  ctx.onTouchStart(event('touchstart', { touches: [{ clientX: 100, clientY: 100 }] }));
+  ctx.onTouchMove(event('touchmove', { touches: [{ clientX: 110, clientY: 120 }] }));
+  assert.equal(ctx.mapPanX, 40); assert.equal(ctx.mapPanY, 60); assert.equal(draws, 2);
+  for (const [control, x, y] of [[panel, 300, 700], [camera, 1150, 550]]) {
+    hovered = control;
+    assert.equal(ctx.mapCameraPointerBlocked(x, y), true);
+    ctx.onCamWheel({ clientX: x, clientY: y, deltaY: -100, preventDefault: () => assert.fail('control owns its wheel') });
+    ctx.mapDrag = null;
+    ctx.onMapDragStart(event('mousedown', { button: 1, target: control, clientX: x, clientY: y }));
+    assert.equal(ctx.mapDrag, null, 'panel input cannot start a map drag');
+  }
+  assert.equal(canceled, 2);
 });
 
 test('playback follows the latest event at the current turn across event pages, including sparse turns, and preserves paused scrolling', () => {
@@ -698,6 +768,32 @@ test('playback follows the latest event at the current turn across event pages, 
   ctx.playing = false; rows.scrollLeft = 123; state.start = 40; ctx.pos = 0; ctx.syncWorldTimeline();
   assert.equal(state.start, 40); assert.equal(rows.scrollLeft, 123, 'paused playback must not fight manual browsing');
   assert.equal(ctx.worldTimelineEventAt([], 10), -1);
+});
+
+test('Chronicle playback follows turns through significance-sorted groups and prefers the most significant same-turn event', () => {
+  const events = [
+    { turn: 0, date: '0 CE', importance: 'low', text: 'Workers' },
+    { turn: 1, date: '1 CE', importance: 'medium', text: 'City' },
+    { turn: 2, date: '2 CE', importance: 'high', text: 'War' },
+    { turn: 3, date: '3 CE', importance: 'low', text: 'Artisans' },
+    { turn: 4, date: '2 CE', importance: 'high', text: 'Treaty' },
+    { turn: 4, date: '4 CE', importance: 'low', text: 'Farmers' },
+  ];
+  const state = { key: '1|5', complete: true, events, start: 0, html: '' };
+  const rows = element(); rows.clientWidth = 220; rows.scrollWidth = 1320; rows.scrollLeft = 0;
+  const ctx = context(['syncWorldTimeline', 'worldTimelineRowsHtml', 'worldTimelineEventAt'], {
+    playing: true, pos: 0, mapVisible: true, historyControlsExpanded: true, fogMode: false, gameOverlayActive: () => false,
+    manifest: { rev: 1 }, frames: Array(5), worldTimelineState: state, ps: n => n, escHtml: String, err: assert.fail,
+    els: { worldTimelineRows: rows, worldTimelinePage: element(), worldTimelinePrev: {}, worldTimelineNext: {} },
+  });
+  ctx.syncWorldTimeline();
+  assert.deepEqual([...state.groups].map(group => group.events[0].text), ['War', 'City', 'Workers', 'Artisans', 'Farmers']);
+  assert.deepEqual([...state.groups[0].events].map(event => event.text), ['War', 'Treaty'], 'same-date events can span multiple turns');
+  assert.equal(ctx.worldTimelineEventAt(state.followGroups, 0), 2);
+  assert.equal(ctx.worldTimelineEventAt(state.followGroups, 3), 3);
+  assert.equal(ctx.worldTimelineEventAt(state.followGroups, 4), 0);
+  ctx.pos = 4; ctx.syncWorldTimeline();
+  assert.equal(rows.scrollLeft, 0, 'playback centers the high-significance treaty, not the low-significance hiring notice');
 });
 
 test('the themed Chronicle scrollbar follows scroll position and supports dragging, rail clicks, keyboard and overflow hiding', () => {

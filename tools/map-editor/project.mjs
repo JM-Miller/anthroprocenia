@@ -1,6 +1,6 @@
 import { GetMap, metadata, riverPlan, wonderAnchors } from '../../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-data.js';
-import { sourceTiles, gameplayRegionNames } from '../../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-source.js';
-import { geographyFields, validateGeographyNames, reconcileEarthRegions, GIANT_EARTH_ATLAS, nearestEarthAtlasAnchor } from '../../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-geography.js';
+import { geographyFields, validateGeographyNames } from '../../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-geography.js';
+import { hierarchyTileNames, projectHierarchy } from '../../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-hierarchy.js';
 
 export const directions = ['NORTHEAST', 'EAST', 'SOUTHEAST', 'SOUTHWEST', 'WEST', 'NORTHWEST']
   .map(value => `DIRECTION_${value}`);
@@ -10,37 +10,7 @@ export const terrains = ['TERRAIN_COAST', 'TERRAIN_OCEAN', 'TERRAIN_NAVIGABLE_RI
 export const tileFields = ['terrain', 'biome', 'feature', 'continent', 'resource', 'elevation', 'effects', ...Object.keys(geographyFields)];
 
 export function projectGeography(project) {
-  const { width, height } = project;
-  const land = index => !/COAST|OCEAN|NAVIGABLE_RIVER/.test(project.tiles[index].terrain);
-  const geography = reconcileEarthRegions(GetMap(), gameplayRegionNames, sourceTiles,
-    (x, y) => land(y * width + x));
-  const result = Object.fromEntries(Object.keys(geographyFields).map(field => [field, {}]));
-  for (const [key, name] of Object.entries(geography.names)) {
-    const index = Number(key), source = geography.sources[index];
-    result.regionName[index] = name;
-    result.subregionName[index] = GIANT_EARTH_ATLAS[name]
-      ? nearestEarthAtlasAnchor({ x: source % 180, y: Math.floor(source / 180) }, [name]).name : name;
-  }
-  const remaining = new Set(project.tiles.flatMap((_, index) => land(index) ? [index] : []));
-  const limit = Math.max(8, Math.floor(width * height * 0.04));
-  while (remaining.size) {
-    const origin = remaining.values().next().value, queue = [origin];
-    remaining.delete(origin);
-    for (let cursor = 0; cursor < queue.length; cursor++) {
-      const index = queue[cursor];
-      for (let direction = 0; direction < 6; direction++) {
-        const n = neighbor(index % width, Math.floor(index / width), direction, width, height);
-        const next = n && n.y * width + n.x;
-        if (n && remaining.delete(next)) queue.push(next);
-      }
-    }
-    if (queue.length > limit || queue.some(index => /Australia|Antarctica/.test(geography.names[index] || ''))) continue;
-    for (const index of queue) {
-      const name = geography.names[index];
-      if (name) result[/Islands|Isles|Archipelago/.test(name) ? 'archipelagoName' : 'islandName'][index] = name;
-    }
-  }
-  return result;
+  return projectHierarchy(project).fieldMaps;
 }
 
 export function neighbor(x, y, direction, width = 128, height = 128) {
@@ -148,6 +118,7 @@ export function validateProject(project, catalog) {
     wonders.add(row.feature);
   }
   validateGeographyNames(project);
+  for (const [plot, tile] of project.tiles.entries()) hierarchyTileNames(tile, plot);
   return project;
 }
 

@@ -10,6 +10,7 @@ const workers = {
   workablePlots: [{ PlotIndex: 3, NextYields: [5, 2], CurrentYields: [3, 2], NextMaintenance: [0, 3], CurrentMaintenance: [0, 1] }]
 };
 const cities = { get: () => ({ isTown: false, getPurchasedPlots: () => [1, 2] }) };
+const population = { getExpandPlots: () => [] };
 const building = {
   cityID: { id: 8, owner: 0 }, urbanPlots: [2], developedPlots: [4], expandablePlots: [5],
   selectedPlacementData: {},
@@ -23,7 +24,7 @@ const map = { getYieldsWithCity: () => [[0, 4], [1, 0]], getYields: () => [[0, 2
 
 test('growth plots use native valid and specialist sets and yield data', () => {
   const handler = { cityID: building.cityID, validPlots: [2, 4], validNeighborPlots: [4] };
-  const state = getPlacementGroups('INTERFACEMODE_ACQUIRE_TILE', handler, building, workers, cities);
+  const state = getPlacementGroups('INTERFACEMODE_ACQUIRE_TILE', handler, building, workers, cities, population);
   assert.deepEqual(state.groups, [[1, 2], [2, 4], [3], [4]]);
   assert.deepEqual(state.yieldPlots, [2, 4, 3]);
   assert.deepEqual(placementYields(state, 2, building, workers, map, info, 0), [{ type: 'YIELD_FOOD', amount: 4, delta: false }]);
@@ -32,6 +33,23 @@ test('growth plots use native valid and specialist sets and yield data', () => {
     { type: 'YIELD_GOLD', amount: -2, delta: true }
   ]);
   assert.throws(() => getPlacementGroups('INTERFACEMODE_ACQUIRE_TILE', {}, building, workers, cities), /unavailable/);
+});
+test('rural improvement previews use native placement deltas, not the undeveloped tile yields', () => {
+  const population = { getExpandPlots: () => [{ plotIndex: 4, constructibleType: 77 }] };
+  const state = getPlacementGroups('INTERFACEMODE_ACQUIRE_TILE',
+    { cityID: building.cityID, validPlots: [4], validNeighborPlots: [] }, building, workers, cities, population);
+  const infoWithImprovement = { ...info, Constructibles: { lookup: type => {
+    assert.equal(type, 77); return { $hash: 123 };
+  } } };
+  const projection = { ...building, getImprovementYieldChanges(type, plot) {
+    assert.equal(type, 123); assert.equal(plot, 4); return { yieldChanges: [7, -1.5] };
+  } };
+  assert.deepEqual(placementYields(state, 4, projection, workers, map, infoWithImprovement, 0), [
+    { type: 'YIELD_FOOD', amount: 7, delta: true }, { type: 'YIELD_GOLD', amount: -1.5, delta: true }
+  ]);
+  assert.equal(projection.selectedPlacementData, building.selectedPlacementData, 'preview does not change selected building');
+  assert.throws(() => placementYields(state, 4, { ...projection, getImprovementYieldChanges: () => null },
+    workers, map, infoWithImprovement, 0), /yield projection is unavailable/);
 });
 
 test('building and wonder placement uses native placement results', () => {
@@ -159,4 +177,33 @@ test('playback yields are batched, render explicit text and icons, and cancel st
   context.placementYieldToken++;
   callbacks.shift()();
   assert.equal(rendered.length, 20);
+});
+
+test('city placement previews keep updating behind native placement panels and clear on exit', async () => {
+  const playback = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-playback.js', import.meta.url), 'utf8');
+  const start = playback.indexOf('function syncOverlayState() {');
+  const end = playback.indexOf('\n}', start) + 2;
+  const calls = [];
+  const context = {
+    document: { body: { classList: { contains: () => false, toggle() {} } } },
+    syncNativePlotTooltip() {}, syncMapEvents() {}, mapVisible: true, LeaderModelManager: {},
+    leaderSceneShown: false, diplomacyTransition: {}, gameOverlayActive: () => true, closeGamepadControls() {},
+    overlayShown: true, syncHistoryFocus() {}, hideRegionHover() {},
+    syncExpansionOverlay: () => calls.push('preview'), Date,
+  };
+  runInNewContext(playback.slice(start, end), context);
+  context.syncOverlayState();
+  assert.deepEqual(calls, ['preview'], 'native placement panel does not skip yield synchronization');
+  context.mapVisible = false;
+  context.InterfaceMode = { getCurrent: () => 'INTERFACEMODE_DEFAULT' };
+  context.expansionSvg = { style: { display: 'block' } };
+  context.expansionYields = { style: { display: 'block' } };
+  context.expansionKey = 'old'; context.placementYieldToken = 0;
+  const overlayStart = playback.indexOf('function syncExpansionOverlay() {');
+  const overlayEnd = playback.indexOf('function invalidatePlacementOverlay()', overlayStart);
+  runInNewContext(playback.slice(overlayStart, overlayEnd), context);
+  context.syncExpansionOverlay();
+  assert.equal(context.expansionSvg.style.display, 'none');
+  assert.equal(context.expansionYields.style.display, 'none');
+  assert.equal(context.placementYieldToken, 1);
 });

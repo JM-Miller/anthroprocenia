@@ -2,33 +2,33 @@
 <Database>
 	<EnglishText>
 		<Row Tag="LOC_ANTHRO_COLOSSAL_MAP_SIZE"><Text>Colossal (128 x 128)</Text></Row>
-		<Row Tag="LOC_ANTHRO_COLOSSAL_MAP_SIZE_HELP"><Text>A 128 by 128 world with 16,384 tiles, supporting up to 63 civilizations. Included in Anthroprocenia for Colossal Earth and Randomized; no other map mod is required. Large games increase memory use and turn times.</Text></Row>
+		<Row Tag="LOC_ANTHRO_COLOSSAL_MAP_SIZE_HELP"><Text>A 128 by 128 world with 16,384 tiles and room for up to 63 civilizations.</Text></Row>
 		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X10"><Text>Realistic x10</Text></Row>
-		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X10_HELP"><Text>Calendar advances 10 times as fast as Realistic x1. Research, civics, celebrations and production use 1/10 the x1 calibration, with rounded turns and positive costs. Other speed-adjusted costs use Marathon pacing.</Text></Row>
+		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X10_HELP"><Text>History unfolds ten times as quickly as Realistic x1. Learning, civic development, celebrations, and construction follow this faster pace.</Text></Row>
 		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X20"><Text>Realistic x20</Text></Row>
-		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X20_HELP"><Text>Calendar advances 20 times as fast as Realistic x1. Research, civics, celebrations and production use 1/20 the x1 calibration, with rounded turns and positive costs. Other speed-adjusted costs use Marathon pacing.</Text></Row>
+		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X20_HELP"><Text>History unfolds twenty times as quickly as Realistic x1. Learning, civic development, celebrations, and construction follow this faster pace.</Text></Row>
 		<Row Tag="LOC_ANTHRO_LUDICROUS_MAP_SIZE"><Text>Ludicrous (128 x 80)</Text></Row>
-		<Row Tag="LOC_ANTHRO_LUDICROUS_MAP_SIZE_HELP"><Text>A large 128 by 80 procedural world using native-compatible dimensions. Requires an oversized-map provider such as YnAMP.</Text></Row>
+		<Row Tag="LOC_ANTHRO_LUDICROUS_MAP_SIZE_HELP"><Text>A vast 128 by 80 world of new lands to explore.</Text></Row>
 		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED"><Text>Realistic x1</Text></Row>
 		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X12"><Text>Realistic x12</Text></Row>
-		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X12_HELP"><Text>Calendar advances 12 times as fast as Realistic x1. Research, civics, celebrations and production use 1/12 the x1 calibration, with rounded turns and positive costs. Other speed-adjusted costs use Marathon pacing.</Text></Row>
+		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X12_HELP"><Text>History unfolds twelve times as quickly as Realistic x1. Learning, civic development, celebrations, and construction follow this faster pace.</Text></Row>
 		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X24"><Text>Realistic x24</Text></Row>
-		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X24_HELP"><Text>Calendar advances 24 times as fast as Realistic x1. Research, civics, celebrations and production use 1/24 the x1 calibration, with rounded turns and positive costs. Other speed-adjusted costs use Marathon pacing.</Text></Row>
+		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X24_HELP"><Text>History unfolds twenty-four times as quickly as Realistic x1. Learning, civic development, celebrations, and construction follow this faster pace.</Text></Row>
 		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X48"><Text>Realistic x48</Text></Row>
 		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X60"><Text>Realistic x60</Text></Row>
-		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X60_HELP"><Text>Calendar advances 60 times as fast as Realistic x1. Research, civics and celebrations use 1/60 the base costs/durations; ages take 1/60 as many turns, rounded up. Unit, constructible and project production follows 1/60 the x1 calibration, with a one-turn minimum. Other speed-adjusted costs use Marathon pacing.</Text></Row>
-		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X48_HELP"><Text>Calendar advances 48 times as fast as Realistic x1. Research, civics, celebrations and production use 1/48 the x1 calibration, with rounded turns and positive costs. Other speed-adjusted costs use Marathon pacing.</Text></Row>
-		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_HELP"><Text>4,400 annual Antiquity turns, 5,400 seasonal Exploration turns, and 2,400 monthly Modern turns. Research, civics and celebrations follow the extended ages. No-unlock Antiquity starter units/buildings target 60 turns at 5 production per turn; all unit, constructible and project production is scaled proportionally. Other speed-adjusted costs use Marathon pacing.</Text></Row>
+		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X60_HELP"><Text>History unfolds sixty times as quickly as Realistic x1. Learning, civic development, celebrations, and construction follow this faster pace.</Text></Row>
+		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X48_HELP"><Text>History unfolds forty-eight times as quickly as Realistic x1. Learning, civic development, celebrations, and construction follow this faster pace.</Text></Row>
+		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_HELP"><Text>Follow history year by year through Antiquity, season by season through Exploration, and month by month through the Modern Age. Learning, civic development, celebrations, and construction unfold over these long ages: 4,400 annual, 5,400 seasonal, and 2,400 monthly turns.</Text></Row>
 		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X2"><Text>Realistic x2</Text></Row>
-		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X2_HELP"><Text>Calendar advances twice as fast as Realistic x1. Research, civics, celebrations and production use 1/2 the x1 calibration, with rounded turns and positive costs. Other speed-adjusted costs use Marathon pacing.</Text></Row>
+		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X2_HELP"><Text>History unfolds twice as quickly as Realistic x1. Learning, civic development, celebrations, and construction follow this faster pace.</Text></Row>
 		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X3"><Text>Realistic x3</Text></Row>
-		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X3_HELP"><Text>Calendar advances 3 times as fast as Realistic x1. Research, civics, celebrations and production use 1/3 the x1 calibration, with rounded turns and positive costs. Other speed-adjusted costs use Marathon pacing.</Text></Row>
+		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X3_HELP"><Text>History unfolds three times as quickly as Realistic x1. Learning, civic development, celebrations, and construction follow this faster pace.</Text></Row>
 		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X4"><Text>Realistic x4</Text></Row>
-		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X4_HELP"><Text>Calendar advances 4 times as fast as Realistic x1. Research, civics, celebrations and production use 1/4 the x1 calibration, with rounded turns and positive costs. Other speed-adjusted costs use Marathon pacing.</Text></Row>
+		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X4_HELP"><Text>History unfolds four times as quickly as Realistic x1. Learning, civic development, celebrations, and construction follow this faster pace.</Text></Row>
 		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X5"><Text>Realistic x5</Text></Row>
-		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X5_HELP"><Text>Calendar advances 5 times as fast as Realistic x1. Research, civics, celebrations and production use 1/5 the x1 calibration, with rounded turns and positive costs. Other speed-adjusted costs use Marathon pacing.</Text></Row>
+		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X5_HELP"><Text>History unfolds five times as quickly as Realistic x1. Learning, civic development, celebrations, and construction follow this faster pace.</Text></Row>
 		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X6"><Text>Realistic x6</Text></Row>
-		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X6_HELP"><Text>Calendar advances 6 times as fast as Realistic x1. Research, civics, celebrations and production use 1/6 the x1 calibration, with rounded turns and positive costs. Other speed-adjusted costs use Marathon pacing.</Text></Row>
+		<Row Tag="LOC_ANTHRO_REALISTIC_SPEED_X6_HELP"><Text>History unfolds six times as quickly as Realistic x1. Learning, civic development, celebrations, and construction follow this faster pace.</Text></Row>
 		<!-- Playback panel transport-button captions (fxs-button renders caption via data-l10n-id).
 		     The triangle glyphs render fine; avoid the pipe '|' char — Civ's loc system treats it as
 		     markup and drops it, so skip-to-start/end use DOUBLE triangles instead of a bar. -->

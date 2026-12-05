@@ -286,6 +286,29 @@ test('diplomacy banner visibility preserves model groups and propagates native c
   assert.throws(() => ctx.LeaderModelManager.showLeaderModels(0, 1), error => error === failure);
   assert.equal(left.addModel, add); assert.equal(right.addModel, add);
 });
+test('diplomacy restores painted backgrounds, including shared fallback handles, and disables world-view skyboxes without changing other scene options', () => {
+  const background = { alpha: 0, setAlpha(value) { this.alpha = value; } };
+  const options = { skyboxGlobal: true, detailLevel: 2, packOptionOn: true };
+  const sceneType = { sceneEnv() { assert.equal(this, sceneType); return options; } };
+  const manager = { constructor: sceneType };
+  for (const method of ['showLeaderModels', 'showLeftLeaderModel', 'showRightLeaderModel', 'showRightIndLeaderModel',
+    'showLeadersFirstMeet', 'showLeadersDeclareWar', 'showLeadersAcceptPeace', 'showLeadersRejectPeace', 'showLeadersDefeat']) {
+    manager[method] = function () {
+      background.alpha = 0;
+      this.leader3DBackgroundRight = background;
+      this.leader3DBannerRight = background;
+      return background;
+    };
+  }
+  const ctx = vm.createContext({ LeaderModelManager: manager, err: assert.fail });
+  vm.runInContext('let diplomacyBannersInstalled = false;\n' + slice('installDiplomacyBannerVisibility'), ctx);
+  ctx.installDiplomacyBannerVisibility();
+  for (const method of ['showLeaderModels', 'showLeadersFirstMeet', 'showRightLeaderModel']) {
+    assert.equal(manager[method]().alpha, 1, 'painting must remain opaque even if it shares a fallback banner handle');
+  }
+  assert.deepEqual({ ...sceneType.sceneEnv() }, { ...options, skyboxGlobal: false });
+  assert.equal(options.skyboxGlobal, true, 'do not mutate or persist another extension’s option store');
+});
 
 function colorElement(owner, leader = false) {
   const values = new Map(), priorities = new Map(), attrs = new Map(), classes = new Set();

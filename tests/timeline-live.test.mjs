@@ -33,6 +33,7 @@ test('recorded milestones include construction, wonders, growth, yields, pillagi
   const text = model.events.map(e => e.text).join('\n');
   for (const pattern of [/expanded their territory/, /population grew/, /became City/, /food-related workforce changed/, /developed their Granary infrastructure/, /completed Pyramids/, /suffered pillaging/, /first contact/, /began a celebration/, /entered an Age crisis/, /became suzerain/, /became friendly/]) assert.match(text, pattern);
   assert.ok(model.events.every(event => event.details && !event.details.startsWith('Source:')), 'each milestone has its own narrative description');
+  assert.doesNotMatch(text + model.events.map(event => event.details).join('\n'), /simulated|actual gameplay|\bdebug\b|\bmod\b/i);
   assert.ok(new Set(model.events.map(event => event.details)).size > 10, 'descriptions vary with the observed event');
   assert.equal(initial.events.length, 1); assert.equal(initial.tileCount, 1);
   for (const event of model.events.filter(event => /population|became City|harvests|infrastructure|Pyramids|pillaging/.test(event.text))) assert.deepEqual(event.plots, [0]);
@@ -50,6 +51,27 @@ test('date groups retain every same-date event in order, never merging distinct 
   const groups = groupTimelineEvents(events);
   assert.equal(groups.length, 4); assert.deepEqual(groups[0].events, events.slice(0, 2));
   assert.equal(groups[1].events[0], events[2]); assert.notEqual(groups[2].key, groups[3].key);
+});
+
+test('World Chronicle significance bands precede dates and preserve recorded chronology and ties within each band', () => {
+  const events = [
+    { turn: 0, date: '4000 BCE', text: 'First household', importance: 'low' },
+    { turn: 0, date: '4000 BCE', text: 'Founded', importance: 'medium' },
+    { turn: 1, date: '3999 BCE', text: 'War', importance: 'high' },
+    { turn: 1, date: '3999 BCE', text: 'Another war', importance: 'high' },
+    { turn: 1, date: '3999 BCE', text: 'Workers', importance: 'low' },
+    { turn: 2, date: '3998 BCE', text: 'Treaty', importance: 'high' },
+    { turn: 3, text: 'Unclassified event' },
+  ];
+  const groups = groupTimelineEvents(events, true);
+  assert.deepEqual(groups.map(group => group.importance), ['high', 'high', 'medium', 'medium', 'low', 'low']);
+  assert.deepEqual(groups.flatMap(group => group.events).map(event => event.text),
+    ['War', 'Another war', 'Treaty', 'Founded', 'Unclassified event', 'First household', 'Workers']);
+  assert.notEqual(groups.find(group => group.importance === 'medium').key, groups.find(group => group.importance === 'low').key);
+  assert.equal(new Set(groups.flatMap(group => group.events)).size, events.length, 'every original event survives the reordered grouping');
+  const filtered = events.filter(event => /war|Workers/i.test(event.text));
+  assert.deepEqual(groupTimelineEvents(filtered, true).flatMap(group => group.events), [events[2], events[3], events[4]]);
+  assert.equal(events[0].text, 'First household', 'sorting never mutates the committed chronological recording');
 });
 
 test('occupation narratives name the country and exact hires or losses, following workers rather than yield direction', () => {
@@ -119,7 +141,7 @@ test('territorial narratives describe the lands that actually changed in deltas 
 });
 test('live event feed suppresses old history and replay, deduplicates provisional records, and retains every event in a fast skip', () => {
   const feed = new LiveTimelineFeed();
-  const event = (turn, text) => ({ turn, text });
+  const event = (turn, text) => ({ turn, text, importance: 'high' });
   feed.accept([event(0, 'old')], 0); assert.equal(feed.take(), null);
   feed.accept([event(0, 'old'), event(0, 'new')], 0); assert.equal(feed.take().text, 'new');
   feed.accept([event(0, 'old'), event(0, 'new')], 0); assert.equal(feed.take(), null);
@@ -138,9 +160,9 @@ test('live feed seeks recent records rather than scanning a long completed histo
   assert.equal(feed.take(), null);
   assert.ok(reads < 32, `${reads} history entries read for baseline`);
   reads = 0;
-  history.push({ turn: 99999, text: 'New hires' });
+  history.push({ turn: 99999, text: 'War declared', importance: 'high' });
   feed.accept(events, 99999);
-  assert.equal(feed.take().text, 'New hires'); assert.equal(feed.take(), null);
+  assert.equal(feed.take().text, 'War declared'); assert.equal(feed.take(), null);
   assert.ok(reads < 32, `${reads} history entries read for a provisional update`);
 });
 test('family milestones use recorded lifespans, include both parents and widowhood, and omit future or posthumous adulthood', () => {

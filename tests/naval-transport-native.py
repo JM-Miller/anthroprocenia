@@ -1,5 +1,6 @@
 """Verify naval transport SQL against installed native schemas, all Ages and DLC."""
 import importlib
+import re
 from pathlib import Path
 import sys
 import unittest
@@ -89,7 +90,7 @@ class NavalTransportNative(unittest.TestCase):
             with self.subTest(age=age):
                 expected = {u: {**r, **({
                     "FormationClass": "FORMATION_CLASS_COMMAND", "CanEarnExperience": 1,
-                    "PromotionClass": r["PromotionClass"] or "PROMOTION_CLASS_NAVAL_COMMANDER",
+                    "PromotionClass": r["PromotionClass"] or "PROMOTION_CLASS_ANTHRO_NAVAL_TRANSPORT",
                 } if u in eligible else {})} for u, r in before.items()}
                 self.assertEqual(units(db), expected)
                 self.assertEqual(units(db)["UNIT_CARRIER_COMMANDER"]["PromotionClass"],
@@ -154,13 +155,16 @@ class NavalTransportNative(unittest.TestCase):
                 self.assertEqual({t: rows(db, t) for t in snapshot}, first)
                 self.assertFalse(db.execute("SELECT name FROM sqlite_temp_master").fetchall())
 
-    def test_always_game_registration_follows_all_other_game_database_sources(self):
+    def test_always_game_registration_follows_other_unit_database_sources(self):
         self.assertEqual((PATCH.get("scope"), PATCH.get("criteria")), ("game", "always"))
         self.assertEqual([i.text for i in PATCH.findall("m:Actions/m:UpdateDatabase/m:Item", NS)],
                          ["data/naval-transport.sql", "data/naval-transport-gameeffects.xml"])
         for group in GROUPS:
             if group is not PATCH and group.get("scope") == "game" and group.find("m:Actions/m:UpdateDatabase", NS) is not None:
-                self.assertGreater(order(PATCH), order(group), group.get("id"))
+                sources = [native.MOD / item.text for item in group.findall("m:Actions/m:UpdateDatabase/m:Item", NS)]
+                if any(re.search(r"\b(?:Units|TypeTags|UnitClass_Abilities|Unit_Abilities)\b",
+                                 path.read_text(encoding="utf-8")) for path in sources):
+                    self.assertGreater(order(PATCH), order(group), group.get("id"))
 
 
 if __name__ == "__main__":

@@ -100,6 +100,32 @@
     <Row ID="UNIT_ANTHRO_TAINO_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_taino_2.png" />
     <Row ID="UNIT_ANTHRO_TAINO_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_taino_3.png" />
     <Row ID="UNIT_ANTHRO_TAINO_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_taino_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_TYRE" Path="fs://game/anthroprocenia/art/civilizations/tyre.png" />
+    <Row ID="cult_anthro_tyre" Path="fs://game/anthroprocenia/art/civilizations/tyre.png" />
+    <Row ID="CIVILIZATION_ANTHRO_TYRE" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_tyre.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_TYRE" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_tyre.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_TYRE" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_tyre.png" />
+    <Row ID="BUILDING_ANTHRO_TYRE_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_tyre_1.png" />
+    <Row ID="BUILDING_ANTHRO_TYRE_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_tyre_2.png" />
+    <Row ID="QUARTER_ANTHRO_TYRE" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_tyre.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_TYRE" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_tyre.png" />
+    <Row ID="UNIT_ANTHRO_TYRE_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_tyre_1.png" />
+    <Row ID="UNIT_ANTHRO_TYRE_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_tyre_2.png" />
+    <Row ID="UNIT_ANTHRO_TYRE_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_tyre_3.png" />
+    <Row ID="UNIT_ANTHRO_TYRE_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_tyre_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_BELGAE" Path="fs://game/anthroprocenia/art/civilizations/belgae.png" />
+    <Row ID="cult_anthro_belgae" Path="fs://game/anthroprocenia/art/civilizations/belgae.png" />
+    <Row ID="CIVILIZATION_ANTHRO_BELGAE" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_belgae.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_BELGAE" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_belgae.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_BELGAE" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_belgae.png" />
+    <Row ID="BUILDING_ANTHRO_BELGAE_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_belgae_1.png" />
+    <Row ID="BUILDING_ANTHRO_BELGAE_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_belgae_2.png" />
+    <Row ID="QUARTER_ANTHRO_BELGAE" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_belgae.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_BELGAE" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_belgae.png" />
+    <Row ID="UNIT_ANTHRO_BELGAE_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_belgae_1.png" />
+    <Row ID="UNIT_ANTHRO_BELGAE_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_belgae_2.png" />
+    <Row ID="UNIT_ANTHRO_BELGAE_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_belgae_3.png" />
+    <Row ID="UNIT_ANTHRO_BELGAE_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_belgae_4.png" />
     <Row ID="CIVILIZATION_ANTHRO_IBERIA" Path="fs://game/anthroprocenia/art/civilizations/iberia.png" />
     <Row ID="cult_anthro_iberia" Path="fs://game/anthroprocenia/art/civilizations/iberia.png" />
     <Row ID="CIVILIZATION_ANTHRO_IBERIA" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_iberia.png" IconSize="1080" />
@@ -224,6 +250,45 @@
     <Row ID="UNIT_ANTHRO_INNU_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_innu_1.png" />
     <Row ID="UNIT_ANTHRO_INNU_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_innu_2.png" />
     <Row ID="UNIT_ANTHRO_INNU_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_innu_3.png" />
+    <Row ID="CIVILIZATION_ANTHRO_FLORENCE" Path="fs://game/anthroprocenia/art/civilizations/florence.png" />
+    <Row ID="cult_anthro_florence" Path="fs://game/anthroprocenia/art/civilizations/florence.png" />
+    <Row ID="CIVILIZATION_ANTHRO_FLORENCE" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_florence.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_FLORENCE" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_florence.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_FLORENCE" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_florence.png" />
+    <Row ID="BUILDING_ANTHRO_FLORENCE_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_florence_1.png" />
+    <Row ID="BUILDING_ANTHRO_FLORENCE_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_florence_2.png" />
+    <Row ID="QUARTER_ANTHRO_FLORENCE" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_florence.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_FLORENCE" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_florence.png" />
+    <Row ID="UNIT_ANTHRO_FLORENCE_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_florence_1.png" />
+    <Row ID="UNIT_ANTHRO_FLORENCE_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_florence_2.png" />
+    <Row ID="UNIT_ANTHRO_FLORENCE_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_florence_3.png" />
+    <Row ID="UNIT_ANTHRO_FLORENCE_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_florence_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_PUEBLO" Path="fs://game/anthroprocenia/art/civilizations/pueblo.png" />
+    <Row ID="cult_anthro_pueblo" Path="fs://game/anthroprocenia/art/civilizations/pueblo.png" />
+    <Row ID="CIVILIZATION_ANTHRO_PUEBLO" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_pueblo.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_PUEBLO" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_pueblo.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_PUEBLO" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_pueblo.png" />
+    <Row ID="BUILDING_ANTHRO_PUEBLO_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_pueblo_1.png" />
+    <Row ID="BUILDING_ANTHRO_PUEBLO_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_pueblo_2.png" />
+    <Row ID="QUARTER_ANTHRO_PUEBLO" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_pueblo.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_PUEBLO" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_pueblo.png" />
+    <Row ID="UNIT_ANTHRO_PUEBLO_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_pueblo_1.png" />
+    <Row ID="UNIT_ANTHRO_PUEBLO_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_pueblo_2.png" />
+    <Row ID="UNIT_ANTHRO_PUEBLO_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_pueblo_3.png" />
+    <Row ID="UNIT_ANTHRO_PUEBLO_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_pueblo_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_DUTCH" Path="fs://game/anthroprocenia/art/civilizations/dutch.png" />
+    <Row ID="cult_anthro_dutch" Path="fs://game/anthroprocenia/art/civilizations/dutch.png" />
+    <Row ID="CIVILIZATION_ANTHRO_DUTCH" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_dutch.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_DUTCH" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_dutch.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_DUTCH" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_dutch.png" />
+    <Row ID="BUILDING_ANTHRO_DUTCH_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_dutch_1.png" />
+    <Row ID="BUILDING_ANTHRO_DUTCH_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_dutch_2.png" />
+    <Row ID="QUARTER_ANTHRO_DUTCH" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_dutch.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_DUTCH" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_dutch.png" />
+    <Row ID="UNIT_ANTHRO_DUTCH_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_dutch_1.png" />
+    <Row ID="UNIT_ANTHRO_DUTCH_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_dutch_2.png" />
+    <Row ID="UNIT_ANTHRO_DUTCH_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_dutch_3.png" />
+    <Row ID="UNIT_ANTHRO_DUTCH_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_dutch_4.png" />
     <Row ID="CIVILIZATION_ANTHRO_MADAGASCAR" Path="fs://game/anthroprocenia/art/civilizations/madagascar.png" />
     <Row ID="cult_anthro_madagascar" Path="fs://game/anthroprocenia/art/civilizations/madagascar.png" />
     <Row ID="CIVILIZATION_ANTHRO_MADAGASCAR" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_madagascar.png" IconSize="1080" />
@@ -510,6 +575,19 @@
     <Row ID="UNIT_ANTHRO_INUIT_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_inuit_2.png" />
     <Row ID="UNIT_ANTHRO_INUIT_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_inuit_3.png" />
     <Row ID="UNIT_ANTHRO_INUIT_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_inuit_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_BELGIUM" Path="fs://game/anthroprocenia/art/civilizations/belgium.png" />
+    <Row ID="cult_anthro_belgium" Path="fs://game/anthroprocenia/art/civilizations/belgium.png" />
+    <Row ID="CIVILIZATION_ANTHRO_BELGIUM" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_belgium.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_BELGIUM" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_belgium.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_BELGIUM" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_belgium.png" />
+    <Row ID="BUILDING_ANTHRO_BELGIUM_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_belgium_1.png" />
+    <Row ID="BUILDING_ANTHRO_BELGIUM_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_belgium_2.png" />
+    <Row ID="QUARTER_ANTHRO_BELGIUM" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_belgium.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_BELGIUM" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_belgium.png" />
+    <Row ID="UNIT_ANTHRO_BELGIUM_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_belgium_1.png" />
+    <Row ID="UNIT_ANTHRO_BELGIUM_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_belgium_2.png" />
+    <Row ID="UNIT_ANTHRO_BELGIUM_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_belgium_3.png" />
+    <Row ID="UNIT_ANTHRO_BELGIUM_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_belgium_4.png" />
     <Row ID="CIVILIZATION_ANTHRO_IRELAND_MODERN" Path="fs://game/anthroprocenia/art/civilizations/ireland_modern.png" />
     <Row ID="cult_anthro_ireland_modern" Path="fs://game/anthroprocenia/art/civilizations/ireland_modern.png" />
     <Row ID="CIVILIZATION_ANTHRO_IRELAND_MODERN" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_ireland_modern.png" IconSize="1080" />

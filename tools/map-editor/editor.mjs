@@ -1,5 +1,6 @@
 import { uiGlyph, installModUi } from '/shared/anthroprocenia-ui.js';
 import { geographyFields, validateGeographyNames, validateGeographyPlacement } from '/geography.mjs';
+import { hierarchyFields, prepareHierarchyPaint, projectHierarchy } from '/hierarchy.mjs';
 
 installModUi(document, 'editor-root', caption => caption);
 const $ = id => document.getElementById(id);
@@ -103,7 +104,9 @@ function validateProject(project) {
   return project;
 }
 function adoptProject(project, fromServer = false) {
+  const geography = projectHierarchy(project).fieldMaps;
   state.project = project;
+  state.geography = geography;
   state.baseline = clone(project);
   state.undo = []; state.redo = [];
   state.transaction = null; state.selected = null; state.hover = null;
@@ -221,6 +224,7 @@ function commit() {
   }
   if (transaction.name !== undefined && transaction.name !== state.project.name) entry.name = { before: transaction.name, after: state.project.name };
   if (entry.tiles.length || entry.collections.length || entry.name) {
+    if (entry.tiles.length) state.geography = projectHierarchy(state.project).fieldMaps;
     state.undo.push(entry);
     if (state.undo.length > 100) state.undo.shift();
     state.redo = [];
@@ -238,6 +242,7 @@ function history(redo = false) {
   for (const item of entry.tiles) state.project.tiles[item.index] = clone(item[side]);
   for (const item of entry.collections) state.project[item.key] = clone(item[side]);
   if (entry.name) state.project.name = entry.name[side];
+  if (entry.tiles.length) state.geography = projectHierarchy(state.project).fieldMaps;
   target.push(entry);
   $('project-name').value = state.project.name;
   updateHistory(); updateDirty(); renderInspector(); draw();
@@ -306,7 +311,7 @@ function updateTool() {
     pan: 'Drag to pan. Wheel zooms at the cursor.',
   };
   $('tool-help').textContent = geographic
-    ? `${geographyFields[state.tool]}: choose or type a name, then paint. Erase removes the name; Restore recovers the loaded assignment. Subregions stay within their parent region; paint Region to change the parent.`
+    ? `${geographyFields[state.tool]}: choose or type a name, then paint its exact tiles. Hierarchy: Continent > Subcontinent > Region > Subregion. Known names bring their XML ancestors with them; changing a parent resets its descendants. Restore recovers the loaded hierarchy.`
     : hints[state.tool];
   canvas.dataset.pan = String(state.tool === 'pan' || state.space);
   updatePalette(); draw();
@@ -327,6 +332,7 @@ $('place-name').addEventListener('input', () => {
 });
 $('place-name').addEventListener('change', updatePalette);
 for (const [field, caption] of Object.entries(geographyFields)) addOption($('geography-layer'), field, caption);
+$('geography-layer').value = state.geographyLayer;
 $('geography-layer').addEventListener('change', () => { state.geographyLayer = $('geography-layer').value; draw(); });
 document.querySelectorAll('[data-mode]').forEach(button => button.addEventListener('click', () => setMode(button.dataset.mode)));
 $('radius').addEventListener('input', () => { $('radius-value').value = $('radius').value; draw(); });
@@ -389,6 +395,17 @@ function brushTiles(origin) {
 function writeField(index, field, value, restore = false) {
   touch(index);
   const tile = state.project.tiles[index], base = state.baseline.tiles[index];
+  if (hierarchyFields.includes(field)) {
+    if (restore) {
+      for (const key of hierarchyFields) {
+        tile[key] = clone(base[key]);
+        tile.authored = tile.authored.filter(item => item !== key);
+        if (base.authored.includes(key)) tile.authored.push(key);
+      }
+      return;
+    }
+    prepareHierarchyPaint(tile, field, value);
+  }
   tile[field] = clone(restore ? base[field] : value);
   if (restore) {
     if (base.authored.includes(field)) {
@@ -865,7 +882,7 @@ function render() {
     if (scale > 22) { ctx.font = 'bold .19px sans-serif'; ctx.strokeStyle = '#172536'; ctx.strokeText(label(start.civilization), point.x, point.y - .5); ctx.fillText(label(start.civilization), point.x, point.y - .5); }
   }
   $('geography-key').textContent = state.layers.geography
-    ? `${geographyFields[geographicField]} overlay: ${geographicLabels.size} visible names. Colors mark membership; unpainted land names use the shoreline atlas. Other unassigned names remain native-generated.` : '';
+    ? `${geographyFields[geographicField]} overlay: ${geographicLabels.size} visible names. Colors mark exact shared tile memberships. Default hierarchy and footprints are editable in data/geography-hierarchy.xml.` : '';
   if (state.layers.geography && scale >= 3) {
     ctx.font = `bold ${Math.max(.22, 11 / scale)}px Georgia,serif`; ctx.textAlign = 'center';
     ctx.strokeStyle = '#101722'; ctx.fillStyle = '#fff0bd'; ctx.lineWidth = 3 / scale;

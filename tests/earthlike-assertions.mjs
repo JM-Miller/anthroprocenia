@@ -10,75 +10,44 @@ export function flood(start, allowed, neighbors) {
 
 export function assertTopology(map, neighbors, terrain = map.terrain) {
   const { width, height } = map.layout, land = plot => terrain[plot] >= 3;
-  assert.deepEqual(Array.from(map.layout.groups, group => Array.from(group.children)), [[1, 2], [3, 4, 5, 6, 7]]);
-  const childPlots = new Map(Array.from({ length: 7 }, (_, i) => [i + 1, []]));
+  assert.deepEqual(Array.from(map.layout.groups, group => Array.from(group.children)), [[1, 2], [3, 4, 5, 6]]);
+  const childPlots = new Map(Array.from({ length: 6 }, (_, i) => [i + 1, []]));
   terrain.forEach((value, plot) => {
     if (!land(plot) || !map.subgroups[plot]) return;
     const child = map.subgroups[plot];
     childPlots.get(child).push(plot);
     assert.equal(map.owners[plot], child <= 2 ? 1 : 2, 'child ownership is logical world 1/2');
-    for (const next of neighbors(plot)) {
-      if (land(next) && map.subgroups[next]) assert.equal(map.subgroups[next], child, 'no broad inter-child land contacts');
-    }
   });
-  assert.equal(childPlots.size, 7);
+  assert.equal(childPlots.size, 6);
   for (const [id, plots] of childPlots) {
-    assert.ok(plots.length >= (width >= 100 ? 200 : 12), `substantial retained subgroup ${id}: ${plots.length}`);
+    assert.ok(plots.length >= width * height * (id === 3 ? 0.008 : id === 6 ? 0.012 : 0.02),
+      `substantial retained continent ${id}: ${plots.length}`);
   }
-  for (const group of map.layout.groups) {
-    const plots = terrain.flatMap((_, plot) => land(plot) && map.owners[plot] === group.id ? [plot] : []);
-    const margin = Math.min(...plots.map(plot => Math.floor(plot / width)));
-    assert.ok(margin >= 3 && margin <= 8, `actual southern margin ${margin}`);
-    assert.equal(margin, group.margin, 'planned southern tip is actually retained');
-    const tip = map.southernTips.find(tip => tip.worldId === group.id);
-    assert.ok(land(tip.plot));
-    const reached = flood(tip.plot, plot => land(plot) && map.subgroups[plot] === tip.childId, neighbors);
-    assert.ok(reached.size > childPlots.get(tip.childId).length * 0.8, 'southern tip belongs to substantial mainland, not an island proxy');
-  }
-  assert.deepEqual(Array.from(map.links, link => [link.a, link.b]), [[1, 2], [4, 5], [5, 6], [6, 7]]);
+  assert.deepEqual(Array.from(map.links, link => [link.a, link.b]), [[1, 2], [4, 5]]);
   for (const link of map.links) {
-    assert.equal(terrain[link.gap], 2, 'exactly one marine coastal gap');
-    assert.deepEqual(neighbors(link.gap).filter(land).sort((a, b) => a - b),
-      Array.from(link.tips).sort((a, b) => a - b), 'only the two one-tile tips face the gap');
-    assert.ok(!neighbors(link.tips[0]).includes(link.tips[1]), 'no diagonal land bypass');
-    for (const [index, tip] of Array.from(link.tips).entries()) {
-      assert.equal(map.subgroups[tip], index === 0 ? link.a : link.b);
-      assert.equal(neighbors(tip).filter(next => land(next) && map.subgroups[next] === map.subgroups[tip]).length, 1,
-        'each peninsula ends in one tile with a one-tile neck');
-      const reached = flood(tip, plot => land(plot) && map.subgroups[plot] === map.subgroups[tip], neighbors);
-      assert.ok(reached.size > childPlots.get(map.subgroups[tip]).length * 0.8, 'tip is attached to its mainland');
+    assert.ok(link.path.every(land), 'Panama and Sinai are actual protected land isthmuses');
+    for (let index = 1; index < link.path.length; index++) {
+      assert.ok(neighbors(link.path[index - 1]).includes(link.path[index]));
     }
-    assert.ok(link.a !== 3 && link.b !== 3, 'NW subgroup is completely water-separated');
   }
-  const nw = map.layout.subgroups[2], nwTip = nw.tip.y * width + nw.tip.x;
-  assert.ok(land(nwTip) && map.subgroups[nwTip] === 3);
-  assert.ok(nw.x - nw.tip.x > Math.abs(nw.y - nw.tip.y) * 3);
-  assert.ok(nw.tip.y < nw.y, 'NW cone points slightly south of west');
-  const axis = { x: nw.tip.x - nw.x, y: nw.tip.y - nw.y };
-  const length = Math.hypot(axis.x, axis.y);
-  const sectionWidth = (low, high) => {
-    const rows = new Map();
-    for (const plot of childPlots.get(3)) {
-      const x = plot % width - nw.x, y = Math.floor(plot / width) - nw.y;
-      const t = (x * axis.x + y * axis.y) / (length * length);
-      if (t <= low || t >= high) continue;
-      const cross = (x * -axis.y + y * axis.x) / length, row = Math.round(t * length);
-      if (!rows.has(row)) rows.set(row, []);
-      rows.get(row).push(cross);
-    }
-    return [...rows.values()].reduce((sum, values) => sum + Math.max(...values) - Math.min(...values) + 1, 0) / rows.size;
-  };
-  assert.ok(sectionWidth(0.08, 0.30) > sectionWidth(0.72, 0.94) * 1.5, 'NW retained mainland is a westward cone');
-  const { root, tip } = map.layout.northeastCone;
-  assert.ok(land(map.northeastTip) && map.subgroups[map.northeastTip] === 4);
-  assert.ok(root.y - tip.y > height * 0.2 && root.y - tip.y > Math.abs(root.x - tip.x) * 3);
-  const neSpan = t => {
-    const y = Math.round(root.y + (tip.y - root.y) * t);
-    return childPlots.get(4).filter(plot => Math.floor(plot / width) === y && plot % width >= root.x - width * 0.04).length;
-  };
-  assert.ok(neSpan(0.20) > neSpan(0.90), 'NE-edge retained peninsula narrows southward');
-  assert.ok(flood(map.northeastTip, plot => land(plot) && map.subgroups[plot] === 4, neighbors).size >
-    childPlots.get(4).length * 0.8, 'NE cone is attached, not an offshore island');
+  const america = flood(childPlots.get(1)[0], land, neighbors);
+  assert.ok(childPlots.get(2).every(plot => america.has(plot)), 'the Americas meet at Panama');
+  const eurasia = flood(childPlots.get(3)[0], land, neighbors);
+  assert.ok(childPlots.get(4).every(plot => eurasia.has(plot)), 'Europe is joined broadly to Asia');
+  assert.ok(childPlots.get(5).every(plot => eurasia.has(plot)), 'Africa connects through Sinai');
+  assert.ok(childPlots.get(6).every(plot => !eurasia.has(plot) && !america.has(plot)),
+    'Australia is separated from both continental systems');
+  assert.ok(childPlots.get(1).every(plot => !eurasia.has(plot)), 'the Atlantic and Pacific separate the Americas');
+  const mean = (id, axis) => childPlots.get(id).reduce((sum, plot) =>
+    sum + (axis === 'x' ? plot % width / width : Math.floor(plot / width) / height), 0) / childPlots.get(id).length;
+  assert.ok(mean(1, 'x') < 0.35 && mean(1, 'y') > 0.65, 'North America is northwest');
+  assert.ok(mean(2, 'x') < 0.45 && mean(2, 'y') < 0.5, 'South America is southwest');
+  assert.ok(mean(3, 'x') > 0.45 && mean(3, 'x') < 0.65 && mean(3, 'y') > 0.7, 'Europe is west of Asia and north of Africa');
+  assert.ok(mean(4, 'x') > 0.65 && mean(4, 'y') > 0.6, 'Asia spans the northeast');
+  assert.ok(mean(5, 'x') > 0.45 && mean(5, 'x') < 0.65 && mean(5, 'y') < 0.6, 'Africa straddles the equator');
+  assert.ok(mean(6, 'x') > 0.75 && mean(6, 'y') < 0.4, 'Australia is southeast');
+  assert.ok(childPlots.get(4).length > childPlots.get(1).length && childPlots.get(1).length > childPlots.get(6).length,
+    'Asia and North America are large; Australia is smaller');
 
   const waterStart = terrain.findIndex(value => value === 1);
   assert.equal(flood(waterStart, plot => !land(plot), neighbors).size, terrain.filter(value => value < 3).length,
@@ -89,7 +58,7 @@ export function assertTopology(map, neighbors, terrain = map.terrain) {
   }
   const offshore = map.chains.filter(chain => !chain.nearshore);
   assert.ok(offshore.length >= (width >= 100 ? 5 : 3), 'additional mid-ocean chains');
-  assert.ok(map.chains.filter(chain => chain.nearshore).length >= (width >= 100 ? 6 : 4));
+  assert.ok(map.chains.filter(chain => chain.nearshore).length >= (width >= 100 ? 5 : 3));
   let singles = 0, pairs = 0, islands = 0;
   for (const chain of map.chains) {
     assert.ok(chain.islands.length >= 2);

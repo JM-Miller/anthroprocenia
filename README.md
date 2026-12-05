@@ -64,17 +64,20 @@ Version 146 also fixes a native-only logging error that could abort Earth genera
 at a rejected wonder before historical starts were assigned. Every assigned start
 is now checked against the native start-position API.
 
-**Randomized** is a Voronoi map, defaulting to **Colossal 128 x 128**. Two major
-world groups contain two New World and five Old World subgroups. The northwestern
-Old World cone points mostly westward and slightly southward, separated by water;
-the northeastern subgroup has an additional south-facing peninsula. Other
-subgroup junctions use single coastal hexes between narrow peninsula tips.
-Southern mainland tips vary by seed from three to eight rows above the bottom.
+**Randomized** is a Voronoi map, defaulting to **Colossal 128 x 128**, with six
+recognizable Earth-shaped continental regions. North America and tapered South
+America occupy the west and meet at a narrow Panama isthmus. Europe projects west
+from broad northern Asia; Africa lies below Europe and connects through Sinai.
+Australia is a separate, smaller southeastern continent. The Atlantic, Pacific,
+Indian and Southern ocean corridors remain open. Seeded coastal warping and
+native Voronoi cells vary the shorelines without shuffling the continental layout;
+sea level expands or contracts the land.
 Nearshore island chains follow coastlines, with mostly single-tile islands and
-some pairs; five sparse offshore chains are linked by coastal water. Inland seas
+some pairs; sparse offshore chains are linked by coastal water. Inland seas
 stay shallow and connect to the ocean through open-water straits. All geographic
 layers use procedural names rather than Earth's names, including legacy Earthlike
 save identities. Normal setup options and adjacent duplicate-civilization starts remain available.
+Native lakes are retained only when their ocean outlets leave each mainland connected.
 Multi-seed geometry and native-script simulation tests pass, including 63-player
 regions and YnAMP compatibility; live rendering and final engine resource/wonder
 placement still require in-game acceptance.
@@ -86,28 +89,34 @@ Physical partitions respect authored continent boundaries; same-named records
 still merge into one visible panel row without losing their parent, statistics
 or highlight targets. Invalid topology reports an error instead of hiding tiles.
 
-Production now targets **60 turns at Realistic x1** for no-research-unlock
-Antiquity starter units (except Settlers and naval units) and queue-built buildings, using the
+Production is calibrated against **60 turns at Realistic x1**, then halved,
+for approximately **30 turns** for no-research-unlock Antiquity starter units
+(except Settlers and naval units) and queue-built buildings, using the
 native palace-only
 capital's **5 production per turn**, before worked-tile, civilization, leader,
 policy, difficulty and city modifiers. Starters are equalized, not globally
-forced to take 60 turns regardless of city output. A first settler's native
+forced to take a fixed number of turns regardless of city output. A first settler's native
 one-settlement surcharge is included; later settlement/copy escalation remains.
-Settlers and all naval units are now **75% cheaper than their previous costs**
-to produce and purchase, at every speed and in every Age. Settler production's
-previous one-tenth discount is retained and compounded to **one-fortieth** of
-the normally scaled production cost; naval production uses one-quarter.
-Positive costs round down with a minimum of one. Native purchases derived from
-production inherit the reduction; separately priced unit purchases are quartered
-through an Age-specific ledger. Population requirements remain unchanged.
+Naval prices are multiplied by four before all buildable prices are halved:
+naval units now cost **twice their previous discounted price**, while other
+units, constructibles and projects cost **half their previous price**.
+Naval production is `2 * MAX(1, ScaledCost / 4)` and separately priced purchases
+are `2 * MAX(1, OriginalCost / 4)`, preserving the prior discount's rounding.
+Settlers, Food Shipments and Weapons Shipments use
+`10 * MAX(1, ScaledCost / 40)` for production and
+`10 * MAX(1, OriginalCost / 4)` for separately priced purchases. Shipments use the Settler's settlement-count
+escalation. Native purchases derived from production follow that production cost;
+Age-specific ledgers prevent repeated scaling. Population requirements remain unchanged.
 Other positive unit, constructible and project costs use the same calibration
 ratio: 30 base-production Scout x 300% speed becomes 300 effective production,
 so base costs scale by **10/3**, then divide by the chosen Realistic factor.
-Starter turns round up: x2 = 30, x3 = 20, x4 = 15, x6 = 10, x12 = 5,
-x24 = 3, x48 = 2 and **x60 = 1**. Positive integer costs have a minimum of one;
+The calibration rounds starter turns up before the final price reduction.
+Positive integer costs have a minimum of one;
 automatic/free improvements are not transformed into production queue items.
-Other units' purchase prices, growth, maintenance and other non-production speed
-scalings remain unchanged. The idempotent cost ledgers are age-specific, and the
+Separately priced non-naval purchases are also halved. Previous-copy cost
+increments follow the same naval/other price multipliers; settlement-percentage
+escalation, research, growth and maintenance remain unchanged.
+The idempotent cost ledgers are age-specific, and the
 AI settler recruitment allowance stays long enough for the slower starter build.
 Changing production costs can change remaining build times in existing saves;
 start a new game to select a different speed.
@@ -150,7 +159,8 @@ Strength, 2 Movement, native naval cargo, a unique engraved icon and the native
 Tankwa canoe model. They upgrade to a Galley when its requirements are met.
 Fragile hulls take **10-25 damage per owner turn**, including AI turns, and can
 sink. Damage is reproducible from the saved game seed, turn and unit identity;
-turn reactivation is ignored, and upgraded Galleys no longer suffer attrition.
+turn reactivation is ignored. Supply logistics now extends this attrition rule
+to all unsupplied units, including upgraded Galleys.
 Multiplayer damage is issued only by the host; live multiplayer remains untested.
 Installed-source native tests confirmed Settler boarding and legal-land deployment,
 health and cargo persistence after reload, human and AI turn damage, and lethal
@@ -158,6 +168,102 @@ sinking. Three seeded human-turn draws of 20, 12 and 15 matched the measured
 47 HP loss exactly. The packed Settler survived the sinking test; cargo loss is
 not guaranteed. The Galley upgrade relationship is validated in data, but an
 actual native upgrade has not yet been exercised.
+
+#### Supply logistics acceptance
+
+Supply Lines have zero military slots, five civilian slots and a one-tile
+command radius (seven plots before promotions). Food and Weapons Shipments
+must inherit Settler classes to board civilian slots; the native `isCombat`
+flag does not identify military cargo. Individual boarding accepts both
+shipment types and rejects Warriors.
+
+Packed Food protects other friendly units and cargo within one tile.
+Food Shipments themselves lose 5-25 health on every owner turn, including the
+first turn, even while packed or supplied. This can kill them; depleted
+provisions no longer protect their convoy. Other unsupplied units retain their
+10-25 damage draws and first-turn grace period. Turn stamps prevent repeated
+damage after reload, and only the host applies attrition in multiplayer.
+Red damage text was observed in both Map View and the native terrain view.
+The earlier native tests used the former two-tile radius; the new distance-one/
+distance-two boundary and packed lethal Food damage are covered by focused
+runtime tests.
+
+**Logistics is not fully accepted.** Under version 159, loading the isolated
+version-158 fixture and boarding Weapons did not activate either the Weapons
+aura or recipient strength ability. The intended +3-per-shipment bonus,
+stacking and removal therefore remain unresolved. Automatic AI Food boarding
+also remains unresolved; a direct one-argument army-packing probe did not
+change AI cargo. Production/purchase visibility and promotion controls still
+need native acceptance. Do not interpret data-validation success as proof
+that these native effects execute.
+
+### Map View and diplomacy backgrounds
+
+Selected commanders show a gold outline around their native command footprint,
+including naval transports and Supply Lines. Only the outside edges are drawn;
+hidden plots and past Chronicle turns do not display a live command radius.
+Coastlines and mountain cliffs have a thin, outward dark-grey fade following
+their existing decorative curve. The fade is color-batched, excludes hidden
+boundaries, and is omitted from the minimap.
+
+When Classic Leader Screens is enabled, civilization paintings are retained
+instead of its automatic or selected world-view/skybox fallback. Scene aliases,
+props, detail settings and optional high-resolution artwork are preserved.
+Background handles remain opaque even when reused as a banner fallback.
+The compatibility database action runs only with Classic Leader Screens active.
+
+Native acceptance in the isolated Supply fixture confirmed the gold outer
+perimeter for the former range-two Supply Line, its removal when selecting a Founder,
+and the Latin League's Roman painting behind Pachacuti throughout diplomacy.
+Shipment descriptions and civilization histories now describe their workings
+and historical roles without references to Settler scaling or implementation.
+
+The Switch Civilization picker always uses arched, full country names, without
+changing the normal map's abbreviation or arching preferences on return.
+Settlement placement previews show native projected improvement/building/quarter
+yield changes and specialist gains less maintenance. They remain synchronized
+while native placement panels are open and disappear when placement ends.
+
+### Disasters and map-view event text
+
+Environmental disasters target **5x their native frequency** on every disaster
+intensity setting. Unit HP damage and constructible pillage chances are doubled
+(chances cap at 100%; unit damage can be lethal). Plague frequency, positive
+disaster yields and native immunities are unchanged.
+The southernmost **ceil(5% of map height)** rows (`y = 0` upward; seven rows on
+128-high Colossal Earth) receive extra native storms targeting another **9x**
+their already-scaled local storm rate, or **50x vanilla** in total. This uses
+matching-biome origins, the selected disaster intensity and the active native
+Age timer. It assumes uniform eligible origins; observed counts vary with
+terrain, occupied origins and native processing. Floods/volcanoes keep the global
+5x rate. Storm footprints may extend beyond the southern band. Seeded scheduling
+is saved once per turn to prevent reload duplication; only the network host
+dispatches events. Live multiplayer replication remains unverified.
+
+The map view records disaster locations and active storm footprints with each
+new frame, displaying native disaster icons, names and highlighted affected
+tiles. Fog of War hides unrevealed disaster locations. Older replay frames do not
+retroactively gain disaster records.
+
+Chronicle notifications have **low**, **medium** and **high** importance. Workforce
+hiring/output changes are low; wars, peace, alliances, settlement losses/control
+changes, wonders, Age transitions and recorded disasters are high. All priorities
+remain in history with priority labels; only high-priority events enter the
+auto-fading notification feed.
+
+Native world-anchored damage and reward texts are hidden while the full map is
+open. Their native messages (including pillage yields and similar rewards) are
+shown instead at the corresponding map-view tile, following pan/zoom, stacking,
+and fading after 4.2 seconds. They respect native target/visibility restrictions
+and are cleared on map close, game overlays and replay scrubbing. The ordinary
+native texts remain unchanged when the full map is closed.
+
+Single-player native checks confirmed scheduler initialization/reload, local and
+southern storm creation, lethal Haboob effects, and synthetic damage/yield
+messages rendered with native yield icons in the map view while native anchors
+were hidden. Long-run regional frequency ratios and multiplayer replication
+have not been measured. Automated tests cover priority filtering, moving storm
+footprints, duplicate-event suppression, visibility, projection and popup expiry.
 
 For **Colossal Earth**, install current source with
 `powershell -NoProfile -ExecutionPolicy Bypass -File .\install-publish.ps1 -Source .\anthroprocenia`.
@@ -187,7 +293,7 @@ definitions; individual art props, cities, units and buildings are not included.
 Explicitly painted terrain takes precedence over the automatic coastal-mountain
 buffer; untouched geography retains its normal generation rules.
 
-The **Geographic names** tools assign tiles to regions, subregions, islands,
+The **Geographic names** tools assign tiles to continents, subcontinents, regions, subregions, islands,
 archipelagos, oceans, seas, gulfs, lakes, rivers and mountain ranges. Choose an
 existing name or type a custom name, then paint its membership; the tile inspector
 also supports individual name edits. **Place names** and **Geographic overlay**
@@ -198,12 +304,37 @@ All name edits support undo/redo and JSON export/import.
 Water names require water tiles; island/archipelago names require land, mountain
 names require mountains or volcanoes, and river names require a river channel or
 an endpoint of a placed river. Invalid brush footprints are rejected without
-partially painting that application. Subregions stay within their parent region
-and split into connected pieces; paint a region name to change the parent.
-Custom names retain their spelling in the native geographic labels and panels.
-The offline defaults use the shoreline atlas for regions/subregions and named
-island groups. Other unassigned names remain native-generated; the preview is
-not a full simulation of native water, river or mountain naming.
+partially painting that application. The editor and Colossal Earth view share
+the exact same four-level membership: **Continent > Subcontinent > Region >
+Subregion**. For example, Europe contains Western Europe, which contains France,
+which contains Provence, Aquitaine and Brittany. Asia contains North Asia,
+Siberia, and its Western/Eastern Siberia and Eastern Steppe subregions.
+Painting a known name brings its ancestors with it; painting a different parent
+clears incompatible descendants rather than assigning an arbitrary named child.
+Restoring a hierarchy field restores all four loaded levels. Disconnected painted
+tiles remain in the same explicitly named area; they are not split or reassigned.
+Painting an existing island, water, river or mountain name replaces that name's
+default footprint with exactly the painted tiles. All four levels are expandable
+and independently selectable in the fog-aware Regions Panel.
+
+The canonical hierarchy, aliases, parent links and default tile footprints are in
+`anthroprocenia/data/geography-hierarchy.xml`. Tile indices are row-major
+`y * 128 + x`; inclusive ranges such as `0-12,20,30-35` are supported. Every tile
+must belong to exactly one default subregion; parent footprints are the union of
+their descendants. Features may have any existing area as their XML parent.
+After XML edits run `python .\tools\build-geography.py`, install current source,
+and restart the editor. `python .\tools\build-geography.py --check` rejects stale
+compiled data. The editor refuses stale XML or changes made behind a running
+session rather than saving a different hierarchy from the one being previewed.
+The native landmass/continent ID remains a separate terrain field from these
+geographic names.
+
+The XML's `CountryIdentity` entries also define historical territorial names.
+Majapahit becomes **Srivajaya / Srivajayan** when it owns every Sumatra land tile
+and Sumatra forms strictly more than half of its owned land. Florence, Papacy or
+Venice becomes **Piedmont / Piedmonts** when it owns all Sardinia plus land on
+mainland Europe; ownership of another European island alone does not qualify.
+These rules use the shared exact footprints and the recorded turn's ownership.
 
 **Open JSON** loads an exported project without executing code; **Export JSON**
 saves a portable project without changing the mod. **Save Changes** validates the
@@ -2089,7 +2220,7 @@ history. It builds incrementally and releases its world model on close.
 Family timelines add adulthood, parenthood, age-sixty and widowhood events.
 Civilization events include growth, yields, construction, wonders, pillaging,
 first contact, suzerainty, celebrations, crises, governments and Ages.
-New player-civilization events produce fading upper-center notices, without
+New high-importance player-civilization events produce fading upper-center notices, without
 replaying a historical backlog.
 
 Natural features include grey-brown rocky fringes along recorded cliff edges

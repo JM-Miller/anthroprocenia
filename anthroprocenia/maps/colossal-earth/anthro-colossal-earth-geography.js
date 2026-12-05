@@ -1,5 +1,5 @@
 export const geographyFields = {
-  regionName: 'Region', subregionName: 'Subregion', islandName: 'Island',
+  continentName: 'Continent name', subcontinentName: 'Subcontinent', regionName: 'Region', subregionName: 'Subregion', islandName: 'Island',
   archipelagoName: 'Archipelago', oceanName: 'Ocean', seaName: 'Sea', gulfName: 'Gulf',
   lakeName: 'Lake', riverName: 'River', mountainName: 'Mountain range',
 };

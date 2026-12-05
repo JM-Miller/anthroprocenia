@@ -29,7 +29,7 @@ function world() {
     hideTownLabels() {},
     camLast: { x: 0, y: 0, z: 1 }, camPollTimer: 0, leaderSceneShown: false,
     LeaderModelManager: { isLeaderShowing: false }, syncOverlayState() {},
-    viewZoom: 28, mapPanX: 0, mapPanY: 0, mapPxW: 2500, mapPxH: 1500, mapX: 0, mapY: 0,
+    viewZoom: 28, viewAspectY: 1, mapPanX: 0, mapPanY: 0, mapPxW: 2500, mapPxH: 1500, mapX: 0, mapY: 0,
     MIN_VIEW_ZOOM: 0.01, maxViewZoom: () => 400000, popStopCameraTrip() {},
     measureArea: () => ({ x: 0, y: 0, w: 1920, h: 1080 }), applyMapView: () => renders++,
     Date: { now: () => now }, clearTimeout: id => canceled.push(id), setTimeout: fn => { timers.push(fn); return timers.length; },
@@ -39,7 +39,7 @@ function world() {
     setInterval: fn => { timers.push(fn); return timers.length; }, clearInterval: id => canceled.push(id),
     console: { warn: message => warnings.push(message) }, TAG: '[test]',
   });
-  vm.runInContext(['camSnap', 'scheduleGameCameraSync', 'changeMapZoom', 'panMap', 'requestViewApply',
+  vm.runInContext(['minViewZoom', 'camSnap', 'scheduleGameCameraSync', 'changeMapZoom', 'panMap', 'requestViewApply',
     'holdGameCamera', 'startCameraFollow', 'stopCameraFollow'].map(slice).join('\n'), ctx);
   return { ctx, state, nativeCalls, canceled, timers, warnings, renders: () => renders, advance: () => { now += 20; } };
 }
@@ -271,7 +271,7 @@ test('diplomacy skips expensive map synchronization until the leader closing tra
     Date: { now: () => now }, mapDrag: {}, touchState: { mode: 1 }, gameCamTimer: 0,
     camInput: { keys: new Set(), wheel: 0, stick: { x: 0, y: 0 }, trigger: 0 },
     routeDom: { el: {} }, popState: {}, els: {},
-    syncNativePlotTooltip() {}, showDiplomacyLoading() {}, stopHeldView() {}, clearHover() {},
+    syncNativePlotTooltip() {}, syncMapEvents() {}, showDiplomacyLoading() {}, stopHeldView() {}, clearHover() {},
     kickCamLoop() {}, closeGamepadControls() {}, syncHistoryFocus() {}, hideRegionHover() {},
     gameOverlayActive: () => false, scheduleTownRefresh: () => refreshes++,
     syncExpansionOverlay: () => updates++, syncRouteWidths: () => updates++,
@@ -420,7 +420,7 @@ test('repeated whole-map zoom-out, zoom-in and pan never send native zoom or cam
   const { ctx, nativeCalls, timers, renders, advance } = world();
   const initial = ctx.viewZoom;
   for (let i = 0; i < 80; i++) { ctx.changeMapZoom(0.8); advance(); }
-  assert.equal(ctx.viewZoom, 0.01);
+  assert.equal(ctx.viewZoom, 1080 / 1500);
   for (let i = 0; i < 80; i++) { ctx.changeMapZoom(1.25); ctx.panMap(20, -10); advance(); }
   assert.ok(ctx.viewZoom > initial, '2D zoom range remains independent of the native camera');
   assert.ok(ctx.mapPanX !== 0 && ctx.mapPanY !== 0);
@@ -428,6 +428,25 @@ test('repeated whole-map zoom-out, zoom-in and pan never send native zoom or cam
   assert.ok(ctx.lastMapInputTs > 1000, 'deferred natural drawing still receives navigation timestamps');
   assert.deepEqual(nativeCalls, []);
   assert.equal(timers.length, 0, 'there is no delayed native camera sync to run after input settles');
+});
+
+test('maximum zoom-out fits map height exactly after aspect and viewport changes without limiting close-up zoom', () => {
+  const { ctx } = world();
+  Object.assign(ctx, { layoutCols: 0, basePos: null });
+  vm.runInContext(['clampMapPan', 'mapToScreen'].map(slice).join('\n'), ctx);
+  for (const [height, aspect, top] of [[1080, 1, 0], [640, 0.6, 48], [1440, 1.4, 25]]) {
+    ctx.measureArea = () => ({ x: 10, y: top, w: 1600, h: height });
+    Object.assign(ctx, { viewAspectY: aspect, viewZoom: 0.001, mapPanY: -100000 });
+    ctx.clampMapPan();
+    assert.equal(ctx.viewZoom, height / (ctx.mapPxH * aspect));
+    assert.ok(Math.abs(ctx.mapToScreen(0, 0).y - top) < 1e-8);
+    assert.ok(Math.abs(ctx.mapToScreen(0, ctx.mapPxH).y - top - height) < 1e-8);
+    const close = ctx.viewZoom * 50;
+    ctx.viewZoom = close; ctx.mapPanY = 100000; ctx.clampMapPan();
+    assert.equal(ctx.viewZoom, close);
+    assert.ok(ctx.mapToScreen(0, 0).y <= top + 1e-8);
+    assert.ok(ctx.mapToScreen(0, ctx.mapPxH).y >= top + height - 1e-8);
+  }
 });
 
 test('coalesced map navigation cancels pending legacy sync and does not recreate a hidden native request', () => {

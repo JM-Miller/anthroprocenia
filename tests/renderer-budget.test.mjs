@@ -103,6 +103,35 @@ test('small scenes retain every eligible edge and the finer detail available wit
   assert.ok(stats().vertices <= 32768);
   assert.equal(logs.length, 0);
 });
+test('coastal relief fades outward from the actual fringe and is identical in partial paints without exposing hidden shores', () => {
+  const { ctx, all, stats, reset } = scene(2, 1);
+  ctx.isWaterTile = i => i === 1;
+  const colors = [], originalFill = ctx.mapCtx.fill;
+  ctx.mapCtx.fill = () => { colors.push(ctx.mapCtx.fillStyle); originalFill(); };
+  ctx.paintEdgeFringe(all, new Map(), null, true);
+  const full = stats().polygons;
+  const fades = full.slice(-3).map(JSON.parse);
+  assert.deepEqual(colors.slice(-3), ['rgba(35,38,42,0.14)', 'rgba(35,38,42,0.075)', 'rgba(35,38,42,0.025)']);
+  for (let band = 0; band < fades.length; band++) {
+    const points = fades[band], length = points.length / 2;
+    for (let i = 0; i < length / 2; i++) {
+      const outer = length - 1 - i;
+      const separation = Math.hypot(points[i * 2] - points[outer * 2], points[i * 2 + 1] - points[outer * 2 + 1]);
+      assert.ok(separation <= ctx.hexW * 0.018 / 3 + 1e-8, 'each fade occupies one third of a very thin outer strip');
+      assert.ok(points[outer * 2] >= points[i * 2] - 1e-8, 'relief extends toward water, not inward over land');
+    }
+  }
+  reset();
+  ctx.paintEdgeFringe(new Set([0]), new Map(), null, false);
+  assert.deepEqual(stats().polygons, full);
+  reset();
+  ctx.paintEdgeFringe(all, new Map(), [2, 0], false);
+  assert.equal(stats().polygons.length, 0);
+  reset();
+  ctx.mapVisible = false; ctx.miniMapVisible = true;
+  ctx.paintEdgeFringe(all, new Map(), null, true);
+  assert.ok(stats().polygons.length < full.length, 'minimap does not pay for faux relief');
+});
 
 test('a first partial paint and stale high-detail settings use the same per-edge subdivision limit as a full paint', () => {
   const { ctx, all, stats, reset } = scene(80, 60);
@@ -161,7 +190,7 @@ test('camera crossing the fringe threshold schedules a state repaint even within
   const doms = Object.fromEntries(['unitDom', 'dotDom', 'wonDom', 'terrainMarkerDom', 'riverDom', 'tradeRouteDom',
     'routeDom', 'regionBorderDom', 'regionLabelDom', 'civIconDom', 'countryDom', 'settlementDom', 'geographicLabelDom'].map(name => [name, {}]));
   const ctx = context(['applyMapView', 'fringeTier', 'stateSignature'], {
-    ...doms, syncCrowdVisibility() {}, hideHoverOutline() {}, applyLayerDepth() {}, clampMapPan() {},
+    ...doms, syncCrowdVisibility() {}, syncMapEvents() {}, hideHoverOutline() {}, applyLayerDepth() {}, clampMapPan() {},
     syncNaturalVisibility() {}, syncTownVisibility() {}, syncTownCompass() {}, syncMapLabelVisibility() {}, prepareFringeScene() {}, fringeNeedsRefresh: () => false, fringeScene: { revision: 0 },
     syncFullscreenState() {}, LAYERS: [], natwLayer: { byAge: new Map(), spare: [] }, mapFrame: null,
     miniMapVisible: false, mapVisible: true, mapPxW: 1000, mapPxH: 800, mapX: 0, mapY: 0, mapPanX: 0, mapPanY: 0,

@@ -1,5 +1,33 @@
 [
   {
+    "key": "TYRE", "name": "Tyre", "adjective": "Tyrian", "age": "ANTIQUITY", "donor": "GREECE",
+    "attributes": ["ECONOMIC", "CULTURAL"], "ability": ["Harbors of Purple and Cedar", "GOLD", 3],
+    "cities": ["Tyre", "Ushu", "Sarepta", "Kition", "Utica", "Gadir", "Lixus", "Motya"],
+    "unit": "Tyrian Spear Guard", "donors": ["WARRIOR", "SPEARMAN", "PHALANX"], "scout": "Coastal Pilot",
+    "buildings": [["Dye Workshop", "MARKET", "GOLD"], ["Merchant Warehouse", "GRANARY", "PRODUCTION"]],
+    "quarter": "Harbor Quarter", "quarterYield": "GOLD",
+    "civics": ["Island Harbors", "Purple Workshops", "Maritime Foundations"],
+    "traditions": [["Coastal Provision", "FOOD"], ["Skilled Dyeing", "GOLD"], ["Maritime Exchange", "CULTURE"]],
+    "motif": "boat",
+    "intro": "Beyond the mainland shore, harbors shelter ships carrying timber, vessels, and cloth whose color commands a distant price. Merchants and craftspeople join an island city to a widening sea. Sustain the labor behind the cargoes, protect the approaches, and make exchange the foundation of enduring influence.",
+    "overview": "Tyre links specialist dye production, coastal resources, and maritime exchange. Workshops and warehouses sustain connected settlements while defenders guard an island entrepot. Overseas foundations are represented as changing networks of communities, not a uniformly controlled Phoenician empire.",
+    "note": "Tyre is a specific Phoenician city, not a synonym for all Phoenician societies or Carthage. Settlement labels span mainland dependencies and Mediterranean communities associated with Phoenician and Tyrian networks; founding traditions and degrees of political dependence vary and are sometimes disputed. No permanent empire controlling every listed settlement is claimed. Native Greek architecture and infantry are visual approximations. The coastal pilot is a land scout and does not gain early ocean travel; the rural vineyard does not create a harbor. Exploration transitions abstract regional connections rather than uninterrupted sovereignty. Bespoke engraved emblems and painted scenes must be imported; no unrelated artwork is substituted."
+  },
+  {
+    "key": "BELGAE", "name": "Belgae", "adjective": "Belgic", "age": "ANTIQUITY", "donor": "ROME",
+    "attributes": ["MILITARISTIC", "ECONOMIC"], "ability": ["Fields and Fortified Communities", "PRODUCTION", 3],
+    "cities": ["Durocortorum", "Bibrax", "Pommiers", "Samarobriva", "Bavay", "Titelberg", "Gournay", "Saint-Maur"],
+    "unit": "Belgic Spearband", "donors": ["WARRIOR", "SPEARMAN", "PHALANX"], "scout": "Woodland Envoy",
+    "buildings": [["Raised Granary", "GRANARY", "FOOD"], ["Metalworking Hall", "MARKET", "PRODUCTION"]],
+    "quarter": "Oppidum Ward", "quarterYield": "PRODUCTION",
+    "civics": ["Farmstead Networks", "Metal and Coin", "Assemblies and Alliances"],
+    "traditions": [["Stored Harvests", "FOOD"], ["Skilled Smiths", "PRODUCTION"], ["Exchange Routes", "GOLD"]],
+    "motif": "torc",
+    "intro": "Beyond broad rivers, grain fills raised storehouses and smiths shape iron for fields and war. Fortified towns gather artisans and visitors, while envoys carry proposals between independent communities. Defend your settlements, cultivate alliances, and give local skill the means to prosper.",
+    "overview": "Agricultural surplus, metalworking, fortified settlements, and regional alliances sustain the Belgae. Defenders protect productive communities while exchange connects them across northern Gaul. Diverse late Iron Age societies retain their own identities rather than forming a unified ancient Belgian nation.",
+    "note": "Belgae is an ancient external umbrella for varied communities of northern Gaul, not the modern Belgian nation. Caesar's ethnic categories and claims about origins are contested evidence, not settled linguistic facts. Labels include archaeological sites and names better attested in the Roman period; no eight simultaneous Belgic capitals are claimed. Generic Roman culture and infantry are native visual approximations. The Remi, Nervii, Atrebates, and other groups had different political relationships. Transitions to Franks and Dutch are regional gameplay links, not direct national ancestry. Bespoke engraved emblems and painted scenes must be imported; no unrelated artwork is substituted."
+  },
+  {
     "key": "IBERIA", "name": "Iberia", "adjective": "Iberian", "age": "ANTIQUITY", "donor": "GREECE",
     "attributes": ["ECONOMIC", "CULTURAL"], "ability": ["Between Inland and Sea", "GOLD", 3],
     "cities": ["Ullastret", "Kelin", "Edeta", "Arse", "Basti", "Castulo", "Iltiraka", "La Bastida de les Alcusses"],
@@ -71,7 +99,7 @@
     "traditions": [["Household Retinues", "PRODUCTION"], ["Carved Memory", "CULTURE"], ["Northern Connections", "GOLD"]],
     "motif": "palisade", "motifs": ["hall", "pavilion", "spear", "palisade"], "emblemMotif": "palisade",
     "intro": "Beyond the northern firths, strongholds rise above fields and sea roads. Carved beasts and paired signs mark stones whose full meanings remain guarded by time. Build halls worthy of distant visitors, protect your communities, and give lasting form to the authority of emerging kings.",
-    "overview": "Pictish strongholds anchor defensive armies and skilled workshops. Symbol carving, imported luxuries, and royal gatherings connect northern communities to wider networks. Antiquity placement is a gameplay convention for an essentially late antique and early medieval setting.",
+    "overview": "Pictish strongholds anchor defenders and skilled workshops. Symbol carving, imported luxuries, and royal gatherings connect northern communities to wider networks. Their changing kingdoms belong to the landscapes of late antiquity and early medieval Scotland.",
     "note": "Pictish kingdoms were not one timeless tribe. Settlement labels include modern archaeological site names and later royal or ecclesiastical centers. Symbols remain incompletely understood; this kit does not invent translations or assume all Picts were tattooed warriors."
   },
   {

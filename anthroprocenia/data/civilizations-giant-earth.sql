@@ -4,6 +4,9 @@
 DELETE FROM StartPosition
 WHERE MapName = 'GiantEarth'
   AND Civilization IN (
+    'CIVILIZATION_ANTHRO_PUEBLO', 'CIVILIZATION_ANTHRO_DUTCH',
+    'CIVILIZATION_ANTHRO_BELGAE', 'CIVILIZATION_ANTHRO_BELGIUM',
+    'CIVILIZATION_ANTHRO_FLORENCE', 'CIVILIZATION_ANTHRO_TYRE',
     'CIVILIZATION_ANTHRO_BRITONS', 'CIVILIZATION_ANTHRO_SUEBI',
     'CIVILIZATION_ANTHRO_XIONGNU', 'CIVILIZATION_ANTHRO_CARALANS',
     'CIVILIZATION_ANTHRO_WAGADU', 'CIVILIZATION_ANTHRO_JAVANESE',
@@ -35,6 +38,12 @@ WHERE MapName = 'GiantEarth'
   );
 
 INSERT INTO StartPosition (MapName, Civilization, X, Y) VALUES
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_PUEBLO', 138, 61), -- Northern New Mexico, source Santa Fe landmark.
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_DUTCH', 15, 71), -- Amsterdam, northern Low Countries.
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_BELGAE', 15, 68), -- Durocortorum/Reims, late Iron Age northern Gaul.
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_BELGIUM', 15, 70), -- Brussels, distinct from the Dutch primary.
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_FLORENCE', 20, 60), -- Florence/Firenze, Arno valley.
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_TYRE', 36, 53), -- Southern Levantine coast; island city abstracted to adjacent mainland.
   ('GiantEarth', 'CIVILIZATION_ANTHRO_CALEDONIA', 10, 81),
   ('GiantEarth', 'CIVILIZATION_ANTHRO_IRELAND_MODERN', 6, 74),
   ('GiantEarth', 'CIVILIZATION_ANTHRO_GAELS', 6, 75),
@@ -99,6 +108,30 @@ INSERT INTO StartPosition (MapName, Civilization, X, Y) VALUES
 -- Preserve the primary homeland; all pairs are 2-4 hex tiles apart on existing land.
 -- Small islands retain fewer candidates rather than adding land or moving abroad.
 INSERT INTO StartPosition (MapName, Civilization, X, Y, AlternateStart) VALUES
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_PUEBLO', 137, 59, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_PUEBLO', 138, 63, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_PUEBLO', 139, 59, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_PUEBLO', 140, 61, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_DUTCH', 17, 70, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_DUTCH', 17, 72, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_DUTCH', 18, 71, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_DUTCH', 18, 68, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_BELGAE', 13, 67, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_BELGAE', 13, 69, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_BELGAE', 15, 66, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_BELGAE', 15, 70, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_BELGIUM', 13, 69, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_BELGIUM', 15, 68, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_BELGIUM', 16, 69, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_BELGIUM', 13, 67, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_FLORENCE', 18, 61, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_FLORENCE', 20, 58, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_FLORENCE', 20, 62, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_FLORENCE', 21, 59, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_TYRE', 34, 53, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_TYRE', 35, 55, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_TYRE', 37, 55, 1),
+  ('GiantEarth', 'CIVILIZATION_ANTHRO_TYRE', 38, 52, 1),
   ('GiantEarth', 'CIVILIZATION_ANTHRO_CALEDONIA', 9, 79, 1),
   ('GiantEarth', 'CIVILIZATION_ANTHRO_CALEDONIA', 9, 83, 1),
   ('GiantEarth', 'CIVILIZATION_ANTHRO_CALEDONIA', 8, 80, 1),

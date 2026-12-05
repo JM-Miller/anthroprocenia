@@ -7,8 +7,9 @@ export const UNIT_DESTINATION_STYLES = {
   freshwater: { color: '#28eebe', opacity: 0.45, label: 'Green: legal freshwater settlement sites' },
   blocked: { color: '#690909', opacity: 0.6, label: 'Red: settlement blocked' },
   tradeBlocked: { color: '#cd0000', opacity: 1 / 3, label: 'Red: unavailable trade territory' },
-  operationAvailable: { color: '#28eebe', opacity: 0.45, label: 'Green: native action targets available' },
-  operationBlocked: { color: '#690909', opacity: 0.6, label: 'Red: native action targets currently unavailable' },
+  operationAvailable: { color: '#28eebe', opacity: 0.45, label: 'Green: available orders' },
+  operationBlocked: { color: '#690909', opacity: 0.6, label: 'Red: orders unavailable' },
+  commandRadius: { color: '#efcc82', opacity: 0, label: 'Gold: command radius' },
 };
 
 export function unitDestinationGroups(options) {
@@ -17,7 +18,7 @@ export function unitDestinationGroups(options) {
   while (!result.done) result = steps.next();
   return result.value;
 }
-export function* unitDestinationGroupSteps({ unit, definition, lens, targets, continents, player, map, districts, constructibles, definitions, cities, success }) {
+export function* unitDestinationGroupSteps({ unit, definition, lens, targets, continents, commandPlots, player, map, districts, constructibles, definitions, cities, success }) {
   const groups = Object.fromEntries(Object.keys(UNIT_DESTINATION_STYLES).map(key => [key, []]));
   const requireMethod = (object, method) => {
     if (!object || typeof object[method] !== 'function') throw new Error(`Unit destination highlights require ${method}.`);
@@ -26,6 +27,10 @@ export function* unitDestinationGroupSteps({ unit, definition, lens, targets, co
     const location = map.getLocationFromIndex(plot);
     return map.getRevealedState(unit.owner, location.x, location.y) > 0;
   };
+  if (commandPlots) for (const plot of commandPlots) {
+    yield;
+    if (revealed(plot)) groups.commandRadius.push(plot);
+  }
   if (definition.SpreadCharges > 0) {
     requireMethod(unit, 'getActivationOperationPlots');
     for (const plot of unit.getActivationOperationPlots('UNITOPERATION_SPREAD_RELIGION', false)) {
@@ -91,24 +96,37 @@ export function* unitDestinationGroupSteps({ unit, definition, lens, targets, co
   return groups;
 }
 
-export function destinationPaths(groups, vertex, visible) {
-  const steps = destinationPathSteps(groups, vertex, visible);
+export function destinationPaths(groups, vertex, visible, neighbors) {
+  const steps = destinationPathSteps(groups, vertex, visible, neighbors);
   let result = steps.next();
   while (!result.done) result = steps.next();
   return result.value;
 }
-export function* destinationPathSteps(groups, vertex, visible) {
+export function* destinationPathSteps(groups, vertex, visible, neighbors) {
   const paths = {};
   let limited = false, count = 0, chars = 0;
   for (const [kind, plots] of Object.entries(groups)) {
     let path = '';
+    const commandArea = kind === 'commandRadius' ? new Set(plots) : null;
+    if (commandArea?.size && typeof neighbors !== 'function') throw new Error('Command radius outlines require tile neighbors.');
     for (const plot of plots) {
       yield;
       if (!visible(plot)) continue;
       if (count >= 1170) { limited = true; break; }
       let hex = '';
-      for (let k = 0; k < 6; k++) { const [x, y] = vertex(plot, k); hex += `${k ? 'L' : 'M'}${x.toFixed(2)},${y.toFixed(2)}`; }
-      hex += 'Z';
+      if (commandArea) {
+        const adjacent = neighbors(plot);
+        if (!adjacent || adjacent.length !== 6) throw new Error('Command radius outlines require six tile neighbors.');
+        const edges = [[1, 2], [4, 5], [0, 1], [5, 0], [2, 3], [3, 4]];
+        for (let direction = 0; direction < 6; direction++) {
+          if (commandArea.has(adjacent[direction])) continue;
+          const [a, b] = edges[direction], [x1, y1] = vertex(plot, a), [x2, y2] = vertex(plot, b);
+          hex += `M${x1.toFixed(2)},${y1.toFixed(2)}L${x2.toFixed(2)},${y2.toFixed(2)}`;
+        }
+      } else {
+        for (let k = 0; k < 6; k++) { const [x, y] = vertex(plot, k); hex += `${k ? 'L' : 'M'}${x.toFixed(2)},${y.toFixed(2)}`; }
+        hex += 'Z';
+      }
       if (chars + hex.length > 262144) { limited = true; break; }
       path += hex; count++; chars += hex.length;
     }

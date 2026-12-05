@@ -4,6 +4,7 @@ import { earthPlotToGeographic } from "./anthroprocenia-earth-projection.js";
 import { GetMap as colossalEarthBaseMap } from "../../maps/colossal-earth/anthro-colossal-earth-data.js";
 import { reconcileEarthRegions, GIANT_EARTH_ATLAS, nearestEarthAtlasAnchor, applyEditorRegions, applyEditorSubregions, applyEditorFeatures } from "../../maps/colossal-earth/anthro-colossal-earth-geography.js";
 import { editorMap as colossalEarthEditorMap } from "../../maps/colossal-earth/anthro-colossal-earth-editor-map.js";
+import { projectHierarchy } from "../../maps/colossal-earth/anthro-colossal-earth-hierarchy.js";
 
 const TAG = "[ANTHROPROCENIA]";
 const LAYER_TYPES = {
@@ -1587,6 +1588,11 @@ function buildGeography() {
   const cacheKey = `${width}x${height}|${seed ?? "unseeded"}|${mapName || ""}`;
   if (geographyCache && geographyCacheKey === cacheKey) return geographyCache;
   neighborCache = new Map();
+  if (editorProject) {
+    geographyCache = projectHierarchy(editorProject);
+    geographyCacheKey = cacheKey;
+    return geographyCache;
+  }
   let earthRegionAt = namedEarth
     ? colossalEarthRegionLookup(mapName, width, height) || earthRegionLookup(mapName, width, height) || fixedGiantEarthRegionLookup(mapName, width, height) ||
       stockEarthRegionLookup(mapName, width, height) : null;

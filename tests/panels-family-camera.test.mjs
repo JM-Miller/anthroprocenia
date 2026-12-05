@@ -173,7 +173,7 @@ test('fading notifications do no idle DOM work, measure new rows once, and retai
   });
   for (let i = 0; i < 100; i++) { ctx.now += 16; ctx.syncCivNotices(); }
   assert.equal(builds, 1); assert.equal(created, 0); assert.equal(reads, 0); assert.equal(writes, 0);
-  ctx.events = Array.from({ length: 4 }, (_, i) => ({ turn: 0, text: `Hired ${i + 1} new scholars` }));
+  ctx.events = Array.from({ length: 4 }, (_, i) => ({ turn: 0, text: `War ${i + 1} began`, importance: 'high' }));
   ctx.manifest.rev++; ctx.now += 16; ctx.syncCivNotices();
   assert.equal(created, 4); assert.equal(reads, 4);
   assert.equal(state.timeline.model.events.length, 0, 'notices do not retain a second full Chronicle');

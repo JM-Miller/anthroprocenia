@@ -1,5 +1,50 @@
 [
   {
+    "key": "FLORENCE", "name": "Florence", "adjective": "Florentine", "age": "EXPLORATION", "donor": "NORMAN",
+    "attributes": ["CULTURAL", "ECONOMIC"], "ability": ["Workshops of the Arno", "CULTURE", 3],
+    "cities": ["Florence", "Fiesole", "Prato", "Pistoia", "Arezzo", "Volterra", "Pisa", "Cortona"],
+    "unit": "Florentine Militia", "donors": ["SWORDSMAN", "MAN_AT_ARMS", "PIKEMAN"],
+    "scout": "Civic Envoy",
+    "buildings": [["Guildhall", "BAZAAR", "GOLD"], ["Art Workshop", "UNIVERSITY", "CULTURE"]],
+    "quarter": "Artisan Quarter", "quarterYield": "CULTURE",
+    "civics": ["Guild Communities", "Banking Networks", "Civic Patronage"],
+    "traditions": [["Guild Craft", "PRODUCTION"], ["Merchant Credit", "GOLD"], ["Workshop Learning", "CULTURE"]],
+    "motif": "lily",
+    "intro": "Along the Arno, cloth passes from skilled hands to merchants whose letters travel far beyond the city walls. Workshops turn patronage into paintings, sculpture, and new arguments about the world. Balance wealth with civic obligation, protect the work of your people, and give learning a lasting home.",
+    "overview": "Florence connects textile guilds, banking, artistic workshops, and civic patronage. Specialists and commercial networks sustain cultural influence amid factional conflict and changing republican and Medici authority. Regional holdings are historical developments, not an unchanging Tuscan nation-state.",
+    "note": "The kit spans medieval and Renaissance Florence, especially the thirteenth to sixteenth centuries. City labels include towns brought under changing Florentine control, not Florentine foundations or simultaneous independent capitals. Florentine Militia is descriptive and evokes civic recruitment, including Machiavelli's later project, without replacing the importance of mercenaries. Generic native buildings and units do not reconstruct Tuscan architecture or equipment. Republican rhetoric coexisted with oligarchy, excluded laborers, and Medici domination. Modern transitions are regional gameplay options, not a claim that Florence founded Vatican City. Bespoke engraved emblems and painted scenes must be imported; no unrelated artwork is substituted."
+  },
+  {
+    "key": "PUEBLO", "name": "Pueblo", "adjective": "Pueblo", "age": "EXPLORATION", "donor": "INCA",
+    "attributes": ["CULTURAL", "ECONOMIC"], "ability": ["Fields Beneath the Mesas", "FOOD", 3],
+    "cities": ["Taos", "Acoma", "Zuni", "Oraibi", "Zia", "Jemez", "Cochiti", "Ohkay Owingeh"],
+    "unit": "Pueblo Bow Defender", "donors": ["HEAVY_ARCHER", "CROSSBOWMAN", "ARQUEBUSIER"],
+    "models": ["HEAVY_ARCHER", "HEAVY_ARCHER", "HEAVY_ARCHER"], "scout": "Mesa Wayfinder",
+    "buildings": [["Terraced House", "TEMPLE", "HAPPINESS"], ["Pottery Workshop", "BAZAAR", "CULTURE"]],
+    "quarter": "Plaza Neighborhood", "quarterYield": "CULTURE",
+    "civics": ["Dryland Fields", "Plaza Communities", "Regional Exchange"],
+    "traditions": [["Water Stewardship", "FOOD"], ["Skilled Pottery", "CULTURE"], ["Community Provision", "HAPPINESS"]],
+    "motif": "mesa",
+    "intro": "Adobe walls rise above fields tended through generations of careful observation. Along the mesas, pathways join distinct communities whose knowledge sustains life in a demanding landscape. Care for the waters, support skilled hands, and defend the independence of your towns.",
+    "overview": "Pueblo communities combine dryland agriculture, pottery, and exchange across the Southwest. Terraced houses and plaza neighborhoods sustain cultural life and household prosperity. Distinct languages and sovereign communities endure through their own histories and relationships with the land.",
+    "note": "Pueblo is an umbrella for distinct living peoples, including Hopi, Zuni, and Rio Grande communities, not a single language or centralized polity. The Exploration kit spans late pre-contact and colonial centuries. Defensive bow tiers reuse native models and do not imply European crossbows or armor. English institution labels avoid sacred ceremonial knowledge. Name pools use recorded colonial-era names and surnames, not invented Indigenous words or a representative census. Antiquity and Modern transition paths are regional gameplay options, not ancestry, absorption, or disappearance. Bespoke engraved emblems and painted scenes must be imported; no unrelated artwork is substituted."
+  },
+  {
+    "key": "DUTCH", "name": "Dutch", "adjective": "Dutch", "age": "EXPLORATION", "donor": "NORMAN",
+    "attributes": ["ECONOMIC", "SCIENTIFIC"], "ability": ["Waterways and World Trade", "GOLD", 3],
+    "cities": ["Amsterdam", "Delft", "Leiden", "Haarlem", "Utrecht", "Rotterdam", "Hoorn", "Enkhuizen"],
+    "unit": "States Army Infantry", "donors": ["SWORDSMAN", "MAN_AT_ARMS", "PIKEMAN"],
+    "scout": "Waterway Surveyor",
+    "buildings": [["Exchange House", "BAZAAR", "GOLD"], ["Printing Workshop", "UNIVERSITY", "SCIENCE"]],
+    "quarter": "Canal Ward", "quarterYield": "GOLD",
+    "civics": ["Water Boards", "Merchant Exchanges", "Republic of Provinces"],
+    "traditions": [["Collective Drainage", "FOOD"], ["Commercial Credit", "GOLD"], ["Printed Knowledge", "SCIENCE"]],
+    "motif": "boat",
+    "intro": "Canals carry barges past crowded quays, where merchants bargain and printers set another page. Beyond the dikes, reclaimed fields depend on cooperation as much as engineering. Bind your provinces through common purpose, sustain inquiry, and navigate the unequal currents of a world connected by trade.",
+    "overview": "Water management, commercial exchange, printing, and provincial government sustain the Dutch Republic. Connected cities and specialists turn productive landscapes into scientific and economic strength. Republican institutions coexist with exclusion, warfare, and the exploitation of overseas colonies.",
+    "note": "Chiefly the late medieval northern Low Countries and the sixteenth- to eighteenth-century Dutch Republic, not all Netherlandish history. States Army Infantry is a functional label; medieval native tiers precede the historical States Army and do not reconstruct Dutch uniforms. Polders abstract drainage and land management rather than create land. Transition links are regional political possibilities, not direct descent. Colonial coercion, slavery, and extraction were integral to overseas expansion, not incidental costs of unqualified prosperity. Bespoke engraved emblems and painted scenes must be imported; no unrelated artwork is substituted."
+  },
+  {
     "key": "MADAGASCAR", "name": "Madagascar", "adjective": "Malagasy", "age": "EXPLORATION", "donor": "MAJAPAHIT",
     "attributes": ["ECONOMIC", "CULTURAL"], "ability": ["Fields and Ocean Crossings", "FOOD", 3],
     "cities": ["Mahilaka", "Vohemar", "Ambohimanga", "Antananarivo", "Fenoarivo", "Mahajanga", "Marovoay", "Toamasina"],
@@ -24,7 +69,7 @@
       }
     },
     "intro": "Across the ocean, voyagers bring knowledge that takes root in new soil. Rice fields and cattle pastures sustain households, while coastal markets connect the island to distant shores. Tend the waters, nurture the work of your communities, and let exchange carry prosperity between coast and highland.",
-    "overview": "Madagascar joins rice cultivation, zebu husbandry, and Indian Ocean exchange. Productive fields sustain growing settlements, while port markets and village councils reward connected communities. The kit represents varied Malagasy societies across the medieval and early modern island, not one timeless unified kingdom.",
+    "overview": "Rice cultivation, zebu husbandry, and Indian Ocean exchange sustain communities across Madagascar. Productive fields provision settlements, while port markets connect them with distant shores. Varied Malagasy societies follow their own medieval and early modern histories rather than one timeless unified kingdom.",
     "note": "The three Antiquity unlocks are requested gameplay paths, not claims that Achaemenid Persia or Aksum founded Madagascar, or that Malagasy ancestry is specifically Javanese. Malagasy history includes Austronesian and African connections; dates and routes of settlement remain debated. City labels span different regions and periods. Native Majapahit culture and generic infantry models are approximations. The detailed Javanese engraved emblems and painted scene, plus Zimbabwe infantry and court icons, are reused thematic stand-ins, not bespoke Malagasy art. Name pools include later historical Malagasy people and are not a medieval census. The Modern Buganda successor is a regional gameplay continuation, not a historical succession."
   },
   {
@@ -97,7 +142,7 @@
     "traditions": [["Cattle Wealth", "FOOD"], ["Stoneworking Knowledge", "PRODUCTION"], ["Gold Routes", "GOLD"]],
     "motif": "palisade", "motifs": ["court", "market", "spear", "palisade"], "emblemMotif": "palisade",
     "intro": "Granite walls curve around households and courts on the southern plateau. Cattle graze beyond the stone, while gold moves toward distant ocean ports. Shape a realm whose prosperity rests on local skill and far-reaching exchange, and whose monuments speak in the language of patient masonry.",
-    "overview": "Zimbabwe joins pastoral wealth, specialist stoneworking, and inland trade. Enclosures reward monumental ambition, while exchange courts connect resources to prosperous settlements. The kit spans related southern African traditions without treating every site as one dynasty's capital.",
+    "overview": "Pastoral wealth, skilled stoneworking, and inland trade sustain Zimbabwe's settlements. Monumental enclosures express authority, while exchange connects communities with regional resources. Related southern African traditions develop through changing centers of power.",
     "note": "Great Zimbabwe and related Zimbabwe-culture settlements are the focus, not the modern republic. Mapungubwe is a predecessor; Khami and later sites represent successor traditions, and Manyikeni is a connected regional site. Indigenous African authorship is unequivocal; particular institutions remain reconstructed."
   },
   {
@@ -232,7 +277,7 @@
     "traditions": [["Mounted Households", "PRODUCTION"], ["Manuscript Arts", "CULTURE"], ["Measured Heavens", "SCIENCE"]],
     "motif": "pavilion", "motifs": ["pavilion", "hall", "bow", "garden"], "emblemMotif": "pavilion",
     "intro": "Blue tile catches the sunlight above gardens and crowded workshops. From campaigns and migrations come the people whose hands remake imperial cities; at court, scholars measure the stars. Harness cavalry and patronage, but remember that the brilliance of monuments casts shadows upon the roads of conquest.",
-    "overview": "Timurid cavalry supports an ambitious network of specialist cities, monumental building, and astronomical learning. Court workshops turn concentrated skill into culture. The kit acknowledges coerced artisan transfers and destructive conquest alongside the achievements of later scholarly patrons.",
+    "overview": "Timurid cavalry supports a network of specialist cities, monumental building, and astronomical learning. Court workshops bring skilled makers together under powerful patrons. Coerced artisan transfers and destructive conquest accompany the achievements of later scholarly courts.",
     "note": "The Timurid dynasty of Central Asia and Iran is the focus, not the later Mughal Empire. Building ensembles are abstractions, not claims that every Registan monument is Timurid. Generic cavalry donors do not reproduce mounted archery."
   },
   {
@@ -281,7 +326,7 @@
     "note": "This kit centers on the Anushteginid Khwarazmshahs, especially the twelfth and early thirteenth centuries. Imperial city labels include brief conquests and changing allegiances. It does not claim the ninth-century scholar al-Khwarizmi served this later dynasty."
   },
   {
-    "key": "PAPAL_STATES", "name": "Papal States", "adjective": "Papal", "age": "EXPLORATION", "donor": "SPAIN",
+    "key": "PAPAL_STATES", "name": "Papacy", "fullName": "Papal States", "alternateNames": ["Papal States"], "adjective": "Papal", "age": "EXPLORATION", "donor": "SPAIN",
     "attributes": ["CULTURAL", "POLITICAL"], "ability": ["Patronage and Temporal Rule", "CULTURE", 3],
     "cities": ["Rome", "Viterbo", "Perugia", "Bologna", "Ravenna", "Ancona", "Orvieto", "Avignon"],
     "unit": "Condottiere", "donors": ["COURSER", "KNIGHT", "LANCER"], "mounted": true,
@@ -292,7 +337,7 @@
     "traditions": [["Notarial Practice", "SCIENCE"], ["Pilgrim Hospitality", "HAPPINESS"], ["Civic Commissions", "CULTURE"]],
     "motif": "staff", "motifs": ["hall", "pavilion", "spear", "grove"], "emblemMotif": "staff",
     "intro": "Pilgrims enter a city where sacred authority also bears the burdens of government. Chanceries issue letters, builders transform public spaces, and hired captains defend contested lands. Balance communes, noble families, and courtly ambition as patronage gives visible form to a territorial state.",
-    "overview": "Papal States play combines administration, cultural commissions, and connections among territorial centers. Chanceries finance specialist cities while hired cavalry protects secular possessions. Papal religious leadership and the practical government of a changing Italian state are related but distinct.",
+    "overview": "Papacy play combines administration, cultural commissions, and connections among territorial centers. Chanceries finance specialist cities while hired cavalry protects secular possessions. Papal religious leadership and the practical government of a changing Italian state are related but distinct.",
     "note": "This is the pre-1870 secular territorial polity, not Vatican City, established in 1929, or the worldwide Catholic Church. Avignon was a papal possession from 1348 and an earlier court seat. Famous Swiss Guard infantry are not mislabeled as condottieri."
   },
   {
@@ -322,7 +367,7 @@
     "traditions": [["Metalworking Skill", "PRODUCTION"], ["Lake Exchange", "GOLD"], ["Community Orchards", "FOOD"]],
     "motif": "bell",
     "intro": "Above Lake Patzcuaro, rounded stone platforms overlook towns, gardens, and the routes of boats. Copper passes through the hands of skilled workers while provisions gather around an influential capital. Sustain the households behind that power, defend the approaches to the lake, and shape a future distinct from the empires beyond its hills.",
-    "overview": "The Purépecha combine western Mexican lake exchange, copperworking, regional provisioning, and strong defenses. Connected markets and specialist workshops support productive settlements. Lake archers and route guides provide a distinct cultural kit without treating the Purépecha as an Aztec faction.",
+    "overview": "Lake exchange, copperworking, regional provisioning, and strong defenses sustain the Purépecha of western Mexico. Connected markets and specialist workshops support productive settlements. Their state maintains its own institutions and political history, distinct from the Aztec Empire.",
     "note": "Purépecha is the requested civilization, also associated with the historical state often called Tarascan. Towns span different periods and relationships. Native Inca architecture and generic ranged models approximate gameplay roles; original art depicts rounded yacata platforms and western Mexican lake settings rather than Andean monuments."
   },
   {
@@ -337,7 +382,7 @@
     "traditions": [["Shared Provisions", "FOOD"], ["Boatmaking Knowledge", "PRODUCTION"], ["Reading Sea and Ice", "SCIENCE"]],
     "motif": "boat",
     "intro": "Where sea and ice continually redraw the shore, knowledge must travel with the people. Skin boats carry households and hunters; carefully prepared stores sustain the return of another season. Read the weather, share the work of provision, and make the northern waters a network of relationships rather than an edge of the world.",
-    "overview": "Inuit communities emphasize coastal knowledge, skin-boat construction, provisioning, and movement between seasonal gathering places. Coast yields and maritime production sustain a northern economy, while wayfinders provide exceptional sight and mobility. The kit represents diverse communities rather than a unified Arctic empire.",
+    "overview": "Coastal knowledge, skin-boat construction, provisioning, and movement between seasonal gathering places sustain Inuit communities. Maritime work supports northern livelihoods, while wayfinders draw on exceptional knowledge of land and water. Diverse communities maintain their own traditions rather than a unified Arctic empire.",
     "note": "Inuit and Innu are distinct peoples; their succession link is a regional gameplay handoff, not a descent claim. Modern settlement names are used without assigning modern founding dates to Exploration. Original art includes sod houses and skin boats; native Inca architecture and archer models remain approximations."
   }
 ]

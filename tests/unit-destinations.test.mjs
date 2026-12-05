@@ -39,6 +39,20 @@ test('highlight geometry is viewport-filtered and bounded without altering the n
   assert.equal(close.limited, false); assert.equal((close.paths.settlements.match(/Z/g) || []).length, 10);
   assert.equal(groups.settlements.length, 5000);
 });
+test('commander outlines follow native command plots, exclude hidden tiles and omit interior shared edges', () => {
+  const options = fixture('UNIT_ANTHRO_SUPPLY_LINE');
+  options.commandPlots = [0, 1, 2, 1];
+  const groups = unitDestinationGroups(options);
+  assert.deepEqual(groups.commandRadius, [0, 1]);
+  const neighbors = i => i === 0 ? [1, -1, -1, -1, -1, -1] : [-1, 0, -1, -1, -1, -1];
+  const vertex = (i, k) => [i * 10 + k, k];
+  const outline = destinationPaths({ commandRadius: groups.commandRadius }, vertex, () => true, neighbors);
+  assert.equal((outline.paths.commandRadius.match(/M/g) || []).length, 10);
+  assert.equal(outline.paths.commandRadius.includes('Z'), false);
+  const clipped = destinationPaths({ commandRadius: groups.commandRadius }, vertex, i => i === 0, neighbors);
+  assert.equal((clipped.paths.commandRadius.match(/M/g) || []).length, 5, 'viewport clipping cannot create a false radius edge');
+  assert.throws(() => destinationPaths({ commandRadius: [0] }, vertex, () => true), /neighbors/);
+});
 
 const playback = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-playback.js', import.meta.url), 'utf8');
 function highlightFixture(incremental = false) {
@@ -82,6 +96,31 @@ function highlightFixture(incremental = false) {
   if (!incremental) ctx.syncUnitHighlights = () => { sync(); flush(); };
   return { ctx, state, native, callbacks, timers, flush };
 }
+test('selected Supply Lines and naval commanders show their native footprint and clear it on ordinary-unit selection or replay', () => {
+  const { ctx, state, native } = highlightFixture();
+  ctx.Units.getCommandRadiusPlots = () => [0, 1, 2];
+  ctx.neighborsByIndex = [[1, -1, -1, -1, -1, -1], [-1, 0, -1, -1, -1, -1]];
+  native.lens = null;
+  native.unit.id = 1;
+  native.unit.isCommanderUnit = true;
+  for (const type of ['UNIT_ANTHRO_SUPPLY_LINE', 'UNIT_GALLEY']) {
+    native.definition = { UnitType: type };
+    state.revision++;
+    ctx.syncUnitHighlights();
+    assert.deepEqual(state.groups.commandRadius, [0, 1]);
+    assert.equal(state.paths.commandRadius.style.display, 'block');
+    assert.equal(state.paths.commandRadius.attrs['fill-opacity'], '0');
+    assert.equal((state.paths.commandRadius.attrs.d.match(/M/g) || []).length, 10);
+  }
+  native.unit.isCommanderUnit = false;
+  ctx.syncUnitHighlights();
+  assert.equal(state.paths.commandRadius.style.display, 'none');
+  native.unit.isCommanderUnit = true;
+  ctx.syncUnitHighlights();
+  ctx.cmdLiveTurn = () => false;
+  ctx.syncUnitHighlights();
+  assert.equal(state.paths.commandRadius.style.display, 'none');
+});
 test('selected scout highlights update when discoveries are revealed, added or collected and hide on deselection or replay', () => {
   const { ctx, state, native, callbacks } = highlightFixture();
   native.map.getRevealedState = (owner, x) => x === 2 || x === 3 ? 0 : 2;

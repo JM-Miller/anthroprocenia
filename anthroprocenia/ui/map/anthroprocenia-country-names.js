@@ -65,7 +65,7 @@ export function createCountryNamesView(getCatalog = () => {
       `${row.name} ${row.conditions.join(' ')}`.toLowerCase().includes(term));
     const pages = Math.max(1, Math.ceil(rows.length / 40));
     page = Math.max(0, Math.min(page, pages - 1));
-    status.textContent = catalog ? `${rows.length} matching names. Lower priority numbers are chosen first.` : '';
+    status.textContent = catalog ? `${rows.length} matching names. Lower significance numbers take precedence.` : '';
     pageLabel.textContent = `Page ${page + 1} of ${pages}`;
     previous.disabled = !catalog || page === 0;
     next.disabled = !catalog || page + 1 >= pages;
@@ -73,7 +73,7 @@ export function createCountryNamesView(getCatalog = () => {
       const item = add('div', '', list);
       item.style.cssText = 'padding:8px;border-bottom:1px solid #65553c;flex:0 0 auto;';
       add('strong', `${row.current ? 'CURRENT - ' : ''}${row.name}`, item);
-      add('div', `Priority ${row.priority + 1} | ${row.categories.join(', ')}`, item);
+      add('div', `Significance ${row.priority + 1} | ${row.categories.join(', ')}`, item);
       if (row.uniqueness) add('div', row.uniqueness, item);
       add('div', 'Example activation conditions:', item);
       for (const condition of row.conditions) add('div', condition, item).style.cssText = 'font-size:13px;line-height:18px;margin:4px 0;';

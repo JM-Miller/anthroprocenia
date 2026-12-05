@@ -1,4 +1,4 @@
-"""Exercise expansion files against the locally installed native game schema and data."""
+"""Exercise expansion files against installed native schemas; --gameplay-only omits asset/import availability."""
 import json
 import hashlib
 import re
@@ -25,6 +25,7 @@ for era in ["antiquity", "exploration", "modern"]:
     content.extend(json.loads((root / f"tools/civilizations-{era}-additions.json").read_text(encoding="utf-8")))
     kits.update(json.loads((root / f"tools/civilization-kits-{era}-additions.json").read_text(encoding="utf-8")))
 active_age = sys.argv[2] if len(sys.argv) > 2 else "antiquity"
+gameplay_only = "--gameplay-only" in sys.argv[3:]
 roots = {"antiquity": "NODE_CIVIC_AQ_MAIN_CHIEFDOM", "exploration": "NODE_CIVIC_EX_MAIN_PIETY",
          "modern": "NODE_CIVIC_MO_MAIN_MODERNIZATION"}
 manifest = ET.parse(mod / "anthroprocenia.modinfo").getroot()
@@ -535,7 +536,7 @@ for file in [*(mod / "art/civilizations").glob("*.png"),
     else:
         check(silhouette not in element_silhouettes, file.name + ": individually drawn silhouette")
         element_silhouettes.add(silhouette)
-for icon in art:
+for icon in [] if gameplay_only else art:
     path = icon["Path"]
     if path.startswith("fs://game/anthroprocenia/"):
         file = mod / path.removeprefix("fs://game/anthroprocenia/")

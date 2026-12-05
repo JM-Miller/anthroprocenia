@@ -41,6 +41,7 @@ export function regionRows(geography, frame, settlements, tree, visibility, owne
     if (!row) {
       row = { id: record.id, name: record.name, type, types: [], regionIds: [], featureIds: [], continentIds: [],
         indices: new Set(), tiles: 0, population: 0, settlements: [], owners: new Map() };
+      if (record.parentId != null) row.parentId = record.parentId;
       named.set(key, row);
     }
     if (!row.types.includes(type)) row.types.push(type);
@@ -70,11 +71,12 @@ export function regionRows(geography, frame, settlements, tree, visibility, owne
     const row = add({ ...subregion, parentId }, 'Sub-region', 'featureIds');
     row.parentId = parentId;
   }
-  for (const feature of geography.features || []) {
-    if (feature.type === 'river' || feature.type === 'mountains') {
-      add(feature, feature.type === 'river' ? 'River' : 'Mountains', 'featureIds');
-    }
+  const featureTypes = { river: 'River', mountains: 'Mountains', island: 'Island', archipelago: 'Island',
+    ocean: 'Water', sea: 'Water', gulf: 'Water', lake: 'Water' };
+  for (const feature of geography.features || []) if (featureTypes[feature.type]) {
+    add(feature, featureTypes[feature.type], 'featureIds');
   }
+  for (const subcontinent of geography.subcontinents || []) add(subcontinent, 'Subcontinent', 'featureIds');
   for (const continent of geography.continents || []) add(continent, 'Continent', 'continentIds');
   const territories = new Map(), ownerNames = new Map();
   const nameFor = owner => {
@@ -131,6 +133,7 @@ export function regionRows(geography, frame, settlements, tree, visibility, owne
 const PAGE = 40;
 const REGION_TYPES = [['Region', 'Regions', 'regions'], ['Island', 'Islands', 'island'], ['Water', 'Water', 'water'],
   ['Mountains', 'Mountains', 'mountains'], ['River', 'Rivers', 'river'], ['Continent', 'Continents', 'continent'],
+  ['Subcontinent', 'Subcontinents', 'continent'],
   ['Sub-region', 'Sub-regions', 'regions'], ['Territory', 'Civilizations', 'territory']];
 export class RegionsPanel {
   constructor({ document, scale, className, onHighlight }) {
@@ -269,47 +272,36 @@ export class RegionsPanel {
     const matches = row => included(row) &&
       (!this.query || [row.name, ...row.settlements.map(city => city.name), ...row.owners.map(owner => owner.name)].join(' ').toLowerCase().includes(this.query));
     const continents = this.rows.filter(row => (row.types || [row.type]).includes('Continent'));
-    const parents = new Map(this.rows.map(row => [row.id, row]));
-    let rows;
-    if (continents.length) {
-      const groups = continents.map(row => ({ ...row, group: true, children: [] }));
-      const byName = new Map(groups.map(group => [group.name, group]));
-      const other = { id: 'geography:unassigned', name: 'Water and other areas', type: 'Group', group: true,
-        tiles: 0, population: 0, settlements: [], owners: [], children: [] };
-      for (const row of this.rows) {
-        if (continents.includes(row)) continue;
-        const group = byName.get((row.parentId != null ? parents.get(row.parentId)?.continent : row.continent) || row.continent) || other;
-        if (matches(row) || this.query && group !== other && group.name.toLowerCase().includes(this.query) &&
-          included(row)) group.children.push(row);
-      }
-      rows = [];
-      for (const group of [...proximityRows(groups.sort((a, b) => a.name.localeCompare(b.name))), other]) {
-        if (!group.children.length && (group === other || !matches(group))) continue;
-        group.expanded = this.query ? !this.searchCollapsed.has(group.id) : this.expanded.has(group.id);
-        group.children = proximityRows(group.children.sort((a, b) => b.population - a.population || a.name.localeCompare(b.name)));
-        rows.push(group);
-        if (group.expanded) rows.push(...group.children);
-      }
-    } else rows = proximityRows(this.rows.filter(matches));
-    const children = new Map();
-    for (const row of rows.slice()) if (row.parentId != null && !rows.some(parent => parent.id === row.parentId)) {
-      const parent = parents.get(row.parentId);
-      if (parent) rows.push(parent);
+    const nodes = new Map(this.rows.map(row => [row.id, { ...row, group: continents.includes(row), children: [] }]));
+    const byName = new Map(continents.map(row => [row.name, nodes.get(row.id)]));
+    const other = { id: 'geography:unassigned', name: 'Water and other areas', type: 'Group', group: true,
+      tiles: 0, population: 0, settlements: [], owners: [], children: [] };
+    const roots = [];
+    for (const node of nodes.values()) {
+      const parent = nodes.get(node.parentId) || (!node.group && continents.length ? byName.get(node.continent) || other : null);
+      if (parent) parent.children.push(node);
+      else roots.push(node);
     }
-    for (const row of rows) if (row.parentId != null && parents.has(row.parentId)) {
-      if (!children.has(row.parentId)) children.set(row.parentId, []);
-      children.get(row.parentId).push(row);
+    if (other.children.length) roots.push(other);
+    const filter = (node, ancestorMatch = false) => {
+      const named = !!this.query && node.name.toLowerCase().includes(this.query);
+      const children = proximityRows(node.children.slice().sort((a, b) => b.population - a.population || a.name.localeCompare(b.name)))
+        .map(child => filter(child, ancestorMatch || named)).filter(Boolean);
+      if (!children.length && !(node !== other && (matches(node) || ancestorMatch && included(node)))) return null;
+      return { ...node, children, subregions: children.length ? children : null,
+        expanded: this.query ? !this.searchCollapsed.has(node.id) : this.expanded.has(node.id) };
+    };
+    const ordered = continents.length ? [...proximityRows(roots.filter(row => row !== other)
+      .sort((a, b) => a.name.localeCompare(b.name))), ...(other.children.length ? [other] : [])] : proximityRows(roots);
+    const rows = [];
+    const append = (node, depth) => {
+      rows.push({ ...node, depth });
+      if (node.expanded) for (const child of node.children) append(child, depth + 1);
+    };
+    for (const root of ordered) {
+      const node = filter(root);
+      if (node) append(node, 0);
     }
-    const nested = [];
-    for (const row of rows) {
-      if (row.parentId != null && rows.some(parent => parent.id === row.parentId)) continue;
-      const parts = children.get(row.id);
-      nested.push(parts ? { ...row, subregions: parts, expanded: this.query ? !this.searchCollapsed.has(row.id) : this.expanded.has(row.id) } : row);
-      if (parts && (this.query ? !this.searchCollapsed.has(row.id) : this.expanded.has(row.id))) {
-        nested.push(...proximityRows(parts.sort((a, b) => b.population - a.population || a.name.localeCompare(b.name))));
-      }
-    }
-    rows = nested;
     this.page = Math.max(0, Math.min(this.page, Math.ceil(rows.length / PAGE) - 1));
     const shown = rows.slice(this.page * PAGE, (this.page + 1) * PAGE), p = this.scale;
     for (let i = 0; i < shown.length; i++) {
@@ -358,7 +350,8 @@ export class RegionsPanel {
       slot.expand.textContent = row.expanded ? '-' : '+';
       slot.expand.setAttribute('aria-label', `${row.expanded ? 'Collapse' : 'Expand'} ${row.group ? 'areas' : 'sub-regions'} of ${row.name}`);
       slot.expand.setAttribute('aria-expanded', String(!!row.expanded));
-      slot.button.style.paddingLeft = p(row.subregions || row.group || row.parentId != null ? 36 : !continents.length ? 8 : 24) + 'px';
+      slot.expand.style.left = p(4 + row.depth * 18) + 'px';
+      slot.button.style.paddingLeft = p(8 + row.depth * 18 + (row.subregions || row.group ? 28 : 0)) + 'px';
       slot.button.setAttribute('aria-expanded', row.group || row.subregions ? String(row.expanded) : 'false');
       slot.lines[0].textContent = row.group ? `${row.name} (${row.children.length} areas)`
         : `${row.name} (${(row.types || [row.type]).join(', ')})`;

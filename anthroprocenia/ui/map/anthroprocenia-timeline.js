@@ -28,11 +28,11 @@ export function timelineDateLabel(group) {
 
 export function familyEvents(members, nameOf, years, frames, observations = []) {
   const events = [], byId = new Map(members.map(member => [member.id, member]));
-  const add = (year, text, details = 'Family history reconstructed from household records.') => {
+  const add = (year, text, details = 'Family history preserved in household records.') => {
     const date = familyEventDate(year, years, frames);
     const dateLabel = familyEventDateLabel(year, years, frames), at = years.findIndex(value => value >= year);
     const turn = year >= years[0] && at >= 0 && frames[at] ? at : undefined;
-    events.push({ year, date, dateLabel, calendarTurn: turn === undefined ? undefined : frames[turn][1], details, text: `In ${dateLabel} ${text}` });
+    events.push({ year, date, dateLabel, importance: 'low', calendarTurn: turn === undefined ? undefined : frames[turn][1], details, text: `In ${dateLabel} ${text}` });
   };
   for (const member of members) {
     const name = nameOf(member);
@@ -70,6 +70,7 @@ export class CivilizationTimeline {
     this.events = []; this.turns = 0; this.tileCount = 0;
     this.tileCounts = new Map(); this.societies = new Map();
     this.buildings = new Map(); this.wonders = new Map(); this.damaged = new Set();
+    this.disasters = new Set();
     this.met = null; this.suzerains = null; this.celebrating = null; this.crisis = null; this.age = null;
   }
   clone() {
@@ -82,6 +83,7 @@ export class CivilizationTimeline {
     copy.tileCounts = new Map(this.tileCounts);
     copy.societies = new Map([...this.societies].map(([owner, society]) => [owner, { ...society, discoveries: society.discoveries && new Set(society.discoveries) }]));
     copy.buildings = new Map(this.buildings); copy.wonders = new Map(this.wonders); copy.damaged = new Set(this.damaged);
+    copy.disasters = new Set(this.disasters);
     copy.met = this.met && new Set(this.met); copy.suzerains = this.suzerains && new Map(this.suzerains);
     copy.celebrating = this.celebrating; copy.crisis = this.crisis; copy.age = this.age;
     return copy;
@@ -89,9 +91,9 @@ export class CivilizationTimeline {
   observe(turn, frame, record, players, discoveryName, warName, extra = {}) {
     if (!record) return;
     const initial = this.turns++ === 0;
-    const add = (text, details, plots = []) => {
+    const add = (text, details, plots = [], importance = 'medium') => {
       const date = frame[3] || '', dateLabel = calendarDateLabel(frame[3], frame[1]);
-      this.events.push({ turn, calendarTurn: frame[1], date, dateLabel, details, plots: [...new Set(plots)], text: `In ${dateLabel} ${text}` });
+      this.events.push({ turn, calendarTurn: frame[1], date, dateLabel, details, importance, plots: [...new Set(plots)], text: `In ${dateLabel} ${text}` });
     };
     const all = this.owner === null, beforeIdentities = this.identities;
     if (players && Array.isArray(players.idd)) {
@@ -107,14 +109,14 @@ export class CivilizationTimeline {
     };
     const affects = owner => all ? this.identities.has(owner) || beforeIdentities.has(owner) : owner === this.owner;
     if (!initial && this.age !== frame[0]) add(`${all ? 'The world' : civ(this.owner)} entered a new Age.`,
-      `${all ? 'The peoples of the world' : civ(this.owner)} left the former Age behind as a new chapter of history began.`);
+      `${all ? 'The peoples of the world' : civ(this.owner)} left the former Age behind as a new chapter of history began.`, [], 'high');
     this.age = frame[0];
     if (!initial) for (const [owner, identity] of this.identities) {
       if (!affects(owner)) continue;
       const beforeIdentity = beforeIdentities.get(owner);
       if (!beforeIdentity) continue;
       if (beforeIdentity[5] !== identity[5]) add(`${civ(owner)} emerged as a new civilization.`,
-        `${beforeIdentity[1] || beforeIdentity[2]} gave way to ${civ(owner)}, marking a change in the realm's identity.`);
+        `${beforeIdentity[1] || beforeIdentity[2]} gave way to ${civ(owner)}, marking a change in the realm's identity.`, [], 'high');
       if (beforeIdentity[7] !== identity[7] && identity[7]) add(`${civ(owner)} adopted ${identity[7]}.`,
         `${civ(owner)} embraced ${identity[7]}${beforeIdentity[7] ? ` in place of ${beforeIdentity[7]}` : ' as their form of government'}.`);
     }
@@ -167,7 +169,7 @@ export class CivilizationTimeline {
       seen.add(plot);
       if (row.length === 1) {
         if (previous && affects(previous.owner)) add(`${previous.name} was lost or destroyed.`,
-          `${previous.name} disappeared from the settlements of ${civ(previous.owner)}; its fate is not established by the surviving record.`, [plot]);
+          `${previous.name} disappeared from the settlements of ${civ(previous.owner)}; its fate is not established by the surviving record.`, [plot], 'high');
         this.settlements.delete(plot); continue;
       }
       const owner = this.territory.get(plot), name = row[1];
@@ -177,7 +179,7 @@ export class CivilizationTimeline {
           initial && frame[1] > 1 ? `${name} was already a ${row[3]} of ${civ(owner)} when these chronicles began.`
             : `${name} took its place among the settlements of ${civ(owner)}, beginning a new chapter in the land's history.`, [plot]);
         else if (previous.owner !== owner) add(`${name} came under ${civ(owner)} control.`,
-          `${name}, formerly held by ${civ(previous.owner)}, became part of ${civ(owner)}. The record does not establish how rule changed.`, [plot]);
+          `${name}, formerly held by ${civ(previous.owner)}, became part of ${civ(owner)}. The record does not establish how rule changed.`, [plot], 'high');
         else {
           if (previous.name !== name) add(`${previous.name} was renamed ${place}.`,
             `The settlement once known as ${previous.name} now bore the name ${name} under ${civ(owner)} rule.`, [plot]);
@@ -205,13 +207,13 @@ export class CivilizationTimeline {
               const change = after - before, yieldName = resource[0].toUpperCase() + resource.slice(1);
               const yieldText = `(${change > 0 ? '+' : ''}${Number(change.toFixed(2))} ${yieldName})`;
               const details = counted ? `${summary} ${yieldText}`
-                : `${hiring}'s ${resource}-related workforce ${after > before ? 'expanded' : 'contracted'}; simulated occupation counts are unavailable in this record. ${yieldText}`;
-              add(summary, details, [plot]);
+                : `${hiring}'s ${resource}-related workforce ${after > before ? 'expanded' : 'contracted'}; household rolls do not preserve the number of ${occupation}. ${yieldText}`;
+              add(summary, details, [plot], 'low');
             }
           }
         }
       } else if (previous && affects(previous.owner) && owner !== undefined) add(`${name} came under ${civ(owner)} control.`,
-        `${name} passed from ${civ(previous.owner)} to ${civ(owner)}, changing the reach of both realms.`, [plot]);
+        `${name} passed from ${civ(previous.owner)} to ${civ(owner)}, changing the reach of both realms.`, [plot], 'high');
       this.settlements.set(plot, { name, owner, type: row[3], population: row[2], yields: row[4] });
     }
     // Ownership can change without a settlement-data delta.
@@ -219,7 +221,7 @@ export class CivilizationTimeline {
       const owner = this.territory.get(plot);
       if (!seen.has(plot) && owner !== undefined && owner !== settlement.owner) {
         if (affects(owner) || affects(settlement.owner)) add(`${settlement.name} came under ${civ(owner)} control.`,
-          `${settlement.name} passed from ${civ(settlement.owner)} to ${civ(owner)}, changing the reach of both realms.`, [plot]);
+          `${settlement.name} passed from ${civ(settlement.owner)} to ${civ(owner)}, changing the reach of both realms.`, [plot], 'high');
         settlement.owner = owner;
       }
       if (record.s === 1 && !seen.has(plot)) this.settlements.delete(plot);
@@ -239,13 +241,13 @@ export class CivilizationTimeline {
           `${nations} entered one another's diplomatic world, beginning their recorded relationship.`);
         if (before !== 4 && after === 4) add(initial ? `${nations} were already at war.` : `${warName(pair, this.territory)} began between ${nations}.`,
           initial ? `${nations} were fighting when these chronicles began; the outbreak predates the surviving record.`
-            : `${nations} entered open war. The outcome of their struggle was yet to be written.`);
+            : `${nations} entered open war. The outcome of their struggle was yet to be written.`, [], 'high');
         if (!initial && before === 4 && after !== 4) add(`The war between ${nations} ended.`,
-          `${nations} were no longer at war, closing a chapter of open conflict between their realms.`);
+          `${nations} were no longer at war, closing a chapter of open conflict between their realms.`, [], 'high');
         if (before !== 3 && after === 3) add(`${nations} ${initial ? 'were allied' : 'formed an alliance'}.`,
-          `${nations} ${initial ? 'shared an alliance when these chronicles began' : 'became allies, binding their realms in a new diplomatic partnership'}.`);
+          `${nations} ${initial ? 'shared an alliance when these chronicles began' : 'became allies, binding their realms in a new diplomatic partnership'}.`, [], 'high');
         if (!initial && before === 3 && after !== 3) add(`The alliance between ${nations} ended.`,
-          `${nations} no longer shared their former alliance; its dissolution changed the diplomatic balance.`);
+          `${nations} no longer shared their former alliance; its dissolution changed the diplomatic balance.`, [], 'high');
         if (!initial && after !== before && after === 1) add(`Relations between ${nations} became friendly.`,
           `Goodwill marked a warmer chapter in the recorded relations of ${nations}.`);
         if (!initial && after !== before && after === 2) add(`Relations between ${nations} became hostile.`,
@@ -318,9 +320,9 @@ export class CivilizationTimeline {
       if (!initial) {
         if (row.length > 1 && affects(row[1]) && (!previous || previous[0] !== row[1])) add(`${civ(row[1])} ${previous ? 'gained control of' : 'completed'} ${wonderName(row[2])}.`,
           previous ? `${wonderName(row[2])} passed from ${civ(previous[0])} to ${civ(row[1])}, bringing the great monument under new rule.`
-            : `${wonderName(row[2])} joined the great monuments of ${civ(row[1])}, leaving a new landmark in the realm's history.`, [row[0]]);
+            : `${wonderName(row[2])} joined the great monuments of ${civ(row[1])}, leaving a new landmark in the realm's history.`, [row[0]], 'high');
         if (previous && affects(previous[0]) && (row.length === 1 || row[1] !== previous[0]) && (!all || row.length === 1)) add(`${civ(previous[0])} lost ${wonderName(previous[1])}.`,
-          `${wonderName(previous[1])} no longer stood among the wonders held by ${civ(previous[0])}.`, [row[0]]);
+          `${wonderName(previous[1])} no longer stood among the wonders held by ${civ(previous[0])}.`, [row[0]], 'high');
       }
       if (row.length > 1) wonders.set(row[0], row.slice(1)); else wonders.delete(row[0]);
     }
@@ -338,21 +340,40 @@ export class CivilizationTimeline {
       if (pillaged) damaged.add(plot); else damaged.delete(plot);
     }
     this.damaged = damaged;
+    const activeDisasters = new Set((record.dis || []).map(disaster => disaster.key));
+    const disasters = new Set([...this.disasters].filter(key => activeDisasters.has(key)));
+    for (const disaster of record.dis || []) {
+      const plot = [disaster.plot, ...(disaster.plots || [])].find(plot =>
+        affects(this.territory.get(plot)) && (!extra.disasterVisible || extra.disasterVisible(plot)));
+      if (plot === undefined) continue;
+      disasters.add(disaster.key);
+      if (initial || this.disasters.has(disaster.key)) continue;
+      const name = extra.disasterName ? extra.disasterName(disaster) : disaster.type;
+      const place = extra.placeName && extra.placeName(plot);
+      add(`${name} struck ${civ(this.territory.get(plot))}${place ? ` in ${place}` : ''}.`,
+        `${name} was recorded${place ? ` in ${place}` : ''}${disaster.active ? ' as an active storm' : ''}.`,
+        [plot], 'high');
+    }
+    this.disasters = disasters;
   }
 }
 
-export function groupTimelineEvents(events) {
-  const groups = [], byDate = new Map();
+export function groupTimelineEvents(events, significance = false) {
+  const groups = [], byDate = new Map(), bands = { high: [], medium: [], low: [] };
   events.forEach((event, index) => {
-    const key = event.date || (Number.isInteger(event.turn) ? `turn:${event.turn}` : `event:${index}`);
+    const importance = ['high', 'medium', 'low'].includes(event.importance) ? event.importance : 'medium';
+    const dateKey = event.date || (Number.isInteger(event.turn) ? `turn:${event.turn}` : `event:${index}`);
+    const key = significance ? `${importance}|${dateKey}` : dateKey;
     let group = byDate.get(key);
     if (!group) {
       group = { key, date: event.date || '', turn: event.turn, events: [] };
+      if (significance) { group.importance = importance; bands[importance].push(group); }
       byDate.set(key, group); groups.push(group);
     }
     group.events.push(event);
   });
-  return groups;
+  // A stable partition keeps the recorded chronology within each significance band.
+  return significance ? [...bands.high, ...bands.medium, ...bands.low] : groups;
 }
 
 export class LiveTimelineFeed {
@@ -372,7 +393,7 @@ export class LiveTimelineFeed {
     for (let index = low; index < events.length; index++) {
       const event = events[index];
       const key = `${event.turn}|${event.text}`;
-      if (!baseline && event.turn >= this.turn && !this.seen.has(key)) this.pending.push(event);
+      if (!baseline && event.importance === 'high' && event.turn >= this.turn && !this.seen.has(key)) this.pending.push(event);
       if (event.turn >= turn - 1) recent.add(key);
     }
     this.seen = recent; this.turn = turn;

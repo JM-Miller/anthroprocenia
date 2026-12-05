@@ -9,7 +9,8 @@ const root = new URL('../anthroprocenia/', import.meta.url);
 const source = await readFile(new URL('maps/earthlike-geometry.js', root), 'utf8');
 const geometry = vm.createContext({});
 vm.runInContext(source.replace(/^export /gm, ''), geometry);
-const { createEarthlikeLayout, sculptEarthlike, repairEarthlikeSeas, earthlikeNeighbors, earthlikeLandAt } = geometry;
+const { createEarthlikeLayout, sculptEarthlike, repairEarthlikeSeas, repairEarthlikeLakes,
+  earthlikeNeighbors, earthlikeLandAt } = geometry;
 const types = { coast: 2, ocean: 1, flat: 3, isLand: value => value >= 3 };
 function fixture(seed, width = 128, height = 128, seaLevel) {
   const layout = createEarthlikeLayout(width, height, seed, seaLevel);
@@ -19,7 +20,7 @@ function fixture(seed, width = 128, height = 128, seaLevel) {
 
 for (const [width, height] of [[128, 128], [60, 38]]) {
   for (const seed of [1, 7, 42, 20261201, 2147483646]) {
-    test(`${width}x${height}, seed ${seed}: actual 2-world/7-child topology, one-hex tip straits, cones, coastal chains and ocean outlets`, () => {
+    test(`${width}x${height}, seed ${seed}: six Earth-shaped continents, connected isthmuses, coastal chains and ocean outlets`, () => {
       const map = fixture(seed, width, height);
       assert.deepEqual(map, fixture(seed, width, height), 'same seed is repeatable');
       const neighbors = plot => Array.from(earthlikeNeighbors(plot, width, height));
@@ -27,7 +28,7 @@ for (const [width, height] of [[128, 128], [60, 38]]) {
       assert.ok(map.terrain.some(value => value === 5), 'native relief survives');
       const landCount = map.terrain.filter(types.isLand).length;
       assert.ok(landCount > width * height * 0.25 && landCount < width * height * 0.48);
-      for (let id = 1; id <= 7; id++) {
+      for (let id = 1; id <= 6; id++) {
         const plots = map.subgroups.flatMap((child, plot) => child === id && types.isLand(map.terrain[plot]) ? [plot] : []);
         assert.equal(flood(plots[0], plot => map.subgroups[plot] === id && types.isLand(map.terrain[plot]), neighbors).size,
           plots.length, 'each pure subgroup is a retained connected mainland');
@@ -36,13 +37,21 @@ for (const [width, height] of [[128, 128], [60, 38]]) {
   }
 }
 
-test('actual southern margins vary with seed and stay within three to eight rows', () => {
+test('continental hearts and major oceans retain recognizable Earth positions across seeds', () => {
   const maps = [1, 7, 42, 20261201, 2147483646].map(seed => fixture(seed));
-  for (const id of [1, 2]) {
-    const margins = maps.map(map => Math.min(...map.owners.flatMap((owner, plot) =>
-      owner === id && types.isLand(map.terrain[plot]) ? [Math.floor(plot / 128)] : [])));
-    assert.ok(new Set(margins).size >= 3);
-    assert.ok(margins.every(margin => margin >= 3 && margin <= 8));
+  for (const map of maps) {
+    for (const [id, x, y] of [[1,0.24,0.84],[2,0.34,0.36],[3,0.57,0.78],
+      [4,0.77,0.84],[5,0.54,0.46],[6,0.86,0.28]]) {
+      const plot = Math.round(y * 128) * 128 + Math.round(x * 128);
+      assert.equal(map.subgroups[plot], id, `continental heart ${id}`);
+      assert.ok(types.isLand(map.terrain[plot]));
+    }
+    for (const [x, y] of [[0.08,0.5],[0.42,0.6],[0.72,0.3],[0.5,0.08]]) {
+      assert.ok(!types.isLand(map.terrain[Math.round(y * 128) * 128 + Math.round(x * 128)]),
+        'Pacific, Atlantic, Indian and Southern ocean corridors remain open');
+    }
+    const south = id => Math.min(...map.subgroups.flatMap((child, plot) => child === id ? [Math.floor(plot / 128)] : []));
+    assert.ok(south(2) < south(5) && south(2) < south(6), 'South America tapers farther south than Africa or Australia');
   }
 });
 
@@ -61,6 +70,17 @@ test('sea level controls land fraction and native Voronoi cells materially affec
   assert.throws(() => createEarthlikeLayout(60, 37, 1), /at least 60 x 38/);
 });
 
+test('all sea levels preserve continental connections across small-map seed variation', () => {
+  const width = 60, height = 38;
+  const neighbors = plot => Array.from(earthlikeNeighbors(plot, width, height));
+  for (const seaLevel of ['SEA_LEVEL_HIGH', 'SEA_LEVEL_STANDARD', 'SEA_LEVEL_LOW']) {
+    for (let seed = 0; seed < 16; seed++) {
+      try { assertTopology(fixture(seed, width, height, seaLevel), neighbors); }
+      catch (error) { throw new Error(`${seaLevel}, seed ${seed}: ${error.message}`, { cause: error }); }
+    }
+  }
+});
+
 test('native enclosed lakes become coastal seas without cutting protected landmarks', () => {
   const width = 128, height = 128, neighbors = plot => Array.from(earthlikeNeighbors(plot, width, height));
   const terrain = new Array(width * height).fill(types.flat);
@@ -73,6 +93,20 @@ test('native enclosed lakes become coastal seas without cutting protected landma
   for (const plot of protectedLand) assert.equal(terrain[plot], types.flat);
   assert.ok(flood(60 + 50 * width, plot => terrain[plot] === types.coast, neighbors).has(result[0].path.at(-1)));
   assert.equal(terrain[60 + 50 * width], types.coast);
+});
+
+test('native lakes that sever a mainland are omitted rather than detaching its land', () => {
+  const map = fixture(42);
+  const neighbors = plot => Array.from(earthlikeNeighbors(plot, 128, 128));
+  const terrain = [...map.terrain];
+  const peninsula = map.subgroups.findIndex((id, plot) => id === 4 && !map.protectedLand.has(plot) &&
+    neighbors(plot).every(next => map.subgroups[next] === 4 && !map.protectedLand.has(next)));
+  assert.ok(peninsula >= 0);
+  for (const next of neighbors(peninsula)) terrain[next] = types.coast;
+  const repaired = repairEarthlikeLakes(terrain, map, types);
+  assert.equal(repaired.rejected, 1);
+  assertTopology(map, neighbors, repaired.terrain);
+  assert.ok(neighbors(peninsula).every(plot => types.isLand(repaired.terrain[plot])));
 });
 
 test('entry point preserves upstream completion order and awaits feature generation', async () => {

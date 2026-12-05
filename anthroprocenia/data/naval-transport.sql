@@ -28,7 +28,7 @@ WHERE Domain = 'DOMAIN_SEA'
 UPDATE Units
 SET FormationClass = 'FORMATION_CLASS_COMMAND',
     CanEarnExperience = 1,
-    PromotionClass = COALESCE(PromotionClass, 'PROMOTION_CLASS_NAVAL_COMMANDER')
+    PromotionClass = COALESCE(PromotionClass, 'PROMOTION_CLASS_ANTHRO_NAVAL_TRANSPORT')
 WHERE UnitType IN (SELECT UnitType FROM AnthroNavalTransportRoster);
 
 INSERT OR IGNORE INTO TypeTags (Type, Tag)

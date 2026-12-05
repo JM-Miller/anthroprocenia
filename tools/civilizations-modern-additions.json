@@ -1,5 +1,20 @@
 [
   {
+    "key": "BELGIUM", "name": "Belgium", "adjective": "Belgian", "age": "MODERN", "donor": "FRENCH_EMPIRE",
+    "attributes": ["ECONOMIC", "SCIENTIFIC"], "ability": ["Workshops and Railways", "PRODUCTION", 3],
+    "cities": ["Brussels", "Antwerp", "Ghent", "Liege", "Charleroi", "Namur", "Leuven", "Mechelen"],
+    "unit": "Belgian Carabinier", "donors": ["LINE_INFANTRY", "RIFLEMAN", "INFANTRY_COMPANY"],
+    "scout": "Railway Surveyor",
+    "buildings": [["Engineering Institute", "SCHOOLHOUSE", "SCIENCE"], ["Industrial Exchange", "STOCK_EXCHANGE", "GOLD"]],
+    "quarter": "Industrial Borough", "quarterYield": "PRODUCTION",
+    "civics": ["Industrial Workshops", "Railway Networks", "Constitutional Institutions"],
+    "traditions": [["Technical Education", "SCIENCE"], ["Railway Connections", "PRODUCTION"], ["Civic Association", "HAPPINESS"]],
+    "motif": "lion",
+    "intro": "Locomotives carry coal and steel between workshops, cities, and the sea. In lecture rooms and meeting halls, new knowledge meets arguments over rights, language, and labor. Build connections that serve your communities, sustain practical learning, and make prosperity answer to public responsibility.",
+    "overview": "Technical education, industry, railways, and constitutional institutions shape modern Belgium. Specialists and connected cities sustain a compact industrial economy. Labor conflict, linguistic inequality, invasion, and colonial exploitation reveal the unequal costs of industrial growth.",
+    "note": "Chiefly Belgium after independence in 1830 through the early twentieth century. Belgian Carabinier evokes the historical light infantry; native military tiers and uniforms remain approximations. City names use familiar English forms across Dutch- and French-speaking regions. Dutch and Frankish transition links reflect regional political history, not descent from one ancient Belgian people. Leopold II's Congo Free State and subsequent Belgian colonial rule involved coercion, dispossession, and grave atrocities; the kit grants no colonial-extraction reward. Bespoke engraved emblems and painted scenes must be imported; no unrelated artwork is substituted."
+  },
+  {
     "key": "IRELAND_MODERN", "name": "Ireland", "adjective": "Irish", "age": "MODERN", "donor": "AMERICA",
     "attributes": ["CULTURAL", "ECONOMIC"], "ability": ["Learning and Cooperation", "CULTURE", 3],
     "cities": ["Dublin", "Cork", "Limerick", "Galway", "Waterford", "Sligo", "Dundalk", "Kilkenny"],
@@ -127,7 +142,7 @@
     "note": "The historical Republic of Colombia conventionally called Gran Colombia, not present-day Colombia alone. Horse models approximate llanero cavalry; later armored donor statistics are gameplay progression, not equipment used by the short-lived republic."
   },
   {
-    "key": "VATICAN", "name": "Vatican City", "adjective": "Vatican", "age": "MODERN", "donor": "MEXICO",
+    "key": "VATICAN", "name": "Vatican", "fullName": "Vatican City", "alternateNames": ["Vatican City"], "adjective": "Vatican", "age": "MODERN", "donor": "MEXICO",
     "attributes": ["CULTURAL", "SCIENTIFIC"], "ability": ["A Sovereignty of Archives", "CULTURE", 4],
     "cities": ["St Peter's Square", "Apostolic Palace", "Belvedere Courtyard", "Pinecone Courtyard", "Vatican Gardens", "Vatican Railway Station", "San Damaso Courtyard", "Santa Marta"],
     "unit": "Guardia Svizzera", "donors": ["LINE_INFANTRY", "RIFLEMAN", "INFANTRY_COMPANY"], "models": ["LINE_INFANTRY", "RIFLEMAN", "INFANTRY_COMPANY"],
@@ -279,7 +294,7 @@
     "traditions": [["Carving Knowledge", "CULTURE"], ["Canoe Makers", "PRODUCTION"], ["Maritime Relationships", "GOLD"]],
     "motif": "raven",
     "intro": "Along the forested inlets of Haida Gwaii, cedar becomes house, canoe, and a lasting record of skilled hands. Ocean routes carry visitors, goods, and obligations between communities. Sustain the knowledge behind that craftsmanship, defend the sovereignty of your households, and meet a changing coast without surrendering the right to shape its future.",
-    "overview": "Haida communities join monumental cedar architecture, ocean-going canoes, carving traditions, and coastal exchange. Vegetated land supports craft specialists and maritime production. The kit treats the Haida as a living people with continuing sovereignty rather than as an anonymous Northwest Coast culture.",
+    "overview": "Monumental cedar architecture, ocean-going canoes, carving traditions, and coastal exchange sustain Haida communities. Woodlands support skilled craft and maritime work. The Haida remain a living people with distinct traditions and continuing sovereignty.",
     "note": "Village labels include historical communities and current English transliterations, not interchangeable clan identities. The Inuit predecessor path is a broad northern maritime gameplay connection, not linguistic or genealogical descent. Original carved motifs do not reproduce an identified family crest; native American 3D models remain approximations."
   }
 ]

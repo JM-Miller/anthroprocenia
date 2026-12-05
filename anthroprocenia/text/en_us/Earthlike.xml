@@ -2,6 +2,6 @@
 <Database>
   <LocalizedText>
     <Row Tag="LOC_ANTHRO_EARTHLIKE_NAME" Language="en_US"><Text>Randomized</Text></Row>
-    <Row Tag="LOC_ANTHRO_EARTHLIKE_HELP" Language="en_US"><Text>A randomized Voronoi world with two major landmass groups: two New World and five Old World subgroups. Conical peninsulas, narrow straits and isthmuses, coast-following island chains and scattered oceanic chains shape its geography. Inland seas remain shallow and open to the ocean. Defaults to Colossal (128 x 128); other map sizes and normal setup options remain available. Uses randomized geographic names, not real-world true start locations.</Text></Row>
+    <Row Tag="LOC_ANTHRO_EARTHLIKE_HELP" Language="en_US"><Text>A familiar arrangement of six great continental regions: North and South America in the west, Europe joined to northern Asia, Africa beneath Europe, and an isolated Australia in the southeast. Narrow Panama and Sinai isthmuses connect the great landmasses. Coastlines, coastal islands and oceanic chains vary with each new world. Inland seas open to the wider oceans. Defaults to Colossal (128 x 128); other sizes remain available. Geographic names and starting homelands are randomized.</Text></Row>
   </LocalizedText>
 </Database>

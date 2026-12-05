@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<Mod xmlns="ModInfo" id="anthroprocenia_map_history" version="150">
+<Mod xmlns="ModInfo" id="anthroprocenia_map_history" version="161">
 	<Properties>
 		<Name>Anthroprocenia</Name>
 		<Description>Explore a historical map of your Civilization VII game with replay, geographic labels, and customizable map layers.</Description>
@@ -16,6 +16,7 @@
 		<Mod id="age-exploration" />
 		<Mod id="age-modern" />
 		<Mod id="ged-ynamp" />
+		<Mod id="sib-classic-leader-screens" />
 		<Mod id="ada-lovelace" />
 		<Mod id="alexander" />
 		<Mod id="ashoka-himiko-alt" />
@@ -147,6 +148,9 @@
 		<Criteria id="ynamp">
 			<ModInUse>ged-ynamp</ModInUse>
 		</Criteria>
+		<Criteria id="classic-leader-screens">
+			<ModInUse>sib-classic-leader-screens</ModInUse>
+		</Criteria>
 		<Criteria id="always">
 			<AlwaysMet />
 		</Criteria>
@@ -222,6 +226,7 @@
 					<Item>ui/map/anthroprocenia-civilization-backgrounds.js</Item>
 				</UIScripts>
 				<ImportFiles>
+					<Item>art/units/unit_anthro_war_canoes.png</Item>
 					<Item>ui/map/anthroprocenia-civilization-art.js</Item>
 					<Item>ui/map/anthroprocenia-unit-art.js</Item>
 					<Item>art/civilizations/madagascar.png</Item>
@@ -846,6 +851,66 @@
 					<Item>art/civilizations/ireland_modern.png</Item>
 					<Item>art/civilizations/scenes/scene_anthro_caledonia.png</Item>
 					<Item>art/civilizations/scenes/scene_anthro_ireland_modern.png</Item>
+					<Item>art/civilizations/belgae.png</Item>
+					<Item>art/civilizations/belgium.png</Item>
+					<Item>art/civilizations/dutch.png</Item>
+					<Item>art/civilizations/florence.png</Item>
+					<Item>art/civilizations/icons/building_anthro_belgae_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_belgae_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_belgium_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_belgium_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_dutch_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_dutch_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_florence_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_florence_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_pueblo_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_pueblo_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_tyre_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_tyre_2.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_belgae.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_belgium.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_dutch.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_florence.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_pueblo.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_tyre.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_belgae.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_belgium.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_dutch.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_florence.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_pueblo.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_tyre.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgae_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgae_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgae_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgae_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgium_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgium_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgium_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgium_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_dutch_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_dutch_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_dutch_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_dutch_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_florence_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_florence_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_florence_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_florence_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_pueblo_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_pueblo_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_pueblo_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_pueblo_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_tyre_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_tyre_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_tyre_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_tyre_4.png</Item>
+					<Item>art/civilizations/pueblo.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_belgae.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_belgium.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_dutch.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_florence.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_pueblo.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_tyre.png</Item>
+					<Item>art/civilizations/tyre.png</Item>
 				</ImportFiles>
 			</Actions>
 		</ActionGroup>
@@ -1492,6 +1557,66 @@
 					<Item>art/civilizations/ireland_modern.png</Item>
 					<Item>art/civilizations/scenes/scene_anthro_caledonia.png</Item>
 					<Item>art/civilizations/scenes/scene_anthro_ireland_modern.png</Item>
+					<Item>art/civilizations/belgae.png</Item>
+					<Item>art/civilizations/belgium.png</Item>
+					<Item>art/civilizations/dutch.png</Item>
+					<Item>art/civilizations/florence.png</Item>
+					<Item>art/civilizations/icons/building_anthro_belgae_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_belgae_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_belgium_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_belgium_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_dutch_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_dutch_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_florence_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_florence_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_pueblo_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_pueblo_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_tyre_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_tyre_2.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_belgae.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_belgium.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_dutch.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_florence.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_pueblo.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_tyre.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_belgae.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_belgium.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_dutch.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_florence.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_pueblo.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_tyre.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgae_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgae_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgae_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgae_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgium_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgium_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgium_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_belgium_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_dutch_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_dutch_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_dutch_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_dutch_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_florence_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_florence_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_florence_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_florence_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_pueblo_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_pueblo_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_pueblo_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_pueblo_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_tyre_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_tyre_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_tyre_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_tyre_4.png</Item>
+					<Item>art/civilizations/pueblo.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_belgae.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_belgium.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_dutch.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_florence.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_pueblo.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_tyre.png</Item>
+					<Item>art/civilizations/tyre.png</Item>
 				</ImportFiles>
 			</Actions>
 		</ActionGroup>
@@ -1905,6 +2030,8 @@
 					<Item>maps/colossal-earth/anthro-colossal-earth-generation.js</Item>
 					<Item>maps/colossal-earth/anthro-colossal-earth-editor.js</Item>
 					<Item>maps/colossal-earth/anthro-colossal-earth-geography.js</Item>
+					<Item>maps/colossal-earth/anthro-colossal-earth-hierarchy.js</Item>
+					<Item>maps/colossal-earth/anthro-colossal-earth-geography-data.js</Item>
 					<Item>ui/map/anthroprocenia-native-borders.js</Item>
 					<Item>maps/colossal-earth/anthro-colossal-earth-editor-map.js</Item>
 					<Item>maps/colossal-earth/anthro-colossal-earth-resources.js</Item>
@@ -1928,9 +2055,11 @@
 					<Item>ui/map/anthroprocenia-unit-highlights.js</Item>
 					<Item>ui/map/anthroprocenia-ui.js</Item>
 					<Item>ui/map/anthroprocenia-country-names.js</Item>
+					<Item>ui/map/anthroprocenia-territorial-identities.js</Item>
 					<Item>ui/map/anthroprocenia-civ-icons.js</Item>
 					<Item>ui/map/anthroprocenia-civ-icon-ui.js</Item>
 					<Item>ui/map/anthroprocenia-timeline.js</Item>
+					<Item>ui/map/anthroprocenia-map-events.js</Item>
 					<Item>ui/map/anthroprocenia-layout.txt</Item>
 					<Item>ui/map/anthroprocenia-placement.js</Item>
 					<Item>ui/map/anthroprocenia-sites.js</Item>
@@ -2950,6 +3079,25 @@
 				</ImportFiles>
 			</Actions>
 		</ActionGroup>
+		<ActionGroup id="supply-logistics-shell" scope="shell" criteria="always">
+			<Actions>
+				<UpdateIcons><Item>data/supply-logistics-icons.xml</Item></UpdateIcons>
+				<UpdateVisualRemaps><Item>data/supply-logistics-visuals.xml</Item></UpdateVisualRemaps>
+				<UpdateText><Item>text/en_us/SupplyLogistics.xml</Item></UpdateText>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="supply-logistics" scope="game" criteria="always">
+			<Properties><LoadOrder>25001</LoadOrder></Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/supply-logistics.sql</Item>
+					<Item>data/supply-logistics-gameeffects.xml</Item>
+				</UpdateDatabase>
+				<UpdateIcons><Item>data/supply-logistics-icons.xml</Item></UpdateIcons>
+				<UpdateVisualRemaps><Item>data/supply-logistics-visuals.xml</Item></UpdateVisualRemaps>
+				<UpdateText><Item>text/en_us/SupplyLogistics.xml</Item></UpdateText>
+			</Actions>
+		</ActionGroup>
 		<ActionGroup id="naval-transport" scope="game" criteria="always">
 			<Properties>
 				<LoadOrder>28000</LoadOrder>
@@ -2961,6 +3109,26 @@
 				</UpdateDatabase>
 			</Actions>
 		</ActionGroup>
+		<ActionGroup id="natural-disasters" scope="game" criteria="always">
+			<Properties>
+				<LoadOrder>29000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/natural-disasters.sql</Item>
+				</UpdateDatabase>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="southern-storms" scope="game" criteria="always">
+			<Properties>
+				<LoadOrder>29001</LoadOrder>
+			</Properties>
+			<Actions>
+				<UIScripts>
+					<Item>ui/disasters/anthroprocenia-southern-storms.js</Item>
+				</UIScripts>
+			</Actions>
+		</ActionGroup>
 		<ActionGroup id="war-canoes-attrition" scope="game" criteria="always">
 			<Properties>
 				<LoadOrder>28001</LoadOrder>
@@ -2968,7 +3136,9 @@
 			<Actions>
 				<UIScripts>
 					<Item>ui/units/anthroprocenia-war-canoes.js</Item>
+					<Item>ui/units/anthroprocenia-unit-damage.js</Item>
 				</UIScripts>
+				<ImportFiles><Item>ui/units/anthroprocenia-supply.js</Item></ImportFiles>
 			</Actions>
 		</ActionGroup>
 		<ActionGroup id="realistic-production" scope="game" criteria="always">
@@ -3111,6 +3281,12 @@
 					<Item>art/progression/wing-1.png</Item>
 					<Item>art/progression/wing-2.png</Item>
 				</ImportFiles>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="diplomacy-backgrounds" scope="game" criteria="classic-leader-screens">
+			<Properties><LoadOrder>29000</LoadOrder></Properties>
+			<Actions>
+				<UpdateDatabase><Item>data/diplomacy-backgrounds.sql</Item></UpdateDatabase>
 			</Actions>
 		</ActionGroup>
 	</ActionGroups>

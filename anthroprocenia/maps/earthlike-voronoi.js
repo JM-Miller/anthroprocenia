@@ -1,7 +1,7 @@
 import { VoronoiContinents } from '/base-standard/scripts/voronoi_maps/continents.js';
 import { RandomImpl } from '/base-standard/scripts/random-pcg-32.js';
 import { TerrainType, BiomeType, FeatureType, isLand } from '/base-standard/scripts/voronoi-types.js';
-import { createEarthlikeLayout, sculptEarthlike, repairEarthlikeSeas } from './earthlike-geometry.js';
+import { createEarthlikeLayout, sculptEarthlike, repairEarthlikeLakes } from './earthlike-geometry.js';
 import { coastalMountainPlots } from './coastal-mountain-buffer.js';
 
 export class VoronoiEarthlike extends VoronoiContinents {
@@ -45,12 +45,13 @@ export class VoronoiEarthlike extends VoronoiContinents {
     const generateLakes = hex.GenerateLakes.bind(hex);
     hex.GenerateLakes = () => {
       generateLakes();
-      for (const plot of result.protectedLand) tiles[plot].terrainType = result.terrain[plot];
-      const terrain = tiles.map(tile => tile.terrainType);
-      repairEarthlikeSeas(terrain, width, height, TerrainType.Coast, TerrainType.Ocean, isLand, result.protectedLand);
+      const { terrain, retained, rejected } = repairEarthlikeLakes(tiles.map(tile => tile.terrainType), result, {
+        coast: TerrainType.Coast, ocean: TerrainType.Ocean, isLand,
+      });
+      console.log(`Earthlike: retained ${retained} native lakes; omitted ${rejected} that severed a mainland.`);
       tiles.forEach((tile, plot) => {
+        tile.terrainType = terrain[plot];
         if (!isLand(terrain[plot])) {
-          tile.terrainType = terrain[plot];
           tile.biomeType = BiomeType.Ocean;
           tile.featureType = FeatureType.None;
           tile.majorPlayerRegionId = -1;

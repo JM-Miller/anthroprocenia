@@ -17,6 +17,67 @@ const { CIV_ICON_CHOICES } = await loadModule('anthroprocenia-civ-icons.js');
 const { cultureOf, NAME_CULTURES, generatedGiven } = await loadModule('anthroprocenia-namegen.js');
 const base = process.env.CIV7_BASE_PATH || String.raw`C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization VII\Base`;
 
+test('six requested kits retain complete authored mechanics, naming, native art references and age paths', async () => {
+  const kits = {};
+  for (const era of ['antiquity', 'exploration', 'modern']) {
+    Object.assign(kits, JSON.parse(await readFile(new URL(`tools/civilization-kits-${era}-additions.json`, root), 'utf8')));
+  }
+  const predecessors = JSON.parse(await readFile(new URL('tools/civilization-predecessors.json', root), 'utf8'));
+  const icons = await readFile(new URL('anthroprocenia/data/civilization-icons.xml', root), 'utf8');
+  const backgrounds = await readFile(new URL('anthroprocenia/ui/map/anthroprocenia-unit-art.js', root), 'utf8');
+  const shell = await readFile(new URL('anthroprocenia/config/Civilizations.xml', root), 'utf8');
+  const names = new Set(content.map(civ => civ.name));
+  assert.equal(names.size, content.length, 'no duplicate display civilizations');
+  const expected = {
+    PUEBLO: ['EXPLORATION', 'pueblo'], DUTCH: ['EXPLORATION', 'dutch'],
+    BELGAE: ['ANTIQUITY', 'celtic'], BELGIUM: ['MODERN', 'belgian'],
+    FLORENCE: ['EXPLORATION', 'italian'], TYRE: ['ANTIQUITY', 'punic'],
+  };
+  for (const [key, [age, culture]] of Object.entries(expected)) {
+    const civ = content.find(civ => civ.key === key), kit = kits[key];
+    assert.equal(civ.age, age, key);
+    assert.equal(civ.artReuse, undefined, `${key}: no unrelated art substitutes`);
+    assert.equal(cultureOf(`ANTHRO_${key}`), culture);
+    assert.equal(cultureOf(key), culture);
+    assert.equal(kit.buildings.length, 2);
+    assert.equal(kit.civics.length, 6);
+    assert.equal(kit.traditions.length, 4);
+    assert.equal(kit.civicHistory.length, 6);
+    assert.deepEqual(Object.keys(kit.elementHistory).sort(),
+      ['building1', 'building2', 'improvement', 'military', 'quarter', 'scout']);
+    assert.ok(kit.history.length > 500 && kit.sources.length >= 2, key);
+    for (const [index, [, prerequisites]] of kit.civics.entries()) {
+      assert.ok(prerequisites.every(parent => parent >= 1 && parent <= index), `${key}: acyclic civic gates`);
+    }
+    const active = await readFile(new URL(`anthroprocenia/data/civilizations-${age.toLowerCase()}.sql`, root), 'utf8');
+    for (let tier = 1; tier <= 4; tier++) {
+      assert.ok(active.includes(`UNIT_ANTHRO_${key}_${tier}`), `${key}: native unit tier ${tier}`);
+      assert.ok(icons.includes(`icons/unit_anthro_${key.toLowerCase()}_${tier}.png`));
+    }
+    for (const target of [`BUILDING_ANTHRO_${key}_1`, `BUILDING_ANTHRO_${key}_2`,
+      `IMPROVEMENT_ANTHRO_${key}`, `QUARTER_ANTHRO_${key}`]) {
+      assert.ok(shell.includes(`Type="${target}"`), `${key}: selection item ${target}`);
+      assert.ok(icons.includes(`icons/${target.toLowerCase()}.png`));
+    }
+    assert.ok(backgrounds.includes(`scenes/scene_anthro_${key.toLowerCase()}.png`));
+    if (age !== 'ANTIQUITY') assert.ok(predecessors[age][`ANTHRO_${key}`]?.length);
+    if (age !== 'MODERN') assert.ok(Object.values(predecessors[age === 'ANTIQUITY' ? 'EXPLORATION' : 'MODERN'])
+      .some(sources => sources.includes(`ANTHRO_${key}`)), `${key}: playable next age`);
+  }
+});
+
+test('Papacy and Vatican preserve original identities and localized alternate formal names', async () => {
+  const text = await readFile(new URL('anthroprocenia/text/en_us/Civilizations.xml', root), 'utf8');
+  for (const [key, name, former] of [['PAPAL_STATES', 'Papacy', 'Papal States'], ['VATICAN', 'Vatican', 'Vatican City']]) {
+    const civ = content.find(civ => civ.key === key);
+    assert.equal(civ.name, name);
+    assert.equal(civ.fullName, former);
+    assert.ok(civ.alternateNames.includes(former));
+    assert.ok(text.includes(`Tag="LOC_CIVILIZATION_ANTHRO_${key}_NAME">\n      <Text>${name}</Text>`));
+    assert.ok(text.includes(`Tag="LOC_CIVILIZATION_ANTHRO_${key}_ALTERNATE_NAME_1">\n      <Text>${former}</Text>`));
+  }
+});
+
 test('Madagascar has an Exploration kit, Malagasy naming and declared detailed artwork reuse', async () => {
   const civ = content.find(civ => civ.key === 'MADAGASCAR');
   assert.equal(civ.age, 'EXPLORATION');

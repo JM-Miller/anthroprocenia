@@ -32,6 +32,7 @@
  *   vis: flat packVis(plot, state) ints, local-observer visibility delta
  *        (0 hidden / 1 revealed / 2 in-LOS)
  *   won: [[plot, owner, wonderTypeIdx], …] delta ([plot] = removed)
+ *   dis: full disaster markers this frame (active storm centers and events occurring this turn)
  *
  * Object "units", key "u<gi>" → { t, u: flat packUnit(plot, owner, unitTypeIdx) ints, h: health percent by unit }
  *   (full list every turn; units move too much to diff)
@@ -58,6 +59,7 @@ import { PEOPLE_PROGRESSION_NODES } from '../map/anthroprocenia-people.js';
 import { currentRealisticDate, REALISTIC_AGES, realisticSpeedMultiplier } from '../map/anthroprocenia-calendar.js';
 import { captureMapDetails } from '../map/anthroprocenia-map-details.js';
 import { createReplayStore } from '../map/anthroprocenia-storage.js';
+import { disasterRecord, readStormDisasters, mergeDisasterRecords } from '../map/anthroprocenia-map-events.js';
 
 const TAG = '[ANTHROPROCENIA]';
 const STORE_NS = 'CivAnthroprocenia__';   // key prefix in the GAME config store (Configuration.getGame/editGame)
@@ -125,6 +127,31 @@ function frameIndex(age, turn) {
   return frameIndices.get(`${age}|${turn}`) ?? -1;
 }
 let lastTurnRecorded = -1;
+let disasterTurnKey = '', disasterOccurrences = new Map(), disasterReadErrorLogged = false;
+function recordDisasterEvent(data) {
+  try {
+    const key = `${Game.age}|${Game.turn}`;
+    if (disasterTurnKey !== key) { disasterTurnKey = key; disasterOccurrences.clear(); }
+    const plot = GameplayMap.getIndexFromXY(data.location.x, data.location.y);
+    const definition = GameInfo.RandomEvents.lookup(data.eventType);
+    const row = disasterRecord(definition, `event:${key}|${data.eventType}|${plot}`, plot, Game.turn, false);
+    disasterOccurrences.set(row.key, row);
+    scheduleMidTurnRecord();
+  } catch (error) { err(`disaster event recording failed: ${error}`); }
+}
+function captureDisasters(age, turn, gi) {
+  const raw = getCatalog().getObject(OBJ_TURNS).read('t' + gi);
+  const previous = raw ? JSON.parse(raw).dis || [] : [];
+  let storms = [];
+  if (typeof MapStorms !== 'undefined') {
+    storms = readStormDisasters(MapStorms, GameInfo.RandomEvents, turn, mapW * mapH);
+  } else if (!disasterReadErrorLogged) {
+    err('Active storm recording unavailable: native MapStorms API is missing.');
+    disasterReadErrorLogged = true;
+  }
+  const occurred = disasterTurnKey === `${age}|${turn}` ? [...disasterOccurrences.values()] : [];
+  return mergeDisasterRecords(previous, occurred, storms);
+}
 // Delta baselines are pinned to the PREVIOUS frame (gi-1): captured when a gi is first recorded and
 // restored for any RE-record of the same gi. Without this, a second record of a turn (e.g. record-on-open
 // mid-turn, then the end-of-turn record — same gi) would diff against a baseline the first record already
@@ -1290,7 +1317,8 @@ function record(turn, forceSnap) {
   const set = settlementsDelta(snapshot, reads); // settlements (name/pop/type/yields), delta-coded onto the same frame record
   const vis = visibilityDelta(snapshot, readVisibility());   // local-observer visibility (packed), delta-coded onto the frame record
   const won = wondersDelta(snapshot, reads);     // man-made wonders (delta + type index), folded onto the frame record
-  const turnsJson = JSON.stringify({ t: turn, s: snapshot ? 1 : 0, terr, bld, dmg, set, vis, won });
+  const dis = captureDisasters(ageId, turn, gi);
+  const turnsJson = JSON.stringify({ t: turn, s: snapshot ? 1 : 0, terr, bld, dmg, set, vis, won, dis });
   getCatalog().getObject(OBJ_TURNS).write('t' + gi, turnsJson);
 
   resolveUnitProductions();
@@ -1469,6 +1497,7 @@ function resetRecordingSession() {
   lastPayloadGi = -1; lastCapturePayloads = [];
   unitFormationOperations.clear(); unitCombatTurns.clear();
   pendingRecruitments.length = 0;
+  disasterOccurrences.clear(); disasterTurnKey = ''; disasterReadErrorLogged = false;
   window.AnthroproceniaNames.reset();
 }
 engine.on('GameStarted', () => { resetRecordingSession(); scheduleInit('GameStarted'); });
@@ -1482,6 +1511,7 @@ engine.on('UnitMoveComplete', scheduleMidTurnRecord);
 engine.on('UnitDamageChanged', scheduleMidTurnRecord);
 engine.on('Combat', recordUnitBattle);
 engine.on('DistrictDamageChanged', scheduleMidTurnRecord);
+engine.on('RandomEventOccurred', recordDisasterEvent);
 engine.on('UnitActivityChanged', recordUnitFormationActivity);
 engine.on('PlotOwnershipChanged', scheduleMidTurnRecord);          // capture when a city expands or borders change
 engine.on('CityAddedToMap', scheduleMidTurnRecord);                // capture when a city is founded

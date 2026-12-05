@@ -21,6 +21,7 @@ const GLYPHS = {
   territory: 'M5 19V2M5 3H17L14 7L17 11H5',
   clear: 'M4 5H16M8 5V3H12V5M5 5L6 17H14L15 5M8 8V14M12 8V14',
   search: 'M13 13L18 18M14 8A6 6 0 1 1 2 8A6 6 0 1 1 14 8',
+  disaster: 'M11 1L3 11H9L7 19L17 7H11ZM2 18H5M15 18H18',
 };
 export function uiGlyph(kind, slashed = false, size = 16) {
   if (!GLYPHS[kind]) throw new Error(`Unknown mod UI icon: ${kind}`);

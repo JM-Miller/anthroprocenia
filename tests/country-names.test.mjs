@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
+import { territorialCountryIdentities } from '../anthroprocenia/ui/map/anthroprocenia-territorial-identities.js';
 
 const playback = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-playback.js', import.meta.url), 'utf8');
 const slice = (from, to) => {
@@ -24,11 +25,49 @@ const source = [
 ].join('\n');
 const context = {
   replayEraKey: () => '',
+  territorialCountryIdentities,
 };
 runInNewContext(source, context);
 const identity = (civ, adjective, government) => ['', civ, adjective, 0, 0, civ.toUpperCase(), '', government];
 const name = (civ, adjective, government, cities, capital = 'Capital') =>
   context.countryName(identity(civ, adjective, government), cities, null, '', capital, 5);
+
+test('Srivajaya requires every exact Sumatra land tile and strictly most of Majapahit land, ignoring owned seas', () => {
+  const geography = { regions: [], features: [{ type: 'island', name: 'Sumatra', tiles: [0, 1, 2] }] };
+  const terrain = [5, 5, 5, 5, 5, 5, 0, 1, 9, 10];
+  const records = new Map([[1, ['', '', '', '', '', 'CIVILIZATION_MAJAPAHIT']]]);
+  const frame = new Map([0, 1, 2, 3, 4, 6, 7, 8, 9].map(plot => [plot, 8]));
+  const resolve = () => territorialCountryIdentities(frame, geography, terrain, records).get(1);
+  assert.equal(resolve().name, 'Srivajaya');
+  assert.equal(resolve().adjective, 'Srivajayan');
+  let detail;
+  assert.equal(context.countryName(records.get(1), 1, null, '', 'Tiny capital', 1, 1, [],
+    { territorialIdentity: resolve(), trace: value => { detail = value; } }), 'Srivajaya');
+  assert.equal(detail.countryAdjective, 'Srivajayan');
+  frame.set(5, 8); assert.equal(resolve(), undefined, 'half of all land is not a majority');
+  frame.delete(5); frame.set(2, 16); assert.equal(resolve(), undefined, 'partial control cannot qualify');
+  frame.set(2, 8); records.get(1)[5] = 'CIVILIZATION_ROME';
+  assert.equal(resolve(), undefined, 'the territorial name belongs only to its listed civilization');
+});
+
+test('Piedmont requires all Sardinia plus actual mainland-European land, not another European island', () => {
+  const terrain = new Uint8Array(40);
+  const islands = [7, 8, 30], mainland = [11, 12, 13, 22];
+  for (const plot of [...islands, ...mainland]) terrain[plot] = 5;
+  const geography = { width: 10, height: 4, regions: [],
+    continents: [{ id: 'continent:europe', name: 'Europe', tiles: [...islands, ...mainland] }],
+    features: [{ type: 'island', name: 'Sardinia', tiles: [7, 8] }, { type: 'island', name: 'Britain', tiles: [30] }] };
+  for (const civilization of ['FLORENCE', 'PAPAL_STATES', 'VENICE']) {
+    const records = new Map([[1, ['', '', '', '', '', `CIVILIZATION_ANTHRO_${civilization}`]]]);
+    const frame = new Map([[7, 8], [8, 8], [30, 8]]);
+    const resolve = () => territorialCountryIdentities(frame, geography, terrain, records).get(1);
+    assert.equal(resolve(), undefined);
+    frame.set(11, 8);
+    assert.equal(resolve().name, 'Piedmont');
+    assert.equal(resolve().adjective, 'Piedmonts');
+    frame.delete(8); assert.equal(resolve(), undefined);
+  }
+});
 
 test('compact duplicate labels use continent adjectives and the Slavs endonym', () => {
   for (const [continent, adjective] of [['Asia', 'Asian'], ['Europe', 'European'], ['Africa', 'African'],
@@ -569,7 +608,7 @@ test('mod controls stay excluded when nested in a native HUD or a shadow root', 
 test('corrected country naming uses a new cache identity rather than returning previously saved duplicated labels', () => {
   const saved = new Map([['country4:old', 'The Southern Gallic Confederacies']]);
   const cacheContext = { ...context, rememberName: (key, value) => {
-    assert.ok(key.startsWith('country23:'));
+    assert.ok(key.startsWith('country24:'));
     if (!saved.has(key)) saved.set(key, value);
     return saved.get(key);
   } };

@@ -1,4 +1,84 @@
 {
+  "TYRE": {
+    "ability": [["plot", "GOLD", 1, "fishing"], ["connected", "GOLD", 2]],
+    "buildings": [[["worker", "GOLD", 2], ["yield", "CULTURE", 2]], [["resource", 2], ["connected", "PRODUCTION", 1]]],
+    "quarter": [["connected", "GOLD", 2], ["connected", "CULTURE", 1]],
+    "military": [["combat", 5, "defend"], ["heal", 10]],
+    "scout": [["move", 1], ["sight", 2]],
+    "improvement": ["Coastal Vineyard", "FARM", "GOLD", 3, ["plot", "FOOD", 1, "farm"]],
+    "civics": [
+      ["Island Harbors", [], [["plot", "FOOD", 1, "fishing"]]],
+      ["Purple Workshops", [1], [["worker", "GOLD", 2]]],
+      ["Timber Cargoes", [1], [["production", "SEA", 15]]],
+      ["Merchant Correspondence", [2], [["connected", "CULTURE", 2]]],
+      ["Maritime Foundations", [3], [["trade", 1], ["resource", 1]]],
+      ["Cities Across the Sea", [4, 5], [["settlements", 1], ["connected", "GOLD", 2]]]
+    ],
+    "traditions": [
+      ["Coastal Provision", 2, [["plot", "FOOD", 1, "fishing"]]],
+      ["Shipwright Knowledge", 3, [["production", "SEA", 15]]],
+      ["Maritime Exchange", 4, [["connected", "CULTURE", 2]]],
+      ["Merchant Partnerships", 5, [["connected", "GOLD", 2]]]
+    ],
+    "history": "Tyre was a major Phoenician city on the Levantine coast, with an island settlement linked to mainland resources and communities. Its ports, crafts, royal institutions, and trading relationships developed through changing relations with neighboring powers. Purple dyes made from marine mollusks became associated with costly textiles, while timber, agricultural produce, and manufactured goods moved through wider networks. Phoenician alphabetic writing circulated commercial and cultural knowledge. Mediterranean foundations associated with Tyre and other Phoenician cities followed varied chronologies and developed their own interests. Assyrian, Babylonian, Persian, and Macedonian intervention changed Tyre's political position. Alexander's siege in 332 BCE reshaped its island geography but did not end the city's subsequent history. Tyre retained an identity distinct from Carthage and other Phoenician cities.",
+    "elementHistory": {
+      "building1": "Skilled workers process marine mollusks into costly purple dyes. Labor and trade carry these valued colors from coastal workshops to distant markets.",
+      "building2": "Warehouses store goods and provisions for port commerce. Merchants and workers prepare cargo for exchange across the sea.",
+      "quarter": "Storage, skilled craft, and exchange support the livelihoods gathered around a harbor. Merchants draw upon the produce of neighboring lands as well as goods carried by sea.",
+      "improvement": "Vineyards supply wine to households and trading markets. Agricultural land beyond the ports sustains the exchange of the coast.",
+      "military": "Defend the city's approaches and the routes that bring provisions to its people. Tyre's forces served amid changing alliances and pressure from neighboring empires.",
+      "scout": "Coastal Pilot evokes knowledge of approaches and routes. As a land scout, the unit follows ordinary navigation restrictions and cannot sail oceans automatically."
+    },
+    "civicHistory": [
+      "Island and mainland settlements linked harbors to food, water, and raw materials.",
+      "Purple production depended on specialized labor and marine resources and was not exclusive to Tyre alone.",
+      "Timber moved through Levantine exchange networks and supported shipbuilding and other construction.",
+      "Writing and correspondence supported communication across changing linguistic and political boundaries.",
+      "Overseas foundations and trading communities developed distinct relationships with their places of origin and local populations.",
+      "Mediterranean Phoenician networks were not a single timeless territorial empire or an unbroken chain of direct political succession."
+    ],
+    "sources": ["https://whc.unesco.org/en/list/299/", "https://www.britannica.com/place/Tyre-Lebanon"]
+  },
+  "BELGAE": {
+    "ability": [["plot", "FOOD", 1, "farm"], ["worker", "PRODUCTION", 1]],
+    "buildings": [[["growth", 10], ["yield", "FOOD", 2]], [["worker", "PRODUCTION", 2], ["resource", 1]]],
+    "quarter": [["connected", "PRODUCTION", 2], ["connected", "HAPPINESS", 1]],
+    "military": [["combat", 5, "defend"], ["ignore", "FOREST"]],
+    "scout": [["sight", 2], ["ignore", "FOREST"]],
+    "improvement": ["Enclosed Farmstead", "HILLFORT", "FOOD", 3, ["plot", "PRODUCTION", 1, "farm"]],
+    "civics": [
+      ["Farmstead Networks", [], [["plot", "FOOD", 1, "farm"]]],
+      ["Stored Harvests", [1], [["growth", 10]]],
+      ["Metal and Coin", [1], [["worker", "PRODUCTION", 2]]],
+      ["Fortified Towns", [2], [["production", "LAND", 15]]],
+      ["Exchange Routes", [3], [["trade", 1], ["connected", "GOLD", 1]]],
+      ["Assemblies and Alliances", [4, 5], [["settlements", 1], ["connected", "HAPPINESS", 2]]]
+    ],
+    "traditions": [
+      ["Stored Harvests", 2, [["yield", "FOOD", 2]]],
+      ["Skilled Smiths", 3, [["worker", "PRODUCTION", 2]]],
+      ["Settlement Defense", 4, [["production", "LAND", 15]]],
+      ["Exchange Routes", 5, [["connected", "GOLD", 2]]]
+    ],
+    "history": "Ancient writers used Belgae for varied peoples of northern Gaul. Caesar's account reflects Roman campaigning and political categories rather than a neutral census. Archaeology reveals agricultural settlements, craft production, coinage, sanctuaries, and fortified centers across regions associated with groups such as the Remi, Nervii, Ambiani, and Atrebates. Relationships with Rome and neighboring communities differed: some negotiated alliances while others resisted conquest. Language, migration, and identity remain debated. The Belgae belonged to the diverse societies of the late Iron Age, not a unified ancient Belgian nation. Their lands later saw new political communities whose histories cannot be reduced to a single national lineage.",
+    "elementHistory": {
+      "building1": "Raised granaries preserve agricultural stores above the ground. Securing provisions helps farming households weather the seasons.",
+      "building2": "Skilled smiths work iron into tools, weapons, and fittings. Craft production supports farming households and exchange between neighboring communities.",
+      "quarter": "Oppidum Ward combines storage and crafts within a fortified settlement. Oppida varied in date, scale, and function; not all communities were urban.",
+      "improvement": "Banks and ditches mark an agricultural compound, enclosing households, stores, and work areas. Such farmsteads were part of a varied rural landscape rather than necessarily military strongholds.",
+      "military": "Gather spearmen to defend familiar ground and the settlements that sustain them. Northern Gaul's communities pursued different alliances and forms of resistance during Rome's campaigns.",
+      "scout": "Woodland Envoy evokes travel and negotiation across regional routes. It is not a documented uniform office."
+    },
+    "civicHistory": [
+      "Rural households and agricultural surplus supported changing settlement networks.",
+      "Storage supported provision and exchange, but archaeological forms differed across northern Gaul.",
+      "Metalworking and coinage indicate technical skill and political-economic relationships without proving a unified state.",
+      "Fortified sites served varied roles, including refuge, exchange, and political gathering.",
+      "Goods moved between northern Gaul, Britain, and other regions before Roman conquest.",
+      "Alliances and assemblies were changing relationships among distinct peoples, not a modern national parliament."
+    ],
+    "sources": ["https://www.britannica.com/topic/Belgae", "https://www.britannica.com/place/Gaul"]
+  },
   "GAELS": {
     "ability": [["plot", "FOOD", 1, "pasture"], ["worker", "CULTURE", 1]],
     "buildings": [[["connected", "CULTURE", 1], ["yield", "HAPPINESS", 2]], [["growth", 15], ["plot", "PRODUCTION", 1, "pasture"]]],
@@ -20,13 +100,13 @@
       ["Learned Memory", 4, [["worker", "CULTURE", 2]]],
       ["Sea Connections", 5, [["connected", "GOLD", 2]]]
     ],
-    "history": "Gaelic-speaking communities developed in Ireland and spread across sea connections to western Britain. Late prehistoric royal landscapes such as Tara and Emain Macha differ from the farm enclosures commonly called ringforts, most of which belong to the early medieval period. Cattle, household production, kinship, clientship, hospitality, and regional kingship shaped social life, though surviving legal and literary sources are later than many of the sites they describe. Ogham inscriptions preserve the earliest substantial written evidence of the Irish language from late Antiquity onward. Fine metalwork attests to skilled craft and elite patronage without defining a uniform timeless Celtic culture. Connections with Dal Riata and western Britain do not make Gaels interchangeable with Picts. The kit compresses these developments for the requested Age and does not claim that Ireland was one centralized kingdom.",
+    "history": "Gaelic-speaking communities developed in Ireland and spread across sea connections to western Britain. Late prehistoric royal landscapes such as Tara and Emain Macha differ from the farm enclosures commonly called ringforts, most of which belong to the early medieval period. Cattle, household production, kinship, clientship, hospitality, and regional kingship shaped social life, though surviving legal and literary sources are later than many of the sites they describe. Ogham inscriptions preserve the earliest substantial written evidence of the Irish language from late Antiquity onward. Fine metalwork attests to skilled craft and elite patronage. Sea connections with Dal Riata and western Britain linked distinct peoples without making Gaels and Picts interchangeable. Ireland's regional kingdoms retained separate centers of authority.",
     "elementHistory": {
-      "building1": "Timber Hall is a descriptive household and hospitality building, not a standardized excavated Gaelic palace. Archaeology and later sources illuminate differing forms of elite residence.",
+      "building1": "Timber halls shelter households and their guests. Archaeology and later sources illuminate differing forms of elite residence, where hospitality helped sustain relationships.",
       "building2": "Cattle supplied food and wealth and figured prominently in later Irish legal relationships. Cattle Enclosure represents husbandry, not a single universal institution.",
-      "quarter": "Royal Rath combines residence, craft, and husbandry as a gameplay district. Not all ringforts were royal, and most excavated examples belong to the early medieval period.",
-      "improvement": "Rath denotes an enclosed settlement, usually with an earthen bank and ditch. It models a farmstead landscape rather than a dense network of ancient cities.",
-      "military": "Gaelic Spear Retinue is a descriptive defensive force. Its Roman donor upgrades do not reproduce Gaelic equipment, formations, or a permanent national army.",
+      "quarter": "Residence, craft, and husbandry sustain a household within an enclosure. Not all ringforts were royal, and most excavated examples belong to the early medieval period.",
+      "improvement": "A rath is an enclosed settlement, usually bounded by an earthen bank and ditch. Farmsteads shelter households and their work within a rural landscape.",
+      "military": "Muster spearmen to defend households and their holdings. Retinues serve regional powers within a landscape of changing allegiances.",
       "scout": "Sea-Road Guide represents local route knowledge between Ireland and western Britain. It is not a claimed historical military office."
     },
     "civicHistory": [
@@ -64,9 +144,9 @@
     "elementHistory": {
       "building1": "Seasonal Lodge represents varied dwellings adapted to travel and local materials. It does not claim that all northern Dene peoples used one architectural type.",
       "building2": "Fish-Drying Shelter evokes the practical preservation of seasonal harvests. Fishing and storage practices varied between watersheds and communities.",
-      "quarter": "Lakeside Gathering models visiting, provision, and exchange between households. Its urban-quarter form is a gameplay abstraction, not a reconstructed capital.",
-      "improvement": "Seasonal Fish Camp represents the repeated use of productive fishing places. Permanent map placement should not imply year-round residence everywhere.",
-      "military": "Northern Bow Defender is a descriptive gameplay role. Generic native archers do not reproduce the equipment or clothing of particular Dene nations.",
+      "quarter": "At a lakeside gathering, households visit, share provisions, and exchange knowledge. Waterways connect communities whose relationships extend beyond any single meeting place.",
+      "improvement": "Productive fishing places draw households back through the seasons. Camps support provision and exchange without requiring year-round residence.",
+      "military": "Protect the households and routes of the northern homeland. Bow-making and local knowledge draw upon traditions that differ among Dene nations.",
       "scout": "Snowshoe Wayfinder evokes learned winter travel and landscape knowledge. It is not an invented Indigenous title or a standardized professional office."
     },
     "civicHistory": [
@@ -105,12 +185,12 @@
     ],
     "history": "Eastern and southern Iberian communities developed fortified towns, specialized crafts, and regional political hierarchies during the first millennium BCE. At Ullastret, substantial defenses and imported objects reveal connections with Greek Emporion as well as an agricultural hinterland. Other centers traded metals, grain, and manufactured goods through networks that also involved Phoenician and Punic settlements. Iberian writing systems recorded languages that are not all fully understood; deciphering signs does not guarantee understanding their texts. Stone sculpture, bronze votive figures, and sanctuaries illuminate religious practice without yielding a complete indigenous theology. Greek and Roman accounts often flatten this diversity into broad ethnic categories. This civilization therefore represents connected Iberian-speaking societies rather than a peninsula-wide kingdom. Archaeological place names and literary names coexist in its settlement list, while the relationship between particular sites, ancient names, and political territories sometimes remains debated.",
     "elementHistory": {
-      "building1": "Storage pits, jars, and household facilities reveal the importance of securing agricultural surpluses in Iberian towns. The Oppidum Storehouse groups these varied arrangements into a usable building; it does not assert that every settlement possessed a centralized public granary with an identical plan. Unattested Iberian institutional terminology elsewhere likewise remains descriptive English.",
+      "building1": "Storage pits, jars, and household facilities reveal the importance of securing agricultural surpluses in Iberian towns. Preserved provisions sustain communities between harvests and support local exchange.",
       "building2": "Iberian sanctuaries received offerings including small bronze human and animal figures, weapons, and other objects. Their settings and architectural forms varied considerably. The Votive Sanctuary evokes these practices without borrowing the identity of a particular Greek deity or reconstructing a universal Iberian temple.",
-      "quarter": "At major fortified settlements, elevated or prominently situated precincts could concentrate elite residences and ritual buildings. Acropolis Ward is an analytical gameplay label for that concentration, not an attested Iberian administrative term or a claim that every town copied a Greek constitution.",
+      "quarter": "At major fortified settlements, elevated or prominently situated precincts could concentrate elite residences and ritual buildings. Their arrangements reflected local authority and custom rather than a uniform constitution.",
       "improvement": "Hilltop settlements used stone walls and commanding terrain to organize access, defend inhabitants, and display collective power. Ullastret offers a particularly striking example. Fortified Hill Settlement represents an inhabited agricultural center, not merely an isolated military fort or an exclusively Celtic institution.",
       "military": "Caetrati is a Latin descriptive designation associated with warriors carrying a small caetra shield. Iberian fighting practices varied, and mercenary service connected peninsula communities with Mediterranean armies. The name describes equipment rather than an indigenous standing regiment with standardized ranks and recruitment.",
-      "scout": "Movement between inland towns, cultivated valleys, and coastal markets required local geographical knowledge. Oppidum Guide is a descriptive invention for that practical role, not a recovered office. It acknowledges intermediaries without assigning a single language or political allegiance to all peninsular travelers."
+      "scout": "Movement between inland towns, cultivated valleys, and coastal markets required local geographical knowledge. Guides and intermediaries linked travelers with routes and communities across the peninsula."
     },
     "civicHistory": [
       "Fortified settlements gathered households and workshops while overlooking productive hinterlands. Their walls could express status as well as provide protection.",
@@ -146,14 +226,14 @@
       ["Retinue Bonds", 4, [["production", "LAND", 20], ["yield", "CULTURE", 2]]],
       ["Valley Exchange", 5, [["resource", 2], ["connected", "GOLD", 1]]]
     ],
-    "history": "Thrace encompassed many communities between the northern Aegean and the lower Danube, not a single enduring kingdom. Odrysian rulers assembled especially influential coalitions from the fifth century BCE onward, negotiating with Greek cities, Macedonian kings, and neighboring dynasts. Seuthes III established Seuthopolis in the late fourth century BCE, providing a rare excavated view of a Thracian royal city. Nearby tombs, including Kazanlak, reveal architectural sophistication, painted ceremonial scenes, and conspicuous aristocratic commemoration. Metal vessels and ornaments suggest the importance of feasting, gift exchange, and skilled production. Greek literary testimony gives useful but external accounts of tribute and royal conduct. The significance of particular tomb rituals and the identification of individual occupants remain debated. This kit emphasizes courts, crafts, and alliances without turning all Thracian communities into subjects of one king or treating coastal Greek settlements as indigenous foundations.",
+    "history": "Thrace encompassed many communities between the northern Aegean and the lower Danube, not a single enduring kingdom. Odrysian rulers assembled influential coalitions from the fifth century BCE onward, negotiating with Greek cities, Macedonian kings, and neighboring dynasts. Seuthes III established Seuthopolis in the late fourth century BCE, providing a rare excavated view of a Thracian royal city. Nearby tombs, including Kazanlak, reveal architectural sophistication, painted ceremonial scenes, and aristocratic commemoration. Metal vessels and ornaments suggest the importance of feasting, gift exchange, and skilled production. Greek literary testimony offers useful but external accounts of tribute and royal conduct. Courts, crafts, and alliances connected a region whose communities retained varied relationships with local kings and coastal Greek settlements.",
     "elementHistory": {
-      "building1": "Royal feasting helped display hierarchy and cultivate relationships between rulers and followers. Painted banqueting scenes in Thracian tombs preserve an idealized ceremonial world. Royal Banquet Hall interprets that evidence cautiously; a funerary image is not a measured architectural plan of an everyday palace. Unattested indigenous element titles likewise remain descriptive English.",
+      "building1": "Royal feasting displayed hierarchy and cultivated relationships between rulers and followers. Painted banqueting scenes in Thracian tombs preserve an idealized ceremonial world of hospitality, gifts, and authority.",
       "building2": "Thracian elite objects include elaborately worked vessels and ornaments in precious metals. Production involved skilled artisans and exchanges across cultural boundaries. Metalworkers Court represents concentrated craftsmanship without assuming that every celebrated treasure was manufactured locally or that workshops shared one institutional organization.",
       "quarter": "Seuthopolis combined a planned urban setting with a royal residence and religious space. Its archaeology offers unusually concrete evidence for Hellenistic Thracian kingship. Odrysian Residence draws on this conjunction while avoiding the claim that earlier dispersed royal courts had identical monumental layouts.",
       "improvement": "Mounded tombs around Seuthopolis memorialized elite individuals through stone chambers, painted interiors, and costly offerings. Construction and reuse varied over time. Aristocratic Burial Mound represents this mortuary landscape, not a generic pyramid or a certainty about the precise rites conducted in every chamber.",
       "military": "Greek authors associated Thracian peltasts with light shields, javelins, and flexible skirmishing. Such soldiers also served outside their homelands. Peltast denotes a fighting role whose equipment changed, not a permanent national corps or a claim that Thracian armies lacked cavalry and heavier troops.",
-      "scout": "Thracian geography linked mountain passes, cultivated valleys, and Aegean ports. Couriers and intermediaries needed knowledge of local rulers as well as routes. Mountain Envoy is a descriptive gameplay role, acknowledging that surviving sources do not preserve a standardized Thracian scouting service."
+      "scout": "Thracian geography linked mountain passes, cultivated valleys, and Aegean ports. Couriers and intermediaries needed knowledge of local rulers as well as routes."
     },
     "civicHistory": [
       "River valleys supported agriculture and competing elite centers. Royal authority depended on relationships that could change with succession and military fortune.",
@@ -189,13 +269,13 @@
       ["Pastoral Wealth", 4, [["plot", "GOLD", 1, "pasture"]]],
       ["River and Steppe", 5, [["plot", "FOOD", 1, "river"], ["resource", 1]]]
     ],
-    "history": "Scythian is a Greek umbrella term most securely associated here with Iranian-speaking communities of the Pontic steppe and adjoining regions. From the early first millennium BCE, mounted pastoralists developed far-reaching relationships with settled farmers, metalworkers, and Black Sea Greek colonies. Rich burial mounds preserve horse equipment, weapons, and animal-style ornament, but their exceptional contents do not describe every household. Herodotus distinguished different kinds of Scythian communities; his narrative is valuable without being an unfiltered indigenous account. Fortified forest-steppe sites and later Crimean towns complicate the familiar picture of an exclusively nomadic people. Their political and ethnic identifications are sometimes disputed, and the settlement labels deliberately span different periods. The kit combines herding, craftsmanship, and mobility without asserting that all steppe cultures belonged to one empire, or that famous eastern frozen tombs represent precisely the same society as Pontic Scythia.",
+    "history": "Scythian is a Greek umbrella term associated especially with Iranian-speaking communities of the Pontic steppe and adjoining regions. From the early first millennium BCE, mounted pastoralists developed far-reaching relationships with settled farmers, metalworkers, and Black Sea Greek colonies. Rich burial mounds preserve horse equipment, weapons, and animal-style ornament, but their exceptional contents do not describe every household. Herodotus distinguished different kinds of Scythian communities; his narrative remains an outside account. Fortified forest-steppe sites and later Crimean towns complicate the familiar picture of an exclusively nomadic people. Herding, craftsmanship, and mobility connected communities whose political and cultural relationships changed across time.",
     "elementHistory": {
-      "building1": "Mobile households used wagons, tents, and portable equipment while managing animals across seasonal landscapes. Archaeological visibility is uneven because much of this material was perishable. Pastoral Encampment represents a practical concentration of households, not a fixed monumental building or a universal camp arrangement. Unattested Scythian institutional names elsewhere likewise remain descriptive English.",
+      "building1": "Mobile households used wagons, tents, and portable equipment while managing animals across seasonal landscapes. Encampments brought people and herds together for provision and shared work.",
       "building2": "Animal-style ornament combined stylized predators, ungulates, and fantastic creatures on clothing, weapons, and horse gear. Objects moved between patrons and workshops over great distances. Animal-Style Workshop evokes that skilled production without assigning every gold object found in a Scythian burial to a nomadic maker.",
-      "quarter": "Elite burial evidence and outside accounts suggest powerful households able to mobilize followers, animals, and wealth. Royal Encampment models that concentration of authority. It is not the reconstructed capital of a documented centralized bureaucracy or proof of a single Scythian court shared across Eurasia.",
+      "quarter": "Elite burial evidence and outside accounts suggest powerful households able to mobilize followers, animals, and wealth. Encampments could gather such resources without forming a single court shared across Eurasia.",
       "improvement": "Kurgan is a widely used archaeological term for a burial mound, not an exclusively Scythian institution. In Scythian contexts, elaborate examples could include timber chambers and sacrificed horses. Their prominence marks elite commemoration, while interpretations of particular funerary rituals remain open to revision.",
-      "military": "Mounted archery was central to the military reputation of Scythian groups. Composite bows, arrows, and horse equipment provide material evidence alongside Greek descriptions. Scythian Rider is descriptive: the native mounted melee chassis approximates mobility but does not authentically reproduce horse-archer weapons or tactics.",
+      "military": "Mounted archery was central to the military reputation of Scythian groups. Composite bows, arrows, and horse equipment provide material evidence alongside Greek descriptions. Muster riders to carry the defense of your communities across the steppe.",
       "scout": "Herding and travel across steppe landscapes required knowledge of water, grazing, and river crossings. Steppe Wayfinder turns that practical knowledge into a scouting role. It does not presume a uniform professional reconnaissance service or portray every pastoral household as perpetually engaged in war."
     },
     "civicHistory": [
@@ -234,7 +314,7 @@
     ],
     "history": "Scandinavian Bronze and Iron Age communities supported farming households while participating in exchanges far beyond the north. In Denmark the Bronze Age conventionally runs from about 1700 to 500 BCE. Copper and tin had to arrive through wider European networks, making bronze objects evidence of both craftsmanship and sustained connections. Burial mounds, preserved woolen clothing, metal offerings, and rock carvings reveal varied forms of wealth and ritual. Ships, horses, and solar imagery recur, although their exact narratives cannot be recovered with certainty. Later Iron Age settlements show changing household arrangements, larger farms, and increasingly prominent centers such as Gudme and Uppakra. This long span is a deliberate archaeological composite, not a continuous Nordic kingdom. Site labels use modern names, and proposed religious interpretations remain reconstructed. Viking raiding, medieval Norse literary mythology, and later royal titles are not projected backward as established Bronze Age institutions.",
     "elementHistory": {
-      "building1": "Longhouses sheltered farming households and, in some periods and regions, accommodated livestock beneath the same roof. Excavated postholes reveal structural plans more readily than daily arrangements. Aisled Longhouse represents a changing architectural tradition, not a house type that remained identical across all prehistoric Scandinavia. Other English element labels likewise avoid conjectural prehistoric vocabulary.",
+      "building1": "Longhouses sheltered farming households and, in some periods and regions, accommodated livestock beneath the same roof. Excavated postholes reveal an architectural tradition that changed across prehistoric Scandinavia.",
       "building2": "Bronze casting required imported metals, technical knowledge, molds, and controlled heating. Finished objects and production debris document local skill within international supply networks. Bronze Casting Workshop highlights this combination without suggesting that Scandinavian communities possessed abundant local sources of every ingredient used in bronze.",
       "quarter": "Differences in house size, grave wealth, and access to imported goods indicate social hierarchies at many northern sites. Chieftain Farmstead is a cautious interpretation of elite households. The label does not recover an attested title or establish that every prominent farm exercised territorial government.",
       "improvement": "Bronze Age barrows could contain oak-coffin burials with clothing, weapons, and ornaments, as remarkable Danish finds demonstrate. Their construction altered cultivated landscapes and preserved elite memory. Burial Barrow represents this material tradition without assuming that all inhabitants received comparable treatment or held identical beliefs.",
@@ -275,13 +355,13 @@
       ["Northern Connections", 4, [["resource", 1], ["plot", "GOLD", 1, "fishing"]]],
       ["Fort Communities", 5, [["connected", "PRODUCTION", 1], ["yield", "HAPPINESS", 3]]]
     ],
-    "history": "Pictish communities occupied much of northern and eastern Scotland during late antiquity and the early Middle Ages. Their kingdoms changed considerably, and the outside name Picts should not conceal local differences. Excavations at Rhynie, Burghead, and Dunnicaer have revealed fortified settlements, elite craft activity, and contacts reaching beyond Britain. Imported glass and Mediterranean containers show participation in wider networks rather than an isolated northern society. Carved symbol stones form an especially distinctive body of evidence, but the precise meanings and social uses of their signs remain debated. Christian institutions and sculpture later became important within this changing landscape. The kit places these societies in Antiquity for gameplay while acknowledging their largely early medieval chronology. Modern archaeological names identify sites whose original names are often unknown; royal status at particular centers is an interpretation built from converging evidence rather than a surviving Pictish administrative record.",
+    "history": "Pictish communities occupied much of northern and eastern Scotland during late antiquity and the early Middle Ages. Their kingdoms changed considerably, and the outside name Picts should not conceal local differences. Excavations at Rhynie, Burghead, and Dunnicaer have revealed fortified settlements, elite craft activity, and contacts reaching beyond Britain. Imported glass and Mediterranean containers show participation in wider networks. Carved symbol stones form a distinctive body of evidence, but the precise meanings and social uses of their signs remain debated. Christian institutions and sculpture later became important within this changing landscape. Many sites are known by modern archaeological names; their original names and the status of particular centers remain subjects of research.",
     "elementHistory": {
-      "building1": "Excavated timber buildings within northern fortified sites reveal domestic and political activity behind substantial defenses. Fort Hall represents a place for an elite household and its visitors. Its exact ceremonial functions are reconstructed rather than supplied by an extensive surviving body of Pictish written descriptions. English element labels avoid unattested Pictish terminology throughout.",
+      "building1": "Timber buildings within northern fortified sites sheltered domestic and political activity behind substantial defenses. Elite households welcomed visitors into places whose precise ceremonial functions remain debated.",
       "building2": "Pictish stone carving required practiced design and working skills, visible in recurring symbols and later Christian sculpture. Carvers Workshop represents those makers rather than a known guild. The survival of finished stones does not usually reveal the precise locations or organization of their workshops.",
       "quarter": "Rhynie combines enclosure evidence, exceptional metalworking, imported objects, and a suggestive place name. Together these support an interpretation as an important royal center. Royal Enclosure evokes that case without claiming that every Pictish stronghold had the same layout or degree of political authority.",
       "improvement": "Dunnicaer occupied a dramatic coastal position and preserved evidence of ramparts, structures, and early activity associated with Pictish symbols. Promontory Stronghold draws on such defended sites. It is not a reconstruction of the later medieval castle at neighboring Dunnottar or a universal Pictish settlement form.",
-      "military": "Weapons, defended settlements, and external narratives show that warfare mattered in northern Britain, but details of Pictish military organization remain limited. Pictish Spearband is an explicitly descriptive formation. It avoids turning uncertain body decoration or imagined naked fighting into a universal national military practice.",
+      "military": "Weapons, defended settlements, and external narratives show that warfare mattered in northern Britain, though details of Pictish military organization remain limited. Muster spearmen to guard strongholds and the communities around them.",
       "scout": "Travel through northern hills and around firths depended on knowledge of routes, crossings, and neighboring communities. Northern Hill Guide represents this practical expertise. No surviving Pictish source documents a uniform scout office, and coastal connections were as important as movement through upland terrain."
     },
     "civicHistory": [
@@ -315,14 +395,14 @@
       ["Market Obligations", 4, [["connected", "GOLD", 2]]],
       ["Community Learning", 5, [["worker", "SCIENCE", 2]]]
     ],
-    "history": "Nahua communities speak varieties of Nahuatl and have diverse histories across central Mexico and neighboring regions. They should not be reduced to the Mexica rulers of Tenochtitlan or treated as a single timeless nation. In the later pre-Hispanic highlands, towns combined cultivated lands, markets, political households, and religious institutions. Painted manuscripts and other records preserved accounts of lineage, tribute, places, and remembered events, although many surviving examples belong to the colonial period. The histories associated with Tollan and the Toltecs mix archaeological questions with later political traditions; the language of Teotihuacan is not established by this kit. Settlement labels span centuries rather than form a contemporary league. Antiquity placement is a requested gameplay convention, while the separate Exploration Aztec civilization focuses on a later political setting.",
+    "history": "Nahua communities speak varieties of Nahuatl and have diverse histories across central Mexico and neighboring regions. They are not synonymous with the Mexica rulers of Tenochtitlan or a single timeless nation. In the later pre-Hispanic highlands, towns combined cultivated lands, markets, political households, and religious institutions. Painted manuscripts and other records preserved accounts of lineage, tribute, places, and remembered events, although many surviving examples belong to the colonial period. Traditions associated with Tollan and the Toltecs combine archaeological questions with later political memory. The language of Teotihuacan remains uncertain. Communities across these landscapes developed distinct institutions over many centuries.",
     "elementHistory": {
-      "building1": "Painted manuscripts preserved historical, ritual, and administrative knowledge in varied settings. Painted Book House is a descriptive gameplay building, not a universally attested Nahua institution with one architectural plan.",
+      "building1": "Painted manuscripts preserved historical, ritual, and administrative knowledge in varied settings. Support the skilled custodians who record tribute, lineages, and remembered events.",
       "building2": "Securing maize and other produce supported households and political obligations. Terrace Storehouse groups different storage arrangements without asserting uniform centralized ownership.",
-      "quarter": "An altepetl was a historically situated political community, not simply a European city-state under another name. This precinct models concentrated institutions without reproducing every community's organization.",
-      "improvement": "Raised cultivation and managed water sustained intensive agriculture in suitable central Mexican settings. Canal Garden is illustrative; its native field model is an engine approximation rather than a reconstruction of a chinampa.",
-      "military": "Dart throwers, bows, and shields belong to changing Mesoamerican military traditions. The two ranged gameplay tiers approximate these roles and do not claim a standardized Nahua national regiment.",
-      "scout": "Travelers and messengers connected settlements across highland routes. Highland Pathfinder is an invented descriptive role, not an asserted indigenous office."
+      "quarter": "An altepetl was a political community rooted in its own history and landscape. Its centers of authority, exchange, and ritual reflected local institutions.",
+      "improvement": "Raised cultivation and managed water sustained intensive agriculture in suitable central Mexican settings. Careful tending of soil and channels keeps productive gardens nourished.",
+      "military": "Dart throwers, bows, and shields belonged to changing Mesoamerican military traditions. Gather defenders for your community without surrendering the knowledge of its own ground.",
+      "scout": "Travelers and messengers connected settlements across highland routes. Knowledge of terrain, water, and neighboring communities guides the way."
     },
     "civicHistory": ["Cultivation depended on local soils, labor, and water.", "Stored food supported households and exchanges through seasonal uncertainty.", "Painted records carried knowledge through visual conventions rather than alphabetic text alone.", "Markets connected communities without eliminating rival jurisdictions.", "Historical accounts could support political claims as well as preserve memory.", "Towns maintained changing relationships of exchange, alliance, and conflict."],
     "sources": ["https://mna.inah.gob.mx/"]
@@ -348,13 +428,13 @@
       ["Reciprocal Exchange", 4, [["connected", "GOLD", 2]]],
       ["Shared River Knowledge", 5, [["worker", "SCIENCE", 2]]]
     ],
-    "history": "Algonquin communities are associated especially with the Ottawa River watershed and adjoining lands. Algonquin is not interchangeable with Algonquian, the much broader language-family designation that includes many distinct peoples. Waterways connected households, fishing places, seasonal resources, and exchange networks long before colonial borders divided these relationships. Birchbark canoes and knowledge of portages made movement possible across a landscape that outsiders sometimes wrongly described as empty. Political authority and collective decisions operated through relationships rather than a single permanent imperial capital. Contact, the fur trade, missionization, displacement, and imposed boundaries transformed circumstances without ending Algonquin identity or political life. The settlement list uses modern community names as recognizable labels, not as evidence for an ancient urban federation. Antiquity placement therefore represents historical continuity through an explicitly compressed game chronology.",
+    "history": "Algonquin communities are associated especially with the Ottawa River watershed and adjoining lands. Algonquin is distinct from Algonquian, the much broader language-family designation that includes many peoples. Waterways connected households, fishing places, seasonal resources, and exchange networks long before colonial borders divided these relationships. Birchbark canoes and knowledge of portages made movement possible across a landscape that outsiders sometimes wrongly described as empty. Political authority and collective decisions operated through relationships rather than a single imperial capital. Contact, the fur trade, missionization, displacement, and imposed boundaries transformed circumstances without ending Algonquin identity or political life. Living communities continue to sustain these relationships and defend their homelands.",
     "elementHistory": {
-      "building1": "A council dwelling represents a place for meeting and renewing relationships. Its English title is descriptive and does not assign one universal form of government to all Algonquin communities.",
-      "building2": "Birchbark canoe construction drew on detailed knowledge of bark, wood, roots, and waterways. The workshop groups household and communal craft into a gameplay building.",
+      "building1": "Places of meeting allow communities to deliberate and renew relationships. Shared obligations connect households while local institutions retain their own character.",
+      "building2": "Birchbark canoe construction drew on detailed knowledge of bark, wood, roots, and waterways. Household and communal craft sustained travel, fishing, and exchange.",
       "quarter": "Seasonal gatherings connected households and visitors. River Gathering Place is not a claim that every community maintained a monumental permanent administrative center.",
-      "improvement": "Fishing weirs and other techniques helped communities obtain water resources where local conditions allowed. This coastal or navigable-water improvement uses an approximate native fishing-boat model, not the depicted woven structure.",
-      "military": "Bows supported hunting and defense in woodland settings. Native archer models and the earlier ranged chassis approximate this role without reconstructing a national uniform.",
+      "improvement": "Fishing weirs and other techniques helped communities obtain water resources where local conditions allowed. Knowledge of currents and seasonal fish movements supported reliable provision.",
+      "military": "Bows supported hunting and defense in woodland settings. Protect familiar routes and the households linked by them.",
       "scout": "Canoe routes required knowledge of currents, landing places, and portages. The scout represents that practical expertise rather than a documented formal corps."
     },
     "civicHistory": ["Households drew on seasonally changing resources.", "Canoe construction depended on locally informed material knowledge.", "Councils renewed social and political relationships.", "River routes linked communities without making them one centralized state.", "Knowledge of waterways passed through practice and teaching.", "Exchange involved reciprocal obligations as well as goods."]
@@ -380,13 +460,13 @@
       ["Gathering Obligations", 4, [["connected", "HAPPINESS", 2]]],
       ["Land and Memory", 5, [["worker", "CULTURE", 2]]]
     ],
-    "history": "The Innu are an Algonquian-speaking people whose homeland, Nitassinan, includes extensive areas of what are now Quebec and Labrador. They are distinct from Inuit communities, despite the similarity of the English names. Seasonal movement connected families with caribou, fish, forests, and waters through learned routes and sustained relationships. Canoes, snowshoes, clothing, shelter, and preserved provisions required skilled work and practical knowledge rather than an absence of technology. Colonial trade, missions, settlement policies, and resource development altered these circumstances and imposed new constraints. Innu communities continue to maintain cultural knowledge and political claims rather than belong solely to a distant past. The kit's settlements use recognizable modern community labels without claiming an Antiquity network of cities or a centralized Innu kingdom. Its chronology and permanent construction mechanics are deliberate gameplay abstractions.",
+    "history": "The Innu are an Algonquian-speaking people whose homeland, Nitassinan, includes extensive areas of what are now Quebec and Labrador. They are distinct from Inuit communities, despite the similarity of the English names. Seasonal movement connected families with caribou, fish, forests, and waters through learned routes and sustained relationships. Canoes, snowshoes, clothing, shelter, and preserved provisions required skilled work and practical knowledge. Colonial trade, missions, settlement policies, and resource development altered these circumstances and imposed new constraints. Innu communities continue to maintain cultural knowledge and political claims. Their histories are rooted in family relationships and homelands rather than a centralized ancient kingdom.",
     "elementHistory": {
-      "building1": "Seasonal shelters responded to materials, weather, and travel. Seasonal Lodge is a gameplay concentration of household provisioning rather than a standardized ancient public building.",
+      "building1": "Seasonal shelters responded to materials, weather, and travel. Household provisioning and practical knowledge helped families prepare for changing conditions.",
       "building2": "Preparing hides required knowledge and labor across several stages. Hideworking Shelter represents skilled household work without assigning one fixed workshop plan to every community.",
       "quarter": "Gatherings brought households together while routes and resources changed with the season. The quarter does not assert permanent urban concentration across Nitassinan.",
-      "improvement": "Drying and other preservation methods helped turn seasonal fish and meat into provisions for later use. The original icon is illustrative; its native improvement model remains approximate.",
-      "military": "Hunting and defense drew on knowledge of animals and terrain. Generic ranged unit chassis approximate a boreal bow defender without claiming a historically uniform Innu army.",
+      "improvement": "Drying and other preservation methods helped turn seasonal fish and meat into provisions for later use. Stored foods sustained families beyond the immediate harvest or hunt.",
+      "military": "Hunting and defense drew on knowledge of animals and terrain. Protect households and their routes through the boreal homeland.",
       "scout": "Snowshoes and route knowledge supported travel in suitable winter conditions; canoes served other seasons. The wayfinder represents expertise, not an attested professional rank."
     },
     "civicHistory": ["Seasonal routes linked families to changing resources.", "Provisioning required preparation as well as access to animals and fish.", "Clothing and equipment depended on skilled hideworking.", "Gatherings renewed relationships and shared work.", "Place and memory informed travel and responsibility.", "Nitassinan cannot be reduced to empty land between colonial settlements."]
