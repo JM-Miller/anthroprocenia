@@ -32,6 +32,24 @@ const identity = (civ, adjective, government) => ['', civ, adjective, 0, 0, civ.
 const name = (civ, adjective, government, cities, capital = 'Capital') =>
   context.countryName(identity(civ, adjective, government), cities, null, '', capital, 5);
 
+test('Orinoco and Taino retain distinct country roots at every settlement tier', () => {
+  for (const [key, display] of [['ORINOCO', 'Orinoco'], ['TAINO', 'Taino']]) {
+    for (const government of ['', 'Chiefdom', 'Monarchy', 'Classical Republic']) {
+      for (const cities of [1, 4, 12]) {
+        const record = identity(display, display, government);
+        record[5] = `CIVILIZATION_ANTHRO_${key}`;
+        let detail;
+        const label = context.countryName(record, cities, null, '', 'Capital', 5, 0, [],
+          { trace: value => { detail = value; } });
+        assert.equal(detail.countryRoot, display);
+        assert.ok(label.includes(display), label);
+        assert.ok(!label.includes(key === 'ORINOCO' ? 'Taino' : 'Orinoco'), label);
+        assert.ok(!label.includes('Exploration'), label);
+      }
+    }
+  }
+});
+
 test('Srivajaya requires every exact Sumatra land tile and strictly most of Majapahit land, ignoring owned seas', () => {
   const geography = { regions: [], features: [{ type: 'island', name: 'Sumatra', tiles: [0, 1, 2] }] };
   const terrain = [5, 5, 5, 5, 5, 5, 0, 1, 9, 10];
@@ -1027,3 +1045,26 @@ test('an island plurality or tie cannot rename a geographic duplicate, while a s
   assert.equal(region([0, 1, 2, 3, 4]), 'Britain', 'same-named detached island pieces aggregate');
 });
 
+
+test('predecessor roots like Elam and Qin yield to their mature successors above four settlements', () => {
+  const cases = [
+    ['Persia', 'Persian', 'Elam', 'Achaemenid Persia', 'Achaemenid'],
+    ['Han', 'Han', 'Qin', 'Han', 'Han'],
+  ];
+  for (const [civ, adjective, early, matureRoot, matureAdjective] of cases) {
+    let owner = -1, detail;
+    for (let candidate = 0; candidate < 500 && owner < 0; candidate++) {
+      context.countryName(identity(civ, adjective, 'Monarchy'), 4, null, '', 'Capital', 5, candidate, [],
+        { trace: value => { detail = value; } });
+      if (detail.countryRoot === early) owner = candidate;
+    }
+    assert.ok(owner >= 0, `an owner seed selecting the ${early} root exists`);
+    context.countryName(identity(civ, adjective, 'Monarchy'), 5, null, '', 'Capital', 5, owner, [],
+      { trace: value => { detail = value; } });
+    assert.equal(detail.countryRoot, matureRoot, `${early} matures above four settlements`);
+    assert.equal(detail.countryAdjective, matureAdjective);
+    context.countryName(identity(civ, adjective, 'Monarchy'), 4, null, '', 'Capital', 5, owner, [],
+      { trace: value => { detail = value; } });
+    assert.equal(detail.countryRoot, early, 'four settlements still carry the ancestral root');
+  }
+});

@@ -15,6 +15,22 @@ shell_sql = (native.MOD / "config" / "CivilizationTransitions.sql").read_text(en
 
 
 class CivilizationTransitions(unittest.TestCase):
+    def test_taino_descends_from_orinoco_and_modern_successors_descend_from_taino(self):
+        with native.frontend_database() as db:
+            db.executescript(shell_sql)
+            for age, target, source in [
+                ("EXPLORATION", "TAINO", "ORINOCO"),
+                ("MODERN", "DOMINICAN", "TAINO"),
+                ("MODERN", "GRAN_COLOMBIA", "TAINO"),
+                ("MODERN", "HAITI", "TAINO"),
+            ]:
+                with self.subTest(target=target):
+                    self.assertIn("ANTHRO_" + source, mapping[age]["ANTHRO_" + target])
+                    self.assertIsNotNone(db.execute(
+                        "SELECT 1 FROM CivilizationUnlocks WHERE Type=? AND CivilizationType=? AND AgeType=?",
+                        ("CIVILIZATION_ANTHRO_" + target, "CIVILIZATION_ANTHRO_" + source, "AGE_" + age)
+                    ).fetchone())
+
     def test_madagascar_is_exploration_with_exactly_three_predecessor_paths(self):
         target = "CIVILIZATION_ANTHRO_MADAGASCAR"
         sources = {"CIVILIZATION_PERSIA", "CIVILIZATION_AKSUM", "CIVILIZATION_ANTHRO_JAVANESE"}

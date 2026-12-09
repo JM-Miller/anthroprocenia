@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+  <VisualRemaps>
+    <Row ID="REMAP_UNIT_ANTHRO_CARAVAN" Kind="UNIT" From="UNIT_SETTLER" To="UNIT_ANTHRO_CARAVAN" DisplayName="LOC_UNIT_ANTHRO_CARAVAN_NAME"/>
+  </VisualRemaps>
+</Database>

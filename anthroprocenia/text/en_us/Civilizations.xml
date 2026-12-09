@@ -2047,6 +2047,54 @@
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_NORDIC_4_MOD_2_PREVIEW">
       <Text>Ignore Forest movement penalties.</Text>
     </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_1_MOD_1_DESCRIPTION">
+      <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_1_MOD_1_PREVIEW">
+      <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_1_MOD_2_DESCRIPTION">
+      <Text>+10 [icon:Action_Heal] healing per turn.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_1_MOD_2_PREVIEW">
+      <Text>+10 [icon:Action_Heal] healing per turn.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_2_MOD_1_DESCRIPTION">
+      <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_2_MOD_1_PREVIEW">
+      <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_2_MOD_2_DESCRIPTION">
+      <Text>+10 [icon:Action_Heal] healing per turn.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_2_MOD_2_PREVIEW">
+      <Text>+10 [icon:Action_Heal] healing per turn.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_3_MOD_1_DESCRIPTION">
+      <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_3_MOD_1_PREVIEW">
+      <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_3_MOD_2_DESCRIPTION">
+      <Text>+10 [icon:Action_Heal] healing per turn.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_3_MOD_2_PREVIEW">
+      <Text>+10 [icon:Action_Heal] healing per turn.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_4_MOD_1_DESCRIPTION">
+      <Text>+2 [icon:Action_Showall] Sight.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_4_MOD_1_PREVIEW">
+      <Text>+2 [icon:Action_Showall] Sight.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_4_MOD_2_DESCRIPTION">
+      <Text>Ignore Rainforest movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_4_MOD_2_PREVIEW">
+      <Text>Ignore Rainforest movement penalties.</Text>
+    </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_PAPAL_STATES_1_MOD_1_DESCRIPTION">
       <Text>+5 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
     </Row>
@@ -2816,10 +2864,16 @@
       <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
     </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_1_MOD_2_DESCRIPTION">
-      <Text>+10 [icon:Action_Heal] healing per turn.</Text>
+      <Text>Ignore Rainforest movement penalties.</Text>
     </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_1_MOD_2_PREVIEW">
-      <Text>+10 [icon:Action_Heal] healing per turn.</Text>
+      <Text>Ignore Rainforest movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_1_MOD_3_DESCRIPTION">
+      <Text>+5 [icon:Action_Heal] healing per turn.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_1_MOD_3_PREVIEW">
+      <Text>+5 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_2_MOD_1_DESCRIPTION">
       <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
@@ -2828,10 +2882,16 @@
       <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
     </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_2_MOD_2_DESCRIPTION">
-      <Text>+10 [icon:Action_Heal] healing per turn.</Text>
+      <Text>Ignore Rainforest movement penalties.</Text>
     </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_2_MOD_2_PREVIEW">
-      <Text>+10 [icon:Action_Heal] healing per turn.</Text>
+      <Text>Ignore Rainforest movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_2_MOD_3_DESCRIPTION">
+      <Text>+5 [icon:Action_Heal] healing per turn.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_2_MOD_3_PREVIEW">
+      <Text>+5 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_3_MOD_1_DESCRIPTION">
       <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
@@ -2840,10 +2900,16 @@
       <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
     </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_3_MOD_2_DESCRIPTION">
-      <Text>+10 [icon:Action_Heal] healing per turn.</Text>
+      <Text>Ignore Rainforest movement penalties.</Text>
     </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_3_MOD_2_PREVIEW">
-      <Text>+10 [icon:Action_Heal] healing per turn.</Text>
+      <Text>Ignore Rainforest movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_3_MOD_3_DESCRIPTION">
+      <Text>+5 [icon:Action_Heal] healing per turn.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_3_MOD_3_PREVIEW">
+      <Text>+5 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_4_MOD_1_DESCRIPTION">
       <Text>+2 [icon:Action_Showall] Sight.</Text>
@@ -2857,76 +2923,10 @@
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_4_MOD_2_PREVIEW">
       <Text>Ignore Rainforest movement penalties.</Text>
     </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_1_MOD_1_DESCRIPTION">
-      <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_1_MOD_1_PREVIEW">
-      <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_1_MOD_2_DESCRIPTION">
-      <Text>Ignore Rainforest movement penalties.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_1_MOD_2_PREVIEW">
-      <Text>Ignore Rainforest movement penalties.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_1_MOD_3_DESCRIPTION">
-      <Text>+5 [icon:Action_Heal] healing per turn.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_1_MOD_3_PREVIEW">
-      <Text>+5 [icon:Action_Heal] healing per turn.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_2_MOD_1_DESCRIPTION">
-      <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_2_MOD_1_PREVIEW">
-      <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_2_MOD_2_DESCRIPTION">
-      <Text>Ignore Rainforest movement penalties.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_2_MOD_2_PREVIEW">
-      <Text>Ignore Rainforest movement penalties.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_2_MOD_3_DESCRIPTION">
-      <Text>+5 [icon:Action_Heal] healing per turn.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_2_MOD_3_PREVIEW">
-      <Text>+5 [icon:Action_Heal] healing per turn.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_3_MOD_1_DESCRIPTION">
-      <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_3_MOD_1_PREVIEW">
-      <Text>+6 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_3_MOD_2_DESCRIPTION">
-      <Text>Ignore Rainforest movement penalties.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_3_MOD_2_PREVIEW">
-      <Text>Ignore Rainforest movement penalties.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_3_MOD_3_DESCRIPTION">
-      <Text>+5 [icon:Action_Heal] healing per turn.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_3_MOD_3_PREVIEW">
-      <Text>+5 [icon:Action_Heal] healing per turn.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_4_MOD_1_DESCRIPTION">
-      <Text>+2 [icon:Action_Showall] Sight.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_4_MOD_1_PREVIEW">
-      <Text>+2 [icon:Action_Showall] Sight.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_4_MOD_2_DESCRIPTION">
-      <Text>Ignore Rainforest movement penalties.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_4_MOD_2_PREVIEW">
-      <Text>Ignore Rainforest movement penalties.</Text>
-    </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_4_MOD_3_DESCRIPTION">
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_4_MOD_3_DESCRIPTION">
       <Text>+10 [icon:Action_Heal] healing per turn.</Text>
     </Row>
-    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_EXPLORATION_4_MOD_3_PREVIEW">
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_TAINO_4_MOD_3_PREVIEW">
       <Text>+10 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_THRACE_1_MOD_1_DESCRIPTION">
@@ -3595,6 +3595,12 @@
     <Row Tag="LOC_ANTHRO_NORDIC_HATSHEPSUT_RECOMMENDATION">
       <Text>Nordic: a complementary economic playstyle.</Text>
     </Row>
+    <Row Tag="LOC_ANTHRO_ORINOCO_JOSE_RIZAL_RECOMMENDATION">
+      <Text>Orinoco: a complementary economic playstyle.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_ORINOCO_PACHACUTI_RECOMMENDATION">
+      <Text>Orinoco: a regional connection, not a claim that this leader ruled this civilization.</Text>
+    </Row>
     <Row Tag="LOC_ANTHRO_PAPAL_STATES_CHARLEMAGNE_RECOMMENDATION">
       <Text>Papacy: a complementary diplomatic playstyle.</Text>
     </Row>
@@ -3679,17 +3685,11 @@
     <Row Tag="LOC_ANTHRO_TAHITI_JOSE_RIZAL_RECOMMENDATION">
       <Text>Tahiti: a complementary economic playstyle.</Text>
     </Row>
-    <Row Tag="LOC_ANTHRO_TAINO_EXPLORATION_HARRIET_TUBMAN_RECOMMENDATION">
+    <Row Tag="LOC_ANTHRO_TAINO_HARRIET_TUBMAN_RECOMMENDATION">
       <Text>Taíno: a complementary diplomatic playstyle.</Text>
     </Row>
-    <Row Tag="LOC_ANTHRO_TAINO_EXPLORATION_JOSE_RIZAL_RECOMMENDATION">
-      <Text>Taíno: a complementary economic playstyle.</Text>
-    </Row>
     <Row Tag="LOC_ANTHRO_TAINO_JOSE_RIZAL_RECOMMENDATION">
-      <Text>Orinoco: a complementary economic playstyle.</Text>
-    </Row>
-    <Row Tag="LOC_ANTHRO_TAINO_PACHACUTI_RECOMMENDATION">
-      <Text>Orinoco: a regional connection, not a claim that this leader ruled this civilization.</Text>
+      <Text>Taíno: a complementary economic playstyle.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_THRACE_CHARLEMAGNE_RECOMMENDATION">
       <Text>Thrace: a complementary militaristic playstyle.</Text>
@@ -5221,6 +5221,42 @@
     <Row Tag="LOC_BUILDING_ANTHRO_NORDIC_2_NAME">
       <Text>Bronze Casting Workshop</Text>
     </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_ORINOCO_1_DESCRIPTION">
+      <Text>Ageless unique building. +3 [icon:YIELD_FOOD] Food. +20% [icon:GROWTH_RATE] growth; +1 [icon:YIELD_FOOD] Food on Farms. Applies in this settlement. Combine with the other unique building to form Riverbank Settlement.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_ORINOCO_1_MOD_1_DESCRIPTION">
+      <Text>+20% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_ORINOCO_1_MOD_1_PREVIEW">
+      <Text>+20% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_ORINOCO_1_MOD_2_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_ORINOCO_1_MOD_2_PREVIEW">
+      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_ORINOCO_1_NAME">
+      <Text>Floodplain Granary</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_ORINOCO_2_DESCRIPTION">
+      <Text>Ageless unique building. +3 [icon:YIELD_CULTURE] Culture. +2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist; +1 [icon:RADIAL_RESOURCES] Resource slots. Applies in this settlement. Combine with the other unique building to form Riverbank Settlement.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_ORINOCO_2_MOD_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_ORINOCO_2_MOD_1_PREVIEW">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_ORINOCO_2_MOD_2_DESCRIPTION">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_ORINOCO_2_MOD_2_PREVIEW">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_ORINOCO_2_NAME">
+      <Text>Modeled-Ceramic Atelier</Text>
+    </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_PAPAL_STATES_1_DESCRIPTION">
       <Text>Ageless unique building. +3 [icon:YIELD_GOLD] Gold. +2 [icon:YIELD_GOLD] Gold per [icon:SPECIALIST] Specialist; +1 [icon:YIELD_SCIENCE] Science per [icon:SPECIALIST] Specialist. Applies in this settlement. Combine with the other unique building to form Curia Romana.</Text>
     </Row>
@@ -5726,25 +5762,25 @@
       <Text>Marae</Text>
     </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_TAINO_1_DESCRIPTION">
-      <Text>Ageless unique building. +3 [icon:YIELD_FOOD] Food. +20% [icon:GROWTH_RATE] growth; +1 [icon:YIELD_FOOD] Food on Farms. Applies in this settlement. Combine with the other unique building to form Riverbank Settlement.</Text>
+      <Text>Ageless unique building. +3 [icon:YIELD_FOOD] Food. +25% [icon:GROWTH_RATE] growth; +3 [icon:YIELD_FOOD] Food per settlement. Applies in this settlement. Combine with the other unique building to form Yucayeque.</Text>
     </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_TAINO_1_MOD_1_DESCRIPTION">
-      <Text>+20% [icon:GROWTH_RATE] growth.</Text>
+      <Text>+25% [icon:GROWTH_RATE] growth.</Text>
     </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_TAINO_1_MOD_1_PREVIEW">
-      <Text>+20% [icon:GROWTH_RATE] growth.</Text>
+      <Text>+25% [icon:GROWTH_RATE] growth.</Text>
     </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_TAINO_1_MOD_2_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
+      <Text>+3 [icon:YIELD_FOOD] Food per settlement.</Text>
     </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_TAINO_1_MOD_2_PREVIEW">
-      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
+      <Text>+3 [icon:YIELD_FOOD] Food per settlement.</Text>
     </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_TAINO_1_NAME">
-      <Text>Floodplain Granary</Text>
+      <Text>Bohio</Text>
     </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_TAINO_2_DESCRIPTION">
-      <Text>Ageless unique building. +3 [icon:YIELD_CULTURE] Culture. +2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist; +1 [icon:RADIAL_RESOURCES] Resource slots. Applies in this settlement. Combine with the other unique building to form Riverbank Settlement.</Text>
+      <Text>Ageless unique building. +3 [icon:YIELD_CULTURE] Culture. +2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist; +1 [icon:YIELD_HAPPINESS] Happiness per connected settlement. Applies in this settlement. Combine with the other unique building to form Yucayeque.</Text>
     </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_TAINO_2_MOD_1_DESCRIPTION">
       <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
@@ -5753,48 +5789,12 @@
       <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
     </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_TAINO_2_MOD_2_DESCRIPTION">
-      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+      <Text>+1 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_TAINO_2_MOD_2_PREVIEW">
-      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+      <Text>+1 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_TAINO_2_NAME">
-      <Text>Modeled-Ceramic Atelier</Text>
-    </Row>
-    <Row Tag="LOC_BUILDING_ANTHRO_TAINO_EXPLORATION_1_DESCRIPTION">
-      <Text>Ageless unique building. +3 [icon:YIELD_FOOD] Food. +25% [icon:GROWTH_RATE] growth; +3 [icon:YIELD_FOOD] Food per settlement. Applies in this settlement. Combine with the other unique building to form Yucayeque.</Text>
-    </Row>
-    <Row Tag="LOC_BUILDING_ANTHRO_TAINO_EXPLORATION_1_MOD_1_DESCRIPTION">
-      <Text>+25% [icon:GROWTH_RATE] growth.</Text>
-    </Row>
-    <Row Tag="LOC_BUILDING_ANTHRO_TAINO_EXPLORATION_1_MOD_1_PREVIEW">
-      <Text>+25% [icon:GROWTH_RATE] growth.</Text>
-    </Row>
-    <Row Tag="LOC_BUILDING_ANTHRO_TAINO_EXPLORATION_1_MOD_2_DESCRIPTION">
-      <Text>+3 [icon:YIELD_FOOD] Food per settlement.</Text>
-    </Row>
-    <Row Tag="LOC_BUILDING_ANTHRO_TAINO_EXPLORATION_1_MOD_2_PREVIEW">
-      <Text>+3 [icon:YIELD_FOOD] Food per settlement.</Text>
-    </Row>
-    <Row Tag="LOC_BUILDING_ANTHRO_TAINO_EXPLORATION_1_NAME">
-      <Text>Bohio</Text>
-    </Row>
-    <Row Tag="LOC_BUILDING_ANTHRO_TAINO_EXPLORATION_2_DESCRIPTION">
-      <Text>Ageless unique building. +3 [icon:YIELD_CULTURE] Culture. +2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist; +1 [icon:YIELD_HAPPINESS] Happiness per connected settlement. Applies in this settlement. Combine with the other unique building to form Yucayeque.</Text>
-    </Row>
-    <Row Tag="LOC_BUILDING_ANTHRO_TAINO_EXPLORATION_2_MOD_1_DESCRIPTION">
-      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
-    </Row>
-    <Row Tag="LOC_BUILDING_ANTHRO_TAINO_EXPLORATION_2_MOD_1_PREVIEW">
-      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
-    </Row>
-    <Row Tag="LOC_BUILDING_ANTHRO_TAINO_EXPLORATION_2_MOD_2_DESCRIPTION">
-      <Text>+1 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_BUILDING_ANTHRO_TAINO_EXPLORATION_2_MOD_2_PREVIEW">
-      <Text>+1 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_BUILDING_ANTHRO_TAINO_EXPLORATION_2_NAME">
       <Text>Caney</Text>
     </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_THRACE_1_DESCRIPTION">
@@ -7597,6 +7597,42 @@
     <Row Tag="LOC_CIVILIZATION_ANTHRO_NORDIC_NAME">
       <Text>Nordic</Text>
     </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_ORINOCO_ADJECTIVE">
+      <Text>Orinoco</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_ORINOCO_CITY_1">
+      <Text>Saladero</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_ORINOCO_CITY_2">
+      <Text>Barrancas</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_ORINOCO_CITY_3">
+      <Text>Parmana</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_ORINOCO_CITY_4">
+      <Text>Ronquin</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_ORINOCO_CITY_5">
+      <Text>La Gruta</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_ORINOCO_CITY_6">
+      <Text>Corozal</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_ORINOCO_CITY_7">
+      <Text>Cotua</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_ORINOCO_CITY_8">
+      <Text>Arauquin</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_ORINOCO_DESCRIPTION">
+      <Text>Orinoco-basin societies combine river agriculture, fishing, ceramic craftsmanship, and regional exchange. Archaeological sites anchor a deliberately plural civilization whose changing foodways and material traditions are not reduced to a single language, ethnicity, or dynasty.</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_ORINOCO_INTRO">
+      <Text>Along the great river, changing waters reveal fields, fishing places, and routes between communities. Potters shape clay into vessels whose forms travel farther than their makers. Learn the seasons of the floodplain, sustain diverse harvests, and let exchange connect settlements without making them one imagined empire.</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_ORINOCO_NAME">
+      <Text>Orinoco</Text>
+    </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_PAPAL_STATES_ADJECTIVE">
       <Text>Papal</Text>
     </Row>
@@ -8108,76 +8144,40 @@
       <Text>Tahiti</Text>
     </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_ADJECTIVE">
-      <Text>Orinoco</Text>
+      <Text>Taíno</Text>
     </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_1">
-      <Text>Saladero</Text>
-    </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_2">
-      <Text>Barrancas</Text>
-    </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_3">
-      <Text>Parmana</Text>
-    </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_4">
-      <Text>Ronquin</Text>
-    </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_5">
-      <Text>La Gruta</Text>
-    </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_6">
-      <Text>Corozal</Text>
-    </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_7">
-      <Text>Cotua</Text>
-    </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_8">
-      <Text>Arauquin</Text>
-    </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_DESCRIPTION">
-      <Text>Orinoco-basin societies combine river agriculture, fishing, ceramic craftsmanship, and regional exchange. Archaeological sites anchor a deliberately plural civilization whose changing foodways and material traditions are not reduced to a single language, ethnicity, or dynasty.</Text>
-    </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_ADJECTIVE">
-      <Text>Taíno</Text>
-    </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_CITY_1">
       <Text>Maguana</Text>
     </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_CITY_2">
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_2">
       <Text>Xaragua</Text>
     </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_CITY_3">
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_3">
       <Text>Marien</Text>
     </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_CITY_4">
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_4">
       <Text>Magua</Text>
     </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_CITY_5">
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_5">
       <Text>Higuey</Text>
     </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_CITY_6">
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_6">
       <Text>Caguana</Text>
     </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_CITY_7">
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_7">
       <Text>Tibes</Text>
     </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_CITY_8">
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_CITY_8">
       <Text>Chacuey</Text>
     </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_DESCRIPTION">
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_DESCRIPTION">
       <Text>Taíno communities combine cassava cultivation, interisland exchange, and ceremonial gathering. Household prosperity supports cultural authority rather than mainland river administration. Diverse cacicazgos and surviving Indigenous identities remain central, without imagining a single Caribbean empire or an extinct people.</Text>
     </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_INTRO">
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_INTRO">
       <Text>Across warm channels, canoes carry visitors, news, and carefully made gifts. Around cultivated gardens and open plazas, households gather for work, ceremony, and remembered histories. Nurture relationships between distinct island communities, sustain the harvest, and let your people's voices endure beyond the violence of arriving empires.</Text>
     </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_NAME">
-      <Text>Taíno</Text>
-    </Row>
-    <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_INTRO">
-      <Text>Along the great river, changing waters reveal fields, fishing places, and routes between communities. Potters shape clay into vessels whose forms travel farther than their makers. Learn the seasons of the floodplain, sustain diverse harvests, and let exchange connect settlements without making them one imagined empire.</Text>
-    </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_TAINO_NAME">
-      <Text>Orinoco</Text>
+      <Text>Taíno</Text>
     </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_THRACE_ADJECTIVE">
       <Text>Thracian</Text>
@@ -9001,6 +9001,18 @@
     <Row Tag="LOC_IMPROVEMENT_ANTHRO_NORDIC_NAME">
       <Text>Burial Barrow</Text>
     </Row>
+    <Row Tag="LOC_IMPROVEMENT_ANTHRO_ORINOCO_DESCRIPTION">
+      <Text>Ageless unique rural improvement. One per settlement. +3 [icon:YIELD_FOOD] Food. +1 [icon:YIELD_CULTURE] Culture on river tiles. Applies in this settlement.</Text>
+    </Row>
+    <Row Tag="LOC_IMPROVEMENT_ANTHRO_ORINOCO_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_CULTURE] Culture on river tiles.</Text>
+    </Row>
+    <Row Tag="LOC_IMPROVEMENT_ANTHRO_ORINOCO_MOD_1_PREVIEW">
+      <Text>+1 [icon:YIELD_CULTURE] Culture on river tiles.</Text>
+    </Row>
+    <Row Tag="LOC_IMPROVEMENT_ANTHRO_ORINOCO_NAME">
+      <Text>Flood-Recession Plot</Text>
+    </Row>
     <Row Tag="LOC_IMPROVEMENT_ANTHRO_PAPAL_STATES_DESCRIPTION">
       <Text>Ageless unique rural improvement. One per settlement. +4 [icon:YIELD_HAPPINESS] Happiness. +1 [icon:YIELD_GOLD] Gold per connected settlement. Applies in this settlement.</Text>
     </Row>
@@ -9170,28 +9182,16 @@
       <Text>Faʻaʻapu</Text>
     </Row>
     <Row Tag="LOC_IMPROVEMENT_ANTHRO_TAINO_DESCRIPTION">
-      <Text>Ageless unique rural improvement. One per settlement. +3 [icon:YIELD_FOOD] Food. +1 [icon:YIELD_CULTURE] Culture on river tiles. Applies in this settlement.</Text>
-    </Row>
-    <Row Tag="LOC_IMPROVEMENT_ANTHRO_TAINO_EXPLORATION_DESCRIPTION">
       <Text>Ageless unique rural improvement. One per settlement. +4 [icon:YIELD_FOOD] Food. +15% [icon:GROWTH_RATE] growth. Applies in this settlement.</Text>
     </Row>
-    <Row Tag="LOC_IMPROVEMENT_ANTHRO_TAINO_EXPLORATION_MOD_1_DESCRIPTION">
-      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
-    </Row>
-    <Row Tag="LOC_IMPROVEMENT_ANTHRO_TAINO_EXPLORATION_MOD_1_PREVIEW">
-      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
-    </Row>
-    <Row Tag="LOC_IMPROVEMENT_ANTHRO_TAINO_EXPLORATION_NAME">
-      <Text>Conuco</Text>
-    </Row>
     <Row Tag="LOC_IMPROVEMENT_ANTHRO_TAINO_MOD_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_CULTURE] Culture on river tiles.</Text>
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
     </Row>
     <Row Tag="LOC_IMPROVEMENT_ANTHRO_TAINO_MOD_1_PREVIEW">
-      <Text>+1 [icon:YIELD_CULTURE] Culture on river tiles.</Text>
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
     </Row>
     <Row Tag="LOC_IMPROVEMENT_ANTHRO_TAINO_NAME">
-      <Text>Flood-Recession Plot</Text>
+      <Text>Conuco</Text>
     </Row>
     <Row Tag="LOC_IMPROVEMENT_ANTHRO_THRACE_DESCRIPTION">
       <Text>Ageless unique rural improvement. One per settlement. +3 [icon:YIELD_CULTURE] Culture. +2 [icon:YIELD_HAPPINESS] Happiness per settlement. Applies in this settlement.</Text>
@@ -11995,6 +11995,72 @@
     <Row Tag="LOC_MOD_NODE_ANTHRO_NORDIC_6_2_1_PREVIEW">
       <Text>+1 [icon:TRADE_ROUTE] Trade Route capacity with each major civilization.</Text>
     </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_1_1_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on river tiles.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_1_1_1_PREVIEW">
+      <Text>+1 [icon:YIELD_FOOD] Food on river tiles.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_2_1_1_DESCRIPTION">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_2_1_1_PREVIEW">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_2_2_1_DESCRIPTION">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_2_2_1_PREVIEW">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_3_1_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_3_1_1_PREVIEW">
+      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_3_2_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_3_2_1_PREVIEW">
+      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_4_1_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_4_1_1_PREVIEW">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_5_1_1_DESCRIPTION">
+      <Text>+1 [icon:TRADE_ROUTE] Trade Route capacity with each major civilization.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_5_1_1_PREVIEW">
+      <Text>+1 [icon:TRADE_ROUTE] Trade Route capacity with each major civilization.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_5_1_2_DESCRIPTION">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_5_1_2_PREVIEW">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_6_1_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_6_1_1_PREVIEW">
+      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_6_1_2_DESCRIPTION">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_6_1_2_PREVIEW">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_6_2_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_6_2_1_PREVIEW">
+      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
+    </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_PAPAL_STATES_1_1_1_DESCRIPTION">
       <Text>+3 [icon:YIELD_HAPPINESS] Happiness per settlement.</Text>
     </Row>
@@ -12914,22 +12980,22 @@
       <Text>+2 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_1_1_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food on river tiles.</Text>
+      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_1_1_1_PREVIEW">
-      <Text>+1 [icon:YIELD_FOOD] Food on river tiles.</Text>
+      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_2_1_1_DESCRIPTION">
-      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_2_1_1_PREVIEW">
-      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_2_2_1_DESCRIPTION">
-      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_2_2_1_PREVIEW">
-      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_3_1_1_DESCRIPTION">
       <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
@@ -12944,111 +13010,45 @@
       <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_4_1_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
+      <Text>+1 [icon:TRADE_ROUTE] Trade Route capacity with each major civilization.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_4_1_1_PREVIEW">
-      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
+      <Text>+1 [icon:TRADE_ROUTE] Trade Route capacity with each major civilization.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_4_1_2_DESCRIPTION">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_4_1_2_PREVIEW">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_5_1_1_DESCRIPTION">
-      <Text>+1 [icon:TRADE_ROUTE] Trade Route capacity with each major civilization.</Text>
+      <Text>+1 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_5_1_1_PREVIEW">
-      <Text>+1 [icon:TRADE_ROUTE] Trade Route capacity with each major civilization.</Text>
+      <Text>+1 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_5_1_2_DESCRIPTION">
-      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_5_1_2_PREVIEW">
-      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_6_1_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
+      <Text>+2 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_6_1_1_PREVIEW">
-      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
+      <Text>+2 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_6_1_2_DESCRIPTION">
-      <Text>+1 [icon:YIELD_PRODUCTION] Production per connected settlement.</Text>
+      <Text>+1 [icon:YIELD_GOLD] Gold on Coast tiles.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_6_1_2_PREVIEW">
-      <Text>+1 [icon:YIELD_PRODUCTION] Production per connected settlement.</Text>
+      <Text>+1 [icon:YIELD_GOLD] Gold on Coast tiles.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_6_2_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
+      <Text>+2 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_6_2_1_PREVIEW">
-      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_1_1_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_1_1_1_PREVIEW">
-      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_2_1_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_2_1_1_PREVIEW">
-      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_2_2_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_2_2_1_PREVIEW">
-      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_3_1_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_3_1_1_PREVIEW">
-      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_3_2_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_3_2_1_PREVIEW">
-      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_4_1_1_DESCRIPTION">
-      <Text>+1 [icon:TRADE_ROUTE] Trade Route capacity with each major civilization.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_4_1_1_PREVIEW">
-      <Text>+1 [icon:TRADE_ROUTE] Trade Route capacity with each major civilization.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_4_1_2_DESCRIPTION">
-      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_4_1_2_PREVIEW">
-      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_5_1_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_5_1_1_PREVIEW">
-      <Text>+1 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_5_1_2_DESCRIPTION">
-      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_5_1_2_PREVIEW">
-      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_6_1_1_DESCRIPTION">
-      <Text>+2 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_6_1_1_PREVIEW">
-      <Text>+2 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_6_1_2_DESCRIPTION">
-      <Text>+1 [icon:YIELD_GOLD] Gold on Coast tiles.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_6_1_2_PREVIEW">
-      <Text>+1 [icon:YIELD_GOLD] Gold on Coast tiles.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_6_2_1_DESCRIPTION">
-      <Text>+2 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_MOD_NODE_ANTHRO_TAINO_EXPLORATION_6_2_1_PREVIEW">
       <Text>+2 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_THRACE_1_1_1_DESCRIPTION">
@@ -15121,6 +15121,42 @@
     <Row Tag="LOC_NODE_ANTHRO_NORDIC_6_NAME">
       <Text>Coastal Chiefdoms</Text>
     </Row>
+    <Row Tag="LOC_NODE_ANTHRO_ORINOCO_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on river tiles.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_ORINOCO_1_NAME">
+      <Text>Floodplain Foodways</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_ORINOCO_2_DESCRIPTION">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_ORINOCO_2_NAME">
+      <Text>Maize and Manioc</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_ORINOCO_3_DESCRIPTION">
+      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_ORINOCO_3_NAME">
+      <Text>Ceramic Sequences</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_ORINOCO_4_DESCRIPTION">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_ORINOCO_4_NAME">
+      <Text>Seasonal Knowledge</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_ORINOCO_5_DESCRIPTION">
+      <Text>+1 [icon:TRADE_ROUTE] Trade Route capacity with each major civilization; +1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_ORINOCO_5_NAME">
+      <Text>Riverine Exchange</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_ORINOCO_6_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement; +1 [icon:YIELD_PRODUCTION] Production per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_ORINOCO_6_NAME">
+      <Text>Connected Riverbanks</Text>
+    </Row>
     <Row Tag="LOC_NODE_ANTHRO_PAPAL_STATES_1_DESCRIPTION">
       <Text>+3 [icon:YIELD_HAPPINESS] Happiness per settlement.</Text>
     </Row>
@@ -15626,75 +15662,39 @@
       <Text>Island Negotiations</Text>
     </Row>
     <Row Tag="LOC_NODE_ANTHRO_TAINO_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food on river tiles.</Text>
+      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
     </Row>
     <Row Tag="LOC_NODE_ANTHRO_TAINO_1_NAME">
-      <Text>Floodplain Foodways</Text>
+      <Text>Conuco Husbandry</Text>
     </Row>
     <Row Tag="LOC_NODE_ANTHRO_TAINO_2_DESCRIPTION">
-      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_NODE_ANTHRO_TAINO_2_NAME">
-      <Text>Maize and Manioc</Text>
+      <Text>Household Reciprocity</Text>
     </Row>
     <Row Tag="LOC_NODE_ANTHRO_TAINO_3_DESCRIPTION">
       <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
     </Row>
     <Row Tag="LOC_NODE_ANTHRO_TAINO_3_NAME">
-      <Text>Ceramic Sequences</Text>
-    </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_4_DESCRIPTION">
-      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
-    </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_4_NAME">
-      <Text>Seasonal Knowledge</Text>
-    </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_5_DESCRIPTION">
-      <Text>+1 [icon:TRADE_ROUTE] Trade Route capacity with each major civilization; +1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
-    </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_5_NAME">
-      <Text>Riverine Exchange</Text>
-    </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_6_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement; +1 [icon:YIELD_PRODUCTION] Production per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_6_NAME">
-      <Text>Connected Riverbanks</Text>
-    </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_EXPLORATION_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
-    </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_EXPLORATION_1_NAME">
-      <Text>Conuco Husbandry</Text>
-    </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_EXPLORATION_2_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_EXPLORATION_2_NAME">
-      <Text>Household Reciprocity</Text>
-    </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_EXPLORATION_3_DESCRIPTION">
-      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
-    </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_EXPLORATION_3_NAME">
       <Text>Areito Gatherings</Text>
     </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_EXPLORATION_4_DESCRIPTION">
+    <Row Tag="LOC_NODE_ANTHRO_TAINO_4_DESCRIPTION">
       <Text>+1 [icon:TRADE_ROUTE] Trade Route capacity with each major civilization; +1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
     </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_EXPLORATION_4_NAME">
+    <Row Tag="LOC_NODE_ANTHRO_TAINO_4_NAME">
       <Text>Canoe Relationships</Text>
     </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_EXPLORATION_5_DESCRIPTION">
+    <Row Tag="LOC_NODE_ANTHRO_TAINO_5_DESCRIPTION">
       <Text>+1 [icon:YIELD_HAPPINESS] Happiness per connected settlement; +1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
     </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_EXPLORATION_5_NAME">
+    <Row Tag="LOC_NODE_ANTHRO_TAINO_5_NAME">
       <Text>Ceremonial Authority</Text>
     </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_EXPLORATION_6_DESCRIPTION">
+    <Row Tag="LOC_NODE_ANTHRO_TAINO_6_DESCRIPTION">
       <Text>+2 [icon:YIELD_CULTURE] Culture per connected settlement; +1 [icon:YIELD_GOLD] Gold on Coast tiles.</Text>
     </Row>
-    <Row Tag="LOC_NODE_ANTHRO_TAINO_EXPLORATION_6_NAME">
+    <Row Tag="LOC_NODE_ANTHRO_TAINO_6_NAME">
       <Text>Cacicazgo Relationships</Text>
     </Row>
     <Row Tag="LOC_NODE_ANTHRO_THRACE_1_DESCRIPTION">
@@ -16249,6 +16249,12 @@
     <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_NORDIC_2_HISTORY">
       <Text>Bronze casting required imported metals, technical knowledge, molds, and controlled heating. Finished objects and production debris document local skill within international supply networks. Bronze Casting Workshop highlights this combination without suggesting that Scandinavian communities possessed abundant local sources of every ingredient used in bronze.</Text>
     </Row>
+    <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_ORINOCO_1_HISTORY">
+      <Text>Between harvests, stored crops sustained households alongside fish and other foods. Processing and preserving provisions helped communities weather seasonal changes along the floodplain.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_ORINOCO_2_HISTORY">
+      <Text>Modeled and incised ceramics preserve changing lower Orinoco traditions. Vessel shapes and residues illuminate skilled making and daily use, while their similarities point to contacts between communities.</Text>
+    </Row>
     <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_PAPAL_STATES_1_HISTORY">
       <Text>Cancelleria Apostolica is the Italian name of the apostolic chancery, which produced and authenticated papal documents. Its functions served wider ecclesiastical responsibilities as well as territorial affairs. The name does not imply that every document concerned the Papal States or that its Renaissance palace housed the institution throughout the Middle Ages.</Text>
     </Row>
@@ -16322,15 +16328,9 @@
       <Text>Marae were ceremonial and political places within Mā'ohi societies, connecting chiefly authority with ancestors and deities. Their functions and forms varied across islands. This building represents late precolonial foundations and inherited cultural significance, not unchanged royal institutions after Christian conversion or a claim that Raiatea's Taputapuātea stands on Tahiti.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_TAINO_1_HISTORY">
-      <Text>Between harvests, stored crops sustained households alongside fish and other foods. Processing and preserving provisions helped communities weather seasonal changes along the floodplain.</Text>
-    </Row>
-    <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_TAINO_2_HISTORY">
-      <Text>Modeled and incised ceramics preserve changing lower Orinoco traditions. Vessel shapes and residues illuminate skilled making and daily use, while their similarities point to contacts between communities.</Text>
-    </Row>
-    <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_TAINO_EXPLORATION_1_HISTORY">
       <Text>Bohio is an established Caribbean term for a thatched dwelling built from local materials, with forms varying across communities and accounts. It represents household life and stored possessions rather than a purpose-built public granary. The unaccented spelling retains a familiar documented term without inventing extinct-language vocabulary.</Text>
     </Row>
-    <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_TAINO_EXPLORATION_2_HISTORY">
+    <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_TAINO_2_HISTORY">
       <Text>Caney is used in descriptions of a larger chiefly house, associated with leadership and ceremonial activity. Historical accounts differ in their treatment of house shapes and functions. The name is retained as an attested term, not proof of one standardized royal architectural plan across the Caribbean.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_THRACE_1_HISTORY">
@@ -16498,6 +16498,9 @@
     <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_NORDIC_HISTORY">
       <Text>Scandinavian Bronze and Iron Age communities supported farming households while participating in exchanges far beyond the north. In Denmark the Bronze Age conventionally runs from about 1700 to 500 BCE. Copper and tin had to arrive through wider European networks, making bronze objects evidence of both craftsmanship and sustained connections. Burial mounds, preserved woolen clothing, metal offerings, and rock carvings reveal varied forms of wealth and ritual. Ships, horses, and solar imagery recur, although their exact narratives cannot be recovered with certainty. Later Iron Age settlements show changing household arrangements, larger farms, and increasingly prominent centers such as Gudme and Uppakra. This long span is a deliberate archaeological composite, not a continuous Nordic kingdom. Site labels use modern names, and proposed religious interpretations remain reconstructed. Viking raiding, medieval Norse literary mythology, and later royal titles are not projected backward as established Bronze Age institutions.</Text>
     </Row>
+    <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_ORINOCO_HISTORY">
+      <Text>Orinoco-basin archaeology documents changing communities, ceramic traditions, and foodways rather than one ancient state. Excavations around Parmana informed influential arguments about the relative importance of maize and manioc, population growth, and river floodplains. Lower Orinoco sites such as Saladero and Barrancas preserve ceramic sequences whose chronology and interpretation continue to be reassessed. Fishing, cultivated foods, and regional exchange supported settlements with different relationships to seasonal water and surrounding landscapes. Ceramic similarities illuminate contacts without establishing a uniform language or political federation. Mainland communities had their own histories, distinct from Caribbean Taíno societies.</Text>
+    </Row>
     <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_PAPAL_STATES_HISTORY">
       <Text>The Papal States were territories under papal sovereignty, principally in central Italy, conventionally dated from the eighth century to 1870. Their origins involved church patrimonies, weakening Byzantine power, and Frankish intervention associated with the Donation of Pepin. Control varied as communes, noble families, imperial claimants, and neighboring rulers contested authority. Government required finance, law, officials, diplomacy, and armed force as well as religious legitimacy. Rome and other centers received major artistic commissions, while pilgrimage supported hospitality and exchange. Avignon held a changing place as a non-Italian possession and court setting. This territorial polity was distinct from both the worldwide Catholic Church and modern Vatican City.</Text>
     </Row>
@@ -16540,11 +16543,8 @@
     <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_TAHITI_HISTORY">
       <Text>Tahiti's late precolonial society combined chiefly authority, genealogical claims, religious institutions, cultivated valleys, and knowledge of lagoons and ocean routes. The Pōmare dynasty consolidated royal power amid changing alliances and foreign contact. Protestant missionaries became influential during the early nineteenth century, transforming religion, literacy, and government without replacing all Mā'ohi practices. Queen Pōmare IV confronted French demands and the protectorate imposed in 1842, followed by armed conflict and restrictions on sovereignty. Pōmare V's abdication preceded annexation in 1880. These histories belong to Tahiti and its Society Island connections, distinct from Hawaiʻi. Taputapuātea, on neighboring Raiatea, belonged to wider Mā'ohi ceremonial networks.</Text>
     </Row>
-    <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_HISTORY">
-      <Text>Taíno is a broad designation for related Indigenous Caribbean communities whose languages, institutions, and regional identities were diverse. During the centuries before European invasion, villages and chiefly polities linked cultivation, fishing, craft production, and travel by canoe. Cassava gardens, palm-thatched houses, ceremonial plazas, carved objects, and traditions of performance reveal a rich social world rather than an empty prelude to colonization. Archaeological sites such as Caguana illuminate ceremonial landscapes, while early colonial accounts preserve useful but partial descriptions shaped by conquest and missionary expectations. The meanings of particular objects and the boundaries of named cacicazgos remain subjects of research. The settlement list therefore combines regional and archaeological labels without inventing a unified island empire. Spanish invasion brought catastrophic violence, enslavement, disease, and displacement, but did not make Indigenous ancestry and cultural life disappear. Contemporary Taíno communities and movements challenge the misleading historical narrative of complete extinction.</Text>
-    </Row>
     <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_TAINO_HISTORY">
-      <Text>Orinoco-basin archaeology documents changing communities, ceramic traditions, and foodways rather than one ancient state. Excavations around Parmana informed influential arguments about the relative importance of maize and manioc, population growth, and river floodplains. Lower Orinoco sites such as Saladero and Barrancas preserve ceramic sequences whose chronology and interpretation continue to be reassessed. Fishing, cultivated foods, and regional exchange supported settlements with different relationships to seasonal water and surrounding landscapes. Ceramic similarities illuminate contacts without establishing a uniform language or political federation. Mainland communities had their own histories, distinct from Caribbean Taíno societies.</Text>
+      <Text>Taíno is a broad designation for related Indigenous Caribbean communities whose languages, institutions, and regional identities were diverse. During the centuries before European invasion, villages and chiefly polities linked cultivation, fishing, craft production, and travel by canoe. Cassava gardens, palm-thatched houses, ceremonial plazas, carved objects, and traditions of performance reveal a rich social world rather than an empty prelude to colonization. Archaeological sites such as Caguana illuminate ceremonial landscapes, while early colonial accounts preserve useful but partial descriptions shaped by conquest and missionary expectations. The meanings of particular objects and the boundaries of named cacicazgos remain subjects of research. The settlement list therefore combines regional and archaeological labels without inventing a unified island empire. Spanish invasion brought catastrophic violence, enslavement, disease, and displacement, but did not make Indigenous ancestry and cultural life disappear. Contemporary Taíno communities and movements challenge the misleading historical narrative of complete extinction.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_THRACE_HISTORY">
       <Text>Thrace encompassed many communities between the northern Aegean and the lower Danube, not a single enduring kingdom. Odrysian rulers assembled influential coalitions from the fifth century BCE onward, negotiating with Greek cities, Macedonian kings, and neighboring dynasts. Seuthes III established Seuthopolis in the late fourth century BCE, providing a rare excavated view of a Thracian royal city. Nearby tombs, including Kazanlak, reveal architectural sophistication, painted ceremonial scenes, and aristocratic commemoration. Metal vessels and ornaments suggest the importance of feasting, gift exchange, and skilled production. Greek literary testimony offers useful but external accounts of tribute and royal conduct. Courts, crafts, and alliances connected a region whose communities retained varied relationships with local kings and coastal Greek settlements.</Text>
@@ -16687,6 +16687,9 @@
     <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_NORDIC_HISTORY">
       <Text>Bronze Age barrows could contain oak-coffin burials with clothing, weapons, and ornaments, as remarkable Danish finds demonstrate. Their construction altered cultivated landscapes and preserved elite memory. Burial Barrow represents this material tradition without assuming that all inhabitants received comparable treatment or held identical beliefs.</Text>
     </Row>
+    <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_ORINOCO_HISTORY">
+      <Text>Seasonally exposed ground offered opportunities for cultivation, though techniques varied across the basin. Flood-Recession Plot represents practical adaptation, not proof that every site used identical fields. No contemporary local term is securely documented, and this label does not equate floodplain farming with Caribbean conucos.</Text>
+    </Row>
     <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_PAPAL_STATES_HISTORY">
       <Text>Ospizio is an attested Italian term for an institution offering hospitality or assistance, including medieval foundations serving pilgrims. Patrons and arrangements varied considerably. This use emphasizes shelter along routes to Rome without claiming direct papal ownership of every hospice or equating medieval hospitality with a modern specialized hospital.</Text>
     </Row>
@@ -16723,11 +16726,8 @@
     <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_TAHITI_HISTORY">
       <Text>Faʻaʻapu is the Tahitian term for a garden. Breadfruit, taro, and other crops depended on household labor and access to land, sustaining an inhabited and carefully worked landscape.</Text>
     </Row>
-    <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_TAINO_EXPLORATION_HISTORY">
-      <Text>Conuco denotes a cultivated garden or field in Caribbean usage. Mounded cultivation could support cassava and other crops through skilled soil management. The term has a longer and changing history beyond one polity, so the improvement does not claim that every conuco used an identical agricultural layout.</Text>
-    </Row>
     <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_TAINO_HISTORY">
-      <Text>Seasonally exposed ground offered opportunities for cultivation, though techniques varied across the basin. Flood-Recession Plot represents practical adaptation, not proof that every site used identical fields. No contemporary local term is securely documented, and this label does not equate floodplain farming with Caribbean conucos.</Text>
+      <Text>Conuco denotes a cultivated garden or field in Caribbean usage. Mounded cultivation could support cassava and other crops through skilled soil management. The term has a longer and changing history beyond one polity, so the improvement does not claim that every conuco used an identical agricultural layout.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_THRACE_HISTORY">
       <Text>Mounded tombs around Seuthopolis memorialized elite individuals through stone chambers, painted interiors, and costly offerings. Construction and reuse varied over time. Aristocratic Burial Mound represents this mortuary landscape, not a generic pyramid or a certainty about the precise rites conducted in every chamber.</Text>
@@ -17434,6 +17434,24 @@
     <Row Tag="LOC_PEDIA_NODE_ANTHRO_NORDIC_6_HISTORY">
       <Text>Some later centers accumulated craft activity and imported wealth. Their emergence does not establish a single Scandinavian state before the Viking Age.</Text>
     </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_ORINOCO_1_HISTORY">
+      <Text>Floodplain environments offered changing combinations of cultivated and wild resources. Their use depended on local conditions rather than one universal tropical subsistence system.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_ORINOCO_2_HISTORY">
+      <Text>Research at Parmana made maize and manioc central to debates about population and food production. Those models are historical interpretations, not a final account of every basin community.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_ORINOCO_3_HISTORY">
+      <Text>Saladero and Barrancas give names to important ceramic sequences. Pottery styles are analytical categories and cannot automatically be translated into languages or ethnic identities.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_ORINOCO_4_HISTORY">
+      <Text>Seasonal knowledge shaped access to water, fish, and cultivation opportunities. Archaeological preservation makes some parts of these practical traditions more visible than others.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_ORINOCO_5_HISTORY">
+      <Text>River routes linked communities and circulated objects and ideas. Shared ceramic features do not prove a single political federation or a simple migration story.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_ORINOCO_6_HISTORY">
+      <Text>Settlement and subsistence changed across the basin over long periods. Modern site labels are retained where original names and political affiliations cannot be recovered.</Text>
+    </Row>
     <Row Tag="LOC_PEDIA_NODE_ANTHRO_PAPAL_STATES_1_HISTORY">
       <Text>Church property and Frankish intervention contributed to territorial sovereignty. Later papal claims did not translate into equally effective government everywhere.</Text>
     </Row>
@@ -17651,39 +17669,21 @@
       <Text>Protectorate arrangements and annexation followed coercive French pressure. Negotiation here represents constrained political agency, not voluntary and universally welcomed incorporation into colonial rule.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_1_HISTORY">
-      <Text>Floodplain environments offered changing combinations of cultivated and wild resources. Their use depended on local conditions rather than one universal tropical subsistence system.</Text>
-    </Row>
-    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_2_HISTORY">
-      <Text>Research at Parmana made maize and manioc central to debates about population and food production. Those models are historical interpretations, not a final account of every basin community.</Text>
-    </Row>
-    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_3_HISTORY">
-      <Text>Saladero and Barrancas give names to important ceramic sequences. Pottery styles are analytical categories and cannot automatically be translated into languages or ethnic identities.</Text>
-    </Row>
-    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_4_HISTORY">
-      <Text>Seasonal knowledge shaped access to water, fish, and cultivation opportunities. Archaeological preservation makes some parts of these practical traditions more visible than others.</Text>
-    </Row>
-    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_5_HISTORY">
-      <Text>River routes linked communities and circulated objects and ideas. Shared ceramic features do not prove a single political federation or a simple migration story.</Text>
-    </Row>
-    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_6_HISTORY">
-      <Text>Settlement and subsistence changed across the basin over long periods. Modern site labels are retained where original names and political affiliations cannot be recovered.</Text>
-    </Row>
-    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_EXPLORATION_1_HISTORY">
       <Text>Cassava cultivation depended on planting knowledge and careful processing. Gardens worked alongside fishing and other food sources rather than forming an isolated subsistence monoculture.</Text>
     </Row>
-    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_EXPLORATION_2_HISTORY">
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_2_HISTORY">
       <Text>Households sustained reciprocal obligations through labor, visiting, and exchange. Those relationships differed across islands and social ranks.</Text>
     </Row>
-    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_EXPLORATION_3_HISTORY">
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_3_HISTORY">
       <Text>Areito performances joined movement, music, and remembered narratives. Colonial descriptions are valuable but do not preserve a complete indigenous account of their meanings.</Text>
     </Row>
-    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_EXPLORATION_4_HISTORY">
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_4_HISTORY">
       <Text>Canoe travel connected communities across channels. Interisland links involved changing local relationships rather than one Caribbean state controlling every route.</Text>
     </Row>
-    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_EXPLORATION_5_HISTORY">
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_5_HISTORY">
       <Text>Chiefly authority was expressed through gathering places, objects, and ceremony. Archaeology and colonial accounts leave important uncertainties about the organization of particular polities.</Text>
     </Row>
-    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_EXPLORATION_6_HISTORY">
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_TAINO_6_HISTORY">
       <Text>Distinct cacicazgos negotiated, cooperated, and fought. Their descendants and cultural legacies survived colonial catastrophe, contradicting narratives of total Indigenous disappearance.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_NODE_ANTHRO_THRACE_1_HISTORY">
@@ -17926,6 +17926,9 @@
     <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_NORDIC_HISTORY">
       <Text>Differences in house size, grave wealth, and access to imported goods indicate social hierarchies at many northern sites. Chieftain Farmstead is a cautious interpretation of elite households. The label does not recover an attested title or establish that every prominent farm exercised territorial government.</Text>
     </Row>
+    <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_ORINOCO_HISTORY">
+      <Text>Settlement traces along the river reveal food preparation, pottery, and changing patterns of occupation. Households draw on the waters and surrounding land while maintaining varied local relationships.</Text>
+    </Row>
     <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_PAPAL_STATES_HISTORY">
       <Text>Curia Romana is the Latin name for the institutions assisting papal government. Their organization developed over time, carrying responsibilities beyond territorial rule amid contested authority over provincial communes.</Text>
     </Row>
@@ -17962,11 +17965,8 @@
     <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_TAHITI_HISTORY">
       <Text>ʻĀpoʻoraʻa is a Tahitian term for an assembly. Chiefly households and political audiences shaped changing royal centers, bringing people together around obligations and authority.</Text>
     </Row>
-    <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_TAINO_EXPLORATION_HISTORY">
-      <Text>Yucayeque is a conventional rendering for a Taíno village or settlement. Houses and open gathering spaces formed a lived community rather than a purely ceremonial monument. The quarter uses the documented term cautiously, since spellings and the scale of settlements described in colonial sources vary.</Text>
-    </Row>
     <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_TAINO_HISTORY">
-      <Text>Settlement traces along the river reveal food preparation, pottery, and changing patterns of occupation. Households draw on the waters and surrounding land while maintaining varied local relationships.</Text>
+      <Text>Yucayeque is a conventional rendering for a Taíno village or settlement. Houses and open gathering spaces formed a lived community rather than a purely ceremonial monument. The quarter uses the documented term cautiously, since spellings and the scale of settlements described in colonial sources vary.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_THRACE_HISTORY">
       <Text>Seuthopolis combined a planned urban setting with a royal residence and religious space. Its archaeology offers unusually concrete evidence for Hellenistic Thracian kingship. Odrysian Residence draws on this conjunction while avoiding the claim that earlier dispersed royal courts had identical monumental layouts.</Text>
@@ -18433,6 +18433,18 @@
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_NORDIC_4_HISTORY">
       <Text>Coastal travel linked islands, sounds, and river mouths long before the Viking Age. Carved ships and surviving prehistoric boats testify to maritime importance while leaving many practical details uncertain. Coastal Pilot names the local navigational knowledge required, not a documented professional office shared throughout Scandinavia.</Text>
     </Row>
+    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_ORINOCO_1_HISTORY">
+      <Text>Guard the riverbanks and the households that depend on them. Archaeology does not establish a uniform military organization across the diverse communities of the Orinoco basin.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_ORINOCO_2_HISTORY">
+      <Text>Guard the riverbanks and the households that depend on them. Archaeology does not establish a uniform military organization across the diverse communities of the Orinoco basin.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_ORINOCO_3_HISTORY">
+      <Text>Guard the riverbanks and the households that depend on them. Archaeology does not establish a uniform military organization across the diverse communities of the Orinoco basin.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_ORINOCO_4_HISTORY">
+      <Text>Travel along riverbanks and through adjoining vegetation required knowledge of seasonal conditions and access to neighboring settlements. Local expertise guides the way between communities.</Text>
+    </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_PAPAL_STATES_1_HISTORY">
       <Text>Condottiere is the attested Italian term for a military contractor or captain, associated with negotiated service in medieval and Renaissance warfare. Papal rulers employed such commanders. The mounted unit is not the Swiss Guard and does not imply that every papal soldier served under the same contractual arrangement.</Text>
     </Row>
@@ -18575,27 +18587,15 @@
       <Text>Knowledge of reef passages, winds, landmarks, and interisland relationships underpinned Tahitian mobility. Navigation connected fishing and visiting with wider voyaging traditions.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_TAINO_1_HISTORY">
-      <Text>Guard the riverbanks and the households that depend on them. Archaeology does not establish a uniform military organization across the diverse communities of the Orinoco basin.</Text>
+      <Text>Macana names a wooden club associated with Indigenous Caribbean and mainland fighting equipment. Gather defenders to protect island households and the routes between them.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_TAINO_2_HISTORY">
-      <Text>Guard the riverbanks and the households that depend on them. Archaeology does not establish a uniform military organization across the diverse communities of the Orinoco basin.</Text>
+      <Text>Macana names a wooden club associated with Indigenous Caribbean and mainland fighting equipment. Gather defenders to protect island households and the routes between them.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_TAINO_3_HISTORY">
-      <Text>Guard the riverbanks and the households that depend on them. Archaeology does not establish a uniform military organization across the diverse communities of the Orinoco basin.</Text>
+      <Text>Macana names a wooden club associated with Indigenous Caribbean and mainland fighting equipment. Gather defenders to protect island households and the routes between them.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_TAINO_4_HISTORY">
-      <Text>Travel along riverbanks and through adjoining vegetation required knowledge of seasonal conditions and access to neighboring settlements. Local expertise guides the way between communities.</Text>
-    </Row>
-    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_TAINO_EXPLORATION_1_HISTORY">
-      <Text>Macana names a wooden club associated with Indigenous Caribbean and mainland fighting equipment. Gather defenders to protect island households and the routes between them.</Text>
-    </Row>
-    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_TAINO_EXPLORATION_2_HISTORY">
-      <Text>Macana names a wooden club associated with Indigenous Caribbean and mainland fighting equipment. Gather defenders to protect island households and the routes between them.</Text>
-    </Row>
-    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_TAINO_EXPLORATION_3_HISTORY">
-      <Text>Macana names a wooden club associated with Indigenous Caribbean and mainland fighting equipment. Gather defenders to protect island households and the routes between them.</Text>
-    </Row>
-    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_TAINO_EXPLORATION_4_HISTORY">
       <Text>Canoes enabled travel, visiting, exchange, and communication between Caribbean communities. Experienced travelers read local waters and maintained relationships along island routes.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_THRACE_1_HISTORY">
@@ -19417,6 +19417,24 @@
     <Row Tag="LOC_QUARTER_ANTHRO_NORDIC_NAME">
       <Text>Chieftain Farmstead</Text>
     </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_ORINOCO_DESCRIPTION">
+      <Text>Place both unique buildings in one district. +1 [icon:YIELD_PRODUCTION] Production per connected settlement; +1 [icon:YIELD_GOLD] Gold on river tiles. Applies only in settlements containing your quarter.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_ORINOCO_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_ORINOCO_MOD_1_PREVIEW">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_ORINOCO_MOD_2_DESCRIPTION">
+      <Text>+1 [icon:YIELD_GOLD] Gold on river tiles.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_ORINOCO_MOD_2_PREVIEW">
+      <Text>+1 [icon:YIELD_GOLD] Gold on river tiles.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_ORINOCO_NAME">
+      <Text>Riverbank Settlement</Text>
+    </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_PAPAL_STATES_DESCRIPTION">
       <Text>Place both unique buildings in one district. +2 [icon:YIELD_CULTURE] Culture per connected settlement; +2 [icon:RADIAL_RESOURCES] Resource slots. Applies only in settlements containing your quarter.</Text>
     </Row>
@@ -19670,40 +19688,22 @@
       <Text>ʻĀpoʻoraʻa</Text>
     </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_TAINO_DESCRIPTION">
-      <Text>Place both unique buildings in one district. +1 [icon:YIELD_PRODUCTION] Production per connected settlement; +1 [icon:YIELD_GOLD] Gold on river tiles. Applies only in settlements containing your quarter.</Text>
-    </Row>
-    <Row Tag="LOC_QUARTER_ANTHRO_TAINO_EXPLORATION_DESCRIPTION">
       <Text>Place both unique buildings in one district. +2 [icon:YIELD_GOLD] Gold per connected settlement; +1 [icon:YIELD_HAPPINESS] Happiness per [icon:SPECIALIST] Specialist. Applies only in settlements containing your quarter.</Text>
     </Row>
-    <Row Tag="LOC_QUARTER_ANTHRO_TAINO_EXPLORATION_MOD_1_DESCRIPTION">
-      <Text>+2 [icon:YIELD_GOLD] Gold per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_QUARTER_ANTHRO_TAINO_EXPLORATION_MOD_1_PREVIEW">
-      <Text>+2 [icon:YIELD_GOLD] Gold per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_QUARTER_ANTHRO_TAINO_EXPLORATION_MOD_2_DESCRIPTION">
-      <Text>+1 [icon:YIELD_HAPPINESS] Happiness per [icon:SPECIALIST] Specialist.</Text>
-    </Row>
-    <Row Tag="LOC_QUARTER_ANTHRO_TAINO_EXPLORATION_MOD_2_PREVIEW">
-      <Text>+1 [icon:YIELD_HAPPINESS] Happiness per [icon:SPECIALIST] Specialist.</Text>
-    </Row>
-    <Row Tag="LOC_QUARTER_ANTHRO_TAINO_EXPLORATION_NAME">
-      <Text>Yucayeque</Text>
-    </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_TAINO_MOD_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_PRODUCTION] Production per connected settlement.</Text>
+      <Text>+2 [icon:YIELD_GOLD] Gold per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_TAINO_MOD_1_PREVIEW">
-      <Text>+1 [icon:YIELD_PRODUCTION] Production per connected settlement.</Text>
+      <Text>+2 [icon:YIELD_GOLD] Gold per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_TAINO_MOD_2_DESCRIPTION">
-      <Text>+1 [icon:YIELD_GOLD] Gold on river tiles.</Text>
+      <Text>+1 [icon:YIELD_HAPPINESS] Happiness per [icon:SPECIALIST] Specialist.</Text>
     </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_TAINO_MOD_2_PREVIEW">
-      <Text>+1 [icon:YIELD_GOLD] Gold on river tiles.</Text>
+      <Text>+1 [icon:YIELD_HAPPINESS] Happiness per [icon:SPECIALIST] Specialist.</Text>
     </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_TAINO_NAME">
-      <Text>Riverbank Settlement</Text>
+      <Text>Yucayeque</Text>
     </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_THRACE_DESCRIPTION">
       <Text>Place both unique buildings in one district. +2 [icon:YIELD_CULTURE] Culture per connected settlement; +20% land unit [icon:YIELD_PRODUCTION] Production. Applies only in settlements containing your quarter.</Text>
@@ -22093,6 +22093,72 @@
     <Row Tag="LOC_TRADITION_ANTHRO_NORDIC_4_NAME">
       <Text>Casting Knowledge</Text>
     </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on river tiles; +10% [icon:GROWTH_RATE] growth. While this Tradition is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_1_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on river tiles.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_1_MOD_1_PREVIEW">
+      <Text>+1 [icon:YIELD_FOOD] Food on river tiles.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_1_MOD_2_DESCRIPTION">
+      <Text>+10% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_1_MOD_2_PREVIEW">
+      <Text>+10% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_1_NAME">
+      <Text>Seasonal Knowledge</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_2_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist. While this Tradition is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_2_MOD_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_2_MOD_1_PREVIEW">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_2_NAME">
+      <Text>Potters Knowledge</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_3_DESCRIPTION">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots; +1 [icon:YIELD_GOLD] Gold per connected settlement. While this Tradition is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_3_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_3_MOD_1_PREVIEW">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_3_MOD_2_DESCRIPTION">
+      <Text>+1 [icon:YIELD_GOLD] Gold per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_3_MOD_2_PREVIEW">
+      <Text>+1 [icon:YIELD_GOLD] Gold per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_3_NAME">
+      <Text>Riverine Reciprocity</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_4_DESCRIPTION">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms; +2 [icon:YIELD_FOOD] Food per settlement. While this Tradition is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_4_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_4_MOD_1_PREVIEW">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_4_MOD_2_DESCRIPTION">
+      <Text>+2 [icon:YIELD_FOOD] Food per settlement.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_4_MOD_2_PREVIEW">
+      <Text>+2 [icon:YIELD_FOOD] Food per settlement.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_4_NAME">
+      <Text>Diverse Harvests</Text>
+    </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_PAPAL_STATES_1_DESCRIPTION">
       <Text>+1 [icon:YIELD_SCIENCE] Science per [icon:SPECIALIST] Specialist; +1 [icon:YIELD_GOLD] Gold per [icon:SPECIALIST] Specialist. While this Tradition is slotted.</Text>
     </Row>
@@ -22844,13 +22910,13 @@
       <Text>Breadfruit and Gardens</Text>
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_TAINO_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food on river tiles; +10% [icon:GROWTH_RATE] growth. While this Tradition is slotted.</Text>
+      <Text>+1 [icon:YIELD_FOOD] Food on Farms; +10% [icon:GROWTH_RATE] growth. While this Tradition is slotted.</Text>
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_TAINO_1_MOD_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food on river tiles.</Text>
+      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_TAINO_1_MOD_1_PREVIEW">
-      <Text>+1 [icon:YIELD_FOOD] Food on river tiles.</Text>
+      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_TAINO_1_MOD_2_DESCRIPTION">
       <Text>+10% [icon:GROWTH_RATE] growth.</Text>
@@ -22859,7 +22925,7 @@
       <Text>+10% [icon:GROWTH_RATE] growth.</Text>
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_TAINO_1_NAME">
-      <Text>Seasonal Knowledge</Text>
+      <Text>Cassava Knowledge</Text>
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_TAINO_2_DESCRIPTION">
       <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist. While this Tradition is slotted.</Text>
@@ -22871,16 +22937,16 @@
       <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_TAINO_2_NAME">
-      <Text>Potters Knowledge</Text>
+      <Text>Areito Memory</Text>
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_TAINO_3_DESCRIPTION">
-      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots; +1 [icon:YIELD_GOLD] Gold per connected settlement. While this Tradition is slotted.</Text>
+      <Text>+2 [icon:RADIAL_RESOURCES] Resource slots; +1 [icon:YIELD_GOLD] Gold per connected settlement. While this Tradition is slotted.</Text>
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_TAINO_3_MOD_1_DESCRIPTION">
-      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+      <Text>+2 [icon:RADIAL_RESOURCES] Resource slots.</Text>
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_TAINO_3_MOD_1_PREVIEW">
-      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+      <Text>+2 [icon:RADIAL_RESOURCES] Resource slots.</Text>
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_TAINO_3_MOD_2_DESCRIPTION">
       <Text>+1 [icon:YIELD_GOLD] Gold per connected settlement.</Text>
@@ -22889,84 +22955,18 @@
       <Text>+1 [icon:YIELD_GOLD] Gold per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_TAINO_3_NAME">
-      <Text>Riverine Reciprocity</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_4_DESCRIPTION">
-      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms; +2 [icon:YIELD_FOOD] Food per settlement. While this Tradition is slotted.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_4_MOD_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_4_MOD_1_PREVIEW">
-      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_4_MOD_2_DESCRIPTION">
-      <Text>+2 [icon:YIELD_FOOD] Food per settlement.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_4_MOD_2_PREVIEW">
-      <Text>+2 [icon:YIELD_FOOD] Food per settlement.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_4_NAME">
-      <Text>Diverse Harvests</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food on Farms; +10% [icon:GROWTH_RATE] growth. While this Tradition is slotted.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_1_MOD_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_1_MOD_1_PREVIEW">
-      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_1_MOD_2_DESCRIPTION">
-      <Text>+10% [icon:GROWTH_RATE] growth.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_1_MOD_2_PREVIEW">
-      <Text>+10% [icon:GROWTH_RATE] growth.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_1_NAME">
-      <Text>Cassava Knowledge</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_2_DESCRIPTION">
-      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist. While this Tradition is slotted.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_2_MOD_1_DESCRIPTION">
-      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_2_MOD_1_PREVIEW">
-      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_2_NAME">
-      <Text>Areito Memory</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_3_DESCRIPTION">
-      <Text>+2 [icon:RADIAL_RESOURCES] Resource slots; +1 [icon:YIELD_GOLD] Gold per connected settlement. While this Tradition is slotted.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_3_MOD_1_DESCRIPTION">
-      <Text>+2 [icon:RADIAL_RESOURCES] Resource slots.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_3_MOD_1_PREVIEW">
-      <Text>+2 [icon:RADIAL_RESOURCES] Resource slots.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_3_MOD_2_DESCRIPTION">
-      <Text>+1 [icon:YIELD_GOLD] Gold per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_3_MOD_2_PREVIEW">
-      <Text>+1 [icon:YIELD_GOLD] Gold per connected settlement.</Text>
-    </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_3_NAME">
       <Text>Canoe Reciprocity</Text>
     </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_4_DESCRIPTION">
+    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_4_DESCRIPTION">
       <Text>+2 [icon:YIELD_HAPPINESS] Happiness per connected settlement. While this Tradition is slotted.</Text>
     </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_4_MOD_1_DESCRIPTION">
+    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_4_MOD_1_DESCRIPTION">
       <Text>+2 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
     </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_4_MOD_1_PREVIEW">
+    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_4_MOD_1_PREVIEW">
       <Text>+2 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
     </Row>
-    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_4_NAME">
+    <Row Tag="LOC_TRADITION_ANTHRO_TAINO_4_NAME">
       <Text>Gathering Places</Text>
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_THRACE_1_DESCRIPTION">
@@ -24271,6 +24271,24 @@
     <Row Tag="LOC_TRAIT_ANTHRO_NORDIC_ABILITY_NAME">
       <Text>Bronze Across the Water</Text>
     </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_ORINOCO_ABILITY_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on river tiles; +1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_ORINOCO_ABILITY_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on river tiles.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_ORINOCO_ABILITY_MOD_1_PREVIEW">
+      <Text>+1 [icon:YIELD_FOOD] Food on river tiles.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_ORINOCO_ABILITY_MOD_2_DESCRIPTION">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_ORINOCO_ABILITY_MOD_2_PREVIEW">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_ORINOCO_ABILITY_NAME">
+      <Text>Riverbank Exchanges</Text>
+    </Row>
     <Row Tag="LOC_TRAIT_ANTHRO_PAPAL_STATES_ABILITY_DESCRIPTION">
       <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist; +20% Wonder [icon:YIELD_PRODUCTION] Production; +1 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
     </Row>
@@ -24554,39 +24572,21 @@
       <Text>Lagoon and Valley</Text>
     </Row>
     <Row Tag="LOC_TRAIT_ANTHRO_TAINO_ABILITY_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food on river tiles; +1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
-    </Row>
-    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_ABILITY_MOD_1_DESCRIPTION">
-      <Text>+1 [icon:YIELD_FOOD] Food on river tiles.</Text>
-    </Row>
-    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_ABILITY_MOD_1_PREVIEW">
-      <Text>+1 [icon:YIELD_FOOD] Food on river tiles.</Text>
-    </Row>
-    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_ABILITY_MOD_2_DESCRIPTION">
-      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
-    </Row>
-    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_ABILITY_MOD_2_PREVIEW">
-      <Text>+1 [icon:YIELD_PRODUCTION] Production on Farms.</Text>
-    </Row>
-    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_ABILITY_NAME">
-      <Text>Riverbank Exchanges</Text>
-    </Row>
-    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_EXPLORATION_ABILITY_DESCRIPTION">
       <Text>+1 [icon:YIELD_GOLD] Gold on Coast tiles; +1 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
     </Row>
-    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_EXPLORATION_ABILITY_MOD_1_DESCRIPTION">
+    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_ABILITY_MOD_1_DESCRIPTION">
       <Text>+1 [icon:YIELD_GOLD] Gold on Coast tiles.</Text>
     </Row>
-    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_EXPLORATION_ABILITY_MOD_1_PREVIEW">
+    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_ABILITY_MOD_1_PREVIEW">
       <Text>+1 [icon:YIELD_GOLD] Gold on Coast tiles.</Text>
     </Row>
-    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_EXPLORATION_ABILITY_MOD_2_DESCRIPTION">
+    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_ABILITY_MOD_2_DESCRIPTION">
       <Text>+1 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
     </Row>
-    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_EXPLORATION_ABILITY_MOD_2_PREVIEW">
+    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_ABILITY_MOD_2_PREVIEW">
       <Text>+1 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
     </Row>
-    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_EXPLORATION_ABILITY_NAME">
+    <Row Tag="LOC_TRAIT_ANTHRO_TAINO_ABILITY_NAME">
       <Text>Sea Roads of Reciprocity</Text>
     </Row>
     <Row Tag="LOC_TRAIT_ANTHRO_THRACE_ABILITY_DESCRIPTION">
@@ -24892,6 +24892,9 @@
     <Row Tag="LOC_TREE_ANTHRO_NORDIC_NAME">
       <Text>Nordic Civics</Text>
     </Row>
+    <Row Tag="LOC_TREE_ANTHRO_ORINOCO_NAME">
+      <Text>Orinoco Civics</Text>
+    </Row>
     <Row Tag="LOC_TREE_ANTHRO_PAPAL_STATES_NAME">
       <Text>Papacy Civics</Text>
     </Row>
@@ -24934,11 +24937,8 @@
     <Row Tag="LOC_TREE_ANTHRO_TAHITI_NAME">
       <Text>Tahiti Civics</Text>
     </Row>
-    <Row Tag="LOC_TREE_ANTHRO_TAINO_EXPLORATION_NAME">
-      <Text>Taíno Civics</Text>
-    </Row>
     <Row Tag="LOC_TREE_ANTHRO_TAINO_NAME">
-      <Text>Orinoco Civics</Text>
+      <Text>Taíno Civics</Text>
     </Row>
     <Row Tag="LOC_TREE_ANTHRO_THRACE_NAME">
       <Text>Thrace Civics</Text>
@@ -25909,6 +25909,30 @@
     <Row Tag="LOC_UNIT_ANTHRO_NORDIC_4_NAME">
       <Text>Coastal Pilot</Text>
     </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_ORINOCO_1_DESCRIPTION">
+      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; +10 [icon:Action_Heal] healing per turn.</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_ORINOCO_1_NAME">
+      <Text>Riverbank Defender</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_ORINOCO_2_DESCRIPTION">
+      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; +10 [icon:Action_Heal] healing per turn.</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_ORINOCO_2_NAME">
+      <Text>Riverbank Defender</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_ORINOCO_3_DESCRIPTION">
+      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; +10 [icon:Action_Heal] healing per turn.</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_ORINOCO_3_NAME">
+      <Text>Riverbank Defender</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_ORINOCO_4_DESCRIPTION">
+      <Text>Unique Scout with +1 base [icon:Action_Move] Movement. +2 [icon:Action_Showall] Sight; Ignore Rainforest movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_ORINOCO_4_NAME">
+      <Text>Orinoco Wayfinder</Text>
+    </Row>
     <Row Tag="LOC_UNIT_ANTHRO_PAPAL_STATES_1_DESCRIPTION">
       <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +5 [icon:NAR_REW_COMBAT] Combat Strength when defending; +10 [icon:Action_Heal] healing per turn.</Text>
     </Row>
@@ -26240,51 +26264,27 @@
       <Text>Navigator</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_TAINO_1_DESCRIPTION">
-      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; +10 [icon:Action_Heal] healing per turn.</Text>
+      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; Ignore Rainforest movement penalties; +5 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_TAINO_1_NAME">
-      <Text>Riverbank Defender</Text>
+      <Text>Macana Bearer</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_TAINO_2_DESCRIPTION">
-      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; +10 [icon:Action_Heal] healing per turn.</Text>
+      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; Ignore Rainforest movement penalties; +5 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_TAINO_2_NAME">
-      <Text>Riverbank Defender</Text>
+      <Text>Macana Bearer</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_TAINO_3_DESCRIPTION">
-      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; +10 [icon:Action_Heal] healing per turn.</Text>
+      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; Ignore Rainforest movement penalties; +5 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_TAINO_3_NAME">
-      <Text>Riverbank Defender</Text>
+      <Text>Macana Bearer</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_TAINO_4_DESCRIPTION">
-      <Text>Unique Scout with +1 base [icon:Action_Move] Movement. +2 [icon:Action_Showall] Sight; Ignore Rainforest movement penalties.</Text>
-    </Row>
-    <Row Tag="LOC_UNIT_ANTHRO_TAINO_4_NAME">
-      <Text>Orinoco Wayfinder</Text>
-    </Row>
-    <Row Tag="LOC_UNIT_ANTHRO_TAINO_EXPLORATION_1_DESCRIPTION">
-      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; Ignore Rainforest movement penalties; +5 [icon:Action_Heal] healing per turn.</Text>
-    </Row>
-    <Row Tag="LOC_UNIT_ANTHRO_TAINO_EXPLORATION_1_NAME">
-      <Text>Macana Bearer</Text>
-    </Row>
-    <Row Tag="LOC_UNIT_ANTHRO_TAINO_EXPLORATION_2_DESCRIPTION">
-      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; Ignore Rainforest movement penalties; +5 [icon:Action_Heal] healing per turn.</Text>
-    </Row>
-    <Row Tag="LOC_UNIT_ANTHRO_TAINO_EXPLORATION_2_NAME">
-      <Text>Macana Bearer</Text>
-    </Row>
-    <Row Tag="LOC_UNIT_ANTHRO_TAINO_EXPLORATION_3_DESCRIPTION">
-      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +6 [icon:NAR_REW_COMBAT] Combat Strength when defending; Ignore Rainforest movement penalties; +5 [icon:Action_Heal] healing per turn.</Text>
-    </Row>
-    <Row Tag="LOC_UNIT_ANTHRO_TAINO_EXPLORATION_3_NAME">
-      <Text>Macana Bearer</Text>
-    </Row>
-    <Row Tag="LOC_UNIT_ANTHRO_TAINO_EXPLORATION_4_DESCRIPTION">
       <Text>Unique Scout with +1 base [icon:Action_Move] Movement. +2 [icon:Action_Showall] Sight; Ignore Rainforest movement penalties; +10 [icon:Action_Heal] healing per turn.</Text>
     </Row>
-    <Row Tag="LOC_UNIT_ANTHRO_TAINO_EXPLORATION_4_NAME">
+    <Row Tag="LOC_UNIT_ANTHRO_TAINO_4_NAME">
       <Text>Canoe Messenger</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_THRACE_1_DESCRIPTION">

@@ -16,6 +16,14 @@
       "base_cost_total": 1360,
       "mastery_cost_weight": 740
     },
+    "TREE_ANTHRO_BELGAE": {
+      "age": "AGE_ANTIQUITY",
+      "system": "SYSTEM_CULTURE",
+      "original_nodes": 6,
+      "expanded_nodes": 18,
+      "base_cost_total": 1360,
+      "mastery_cost_weight": 740
+    },
     "TREE_ANTHRO_BRITONS": {
       "age": "AGE_ANTIQUITY",
       "system": "SYSTEM_CULTURE",
@@ -80,6 +88,14 @@
       "base_cost_total": 1360,
       "mastery_cost_weight": 740
     },
+    "TREE_ANTHRO_ORINOCO": {
+      "age": "AGE_ANTIQUITY",
+      "system": "SYSTEM_CULTURE",
+      "original_nodes": 6,
+      "expanded_nodes": 18,
+      "base_cost_total": 1360,
+      "mastery_cost_weight": 740
+    },
     "TREE_ANTHRO_PICTISH": {
       "age": "AGE_ANTIQUITY",
       "system": "SYSTEM_CULTURE",
@@ -112,7 +128,7 @@
       "base_cost_total": 1360,
       "mastery_cost_weight": 740
     },
-    "TREE_ANTHRO_TAINO": {
+    "TREE_ANTHRO_THRACE": {
       "age": "AGE_ANTIQUITY",
       "system": "SYSTEM_CULTURE",
       "original_nodes": 6,
@@ -120,7 +136,7 @@
       "base_cost_total": 1360,
       "mastery_cost_weight": 740
     },
-    "TREE_ANTHRO_THRACE": {
+    "TREE_ANTHRO_TYRE": {
       "age": "AGE_ANTIQUITY",
       "system": "SYSTEM_CULTURE",
       "original_nodes": 6,
@@ -344,6 +360,22 @@
       "base_cost_total": 6800,
       "mastery_cost_weight": 3700
     },
+    "TREE_ANTHRO_DUTCH": {
+      "age": "AGE_EXPLORATION",
+      "system": "SYSTEM_CULTURE",
+      "original_nodes": 6,
+      "expanded_nodes": 18,
+      "base_cost_total": 6800,
+      "mastery_cost_weight": 3700
+    },
+    "TREE_ANTHRO_FLORENCE": {
+      "age": "AGE_EXPLORATION",
+      "system": "SYSTEM_CULTURE",
+      "original_nodes": 6,
+      "expanded_nodes": 18,
+      "base_cost_total": 6800,
+      "mastery_cost_weight": 3700
+    },
     "TREE_ANTHRO_FRANKS": {
       "age": "AGE_EXPLORATION",
       "system": "SYSTEM_CULTURE",
@@ -424,6 +456,14 @@
       "base_cost_total": 6800,
       "mastery_cost_weight": 3700
     },
+    "TREE_ANTHRO_PUEBLO": {
+      "age": "AGE_EXPLORATION",
+      "system": "SYSTEM_CULTURE",
+      "original_nodes": 6,
+      "expanded_nodes": 18,
+      "base_cost_total": 6800,
+      "mastery_cost_weight": 3700
+    },
     "TREE_ANTHRO_PURUPECHA": {
       "age": "AGE_EXPLORATION",
       "system": "SYSTEM_CULTURE",
@@ -448,7 +488,7 @@
       "base_cost_total": 6800,
       "mastery_cost_weight": 3700
     },
-    "TREE_ANTHRO_TAINO_EXPLORATION": {
+    "TREE_ANTHRO_TAINO": {
       "age": "AGE_EXPLORATION",
       "system": "SYSTEM_CULTURE",
       "original_nodes": 6,
@@ -665,6 +705,14 @@
       "mastery_cost_weight": 7400
     },
     "TREE_ANTHRO_ASHANTI": {
+      "age": "AGE_MODERN",
+      "system": "SYSTEM_CULTURE",
+      "original_nodes": 6,
+      "expanded_nodes": 18,
+      "base_cost_total": 13600,
+      "mastery_cost_weight": 7400
+    },
+    "TREE_ANTHRO_BELGIUM": {
       "age": "AGE_MODERN",
       "system": "SYSTEM_CULTURE",
       "original_nodes": 6,
@@ -1217,6 +1265,126 @@
       "IconString": "cult_anthro_athabaskans",
       "Name": "LOC_NODE_ANTHRO_ATHABASKANS_6_NAME",
       "ProgressionTree": "TREE_ANTHRO_ATHABASKANS",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 3,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_BELGAE_1",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 100,
+      "Description": "LOC_NODE_ANTHRO_BELGAE_1_DESCRIPTION",
+      "IconString": "cult_anthro_belgae",
+      "Name": "LOC_NODE_ANTHRO_BELGAE_1_NAME",
+      "ProgressionTree": "TREE_ANTHRO_BELGAE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 0,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_BELGAE_2",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 160,
+      "Description": "LOC_NODE_ANTHRO_BELGAE_2_DESCRIPTION",
+      "IconString": "cult_anthro_belgae",
+      "Name": "LOC_NODE_ANTHRO_BELGAE_2_NAME",
+      "ProgressionTree": "TREE_ANTHRO_BELGAE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_BELGAE_3",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 160,
+      "Description": "LOC_NODE_ANTHRO_BELGAE_3_DESCRIPTION",
+      "IconString": "cult_anthro_belgae",
+      "Name": "LOC_NODE_ANTHRO_BELGAE_3_NAME",
+      "ProgressionTree": "TREE_ANTHRO_BELGAE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_BELGAE_4",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 260,
+      "Description": "LOC_NODE_ANTHRO_BELGAE_4_DESCRIPTION",
+      "IconString": "cult_anthro_belgae",
+      "Name": "LOC_NODE_ANTHRO_BELGAE_4_NAME",
+      "ProgressionTree": "TREE_ANTHRO_BELGAE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_BELGAE_5",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 260,
+      "Description": "LOC_NODE_ANTHRO_BELGAE_5_DESCRIPTION",
+      "IconString": "cult_anthro_belgae",
+      "Name": "LOC_NODE_ANTHRO_BELGAE_5_NAME",
+      "ProgressionTree": "TREE_ANTHRO_BELGAE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_BELGAE_6",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 420,
+      "Description": "LOC_NODE_ANTHRO_BELGAE_6_DESCRIPTION",
+      "IconString": "cult_anthro_belgae",
+      "Name": "LOC_NODE_ANTHRO_BELGAE_6_NAME",
+      "ProgressionTree": "TREE_ANTHRO_BELGAE",
       "Repeatable": 0,
       "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
       "RepeatableCostProgressionParam1": 0,
@@ -2187,6 +2355,126 @@
       "SystemType": "SYSTEM_CULTURE"
     },
     {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_ORINOCO_1",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 100,
+      "Description": "LOC_NODE_ANTHRO_ORINOCO_1_DESCRIPTION",
+      "IconString": "cult_anthro_orinoco",
+      "Name": "LOC_NODE_ANTHRO_ORINOCO_1_NAME",
+      "ProgressionTree": "TREE_ANTHRO_ORINOCO",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 0,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_ORINOCO_2",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 160,
+      "Description": "LOC_NODE_ANTHRO_ORINOCO_2_DESCRIPTION",
+      "IconString": "cult_anthro_orinoco",
+      "Name": "LOC_NODE_ANTHRO_ORINOCO_2_NAME",
+      "ProgressionTree": "TREE_ANTHRO_ORINOCO",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_ORINOCO_3",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 160,
+      "Description": "LOC_NODE_ANTHRO_ORINOCO_3_DESCRIPTION",
+      "IconString": "cult_anthro_orinoco",
+      "Name": "LOC_NODE_ANTHRO_ORINOCO_3_NAME",
+      "ProgressionTree": "TREE_ANTHRO_ORINOCO",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_ORINOCO_4",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 260,
+      "Description": "LOC_NODE_ANTHRO_ORINOCO_4_DESCRIPTION",
+      "IconString": "cult_anthro_orinoco",
+      "Name": "LOC_NODE_ANTHRO_ORINOCO_4_NAME",
+      "ProgressionTree": "TREE_ANTHRO_ORINOCO",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_ORINOCO_5",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 260,
+      "Description": "LOC_NODE_ANTHRO_ORINOCO_5_DESCRIPTION",
+      "IconString": "cult_anthro_orinoco",
+      "Name": "LOC_NODE_ANTHRO_ORINOCO_5_NAME",
+      "ProgressionTree": "TREE_ANTHRO_ORINOCO",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_ORINOCO_6",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 420,
+      "Description": "LOC_NODE_ANTHRO_ORINOCO_6_DESCRIPTION",
+      "IconString": "cult_anthro_orinoco",
+      "Name": "LOC_NODE_ANTHRO_ORINOCO_6_NAME",
+      "ProgressionTree": "TREE_ANTHRO_ORINOCO",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 3,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
       "ProgressionTreeNodeType": "NODE_ANTHRO_PICTISH_1",
       "CanBoost": 1,
       "CanSteal": 1,
@@ -2667,126 +2955,6 @@
       "SystemType": "SYSTEM_CULTURE"
     },
     {
-      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_1",
-      "CanBoost": 1,
-      "CanSteal": 1,
-      "CivInjectedIcon": 0,
-      "CivInjectedName": null,
-      "Cost": 100,
-      "Description": "LOC_NODE_ANTHRO_TAINO_1_DESCRIPTION",
-      "IconString": "cult_anthro_taino",
-      "Name": "LOC_NODE_ANTHRO_TAINO_1_NAME",
-      "ProgressionTree": "TREE_ANTHRO_TAINO",
-      "Repeatable": 0,
-      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
-      "RepeatableCostProgressionParam1": 0,
-      "StartingUnlockDepth": -1,
-      "UILayoutColumn": 0,
-      "UILayoutRow": 1,
-      "AgeType": "AGE_ANTIQUITY",
-      "SystemType": "SYSTEM_CULTURE"
-    },
-    {
-      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_2",
-      "CanBoost": 1,
-      "CanSteal": 1,
-      "CivInjectedIcon": 0,
-      "CivInjectedName": null,
-      "Cost": 160,
-      "Description": "LOC_NODE_ANTHRO_TAINO_2_DESCRIPTION",
-      "IconString": "cult_anthro_taino",
-      "Name": "LOC_NODE_ANTHRO_TAINO_2_NAME",
-      "ProgressionTree": "TREE_ANTHRO_TAINO",
-      "Repeatable": 0,
-      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
-      "RepeatableCostProgressionParam1": 0,
-      "StartingUnlockDepth": -1,
-      "UILayoutColumn": 1,
-      "UILayoutRow": 0,
-      "AgeType": "AGE_ANTIQUITY",
-      "SystemType": "SYSTEM_CULTURE"
-    },
-    {
-      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_3",
-      "CanBoost": 1,
-      "CanSteal": 1,
-      "CivInjectedIcon": 0,
-      "CivInjectedName": null,
-      "Cost": 160,
-      "Description": "LOC_NODE_ANTHRO_TAINO_3_DESCRIPTION",
-      "IconString": "cult_anthro_taino",
-      "Name": "LOC_NODE_ANTHRO_TAINO_3_NAME",
-      "ProgressionTree": "TREE_ANTHRO_TAINO",
-      "Repeatable": 0,
-      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
-      "RepeatableCostProgressionParam1": 0,
-      "StartingUnlockDepth": -1,
-      "UILayoutColumn": 1,
-      "UILayoutRow": 2,
-      "AgeType": "AGE_ANTIQUITY",
-      "SystemType": "SYSTEM_CULTURE"
-    },
-    {
-      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_4",
-      "CanBoost": 1,
-      "CanSteal": 1,
-      "CivInjectedIcon": 0,
-      "CivInjectedName": null,
-      "Cost": 260,
-      "Description": "LOC_NODE_ANTHRO_TAINO_4_DESCRIPTION",
-      "IconString": "cult_anthro_taino",
-      "Name": "LOC_NODE_ANTHRO_TAINO_4_NAME",
-      "ProgressionTree": "TREE_ANTHRO_TAINO",
-      "Repeatable": 0,
-      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
-      "RepeatableCostProgressionParam1": 0,
-      "StartingUnlockDepth": -1,
-      "UILayoutColumn": 2,
-      "UILayoutRow": 0,
-      "AgeType": "AGE_ANTIQUITY",
-      "SystemType": "SYSTEM_CULTURE"
-    },
-    {
-      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_5",
-      "CanBoost": 1,
-      "CanSteal": 1,
-      "CivInjectedIcon": 0,
-      "CivInjectedName": null,
-      "Cost": 260,
-      "Description": "LOC_NODE_ANTHRO_TAINO_5_DESCRIPTION",
-      "IconString": "cult_anthro_taino",
-      "Name": "LOC_NODE_ANTHRO_TAINO_5_NAME",
-      "ProgressionTree": "TREE_ANTHRO_TAINO",
-      "Repeatable": 0,
-      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
-      "RepeatableCostProgressionParam1": 0,
-      "StartingUnlockDepth": -1,
-      "UILayoutColumn": 2,
-      "UILayoutRow": 2,
-      "AgeType": "AGE_ANTIQUITY",
-      "SystemType": "SYSTEM_CULTURE"
-    },
-    {
-      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_6",
-      "CanBoost": 1,
-      "CanSteal": 1,
-      "CivInjectedIcon": 0,
-      "CivInjectedName": null,
-      "Cost": 420,
-      "Description": "LOC_NODE_ANTHRO_TAINO_6_DESCRIPTION",
-      "IconString": "cult_anthro_taino",
-      "Name": "LOC_NODE_ANTHRO_TAINO_6_NAME",
-      "ProgressionTree": "TREE_ANTHRO_TAINO",
-      "Repeatable": 0,
-      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
-      "RepeatableCostProgressionParam1": 0,
-      "StartingUnlockDepth": -1,
-      "UILayoutColumn": 3,
-      "UILayoutRow": 1,
-      "AgeType": "AGE_ANTIQUITY",
-      "SystemType": "SYSTEM_CULTURE"
-    },
-    {
       "ProgressionTreeNodeType": "NODE_ANTHRO_THRACE_1",
       "CanBoost": 1,
       "CanSteal": 1,
@@ -2897,6 +3065,126 @@
       "IconString": "cult_anthro_thrace",
       "Name": "LOC_NODE_ANTHRO_THRACE_6_NAME",
       "ProgressionTree": "TREE_ANTHRO_THRACE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 3,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_TYRE_1",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 100,
+      "Description": "LOC_NODE_ANTHRO_TYRE_1_DESCRIPTION",
+      "IconString": "cult_anthro_tyre",
+      "Name": "LOC_NODE_ANTHRO_TYRE_1_NAME",
+      "ProgressionTree": "TREE_ANTHRO_TYRE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 0,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_TYRE_2",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 160,
+      "Description": "LOC_NODE_ANTHRO_TYRE_2_DESCRIPTION",
+      "IconString": "cult_anthro_tyre",
+      "Name": "LOC_NODE_ANTHRO_TYRE_2_NAME",
+      "ProgressionTree": "TREE_ANTHRO_TYRE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_TYRE_3",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 160,
+      "Description": "LOC_NODE_ANTHRO_TYRE_3_DESCRIPTION",
+      "IconString": "cult_anthro_tyre",
+      "Name": "LOC_NODE_ANTHRO_TYRE_3_NAME",
+      "ProgressionTree": "TREE_ANTHRO_TYRE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_TYRE_4",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 260,
+      "Description": "LOC_NODE_ANTHRO_TYRE_4_DESCRIPTION",
+      "IconString": "cult_anthro_tyre",
+      "Name": "LOC_NODE_ANTHRO_TYRE_4_NAME",
+      "ProgressionTree": "TREE_ANTHRO_TYRE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_TYRE_5",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 260,
+      "Description": "LOC_NODE_ANTHRO_TYRE_5_DESCRIPTION",
+      "IconString": "cult_anthro_tyre",
+      "Name": "LOC_NODE_ANTHRO_TYRE_5_NAME",
+      "ProgressionTree": "TREE_ANTHRO_TYRE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_TYRE_6",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 420,
+      "Description": "LOC_NODE_ANTHRO_TYRE_6_DESCRIPTION",
+      "IconString": "cult_anthro_tyre",
+      "Name": "LOC_NODE_ANTHRO_TYRE_6_NAME",
+      "ProgressionTree": "TREE_ANTHRO_TYRE",
       "Repeatable": 0,
       "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
       "RepeatableCostProgressionParam1": 0,
@@ -6167,6 +6455,246 @@
       "SystemType": "SYSTEM_CULTURE"
     },
     {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_DUTCH_1",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 500,
+      "Description": "LOC_NODE_ANTHRO_DUTCH_1_DESCRIPTION",
+      "IconString": "cult_anthro_dutch",
+      "Name": "LOC_NODE_ANTHRO_DUTCH_1_NAME",
+      "ProgressionTree": "TREE_ANTHRO_DUTCH",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 0,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_DUTCH_2",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 800,
+      "Description": "LOC_NODE_ANTHRO_DUTCH_2_DESCRIPTION",
+      "IconString": "cult_anthro_dutch",
+      "Name": "LOC_NODE_ANTHRO_DUTCH_2_NAME",
+      "ProgressionTree": "TREE_ANTHRO_DUTCH",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_DUTCH_3",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 800,
+      "Description": "LOC_NODE_ANTHRO_DUTCH_3_DESCRIPTION",
+      "IconString": "cult_anthro_dutch",
+      "Name": "LOC_NODE_ANTHRO_DUTCH_3_NAME",
+      "ProgressionTree": "TREE_ANTHRO_DUTCH",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_DUTCH_4",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 1300,
+      "Description": "LOC_NODE_ANTHRO_DUTCH_4_DESCRIPTION",
+      "IconString": "cult_anthro_dutch",
+      "Name": "LOC_NODE_ANTHRO_DUTCH_4_NAME",
+      "ProgressionTree": "TREE_ANTHRO_DUTCH",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_DUTCH_5",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 1300,
+      "Description": "LOC_NODE_ANTHRO_DUTCH_5_DESCRIPTION",
+      "IconString": "cult_anthro_dutch",
+      "Name": "LOC_NODE_ANTHRO_DUTCH_5_NAME",
+      "ProgressionTree": "TREE_ANTHRO_DUTCH",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_DUTCH_6",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 2100,
+      "Description": "LOC_NODE_ANTHRO_DUTCH_6_DESCRIPTION",
+      "IconString": "cult_anthro_dutch",
+      "Name": "LOC_NODE_ANTHRO_DUTCH_6_NAME",
+      "ProgressionTree": "TREE_ANTHRO_DUTCH",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 3,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_FLORENCE_1",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 500,
+      "Description": "LOC_NODE_ANTHRO_FLORENCE_1_DESCRIPTION",
+      "IconString": "cult_anthro_florence",
+      "Name": "LOC_NODE_ANTHRO_FLORENCE_1_NAME",
+      "ProgressionTree": "TREE_ANTHRO_FLORENCE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 0,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_FLORENCE_2",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 800,
+      "Description": "LOC_NODE_ANTHRO_FLORENCE_2_DESCRIPTION",
+      "IconString": "cult_anthro_florence",
+      "Name": "LOC_NODE_ANTHRO_FLORENCE_2_NAME",
+      "ProgressionTree": "TREE_ANTHRO_FLORENCE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_FLORENCE_3",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 800,
+      "Description": "LOC_NODE_ANTHRO_FLORENCE_3_DESCRIPTION",
+      "IconString": "cult_anthro_florence",
+      "Name": "LOC_NODE_ANTHRO_FLORENCE_3_NAME",
+      "ProgressionTree": "TREE_ANTHRO_FLORENCE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_FLORENCE_4",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 1300,
+      "Description": "LOC_NODE_ANTHRO_FLORENCE_4_DESCRIPTION",
+      "IconString": "cult_anthro_florence",
+      "Name": "LOC_NODE_ANTHRO_FLORENCE_4_NAME",
+      "ProgressionTree": "TREE_ANTHRO_FLORENCE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_FLORENCE_5",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 1300,
+      "Description": "LOC_NODE_ANTHRO_FLORENCE_5_DESCRIPTION",
+      "IconString": "cult_anthro_florence",
+      "Name": "LOC_NODE_ANTHRO_FLORENCE_5_NAME",
+      "ProgressionTree": "TREE_ANTHRO_FLORENCE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_FLORENCE_6",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 2100,
+      "Description": "LOC_NODE_ANTHRO_FLORENCE_6_DESCRIPTION",
+      "IconString": "cult_anthro_florence",
+      "Name": "LOC_NODE_ANTHRO_FLORENCE_6_NAME",
+      "ProgressionTree": "TREE_ANTHRO_FLORENCE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 3,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
       "ProgressionTreeNodeType": "NODE_ANTHRO_FRANKS_1",
       "CanBoost": 1,
       "CanSteal": 1,
@@ -7367,6 +7895,126 @@
       "SystemType": "SYSTEM_CULTURE"
     },
     {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_PUEBLO_1",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 500,
+      "Description": "LOC_NODE_ANTHRO_PUEBLO_1_DESCRIPTION",
+      "IconString": "cult_anthro_pueblo",
+      "Name": "LOC_NODE_ANTHRO_PUEBLO_1_NAME",
+      "ProgressionTree": "TREE_ANTHRO_PUEBLO",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 0,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_PUEBLO_2",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 800,
+      "Description": "LOC_NODE_ANTHRO_PUEBLO_2_DESCRIPTION",
+      "IconString": "cult_anthro_pueblo",
+      "Name": "LOC_NODE_ANTHRO_PUEBLO_2_NAME",
+      "ProgressionTree": "TREE_ANTHRO_PUEBLO",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_PUEBLO_3",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 800,
+      "Description": "LOC_NODE_ANTHRO_PUEBLO_3_DESCRIPTION",
+      "IconString": "cult_anthro_pueblo",
+      "Name": "LOC_NODE_ANTHRO_PUEBLO_3_NAME",
+      "ProgressionTree": "TREE_ANTHRO_PUEBLO",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_PUEBLO_4",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 1300,
+      "Description": "LOC_NODE_ANTHRO_PUEBLO_4_DESCRIPTION",
+      "IconString": "cult_anthro_pueblo",
+      "Name": "LOC_NODE_ANTHRO_PUEBLO_4_NAME",
+      "ProgressionTree": "TREE_ANTHRO_PUEBLO",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_PUEBLO_5",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 1300,
+      "Description": "LOC_NODE_ANTHRO_PUEBLO_5_DESCRIPTION",
+      "IconString": "cult_anthro_pueblo",
+      "Name": "LOC_NODE_ANTHRO_PUEBLO_5_NAME",
+      "ProgressionTree": "TREE_ANTHRO_PUEBLO",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_PUEBLO_6",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 2100,
+      "Description": "LOC_NODE_ANTHRO_PUEBLO_6_DESCRIPTION",
+      "IconString": "cult_anthro_pueblo",
+      "Name": "LOC_NODE_ANTHRO_PUEBLO_6_NAME",
+      "ProgressionTree": "TREE_ANTHRO_PUEBLO",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 3,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_EXPLORATION",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
       "ProgressionTreeNodeType": "NODE_ANTHRO_PURUPECHA_1",
       "CanBoost": 1,
       "CanSteal": 1,
@@ -7727,16 +8375,16 @@
       "SystemType": "SYSTEM_CULTURE"
     },
     {
-      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_EXPLORATION_1",
+      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_1",
       "CanBoost": 1,
       "CanSteal": 1,
       "CivInjectedIcon": 0,
       "CivInjectedName": null,
       "Cost": 500,
-      "Description": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_1_DESCRIPTION",
-      "IconString": "cult_anthro_taino_exploration",
-      "Name": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_1_NAME",
-      "ProgressionTree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "Description": "LOC_NODE_ANTHRO_TAINO_1_DESCRIPTION",
+      "IconString": "cult_anthro_taino",
+      "Name": "LOC_NODE_ANTHRO_TAINO_1_NAME",
+      "ProgressionTree": "TREE_ANTHRO_TAINO",
       "Repeatable": 0,
       "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
       "RepeatableCostProgressionParam1": 0,
@@ -7747,16 +8395,16 @@
       "SystemType": "SYSTEM_CULTURE"
     },
     {
-      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_EXPLORATION_2",
+      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_2",
       "CanBoost": 1,
       "CanSteal": 1,
       "CivInjectedIcon": 0,
       "CivInjectedName": null,
       "Cost": 800,
-      "Description": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_2_DESCRIPTION",
-      "IconString": "cult_anthro_taino_exploration",
-      "Name": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_2_NAME",
-      "ProgressionTree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "Description": "LOC_NODE_ANTHRO_TAINO_2_DESCRIPTION",
+      "IconString": "cult_anthro_taino",
+      "Name": "LOC_NODE_ANTHRO_TAINO_2_NAME",
+      "ProgressionTree": "TREE_ANTHRO_TAINO",
       "Repeatable": 0,
       "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
       "RepeatableCostProgressionParam1": 0,
@@ -7767,16 +8415,16 @@
       "SystemType": "SYSTEM_CULTURE"
     },
     {
-      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_EXPLORATION_3",
+      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_3",
       "CanBoost": 1,
       "CanSteal": 1,
       "CivInjectedIcon": 0,
       "CivInjectedName": null,
       "Cost": 800,
-      "Description": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_3_DESCRIPTION",
-      "IconString": "cult_anthro_taino_exploration",
-      "Name": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_3_NAME",
-      "ProgressionTree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "Description": "LOC_NODE_ANTHRO_TAINO_3_DESCRIPTION",
+      "IconString": "cult_anthro_taino",
+      "Name": "LOC_NODE_ANTHRO_TAINO_3_NAME",
+      "ProgressionTree": "TREE_ANTHRO_TAINO",
       "Repeatable": 0,
       "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
       "RepeatableCostProgressionParam1": 0,
@@ -7787,16 +8435,16 @@
       "SystemType": "SYSTEM_CULTURE"
     },
     {
-      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_EXPLORATION_4",
+      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_4",
       "CanBoost": 1,
       "CanSteal": 1,
       "CivInjectedIcon": 0,
       "CivInjectedName": null,
       "Cost": 1300,
-      "Description": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_4_DESCRIPTION",
-      "IconString": "cult_anthro_taino_exploration",
-      "Name": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_4_NAME",
-      "ProgressionTree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "Description": "LOC_NODE_ANTHRO_TAINO_4_DESCRIPTION",
+      "IconString": "cult_anthro_taino",
+      "Name": "LOC_NODE_ANTHRO_TAINO_4_NAME",
+      "ProgressionTree": "TREE_ANTHRO_TAINO",
       "Repeatable": 0,
       "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
       "RepeatableCostProgressionParam1": 0,
@@ -7807,16 +8455,16 @@
       "SystemType": "SYSTEM_CULTURE"
     },
     {
-      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_EXPLORATION_5",
+      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_5",
       "CanBoost": 1,
       "CanSteal": 1,
       "CivInjectedIcon": 0,
       "CivInjectedName": null,
       "Cost": 1300,
-      "Description": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_5_DESCRIPTION",
-      "IconString": "cult_anthro_taino_exploration",
-      "Name": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_5_NAME",
-      "ProgressionTree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "Description": "LOC_NODE_ANTHRO_TAINO_5_DESCRIPTION",
+      "IconString": "cult_anthro_taino",
+      "Name": "LOC_NODE_ANTHRO_TAINO_5_NAME",
+      "ProgressionTree": "TREE_ANTHRO_TAINO",
       "Repeatable": 0,
       "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
       "RepeatableCostProgressionParam1": 0,
@@ -7827,16 +8475,16 @@
       "SystemType": "SYSTEM_CULTURE"
     },
     {
-      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_EXPLORATION_6",
+      "ProgressionTreeNodeType": "NODE_ANTHRO_TAINO_6",
       "CanBoost": 1,
       "CanSteal": 1,
       "CivInjectedIcon": 0,
       "CivInjectedName": null,
       "Cost": 2100,
-      "Description": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_6_DESCRIPTION",
-      "IconString": "cult_anthro_taino_exploration",
-      "Name": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_6_NAME",
-      "ProgressionTree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "Description": "LOC_NODE_ANTHRO_TAINO_6_DESCRIPTION",
+      "IconString": "cult_anthro_taino",
+      "Name": "LOC_NODE_ANTHRO_TAINO_6_NAME",
+      "ProgressionTree": "TREE_ANTHRO_TAINO",
       "Repeatable": 0,
       "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
       "RepeatableCostProgressionParam1": 0,
@@ -10897,6 +11545,126 @@
       "IconString": "cult_anthro_ashanti",
       "Name": "LOC_NODE_ANTHRO_ASHANTI_6_NAME",
       "ProgressionTree": "TREE_ANTHRO_ASHANTI",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 3,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_MODERN",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_BELGIUM_1",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 1000,
+      "Description": "LOC_NODE_ANTHRO_BELGIUM_1_DESCRIPTION",
+      "IconString": "cult_anthro_belgium",
+      "Name": "LOC_NODE_ANTHRO_BELGIUM_1_NAME",
+      "ProgressionTree": "TREE_ANTHRO_BELGIUM",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 0,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_MODERN",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_BELGIUM_2",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 1600,
+      "Description": "LOC_NODE_ANTHRO_BELGIUM_2_DESCRIPTION",
+      "IconString": "cult_anthro_belgium",
+      "Name": "LOC_NODE_ANTHRO_BELGIUM_2_NAME",
+      "ProgressionTree": "TREE_ANTHRO_BELGIUM",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_MODERN",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_BELGIUM_3",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 1600,
+      "Description": "LOC_NODE_ANTHRO_BELGIUM_3_DESCRIPTION",
+      "IconString": "cult_anthro_belgium",
+      "Name": "LOC_NODE_ANTHRO_BELGIUM_3_NAME",
+      "ProgressionTree": "TREE_ANTHRO_BELGIUM",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_MODERN",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_BELGIUM_4",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 2600,
+      "Description": "LOC_NODE_ANTHRO_BELGIUM_4_DESCRIPTION",
+      "IconString": "cult_anthro_belgium",
+      "Name": "LOC_NODE_ANTHRO_BELGIUM_4_NAME",
+      "ProgressionTree": "TREE_ANTHRO_BELGIUM",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_MODERN",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_BELGIUM_5",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 2600,
+      "Description": "LOC_NODE_ANTHRO_BELGIUM_5_DESCRIPTION",
+      "IconString": "cult_anthro_belgium",
+      "Name": "LOC_NODE_ANTHRO_BELGIUM_5_NAME",
+      "ProgressionTree": "TREE_ANTHRO_BELGIUM",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_MODERN",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_BELGIUM_6",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 4200,
+      "Description": "LOC_NODE_ANTHRO_BELGIUM_6_DESCRIPTION",
+      "IconString": "cult_anthro_belgium",
+      "Name": "LOC_NODE_ANTHRO_BELGIUM_6_NAME",
+      "ProgressionTree": "TREE_ANTHRO_BELGIUM",
       "Repeatable": 0,
       "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
       "RepeatableCostProgressionParam1": 0,
@@ -15957,6 +16725,180 @@
       ]
     },
     {
+      "original": "NODE_ANTHRO_BELGAE_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_1_1",
+      "tree": "TREE_ANTHRO_BELGAE",
+      "age": "antiquity",
+      "cost": 33,
+      "name": "Farmstead Networks: Seed Stewardship",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_BELGAE_2",
+      "yield": "FOOD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_1_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGAE_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_1_2",
+      "tree": "TREE_ANTHRO_BELGAE",
+      "age": "antiquity",
+      "cost": 33,
+      "name": "Farmstead Networks: Harvest Agreements",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_BELGAE_2",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_1_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGAE_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_2_1",
+      "tree": "TREE_ANTHRO_BELGAE",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Stored Harvests: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_BELGAE_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_2_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_2_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGAE_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_2_2",
+      "tree": "TREE_ANTHRO_BELGAE",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Stored Harvests: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_BELGAE_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_2_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_2_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGAE_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_3_1",
+      "tree": "TREE_ANTHRO_BELGAE",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Metal and Coin: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_BELGAE_2",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_3_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_3_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGAE_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_3_2",
+      "tree": "TREE_ANTHRO_BELGAE",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Metal and Coin: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_BELGAE_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_3_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_3_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGAE_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_4_1",
+      "tree": "TREE_ANTHRO_BELGAE",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "Fortified Towns: Craft Apprenticeships",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_BELGAE_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_4_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGAE_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_4_2",
+      "tree": "TREE_ANTHRO_BELGAE",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "Fortified Towns: Works Councils",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_BELGAE_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_4_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGAE_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_5_1",
+      "tree": "TREE_ANTHRO_BELGAE",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "Exchange Routes: Craft Apprenticeships",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_BELGAE_2",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_5_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGAE_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_5_2",
+      "tree": "TREE_ANTHRO_BELGAE",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "Exchange Routes: Works Councils",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_BELGAE_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_5_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGAE_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_6_1",
+      "tree": "TREE_ANTHRO_BELGAE",
+      "age": "antiquity",
+      "cost": 140,
+      "name": "Assemblies and Alliances: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_BELGAE_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_6_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_6_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGAE_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_6_2",
+      "tree": "TREE_ANTHRO_BELGAE",
+      "age": "antiquity",
+      "cost": 140,
+      "name": "Assemblies and Alliances: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_BELGAE_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_6_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGAE_6_2_2"
+      ]
+    },
+    {
       "original": "NODE_ANTHRO_BRITONS_1",
       "node": "NODE_ANTHRO_EXP_ANTHRO_BRITONS_1_1",
       "tree": "TREE_ANTHRO_BRITONS",
@@ -17349,6 +18291,180 @@
       ]
     },
     {
+      "original": "NODE_ANTHRO_ORINOCO_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_1_1",
+      "tree": "TREE_ANTHRO_ORINOCO",
+      "age": "antiquity",
+      "cost": 33,
+      "name": "Floodplain Foodways: Seed Stewardship",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_ORINOCO_2",
+      "yield": "FOOD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_1_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_ORINOCO_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_1_2",
+      "tree": "TREE_ANTHRO_ORINOCO",
+      "age": "antiquity",
+      "cost": 33,
+      "name": "Floodplain Foodways: Harvest Agreements",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_ORINOCO_2",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_1_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_ORINOCO_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_2_1",
+      "tree": "TREE_ANTHRO_ORINOCO",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Maize and Manioc: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_ORINOCO_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_2_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_2_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_ORINOCO_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_2_2",
+      "tree": "TREE_ANTHRO_ORINOCO",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Maize and Manioc: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_ORINOCO_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_2_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_2_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_ORINOCO_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_3_1",
+      "tree": "TREE_ANTHRO_ORINOCO",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Ceramic Sequences: Recitation Houses",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_ORINOCO_2",
+      "yield": "CULTURE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_3_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_3_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_ORINOCO_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_3_2",
+      "tree": "TREE_ANTHRO_ORINOCO",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Ceramic Sequences: Patronage Assemblies",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_ORINOCO_2",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_3_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_3_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_ORINOCO_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_4_1",
+      "tree": "TREE_ANTHRO_ORINOCO",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "Seasonal Knowledge: Craft Apprenticeships",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_ORINOCO_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_4_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_ORINOCO_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_4_2",
+      "tree": "TREE_ANTHRO_ORINOCO",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "Seasonal Knowledge: Works Councils",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_ORINOCO_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_4_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_ORINOCO_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_5_1",
+      "tree": "TREE_ANTHRO_ORINOCO",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "Riverine Exchange: Craft Apprenticeships",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_ORINOCO_2",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_5_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_ORINOCO_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_5_2",
+      "tree": "TREE_ANTHRO_ORINOCO",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "Riverine Exchange: Works Councils",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_ORINOCO_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_5_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_ORINOCO_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_6_1",
+      "tree": "TREE_ANTHRO_ORINOCO",
+      "age": "antiquity",
+      "cost": 140,
+      "name": "Connected Riverbanks: Seed Stewardship",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_ORINOCO_1",
+      "yield": "FOOD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_6_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_6_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_ORINOCO_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_6_2",
+      "tree": "TREE_ANTHRO_ORINOCO",
+      "age": "antiquity",
+      "cost": 140,
+      "name": "Connected Riverbanks: Harvest Agreements",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_ORINOCO_1",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_6_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_6_2_2"
+      ]
+    },
+    {
       "original": "NODE_ANTHRO_PICTISH_1",
       "node": "NODE_ANTHRO_EXP_ANTHRO_PICTISH_1_1",
       "tree": "TREE_ANTHRO_PICTISH",
@@ -18045,180 +19161,6 @@
       ]
     },
     {
-      "original": "NODE_ANTHRO_TAINO_1",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_1_1",
-      "tree": "TREE_ANTHRO_TAINO",
-      "age": "antiquity",
-      "cost": 33,
-      "name": "Floodplain Foodways: Seed Stewardship",
-      "depth": 1,
-      "building": "BUILDING_ANTHRO_TAINO_2",
-      "yield": "FOOD",
-      "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_1_1_1"
-      ]
-    },
-    {
-      "original": "NODE_ANTHRO_TAINO_1",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_1_2",
-      "tree": "TREE_ANTHRO_TAINO",
-      "age": "antiquity",
-      "cost": 33,
-      "name": "Floodplain Foodways: Harvest Agreements",
-      "depth": 1,
-      "building": "BUILDING_ANTHRO_TAINO_2",
-      "yield": "HAPPINESS",
-      "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_1_2_1"
-      ]
-    },
-    {
-      "original": "NODE_ANTHRO_TAINO_2",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_2_1",
-      "tree": "TREE_ANTHRO_TAINO",
-      "age": "antiquity",
-      "cost": 53,
-      "name": "Maize and Manioc: Craft Apprenticeships",
-      "depth": 2,
-      "building": "BUILDING_ANTHRO_TAINO_1",
-      "yield": "PRODUCTION",
-      "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_2_1_1",
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_2_1_2"
-      ]
-    },
-    {
-      "original": "NODE_ANTHRO_TAINO_2",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_2_2",
-      "tree": "TREE_ANTHRO_TAINO",
-      "age": "antiquity",
-      "cost": 53,
-      "name": "Maize and Manioc: Works Councils",
-      "depth": 2,
-      "building": "BUILDING_ANTHRO_TAINO_1",
-      "yield": "GOLD",
-      "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_2_2_1",
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_2_2_2"
-      ]
-    },
-    {
-      "original": "NODE_ANTHRO_TAINO_3",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_3_1",
-      "tree": "TREE_ANTHRO_TAINO",
-      "age": "antiquity",
-      "cost": 53,
-      "name": "Ceramic Sequences: Recitation Houses",
-      "depth": 2,
-      "building": "BUILDING_ANTHRO_TAINO_2",
-      "yield": "CULTURE",
-      "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_3_1_1",
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_3_1_2"
-      ]
-    },
-    {
-      "original": "NODE_ANTHRO_TAINO_3",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_3_2",
-      "tree": "TREE_ANTHRO_TAINO",
-      "age": "antiquity",
-      "cost": 53,
-      "name": "Ceramic Sequences: Patronage Assemblies",
-      "depth": 2,
-      "building": "BUILDING_ANTHRO_TAINO_2",
-      "yield": "HAPPINESS",
-      "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_3_2_1",
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_3_2_2"
-      ]
-    },
-    {
-      "original": "NODE_ANTHRO_TAINO_4",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_4_1",
-      "tree": "TREE_ANTHRO_TAINO",
-      "age": "antiquity",
-      "cost": 86,
-      "name": "Seasonal Knowledge: Craft Apprenticeships",
-      "depth": 1,
-      "building": "BUILDING_ANTHRO_TAINO_1",
-      "yield": "PRODUCTION",
-      "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_4_1_1"
-      ]
-    },
-    {
-      "original": "NODE_ANTHRO_TAINO_4",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_4_2",
-      "tree": "TREE_ANTHRO_TAINO",
-      "age": "antiquity",
-      "cost": 86,
-      "name": "Seasonal Knowledge: Works Councils",
-      "depth": 1,
-      "building": "BUILDING_ANTHRO_TAINO_1",
-      "yield": "GOLD",
-      "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_4_2_1"
-      ]
-    },
-    {
-      "original": "NODE_ANTHRO_TAINO_5",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_5_1",
-      "tree": "TREE_ANTHRO_TAINO",
-      "age": "antiquity",
-      "cost": 86,
-      "name": "Riverine Exchange: Craft Apprenticeships",
-      "depth": 1,
-      "building": "BUILDING_ANTHRO_TAINO_2",
-      "yield": "PRODUCTION",
-      "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_5_1_1"
-      ]
-    },
-    {
-      "original": "NODE_ANTHRO_TAINO_5",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_5_2",
-      "tree": "TREE_ANTHRO_TAINO",
-      "age": "antiquity",
-      "cost": 86,
-      "name": "Riverine Exchange: Works Councils",
-      "depth": 1,
-      "building": "BUILDING_ANTHRO_TAINO_2",
-      "yield": "GOLD",
-      "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_5_2_1"
-      ]
-    },
-    {
-      "original": "NODE_ANTHRO_TAINO_6",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_6_1",
-      "tree": "TREE_ANTHRO_TAINO",
-      "age": "antiquity",
-      "cost": 140,
-      "name": "Connected Riverbanks: Seed Stewardship",
-      "depth": 2,
-      "building": "BUILDING_ANTHRO_TAINO_1",
-      "yield": "FOOD",
-      "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_6_1_1",
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_6_1_2"
-      ]
-    },
-    {
-      "original": "NODE_ANTHRO_TAINO_6",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_6_2",
-      "tree": "TREE_ANTHRO_TAINO",
-      "age": "antiquity",
-      "cost": 140,
-      "name": "Connected Riverbanks: Harvest Agreements",
-      "depth": 2,
-      "building": "BUILDING_ANTHRO_TAINO_1",
-      "yield": "HAPPINESS",
-      "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_6_2_1",
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_6_2_2"
-      ]
-    },
-    {
       "original": "NODE_ANTHRO_THRACE_1",
       "node": "NODE_ANTHRO_EXP_ANTHRO_THRACE_1_1",
       "tree": "TREE_ANTHRO_THRACE",
@@ -18390,6 +19332,180 @@
       "policies": [
         "TRADITION_ANTHRO_EXP_ANTHRO_THRACE_6_2_1",
         "TRADITION_ANTHRO_EXP_ANTHRO_THRACE_6_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_TYRE_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_1_1",
+      "tree": "TREE_ANTHRO_TYRE",
+      "age": "antiquity",
+      "cost": 33,
+      "name": "Island Harbors: Seed Stewardship",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_TYRE_2",
+      "yield": "FOOD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_1_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_TYRE_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_1_2",
+      "tree": "TREE_ANTHRO_TYRE",
+      "age": "antiquity",
+      "cost": 33,
+      "name": "Island Harbors: Harvest Agreements",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_TYRE_2",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_1_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_TYRE_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_2_1",
+      "tree": "TREE_ANTHRO_TYRE",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Purple Workshops: Merchant Ledgers",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_TYRE_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_2_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_2_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_TYRE_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_2_2",
+      "tree": "TREE_ANTHRO_TYRE",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Purple Workshops: Exchange Arbitration",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_TYRE_1",
+      "yield": "CULTURE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_2_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_2_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_TYRE_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_3_1",
+      "tree": "TREE_ANTHRO_TYRE",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Timber Cargoes: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_TYRE_2",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_3_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_3_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_TYRE_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_3_2",
+      "tree": "TREE_ANTHRO_TYRE",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Timber Cargoes: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_TYRE_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_3_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_3_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_TYRE_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_4_1",
+      "tree": "TREE_ANTHRO_TYRE",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "Merchant Correspondence: Recitation Houses",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_TYRE_1",
+      "yield": "CULTURE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_4_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_TYRE_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_4_2",
+      "tree": "TREE_ANTHRO_TYRE",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "Merchant Correspondence: Patronage Assemblies",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_TYRE_1",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_4_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_TYRE_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_5_1",
+      "tree": "TREE_ANTHRO_TYRE",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "Maritime Foundations: Craft Apprenticeships",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_TYRE_2",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_5_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_TYRE_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_5_2",
+      "tree": "TREE_ANTHRO_TYRE",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "Maritime Foundations: Works Councils",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_TYRE_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_5_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_TYRE_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_6_1",
+      "tree": "TREE_ANTHRO_TYRE",
+      "age": "antiquity",
+      "cost": 140,
+      "name": "Cities Across the Sea: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_TYRE_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_6_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_6_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_TYRE_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_6_2",
+      "tree": "TREE_ANTHRO_TYRE",
+      "age": "antiquity",
+      "cost": 140,
+      "name": "Cities Across the Sea: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_TYRE_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_6_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_TYRE_6_2_2"
       ]
     },
     {
@@ -23043,6 +24159,354 @@
       ]
     },
     {
+      "original": "NODE_ANTHRO_DUTCH_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_1_1",
+      "tree": "TREE_ANTHRO_DUTCH",
+      "age": "exploration",
+      "cost": 166,
+      "name": "Water Boards: Seed Stewardship",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_DUTCH_2",
+      "yield": "FOOD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_1_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_DUTCH_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_1_2",
+      "tree": "TREE_ANTHRO_DUTCH",
+      "age": "exploration",
+      "cost": 166,
+      "name": "Water Boards: Harvest Agreements",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_DUTCH_2",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_1_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_DUTCH_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_2_1",
+      "tree": "TREE_ANTHRO_DUTCH",
+      "age": "exploration",
+      "cost": 266,
+      "name": "Drainage Works: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_DUTCH_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_2_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_2_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_DUTCH_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_2_2",
+      "tree": "TREE_ANTHRO_DUTCH",
+      "age": "exploration",
+      "cost": 266,
+      "name": "Drainage Works: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_DUTCH_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_2_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_2_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_DUTCH_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_3_1",
+      "tree": "TREE_ANTHRO_DUTCH",
+      "age": "exploration",
+      "cost": 266,
+      "name": "Merchant Exchanges: Merchant Ledgers",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_DUTCH_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_3_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_3_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_DUTCH_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_3_2",
+      "tree": "TREE_ANTHRO_DUTCH",
+      "age": "exploration",
+      "cost": 266,
+      "name": "Merchant Exchanges: Exchange Arbitration",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_DUTCH_2",
+      "yield": "CULTURE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_3_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_3_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_DUTCH_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_4_1",
+      "tree": "TREE_ANTHRO_DUTCH",
+      "age": "exploration",
+      "cost": 433,
+      "name": "Printing Networks: Scholarly Correspondence",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_DUTCH_1",
+      "yield": "SCIENCE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_4_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_DUTCH_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_4_2",
+      "tree": "TREE_ANTHRO_DUTCH",
+      "age": "exploration",
+      "cost": 433,
+      "name": "Printing Networks: Observation Archives",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_DUTCH_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_4_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_DUTCH_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_5_1",
+      "tree": "TREE_ANTHRO_DUTCH",
+      "age": "exploration",
+      "cost": 433,
+      "name": "Commercial Shipping: Craft Apprenticeships",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_DUTCH_2",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_5_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_DUTCH_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_5_2",
+      "tree": "TREE_ANTHRO_DUTCH",
+      "age": "exploration",
+      "cost": 433,
+      "name": "Commercial Shipping: Works Councils",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_DUTCH_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_5_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_DUTCH_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_6_1",
+      "tree": "TREE_ANTHRO_DUTCH",
+      "age": "exploration",
+      "cost": 700,
+      "name": "Republic of Provinces: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_DUTCH_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_6_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_6_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_DUTCH_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_6_2",
+      "tree": "TREE_ANTHRO_DUTCH",
+      "age": "exploration",
+      "cost": 700,
+      "name": "Republic of Provinces: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_DUTCH_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_6_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_DUTCH_6_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_FLORENCE_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_1_1",
+      "tree": "TREE_ANTHRO_FLORENCE",
+      "age": "exploration",
+      "cost": 166,
+      "name": "Guild Communities: Craft Apprenticeships",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_FLORENCE_2",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_1_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_FLORENCE_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_1_2",
+      "tree": "TREE_ANTHRO_FLORENCE",
+      "age": "exploration",
+      "cost": 166,
+      "name": "Guild Communities: Works Councils",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_FLORENCE_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_1_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_FLORENCE_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_2_1",
+      "tree": "TREE_ANTHRO_FLORENCE",
+      "age": "exploration",
+      "cost": 266,
+      "name": "Textile Workshops: Merchant Ledgers",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_FLORENCE_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_2_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_2_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_FLORENCE_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_2_2",
+      "tree": "TREE_ANTHRO_FLORENCE",
+      "age": "exploration",
+      "cost": 266,
+      "name": "Textile Workshops: Exchange Arbitration",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_FLORENCE_1",
+      "yield": "CULTURE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_2_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_2_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_FLORENCE_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_3_1",
+      "tree": "TREE_ANTHRO_FLORENCE",
+      "age": "exploration",
+      "cost": 266,
+      "name": "Banking Networks: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_FLORENCE_2",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_3_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_3_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_FLORENCE_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_3_2",
+      "tree": "TREE_ANTHRO_FLORENCE",
+      "age": "exploration",
+      "cost": 266,
+      "name": "Banking Networks: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_FLORENCE_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_3_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_3_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_FLORENCE_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_4_1",
+      "tree": "TREE_ANTHRO_FLORENCE",
+      "age": "exploration",
+      "cost": 433,
+      "name": "Workshop Learning: Scholarly Correspondence",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_FLORENCE_1",
+      "yield": "SCIENCE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_4_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_FLORENCE_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_4_2",
+      "tree": "TREE_ANTHRO_FLORENCE",
+      "age": "exploration",
+      "cost": 433,
+      "name": "Workshop Learning: Observation Archives",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_FLORENCE_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_4_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_FLORENCE_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_5_1",
+      "tree": "TREE_ANTHRO_FLORENCE",
+      "age": "exploration",
+      "cost": 433,
+      "name": "Civic Patronage: Recitation Houses",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_FLORENCE_2",
+      "yield": "CULTURE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_5_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_FLORENCE_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_5_2",
+      "tree": "TREE_ANTHRO_FLORENCE",
+      "age": "exploration",
+      "cost": 433,
+      "name": "Civic Patronage: Patronage Assemblies",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_FLORENCE_2",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_5_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_FLORENCE_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_6_1",
+      "tree": "TREE_ANTHRO_FLORENCE",
+      "age": "exploration",
+      "cost": 700,
+      "name": "Republic and Signoria: Community Compacts",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_FLORENCE_1",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_6_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_6_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_FLORENCE_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_6_2",
+      "tree": "TREE_ANTHRO_FLORENCE",
+      "age": "exploration",
+      "cost": 700,
+      "name": "Republic and Signoria: Mediation Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_FLORENCE_1",
+      "yield": "FOOD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_6_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_FLORENCE_6_2_2"
+      ]
+    },
+    {
       "original": "NODE_ANTHRO_FRANKS_1",
       "node": "NODE_ANTHRO_EXP_ANTHRO_FRANKS_1_1",
       "tree": "TREE_ANTHRO_FRANKS",
@@ -24783,6 +26247,180 @@
       ]
     },
     {
+      "original": "NODE_ANTHRO_PUEBLO_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_1_1",
+      "tree": "TREE_ANTHRO_PUEBLO",
+      "age": "exploration",
+      "cost": 166,
+      "name": "Dryland Fields: Seed Stewardship",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_PUEBLO_2",
+      "yield": "FOOD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_1_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_PUEBLO_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_1_2",
+      "tree": "TREE_ANTHRO_PUEBLO",
+      "age": "exploration",
+      "cost": 166,
+      "name": "Dryland Fields: Harvest Agreements",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_PUEBLO_2",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_1_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_PUEBLO_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_2_1",
+      "tree": "TREE_ANTHRO_PUEBLO",
+      "age": "exploration",
+      "cost": 266,
+      "name": "Runoff Stewardship: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_PUEBLO_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_2_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_2_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_PUEBLO_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_2_2",
+      "tree": "TREE_ANTHRO_PUEBLO",
+      "age": "exploration",
+      "cost": 266,
+      "name": "Runoff Stewardship: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_PUEBLO_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_2_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_2_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_PUEBLO_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_3_1",
+      "tree": "TREE_ANTHRO_PUEBLO",
+      "age": "exploration",
+      "cost": 266,
+      "name": "Pottery Knowledge: Recitation Houses",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_PUEBLO_2",
+      "yield": "CULTURE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_3_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_3_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_PUEBLO_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_3_2",
+      "tree": "TREE_ANTHRO_PUEBLO",
+      "age": "exploration",
+      "cost": 266,
+      "name": "Pottery Knowledge: Patronage Assemblies",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_PUEBLO_2",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_3_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_3_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_PUEBLO_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_4_1",
+      "tree": "TREE_ANTHRO_PUEBLO",
+      "age": "exploration",
+      "cost": 433,
+      "name": "Plaza Communities: Community Compacts",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_PUEBLO_1",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_4_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_PUEBLO_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_4_2",
+      "tree": "TREE_ANTHRO_PUEBLO",
+      "age": "exploration",
+      "cost": 433,
+      "name": "Plaza Communities: Mediation Councils",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_PUEBLO_1",
+      "yield": "FOOD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_4_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_PUEBLO_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_5_1",
+      "tree": "TREE_ANTHRO_PUEBLO",
+      "age": "exploration",
+      "cost": 433,
+      "name": "Regional Exchange: Craft Apprenticeships",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_PUEBLO_2",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_5_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_PUEBLO_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_5_2",
+      "tree": "TREE_ANTHRO_PUEBLO",
+      "age": "exploration",
+      "cost": 433,
+      "name": "Regional Exchange: Works Councils",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_PUEBLO_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_5_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_PUEBLO_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_6_1",
+      "tree": "TREE_ANTHRO_PUEBLO",
+      "age": "exploration",
+      "cost": 700,
+      "name": "Independent Towns: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_PUEBLO_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_6_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_6_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_PUEBLO_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_6_2",
+      "tree": "TREE_ANTHRO_PUEBLO",
+      "age": "exploration",
+      "cost": 700,
+      "name": "Independent Towns: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_PUEBLO_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_6_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_PUEBLO_6_2_2"
+      ]
+    },
+    {
       "original": "NODE_ANTHRO_PURUPECHA_1",
       "node": "NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_1_1",
       "tree": "TREE_ANTHRO_PURUPECHA",
@@ -25305,177 +26943,177 @@
       ]
     },
     {
-      "original": "NODE_ANTHRO_TAINO_EXPLORATION_1",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_1_1",
-      "tree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "original": "NODE_ANTHRO_TAINO_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_1_1",
+      "tree": "TREE_ANTHRO_TAINO",
       "age": "exploration",
       "cost": 166,
       "name": "Conuco Husbandry: Seed Stewardship",
       "depth": 1,
-      "building": "BUILDING_ANTHRO_TAINO_EXPLORATION_2",
+      "building": "BUILDING_ANTHRO_TAINO_2",
       "yield": "FOOD",
       "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_1_1_1"
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_1_1_1"
       ]
     },
     {
-      "original": "NODE_ANTHRO_TAINO_EXPLORATION_1",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_1_2",
-      "tree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "original": "NODE_ANTHRO_TAINO_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_1_2",
+      "tree": "TREE_ANTHRO_TAINO",
       "age": "exploration",
       "cost": 166,
       "name": "Conuco Husbandry: Harvest Agreements",
       "depth": 1,
-      "building": "BUILDING_ANTHRO_TAINO_EXPLORATION_2",
+      "building": "BUILDING_ANTHRO_TAINO_2",
       "yield": "HAPPINESS",
       "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_1_2_1"
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_1_2_1"
       ]
     },
     {
-      "original": "NODE_ANTHRO_TAINO_EXPLORATION_2",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_2_1",
-      "tree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "original": "NODE_ANTHRO_TAINO_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_2_1",
+      "tree": "TREE_ANTHRO_TAINO",
       "age": "exploration",
       "cost": 266,
       "name": "Household Reciprocity: Seed Stewardship",
       "depth": 2,
-      "building": "BUILDING_ANTHRO_TAINO_EXPLORATION_1",
+      "building": "BUILDING_ANTHRO_TAINO_1",
       "yield": "FOOD",
       "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_2_1_1",
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_2_1_2"
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_2_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_2_1_2"
       ]
     },
     {
-      "original": "NODE_ANTHRO_TAINO_EXPLORATION_2",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_2_2",
-      "tree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "original": "NODE_ANTHRO_TAINO_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_2_2",
+      "tree": "TREE_ANTHRO_TAINO",
       "age": "exploration",
       "cost": 266,
       "name": "Household Reciprocity: Harvest Agreements",
       "depth": 2,
-      "building": "BUILDING_ANTHRO_TAINO_EXPLORATION_1",
+      "building": "BUILDING_ANTHRO_TAINO_1",
       "yield": "HAPPINESS",
       "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_2_2_1",
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_2_2_2"
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_2_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_2_2_2"
       ]
     },
     {
-      "original": "NODE_ANTHRO_TAINO_EXPLORATION_3",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_3_1",
-      "tree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "original": "NODE_ANTHRO_TAINO_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_3_1",
+      "tree": "TREE_ANTHRO_TAINO",
       "age": "exploration",
       "cost": 266,
       "name": "Areito Gatherings: Recitation Houses",
       "depth": 2,
-      "building": "BUILDING_ANTHRO_TAINO_EXPLORATION_2",
+      "building": "BUILDING_ANTHRO_TAINO_2",
       "yield": "CULTURE",
       "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_3_1_1",
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_3_1_2"
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_3_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_3_1_2"
       ]
     },
     {
-      "original": "NODE_ANTHRO_TAINO_EXPLORATION_3",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_3_2",
-      "tree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "original": "NODE_ANTHRO_TAINO_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_3_2",
+      "tree": "TREE_ANTHRO_TAINO",
       "age": "exploration",
       "cost": 266,
       "name": "Areito Gatherings: Patronage Assemblies",
       "depth": 2,
-      "building": "BUILDING_ANTHRO_TAINO_EXPLORATION_2",
+      "building": "BUILDING_ANTHRO_TAINO_2",
       "yield": "HAPPINESS",
       "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_3_2_1",
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_3_2_2"
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_3_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_3_2_2"
       ]
     },
     {
-      "original": "NODE_ANTHRO_TAINO_EXPLORATION_4",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_4_1",
-      "tree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "original": "NODE_ANTHRO_TAINO_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_4_1",
+      "tree": "TREE_ANTHRO_TAINO",
       "age": "exploration",
       "cost": 433,
       "name": "Canoe Relationships: Craft Apprenticeships",
       "depth": 1,
-      "building": "BUILDING_ANTHRO_TAINO_EXPLORATION_1",
+      "building": "BUILDING_ANTHRO_TAINO_1",
       "yield": "PRODUCTION",
       "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_4_1_1"
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_4_1_1"
       ]
     },
     {
-      "original": "NODE_ANTHRO_TAINO_EXPLORATION_4",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_4_2",
-      "tree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "original": "NODE_ANTHRO_TAINO_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_4_2",
+      "tree": "TREE_ANTHRO_TAINO",
       "age": "exploration",
       "cost": 433,
       "name": "Canoe Relationships: Works Councils",
       "depth": 1,
-      "building": "BUILDING_ANTHRO_TAINO_EXPLORATION_1",
+      "building": "BUILDING_ANTHRO_TAINO_1",
       "yield": "GOLD",
       "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_4_2_1"
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_4_2_1"
       ]
     },
     {
-      "original": "NODE_ANTHRO_TAINO_EXPLORATION_5",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_5_1",
-      "tree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "original": "NODE_ANTHRO_TAINO_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_5_1",
+      "tree": "TREE_ANTHRO_TAINO",
       "age": "exploration",
       "cost": 433,
       "name": "Ceremonial Authority: Community Compacts",
       "depth": 1,
-      "building": "BUILDING_ANTHRO_TAINO_EXPLORATION_2",
+      "building": "BUILDING_ANTHRO_TAINO_2",
       "yield": "HAPPINESS",
       "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_5_1_1"
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_5_1_1"
       ]
     },
     {
-      "original": "NODE_ANTHRO_TAINO_EXPLORATION_5",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_5_2",
-      "tree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "original": "NODE_ANTHRO_TAINO_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_5_2",
+      "tree": "TREE_ANTHRO_TAINO",
       "age": "exploration",
       "cost": 433,
       "name": "Ceremonial Authority: Mediation Councils",
       "depth": 1,
-      "building": "BUILDING_ANTHRO_TAINO_EXPLORATION_2",
+      "building": "BUILDING_ANTHRO_TAINO_2",
       "yield": "FOOD",
       "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_5_2_1"
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_5_2_1"
       ]
     },
     {
-      "original": "NODE_ANTHRO_TAINO_EXPLORATION_6",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_6_1",
-      "tree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "original": "NODE_ANTHRO_TAINO_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_6_1",
+      "tree": "TREE_ANTHRO_TAINO",
       "age": "exploration",
       "cost": 700,
       "name": "Cacicazgo Relationships: Recitation Houses",
       "depth": 2,
-      "building": "BUILDING_ANTHRO_TAINO_EXPLORATION_1",
+      "building": "BUILDING_ANTHRO_TAINO_1",
       "yield": "CULTURE",
       "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_6_1_1",
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_6_1_2"
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_6_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_6_1_2"
       ]
     },
     {
-      "original": "NODE_ANTHRO_TAINO_EXPLORATION_6",
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_6_2",
-      "tree": "TREE_ANTHRO_TAINO_EXPLORATION",
+      "original": "NODE_ANTHRO_TAINO_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_6_2",
+      "tree": "TREE_ANTHRO_TAINO",
       "age": "exploration",
       "cost": 700,
       "name": "Cacicazgo Relationships: Patronage Assemblies",
       "depth": 2,
-      "building": "BUILDING_ANTHRO_TAINO_EXPLORATION_1",
+      "building": "BUILDING_ANTHRO_TAINO_1",
       "yield": "HAPPINESS",
       "policies": [
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_6_2_1",
-        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_6_2_2"
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_6_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_TAINO_6_2_2"
       ]
     },
     {
@@ -29840,6 +31478,180 @@
       "policies": [
         "TRADITION_ANTHRO_EXP_ANTHRO_ASHANTI_6_2_1",
         "TRADITION_ANTHRO_EXP_ANTHRO_ASHANTI_6_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGIUM_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_1_1",
+      "tree": "TREE_ANTHRO_BELGIUM",
+      "age": "modern",
+      "cost": 333,
+      "name": "Industrial Workshops: Craft Apprenticeships",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_BELGIUM_2",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_1_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGIUM_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_1_2",
+      "tree": "TREE_ANTHRO_BELGIUM",
+      "age": "modern",
+      "cost": 333,
+      "name": "Industrial Workshops: Works Councils",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_BELGIUM_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_1_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGIUM_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_2_1",
+      "tree": "TREE_ANTHRO_BELGIUM",
+      "age": "modern",
+      "cost": 533,
+      "name": "Technical Education: Scholarly Correspondence",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_BELGIUM_1",
+      "yield": "SCIENCE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_2_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_2_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGIUM_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_2_2",
+      "tree": "TREE_ANTHRO_BELGIUM",
+      "age": "modern",
+      "cost": 533,
+      "name": "Technical Education: Observation Archives",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_BELGIUM_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_2_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_2_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGIUM_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_3_1",
+      "tree": "TREE_ANTHRO_BELGIUM",
+      "age": "modern",
+      "cost": 533,
+      "name": "Railway Networks: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_BELGIUM_2",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_3_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_3_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGIUM_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_3_2",
+      "tree": "TREE_ANTHRO_BELGIUM",
+      "age": "modern",
+      "cost": 533,
+      "name": "Railway Networks: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_BELGIUM_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_3_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_3_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGIUM_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_4_1",
+      "tree": "TREE_ANTHRO_BELGIUM",
+      "age": "modern",
+      "cost": 866,
+      "name": "Commercial Cities: Craft Apprenticeships",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_BELGIUM_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_4_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGIUM_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_4_2",
+      "tree": "TREE_ANTHRO_BELGIUM",
+      "age": "modern",
+      "cost": 866,
+      "name": "Commercial Cities: Works Councils",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_BELGIUM_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_4_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGIUM_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_5_1",
+      "tree": "TREE_ANTHRO_BELGIUM",
+      "age": "modern",
+      "cost": 866,
+      "name": "Civic Association: Community Compacts",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_BELGIUM_2",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_5_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGIUM_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_5_2",
+      "tree": "TREE_ANTHRO_BELGIUM",
+      "age": "modern",
+      "cost": 866,
+      "name": "Civic Association: Mediation Councils",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_BELGIUM_2",
+      "yield": "FOOD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_5_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGIUM_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_6_1",
+      "tree": "TREE_ANTHRO_BELGIUM",
+      "age": "modern",
+      "cost": 1400,
+      "name": "Constitutional Institutions: Recitation Houses",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_BELGIUM_1",
+      "yield": "CULTURE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_6_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_6_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_BELGIUM_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_6_2",
+      "tree": "TREE_ANTHRO_BELGIUM",
+      "age": "modern",
+      "cost": 1400,
+      "name": "Constitutional Institutions: Patronage Assemblies",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_BELGIUM_1",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_6_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_BELGIUM_6_2_2"
       ]
     },
     {
@@ -36920,6 +38732,36 @@
       140,
       140
     ],
+    "NODE_ANTHRO_BELGAE_1": [
+      34,
+      33,
+      33
+    ],
+    "NODE_ANTHRO_BELGAE_2": [
+      54,
+      53,
+      53
+    ],
+    "NODE_ANTHRO_BELGAE_3": [
+      54,
+      53,
+      53
+    ],
+    "NODE_ANTHRO_BELGAE_4": [
+      88,
+      86,
+      86
+    ],
+    "NODE_ANTHRO_BELGAE_5": [
+      88,
+      86,
+      86
+    ],
+    "NODE_ANTHRO_BELGAE_6": [
+      140,
+      140,
+      140
+    ],
     "NODE_ANTHRO_BRITONS_1": [
       34,
       33,
@@ -37160,6 +39002,36 @@
       140,
       140
     ],
+    "NODE_ANTHRO_ORINOCO_1": [
+      34,
+      33,
+      33
+    ],
+    "NODE_ANTHRO_ORINOCO_2": [
+      54,
+      53,
+      53
+    ],
+    "NODE_ANTHRO_ORINOCO_3": [
+      54,
+      53,
+      53
+    ],
+    "NODE_ANTHRO_ORINOCO_4": [
+      88,
+      86,
+      86
+    ],
+    "NODE_ANTHRO_ORINOCO_5": [
+      88,
+      86,
+      86
+    ],
+    "NODE_ANTHRO_ORINOCO_6": [
+      140,
+      140,
+      140
+    ],
     "NODE_ANTHRO_PICTISH_1": [
       34,
       33,
@@ -37280,36 +39152,6 @@
       140,
       140
     ],
-    "NODE_ANTHRO_TAINO_1": [
-      34,
-      33,
-      33
-    ],
-    "NODE_ANTHRO_TAINO_2": [
-      54,
-      53,
-      53
-    ],
-    "NODE_ANTHRO_TAINO_3": [
-      54,
-      53,
-      53
-    ],
-    "NODE_ANTHRO_TAINO_4": [
-      88,
-      86,
-      86
-    ],
-    "NODE_ANTHRO_TAINO_5": [
-      88,
-      86,
-      86
-    ],
-    "NODE_ANTHRO_TAINO_6": [
-      140,
-      140,
-      140
-    ],
     "NODE_ANTHRO_THRACE_1": [
       34,
       33,
@@ -37336,6 +39178,36 @@
       86
     ],
     "NODE_ANTHRO_THRACE_6": [
+      140,
+      140,
+      140
+    ],
+    "NODE_ANTHRO_TYRE_1": [
+      34,
+      33,
+      33
+    ],
+    "NODE_ANTHRO_TYRE_2": [
+      54,
+      53,
+      53
+    ],
+    "NODE_ANTHRO_TYRE_3": [
+      54,
+      53,
+      53
+    ],
+    "NODE_ANTHRO_TYRE_4": [
+      88,
+      86,
+      86
+    ],
+    "NODE_ANTHRO_TYRE_5": [
+      88,
+      86,
+      86
+    ],
+    "NODE_ANTHRO_TYRE_6": [
       140,
       140,
       140
@@ -38155,6 +40027,66 @@
       700,
       700
     ],
+    "NODE_ANTHRO_DUTCH_1": [
+      168,
+      166,
+      166
+    ],
+    "NODE_ANTHRO_DUTCH_2": [
+      268,
+      266,
+      266
+    ],
+    "NODE_ANTHRO_DUTCH_3": [
+      268,
+      266,
+      266
+    ],
+    "NODE_ANTHRO_DUTCH_4": [
+      434,
+      433,
+      433
+    ],
+    "NODE_ANTHRO_DUTCH_5": [
+      434,
+      433,
+      433
+    ],
+    "NODE_ANTHRO_DUTCH_6": [
+      700,
+      700,
+      700
+    ],
+    "NODE_ANTHRO_FLORENCE_1": [
+      168,
+      166,
+      166
+    ],
+    "NODE_ANTHRO_FLORENCE_2": [
+      268,
+      266,
+      266
+    ],
+    "NODE_ANTHRO_FLORENCE_3": [
+      268,
+      266,
+      266
+    ],
+    "NODE_ANTHRO_FLORENCE_4": [
+      434,
+      433,
+      433
+    ],
+    "NODE_ANTHRO_FLORENCE_5": [
+      434,
+      433,
+      433
+    ],
+    "NODE_ANTHRO_FLORENCE_6": [
+      700,
+      700,
+      700
+    ],
     "NODE_ANTHRO_FRANKS_1": [
       168,
       166,
@@ -38455,6 +40387,36 @@
       700,
       700
     ],
+    "NODE_ANTHRO_PUEBLO_1": [
+      168,
+      166,
+      166
+    ],
+    "NODE_ANTHRO_PUEBLO_2": [
+      268,
+      266,
+      266
+    ],
+    "NODE_ANTHRO_PUEBLO_3": [
+      268,
+      266,
+      266
+    ],
+    "NODE_ANTHRO_PUEBLO_4": [
+      434,
+      433,
+      433
+    ],
+    "NODE_ANTHRO_PUEBLO_5": [
+      434,
+      433,
+      433
+    ],
+    "NODE_ANTHRO_PUEBLO_6": [
+      700,
+      700,
+      700
+    ],
     "NODE_ANTHRO_PURUPECHA_1": [
       168,
       166,
@@ -38545,32 +40507,32 @@
       700,
       700
     ],
-    "NODE_ANTHRO_TAINO_EXPLORATION_1": [
+    "NODE_ANTHRO_TAINO_1": [
       168,
       166,
       166
     ],
-    "NODE_ANTHRO_TAINO_EXPLORATION_2": [
+    "NODE_ANTHRO_TAINO_2": [
       268,
       266,
       266
     ],
-    "NODE_ANTHRO_TAINO_EXPLORATION_3": [
+    "NODE_ANTHRO_TAINO_3": [
       268,
       266,
       266
     ],
-    "NODE_ANTHRO_TAINO_EXPLORATION_4": [
+    "NODE_ANTHRO_TAINO_4": [
       434,
       433,
       433
     ],
-    "NODE_ANTHRO_TAINO_EXPLORATION_5": [
+    "NODE_ANTHRO_TAINO_5": [
       434,
       433,
       433
     ],
-    "NODE_ANTHRO_TAINO_EXPLORATION_6": [
+    "NODE_ANTHRO_TAINO_6": [
       700,
       700,
       700
@@ -39336,6 +41298,36 @@
       866
     ],
     "NODE_ANTHRO_ASHANTI_6": [
+      1400,
+      1400,
+      1400
+    ],
+    "NODE_ANTHRO_BELGIUM_1": [
+      334,
+      333,
+      333
+    ],
+    "NODE_ANTHRO_BELGIUM_2": [
+      534,
+      533,
+      533
+    ],
+    "NODE_ANTHRO_BELGIUM_3": [
+      534,
+      533,
+      533
+    ],
+    "NODE_ANTHRO_BELGIUM_4": [
+      868,
+      866,
+      866
+    ],
+    "NODE_ANTHRO_BELGIUM_5": [
+      868,
+      866,
+      866
+    ],
+    "NODE_ANTHRO_BELGIUM_6": [
       1400,
       1400,
       1400
@@ -40687,6 +42679,54 @@
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_AZTEC_6_2"
     },
     {
+      "node": "NODE_ANTHRO_BELGAE_1",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_1_2"
+    },
+    {
+      "node": "NODE_ANTHRO_BELGAE_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_2_2"
+    },
+    {
+      "node": "NODE_ANTHRO_BELGAE_3",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_3_2"
+    },
+    {
+      "node": "NODE_ANTHRO_BELGAE_4",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_4_2"
+    },
+    {
+      "node": "NODE_ANTHRO_BELGAE_5",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_5_2"
+    },
+    {
+      "node": "NODE_ANTHRO_BELGAE_6",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_6_2"
+    },
+    {
+      "node": "NODE_ANTHRO_BELGIUM_1",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_1_2"
+    },
+    {
+      "node": "NODE_ANTHRO_BELGIUM_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_2_2"
+    },
+    {
+      "node": "NODE_ANTHRO_BELGIUM_3",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_3_2"
+    },
+    {
+      "node": "NODE_ANTHRO_BELGIUM_4",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_4_2"
+    },
+    {
+      "node": "NODE_ANTHRO_BELGIUM_5",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_5_2"
+    },
+    {
+      "node": "NODE_ANTHRO_BELGIUM_6",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_6_2"
+    },
+    {
       "node": "NODE_ANTHRO_BERBER_1",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BERBER_1_2"
     },
@@ -40853,6 +42893,30 @@
     {
       "node": "NODE_ANTHRO_DOMINICAN_6",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_DOMINICAN_6_2"
+    },
+    {
+      "node": "NODE_ANTHRO_DUTCH_1",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_1_2"
+    },
+    {
+      "node": "NODE_ANTHRO_DUTCH_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_2_2"
+    },
+    {
+      "node": "NODE_ANTHRO_DUTCH_3",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_3_2"
+    },
+    {
+      "node": "NODE_ANTHRO_DUTCH_4",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_4_2"
+    },
+    {
+      "node": "NODE_ANTHRO_DUTCH_5",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_5_2"
+    },
+    {
+      "node": "NODE_ANTHRO_DUTCH_6",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_6_2"
     },
     {
       "node": "NODE_ANTHRO_EXP_ANTHRO_AFGHANISTAN_1_2",
@@ -41191,6 +43255,102 @@
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_AZTEC_6_1"
     },
     {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_1_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_1_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_2_1",
+      "prerequisite": "NODE_ANTHRO_BELGAE_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_2_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_2_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_3_1",
+      "prerequisite": "NODE_ANTHRO_BELGAE_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_3_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_3_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_4_1",
+      "prerequisite": "NODE_ANTHRO_BELGAE_2"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_4_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_4_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_5_1",
+      "prerequisite": "NODE_ANTHRO_BELGAE_3"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_5_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_5_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_6_1",
+      "prerequisite": "NODE_ANTHRO_BELGAE_4"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_6_1",
+      "prerequisite": "NODE_ANTHRO_BELGAE_5"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_6_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGAE_6_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_1_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_1_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_2_1",
+      "prerequisite": "NODE_ANTHRO_BELGIUM_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_2_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_2_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_3_1",
+      "prerequisite": "NODE_ANTHRO_BELGIUM_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_3_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_3_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_4_1",
+      "prerequisite": "NODE_ANTHRO_BELGIUM_2"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_4_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_4_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_5_1",
+      "prerequisite": "NODE_ANTHRO_BELGIUM_3"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_5_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_5_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_6_1",
+      "prerequisite": "NODE_ANTHRO_BELGIUM_4"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_6_1",
+      "prerequisite": "NODE_ANTHRO_BELGIUM_5"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_6_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_6_1"
+    },
+    {
       "node": "NODE_ANTHRO_EXP_ANTHRO_BERBER_1_2",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_BERBER_1_1"
     },
@@ -41525,6 +43685,102 @@
     {
       "node": "NODE_ANTHRO_EXP_ANTHRO_DOMINICAN_6_2",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_DOMINICAN_6_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_1_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_1_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_2_1",
+      "prerequisite": "NODE_ANTHRO_DUTCH_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_2_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_2_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_3_1",
+      "prerequisite": "NODE_ANTHRO_DUTCH_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_3_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_3_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_4_1",
+      "prerequisite": "NODE_ANTHRO_DUTCH_2"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_4_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_4_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_5_1",
+      "prerequisite": "NODE_ANTHRO_DUTCH_3"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_5_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_5_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_6_1",
+      "prerequisite": "NODE_ANTHRO_DUTCH_4"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_6_1",
+      "prerequisite": "NODE_ANTHRO_DUTCH_5"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_6_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_DUTCH_6_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_1_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_1_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_2_1",
+      "prerequisite": "NODE_ANTHRO_FLORENCE_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_2_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_2_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_3_1",
+      "prerequisite": "NODE_ANTHRO_FLORENCE_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_3_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_3_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_4_1",
+      "prerequisite": "NODE_ANTHRO_FLORENCE_2"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_4_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_4_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_5_1",
+      "prerequisite": "NODE_ANTHRO_FLORENCE_3"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_5_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_5_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_6_1",
+      "prerequisite": "NODE_ANTHRO_FLORENCE_4"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_6_1",
+      "prerequisite": "NODE_ANTHRO_FLORENCE_5"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_6_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_6_1"
     },
     {
       "node": "NODE_ANTHRO_EXP_ANTHRO_FRANKS_1_2",
@@ -42631,6 +44887,54 @@
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_NORDIC_6_1"
     },
     {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_1_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_1_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_2_1",
+      "prerequisite": "NODE_ANTHRO_ORINOCO_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_2_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_2_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_3_1",
+      "prerequisite": "NODE_ANTHRO_ORINOCO_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_3_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_3_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_4_1",
+      "prerequisite": "NODE_ANTHRO_ORINOCO_2"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_4_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_4_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_5_1",
+      "prerequisite": "NODE_ANTHRO_ORINOCO_3"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_5_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_5_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_6_1",
+      "prerequisite": "NODE_ANTHRO_ORINOCO_4"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_6_1",
+      "prerequisite": "NODE_ANTHRO_ORINOCO_5"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_6_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_6_1"
+    },
+    {
       "node": "NODE_ANTHRO_EXP_ANTHRO_PAPAL_STATES_1_2",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PAPAL_STATES_1_1"
     },
@@ -42773,6 +45077,54 @@
     {
       "node": "NODE_ANTHRO_EXP_ANTHRO_PORTUGAL_6_2",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PORTUGAL_6_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_1_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_1_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_2_1",
+      "prerequisite": "NODE_ANTHRO_PUEBLO_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_2_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_2_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_3_1",
+      "prerequisite": "NODE_ANTHRO_PUEBLO_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_3_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_3_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_4_1",
+      "prerequisite": "NODE_ANTHRO_PUEBLO_2"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_4_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_4_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_5_1",
+      "prerequisite": "NODE_ANTHRO_PUEBLO_3"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_5_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_5_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_6_1",
+      "prerequisite": "NODE_ANTHRO_PUEBLO_4"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_6_1",
+      "prerequisite": "NODE_ANTHRO_PUEBLO_5"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_6_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_6_1"
     },
     {
       "node": "NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_1_2",
@@ -43303,54 +45655,6 @@
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TAINO_6_1"
     },
     {
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_1_2",
-      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_1_1"
-    },
-    {
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_2_1",
-      "prerequisite": "NODE_ANTHRO_TAINO_EXPLORATION_1"
-    },
-    {
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_2_2",
-      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_2_1"
-    },
-    {
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_3_1",
-      "prerequisite": "NODE_ANTHRO_TAINO_EXPLORATION_1"
-    },
-    {
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_3_2",
-      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_3_1"
-    },
-    {
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_4_1",
-      "prerequisite": "NODE_ANTHRO_TAINO_EXPLORATION_2"
-    },
-    {
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_4_2",
-      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_4_1"
-    },
-    {
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_5_1",
-      "prerequisite": "NODE_ANTHRO_TAINO_EXPLORATION_3"
-    },
-    {
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_5_2",
-      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_5_1"
-    },
-    {
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_6_1",
-      "prerequisite": "NODE_ANTHRO_TAINO_EXPLORATION_4"
-    },
-    {
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_6_1",
-      "prerequisite": "NODE_ANTHRO_TAINO_EXPLORATION_5"
-    },
-    {
-      "node": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_6_2",
-      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_6_1"
-    },
-    {
       "node": "NODE_ANTHRO_EXP_ANTHRO_THRACE_1_2",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_THRACE_1_1"
     },
@@ -43445,6 +45749,54 @@
     {
       "node": "NODE_ANTHRO_EXP_ANTHRO_TIMURIDS_6_2",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TIMURIDS_6_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_1_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TYRE_1_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_2_1",
+      "prerequisite": "NODE_ANTHRO_TYRE_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_2_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TYRE_2_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_3_1",
+      "prerequisite": "NODE_ANTHRO_TYRE_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_3_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TYRE_3_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_4_1",
+      "prerequisite": "NODE_ANTHRO_TYRE_2"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_4_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TYRE_4_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_5_1",
+      "prerequisite": "NODE_ANTHRO_TYRE_3"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_5_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TYRE_5_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_6_1",
+      "prerequisite": "NODE_ANTHRO_TYRE_4"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_6_1",
+      "prerequisite": "NODE_ANTHRO_TYRE_5"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_TYRE_6_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TYRE_6_1"
     },
     {
       "node": "NODE_ANTHRO_EXP_ANTHRO_VATICAN_1_2",
@@ -47239,6 +49591,30 @@
       "prerequisite": "NODE_ANTHRO_EXP_TECH_MO_URBANIZATION_1"
     },
     {
+      "node": "NODE_ANTHRO_FLORENCE_1",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_1_2"
+    },
+    {
+      "node": "NODE_ANTHRO_FLORENCE_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_2_2"
+    },
+    {
+      "node": "NODE_ANTHRO_FLORENCE_3",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_3_2"
+    },
+    {
+      "node": "NODE_ANTHRO_FLORENCE_4",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_4_2"
+    },
+    {
+      "node": "NODE_ANTHRO_FLORENCE_5",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_5_2"
+    },
+    {
+      "node": "NODE_ANTHRO_FLORENCE_6",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_6_2"
+    },
+    {
       "node": "NODE_ANTHRO_FRANKS_1",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_FRANKS_1_2"
     },
@@ -47791,6 +50167,30 @@
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_NORDIC_6_2"
     },
     {
+      "node": "NODE_ANTHRO_ORINOCO_1",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_1_2"
+    },
+    {
+      "node": "NODE_ANTHRO_ORINOCO_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_2_2"
+    },
+    {
+      "node": "NODE_ANTHRO_ORINOCO_3",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_3_2"
+    },
+    {
+      "node": "NODE_ANTHRO_ORINOCO_4",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_4_2"
+    },
+    {
+      "node": "NODE_ANTHRO_ORINOCO_5",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_5_2"
+    },
+    {
+      "node": "NODE_ANTHRO_ORINOCO_6",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_6_2"
+    },
+    {
       "node": "NODE_ANTHRO_PAPAL_STATES_1",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PAPAL_STATES_1_2"
     },
@@ -47861,6 +50261,30 @@
     {
       "node": "NODE_ANTHRO_PORTUGAL_6",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PORTUGAL_6_2"
+    },
+    {
+      "node": "NODE_ANTHRO_PUEBLO_1",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_1_2"
+    },
+    {
+      "node": "NODE_ANTHRO_PUEBLO_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_2_2"
+    },
+    {
+      "node": "NODE_ANTHRO_PUEBLO_3",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_3_2"
+    },
+    {
+      "node": "NODE_ANTHRO_PUEBLO_4",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_4_2"
+    },
+    {
+      "node": "NODE_ANTHRO_PUEBLO_5",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_5_2"
+    },
+    {
+      "node": "NODE_ANTHRO_PUEBLO_6",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_6_2"
     },
     {
       "node": "NODE_ANTHRO_PURUPECHA_1",
@@ -48127,30 +50551,6 @@
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TAINO_6_2"
     },
     {
-      "node": "NODE_ANTHRO_TAINO_EXPLORATION_1",
-      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_1_2"
-    },
-    {
-      "node": "NODE_ANTHRO_TAINO_EXPLORATION_2",
-      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_2_2"
-    },
-    {
-      "node": "NODE_ANTHRO_TAINO_EXPLORATION_3",
-      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_3_2"
-    },
-    {
-      "node": "NODE_ANTHRO_TAINO_EXPLORATION_4",
-      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_4_2"
-    },
-    {
-      "node": "NODE_ANTHRO_TAINO_EXPLORATION_5",
-      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_5_2"
-    },
-    {
-      "node": "NODE_ANTHRO_TAINO_EXPLORATION_6",
-      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_6_2"
-    },
-    {
       "node": "NODE_ANTHRO_THRACE_1",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_THRACE_1_2"
     },
@@ -48197,6 +50597,30 @@
     {
       "node": "NODE_ANTHRO_TIMURIDS_6",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TIMURIDS_6_2"
+    },
+    {
+      "node": "NODE_ANTHRO_TYRE_1",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TYRE_1_2"
+    },
+    {
+      "node": "NODE_ANTHRO_TYRE_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TYRE_2_2"
+    },
+    {
+      "node": "NODE_ANTHRO_TYRE_3",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TYRE_3_2"
+    },
+    {
+      "node": "NODE_ANTHRO_TYRE_4",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TYRE_4_2"
+    },
+    {
+      "node": "NODE_ANTHRO_TYRE_5",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TYRE_5_2"
+    },
+    {
+      "node": "NODE_ANTHRO_TYRE_6",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_TYRE_6_2"
     },
     {
       "node": "NODE_ANTHRO_VATICAN_1",
@@ -49972,6 +52396,78 @@
       "column": 11,
       "row": 3
     },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGAE_1_1": {
+      "column": 0,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGAE_1_2": {
+      "column": 1,
+      "row": 3
+    },
+    "NODE_ANTHRO_BELGAE_1": {
+      "column": 2,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGAE_2_1": {
+      "column": 3,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGAE_2_2": {
+      "column": 4,
+      "row": 0
+    },
+    "NODE_ANTHRO_BELGAE_2": {
+      "column": 5,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGAE_3_1": {
+      "column": 3,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGAE_3_2": {
+      "column": 4,
+      "row": 6
+    },
+    "NODE_ANTHRO_BELGAE_3": {
+      "column": 5,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGAE_4_1": {
+      "column": 6,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGAE_4_2": {
+      "column": 7,
+      "row": 0
+    },
+    "NODE_ANTHRO_BELGAE_4": {
+      "column": 8,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGAE_5_1": {
+      "column": 6,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGAE_5_2": {
+      "column": 7,
+      "row": 6
+    },
+    "NODE_ANTHRO_BELGAE_5": {
+      "column": 8,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGAE_6_1": {
+      "column": 9,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGAE_6_2": {
+      "column": 10,
+      "row": 3
+    },
+    "NODE_ANTHRO_BELGAE_6": {
+      "column": 11,
+      "row": 3
+    },
     "NODE_ANTHRO_EXP_ANTHRO_BRITONS_1_1": {
       "column": 0,
       "row": 3
@@ -50548,6 +53044,78 @@
       "column": 11,
       "row": 3
     },
+    "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_1_1": {
+      "column": 0,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_1_2": {
+      "column": 1,
+      "row": 3
+    },
+    "NODE_ANTHRO_ORINOCO_1": {
+      "column": 2,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_2_1": {
+      "column": 3,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_2_2": {
+      "column": 4,
+      "row": 0
+    },
+    "NODE_ANTHRO_ORINOCO_2": {
+      "column": 5,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_3_1": {
+      "column": 3,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_3_2": {
+      "column": 4,
+      "row": 6
+    },
+    "NODE_ANTHRO_ORINOCO_3": {
+      "column": 5,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_4_1": {
+      "column": 6,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_4_2": {
+      "column": 7,
+      "row": 0
+    },
+    "NODE_ANTHRO_ORINOCO_4": {
+      "column": 8,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_5_1": {
+      "column": 6,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_5_2": {
+      "column": 7,
+      "row": 6
+    },
+    "NODE_ANTHRO_ORINOCO_5": {
+      "column": 8,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_6_1": {
+      "column": 9,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_6_2": {
+      "column": 10,
+      "row": 3
+    },
+    "NODE_ANTHRO_ORINOCO_6": {
+      "column": 11,
+      "row": 3
+    },
     "NODE_ANTHRO_EXP_ANTHRO_PICTISH_1_1": {
       "column": 0,
       "row": 3
@@ -50836,78 +53404,6 @@
       "column": 11,
       "row": 3
     },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_1_1": {
-      "column": 0,
-      "row": 3
-    },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_1_2": {
-      "column": 1,
-      "row": 3
-    },
-    "NODE_ANTHRO_TAINO_1": {
-      "column": 2,
-      "row": 3
-    },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_2_1": {
-      "column": 3,
-      "row": 0
-    },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_2_2": {
-      "column": 4,
-      "row": 0
-    },
-    "NODE_ANTHRO_TAINO_2": {
-      "column": 5,
-      "row": 0
-    },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_3_1": {
-      "column": 3,
-      "row": 6
-    },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_3_2": {
-      "column": 4,
-      "row": 6
-    },
-    "NODE_ANTHRO_TAINO_3": {
-      "column": 5,
-      "row": 6
-    },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_4_1": {
-      "column": 6,
-      "row": 0
-    },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_4_2": {
-      "column": 7,
-      "row": 0
-    },
-    "NODE_ANTHRO_TAINO_4": {
-      "column": 8,
-      "row": 0
-    },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_5_1": {
-      "column": 6,
-      "row": 6
-    },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_5_2": {
-      "column": 7,
-      "row": 6
-    },
-    "NODE_ANTHRO_TAINO_5": {
-      "column": 8,
-      "row": 6
-    },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_6_1": {
-      "column": 9,
-      "row": 3
-    },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_6_2": {
-      "column": 10,
-      "row": 3
-    },
-    "NODE_ANTHRO_TAINO_6": {
-      "column": 11,
-      "row": 3
-    },
     "NODE_ANTHRO_EXP_ANTHRO_THRACE_1_1": {
       "column": 0,
       "row": 3
@@ -50977,6 +53473,78 @@
       "row": 3
     },
     "NODE_ANTHRO_THRACE_6": {
+      "column": 11,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_TYRE_1_1": {
+      "column": 0,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_TYRE_1_2": {
+      "column": 1,
+      "row": 3
+    },
+    "NODE_ANTHRO_TYRE_1": {
+      "column": 2,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_TYRE_2_1": {
+      "column": 3,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_TYRE_2_2": {
+      "column": 4,
+      "row": 0
+    },
+    "NODE_ANTHRO_TYRE_2": {
+      "column": 5,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_TYRE_3_1": {
+      "column": 3,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_TYRE_3_2": {
+      "column": 4,
+      "row": 6
+    },
+    "NODE_ANTHRO_TYRE_3": {
+      "column": 5,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_TYRE_4_1": {
+      "column": 6,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_TYRE_4_2": {
+      "column": 7,
+      "row": 0
+    },
+    "NODE_ANTHRO_TYRE_4": {
+      "column": 8,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_TYRE_5_1": {
+      "column": 6,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_TYRE_5_2": {
+      "column": 7,
+      "row": 6
+    },
+    "NODE_ANTHRO_TYRE_5": {
+      "column": 8,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_TYRE_6_1": {
+      "column": 9,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_TYRE_6_2": {
+      "column": 10,
+      "row": 3
+    },
+    "NODE_ANTHRO_TYRE_6": {
       "column": 11,
       "row": 3
     },
@@ -52936,6 +55504,150 @@
       "column": 11,
       "row": 3
     },
+    "NODE_ANTHRO_EXP_ANTHRO_DUTCH_1_1": {
+      "column": 0,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_DUTCH_1_2": {
+      "column": 1,
+      "row": 3
+    },
+    "NODE_ANTHRO_DUTCH_1": {
+      "column": 2,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_DUTCH_2_1": {
+      "column": 3,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_DUTCH_2_2": {
+      "column": 4,
+      "row": 0
+    },
+    "NODE_ANTHRO_DUTCH_2": {
+      "column": 5,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_DUTCH_3_1": {
+      "column": 3,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_DUTCH_3_2": {
+      "column": 4,
+      "row": 6
+    },
+    "NODE_ANTHRO_DUTCH_3": {
+      "column": 5,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_DUTCH_4_1": {
+      "column": 6,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_DUTCH_4_2": {
+      "column": 7,
+      "row": 0
+    },
+    "NODE_ANTHRO_DUTCH_4": {
+      "column": 8,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_DUTCH_5_1": {
+      "column": 6,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_DUTCH_5_2": {
+      "column": 7,
+      "row": 6
+    },
+    "NODE_ANTHRO_DUTCH_5": {
+      "column": 8,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_DUTCH_6_1": {
+      "column": 9,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_DUTCH_6_2": {
+      "column": 10,
+      "row": 3
+    },
+    "NODE_ANTHRO_DUTCH_6": {
+      "column": 11,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_1_1": {
+      "column": 0,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_1_2": {
+      "column": 1,
+      "row": 3
+    },
+    "NODE_ANTHRO_FLORENCE_1": {
+      "column": 2,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_2_1": {
+      "column": 3,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_2_2": {
+      "column": 4,
+      "row": 0
+    },
+    "NODE_ANTHRO_FLORENCE_2": {
+      "column": 5,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_3_1": {
+      "column": 3,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_3_2": {
+      "column": 4,
+      "row": 6
+    },
+    "NODE_ANTHRO_FLORENCE_3": {
+      "column": 5,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_4_1": {
+      "column": 6,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_4_2": {
+      "column": 7,
+      "row": 0
+    },
+    "NODE_ANTHRO_FLORENCE_4": {
+      "column": 8,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_5_1": {
+      "column": 6,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_5_2": {
+      "column": 7,
+      "row": 6
+    },
+    "NODE_ANTHRO_FLORENCE_5": {
+      "column": 8,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_6_1": {
+      "column": 9,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_FLORENCE_6_2": {
+      "column": 10,
+      "row": 3
+    },
+    "NODE_ANTHRO_FLORENCE_6": {
+      "column": 11,
+      "row": 3
+    },
     "NODE_ANTHRO_EXP_ANTHRO_FRANKS_1_1": {
       "column": 0,
       "row": 3
@@ -53656,6 +56368,78 @@
       "column": 11,
       "row": 3
     },
+    "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_1_1": {
+      "column": 0,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_1_2": {
+      "column": 1,
+      "row": 3
+    },
+    "NODE_ANTHRO_PUEBLO_1": {
+      "column": 2,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_2_1": {
+      "column": 3,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_2_2": {
+      "column": 4,
+      "row": 0
+    },
+    "NODE_ANTHRO_PUEBLO_2": {
+      "column": 5,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_3_1": {
+      "column": 3,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_3_2": {
+      "column": 4,
+      "row": 6
+    },
+    "NODE_ANTHRO_PUEBLO_3": {
+      "column": 5,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_4_1": {
+      "column": 6,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_4_2": {
+      "column": 7,
+      "row": 0
+    },
+    "NODE_ANTHRO_PUEBLO_4": {
+      "column": 8,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_5_1": {
+      "column": 6,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_5_2": {
+      "column": 7,
+      "row": 6
+    },
+    "NODE_ANTHRO_PUEBLO_5": {
+      "column": 8,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_6_1": {
+      "column": 9,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_PUEBLO_6_2": {
+      "column": 10,
+      "row": 3
+    },
+    "NODE_ANTHRO_PUEBLO_6": {
+      "column": 11,
+      "row": 3
+    },
     "NODE_ANTHRO_EXP_ANTHRO_PURUPECHA_1_1": {
       "column": 0,
       "row": 3
@@ -53872,75 +56656,75 @@
       "column": 11,
       "row": 3
     },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_1_1": {
+    "NODE_ANTHRO_EXP_ANTHRO_TAINO_1_1": {
       "column": 0,
       "row": 3
     },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_1_2": {
+    "NODE_ANTHRO_EXP_ANTHRO_TAINO_1_2": {
       "column": 1,
       "row": 3
     },
-    "NODE_ANTHRO_TAINO_EXPLORATION_1": {
+    "NODE_ANTHRO_TAINO_1": {
       "column": 2,
       "row": 3
     },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_2_1": {
+    "NODE_ANTHRO_EXP_ANTHRO_TAINO_2_1": {
       "column": 3,
       "row": 0
     },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_2_2": {
+    "NODE_ANTHRO_EXP_ANTHRO_TAINO_2_2": {
       "column": 4,
       "row": 0
     },
-    "NODE_ANTHRO_TAINO_EXPLORATION_2": {
+    "NODE_ANTHRO_TAINO_2": {
       "column": 5,
       "row": 0
     },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_3_1": {
+    "NODE_ANTHRO_EXP_ANTHRO_TAINO_3_1": {
       "column": 3,
       "row": 6
     },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_3_2": {
+    "NODE_ANTHRO_EXP_ANTHRO_TAINO_3_2": {
       "column": 4,
       "row": 6
     },
-    "NODE_ANTHRO_TAINO_EXPLORATION_3": {
+    "NODE_ANTHRO_TAINO_3": {
       "column": 5,
       "row": 6
     },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_4_1": {
+    "NODE_ANTHRO_EXP_ANTHRO_TAINO_4_1": {
       "column": 6,
       "row": 0
     },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_4_2": {
+    "NODE_ANTHRO_EXP_ANTHRO_TAINO_4_2": {
       "column": 7,
       "row": 0
     },
-    "NODE_ANTHRO_TAINO_EXPLORATION_4": {
+    "NODE_ANTHRO_TAINO_4": {
       "column": 8,
       "row": 0
     },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_5_1": {
+    "NODE_ANTHRO_EXP_ANTHRO_TAINO_5_1": {
       "column": 6,
       "row": 6
     },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_5_2": {
+    "NODE_ANTHRO_EXP_ANTHRO_TAINO_5_2": {
       "column": 7,
       "row": 6
     },
-    "NODE_ANTHRO_TAINO_EXPLORATION_5": {
+    "NODE_ANTHRO_TAINO_5": {
       "column": 8,
       "row": 6
     },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_6_1": {
+    "NODE_ANTHRO_EXP_ANTHRO_TAINO_6_1": {
       "column": 9,
       "row": 3
     },
-    "NODE_ANTHRO_EXP_ANTHRO_TAINO_EXPLORATION_6_2": {
+    "NODE_ANTHRO_EXP_ANTHRO_TAINO_6_2": {
       "column": 10,
       "row": 3
     },
-    "NODE_ANTHRO_TAINO_EXPLORATION_6": {
+    "NODE_ANTHRO_TAINO_6": {
       "column": 11,
       "row": 3
     },
@@ -55777,6 +58561,78 @@
       "row": 3
     },
     "NODE_ANTHRO_ASHANTI_6": {
+      "column": 11,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_1_1": {
+      "column": 0,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_1_2": {
+      "column": 1,
+      "row": 3
+    },
+    "NODE_ANTHRO_BELGIUM_1": {
+      "column": 2,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_2_1": {
+      "column": 3,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_2_2": {
+      "column": 4,
+      "row": 0
+    },
+    "NODE_ANTHRO_BELGIUM_2": {
+      "column": 5,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_3_1": {
+      "column": 3,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_3_2": {
+      "column": 4,
+      "row": 6
+    },
+    "NODE_ANTHRO_BELGIUM_3": {
+      "column": 5,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_4_1": {
+      "column": 6,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_4_2": {
+      "column": 7,
+      "row": 0
+    },
+    "NODE_ANTHRO_BELGIUM_4": {
+      "column": 8,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_5_1": {
+      "column": 6,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_5_2": {
+      "column": 7,
+      "row": 6
+    },
+    "NODE_ANTHRO_BELGIUM_5": {
+      "column": 8,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_6_1": {
+      "column": 9,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_BELGIUM_6_2": {
+      "column": 10,
+      "row": 3
+    },
+    "NODE_ANTHRO_BELGIUM_6": {
       "column": 11,
       "row": 3
     },

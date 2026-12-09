@@ -36,8 +36,10 @@ test('the intact playback module initializes Map View and automatic opening with
         querySelectorAll: () => [], addEventListener(name, fn) { hooks.push(name); if (name === 'DOMContentLoaded') ready.push(fn); } };
       const window = { addEventListener: name => hooks.push(name), innerWidth: 1920, innerHeight: 1080 };
       const context = vm.createContext({ document, window, setTimeout: () => 1, setInterval: () => 1,
-        clearTimeout() {}, clearInterval() {}, engine: { on: name => hooks.push(name) },
-        GameInfo: { Civilizations: [{ CivilizationType: 'CIVILIZATION_ROME', Name: 'Rome', Adjective: 'Roman' }] },
+        clearTimeout() {}, clearInterval() {}, engine: { on: name => hooks.push(name), off() {} },
+        GameplayMap: {}, Players: {}, PlayerIds: { NO_PLAYER: -1 },
+        GameInfo: { Civilizations: [{ CivilizationType: 'CIVILIZATION_ROME', Name: 'Rome', Adjective: 'Roman',
+          StartingCivilizationLevelType: 'CIVILIZATION_LEVEL_FULL_CIV' }] },
         UI: { isInGame: () => true },
         MutationObserver: class { observe() {} disconnect() {} },
         console: { warn() {}, error: message => errors.push(message) } });
@@ -51,13 +53,18 @@ test('the intact playback module initializes Map View and automatic opening with
         if (path.startsWith('./')) exports = await loadModule(path.slice(2));
         else {
           const names = imports.get(path);
-          exports = names.startsWith('{')
+          exports = !names ? {} : names.startsWith('{')
             ? Object.fromEntries(names.slice(1, -1).split(',').map(name => [name.trim(), {}]))
             : { default: {} };
           if (path.endsWith('/leader-model-manager.js')) exports.default = {
             showLeaderModels() {}, showLeftLeaderModel() {}, showRightLeaderModel() {},
             showRightIndLeaderModel() {}, showLeadersFirstMeet() {}, showLeadersDeclareWar() {},
             showLeadersAcceptPeace() {}, showLeadersRejectPeace() {}, showLeadersDefeat() {}
+          };
+          if (path.endsWith('/lens-manager.js')) exports.default = {
+            layers: new Map([['fxs-city-borders-layer', {
+              borderOverlayMap: new Map(), ownedPlotMap: new Map(), onPlotOwnershipChanged() {}
+            }]])
           };
         }
         const module = new vm.SyntheticModule(Object.keys(exports), function () {
@@ -292,6 +299,7 @@ test('zoom immediately hides civ-coloured shapes without hiding the map input su
     mapVisible: true, showWonders: true, bgLayer: {}, townLayer: null,
     townDecoScene: { key: '', placements: [], rect: null }, townKey: '', townPanScene: { key: '' },
     hideTownLabels() {}, setTownHighlight() {}, stopPeople() {}, townDecoActive: () => false,
+    LeaderModelManager: {},
   });
   ctx.syncTownscapes();
   assert.equal(input.style.display, '');

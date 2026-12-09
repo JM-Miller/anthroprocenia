@@ -51,6 +51,10 @@ const FAMILIES = {
   generic: { a: ['Al', 'Bar', 'Cor', 'Dun', 'El', 'Far', 'Gar', 'Hal', 'Iv', 'Jor', 'Kes', 'Lor', 'Mor', 'Nor', 'Ors', 'Per'], b: ['a', 'e', 'i', 'o', 'u', ''], m: ['an', 'en', 'in', 'on', 'ric', 'ard', 'ell', 'ow'], f: ['a', 'ia', 'ina', 'elle', 'ara', 'wen', 'is'], s: ['er', 'ton', 'ow', 'ell', 'ard', 'ing', 'ley'], p: ['ton', 'ford', 'dale', 'wick', 'mere', 'field'] },
 };
 
+// Unknown Orinoco languages use the neutral fictional palette, not Caribbean Taino names.
+FAMILIES.orinoco = { ...FAMILIES.generic, s: ['Saladero', 'Barrancas', 'Parmana', 'Ronquin'],
+  p: ['Saladero', 'Barrancas', 'Parmana', 'Ronquin', 'La Gruta', 'Corozal', 'Cotua', 'Arauquin'] };
+
 // These smaller pools retain whole attested names instead of combining unrelated language families.
 for (const [family, male, female, surnames, places] of [
   ['pueblo', ['Pope', 'Juan', 'Diego', 'Luis'], ['Maria', 'Isabel', 'Ana', 'Catalina'], ['Naranjo', 'Chavez', 'Romero', 'Garcia'], ['Taos', 'Acoma', 'Zuni', 'Hopi Mesa']],
@@ -88,7 +92,7 @@ const CULTURE_BY_CIV = {
   ANTHROBRITONS: 'celtic', ANTHROSUEBI: 'germanic', ANTHROWAGADU: 'mande',
   ANTHROJAVANESE: 'austronesian', ANTHROSLAVIC: 'slavic',
   ANTHROMADAGASCAR: 'malagasy', MADAGASCAR: 'malagasy',
-  ANTHROXIONGNU: 'gokturk', ANTHROGOTURKS: 'gokturk', ANTHROGOKTURKS: 'gokturk', ANTHROCARALANS: 'caralan', ANTHROTAINO: 'taino',
+  ANTHROXIONGNU: 'gokturk', ANTHROGOTURKS: 'gokturk', ANTHROGOKTURKS: 'gokturk', ANTHROCARALANS: 'caralan', ANTHROORINOCO: 'orinoco',
   ANTHROIBERIA: 'iberian', ANTHROTHRACE: 'greek', ANTHROSCYTHIA: 'persian',
   ANTHRONORDIC: 'norse', ANTHROPICTISH: 'celtic', ANTHROZIMBABWE: 'bantu',
   ANTHROBYZANTIUM: 'greek', ANTHROAYUTTHAYA: 'tai', ANTHROAZTEC: 'nahuatl',
@@ -96,7 +100,7 @@ const CULTURE_BY_CIV = {
   ANTHROLAKHOTA: 'lakota', ANTHROLAKOTA: 'lakota', ANTHRONAVAJO: 'navajo',
   ANTHRORUS: 'slavic', ANTHROLOMBARDS: 'germanic', ANTHROTIMURIDS: 'turkic',
   ANTHROVENICE: 'italian', ANTHROALMOHADS: 'amazigh', ANTHROKHWARAZMIANS: 'persian',
-  ANTHROPAPALSTATES: 'italian', ANTHROTAINOEXPLORATION: 'taino',
+  ANTHROPAPALSTATES: 'italian', ANTHROTAINO: 'taino',
   ANTHROASHANTI: 'akan', ANTHROWAFDISTEGYPT: 'arabic', ANTHROSERBIA: 'slavic',
   ANTHROINDONESIA: 'austronesian', ANTHROPORTUGAL: 'portuguese', ANTHROHUNGARY: 'magyar',
   ANTHROTAHITI: 'polynesian', ANTHROGRANCOLOMBIA: 'iberian', ANTHROVATICAN: 'italian',

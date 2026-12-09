@@ -9,8 +9,24 @@ export const UNIT_DESTINATION_STYLES = {
   tradeBlocked: { color: '#cd0000', opacity: 1 / 3, label: 'Red: unavailable trade territory' },
   operationAvailable: { color: '#28eebe', opacity: 0.45, label: 'Green: available orders' },
   operationBlocked: { color: '#690909', opacity: 0.6, label: 'Red: orders unavailable' },
-  commandRadius: { color: '#efcc82', opacity: 0, label: 'Gold: command radius' },
+  reinforce: { color: '#28eebe', opacity: 0.45, label: 'Green: commanders available for loading' },
+  attack: { color: '#e32727', opacity: 0.45, label: 'Red: legal attack targets' },
+  commandRadius: { color: '#efcc82', opacity: 0, label: '' },
 };
+
+export function unitTargetKind(mode) {
+  if (mode === 'INTERFACEMODE_REINFORCE_ARMY' || mode === 'INTERFACEMODE_ADD_TO_ARMY') return 'reinforce';
+  if (/^INTERFACEMODE_(?:.*ATTACK.*|ARMY_OVERRUN)$/.test(mode)) return 'attack';
+  return '';
+}
+export function nativeUnitTargets(mode, handler, id) {
+  const kind = unitTargetKind(mode);
+  if (!kind) return null;
+  if (!handler || !handler.validPlots || typeof handler.validPlots[Symbol.iterator] !== 'function') {
+    throw new Error(`Native legal targets are unavailable for ${mode}.`);
+  }
+  return { id, kind, mode, plots: Array.from(handler.validPlots), canStart: true };
+}
 
 export function unitDestinationGroups(options) {
   const steps = unitDestinationGroupSteps(options);
@@ -31,7 +47,12 @@ export function* unitDestinationGroupSteps({ unit, definition, lens, targets, co
     yield;
     if (revealed(plot)) groups.commandRadius.push(plot);
   }
-  if (definition.SpreadCharges > 0) {
+  if (targets?.kind) {
+    for (const plot of targets.plots) {
+      yield;
+      if (revealed(plot)) groups[targets.kind].push(plot);
+    }
+  } else if (definition.SpreadCharges > 0) {
     requireMethod(unit, 'getActivationOperationPlots');
     for (const plot of unit.getActivationOperationPlots('UNITOPERATION_SPREAD_RELIGION', false)) {
       yield;
@@ -80,9 +101,9 @@ export function* unitDestinationGroupSteps({ unit, definition, lens, targets, co
       }
     }
   }
-  if (targets) for (const plot of targets.plots) {
+  if (targets && !targets.kind) for (const plot of targets.plots) {
     yield;
-    if (revealed(plot)) groups[targets.canStart ? 'operationAvailable' : 'operationBlocked'].push(plot);
+    if (revealed(plot)) groups[targets.kind || (targets.canStart ? 'operationAvailable' : 'operationBlocked')].push(plot);
   }
   if (continents) for (const [index, continent] of continents.entries()) {
     const plots = groups[`continent${index}`] = [];

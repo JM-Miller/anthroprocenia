@@ -394,7 +394,7 @@ export const homelandLandforms = {
   GREECE: 'Greece', SILLA: 'Korea', GORYEO: 'Korea', JOSEON: 'Korea',
   HEIAN: 'Honshu', SENGOKU: 'Honshu', MEIJI: 'Honshu',
   MAJAPAHIT: 'Java', ANTHRO_JAVANESE: 'Java', ANTHRO_INDONESIA: 'Java',
-  ANTHRO_HAITI: 'Hispaniola', ANTHRO_DOMINICAN: 'Hispaniola', ANTHRO_TAINO_EXPLORATION: 'Hispaniola',
+  ANTHRO_HAITI: 'Hispaniola', ANTHRO_DOMINICAN: 'Hispaniola', ANTHRO_TAINO: 'Hispaniola',
   PIRATE_REPUBLIC: 'Bahamas',
   HAWAII: 'Hawaiian Islands', TONGA: 'Tonga', ANTHRO_TAHITI: 'Tahiti',
   CARTHAGE: 'Central North Africa', ANTHRO_IBERIA: 'Iberia',

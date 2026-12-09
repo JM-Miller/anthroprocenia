@@ -24,9 +24,47 @@ function nativeUnits(player) {
   return player.Units.getUnitIds().map(id => Units.get(id)).filter(unit => unit && !unit.Health?.isDead);
 }
 function unitType(unit) { return GameInfo.Units.lookup(unit.type)?.UnitType; }
+function supplyRoster(roster) {
+  return roster.map(unit => ({
+    id: unit.id, type: unitType(unit), onMap: unit.isOnMap, location: unit.location,
+    cargo: unit.isCommanderUnit ? Armies.get(unit.armyId)?.getUnitIds() : []
+  }));
+}
+
+function territoryAccess(playerID, player) {
+  let openBorders;
+  return (unitOwner, territoryOwner) => {
+    if (territoryOwner < 0 || !Players.get(territoryOwner)) return false;
+    if (unitOwner !== playerID) throw new Error('Supply Line: territory check has a foreign unit owner.');
+    const diplomacy = player.Diplomacy;
+    if (!diplomacy) throw new Error('Supply Line: native player diplomacy is unavailable.');
+    if (diplomacy.isAtWarWith(territoryOwner)) return false;
+    if (diplomacy.hasAllied(territoryOwner)) return true;
+    if (!openBorders) {
+      const events = Game.Diplomacy.getPlayerEvents(playerID);
+      const projects = Game.Diplomacy.getProjectDataForUI(playerID, -1,
+        DiplomacyActionTargetTypes.NO_DIPLOMACY_TARGET, DiplomacyActionGroups.NO_DIPLOMACY_ACTION_GROUP,
+        -1, DiplomacyActionTargetTypes.NO_DIPLOMACY_TARGET);
+      if (!Array.isArray(events) || !Array.isArray(projects)) {
+        throw new Error('Supply Line: native diplomatic treaty data is unavailable.');
+      }
+      const active = new Set(projects.filter(project =>
+        project.projectStatus === DiplomacyProjectStatus.PROJECT_ACTIVE).map(project => project.actionID));
+      openBorders = new Set();
+      for (const event of events) if (event.actionType === DiplomacyActionTypes.DIPLOMACY_ACTION_OPEN_BORDERS &&
+          active.has(event.uniqueID)) {
+        if (event.initialPlayer === playerID) openBorders.add(event.targetPlayer);
+        else if (event.targetPlayer === playerID) openBorders.add(event.initialPlayer);
+      }
+    }
+    return openBorders.has(territoryOwner);
+  };
+}
 
 function packStartingProvisions(player) {
   if (Game.turn !== 1) return;
+  // UI requests cannot command AI-owned units. Native AI formation owns that path.
+  if (player.isHuman === false) return;
   const roster = nativeUnits(player);
   for (const commander of roster.filter(unit => unitType(unit) === SUPPLY_LINE && unit.isOnMap)) {
     const key = `${START_PROVISIONS}_${commander.id.owner}_${commander.id.id}`;
@@ -102,17 +140,19 @@ engine.on('PlayerTurnActivated', data => {
     unit.Health.damageUnit(amount);
     state.units.add(key);
   };
-  for (const unit of roster) if (unitType(unit) === FOOD_SHIPMENT) applyDamage(unit, 5);
+  const protectedTerritory = unitTerritoryProtection(supplyRoster(roster),
+    location => GameplayMap.getOwner(location.x, location.y), territoryAccess(data.player, player));
+  for (const unit of roster) if (unitType(unit) === FOOD_SHIPMENT &&
+      !protectedTerritory.get(supplyUnitKey(unit.id))) applyDamage(unit, 5);
   const survivors = roster.filter(unit => !unit.Health?.isDead);
-  const supplied = unitSupplyStatus(survivors.map(unit => ({
-    id: unit.id, type: unitType(unit), onMap: unit.isOnMap, location: unit.location,
-    cargo: unit.isCommanderUnit ? Armies.get(unit.armyId)?.getUnitIds() : []
-  })), (a, b) => GameplayMap.getPlotDistance(a.x, a.y, b.x, b.y));
+  const supplied = unitSupplyStatus(supplyRoster(survivors),
+    (a, b) => GameplayMap.getPlotDistance(a.x, a.y, b.x, b.y));
   if (turn > 1) for (const unit of survivors) {
     const key = supplyUnitKey(unit.id);
-    if (unitType(unit) !== FOOD_SHIPMENT && supplied.has(key) && !supplied.get(key)) applyDamage(unit, 10);
+    if (unitType(unit) !== FOOD_SHIPMENT && !protectedTerritory.get(key) &&
+        supplied.has(key) && !supplied.get(key)) applyDamage(unit, 10);
   }
   writer.setValue(storeKey, stamp);
 });
 
-import { SUPPLY_LINE, FOOD_SHIPMENT, SUPPLY_RANGE, supplyUnitKey, unitSupplyStatus } from './anthroprocenia-supply.js';
+import { SUPPLY_LINE, FOOD_SHIPMENT, SUPPLY_RANGE, supplyUnitKey, unitSupplyStatus, unitTerritoryProtection } from './anthroprocenia-supply.js';

@@ -88,6 +88,9 @@
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_NORDIC">
       <Text>Play as Nordic in the immediately preceding Age.</Text>
     </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_ORINOCO">
+      <Text>Play as Orinoco in the immediately preceding Age.</Text>
+    </Row>
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_PAPAL_STATES">
       <Text>Play as Papacy in the immediately preceding Age.</Text>
     </Row>
@@ -116,9 +119,6 @@
       <Text>Play as Suebi in the immediately preceding Age.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_TAINO">
-      <Text>Play as Orinoco in the immediately preceding Age.</Text>
-    </Row>
-    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_TAINO_EXPLORATION">
       <Text>Play as Taíno in the immediately preceding Age.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_THRACE">

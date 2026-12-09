@@ -124,7 +124,15 @@ start a new game to select a different speed.
 Naval transport replaces land embarkation, including navigable-river
 embarkation, with native fleet-commander packing in every Age. Buildable and
 player-controlled ships (including generated treasure fleets) gain native
-packing commands; automated trade-route ships are excluded. Military hulls keep
+packing commands; automated trade-route ships are excluded. Settlement founders
+are the one exception: settlers and their unique replacements (the
+UNIT_CLASS_CREATE_TOWN class) keep a dedicated embarkation whitelist covering
+navigable rivers, coast and ocean, because native founding operations cannot
+plan fleet packing and otherwise stall with no path against rivers and island
+shores (observed live as 63% failed AI path queries and permanently stuck
+City Founding operations). Founders also recover 50 damage per turn in any
+territory so battered settlement parties resume instead of idling at low
+health. All other land units still depend on naval transports. Military hulls keep
 their military CoreClass, combat statistics, movement and costs; existing
 commanders retain their promotion specializations. Use the native packing and
 unpacking commands and native legal deployment locations. Capacity follows native
@@ -171,15 +179,65 @@ actual native upgrade has not yet been exercised.
 
 #### Supply logistics acceptance
 
-Supply Lines have zero military slots, five civilian slots and a one-tile
-command radius (seven plots before promotions). Food and Weapons Shipments
-must inherit Settler classes to board civilian slots; the native `isCombat`
-flag does not identify military cargo. Individual boarding accepts both
-shipment types and rejects Warriors.
+Supply Lines start with one military slot, one civilian slot and a one-tile
+command radius (seven plots before promotions). They are packable into naval
+transports and other compatible commanders, subject to native cargo limits.
+Nested cargo uses the outer on-map carrier's territory for attrition protection;
+an off-map Supply Line does not project its own supply radius. Food and Weapons Shipments
+inherit Settler classes to board civilian slots; the native `isCombat`
+flag does not identify military cargo. Military cargo is now allowed.
+
+Naval and Supply Line commanders receive a hidden Cargo Manifest promotion.
+Cargo Handling expands their separate military and civilian allowances up to
+six each. War Canoes start at one each; Galleys and Quadriremes at two; Cogs and
+Carracks at three; Galleons and Ships of the Line at four; Dreadnoughts and
+Battleships at five. Other hulls follow their Age and tier: Antiquity two,
+Exploration tiers one/two three and higher tiers four, Modern tier one four
+and other tiers five. Existing specialized naval promotion trees remain available.
+Baggage Train establishes at least two slots of each kind; Reserve Wagons three.
+Older native capacity promotions establish at least the hull's starting
+allowance plus two, capped at six. These grants share Cargo Handling ranks:
+overlapping grants do not provide additional slots beyond the shared allowance.
+The native army panel for naval transports and Supply Lines marks every empty
+slot beyond the ship's combined military and civilian allowance with the same
+native lock icon that locked packed-unit slots use, instead of locking by
+military capacity alone. The native unit panel also carries a red dismissal
+seal that deselects every selected unit.
+Native execution of the new hidden grant and cargo progression still requires
+acceptance; effect-graph tests are not a substitute for observing actual slots.
+
+Ordinary mobile units have one base Movement. Unique replacements retain any
+positive movement difference from their original base unit: a 3-Movement unique
+replacing a 2-Movement unit now starts with 2 Movement. Static units remain
+immobile. Native roads, earned movement bonuses, and movement restoration are
+unchanged; only the unit's base allowance is reduced. A Caravan packed in a
+Supply Line is intended to grant friendly units in its radius +1 Movement.
+Packed Scouts and Settlers each add +1 Movement and +1 Sight to friendly units
+in that Supply Line's native command radius. The three cargo categories have
+separate modifiers: a Caravan, Scout and Settler together provide +3 Movement
+and +2 Sight above the unit's baseline. Multiple cargo of the same category
+provide presence-based support rather than additional copies of that bonus.
+Scout support includes native land recon variants; settler support includes
+units that can found settlements, not Food/Weapons/Caravan lookalikes.
+Food Shipments, Weapons Shipments and Caravans cost one third of their previous
+production and purchase prices, rounded down to at least one. Settler prices and
+settlement-count cost progression remain unchanged.
+
+Caravan/Weapons radius effects now keep the Supply Line as their owner and
+require the corresponding packed cargo. Their execution still needs native
+acceptance; presence requirements do not provide per-shipment stacking.
+Starting packed Caravans are **not implemented**: a supported boarding mechanism
+has not been verified, and spawning loose Caravans would not satisfy the request.
+
+All units, including Food Shipments, avoid attrition in their owner's territory
+or territory belonging to an ally or a civilization with an active Open Borders
+treaty with that owner. War overrides treaty protection. Packed cargo uses its
+carrier's location; loose cargo and unrelated armies do not create supply auras.
+Diplomatic protection is evaluated for the unit owner, not the local human player.
 
 Packed Food protects other friendly units and cargo within one tile.
-Food Shipments themselves lose 5-25 health on every owner turn, including the
-first turn, even while packed or supplied. This can kill them; depleted
+Outside protected territory, Food Shipments lose 5-25 health on every owner turn,
+including the first turn, even while packed or supplied. This can kill them; depleted
 provisions no longer protect their convoy. Other unsupplied units retain their
 10-25 damage draws and first-turn grace period. Turn stamps prevent repeated
 damage after reload, and only the host applies attrition in multiplayer.
@@ -190,21 +248,87 @@ runtime tests.
 
 **Logistics is not fully accepted.** Under version 159, loading the isolated
 version-158 fixture and boarding Weapons did not activate either the Weapons
-aura or recipient strength ability. The intended +3-per-shipment bonus,
-stacking and removal therefore remain unresolved. Automatic AI Food boarding
+aura or recipient strength ability. The replacement commander-owned aura,
+per-shipment stacking and removal therefore remain unaccepted. Automatic AI Food boarding
 also remains unresolved; a direct one-argument army-packing probe did not
 change AI cargo. Production/purchase visibility and promotion controls still
 need native acceptance. Do not interpret data-validation success as proof
 that these native effects execute.
+
+### Opening policies and traditions
+
+Each Age offers eight unlock-free opening policies and six distinct opening
+traditions per civilization (116 civilizations across all Ages). Their bonuses
+add new yield types to universally available, unlock-free starter buildings in
+that Age. Card descriptions state the bonus directly, without "While this
+policy is slotted" prose. Later research and tradition progression are preserved.
+
+Age slot defaults and immediate civilization/leader/memento slot grants are
+normalized before one-time trait grants configure three policy slots and three
+tradition slots. All-Age tests include the aggregate configured grants, with and
+without DLC. Exact live totals remain unaccepted: shipped data does not establish
+whether an implicit engine policy slot survives the default normalization.
+The new cards and slot initialization still need native UI acceptance.
+Generated opening text uses language-qualified replacements for both native
+descriptions and new cards, preventing duplicate localization keys when shell
+and game configurations load it.
 
 ### Map View and diplomacy backgrounds
 
 Selected commanders show a gold outline around their native command footprint,
 including naval transports and Supply Lines. Only the outside edges are drawn;
 hidden plots and past Chronicle turns do not display a live command radius.
+Reinforce Army and Add to Army target selection highlight the native legal
+commander tiles in green. Attack pickers highlight legal targets in red.
+Move To shows the same hovered path and turn badges as right-dragging, without
+holding a mouse button. Attack arrows fade over 350ms after combat playback
+finishes and do not reappear just because the old target remains hovered.
+Hover/path work is coalesced to one update per animation frame, attack lookups
+reuse a per-record tile index, movement badges reuse DOM nodes, and packed cargo
+share territory/radius queries. These optimizations retain simulation and legal
+target sets; focused tests verify query reductions, not a native FPS claim.
 Coastlines and mountain cliffs have a thin, outward dark-grey fade following
-their existing decorative curve. The fade is color-batched, excludes hidden
-boundaries, and is omitted from the minimap.
+their existing decorative curve, now approximately 22% thicker. The fade is
+color-batched, excludes hidden boundaries, and is omitted from the minimap.
+
+Visibility includes Alliance colors (related shades for mutually allied
+civilizations) and Diplomatic treaties (three parallel translucent arrows
+across each shared treaty border). Disabling alliance colors restores the
+ordinary civilization palette. New recordings store active treaty pairs and
+every observed movement tile; previous movement arrows follow those tiles
+rather than drawing a straight chord. Legacy multi-tile moves without a recorded
+route cannot be reconstructed faithfully and are not drawn as invented paths.
+Movement and treaty arrows split at the date line instead of disappearing or
+crossing the whole map.
+
+Occupied settlement territory keeps its original-owner base with descending
+diagonal stripes in the occupier's color. Observed wartime footprints mark only
+land tiles whose latest observed unit belongs to a civilization at war with the
+tile's owner: a newer unit on the tile replaces or clears the mark, the mark
+persists after the intruder leaves or dies, and every mark reverts when that
+war ends or the tile changes hands. Legacy recordings keep rendering their
+stored stripes; contrasting display bases never change actual ownership.
+Occupation takes precedence over troop trails. These records persist through
+save/reload and remain gated by local visibility even with Fog of War disabled.
+Hidden changes remain last-observed, and unseen movement never creates traces.
+An Occupation stripes checkbox hides both the stripes and the original-owner
+base override without touching the recorded state.
+The new overlays have focused geometry/recording tests; native visual acceptance
+has not yet been performed.
+
+Native v164 new-game acceptance passed shell/game configuration and gameplay
+foreign-key validation, generated 128 x 128 Colossal Earth for 63 players, and
+reached playable Turn 1. The launch blockers were duplicate opening-text inserts
+and a missing movement-modifier type registration; both have regression checks.
+
+AI commander recruitment and formation priorities, supply-depot operations,
+and cargo diagnostics are documented in [AI logistics](docs/ai-logistics.md).
+
+Independent-power and suzerain effects have not been retargeted to smaller
+civilizations and larger allies. The shipped predicates demonstrated global
+fewest-settlement tests, total alliance counts and literal collection thresholds,
+not the requested pairwise settlement/alliance comparisons. Original effects
+remain in force; no unverified replacement or yield-payout hooks are enabled.
 
 When Classic Leader Screens is enabled, civilization paintings are retained
 instead of its automatic or selected world-view/skybox fallback. Scene aliases,
@@ -564,12 +688,19 @@ cuts through foreground artwork rather than silently clipping symbols.
 For another atlas, pass `--keys CALEDONIA IRELAND_MODERN` and one
 `--scene-cuts` row between the two painted scenes.
 
-Settlers require population 3 and retain their native settlement-count cost
+Settlers and every unique founder replacement have no minimum settlement
+population requirement, and Settlers retain their native settlement-count cost
 model with 3% escalation per settlement instead of 20%. The requested one-eighth
 rate would be 2.5%; the native integer field uses the explicitly selected 3%
-approximation. Base production now follows the calibration above. The native touching-borders
-relationship event changes from -10 to -50, making border contact five times
-as damaging without forcing wars or changing unrelated diplomatic events.
+approximation. The earlier population-3 gate combined with realistic-speed
+growth pacing to lock all civilizations out of settler training for the first
+~250 turns of an x10 game (observed live: one settler queued worldwide by turn
+236, at the exact moment the first capital reached three population).
+Base production now follows the calibration above. The native touching-borders
+relationship event changes from -10 to -25, making border contact two and a half
+times as damaging without forcing wars or changing unrelated diplomatic events.
+Live AI operation logs showed the earlier five-times penalty keeping the whole
+crowded map at war, which diverted founding escorts into assaults.
 
 ### Settlement capacity
 
@@ -607,13 +738,31 @@ The native smoke test reached live Map View and unit selection from a turn-65
 Colossal Earth save. Desktop input interruptions blocked the full camera/AI
 run; no post-change AI settler production or new settlement is yet accepted.
 
+A later live-log diagnosis (turn ~776, every civilization still at one city)
+showed settlers WERE built but founding parties could not reach their targets:
+deleting every embarkation terrain left 63% of AI path queries without a path,
+settlers permanently blocked two tiles from their goals by navigable rivers,
+island civilizations unable to leave home, and stuck operations pinning their
+settlers and operation slots. The founder embarkation exemption, the founding
+priority raise to 4, founder battlefield recovery, and the softened border
+friction above respond to that evidence. Live acceptance of renewed AI
+expansion after these changes is still outstanding.
+
+Version 167 strongly deprioritizes city-queue projects with a native
+`ProjectBiases` value of -95 and neutralizes positive city-project strategy
+overrides, including space-race preferences. Town-only/default/exclusive
+specialization projects and human build options remain unchanged. Actual AI
+queue frequency still requires live-game acceptance.
+
 Major-civilization AI now receives additional native expansion-budget and
-new-city-value biases of 300, plus a Settler-production bias of 600. Trainable
+new-city-value biases of 900, plus a production bias of 1800 for trainable
+settlement-founding units, including unique Settlers. Trainable
 or purchase-only naval units receive a production bias of 400, with naval-unit
 and naval-combat-value biases of 300. City Founding can self-start and run up to
-six concurrent operations instead of one. Existing Naval Superiority operations
-also allow six concurrent operations. Both use priority 3, still below City
-Defense's 4. Native valid-site
+twelve concurrent operations instead of one. Existing Naval Superiority operations
+also allow six concurrent operations. City Founding now uses priority 4, equal to
+City Defense and above city assaults, because live wartime logs showed assault
+operations monopolizing units while founding parties waited. Native valid-site
 checks, recruitment/escort behavior, population requirements, settlement rules
 and civilization-specific biases remain in place; no free units are granted.
 The bindings, operation limits, unchanged costs outside the separate discount pass and repeat-application
@@ -1048,9 +1197,13 @@ Inuit are distinct. These kits document compressed chronology, descriptive
 English element titles, and approximate native models. Some personal-name
 pools include later or post-contact names, not an Antiquity census.
 
-The former Antiquity Taino identity is now **Orinoco**, with an Orinoco-basin
-history and kit; its internal `TAINO` key remains for compatibility.
-Exploration Taino is a separate Caribbean civilization. Nordic represents
+Antiquity **Orinoco** uses the `ORINOCO` identity throughout its Orinoco-basin
+kit, map starts, assets, and progression. Exploration **Taino** uses `TAINO`
+for its separate Caribbean civilization, without an Exploration name suffix.
+Version 167 corrects both internal identities, including map-name fallbacks;
+old saves containing either previous identity are not guaranteed compatible.
+Existing artwork and spoken narration are preserved under corrected filenames.
+Nordic represents
 pre-Viking Scandinavian societies; Berber emphasizes modern Amazigh societies.
 Version 108 reworks the former Xiongnu slot as **GoTurks**, representing the
 sixth- to eighth-century Turkic khaganates with revised names and history.
@@ -1170,7 +1323,10 @@ threshold (4/8/12 cities and towns); at or above it, government words remain.
 Only actual duplicate roots receive geographic qualifiers: Western Han
 and Eastern Han, but simply Han when it stands alone. Protected Roman historical
 titles remain. Alternate presentation roots include Qin/Zhou for Han, Tang/Song
-for Ming, Olmecs/Zapotecs for Maya, and Toltecs/Mexica for Nahuatl. These do not
+for Ming, Olmecs/Zapotecs for Maya, and Toltecs/Mexica for Nahuatl. Above four
+settlements, predecessor roots yield to their mature successors — Elam and
+Anshan become Achaemenid Persia, Qin and Zhou become Han, and the Ming, Maya,
+Maurya, Dai Viet, Mexico and Nahuatl analogues follow suit. These do not
 change civilization identity, kits, or unlock ancestry. The naming catalog uses
 the same compact labels, and cached older labels refresh.
 War-front markers are many-pointed
@@ -1189,7 +1345,7 @@ extending the button list into the surrounding pause-menu information.
 
 YnAMP **Giant Earth** (180x94) has bespoke true starts for **all 45 added
 civilizations**. Version 114 preserves every primary homeland and adds nearby
-alternatives: **43 civilizations have five starts each**, **Exploration Taino
+alternatives: **43 civilizations have five starts each**, **Taino
 has four**, and **Tahiti has two** (221 locations total). Small islands retain
 fewer starts rather than changing geography or moving to a distant homeland.
 Every pair in a civilization's set is **2-4 hex tiles apart**, on playable
@@ -1228,7 +1384,7 @@ distance from the original start, which remains YnAMP's first choice.
 | Almohads | Marrakesh | 7, 47 |
 | Khwarazmians | Lower Oxus, Gurganj/Urgench region | 50, 61 |
 | Papal States | Rome region | 20, 58 |
-| Taino (Exploration) | Central Hispaniola | 155, 47 |
+| Taino | Central Hispaniola | 155, 47 |
 | Ashanti | Kumasi | 11, 34 |
 | Wafdist Egypt | Cairo, Nile floodplain | 30, 47 |
 | Serbia | Belgrade | 27, 62 |
@@ -1351,7 +1507,9 @@ Duplicate-country qualifiers use the same cleanup, and cached names refresh.
 
 Visibility controls now independently switch Island names, Body of Water names,
 Mountain names, Rivers, Roads, Building dots/squares, and Unit dots/squares.
-Dot switches retain unit icons and townscapes. Road geometry and connecting
+The Units checkbox governs only the floating unit icon circles, while Unit
+dots/triangles independently governs the map's unit squares/triangles, their
+fortification marks and previous-movement arrows. Road geometry and connecting
 branches never enter ocean, coastal-water, or lake tiles; navigable-river
 crossings remain allowed. Current capitals have a filled star before their map
 label; former original capitals have a hollow star.

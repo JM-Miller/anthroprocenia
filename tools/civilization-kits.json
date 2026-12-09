@@ -190,7 +190,7 @@
     "history": "Riverine farming, small timber and sunken-floored dwellings, dugout transport and local community ties are archaeological themes. No single early Slavic state, universal veche institution, or secure ethnic attribution for Biskupin is asserted.",
     "sources": ["https://pressto.amu.edu.pl/index.php/sla/article/view/50926"]
   },
-  "TAINO": {
+  "ORINOCO": {
     "ability": [["plot", "FOOD", 1, "river"], ["plot", "PRODUCTION", 1, "farm"]],
     "buildings": [
       [["growth", 20], ["plot", "FOOD", 1, "farm"]],

@@ -22,10 +22,10 @@ export const UNIT_ART_DONORS = {
   "UNIT_ANTHRO_SLAVIC_2": "UNIT_SPEARMAN",
   "UNIT_ANTHRO_SLAVIC_3": "UNIT_PHALANX",
   "UNIT_ANTHRO_SLAVIC_4": "UNIT_SCOUT",
-  "UNIT_ANTHRO_TAINO_1": "UNIT_WARRIOR",
-  "UNIT_ANTHRO_TAINO_2": "UNIT_WARRIOR",
-  "UNIT_ANTHRO_TAINO_3": "UNIT_WARRIOR",
-  "UNIT_ANTHRO_TAINO_4": "UNIT_SCOUT",
+  "UNIT_ANTHRO_ORINOCO_1": "UNIT_WARRIOR",
+  "UNIT_ANTHRO_ORINOCO_2": "UNIT_WARRIOR",
+  "UNIT_ANTHRO_ORINOCO_3": "UNIT_WARRIOR",
+  "UNIT_ANTHRO_ORINOCO_4": "UNIT_SCOUT",
   "UNIT_ANTHRO_TYRE_1": "UNIT_WARRIOR",
   "UNIT_ANTHRO_TYRE_2": "UNIT_SPEARMAN",
   "UNIT_ANTHRO_TYRE_3": "UNIT_PHALANX",
@@ -156,10 +156,10 @@ export const UNIT_ART_DONORS = {
   "UNIT_ANTHRO_PAPAL_STATES_2": "UNIT_KNIGHT",
   "UNIT_ANTHRO_PAPAL_STATES_3": "UNIT_LANCER",
   "UNIT_ANTHRO_PAPAL_STATES_4": "UNIT_SCOUT",
-  "UNIT_ANTHRO_TAINO_EXPLORATION_1": "UNIT_SWORDSMAN",
-  "UNIT_ANTHRO_TAINO_EXPLORATION_2": "UNIT_MAN_AT_ARMS",
-  "UNIT_ANTHRO_TAINO_EXPLORATION_3": "UNIT_PIKEMAN",
-  "UNIT_ANTHRO_TAINO_EXPLORATION_4": "UNIT_SCOUT",
+  "UNIT_ANTHRO_TAINO_1": "UNIT_SWORDSMAN",
+  "UNIT_ANTHRO_TAINO_2": "UNIT_MAN_AT_ARMS",
+  "UNIT_ANTHRO_TAINO_3": "UNIT_PIKEMAN",
+  "UNIT_ANTHRO_TAINO_4": "UNIT_SCOUT",
   "UNIT_ANTHRO_PURUPECHA_1": "UNIT_HEAVY_ARCHER",
   "UNIT_ANTHRO_PURUPECHA_2": "UNIT_HEAVY_ARCHER",
   "UNIT_ANTHRO_PURUPECHA_3": "UNIT_HEAVY_ARCHER",
@@ -261,7 +261,7 @@ export const CIVILIZATION_BACKGROUNDS = {
   "anthro_wagadu": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_wagadu.png",
   "anthro_javanese": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_javanese.png",
   "anthro_slavic": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_slavic.png",
-  "anthro_taino": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_taino.png",
+  "anthro_orinoco": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_orinoco.png",
   "anthro_tyre": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_tyre.png",
   "anthro_belgae": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_belgae.png",
   "anthro_iberia": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_iberia.png",
@@ -296,7 +296,7 @@ export const CIVILIZATION_BACKGROUNDS = {
   "anthro_almohads": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_almohads.png",
   "anthro_khwarazmians": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_khwarazmians.png",
   "anthro_papal_states": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_papal_states.png",
-  "anthro_taino_exploration": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_taino_exploration.png",
+  "anthro_taino": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_taino.png",
   "anthro_purupecha": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_purupecha.png",
   "anthro_inuit": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_inuit.png",
   "anthro_belgium": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_belgium.png",
@@ -448,22 +448,22 @@ export const CUSTOM_CIV_EMBLEM_CHOICES = {
       "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_slavic.png"
     }
   ],
-  "ANTHRO_TAINO": [
+  "ANTHRO_ORINOCO": [
     {
       "name": "Floodplain Granary",
-      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_taino_1.png"
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_orinoco_1.png"
     },
     {
       "name": "Modeled-Ceramic Atelier",
-      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_taino_2.png"
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_orinoco_2.png"
     },
     {
       "name": "Flood-Recession Plot",
-      "texture": "fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_taino.png"
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_orinoco.png"
     },
     {
       "name": "Riverbank Settlement",
-      "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_taino.png"
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_orinoco.png"
     }
   ],
   "ANTHRO_TYRE": [
@@ -1078,22 +1078,22 @@ export const CUSTOM_CIV_EMBLEM_CHOICES = {
       "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_papal_states.png"
     }
   ],
-  "ANTHRO_TAINO_EXPLORATION": [
+  "ANTHRO_TAINO": [
     {
       "name": "Bohio",
-      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_taino_exploration_1.png"
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_taino_1.png"
     },
     {
       "name": "Caney",
-      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_taino_exploration_2.png"
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_taino_2.png"
     },
     {
       "name": "Conuco",
-      "texture": "fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_taino_exploration.png"
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_taino.png"
     },
     {
       "name": "Yucayeque",
-      "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_taino_exploration.png"
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_taino.png"
     }
   ],
   "ANTHRO_PURUPECHA": [

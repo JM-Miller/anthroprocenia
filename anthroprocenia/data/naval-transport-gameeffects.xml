@@ -3,4 +3,24 @@
   <Modifier id="MOD_ANTHRO_NAVAL_TRANSPORT" collection="COLLECTION_OWNER" effect="EFFECT_UNIT_ADJUST_ABILITY">
     <Argument name="AbilityType">ABILITY_FLEET_PACK_LAND_UNITS</Argument>
   </Modifier>
+  <Modifier id="MOD_ANTHRO_FOUNDER_PLAYERS" collection="COLLECTION_ALL_PLAYERS" effect="EFFECT_ATTACH_MODIFIERS">
+    <Argument name="ModifierId">MOD_ANTHRO_FOUNDER_EMBARKATION, MOD_ANTHRO_FOUNDER_RECOVERY</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_FOUNDER_EMBARKATION" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_UNIT_ADJUST_EMBARKATION_TYPE" permanent="true">
+    <SubjectRequirements>
+      <Requirement type="REQUIREMENT_UNIT_TAG_MATCHES">
+        <Argument name="Tag">UNIT_CLASS_CREATE_TOWN</Argument>
+      </Requirement>
+    </SubjectRequirements>
+    <Argument name="EmbarkationType">UNIT_EMBARKATION_ANTHRO_FOUNDER</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_FOUNDER_RECOVERY" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_UNIT_ADJUST_HEAL_PER_TURN">
+    <SubjectRequirements>
+      <Requirement type="REQUIREMENT_UNIT_TAG_MATCHES">
+        <Argument name="Tag">UNIT_CLASS_CREATE_TOWN</Argument>
+      </Requirement>
+    </SubjectRequirements>
+    <Argument name="Amount">50</Argument>
+    <Argument name="TerritoryTypes">FRIENDLY_TERRITORY, NEUTRAL_TERRITORY, ENEMY_TERRITORY</Argument>
+  </Modifier>
 </GameEffects>

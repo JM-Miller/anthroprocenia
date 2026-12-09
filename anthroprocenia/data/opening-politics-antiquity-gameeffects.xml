@@ -1,0 +1,2311 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameEffects xmlns="GameEffects">
+  <Modifier id="MOD_ANTHRO_OPENING_ANTIQUITY_POLICY_SLOTS" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_GRANT_TRADITION_SLOTS" permanent="true" run-once="true">
+    <Argument name="SlotType">POLICY_CULTURE_SLOT</Argument>
+    <Argument name="Amount">3</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_OPENING_ANTIQUITY_TRADITION_SLOTS" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_GRANT_TRADITION_SLOTS" permanent="true" run-once="true">
+    <Argument name="SlotType">TRADITION_CULTURE_SLOT</Argument>
+    <Argument name="Amount">3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_7_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_7_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_7_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_7_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_7</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_8_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_8_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_8_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_8_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_POLICY_ANTIQUITY_8</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_AKSUM_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_AKSUM_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_AKSUM_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_AKSUM_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_AKSUM_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_AKSUM_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_AKSUM_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_AKSUM_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_AKSUM_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_AKSUM_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_AKSUM_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_AKSUM_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_AKSUM_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_AKSUM_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_AKSUM_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_AKSUM_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_AKSUM_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_AKSUM_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_AKSUM_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_AKSUM_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_AKSUM_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_AKSUM_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_AKSUM_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_AKSUM_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_AKSUM_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_AKSUM_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_AKSUM_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_AKSUM_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_AKSUM_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_AKSUM_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ALGONQUIN_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ATHABASKANS_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_BELGAE_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_BRITONS_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_CARALANS_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_GAELS_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_IBERIA_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_INNU_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_INNU_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_INNU_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_INNU_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_INNU_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_INNU_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_INNU_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_INNU_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_INNU_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_INNU_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_INNU_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_INNU_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_INNU_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_INNU_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_INNU_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_INNU_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_INNU_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_INNU_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_INNU_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_INNU_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_INNU_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_INNU_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_INNU_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_INNU_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_INNU_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_INNU_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_INNU_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_INNU_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_INNU_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_INNU_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_JAVANESE_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_NAHUATL_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_NORDIC_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SCYTHIA_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SLAVIC_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_SUEBI_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_THRACE_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_TYRE_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_WAGADU_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_XIONGNU_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ASSYRIA_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ASSYRIA_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ASSYRIA_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ASSYRIA_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ASSYRIA_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ASSYRIA_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ASSYRIA_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ASSYRIA_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ASSYRIA_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ASSYRIA_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ASSYRIA_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ASSYRIA_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ASSYRIA_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ASSYRIA_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ASSYRIA_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ASSYRIA_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ASSYRIA_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ASSYRIA_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ASSYRIA_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ASSYRIA_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ASSYRIA_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ASSYRIA_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ASSYRIA_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ASSYRIA_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ASSYRIA_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ASSYRIA_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ASSYRIA_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ASSYRIA_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ASSYRIA_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ASSYRIA_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_BABYLON_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_BABYLON_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_BABYLON_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_BABYLON_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_BABYLON_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_BABYLON_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_BABYLON_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_BABYLON_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_BABYLON_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_BABYLON_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_BABYLON_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_BABYLON_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_BABYLON_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_BABYLON_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_BABYLON_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_BABYLON_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_BABYLON_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_BABYLON_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_BABYLON_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_BABYLON_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_BABYLON_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_BABYLON_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_BABYLON_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_BABYLON_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_BABYLON_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_BABYLON_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_BABYLON_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_BABYLON_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_BABYLON_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_BABYLON_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_CARTHAGE_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_CARTHAGE_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_CARTHAGE_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_CARTHAGE_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_CARTHAGE_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_CARTHAGE_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_CARTHAGE_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_CARTHAGE_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_CARTHAGE_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_CARTHAGE_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_CARTHAGE_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_CARTHAGE_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_CARTHAGE_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_CARTHAGE_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_CARTHAGE_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_CARTHAGE_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_CARTHAGE_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_CARTHAGE_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_CARTHAGE_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_CARTHAGE_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_CARTHAGE_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_CARTHAGE_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_CARTHAGE_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_CARTHAGE_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_CARTHAGE_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_CARTHAGE_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_CARTHAGE_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_CARTHAGE_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_CARTHAGE_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_CARTHAGE_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_EGYPT_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_EGYPT_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_EGYPT_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_EGYPT_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_EGYPT_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_EGYPT_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_EGYPT_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_EGYPT_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_EGYPT_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_EGYPT_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_EGYPT_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_EGYPT_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_EGYPT_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_EGYPT_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_EGYPT_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_EGYPT_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_EGYPT_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_EGYPT_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_EGYPT_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_EGYPT_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_EGYPT_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_EGYPT_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_EGYPT_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_EGYPT_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_EGYPT_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_EGYPT_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_EGYPT_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_EGYPT_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_EGYPT_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_EGYPT_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GAUL_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_GAUL_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_GAUL_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GAUL_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_GAUL_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GAUL_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_GAUL_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_GAUL_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GAUL_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_GAUL_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GAUL_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_GAUL_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_GAUL_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GAUL_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_GAUL_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GAUL_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_GAUL_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_GAUL_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GAUL_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_GAUL_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GAUL_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_GAUL_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_GAUL_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GAUL_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_GAUL_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GAUL_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_GAUL_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_GAUL_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GAUL_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_GAUL_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GREECE_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_GREECE_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_GREECE_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GREECE_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_GREECE_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GREECE_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_GREECE_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_GREECE_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GREECE_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_GREECE_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GREECE_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_GREECE_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_GREECE_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GREECE_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_GREECE_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GREECE_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_GREECE_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_GREECE_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GREECE_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_GREECE_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GREECE_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_GREECE_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_GREECE_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GREECE_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_GREECE_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GREECE_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_GREECE_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_GREECE_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_GREECE_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_GREECE_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HAN_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_HAN_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_HAN_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HAN_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_HAN_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HAN_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_HAN_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_HAN_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HAN_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_HAN_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HAN_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_HAN_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_HAN_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HAN_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_HAN_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HAN_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_HAN_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_HAN_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HAN_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_HAN_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HAN_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_HAN_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_HAN_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HAN_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_HAN_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HAN_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_HAN_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_HAN_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HAN_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_HAN_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HEIAN_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_HEIAN_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_HEIAN_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HEIAN_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_HEIAN_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HEIAN_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_HEIAN_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_HEIAN_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HEIAN_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_HEIAN_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HEIAN_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_HEIAN_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_HEIAN_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HEIAN_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_HEIAN_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HEIAN_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_HEIAN_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_HEIAN_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HEIAN_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_HEIAN_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HEIAN_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_HEIAN_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_HEIAN_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HEIAN_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_HEIAN_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HEIAN_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_HEIAN_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_HEIAN_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_HEIAN_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_HEIAN_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_KHMER_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_KHMER_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_KHMER_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_KHMER_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_KHMER_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_KHMER_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_KHMER_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_KHMER_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_KHMER_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_KHMER_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_KHMER_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_KHMER_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_KHMER_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_KHMER_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_KHMER_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_KHMER_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_KHMER_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_KHMER_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_KHMER_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_KHMER_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_KHMER_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_KHMER_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_KHMER_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_KHMER_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_KHMER_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_KHMER_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_KHMER_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_KHMER_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_KHMER_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_KHMER_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAURYA_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MAURYA_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MAURYA_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAURYA_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MAURYA_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAURYA_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MAURYA_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MAURYA_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAURYA_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MAURYA_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAURYA_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MAURYA_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MAURYA_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAURYA_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MAURYA_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAURYA_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MAURYA_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MAURYA_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAURYA_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MAURYA_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAURYA_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MAURYA_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MAURYA_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAURYA_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MAURYA_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAURYA_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MAURYA_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MAURYA_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAURYA_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MAURYA_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAYA_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MAYA_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MAYA_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAYA_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MAYA_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAYA_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MAYA_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MAYA_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAYA_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MAYA_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAYA_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MAYA_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MAYA_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAYA_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MAYA_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAYA_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MAYA_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MAYA_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAYA_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MAYA_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAYA_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MAYA_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MAYA_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAYA_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MAYA_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAYA_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MAYA_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MAYA_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MAYA_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MAYA_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_MISSISSIPPIAN_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_PERSIA_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_PERSIA_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_PERSIA_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_PERSIA_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_PERSIA_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_PERSIA_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_PERSIA_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_PERSIA_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_PERSIA_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_PERSIA_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_PERSIA_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_PERSIA_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_PERSIA_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_PERSIA_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_PERSIA_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_PERSIA_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_PERSIA_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_PERSIA_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_PERSIA_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_PERSIA_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_PERSIA_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_PERSIA_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_PERSIA_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_PERSIA_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_PERSIA_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_PERSIA_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_PERSIA_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_PERSIA_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_PERSIA_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_PERSIA_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ROME_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ROME_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ROME_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ROME_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ROME_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ROME_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ROME_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ROME_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ROME_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ROME_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ROME_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ROME_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ROME_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ROME_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ROME_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ROME_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ROME_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ROME_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ROME_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ROME_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ROME_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ROME_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ROME_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ROME_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ROME_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ROME_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ROME_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ROME_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ROME_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ROME_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_SILLA_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_SILLA_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_SILLA_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_SILLA_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_SILLA_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_SILLA_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_SILLA_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_SILLA_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_SILLA_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_SILLA_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_SILLA_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_SILLA_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_SILLA_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_SILLA_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_SILLA_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_SILLA_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_SILLA_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_SILLA_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_SILLA_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_SILLA_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_SILLA_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_SILLA_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_SILLA_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_SILLA_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_SILLA_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_SILLA_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_SILLA_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_SILLA_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_SILLA_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_SILLA_6</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_TONGA_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_TONGA_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_TONGA_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_TONGA_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_TONGA_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_TONGA_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_BARTER_POST</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_TONGA_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_TONGA_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_TONGA_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_TONGA_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_TONGA_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_STORY_CIRCLE</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_TONGA_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_TONGA_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_TONGA_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_TONGA_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_TONGA_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_PASTURAL_ENCLOSURE</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_TONGA_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_TONGA_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_TONGA_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_TONGA_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_TONGA_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_FIRE_PIT</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_TONGA_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_TONGA_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_TONGA_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_TONGA_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_TONGA_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_ANTHRO_TOOLMAKERS_HUT</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_TONGA_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_TONGA_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_TONGA_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_TONGA_6</Argument>
+  </Modifier>
+</GameEffects>

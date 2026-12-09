@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+  <EnglishText>
+    <Row Tag="LOC_UNIT_ANTHRO_CARAVAN_NAME"><Text>Caravan</Text></Row>
+    <Row Tag="LOC_UNIT_ANTHRO_CARAVAN_DESCRIPTION"><Text>Pack animals, guides, and spare harnesses keep a convoy moving. A civilian shipment that can board a Supply Line or naval transport. When a Supply Line carries a Caravan, friendly units inside its command radius receive +1 [icon:Action_Move] Movement, stacking with packed Scout and Settler support. Caravans in the same convoy do not stack. Provisioning costs rise as your realm gains settlements.</Text></Row>
+  </EnglishText>
+</Database>

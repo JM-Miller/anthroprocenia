@@ -7,6 +7,7 @@ import { loadModule } from './load.mjs';
 
 const source = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-playback.js', import.meta.url), 'utf8');
 const town = await loadModule('anthroprocenia-townscape.js');
+const diplomaticMap = await loadModule('anthroprocenia-diplomatic-map.js');
 function slice(name) {
   const start = source.indexOf(`function ${name}(`);
   assert.ok(start >= 0, name);
@@ -583,14 +584,15 @@ test('geographic roots and arched text stay in viewport pixels through extreme z
 });
 test('roads and rail branches never enter ocean, coastal-water or lake tiles, while river crossings remain', () => {
   const element = () => ({ style: {}, attrs: {}, setAttribute(key, value) { this.attrs[key] = value; } });
-  const paths = Object.fromEntries(['road', 'rail', 'ties', 'roadDim', 'railDim', 'tiesDim', 'moveUnder', 'move', 'moveHead'].map(key => [key, element()]));
+  const paths = Object.fromEntries(['road', 'rail', 'ties', 'roadDim', 'railDim', 'tiesDim', 'moveUnder', 'move', 'moveHead', 'treaty', 'treatyHead'].map(key => [key, element()]));
   const drawn = [];
   let level = 1;
   const ctx = context(['drawRouteLayer', 'polylinePath'], {
     routeDom: { el: element() }, routePaths: paths, ensureRoutePaths() {}, syncRouteWidths() {}, syncRouteStatus() {},
     terrain: [5, 5, 0, 5], basePos: [0, 10, 20, 30].map(x => ({ x, y: 0 })), neighborsByIndex: [[1], [0, 2], [1, 3], [2]],
     frames: [0], pos: 0, mapPxW: 40, mapPxH: 12, hexW: 10, hexH: 12, colShift: 0,
-    showUnits: false, showPreviousMovement: false, showNaturalFeatures: false, mapVisible: true, miniMapVisible: false,
+    showUnits: false, showUnitDots: false, showPreviousMovement: false, showNaturalFeatures: false, mapVisible: true, miniMapVisible: false,
+    showTreaties: false, readPlayersRec: () => ({ trs: [] }), treatyArrowPaths: diplomaticMap.treatyArrowPaths,
     riverEdges: new Set(), routeKey: '', roadLines: new Map(), readUnitsTurn: () => [],
     readRoutesTurn: () => new Map([0, 1, 2, 3].map(index => [index, level])),
     routeEdgePoints: (a, b) => { drawn.push([a, b]); return [{ x: a * 10, y: 0 }, { x: b * 10, y: 0 }]; },
@@ -608,12 +610,14 @@ test('roads and rail branches never enter ocean, coastal-water or lake tiles, wh
 
 test('previous movement visibility changes only motion paths, retaining road geometry and attack paths', () => {
   const element = () => ({ style: {}, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } });
-  const paths = Object.fromEntries(['road', 'rail', 'ties', 'roadDim', 'railDim', 'tiesDim', 'moveUnder', 'move', 'moveHead', 'atk'].map(key => [key, element()]));
+  const paths = Object.fromEntries(['road', 'rail', 'ties', 'roadDim', 'railDim', 'tiesDim', 'moveUnder', 'move', 'moveHead', 'treaty', 'treatyHead', 'atk'].map(key => [key, element()]));
   paths.atk.attrs.d = 'attack';
   const ctx = context(['drawRouteLayer', 'polylinePath'], {
     routeDom: { el: element() }, routePaths: paths, ensureRoutePaths() {}, syncRouteWidths() {}, syncRouteStatus() {},
     terrain: [5, 5], basePos: [{ x: 0, y: 0 }, { x: 10, y: 0 }], neighborsByIndex: [[1], [0]], frames: [0], pos: 0,
-    mapPxW: 100, mapPxH: 100, hexW: 10, hexH: 12, colShift: 0, showUnits: true, showPreviousMovement: true,
+    mapPxW: 100, mapPxH: 100, hexW: 10, hexH: 12, colShift: 0, showUnits: true, showUnitDots: true, showPreviousMovement: true,
+    showTreaties: false, readPlayersRec: () => ({ trs: [] }),
+    movementArrowPaths: diplomaticMap.movementArrowPaths, treatyArrowPaths: diplomaticMap.treatyArrowPaths,
     showNaturalFeatures: true, mapVisible: true, miniMapVisible: false, riverEdges: new Set(), routeKey: '', roadLines: new Map(),
     readRoutesTurn: () => new Map([[0, 1], [1, 1]]), readUnitsTurn: () => [[1, 0, 0, 0, 0]],
     routeEdgePoints: () => [{ x: 0, y: 0 }, { x: 10, y: 0 }],

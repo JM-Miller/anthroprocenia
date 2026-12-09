@@ -1,15 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <GameEffects xmlns="GameEffects">
   <Modifier id="MOD_ANTHRO_SUPPLY_PLAYERS" collection="COLLECTION_ALL_PLAYERS" effect="EFFECT_ATTACH_MODIFIERS">
-    <Argument name="ModifierId">MOD_ANTHRO_SUPPLY_NO_COMBAT, MOD_ANTHRO_SUPPLY_CIVILIANS, MOD_ANTHRO_SUPPLY_RADIUS</Argument>
-  </Modifier>
-  <Modifier id="MOD_ANTHRO_SUPPLY_NO_COMBAT" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_ARMY_ADJUST_UNIT_CAPACITY">
-    <SubjectRequirements><Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_SUPPLY_LINE</Argument></Requirement></SubjectRequirements>
-    <Argument name="Amount">-4</Argument><Argument name="IsCombat">true</Argument>
-  </Modifier>
-  <Modifier id="MOD_ANTHRO_SUPPLY_CIVILIANS" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_ARMY_ADJUST_UNIT_CAPACITY">
-    <SubjectRequirements><Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_SUPPLY_LINE</Argument></Requirement></SubjectRequirements>
-    <Argument name="Amount">4</Argument><Argument name="IsCombat">false</Argument>
+    <Argument name="ModifierId">MOD_ANTHRO_SUPPLY_RADIUS</Argument>
   </Modifier>
   <Modifier id="MOD_ANTHRO_SUPPLY_RADIUS" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_ARMY_ADJUST_COMMAND_RADIUS">
     <SubjectRequirements><Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_SUPPLY_LINE</Argument></Requirement></SubjectRequirements>
@@ -37,11 +29,96 @@
   <Modifier id="MOD_ANTHRO_SUPPLY_MOVEMENT" collection="COLLECTION_OWNER" effect="EFFECT_ARMY_ADJUST_MOVEMENT_RATE">
     <Argument name="Amount">1</Argument>
   </Modifier>
-  <Modifier id="MOD_ANTHRO_SUPPLY_MORE_CIVILIANS" collection="COLLECTION_OWNER" effect="EFFECT_ARMY_ADJUST_UNIT_CAPACITY">
-    <Argument name="Amount">2</Argument><Argument name="IsCombat">false</Argument>
-  </Modifier>
   <Modifier id="MOD_ANTHRO_SUPPLY_HEALING" collection="COLLECTION_OWNER" effect="EFFECT_UNIT_ADJUST_HEAL_PER_TURN">
     <Argument name="Amount">5</Argument>
     <Argument name="TerritoryTypes">FRIENDLY_TERRITORY, NEUTRAL_TERRITORY, ENEMY_TERRITORY</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_PLAYERS" collection="COLLECTION_ALL_PLAYERS" effect="EFFECT_ATTACH_MODIFIERS">
+    <Argument name="ModifierId">MOD_ANTHRO_CARGO_MANIFEST, MOD_ANTHRO_CARGO_DEFAULT_2, MOD_ANTHRO_CARGO_DEFAULT_3, MOD_ANTHRO_CARGO_DEFAULT_4, MOD_ANTHRO_CARGO_DEFAULT_5</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_MANIFEST" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_GRANT_UNIT_PROMOTION" permanent="true" run-once="false">
+    <SubjectRequirements><Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_CARGO_COMMANDER</Argument></Requirement></SubjectRequirements>
+    <Argument name="UnitPromotionType">PROMOTION_ANTHRO_CARGO_MANIFEST</Argument>
+    <Argument name="UnitPromotionDisciplineType">DISCIPLINE_ANTHRO_CARGO_MANIFEST</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_BASE_MILITARY" collection="COLLECTION_OWNER" effect="EFFECT_ARMY_ADJUST_UNIT_CAPACITY">
+    <Argument name="Amount">-3</Argument><Argument name="IsCombat">true</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_MILITARY_2" collection="COLLECTION_OWNER" effect="EFFECT_ARMY_ADJUST_UNIT_CAPACITY">
+    <Argument name="Amount">1</Argument><Argument name="IsCombat">true</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_CIVILIANS_2" collection="COLLECTION_OWNER" effect="EFFECT_ARMY_ADJUST_UNIT_CAPACITY">
+    <Argument name="Amount">1</Argument><Argument name="IsCombat">false</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_MILITARY_3" collection="COLLECTION_OWNER" effect="EFFECT_ARMY_ADJUST_UNIT_CAPACITY">
+    <Argument name="Amount">1</Argument><Argument name="IsCombat">true</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_CIVILIANS_3" collection="COLLECTION_OWNER" effect="EFFECT_ARMY_ADJUST_UNIT_CAPACITY">
+    <Argument name="Amount">1</Argument><Argument name="IsCombat">false</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_MILITARY_4" collection="COLLECTION_OWNER" effect="EFFECT_ARMY_ADJUST_UNIT_CAPACITY">
+    <Argument name="Amount">1</Argument><Argument name="IsCombat">true</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_CIVILIANS_4" collection="COLLECTION_OWNER" effect="EFFECT_ARMY_ADJUST_UNIT_CAPACITY">
+    <Argument name="Amount">1</Argument><Argument name="IsCombat">false</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_MILITARY_5" collection="COLLECTION_OWNER" effect="EFFECT_ARMY_ADJUST_UNIT_CAPACITY">
+    <Argument name="Amount">1</Argument><Argument name="IsCombat">true</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_CIVILIANS_5" collection="COLLECTION_OWNER" effect="EFFECT_ARMY_ADJUST_UNIT_CAPACITY">
+    <Argument name="Amount">1</Argument><Argument name="IsCombat">false</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_MILITARY_6" collection="COLLECTION_OWNER" effect="EFFECT_ARMY_ADJUST_UNIT_CAPACITY">
+    <Argument name="Amount">1</Argument><Argument name="IsCombat">true</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_CIVILIANS_6" collection="COLLECTION_OWNER" effect="EFFECT_ARMY_ADJUST_UNIT_CAPACITY">
+    <Argument name="Amount">1</Argument><Argument name="IsCombat">false</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_DEFAULT_2" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_ATTACH_MODIFIERS">
+    <SubjectRequirements><Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_CARGO_MIN_2</Argument></Requirement></SubjectRequirements>
+    <Argument name="ModifierId">MOD_ANTHRO_CARGO_GRANT_2</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_DEFAULT_3" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_ATTACH_MODIFIERS">
+    <SubjectRequirements><Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_CARGO_MIN_3</Argument></Requirement></SubjectRequirements>
+    <Argument name="ModifierId">MOD_ANTHRO_CARGO_GRANT_3</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_DEFAULT_4" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_ATTACH_MODIFIERS">
+    <SubjectRequirements><Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_CARGO_MIN_4</Argument></Requirement></SubjectRequirements>
+    <Argument name="ModifierId">MOD_ANTHRO_CARGO_GRANT_4</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_DEFAULT_5" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_ATTACH_MODIFIERS">
+    <SubjectRequirements><Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_CARGO_MIN_5</Argument></Requirement></SubjectRequirements>
+    <Argument name="ModifierId">MOD_ANTHRO_CARGO_GRANT_5</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_GRANT_2" collection="COLLECTION_OWNER" effect="EFFECT_GRANT_UNIT_PROMOTION" permanent="true">
+    <Argument name="UnitPromotionType">PROMOTION_ANTHRO_CARGO_2</Argument><Argument name="UnitPromotionDisciplineType">DISCIPLINE_ANTHRO_CARGO_HANDLING</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_GRANT_3" collection="COLLECTION_OWNER" effect="EFFECT_GRANT_UNIT_PROMOTION" permanent="true">
+    <Argument name="UnitPromotionType">PROMOTION_ANTHRO_CARGO_3</Argument><Argument name="UnitPromotionDisciplineType">DISCIPLINE_ANTHRO_CARGO_HANDLING</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_GRANT_4" collection="COLLECTION_OWNER" effect="EFFECT_GRANT_UNIT_PROMOTION" permanent="true">
+    <Argument name="UnitPromotionType">PROMOTION_ANTHRO_CARGO_4</Argument><Argument name="UnitPromotionDisciplineType">DISCIPLINE_ANTHRO_CARGO_HANDLING</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_GRANT_5" collection="COLLECTION_OWNER" effect="EFFECT_GRANT_UNIT_PROMOTION" permanent="true">
+    <Argument name="UnitPromotionType">PROMOTION_ANTHRO_CARGO_5</Argument><Argument name="UnitPromotionDisciplineType">DISCIPLINE_ANTHRO_CARGO_HANDLING</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_GRANT_6" collection="COLLECTION_OWNER" effect="EFFECT_GRANT_UNIT_PROMOTION" permanent="true">
+    <Argument name="UnitPromotionType">PROMOTION_ANTHRO_CARGO_6</Argument><Argument name="UnitPromotionDisciplineType">DISCIPLINE_ANTHRO_CARGO_HANDLING</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_LEGACY" collection="COLLECTION_OWNER" effect="EFFECT_ATTACH_MODIFIERS">
+    <SubjectRequirements><Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_CARGO_COMMANDER</Argument></Requirement></SubjectRequirements>
+    <Argument name="ModifierId">MOD_ANTHRO_CARGO_GRANT_2, MOD_ANTHRO_CARGO_GRANT_3, MOD_ANTHRO_CARGO_LEGACY_4, MOD_ANTHRO_CARGO_LEGACY_5, MOD_ANTHRO_CARGO_LEGACY_6</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_LEGACY_4" collection="COLLECTION_OWNER" effect="EFFECT_ATTACH_MODIFIERS">
+    <SubjectRequirements><Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_CARGO_MIN_2</Argument></Requirement></SubjectRequirements>
+    <Argument name="ModifierId">MOD_ANTHRO_CARGO_GRANT_4</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_LEGACY_5" collection="COLLECTION_OWNER" effect="EFFECT_ATTACH_MODIFIERS">
+    <SubjectRequirements><Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_CARGO_MIN_3</Argument></Requirement></SubjectRequirements>
+    <Argument name="ModifierId">MOD_ANTHRO_CARGO_GRANT_5</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_CARGO_LEGACY_6" collection="COLLECTION_OWNER" effect="EFFECT_ATTACH_MODIFIERS">
+    <SubjectRequirements><Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_CARGO_MIN_4</Argument></Requirement></SubjectRequirements>
+    <Argument name="ModifierId">MOD_ANTHRO_CARGO_GRANT_6</Argument>
   </Modifier>
 </GameEffects>

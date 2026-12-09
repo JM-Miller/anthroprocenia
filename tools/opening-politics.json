@@ -1,0 +1,123 @@
+{
+  "ages": {
+    "antiquity": {
+      "traditions": [
+        ["BUILDING_ANTHRO_TOOLMAKERS_HUT", "CULTURE"],
+        ["BUILDING_ANTHRO_BARTER_POST", "SCIENCE"],
+        ["BUILDING_ANTHRO_STORY_CIRCLE", "GOLD"],
+        ["BUILDING_ANTHRO_PASTURAL_ENCLOSURE", "HAPPINESS"],
+        ["BUILDING_ANTHRO_FIRE_PIT", "PRODUCTION"],
+        ["BUILDING_ANTHRO_TOOLMAKERS_HUT", "FOOD"]
+      ],
+      "policies": [
+        ["Craft Apprenticeships", "BUILDING_ANTHRO_TOOLMAKERS_HUT", "CULTURE"],
+        ["Measured Tools", "BUILDING_ANTHRO_TOOLMAKERS_HUT", "SCIENCE"],
+        ["Market Storytellers", "BUILDING_ANTHRO_BARTER_POST", "CULTURE"],
+        ["Fair Barter", "BUILDING_ANTHRO_BARTER_POST", "HAPPINESS"],
+        ["Keeping the Embers", "BUILDING_ANTHRO_FIRE_PIT", "SCIENCE"],
+        ["Work Songs", "BUILDING_ANTHRO_STORY_CIRCLE", "PRODUCTION"],
+        ["Livestock Exchange", "BUILDING_ANTHRO_PASTURAL_ENCLOSURE", "GOLD"],
+        ["Hearth Hospitality", "BUILDING_ANTHRO_FIRE_PIT", "GOLD"]
+      ]
+    },
+    "exploration": {
+      "traditions": [
+        ["BUILDING_STONECUTTER", "CULTURE"],
+        ["BUILDING_BAZAAR", "SCIENCE"],
+        ["BUILDING_STONECUTTER", "GOLD"],
+        ["BUILDING_STONECUTTER", "HAPPINESS"],
+        ["BUILDING_BAZAAR", "PRODUCTION"],
+        ["BUILDING_STONECUTTER", "FOOD"]
+      ],
+      "policies": [
+        ["Masons' Apprenticeships", "BUILDING_STONECUTTER", "CULTURE"],
+        ["Surveyors' Measures", "BUILDING_STONECUTTER", "SCIENCE"],
+        ["Market Chroniclers", "BUILDING_BAZAAR", "CULTURE"],
+        ["Honest Weights", "BUILDING_BAZAAR", "HAPPINESS"],
+        ["Merchants' Correspondence", "BUILDING_BAZAAR", "SCIENCE"],
+        ["Market Workshops", "BUILDING_BAZAAR", "PRODUCTION"],
+        ["Masons' Contracts", "BUILDING_STONECUTTER", "GOLD"],
+        ["Market Provisioning", "BUILDING_BAZAAR", "FOOD"]
+      ]
+    },
+    "modern": {
+      "traditions": [
+        ["BUILDING_GROCER", "CULTURE"],
+        ["BUILDING_CITY_PARK", "SCIENCE"],
+        ["BUILDING_GROCER", "GOLD"],
+        ["BUILDING_GROCER", "HAPPINESS"],
+        ["BUILDING_CITY_PARK", "PRODUCTION"],
+        ["BUILDING_CITY_PARK", "FOOD"]
+      ],
+      "policies": [
+        ["Neighborhood Bulletins", "BUILDING_GROCER", "CULTURE"],
+        ["Food Laboratories", "BUILDING_GROCER", "SCIENCE"],
+        ["Public Concerts", "BUILDING_CITY_PARK", "CULTURE"],
+        ["Cooperative Groceries", "BUILDING_GROCER", "HAPPINESS"],
+        ["Botanical Surveys", "BUILDING_CITY_PARK", "SCIENCE"],
+        ["Park Workshops", "BUILDING_CITY_PARK", "PRODUCTION"],
+        ["Neighborhood Exchange", "BUILDING_GROCER", "GOLD"],
+        ["Community Gardens", "BUILDING_CITY_PARK", "FOOD"]
+      ]
+    }
+  },
+  "textReplacements": {
+    "LOC_TRAIT_MING_ABILITY_DESCRIPTION": [["[LI][B]+1 [icon:NAR_REW_TRADITION_SLOT] Tradition Slot[/B].", ""]],
+    "LOC_TRAIT_MING_ABILITY_AQ_DESCRIPTION": [["[LI][B]+1 [icon:NAR_REW_TRADITION_SLOT] Tradition Slot[/B].", ""]],
+    "LOC_TRAIT_MING_ABILITY_MO_DESCRIPTION": [["[LI][B]+1 [icon:NAR_REW_TRADITION_SLOT] Tradition Slot[/B].", ""]],
+    "LOC_TRAIT_LEADER_WASHINGTON_ABILITY_DESCRIPTION": [[" and an additional [icon:SOCIAL_POLICY] Social Policy slot", ""]],
+    "LOC_MEMENTO_FOUNDATION_CORPUS_JURIS_CIVILIS_FUNCTIONAL_DESCRIPTION": [["Start with one extra [icon:NAR_REW_TRADITION_SLOT] Social Policy Slot.", "Opening slots are standardized to three Social Policy slots and three Tradition slots."]]
+  },
+  "nativeTraditions": {
+    "AKSUM": ["Stele Carvers", "Adulis Weights", "Ge'ez Memory", "Highland Households", "Red Sea Crafts", "Terrace Cooperation"],
+    "EGYPT": ["Memphite Stonecraft", "Nile Measures", "Household Offerings", "Valley Kinship", "Hearths of the Two Lands", "Harvest Implements"],
+    "GREECE": ["Agora Apprentices", "Ionian Inquiry", "Rhapsodes' Gifts", "Hellenic Guest Right", "Potters' Hearths", "Olive Press Craft"],
+    "HAN": ["Han Artisan Registers", "Market Tallies", "Village Recitations", "Han Household Bonds", "Furnace Masters", "Ploughwrights"],
+    "KHMER": ["Khmer Stonecarvers", "Mekong Exchange", "Temple Reciters", "Khmer Village Kinship", "Hearths of Angkor", "Waterway Tools"],
+    "MAURYA": ["Magadhan Crafts", "Ganges Market Measures", "Reciters' Gifts", "Mauryan Village Bonds", "Guild Hearths", "Agrarian Implements"],
+    "MAYA": ["Maya Artisan Memory", "Cacao Measures", "Plaza Recitations", "Milpa Households", "Potters of the Lowlands", "Maize Tools"],
+    "MISSISSIPPIAN": ["Shellworker Memory", "River Exchange Knowledge", "Plaza Gift Circles", "Moundland Households", "Communal Hearthcraft", "Floodplain Implements"],
+    "PERSIA": ["Persian Artisan Lineages", "Royal Road Measures", "Persian Story Gifts", "Iranian Household Bonds", "Courtyard Hearthcraft", "Garden Implements"],
+    "ROME": ["Collegia Apprentices", "Forum Measures", "Roman Household Memory", "Vicinus Bonds", "Roman Furnace Craft", "Italian Harvest Tools"],
+    "ASSYRIA": ["Assyrian Relief Carvers", "Karum Measures", "Palace Reciters", "Assyrian Household Bonds", "Nineveh Hearthcraft", "Canal Implements"],
+    "BABYLON": ["Babylonian Artisan Tablets", "Euphrates Measures", "Babylonian Reciters", "Canal Households", "Babylonian Kilncraft", "Field Implements"],
+    "CARTHAGE": ["Punic Artisan Houses", "Cothon Measures", "Punic Gift Stories", "Carthaginian Households", "Punic Furnace Craft", "Magan's Husbandry"],
+    "GAUL": ["Gallic Metalworker Memory", "Gallic Market Measures", "Bards' Gift Exchange", "Gallic Kinship", "Gallic Hearthcraft", "Gallic Harvest Tools"],
+    "HEIAN": ["Heian Artisan Houses", "Capital Market Records", "Heian Verse Gifts", "Heian Household Bonds", "Heian Kilncraft", "Paddy Implements"],
+    "SILLA": ["Silla Goldsmith Memory", "Gyeongju Market Measures", "Silla Recitations", "Silla Village Bonds", "Silla Furnace Craft", "Silla Field Tools"],
+    "TONGA": ["Tongan Craft Lineages", "Island Exchange Knowledge", "Tongan Gift Recitations", "Tongan Kinship", "Tongan Hearthcraft", "Garden Adzes"],
+    "ABBASID": ["Baghdadi Craft Circles", "Scribes of the Bazaar", "Tigris Exchange", "Abbasid Neighborhood Bonds", "Bazaar Artisans", "Masons' Provision"],
+    "CHOLA": ["Chola Stonecraft", "Tamil Merchant Records", "Coromandel Exchange", "Chola Village Bonds", "Tamil Market Crafts", "Kaveri Provision"],
+    "HAWAII": ["Hawaiian Artisan Memory", "Island Market Knowledge", "Hawaiian Gift Exchange", "Ahupua'a Kinship", "Hawaiian Craft Circles", "Communal Provision"],
+    "INCA": ["Andean Stonecraft", "Quipu Exchange Records", "Andean Reciprocity", "Ayllu Bonds", "Cusco Artisan Circles", "Mita Provision"],
+    "MAJAPAHIT": ["Majapahit Stonecraft", "Javanese Market Records", "Nusantara Exchange", "Majapahit Village Bonds", "Port Artisan Circles", "Majapahit Provision"],
+    "MING": ["Ming Artisan Registers", "Ming Merchant Records", "Ming Mason Contracts", "Ming Neighborhood Bonds", "Ming Market Workshops", "Ming Workmen's Provision"],
+    "MONGOLIA": ["Mongol Artisan Networks", "Steppe Merchant Records", "Ordu Exchange", "Mongol Household Bonds", "Caravan Craft Circles", "Mongol Workmen's Provision"],
+    "NORMAN": ["Norman Mason Lodges", "Norman Merchant Records", "Norman Building Contracts", "Norman Borough Bonds", "Norman Market Crafts", "Norman Masons' Provision"],
+    "SONGHAI": ["Niger Artisan Memory", "Timbuktu Merchant Records", "Gao Exchange", "Songhai Neighborhood Bonds", "Sahelian Market Crafts", "Niger Workmen's Provision"],
+    "SPAIN": ["Iberian Mason Lodges", "Consulado Records", "Castilian Building Contracts", "Spanish Barrio Bonds", "Iberian Market Crafts", "Spanish Masons' Provision"],
+    "BULGARIA": ["Preslav Stonecraft", "Bulgarian Merchant Records", "Bulgarian Building Contracts", "Bulgarian Village Bonds", "Balkan Craft Circles", "Bulgarian Workmen's Provision"],
+    "DAI_VIET": ["Viet Artisan Memory", "Red River Market Records", "Viet Mason Contracts", "Viet Village Bonds", "Viet Market Workshops", "Red River Provision"],
+    "ENGLAND": ["English Mason Lodges", "English Merchant Ledgers", "English Building Contracts", "English Borough Bonds", "English Market Crafts", "English Workmen's Provision"],
+    "GORYEO": ["Goryeo Stonecraft", "Gaegyeong Merchant Records", "Goryeo Building Contracts", "Goryeo Village Bonds", "Goryeo Market Workshops", "Goryeo Workmen's Provision"],
+    "ICELAND": ["Icelandic Craft Memory", "Icelandic Merchant Reckoning", "Icelandic Exchange Bonds", "Icelandic Household Bonds", "Icelandic Market Crafts", "Icelandic Workmen's Provision"],
+    "PIRATE_REPUBLIC": ["Nassau Artisan Lore", "Nassau Merchant Records", "Harbor Exchange Bonds", "Free Port Fellowship", "Nassau Market Crafts", "Harbor Workmen's Provision"],
+    "SENGOKU": ["Castle Town Stonecraft", "Sengoku Merchant Records", "Castle Town Contracts", "Sengoku Neighborhood Bonds", "Castle Town Workshops", "Sengoku Workmen's Provision"],
+    "SHAWNEE": ["Shawnee Craft Memory", "Shawnee Exchange Knowledge", "Shawnee Gift Networks", "Shawnee Kinship", "Shawnee Artisan Circles", "Shawnee Communal Provision"],
+    "AMERICA": ["American Neighborhood Press", "American Botanical Societies", "American Cooperative Exchange", "American Mutual Aid", "American Park Crafts", "American Allotment Gardens"],
+    "BUGANDA": ["Ganda Neighborhood Memory", "Ganda Garden Knowledge", "Ganda Household Exchange", "Ganda Mutual Aid", "Ganda Public Craft", "Ganda Community Gardens"],
+    "FRENCH_EMPIRE": ["French Neighborhood Bulletins", "French Botanical Societies", "French Cooperative Exchange", "French Mutual Aid", "French Park Workshops", "French Allotment Gardens"],
+    "MEIJI": ["Meiji Neighborhood Bulletins", "Meiji Botanical Societies", "Meiji Cooperative Exchange", "Meiji Mutual Aid", "Meiji Park Workshops", "Meiji Community Gardens"],
+    "MEXICO": ["Mexican Neighborhood Chronicles", "Mexican Botanical Societies", "Mexican Cooperative Exchange", "Mexican Mutual Aid", "Mexican Park Workshops", "Mexican Community Gardens"],
+    "MUGHAL": ["Mughal Neighborhood Memory", "Mughal Garden Knowledge", "Mughal Household Exchange", "Mughal Mutual Aid", "Mughal Garden Crafts", "Mughal Community Gardens"],
+    "PRUSSIA": ["Prussian Neighborhood Bulletins", "Prussian Botanical Societies", "Prussian Cooperative Exchange", "Prussian Mutual Aid", "Prussian Park Workshops", "Prussian Allotment Gardens"],
+    "QING": ["Qing Neighborhood Chronicles", "Qing Botanical Societies", "Qing Cooperative Exchange", "Qing Mutual Aid", "Qing Park Workshops", "Qing Community Gardens"],
+    "RUSSIA": ["Russian Neighborhood Bulletins", "Russian Botanical Societies", "Russian Cooperative Exchange", "Russian Mutual Aid", "Russian Park Workshops", "Russian Allotment Gardens"],
+    "SIAM": ["Siamese Neighborhood Chronicles", "Siamese Botanical Societies", "Siamese Cooperative Exchange", "Siamese Mutual Aid", "Siamese Park Workshops", "Siamese Community Gardens"],
+    "GREAT_BRITAIN": ["British Neighborhood Press", "British Botanical Societies", "British Cooperative Exchange", "British Mutual Aid", "British Park Workshops", "British Allotment Gardens"],
+    "JOSEON": ["Joseon Neighborhood Chronicles", "Joseon Botanical Learning", "Joseon Household Exchange", "Joseon Mutual Aid", "Joseon Garden Crafts", "Joseon Community Gardens"],
+    "NEPAL": ["Nepali Neighborhood Memory", "Nepali Garden Knowledge", "Nepali Household Exchange", "Nepali Mutual Aid", "Nepali Public Craft", "Nepali Community Gardens"],
+    "OTTOMANS": ["Ottoman Neighborhood Chronicles", "Ottoman Botanical Societies", "Ottoman Cooperative Exchange", "Ottoman Mutual Aid", "Ottoman Park Workshops", "Ottoman Community Gardens"],
+    "QAJAR": ["Qajar Neighborhood Chronicles", "Qajar Garden Knowledge", "Qajar Household Exchange", "Qajar Mutual Aid", "Qajar Garden Crafts", "Qajar Community Gardens"]
+  }
+}

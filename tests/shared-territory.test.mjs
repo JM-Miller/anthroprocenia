@@ -131,7 +131,7 @@ test('incremental territory redraw includes every changed partition after neighb
     lastStateFrame: frame, lastStateVis: null, lastStateIdent: new Map(), lastStatePos: 0, lastStateSig: 'same',
     stateSignature: () => 'same', identColorsEqual: () => true, identityForPos: () => new Map(),
     stateLayer: { ctx: { clearRect() {} } }, bgLayer: { el: {} }, HB: { walks: 0 }, borderT: 1,
-    showBorders: false, showWonders: false, paintFillTiers() {}, paintEdgeFringe() {},
+    showBorders: false, showWonders: false, paintFillTiers() {}, paintEdgeFringe() {}, paintOccupationStripes() {},
     stateFillPush(tile, ...args) { repainted.add(tile); fill(tile, ...args); },
   });
   vm.runInContext(['withNeighbors', 'tryPartialState'].map(slice).join('\n'), ctx);

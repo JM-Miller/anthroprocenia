@@ -2,26 +2,40 @@
 <Database>
   <EnglishText>
     <Row Tag="LOC_UNIT_ANTHRO_SUPPLY_LINE_NAME"><Text>Supply Line</Text></Row>
-    <Row Tag="LOC_UNIT_ANTHRO_SUPPLY_LINE_DESCRIPTION"><Text>A civilian supply commander with a one-tile command radius and room for five civilian units. Cannot pack military units. Packed Food Shipments protect other friendly units within range from attrition, but lose 5-25 health each turn even while packed and can perish. Each packed Weapons Shipment grants those units +3 [icon:NAR_REW_COMBAT] Combat Strength. Available without an unlock.</Text></Row>
+    <Row Tag="LOC_UNIT_ANTHRO_SUPPLY_LINE_DESCRIPTION"><Text>A supply commander with a one-tile command radius and room for one military unit and one civilian unit. Cargo Handling promotions increase each allowance up to six. Packed Food Shipments protect other friendly units within range from attrition. Food loses 5-25 health each turn outside friendly, allied, or open-border territory, even while packed, and can perish. A packed Weapons Shipment grants those units +3 [icon:NAR_REW_COMBAT] Combat Strength. A packed Caravan grants them +1 [icon:Action_Move] Movement. Packed Scouts and Settlers each grant +1 Sight Range and +1 Movement within the command radius, stacking with the Caravan bonus. Available without an unlock.</Text></Row>
     <Row Tag="LOC_UNIT_ANTHRO_FOOD_SHIPMENT_NAME"><Text>Food Shipment</Text></Row>
-    <Row Tag="LOC_UNIT_ANTHRO_FOOD_SHIPMENT_DESCRIPTION"><Text>A civilian convoy of provisions. When packed into a Supply Line, protects other friendly units within its one-tile radius from attrition. Loses 5-25 health each turn, even while packed or supplied; this damage can be fatal. Provisioning costs rise as your realm gains settlements.</Text></Row>
+    <Row Tag="LOC_UNIT_ANTHRO_FOOD_SHIPMENT_DESCRIPTION"><Text>A civilian convoy of provisions. When packed into a Supply Line, protects other friendly units within its one-tile radius from attrition. Loses 5-25 health each turn outside friendly, allied, or open-border territory, even while packed or supplied; this damage can be fatal. Provisioning costs rise as your realm gains settlements.</Text></Row>
     <Row Tag="LOC_UNIT_ANTHRO_WEAPONS_SHIPMENT_NAME"><Text>Weapons Shipment</Text></Row>
-    <Row Tag="LOC_UNIT_ANTHRO_WEAPONS_SHIPMENT_DESCRIPTION"><Text>A civilian convoy of arms. Each shipment packed into a Supply Line grants +3 [icon:NAR_REW_COMBAT] Combat Strength to friendly units within its one-tile radius. Arming costs rise as your realm gains settlements.</Text></Row>
+    <Row Tag="LOC_UNIT_ANTHRO_WEAPONS_SHIPMENT_DESCRIPTION"><Text>A civilian convoy of arms. A shipment packed into a Supply Line grants +3 [icon:NAR_REW_COMBAT] Combat Strength to friendly units within its one-tile radius. Arming costs rise as your realm gains settlements.</Text></Row>
     <Row Tag="LOC_ANTHRO_WEAPONS_STRENGTH_PREVIEW"><Text>+{1_Amount} from a Weapons Shipment</Text></Row>
     <Row Tag="LOC_PROMOTION_CLASS_ANTHRO_NAVAL_TRANSPORT_NAME"><Text>Naval Transport</Text></Row>
     <Row Tag="LOC_DISCIPLINE_ANTHRO_SUPPLY_ROUTES_NAME"><Text>Supply Routes</Text></Row>
     <Row Tag="LOC_DISCIPLINE_ANTHRO_SUPPLY_STEWARDSHIP_NAME"><Text>Stewardship</Text></Row>
     <Row Tag="LOC_PROMOTION_ANTHRO_PACK_ANIMALS_NAME"><Text>Pack Animals</Text></Row>
-    <Row Tag="LOC_PROMOTION_ANTHRO_PACK_ANIMALS_DESCRIPTION"><Text>+1 Movement for this Supply Line.</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_PACK_ANIMALS_DESCRIPTION"><Text>+1 Movement.</Text></Row>
     <Row Tag="LOC_PROMOTION_ANTHRO_BAGGAGE_TRAIN_NAME"><Text>Baggage Train</Text></Row>
-    <Row Tag="LOC_PROMOTION_ANTHRO_BAGGAGE_TRAIN_DESCRIPTION"><Text>Room for two additional civilian units.</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_BAGGAGE_TRAIN_DESCRIPTION"><Text>Room for at least two military units and two civilian units. Shares this allowance with Cargo Handling.</Text></Row>
     <Row Tag="LOC_PROMOTION_ANTHRO_WAYFINDERS_NAME"><Text>Wayfinders</Text></Row>
     <Row Tag="LOC_PROMOTION_ANTHRO_WAYFINDERS_DESCRIPTION"><Text>+1 Sight Range.</Text></Row>
     <Row Tag="LOC_PROMOTION_ANTHRO_FIELD_MEDICINE_NAME"><Text>Field Medicine</Text></Row>
     <Row Tag="LOC_PROMOTION_ANTHRO_FIELD_MEDICINE_DESCRIPTION"><Text>This Supply Line heals 5 additional damage per turn.</Text></Row>
     <Row Tag="LOC_PROMOTION_ANTHRO_RESERVE_WAGONS_NAME"><Text>Reserve Wagons</Text></Row>
-    <Row Tag="LOC_PROMOTION_ANTHRO_RESERVE_WAGONS_DESCRIPTION"><Text>Room for two additional civilian units.</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_RESERVE_WAGONS_DESCRIPTION"><Text>Room for at least three military units and three civilian units. Shares this allowance with Cargo Handling.</Text></Row>
     <Row Tag="LOC_PROMOTION_ANTHRO_SEASONED_QUARTERMASTERS_NAME"><Text>Seasoned Quartermasters</Text></Row>
-    <Row Tag="LOC_PROMOTION_ANTHRO_SEASONED_QUARTERMASTERS_DESCRIPTION"><Text>+1 Movement for this Supply Line.</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_SEASONED_QUARTERMASTERS_DESCRIPTION"><Text>+1 Sight Range.</Text></Row>
+    <Row Tag="LOC_DISCIPLINE_ANTHRO_CARGO_HANDLING_NAME"><Text>Cargo Handling</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_CARGO_MANIFEST_NAME"><Text>Cargo Manifest</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_CARGO_MANIFEST_DESCRIPTION"><Text>Room for one military unit and one civilian unit before Cargo Handling.</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_CARGO_2_NAME"><Text>Organized Holds</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_CARGO_2_DESCRIPTION"><Text>Room for two military units and two civilian units.</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_CARGO_3_NAME"><Text>Expanded Holds</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_CARGO_3_DESCRIPTION"><Text>Room for three military units and three civilian units.</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_CARGO_4_NAME"><Text>Cargo Divisions</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_CARGO_4_DESCRIPTION"><Text>Room for four military units and four civilian units.</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_CARGO_5_NAME"><Text>Convoy Stores</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_CARGO_5_DESCRIPTION"><Text>Room for five military units and five civilian units.</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_CARGO_6_NAME"><Text>Grand Convoy</Text></Row>
+    <Row Tag="LOC_PROMOTION_ANTHRO_CARGO_6_DESCRIPTION"><Text>Room for six military units and six civilian units.</Text></Row>
+    <Row Tag="LOC_UNIT_EMBARKATION_ANTHRO_FOUNDER_NAME"><Text>Founders' Crossing</Text></Row>
   </EnglishText>
 </Database>

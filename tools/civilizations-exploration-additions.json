@@ -341,7 +341,7 @@
     "note": "This is the pre-1870 secular territorial polity, not Vatican City, established in 1929, or the worldwide Catholic Church. Avignon was a papal possession from 1348 and an earlier court seat. Famous Swiss Guard infantry are not mislabeled as condottieri."
   },
   {
-    "key": "TAINO_EXPLORATION", "name": "Taíno", "adjective": "Taíno", "age": "EXPLORATION", "donor": "INCA",
+    "key": "TAINO", "name": "Taíno", "adjective": "Taíno", "age": "EXPLORATION", "donor": "INCA",
     "attributes": ["CULTURAL", "ECONOMIC"], "ability": ["Sea Roads of Reciprocity", "CULTURE", 3],
     "cities": ["Maguana", "Xaragua", "Marien", "Magua", "Higuey", "Caguana", "Tibes", "Chacuey"],
     "unit": "Macana Bearer", "donors": ["SWORDSMAN", "MAN_AT_ARMS", "PIKEMAN"],
@@ -353,7 +353,7 @@
     "motif": "boat", "motifs": ["roundhouse", "hall", "macana", "garden"], "emblemMotif": "boat",
     "intro": "Across warm channels, canoes carry visitors, news, and carefully made gifts. Around cultivated gardens and open plazas, households gather for work, ceremony, and remembered histories. Nurture relationships between distinct island communities, sustain the harvest, and let your people's voices endure beyond the violence of arriving empires.",
     "overview": "Taíno communities combine cassava cultivation, interisland exchange, and ceremonial gathering. Household prosperity supports cultural authority rather than mainland river administration. Diverse cacicazgos and surviving Indigenous identities remain central, without imagining a single Caribbean empire or an extinct people.",
-    "note": "A separate Exploration identity, not internal Antiquity key TAINO, now The Orinoco. Labels mix Hispaniolan regional polities and archaeological ceremonial sites, not eight simultaneous capitals; Tibes represents an earlier ceremonial heritage, not an exclusively late Taíno foundation. Local terms use established unaccented spellings; poorly attested unit titles remain explicit English descriptions. Base-game Inca visual cultures are an asset-only approximation, not Caribbean architecture, dress, or ancestry. Caribbean models are not newly authored."
+    "note": "Taíno is an Exploration civilization distinct from Antiquity Orinoco. Labels mix Hispaniolan regional polities and archaeological ceremonial sites, not eight simultaneous capitals; Tibes represents an earlier ceremonial heritage, not an exclusively late Taíno foundation. Local terms use established unaccented spellings; poorly attested unit titles remain explicit English descriptions. Base-game Inca visual cultures are an asset-only approximation, not Caribbean architecture, dress, or ancestry. Caribbean models are not newly authored."
   },
   {
     "key": "PURUPECHA", "name": "Purépecha", "adjective": "Purépecha", "age": "EXPLORATION", "donor": "INCA",

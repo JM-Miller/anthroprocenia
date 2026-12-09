@@ -686,30 +686,30 @@
       "duration_seconds": 12.955
     },
     {
-      "tag": "LOC_BUILDING_ANTHRO_TAINO_1_DESCRIPTION",
+      "tag": "LOC_BUILDING_ANTHRO_ORINOCO_1_DESCRIPTION",
       "text": "Floodplain Granary. Ageless unique building. plus 3 Food. plus 20 percent growth; plus 1 Food on Farms. Applies in this settlement. Combine with the other unique building to form Riverbank Settlement.",
-      "file": "loc_building_anthro_taino_1_description.wav",
+      "file": "loc_building_anthro_orinoco_1_description.wav",
       "script_sha256": "fffdd2ce5d5e7b44bf07cf71ae0d2129cd80b1ed615a4d6ff15c228877f549f1",
       "duration_seconds": 13.056
     },
     {
-      "tag": "LOC_BUILDING_ANTHRO_TAINO_2_DESCRIPTION",
+      "tag": "LOC_BUILDING_ANTHRO_ORINOCO_2_DESCRIPTION",
       "text": "Modeled-Ceramic Atelier. Ageless unique building. plus 3 Culture. plus 2 Culture per Specialist; plus 1 Resource slots. Applies in this settlement. Combine with the other unique building to form Riverbank Settlement.",
-      "file": "loc_building_anthro_taino_2_description.wav",
+      "file": "loc_building_anthro_orinoco_2_description.wav",
       "script_sha256": "6b23866c80974264031dfe7fac0ea6e2ce64d3197cf10891156b9f962ce3e431",
       "duration_seconds": 13.783
     },
     {
-      "tag": "LOC_BUILDING_ANTHRO_TAINO_EXPLORATION_1_DESCRIPTION",
+      "tag": "LOC_BUILDING_ANTHRO_TAINO_1_DESCRIPTION",
       "text": "Bohio. Ageless unique building. plus 3 Food. plus 25 percent growth; plus 3 Food per settlement. Applies in this settlement. Combine with the other unique building to form Yucayeque.",
-      "file": "loc_building_anthro_taino_exploration_1_description.wav",
+      "file": "loc_building_anthro_taino_1_description.wav",
       "script_sha256": "2eb2a0af2659fc2f3fbb3695c6c7adc3b3b392bbd3bec998af720acff2cd150e",
       "duration_seconds": 12.311
     },
     {
-      "tag": "LOC_BUILDING_ANTHRO_TAINO_EXPLORATION_2_DESCRIPTION",
+      "tag": "LOC_BUILDING_ANTHRO_TAINO_2_DESCRIPTION",
       "text": "Caney. Ageless unique building. plus 3 Culture. plus 2 Culture per Specialist; plus 1 Happiness per connected settlement. Applies in this settlement. Combine with the other unique building to form Yucayeque.",
-      "file": "loc_building_anthro_taino_exploration_2_description.wav",
+      "file": "loc_building_anthro_taino_2_description.wav",
       "script_sha256": "5a15b4bbc7c63b7ebc96b9f376a892f506c7f6a6a18e0826c3719343a936448b",
       "duration_seconds": 12.839
     },
@@ -1351,30 +1351,30 @@
       "duration_seconds": 20.243
     },
     {
-      "tag": "LOC_CIVILIZATION_ANTHRO_TAINO_DESCRIPTION",
+      "tag": "LOC_CIVILIZATION_ANTHRO_ORINOCO_DESCRIPTION",
       "text": "Orinoco. Orinoco-basin societies combine river agriculture, fishing, ceramic craftsmanship, and regional exchange. Archaeological sites anchor a deliberately plural civilization whose changing foodways and material traditions are not reduced to a single language, ethnicity, or dynasty.",
-      "file": "loc_civilization_anthro_taino_description.wav",
+      "file": "loc_civilization_anthro_orinoco_description.wav",
       "script_sha256": "cfaccd6610871531b0e263ac1d5ddce2282eb3fdb8c655c34554d68e12f2495b",
       "duration_seconds": 19.331
     },
     {
-      "tag": "LOC_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_DESCRIPTION",
+      "tag": "LOC_CIVILIZATION_ANTHRO_TAINO_DESCRIPTION",
       "text": "Ta\u00edno. Ta\u00edno communities combine cassava cultivation, interisland exchange, and ceremonial gathering. Household prosperity supports cultural authority rather than mainland river administration. Diverse cacicazgos and surviving Indigenous identities remain central, without imagining a single Caribbean empire or an extinct people.",
-      "file": "loc_civilization_anthro_taino_exploration_description.wav",
+      "file": "loc_civilization_anthro_taino_description.wav",
       "script_sha256": "109b92e22d45a0fbdd8caf50c681556b065fc515827ef03fda1f613fa1445499",
       "duration_seconds": 22.131
     },
     {
-      "tag": "LOC_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_INTRO",
+      "tag": "LOC_CIVILIZATION_ANTHRO_TAINO_INTRO",
       "text": "Ta\u00edno. Across warm channels, canoes carry visitors, news, and carefully made gifts. Around cultivated gardens and open plazas, households gather for work, ceremony, and remembered histories. Nurture relationships between distinct island communities, sustain the harvest, and let your people's voices endure beyond the violence of arriving empires.",
-      "file": "loc_civilization_anthro_taino_exploration_intro.wav",
+      "file": "loc_civilization_anthro_taino_intro.wav",
       "script_sha256": "3225b4666c0addf969ea85d0bf5310c6e9901ba04addc2ececf0a82629e5cd29",
       "duration_seconds": 21.248
     },
     {
-      "tag": "LOC_CIVILIZATION_ANTHRO_TAINO_INTRO",
+      "tag": "LOC_CIVILIZATION_ANTHRO_ORINOCO_INTRO",
       "text": "Orinoco. Along the great river, changing waters reveal fields, fishing places, and routes between communities. Potters shape clay into vessels whose forms travel farther than their makers. Learn the seasons of the floodplain, sustain diverse harvests, and let exchange connect settlements without making them one imagined empire.",
-      "file": "loc_civilization_anthro_taino_intro.wav",
+      "file": "loc_civilization_anthro_orinoco_intro.wav",
       "script_sha256": "2e0b94a6e2a11b61f41b721ded502b570d6b4e087c5b30f17cfced6a37f47156",
       "duration_seconds": 19.837
     },
@@ -1750,16 +1750,16 @@
       "duration_seconds": 8.985
     },
     {
-      "tag": "LOC_IMPROVEMENT_ANTHRO_TAINO_DESCRIPTION",
+      "tag": "LOC_IMPROVEMENT_ANTHRO_ORINOCO_DESCRIPTION",
       "text": "Flood-Recession Plot. Ageless unique rural improvement. One per settlement. plus 3 Food. plus 1 Culture on river tiles. Applies in this settlement.",
-      "file": "loc_improvement_anthro_taino_description.wav",
+      "file": "loc_improvement_anthro_orinoco_description.wav",
       "script_sha256": "79eb51fb7b4f5e5780495125928f45282b8cb246e3ab274ed62b015bede4195f",
       "duration_seconds": 10.007
     },
     {
-      "tag": "LOC_IMPROVEMENT_ANTHRO_TAINO_EXPLORATION_DESCRIPTION",
+      "tag": "LOC_IMPROVEMENT_ANTHRO_TAINO_DESCRIPTION",
       "text": "Conuco. Ageless unique rural improvement. One per settlement. plus 4 Food. plus 15 percent growth. Applies in this settlement.",
-      "file": "loc_improvement_anthro_taino_exploration_description.wav",
+      "file": "loc_improvement_anthro_taino_description.wav",
       "script_sha256": "916352c7c4e8be0d205eddded2a93704ced086109382d60903ae807493b095a2",
       "duration_seconds": 8.827
     },
@@ -3983,86 +3983,86 @@
       "duration_seconds": 5.961
     },
     {
-      "tag": "LOC_NODE_ANTHRO_TAINO_1_DESCRIPTION",
+      "tag": "LOC_NODE_ANTHRO_ORINOCO_1_DESCRIPTION",
       "text": "Floodplain Foodways. plus 1 Food on river tiles.",
-      "file": "loc_node_anthro_taino_1_description.wav",
+      "file": "loc_node_anthro_orinoco_1_description.wav",
       "script_sha256": "b570878e76676e010f1612a527afd6ebbccecc145cc6b5786225ab6a87e4c553",
       "duration_seconds": 3.419
     },
     {
-      "tag": "LOC_NODE_ANTHRO_TAINO_2_DESCRIPTION",
+      "tag": "LOC_NODE_ANTHRO_ORINOCO_2_DESCRIPTION",
       "text": "Maize and Manioc. plus 15 percent growth.",
-      "file": "loc_node_anthro_taino_2_description.wav",
+      "file": "loc_node_anthro_orinoco_2_description.wav",
       "script_sha256": "e271da0167d6df7cb81645bd76c94264b8cd096d9923b423d95bd7d6b10ac604",
       "duration_seconds": 3.22
     },
     {
-      "tag": "LOC_NODE_ANTHRO_TAINO_3_DESCRIPTION",
+      "tag": "LOC_NODE_ANTHRO_ORINOCO_3_DESCRIPTION",
       "text": "Ceramic Sequences. plus 1 Culture per Specialist.",
-      "file": "loc_node_anthro_taino_3_description.wav",
+      "file": "loc_node_anthro_orinoco_3_description.wav",
       "script_sha256": "2054d84c65b81eb164bbfd3cec270d883d4720448dbd52dbcf1979e995de26cb",
       "duration_seconds": 3.636
     },
     {
-      "tag": "LOC_NODE_ANTHRO_TAINO_4_DESCRIPTION",
+      "tag": "LOC_NODE_ANTHRO_ORINOCO_4_DESCRIPTION",
       "text": "Seasonal Knowledge. plus 1 Production on Farms.",
-      "file": "loc_node_anthro_taino_4_description.wav",
+      "file": "loc_node_anthro_orinoco_4_description.wav",
       "script_sha256": "4e18d6a23a1df4b7b4e679614043ad1d57b0041a38380cf74223745c3a8f439f",
       "duration_seconds": 3.195
     },
     {
-      "tag": "LOC_NODE_ANTHRO_TAINO_5_DESCRIPTION",
+      "tag": "LOC_NODE_ANTHRO_ORINOCO_5_DESCRIPTION",
       "text": "Riverine Exchange. plus 1 Trade Route capacity with each major civilization; plus 1 Resource slots.",
-      "file": "loc_node_anthro_taino_5_description.wav",
+      "file": "loc_node_anthro_orinoco_5_description.wav",
       "script_sha256": "fa076af33c7e208fd5236c81cf9c129aabc384c0158dedf76a612515d36f3ae7",
       "duration_seconds": 7.038
     },
     {
-      "tag": "LOC_NODE_ANTHRO_TAINO_6_DESCRIPTION",
+      "tag": "LOC_NODE_ANTHRO_ORINOCO_6_DESCRIPTION",
       "text": "Connected Riverbanks. plus 1 Food per connected settlement; plus 1 Production per connected settlement.",
-      "file": "loc_node_anthro_taino_6_description.wav",
+      "file": "loc_node_anthro_orinoco_6_description.wav",
       "script_sha256": "2cebb3691b453a14fabab8293a81e2209d3e147f03de9a964077cc0ac743f0d1",
       "duration_seconds": 6.473
     },
     {
-      "tag": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_1_DESCRIPTION",
+      "tag": "LOC_NODE_ANTHRO_TAINO_1_DESCRIPTION",
       "text": "Conuco Husbandry. plus 1 Food on Farms.",
-      "file": "loc_node_anthro_taino_exploration_1_description.wav",
+      "file": "loc_node_anthro_taino_1_description.wav",
       "script_sha256": "a40cf2f510ec14d4852787e70d7d944aff3a12590fdc48679bb65b6f4e53cc29",
       "duration_seconds": 3.205
     },
     {
-      "tag": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_2_DESCRIPTION",
+      "tag": "LOC_NODE_ANTHRO_TAINO_2_DESCRIPTION",
       "text": "Household Reciprocity. plus 1 Food per connected settlement.",
-      "file": "loc_node_anthro_taino_exploration_2_description.wav",
+      "file": "loc_node_anthro_taino_2_description.wav",
       "script_sha256": "dfeec69521067766afda7c7b39f1b21c2436e95b5bc4dbffb9d6a6d565bc0f8b",
       "duration_seconds": 4.202
     },
     {
-      "tag": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_3_DESCRIPTION",
+      "tag": "LOC_NODE_ANTHRO_TAINO_3_DESCRIPTION",
       "text": "Areito Gatherings. plus 1 Culture per Specialist.",
-      "file": "loc_node_anthro_taino_exploration_3_description.wav",
+      "file": "loc_node_anthro_taino_3_description.wav",
       "script_sha256": "6c7a6b464810d05ace7f24f7e839d70ea975c1ec5137fd5831657e101366af0d",
       "duration_seconds": 3.501
     },
     {
-      "tag": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_4_DESCRIPTION",
+      "tag": "LOC_NODE_ANTHRO_TAINO_4_DESCRIPTION",
       "text": "Canoe Relationships. plus 1 Trade Route capacity with each major civilization; plus 1 Resource slots.",
-      "file": "loc_node_anthro_taino_exploration_4_description.wav",
+      "file": "loc_node_anthro_taino_4_description.wav",
       "script_sha256": "adddf0a2b0df31556e84b4a3c490ddf427edd00ce97a156a61fde83dfc8de978",
       "duration_seconds": 7.081
     },
     {
-      "tag": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_5_DESCRIPTION",
+      "tag": "LOC_NODE_ANTHRO_TAINO_5_DESCRIPTION",
       "text": "Ceremonial Authority. plus 1 Happiness per connected settlement; plus 1 Culture per Specialist.",
-      "file": "loc_node_anthro_taino_exploration_5_description.wav",
+      "file": "loc_node_anthro_taino_5_description.wav",
       "script_sha256": "13608ed63898bce65b87822e4bb64617c2e485c13a937dc4092a4c971980eb27",
       "duration_seconds": 6.314
     },
     {
-      "tag": "LOC_NODE_ANTHRO_TAINO_EXPLORATION_6_DESCRIPTION",
+      "tag": "LOC_NODE_ANTHRO_TAINO_6_DESCRIPTION",
       "text": "Cacicazgo Relationships. plus 2 Culture per connected settlement; plus 1 Gold on Coast tiles.",
-      "file": "loc_node_anthro_taino_exploration_6_description.wav",
+      "file": "loc_node_anthro_taino_6_description.wav",
       "script_sha256": "1fc09548ff41a12158e0c6d6e645d53f27051b9d8fd930f179721e6f001464ff",
       "duration_seconds": 6.537
     },
@@ -4851,30 +4851,30 @@
       "duration_seconds": 24.764
     },
     {
-      "tag": "LOC_PEDIA_BUILDING_ANTHRO_TAINO_1_HISTORY",
+      "tag": "LOC_PEDIA_BUILDING_ANTHRO_ORINOCO_1_HISTORY",
       "text": "Floodplain Granary. Cultivated foods required processing and storage between harvests, alongside fishing and other subsistence work. Floodplain Granary is a functional English abstraction rather than an excavated standard public building. An authentic local institutional name is unavailable for the diverse archaeological communities represented here.",
-      "file": "loc_pedia_building_anthro_taino_1_history.wav",
+      "file": "loc_pedia_building_anthro_orinoco_1_history.wav",
       "script_sha256": "f2b2ad209b2fef94d652b2743ffcae1c0eb4868a38d5ef3e229f5bd649b10f49",
       "duration_seconds": 21.63
     },
     {
-      "tag": "LOC_PEDIA_BUILDING_ANTHRO_TAINO_2_HISTORY",
+      "tag": "LOC_PEDIA_BUILDING_ANTHRO_ORINOCO_2_HISTORY",
       "text": "Modeled-Ceramic Atelier. Modeled and incised ceramics are prominent evidence for changing lower Orinoco traditions. Vessel shapes and residues illuminate making and use without automatically identifying an ethnic group. Modeled-Ceramic Atelier uses descriptive English because no securely attested contemporary workshop name survives for these archaeological sequences.",
-      "file": "loc_pedia_building_anthro_taino_2_history.wav",
+      "file": "loc_pedia_building_anthro_orinoco_2_history.wav",
       "script_sha256": "9797cb960ef04ac8c8cefa190f9be6995b21525d5ea427e8fd881fedec1f332a",
       "duration_seconds": 23.092
     },
     {
-      "tag": "LOC_PEDIA_BUILDING_ANTHRO_TAINO_EXPLORATION_1_HISTORY",
+      "tag": "LOC_PEDIA_BUILDING_ANTHRO_TAINO_1_HISTORY",
       "text": "Bohio. Bohio is an established Caribbean term for a thatched dwelling built from local materials, with forms varying across communities and accounts. It represents household life and stored possessions rather than a purpose-built public granary. The unaccented spelling retains a familiar documented term without inventing extinct-language vocabulary.",
-      "file": "loc_pedia_building_anthro_taino_exploration_1_history.wav",
+      "file": "loc_pedia_building_anthro_taino_1_history.wav",
       "script_sha256": "ebe55f285d11bda513ca10c4b61de4e725c679215d134869cfe6cd74924a7b55",
       "duration_seconds": 21.239
     },
     {
-      "tag": "LOC_PEDIA_BUILDING_ANTHRO_TAINO_EXPLORATION_2_HISTORY",
+      "tag": "LOC_PEDIA_BUILDING_ANTHRO_TAINO_2_HISTORY",
       "text": "Caney. Caney is used in descriptions of a larger chiefly house, associated with leadership and ceremonial activity. Historical accounts differ in their treatment of house shapes and functions. The name is retained as an attested term, not proof of one standardized royal architectural plan across the Caribbean.",
-      "file": "loc_pedia_building_anthro_taino_exploration_2_history.wav",
+      "file": "loc_pedia_building_anthro_taino_2_history.wav",
       "script_sha256": "48989d9bb7e2b7d2c23f18066e925cb6149988daf222e7c3c52eb24abc42f736",
       "duration_seconds": 18.611
     },
@@ -5222,16 +5222,16 @@
       "duration_seconds": 74.821
     },
     {
-      "tag": "LOC_PEDIA_CIVILIZATION_ANTHRO_TAINO_EXPLORATION_HISTORY",
+      "tag": "LOC_PEDIA_CIVILIZATION_ANTHRO_TAINO_HISTORY",
       "text": "Ta\u00edno. Ta\u00edno is a broad designation for related Indigenous Caribbean communities whose languages, institutions, and regional identities were diverse. During the centuries before European invasion, villages and chiefly polities linked cultivation, fishing, craft production, and travel by canoe. Cassava gardens, palm-thatched houses, ceremonial plazas, carved objects, and traditions of performance reveal a rich social world rather than an empty prelude to colonization. Archaeological sites such as Caguana illuminate ceremonial landscapes, while early colonial accounts preserve useful but partial descriptions shaped by conquest and missionary expectations. The meanings of particular objects and the boundaries of named cacicazgos remain subjects of research. The settlement list therefore combines regional and archaeological labels without inventing a unified island empire. Spanish invasion brought catastrophic violence, enslavement, disease, and displacement, but did not make Indigenous ancestry and cultural life disappear. Contemporary Ta\u00edno communities and movements challenge the misleading historical narrative of complete extinction.",
-      "file": "loc_pedia_civilization_anthro_taino_exploration_history.wav",
+      "file": "loc_pedia_civilization_anthro_taino_history.wav",
       "script_sha256": "b9a9624448a7f4df803a4982da1a791c56dd5a52d9ff51a85e3dd89d473d441c",
       "duration_seconds": 71.656
     },
     {
-      "tag": "LOC_PEDIA_CIVILIZATION_ANTHRO_TAINO_HISTORY",
+      "tag": "LOC_PEDIA_CIVILIZATION_ANTHRO_ORINOCO_HISTORY",
       "text": "Orinoco. Orinoco-basin archaeology documents changing communities, ceramic traditions, and foodways rather than one ancient state. Excavations around Parmana informed influential arguments about the relative importance of maize and manioc, population growth, and the opportunities of river floodplains. Lower Orinoco sites such as Saladero and Barrancas preserve ceramic sequences whose chronology and interpretation continue to be reassessed. Residue research cautions against assigning a single crop to a vessel type without direct evidence. Fishing, cultivated foods, and regional exchange supported settlements with different relationships to seasonal water and surrounding landscapes. Ceramic similarities may illuminate contacts but do not by themselves establish a uniform language, migrating people, or political federation. This kit represents that plurality through archaeological site labels and practical English names, not invented extinct-language terminology. It no longer attributes Caribbean Ta\u00edno institutions to mainland societies, and it does not claim that every listed site was contemporary or occupied by one identifiable ethnic group.",
-      "file": "loc_pedia_civilization_anthro_taino_history.wav",
+      "file": "loc_pedia_civilization_anthro_orinoco_history.wav",
       "script_sha256": "36b40c75aa6fd86370f5fe5326fe8d23c696831b182541ba2ac74f1932c0287c",
       "duration_seconds": 72.376
     },
@@ -5516,16 +5516,16 @@
       "duration_seconds": 21.042
     },
     {
-      "tag": "LOC_PEDIA_IMPROVEMENT_ANTHRO_TAINO_EXPLORATION_HISTORY",
+      "tag": "LOC_PEDIA_IMPROVEMENT_ANTHRO_TAINO_HISTORY",
       "text": "Conuco. Conuco denotes a cultivated garden or field in Caribbean usage. Mounded cultivation could support cassava and other crops through skilled soil management. The term has a longer and changing history beyond one polity, so the improvement does not claim that every conuco used an identical agricultural layout.",
-      "file": "loc_pedia_improvement_anthro_taino_exploration_history.wav",
+      "file": "loc_pedia_improvement_anthro_taino_history.wav",
       "script_sha256": "d33b6abc8230e306030184fe745f5fdffa77f2c67e2ef3c409680a88b55aabd8",
       "duration_seconds": 19.229
     },
     {
-      "tag": "LOC_PEDIA_IMPROVEMENT_ANTHRO_TAINO_HISTORY",
+      "tag": "LOC_PEDIA_IMPROVEMENT_ANTHRO_ORINOCO_HISTORY",
       "text": "Flood-Recession Plot. Seasonally exposed ground offered opportunities for cultivation, though techniques varied across the basin. Flood-Recession Plot represents practical adaptation, not proof that every site used identical fields. No contemporary local term is securely documented, and this label does not equate floodplain farming with Caribbean conucos.",
-      "file": "loc_pedia_improvement_anthro_taino_history.wav",
+      "file": "loc_pedia_improvement_anthro_orinoco_history.wav",
       "script_sha256": "7f3115d3ae331e4c24fd695162f28af410187610368c88c180fcf4866b1025bf",
       "duration_seconds": 21.961
     },
@@ -6916,86 +6916,86 @@
       "duration_seconds": 15.007
     },
     {
-      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_1_HISTORY",
+      "tag": "LOC_PEDIA_NODE_ANTHRO_ORINOCO_1_HISTORY",
       "text": "Floodplain Foodways. Floodplain environments offered changing combinations of cultivated and wild resources. Their use depended on local conditions rather than one universal tropical subsistence system.",
-      "file": "loc_pedia_node_anthro_taino_1_history.wav",
+      "file": "loc_pedia_node_anthro_orinoco_1_history.wav",
       "script_sha256": "349c162ee9395b68374e652b8a82e09a8dd171d4b41a435b8d0af725674be906",
       "duration_seconds": 13.151
     },
     {
-      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_2_HISTORY",
+      "tag": "LOC_PEDIA_NODE_ANTHRO_ORINOCO_2_HISTORY",
       "text": "Maize and Manioc. Research at Parmana made maize and manioc central to debates about population and food production. Those models are historical interpretations, not a final account of every basin community.",
-      "file": "loc_pedia_node_anthro_taino_2_history.wav",
+      "file": "loc_pedia_node_anthro_orinoco_2_history.wav",
       "script_sha256": "8c9370c53c135974cabb7aeaf0f3b3f2b51aef0d075cc075fdbfcae9d21a954e",
       "duration_seconds": 13.311
     },
     {
-      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_3_HISTORY",
+      "tag": "LOC_PEDIA_NODE_ANTHRO_ORINOCO_3_HISTORY",
       "text": "Ceramic Sequences. Saladero and Barrancas give names to important ceramic sequences. Pottery styles are analytical categories and cannot automatically be translated into languages or ethnic identities.",
-      "file": "loc_pedia_node_anthro_taino_3_history.wav",
+      "file": "loc_pedia_node_anthro_orinoco_3_history.wav",
       "script_sha256": "60416f2bb8b24d1d77587320898026c72b10904ccffa38bc3dae5196ddd8c36b",
       "duration_seconds": 13.385
     },
     {
-      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_4_HISTORY",
+      "tag": "LOC_PEDIA_NODE_ANTHRO_ORINOCO_4_HISTORY",
       "text": "Seasonal Knowledge. Seasonal knowledge shaped access to water, fish, and cultivation opportunities. Archaeological preservation makes some parts of these practical traditions more visible than others.",
-      "file": "loc_pedia_node_anthro_taino_4_history.wav",
+      "file": "loc_pedia_node_anthro_orinoco_4_history.wav",
       "script_sha256": "fcc9c57d467d1e0e2862ec2f50e83d86e034b4f2e26530f3cb17f398887cb236",
       "duration_seconds": 12.191
     },
     {
-      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_5_HISTORY",
+      "tag": "LOC_PEDIA_NODE_ANTHRO_ORINOCO_5_HISTORY",
       "text": "Riverine Exchange. River routes linked communities and circulated objects and ideas. Shared ceramic features do not prove a single political federation or a simple migration story.",
-      "file": "loc_pedia_node_anthro_taino_5_history.wav",
+      "file": "loc_pedia_node_anthro_orinoco_5_history.wav",
       "script_sha256": "3c2b3f7b9bc1111b65c306550607dca2308248846a8a4a71b012ad0777ed9f7d",
       "duration_seconds": 11.572
     },
     {
-      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_6_HISTORY",
+      "tag": "LOC_PEDIA_NODE_ANTHRO_ORINOCO_6_HISTORY",
       "text": "Connected Riverbanks. Settlement and subsistence changed across the basin over long periods. Modern site labels are retained where original names and political affiliations cannot be recovered.",
-      "file": "loc_pedia_node_anthro_taino_6_history.wav",
+      "file": "loc_pedia_node_anthro_orinoco_6_history.wav",
       "script_sha256": "f6e8f07e0e85a591353fb6318492961ff4fe6c091aadb3de68836859e6632e80",
       "duration_seconds": 11.871
     },
     {
-      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_EXPLORATION_1_HISTORY",
+      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_1_HISTORY",
       "text": "Conuco Husbandry. Cassava cultivation depended on planting knowledge and careful processing. Gardens worked alongside fishing and other food sources rather than forming an isolated subsistence monoculture.",
-      "file": "loc_pedia_node_anthro_taino_exploration_1_history.wav",
+      "file": "loc_pedia_node_anthro_taino_1_history.wav",
       "script_sha256": "0c18ad3321fac71bb5e177d152241b7b03295e018b928c2c417da5f24d72a796",
       "duration_seconds": 13.384
     },
     {
-      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_EXPLORATION_2_HISTORY",
+      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_2_HISTORY",
       "text": "Household Reciprocity. Households sustained reciprocal obligations through labor, visiting, and exchange. Those relationships differed across islands and social ranks.",
-      "file": "loc_pedia_node_anthro_taino_exploration_2_history.wav",
+      "file": "loc_pedia_node_anthro_taino_2_history.wav",
       "script_sha256": "912813d2f3b1f4586dbe7bf0b2571f03e578d2304f98af6fe9440a81c98cb197",
       "duration_seconds": 10.42
     },
     {
-      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_EXPLORATION_3_HISTORY",
+      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_3_HISTORY",
       "text": "Areito Gatherings. Areito performances joined movement, music, and remembered narratives. Colonial descriptions are valuable but do not preserve a complete indigenous account of their meanings.",
-      "file": "loc_pedia_node_anthro_taino_exploration_3_history.wav",
+      "file": "loc_pedia_node_anthro_taino_3_history.wav",
       "script_sha256": "1b748dc82da3c166bfd53823283343768e876215102aae30bc4eba7bbf985870",
       "duration_seconds": 12.045
     },
     {
-      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_EXPLORATION_4_HISTORY",
+      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_4_HISTORY",
       "text": "Canoe Relationships. Canoe travel connected communities across channels. Interisland links involved changing local relationships rather than one Caribbean state controlling every route.",
-      "file": "loc_pedia_node_anthro_taino_exploration_4_history.wav",
+      "file": "loc_pedia_node_anthro_taino_4_history.wav",
       "script_sha256": "2c13e37d6bfdd78f4564517e56c53204d800baee811bbcfc30945ac974f48492",
       "duration_seconds": 11.539
     },
     {
-      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_EXPLORATION_5_HISTORY",
+      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_5_HISTORY",
       "text": "Ceremonial Authority. Chiefly authority was expressed through gathering places, objects, and ceremony. Archaeology and colonial accounts leave important uncertainties about the organization of particular polities.",
-      "file": "loc_pedia_node_anthro_taino_exploration_5_history.wav",
+      "file": "loc_pedia_node_anthro_taino_5_history.wav",
       "script_sha256": "2d07e851d6676285a672e20d38a460aee5b6801f1241d409604cbf7976e53055",
       "duration_seconds": 13.181
     },
     {
-      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_EXPLORATION_6_HISTORY",
+      "tag": "LOC_PEDIA_NODE_ANTHRO_TAINO_6_HISTORY",
       "text": "Cacicazgo Relationships. Distinct cacicazgos negotiated, cooperated, and fought. Their descendants and cultural legacies survived colonial catastrophe, contradicting narratives of total Indigenous disappearance.",
-      "file": "loc_pedia_node_anthro_taino_exploration_6_history.wav",
+      "file": "loc_pedia_node_anthro_taino_6_history.wav",
       "script_sha256": "ff4c440292a3a8283a9889c07a1c7811cf2eafa59e3e8e099984d512ba7680eb",
       "duration_seconds": 13.94
     },
@@ -7476,16 +7476,16 @@
       "duration_seconds": 22.654
     },
     {
-      "tag": "LOC_PEDIA_QUARTER_ANTHRO_TAINO_EXPLORATION_HISTORY",
+      "tag": "LOC_PEDIA_QUARTER_ANTHRO_TAINO_HISTORY",
       "text": "Yucayeque. Yucayeque is a conventional rendering for a Ta\u00edno village or settlement. Houses and open gathering spaces formed a lived community rather than a purely ceremonial monument. The quarter uses the documented term cautiously, since spellings and the scale of settlements described in colonial sources vary.",
-      "file": "loc_pedia_quarter_anthro_taino_exploration_history.wav",
+      "file": "loc_pedia_quarter_anthro_taino_history.wav",
       "script_sha256": "cfe57b5797bbce3e7ec1f8d8a1010611bd94dedd4982b339177774855931256e",
       "duration_seconds": 18.829
     },
     {
-      "tag": "LOC_PEDIA_QUARTER_ANTHRO_TAINO_HISTORY",
+      "tag": "LOC_PEDIA_QUARTER_ANTHRO_ORINOCO_HISTORY",
       "text": "Riverbank Settlement. Archaeological settlement traces along the river reveal occupation, food preparation, pottery, and changing population patterns. Riverbank Settlement deliberately avoids a reconstructed royal or religious title. Its plain English name does not assert a standardized indigenous administrative district or an empire governing all Orinoco communities.",
-      "file": "loc_pedia_quarter_anthro_taino_history.wav",
+      "file": "loc_pedia_quarter_anthro_orinoco_history.wav",
       "script_sha256": "8d1e2f7da052af8e7bd8c76d18fd8af55e9530250664ee94fc3883bb5b47a405",
       "duration_seconds": 23.071
     },
@@ -8421,58 +8421,58 @@
       "duration_seconds": 22.488
     },
     {
-      "tag": "LOC_PEDIA_UNIT_ANTHRO_TAINO_1_HISTORY",
+      "tag": "LOC_PEDIA_UNIT_ANTHRO_ORINOCO_1_HISTORY",
       "text": "Riverbank Defender. Communities could require protection, but archaeology does not supply a named uniform Orinoco army for this broad span. Riverbank Defender is an explicit gameplay abstraction, not a translated historical rank. Native warrior models avoid claiming new equipment or a securely reconstructed regional military system.",
-      "file": "loc_pedia_unit_anthro_taino_1_history.wav",
+      "file": "loc_pedia_unit_anthro_orinoco_1_history.wav",
       "script_sha256": "53126932c6e828334ecffa62e0c03628904f8fad145b1071693c929397a62d70",
       "duration_seconds": 21.054
     },
     {
-      "tag": "LOC_PEDIA_UNIT_ANTHRO_TAINO_2_HISTORY",
+      "tag": "LOC_PEDIA_UNIT_ANTHRO_ORINOCO_2_HISTORY",
       "text": "Riverbank Defender. Communities could require protection, but archaeology does not supply a named uniform Orinoco army for this broad span. Riverbank Defender is an explicit gameplay abstraction, not a translated historical rank. Native warrior models avoid claiming new equipment or a securely reconstructed regional military system.",
-      "file": "loc_pedia_unit_anthro_taino_2_history.wav",
+      "file": "loc_pedia_unit_anthro_orinoco_2_history.wav",
       "script_sha256": "53126932c6e828334ecffa62e0c03628904f8fad145b1071693c929397a62d70",
       "duration_seconds": 21.054
     },
     {
-      "tag": "LOC_PEDIA_UNIT_ANTHRO_TAINO_3_HISTORY",
+      "tag": "LOC_PEDIA_UNIT_ANTHRO_ORINOCO_3_HISTORY",
       "text": "Riverbank Defender. Communities could require protection, but archaeology does not supply a named uniform Orinoco army for this broad span. Riverbank Defender is an explicit gameplay abstraction, not a translated historical rank. Native warrior models avoid claiming new equipment or a securely reconstructed regional military system.",
-      "file": "loc_pedia_unit_anthro_taino_3_history.wav",
+      "file": "loc_pedia_unit_anthro_orinoco_3_history.wav",
       "script_sha256": "53126932c6e828334ecffa62e0c03628904f8fad145b1071693c929397a62d70",
       "duration_seconds": 21.054
     },
     {
-      "tag": "LOC_PEDIA_UNIT_ANTHRO_TAINO_4_HISTORY",
+      "tag": "LOC_PEDIA_UNIT_ANTHRO_ORINOCO_4_HISTORY",
       "text": "Orinoco Wayfinder. Travel along riverbanks and through adjoining vegetation required knowledge of seasonal conditions and access to neighboring settlements. Orinoco Wayfinder uses clear English because no common attested office can be assigned to these diverse societies. It represents local expertise rather than one centralized reconnaissance institution.",
-      "file": "loc_pedia_unit_anthro_taino_4_history.wav",
+      "file": "loc_pedia_unit_anthro_orinoco_4_history.wav",
       "script_sha256": "7499cf6334f460bc4adab043697212c3d90a3785cc26effef3cbb89ab2b0c7c4",
       "duration_seconds": 22.58
     },
     {
-      "tag": "LOC_PEDIA_UNIT_ANTHRO_TAINO_EXPLORATION_1_HISTORY",
+      "tag": "LOC_PEDIA_UNIT_ANTHRO_TAINO_1_HISTORY",
       "text": "Macana Bearer. Macana names a wooden club associated with Indigenous Caribbean and mainland fighting equipment. Macana Bearer remains descriptive English because no securely documented uniform Ta\u00edno troop title is available. The native infantry sequence supplies gameplay progression, not authentic European metal armor for pre-invasion island warriors.",
-      "file": "loc_pedia_unit_anthro_taino_exploration_1_history.wav",
+      "file": "loc_pedia_unit_anthro_taino_1_history.wav",
       "script_sha256": "3db5f703890230731b1f0c509ba1a4230a38cd13a1d27382833a98cb253fce99",
       "duration_seconds": 21.94
     },
     {
-      "tag": "LOC_PEDIA_UNIT_ANTHRO_TAINO_EXPLORATION_2_HISTORY",
+      "tag": "LOC_PEDIA_UNIT_ANTHRO_TAINO_2_HISTORY",
       "text": "Macana Bearer. Macana names a wooden club associated with Indigenous Caribbean and mainland fighting equipment. Macana Bearer remains descriptive English because no securely documented uniform Ta\u00edno troop title is available. The native infantry sequence supplies gameplay progression, not authentic European metal armor for pre-invasion island warriors.",
-      "file": "loc_pedia_unit_anthro_taino_exploration_2_history.wav",
+      "file": "loc_pedia_unit_anthro_taino_2_history.wav",
       "script_sha256": "3db5f703890230731b1f0c509ba1a4230a38cd13a1d27382833a98cb253fce99",
       "duration_seconds": 21.94
     },
     {
-      "tag": "LOC_PEDIA_UNIT_ANTHRO_TAINO_EXPLORATION_3_HISTORY",
+      "tag": "LOC_PEDIA_UNIT_ANTHRO_TAINO_3_HISTORY",
       "text": "Macana Bearer. Macana names a wooden club associated with Indigenous Caribbean and mainland fighting equipment. Macana Bearer remains descriptive English because no securely documented uniform Ta\u00edno troop title is available. The native infantry sequence supplies gameplay progression, not authentic European metal armor for pre-invasion island warriors.",
-      "file": "loc_pedia_unit_anthro_taino_exploration_3_history.wav",
+      "file": "loc_pedia_unit_anthro_taino_3_history.wav",
       "script_sha256": "3db5f703890230731b1f0c509ba1a4230a38cd13a1d27382833a98cb253fce99",
       "duration_seconds": 21.94
     },
     {
-      "tag": "LOC_PEDIA_UNIT_ANTHRO_TAINO_EXPLORATION_4_HISTORY",
+      "tag": "LOC_PEDIA_UNIT_ANTHRO_TAINO_4_HISTORY",
       "text": "Canoe Messenger. Canoes enabled travel, visiting, exchange, and communication between Caribbean communities. Canoe Messenger is descriptive English rather than an invented indigenous office name. It represents experienced travelers and their route knowledge without assuming that every island maintained a centralized military courier service or identical canoe designs.",
-      "file": "loc_pedia_unit_anthro_taino_exploration_4_history.wav",
+      "file": "loc_pedia_unit_anthro_taino_4_history.wav",
       "script_sha256": "56c11b5a1b7bd94b13311e9d2d0f75e456c91c73e47e86f41a402ef63852593e",
       "duration_seconds": 23.181
     },
@@ -8897,16 +8897,16 @@
       "duration_seconds": 11.477
     },
     {
-      "tag": "LOC_QUARTER_ANTHRO_TAINO_DESCRIPTION",
+      "tag": "LOC_QUARTER_ANTHRO_ORINOCO_DESCRIPTION",
       "text": "Riverbank Settlement. Place both unique buildings in one district. plus 1 Production per connected settlement; plus 1 Gold on river tiles. Applies only in settlements containing your quarter.",
-      "file": "loc_quarter_anthro_taino_description.wav",
+      "file": "loc_quarter_anthro_orinoco_description.wav",
       "script_sha256": "e2281e9cbe49c0b36a073ac047a70746407c8dd41451f155b38a6bd494baab77",
       "duration_seconds": 12.02
     },
     {
-      "tag": "LOC_QUARTER_ANTHRO_TAINO_EXPLORATION_DESCRIPTION",
+      "tag": "LOC_QUARTER_ANTHRO_TAINO_DESCRIPTION",
       "text": "Yucayeque. Place both unique buildings in one district. plus 2 Gold per connected settlement; plus 1 Happiness per Specialist. Applies only in settlements containing your quarter.",
-      "file": "loc_quarter_anthro_taino_exploration_description.wav",
+      "file": "loc_quarter_anthro_taino_description.wav",
       "script_sha256": "236dbac0243f42761519e2e94d8883ba8a7379e6f9de2f690af1deb27399d875",
       "duration_seconds": 11.367
     },
@@ -10003,58 +10003,58 @@
       "duration_seconds": 6.565
     },
     {
-      "tag": "LOC_TRADITION_ANTHRO_TAINO_1_DESCRIPTION",
+      "tag": "LOC_TRADITION_ANTHRO_ORINOCO_1_DESCRIPTION",
       "text": "Seasonal Knowledge. plus 1 Food on river tiles; plus 10 percent growth. While this Tradition is slotted.",
-      "file": "loc_tradition_anthro_taino_1_description.wav",
+      "file": "loc_tradition_anthro_orinoco_1_description.wav",
       "script_sha256": "3c953123b715aa1b125237c480e8ba839d23332bf0cbd45843452ed6791b5984",
       "duration_seconds": 6.526
     },
     {
-      "tag": "LOC_TRADITION_ANTHRO_TAINO_2_DESCRIPTION",
+      "tag": "LOC_TRADITION_ANTHRO_ORINOCO_2_DESCRIPTION",
       "text": "Potters Knowledge. plus 2 Culture per Specialist. While this Tradition is slotted.",
-      "file": "loc_tradition_anthro_taino_2_description.wav",
+      "file": "loc_tradition_anthro_orinoco_2_description.wav",
       "script_sha256": "7de4e70c0ad22e17babe4bdc7e18d6dacd87e4b01099de12e91988af571ff095",
       "duration_seconds": 4.989
     },
     {
-      "tag": "LOC_TRADITION_ANTHRO_TAINO_3_DESCRIPTION",
+      "tag": "LOC_TRADITION_ANTHRO_ORINOCO_3_DESCRIPTION",
       "text": "Riverine Reciprocity. plus 1 Resource slots; plus 1 Gold per connected settlement. While this Tradition is slotted.",
-      "file": "loc_tradition_anthro_taino_3_description.wav",
+      "file": "loc_tradition_anthro_orinoco_3_description.wav",
       "script_sha256": "4f25cd52e1f39725d88e6663d39ec1c29431cfe7e740e4bc8455d68398caff54",
       "duration_seconds": 7.506
     },
     {
-      "tag": "LOC_TRADITION_ANTHRO_TAINO_4_DESCRIPTION",
+      "tag": "LOC_TRADITION_ANTHRO_ORINOCO_4_DESCRIPTION",
       "text": "Diverse Harvests. plus 1 Production on Farms; plus 2 Food per settlement. While this Tradition is slotted.",
-      "file": "loc_tradition_anthro_taino_4_description.wav",
+      "file": "loc_tradition_anthro_orinoco_4_description.wav",
       "script_sha256": "5c6a9335d813f0ef56bc06590455f6de7a46d7f01c4e16a9826ed7b03d27841e",
       "duration_seconds": 6.876
     },
     {
-      "tag": "LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_1_DESCRIPTION",
+      "tag": "LOC_TRADITION_ANTHRO_TAINO_1_DESCRIPTION",
       "text": "Cassava Knowledge. plus 1 Food on Farms; plus 10 percent growth. While this Tradition is slotted.",
-      "file": "loc_tradition_anthro_taino_exploration_1_description.wav",
+      "file": "loc_tradition_anthro_taino_1_description.wav",
       "script_sha256": "6dbe99a56f9c41b10aac04a63dd1222e7c2fed7b099615a2e5e8f82acf84ac52",
       "duration_seconds": 6.339
     },
     {
-      "tag": "LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_2_DESCRIPTION",
+      "tag": "LOC_TRADITION_ANTHRO_TAINO_2_DESCRIPTION",
       "text": "Areito Memory. plus 2 Culture per Specialist. While this Tradition is slotted.",
-      "file": "loc_tradition_anthro_taino_exploration_2_description.wav",
+      "file": "loc_tradition_anthro_taino_2_description.wav",
       "script_sha256": "ced26f63ddf01265553c7595428032978b150da137e615571034b39dfc93ae79",
       "duration_seconds": 5.097
     },
     {
-      "tag": "LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_3_DESCRIPTION",
+      "tag": "LOC_TRADITION_ANTHRO_TAINO_3_DESCRIPTION",
       "text": "Canoe Reciprocity. plus 2 Resource slots; plus 1 Gold per connected settlement. While this Tradition is slotted.",
-      "file": "loc_tradition_anthro_taino_exploration_3_description.wav",
+      "file": "loc_tradition_anthro_taino_3_description.wav",
       "script_sha256": "2609228f03ac9e3fd62dbebf6ee1e4f13132c30b890ac1b57539e7ea04391e22",
       "duration_seconds": 7.185
     },
     {
-      "tag": "LOC_TRADITION_ANTHRO_TAINO_EXPLORATION_4_DESCRIPTION",
+      "tag": "LOC_TRADITION_ANTHRO_TAINO_4_DESCRIPTION",
       "text": "Gathering Places. plus 2 Happiness per connected settlement. While this Tradition is slotted.",
-      "file": "loc_tradition_anthro_taino_exploration_4_description.wav",
+      "file": "loc_tradition_anthro_taino_4_description.wav",
       "script_sha256": "203e6659aa5fe414b8908f33314828e0ac6e48403cf0e5df4c9550687eaa0b3b",
       "duration_seconds": 5.727
     },
@@ -11333,58 +11333,58 @@
       "duration_seconds": 5.822
     },
     {
-      "tag": "LOC_UNIT_ANTHRO_TAINO_1_DESCRIPTION",
+      "tag": "LOC_UNIT_ANTHRO_ORINOCO_1_DESCRIPTION",
       "text": "Riverbank Defender. Unique military unit with plus 1 base Combat Strength. plus 6 Combat Strength when defending; plus 10 healing per turn.",
-      "file": "loc_unit_anthro_taino_1_description.wav",
+      "file": "loc_unit_anthro_orinoco_1_description.wav",
       "script_sha256": "3ba8d9fdb0df7e334ba72c8fcf7ad2a2b4bc02596516312fff38f6a35df2f812",
       "duration_seconds": 9.173
     },
     {
-      "tag": "LOC_UNIT_ANTHRO_TAINO_2_DESCRIPTION",
+      "tag": "LOC_UNIT_ANTHRO_ORINOCO_2_DESCRIPTION",
       "text": "Riverbank Defender. Unique military unit with plus 1 base Combat Strength. plus 6 Combat Strength when defending; plus 10 healing per turn.",
-      "file": "loc_unit_anthro_taino_2_description.wav",
+      "file": "loc_unit_anthro_orinoco_2_description.wav",
       "script_sha256": "3ba8d9fdb0df7e334ba72c8fcf7ad2a2b4bc02596516312fff38f6a35df2f812",
       "duration_seconds": 9.173
     },
     {
-      "tag": "LOC_UNIT_ANTHRO_TAINO_3_DESCRIPTION",
+      "tag": "LOC_UNIT_ANTHRO_ORINOCO_3_DESCRIPTION",
       "text": "Riverbank Defender. Unique military unit with plus 1 base Combat Strength. plus 6 Combat Strength when defending; plus 10 healing per turn.",
-      "file": "loc_unit_anthro_taino_3_description.wav",
+      "file": "loc_unit_anthro_orinoco_3_description.wav",
       "script_sha256": "3ba8d9fdb0df7e334ba72c8fcf7ad2a2b4bc02596516312fff38f6a35df2f812",
       "duration_seconds": 9.173
     },
     {
-      "tag": "LOC_UNIT_ANTHRO_TAINO_4_DESCRIPTION",
+      "tag": "LOC_UNIT_ANTHRO_ORINOCO_4_DESCRIPTION",
       "text": "Orinoco Wayfinder. Unique Scout with plus 1 base Movement. plus 2 Sight; Ignore Rainforest movement penalties.",
-      "file": "loc_unit_anthro_taino_4_description.wav",
+      "file": "loc_unit_anthro_orinoco_4_description.wav",
       "script_sha256": "f7a9d267189c093893a311ad71305d548643c6c5a3d087e9cb12178b71856db9",
       "duration_seconds": 7.827
     },
     {
-      "tag": "LOC_UNIT_ANTHRO_TAINO_EXPLORATION_1_DESCRIPTION",
+      "tag": "LOC_UNIT_ANTHRO_TAINO_1_DESCRIPTION",
       "text": "Macana Bearer. Unique military unit with plus 1 base Combat Strength. plus 6 Combat Strength when defending; Ignore Rainforest movement penalties; plus 5 healing per turn.",
-      "file": "loc_unit_anthro_taino_exploration_1_description.wav",
+      "file": "loc_unit_anthro_taino_1_description.wav",
       "script_sha256": "366ccaf9abc58175e3bffc27f15c160d19dcdeee6fea47c6aae99b504afa88a0",
       "duration_seconds": 11.423
     },
     {
-      "tag": "LOC_UNIT_ANTHRO_TAINO_EXPLORATION_2_DESCRIPTION",
+      "tag": "LOC_UNIT_ANTHRO_TAINO_2_DESCRIPTION",
       "text": "Macana Bearer. Unique military unit with plus 1 base Combat Strength. plus 6 Combat Strength when defending; Ignore Rainforest movement penalties; plus 5 healing per turn.",
-      "file": "loc_unit_anthro_taino_exploration_2_description.wav",
+      "file": "loc_unit_anthro_taino_2_description.wav",
       "script_sha256": "366ccaf9abc58175e3bffc27f15c160d19dcdeee6fea47c6aae99b504afa88a0",
       "duration_seconds": 11.423
     },
     {
-      "tag": "LOC_UNIT_ANTHRO_TAINO_EXPLORATION_3_DESCRIPTION",
+      "tag": "LOC_UNIT_ANTHRO_TAINO_3_DESCRIPTION",
       "text": "Macana Bearer. Unique military unit with plus 1 base Combat Strength. plus 6 Combat Strength when defending; Ignore Rainforest movement penalties; plus 5 healing per turn.",
-      "file": "loc_unit_anthro_taino_exploration_3_description.wav",
+      "file": "loc_unit_anthro_taino_3_description.wav",
       "script_sha256": "366ccaf9abc58175e3bffc27f15c160d19dcdeee6fea47c6aae99b504afa88a0",
       "duration_seconds": 11.423
     },
     {
-      "tag": "LOC_UNIT_ANTHRO_TAINO_EXPLORATION_4_DESCRIPTION",
+      "tag": "LOC_UNIT_ANTHRO_TAINO_4_DESCRIPTION",
       "text": "Canoe Messenger. Unique Scout with plus 1 base Movement. plus 2 Sight; Ignore Rainforest movement penalties; plus 10 healing per turn.",
-      "file": "loc_unit_anthro_taino_exploration_4_description.wav",
+      "file": "loc_unit_anthro_taino_4_description.wav",
       "script_sha256": "a251dd175904896a65cc14ae55660826af44f2cb9118bc317374ecdc07330ff9",
       "duration_seconds": 8.881
     },

@@ -25,6 +25,18 @@ const digest = value => createHash('sha256').update(value).digest('hex');
 const relative = join('maps', 'colossal-earth', 'anthro-colossal-earth-editor-map.js');
 const emptyModule = serializeProject(null);
 
+test('compiled and saved Colossal Earth maps keep distinct Orinoco and Taino starts on round-trip', async () => {
+  const authored = parseProjectModule(await readFile(
+    new URL('../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-editor-map.js', import.meta.url), 'utf8'));
+  for (const project of [base, authored]) {
+    const restored = parseProjectModule(serializeProject(project));
+    const starts = ['ORINOCO', 'TAINO'].map(key =>
+      restored.starts.filter(start => start.civilization === `CIVILIZATION_ANTHRO_${key}`));
+    assert.ok(starts.every(rows => rows.length > 0));
+    assert.notDeepEqual(starts[0].map(({ x, y }) => [x, y]), starts[1].map(({ x, y }) => [x, y]));
+  }
+});
+
 test('complete Earth projects round-trip independently without altering compiled geography', () => {
   validateProject(base, catalog);
   const project = structuredClone(base);

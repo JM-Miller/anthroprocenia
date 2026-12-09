@@ -14,7 +14,7 @@ for (const era of ['antiquity', 'exploration', 'modern']) {
 }
 const civs = content.map(({ key }) => `CIVILIZATION_ANTHRO_${key}`);
 const startCount = civ => civ === 'CIVILIZATION_ANTHRO_TAHITI' ? 2 :
-  civ === 'CIVILIZATION_ANTHRO_TAINO_EXPLORATION' ? 4 : 5;
+  civ === 'CIVILIZATION_ANTHRO_TAINO' ? 4 : 5;
 const hexDistance = (a, b) => {
   const q = a.X - (a.Y - (a.Y & 1)) / 2 - b.X + (b.Y - (b.Y & 1)) / 2;
   const r = a.Y - b.Y;
@@ -34,6 +34,17 @@ function database(schema = `CREATE TABLE StartPosition (
   db.exec(schema);
   return db;
 }
+
+test('Orinoco starts on the mainland and Taino starts on Hispaniola after the identity correction', t => {
+  const db = database();
+  t.after(() => db.close());
+  db.exec(sql);
+  for (const [key, expected] of [['ORINOCO', [161, 39]], ['TAINO', [155, 47]]]) {
+    const point = db.prepare('SELECT X,Y FROM StartPosition WHERE Civilization=? AND COALESCE(AlternateStart,0)=0')
+      .get(`CIVILIZATION_ANTHRO_${key}`);
+    assert.deepEqual([point.X, point.Y], expected);
+  }
+});
 
 test('requested six civilization homelands reload with distinct local starts', t => {
   const db = database();
@@ -94,8 +105,8 @@ test('every expansion civilization retains its primary and nearby alternate star
     const { Civilization, X, Y } = primaries.find(row => row.Civilization === civ);
     return { Civilization, X, Y };
   };
-  assert.deepEqual(point('CIVILIZATION_ANTHRO_TAINO'),
-    { Civilization: 'CIVILIZATION_ANTHRO_TAINO', X: 161, Y: 39 });
+  assert.deepEqual(point('CIVILIZATION_ANTHRO_ORINOCO'),
+    { Civilization: 'CIVILIZATION_ANTHRO_ORINOCO', X: 161, Y: 39 });
   assert.deepEqual(point('CIVILIZATION_ANTHRO_IBERIA'),
     { Civilization: 'CIVILIZATION_ANTHRO_IBERIA', X: 10, Y: 57 });
   assert.ok(own.every(row => Number.isInteger(row.X) && row.X >= 0 && row.X < 180 &&
@@ -158,8 +169,8 @@ test('installed YnAMP consumes the homeland starts on real, settleable terrain',
     CALEDONIA: 'BRITTANIA', IRELAND_MODERN: 'BRITTANIA',
     GAELS: 'BRITTANIA', IRELAND: 'BRITTANIA', ATHABASKANS: 'NORTH_AMERICA',
     BRITONS: 'BRITTANIA', SUEBI: 'GERMANIA', XIONGNU: 'CENTRAL_ASIA', CARALANS: 'SOUTH_AMERICA',
-    WAGADU: 'SAHARA', JAVANESE: 'SOUTH_EAST_ASIA', SLAVIC: 'EUROPE', TAINO: 'SOUTH_AMERICA',
-    TAINO_EXPLORATION: 'CARIBBEANIA', IBERIA: 'IBERIA',
+    WAGADU: 'SAHARA', JAVANESE: 'SOUTH_EAST_ASIA', SLAVIC: 'EUROPE', ORINOCO: 'SOUTH_AMERICA',
+    TAINO: 'CARIBBEANIA', IBERIA: 'IBERIA',
     THRACE: 'BALKANIA', SCYTHIA: 'EUROPE', NORDIC: 'SCANDINAVIA', PICTISH: 'BRITTANIA',
     ZIMBABWE: 'SOUTH_AFRICA', BYZANTIUM: 'BALKANIA', AYUTTHAYA: 'SOUTH_EAST_ASIA',
     AZTEC: 'MESO_AMERICA', MOHAWK: 'NORTH_AMERICA', LAKHOTA: 'NORTH_AMERICA', NAVAJO: 'NORTH_AMERICA', FRANKS: 'FRANCIA', SELJUK: 'ANATOLIA',

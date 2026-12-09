@@ -162,6 +162,7 @@ test('native production totals use settlement civilians, not units standing ther
     GameplayMap: { getIndexFromLocation: location => location.x },
     Cities: { get: () => ({ location: { x: 0, y: 0 }, getPurchasedPlots: () => [0, 5, 5] }) },
     window: { AnthroproceniaRequestCapture: () => captures++ }, formatThousands,
+    ensureUnitPanelDeselect() {},
     err: message => assert.fail(message),
   });
   context.readManifest = () => context.manifest;

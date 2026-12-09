@@ -59,6 +59,7 @@ test('AI processing stops decorative simulation and scene rebuilds without destr
     syncMapLabelVisibility() {}, terrainMarkerPaths: new Map(), unitDom: {}, dotDom: {}, wonDom: {},
     townscapeActive: () => true, bgLayer: { el: {} }, columnShiftMarkersStale: false, fogMarkersStale: false,
     ensureTownscapeLayer: () => assert.fail('must not rebuild decorative scene between turns'),
+    LeaderModelManager: {},
   });
   vm.runInContext(['setTownInterturn', 'peopleTick', 'syncTownscapes'].map(name => slice(playback, name)).join('\n'), ctx);
   ctx.peopleTick(); ctx.syncTownscapes();
@@ -141,4 +142,110 @@ test('expensive captures back off by four times scan duration, bounded at five s
   ctx.scheduleMidTurnRecord(); assert.equal(delays.at(-1), 5000);
   cost = 0; tasks.shift()();
   ctx.scheduleMidTurnRecord(); assert.equal(delays.at(-1), 250);
+});
+
+  test('mouse bursts perform one hover/path update per frame and cancel stale work on exit', t => {
+    const frames = new Map(), hovers = [], paths = [];
+    let sequence = 0;
+    const ctx = vm.createContext({
+      mapHoverFrame: 0, mapHoverEvent: null, mapVisible: true, pathPreview: { active: true },
+      requestAnimationFrame(fn) { const id = ++sequence; frames.set(id, fn); return id; },
+      cancelAnimationFrame(id) { frames.delete(id); },
+      updatePathPreviewAt: (x, y) => paths.push([x, y]), onMapHover: e => hovers.push(e),
+    });
+    vm.runInContext(['queueMapHover', 'cancelMapHover'].map(name => slice(playback, name)).join('\n'), ctx);
+    for (let i = 0; i < 100; i++) ctx.queueMapHover({ clientX: i, clientY: i + 1, target: 'world' });
+    assert.equal(frames.size, 1);
+    const [id, fn] = frames.entries().next().value; frames.delete(id); fn();
+    assert.deepEqual(paths, [[99, 100]]);
+    assert.equal(hovers.length, 1);
+    ctx.queueMapHover({ clientX: 0, clientY: 0 }); ctx.cancelMapHover();
+    assert.equal(frames.size, 0);
+    assert.equal(hovers.length, 1);
+    t.diagnostic('100 pointer events -> 1 hover and 1 path query (99% fewer burst updates)');
+  });
+
+  test('hovered attack targets reuse a per-record tile index instead of scanning every unit each time', t => {
+    let visits = 0;
+    const rows = Array.from({ length: 50000 }, (_, i) => [i % 1000, i % 2]);
+    rows[Symbol.iterator] = function* () { for (let i = 0; i < this.length; i++) { visits++; yield this[i]; } };
+    const ctx = vm.createContext({ attackUnitsIndex: { rows: null, plots: new Map() }, readUnitsTurn: () => rows, pos: 0 });
+    vm.runInContext(slice(playback, 'attackUnitsAt'), ctx);
+    for (let i = 0; i < 100; i++) assert.equal(ctx.attackUnitsAt(42).length, 50);
+    assert.equal(visits, 50000, 'the entire recording is scanned only once');
+    const replacement = [[42, 3]];
+    ctx.readUnitsTurn = () => replacement;
+    assert.equal(ctx.attackUnitsAt(42)[0][1], 3, 'new captures invalidate the index by array identity');
+    t.diagnostic('100 hovers over 50,000 units -> 50,000 index visits, not 5,000,000 full-scan visits');
+  });
+
+  test('Move To preview tracks hovered destinations without dragging and invalidates on cancel', () => {
+    let mode = 'INTERFACEMODE_MOVE_TO', queries = 0, paints = 0;
+    const id = { owner: 0, id: 1 }, p = { active: false };
+    const ctx = vm.createContext({
+      pathPreview: p, mapVisible: true, InterfaceMode: { getCurrent: () => mode },
+      selectedLocalUnit: () => id, pointInRect: () => true, measureArea: () => ({}),
+      overControlPanels: () => false, hexAt: x => x,
+      Units: { getPathTo: () => { queries++; return { plots: [0, 1], turns: [0, 1] }; } },
+      GameplayMap: { getLocationFromIndex: x => ({ x, y: 0 }) },
+      renderPathPreview: () => paints++, hidePathPreview() {}, err: assert.fail,
+    });
+    vm.runInContext(['startPathPreview', 'updatePathPreviewAt', 'stopPathPreview'].map(name => slice(playback, name)).join('\n'), ctx);
+    ctx.startPathPreview(1, 0);
+    assert.equal(p.mode, 'button'); assert.equal(p.active, true); assert.equal(queries, 1);
+    ctx.updatePathPreviewAt(1, 0); assert.equal(queries, 1, 'same destination does not recompute native pathfinding');
+    ctx.updatePathPreviewAt(2, 0); assert.equal(queries, 2); assert.equal(paints, 3);
+    ctx.stopPathPreview(); assert.equal(p.active, false); assert.equal(p.plots, null);
+    mode = 'INTERFACEMODE_UNIT_SELECTED'; ctx.startPathPreview(3, 0);
+    assert.equal(p.mode, 'drag', 'right-drag retains the same native path preview');
+  });
+
+  test('completed attack arrows fade, clear geometry, and do not restart while the old target remains hovered', () => {
+    const timers = new Map(), state = { key: 'unit|1', pending: true, fading: false, timer: 0 };
+    const path = () => ({ style: {}, attrs: { d: 'arrow' }, setAttribute(k, v) { this.attrs[k] = v; } });
+    const routePaths = { atk: path(), atkUnder: path(), atkHead: path() };
+    const ctx = vm.createContext({
+      attackArrowState: state, routePaths, setTimeout(fn, delay) { assert.equal(delay, 350); timers.set(1, fn); return 1; },
+      clearTimeout: id => timers.delete(id),
+    });
+    vm.runInContext(['clearAttackArrow', 'fadeAttackArrow'].map(name => slice(playback, name)).join('\n'), ctx);
+    ctx.fadeAttackArrow(); ctx.fadeAttackArrow();
+    assert.equal(timers.size, 1); assert.equal(state.completed, 'unit|1');
+    for (const path of Object.values(routePaths)) {
+      assert.equal(path.style.opacity, '0'); assert.match(path.style.transition, /350ms/);
+      assert.equal(path.attrs.d, 'arrow', 'geometry stays available during the fade');
+    }
+    timers.get(1)();
+    for (const path of Object.values(routePaths)) assert.equal(path.attrs.d, '');
+    assert.equal(state.completed, 'unit|1', 'completed target stays suppressed until a new attack intent');
+    assert.equal(state.pending, false);
+  });
+
+test('movement preview reuses turn badges while panning and hides surplus badges on shorter paths', () => {
+  let created = 0;
+  const node = () => ({ style: {}, attrs: {}, children: [],
+    setAttribute(k, v) { this.attrs[k] = v; }, getAttribute(k) { return this.attrs[k]; },
+    appendChild(child) { this.children.push(child); } });
+  const p = { active: true, dest: 2, plots: [0, 1, 2], turns: [0, 1, 2],
+    svg: node(), under: node(), line: node(), arrows: node(), badges: node(), badgeNodes: [] };
+  const ctx = vm.createContext({
+    pathPreview: p, mapVisible: true, basePos: [{ x: 0, y: 0 }, { x: 10, y: 0 }, { x: 20, y: 0 }],
+    hexW: 10, hexH: 10, viewZoom: 1, viewAspectY: 1, layoutCols: 3,
+    mapX: 0, mapY: 0, mapPanX: 0, mapPanY: 0, window: { innerWidth: 100, innerHeight: 100 },
+    unwrapPathPoints: points => points, mapToScreen: (x, y) => ({ x: x + ctx.mapPanX, y }),
+    pathTurnLabels: plots => plots.slice(1).map((_, i) => ({ i: i + 1, turn: i + 1 })),
+    ensurePathPreview() {}, hidePathPreview() {}, sizeScreenSvg() {},
+    document: { createElement() { created++; return node(); } },
+  });
+  vm.runInContext(slice(playback, 'renderPathPreview'), ctx);
+  ctx.renderPathPreview(); assert.equal(created, 2);
+  const first = p.badgeNodes[0], initial = first.style.cssText;
+  ctx.mapPanX = 5; ctx.renderPathPreview();
+  assert.equal(created, 2); assert.equal(p.badgeNodes[0], first);
+  assert.notEqual(first.style.cssText, initial, 'retained badges follow the camera');
+  p.dest = 1; p.plots = [0, 1]; p.turns = [0, 1];
+  ctx.renderPathPreview();
+  assert.equal(created, 2); assert.equal(p.badgeNodes[1].style.display, 'none');
+  p.svg.style.display = 'none'; ctx.renderPathPreview();
+  assert.equal(p.svg.style.display, 'block', 'cached geometry can be restored after temporarily hiding the preview');
 });

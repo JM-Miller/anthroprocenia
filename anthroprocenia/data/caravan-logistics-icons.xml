@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+  <IconDefinitions>
+    <Row ID="UNIT_ANTHRO_CARAVAN" Path="fs://game/anthroprocenia/art/official-icons/official_unit_merchant.png"/>
+    <Row ID="UNIT_ANTHRO_CARAVAN" Context="FONTICON" Path="fs://game/anthroprocenia/art/official-icons/official_unit_merchant.png"/>
+  </IconDefinitions>
+</Database>

@@ -36,11 +36,13 @@
  *
  * Object "units", key "u<gi>" → { t, u: flat packUnit(plot, owner, unitTypeIdx) ints, h: health percent by unit }
  *   (full list every turn; units move too much to diff)
+ *   p: ordered observed movement tiles per unit row; null when stationary.
  *     cat (in the unit-type table): 0 land military | 1 naval | 2 civilian/other land | 3 air
  *
  * Object "suze", key "s<gi>" → { t, s:[[cityStateId, suzerainId], …] } (full list every turn)
  * Object "players", key "p<gi>" → { t, s, vp, idd, met, rel } — victory points + met full each
- *   turn; identity (including government) + relationships delta-coded (see anthroprocenia-playback.js)
+ *   turn; identity (including government) + relationships delta-coded (see anthroprocenia-playback.js).
+ *   trs: full active treaty/alliance pairs each frame; absent in older recordings.
  *
  * Object "base" (static layers):
  *   key "terrain" → JSON array length w*h of terrain class codes (captured once per game):
@@ -56,6 +58,8 @@
  */
 
 import { PEOPLE_PROGRESSION_NODES } from '../map/anthroprocenia-people.js';
+import { treatyPairs } from '../map/anthroprocenia-diplomatic-map.js';
+import { collectOccupationCities, updateOccupationState } from '../map/anthroprocenia-occupation.js';
 import { currentRealisticDate, REALISTIC_AGES, realisticSpeedMultiplier } from '../map/anthroprocenia-calendar.js';
 import { captureMapDetails } from '../map/anthroprocenia-map-details.js';
 import { createReplayStore } from '../map/anthroprocenia-storage.js';
@@ -680,6 +684,17 @@ function relationshipsDelta(snapshot) {
   prevRelationships = cur;
   return out;
 }
+function readTreaties() {
+  try {
+    const events = [];
+    for (let pid = 0; pid <= MAX_PLAYER_ID; pid++) if (Players.get(pid)?.isMajor) {
+      const active = Game.Diplomacy.getPlayerEvents(pid);
+      if (!Array.isArray(active)) throw new Error(`Diplomatic events unavailable for civilization ${pid}`);
+      events.push(...active);
+    }
+    return treatyPairs(events, DiplomacyActionGroups.DIPLOMACY_ACTION_GROUP_TREATY, prevRelationships, GameContext.localPlayerID);
+  } catch (error) { err(`treaty recording failed: ${error}`); return []; }
+}
 // Player identity (leader / civ / adjective / colors / government). Delta-coded because it only changes at age/civ
 // swaps — enables a future legend and historically-accurate colors per age. Colors are the raw ints from
 // UI.Player.get*ColorValueAsHex (playback already turns these into CSS via intToRgb).
@@ -882,6 +897,43 @@ function unitTypeIndex(u) {
   return idx;
 }
 const lastUnitPlot = new Map();   // unit id key -> plot it stood on when last recorded (for motion paths)
+const unitMovementPaths = new Map();
+const pendingTraversals = [];
+let occupationState = null;
+function recordUnitMovement(data) {
+  if (!started) return;
+  try {
+    const id = data.unit, unit = Units.get(id);
+    if (!unit?.location) throw new Error('Moved unit has no location');
+    const plot = GameplayMap.getIndexFromLocation(unit.location);
+    if (!(plot >= 0)) throw new Error('Moved unit has an invalid tile');
+    const key = unit.owner + ':' + (id.id !== undefined ? id.id : JSON.stringify(id));
+    let path = unitMovementPaths.get(key);
+    if (!path) {
+      const previous = lastUnitPlot.get(key);
+      path = previous >= 0 ? [previous] : [];
+      unitMovementPaths.set(key, path);
+    }
+    const previous = path[path.length - 1];
+    if (path[path.length - 1] !== plot) path.push(plot);
+    const localPlayerID = GameContext.localPlayerID;
+    if (localPlayerID >= 0) {
+      // Every observed traversal updates each tile's latest occupant; event-time hostility is
+      // judged against the tile's holder so a later declaration cannot rewrite peaceful steps.
+      const diplomacy = Players.get(unit.owner)?.Diplomacy;
+      for (const index of previous >= 0 && previous !== plot ? [previous, plot] : [plot]) {
+        const location = GameplayMap.getLocationFromIndex(index);
+        const revealed = GameplayMap.getRevealedState(localPlayerID, location.x, location.y);
+        const state = revealed === RevealedStates.VISIBLE ? 2 : revealed === RevealedStates.HIDDEN ? 0 : 1;
+        const holder = GameplayMap.getOwner(location.x, location.y);
+        const atWar = holder !== PlayerIds.NO_PLAYER && holder >= 0 && holder !== unit.owner &&
+          !!(diplomacy && diplomacy.isAtWarWith(holder));
+        pendingTraversals.push({ localPlayerID, owner: unit.owner, atWar, steps: [[index, state]] });
+      }
+    }
+  } catch (error) { err(`unit movement recording failed: ${error}`); }
+  scheduleMidTurnRecord();
+}
 let baseUnitPlot = new Map();     // lastUnitPlot as it stood before the current frame's first record (re-records restore it)
 let routeTypeLevels = null;
 // Road (1) / railroad (2) plots as a flat [plot, level, ...] list.
@@ -906,7 +958,8 @@ function readRoutes() {
   return out;
 }
 function readUnits(turn = Game.turn) {
-  const out = [], health = [], from = [], bonus = [], activity = [], identities = [], battles = [];
+  const out = [], health = [], from = [], bonus = [], activity = [], identities = [], battles = [], paths = [];
+  const savedPaths = new Map();
   const seen = new Set();
   try {
     const savedBattles = new Set(), frame = frameIndex(Game.age, turn);
@@ -915,6 +968,9 @@ function readUnits(turn = Game.turn) {
       if (raw) {
         const saved = JSON.parse(raw);
         for (const index of saved.b || []) if (typeof saved.i?.[index] === 'string') savedBattles.add(saved.i[index]);
+        for (let row = 0; row < (saved.i || []).length; row++) if (Array.isArray(saved.p?.[row])) {
+          savedPaths.set(saved.i[row], saved.p[row]);
+        }
       }
     }
     for (let pid = 0; pid <= MAX_PLAYER_ID; pid++) {
@@ -939,6 +995,10 @@ function readUnits(turn = Game.turn) {
           seen.add(key);
           const prev = lastUnitPlot.get(key);
           from.push(prev !== undefined && prev !== idx ? prev : -1);
+          const path = (savedPaths.get(key) || (prev >= 0 ? [prev] : [])).slice();
+          for (const plot of unitMovementPaths.get(key) || []) if (path[path.length - 1] !== plot) path.push(plot);
+          if (path[path.length - 1] !== idx) path.push(idx);
+          paths.push(path.length > 1 ? path : null);
           lastUnitPlot.set(key, idx);
         }
       }
@@ -947,10 +1007,61 @@ function readUnits(turn = Game.turn) {
     for (const k of unitFormationOperations.keys()) if (!seen.has(k)) unitFormationOperations.delete(k);
     for (const k of unitCombatTurns.keys()) if (!seen.has(k)) unitCombatTurns.delete(k);
   } catch (e) { err(`readUnits: ${e}`); }
-  const result = { u: out, h: health, f: from, r: readRoutes(), i: identities, b: battles };
+  const result = { u: out, h: health, f: from, r: readRoutes(), i: identities, b: battles, p: paths };
   if (bonus.length) result.s = bonus;   // [row, strength bonus %, …] for the units whose strength is above their type's base
   if (activity.length) result.a = activity;   // [row, state, ...]: alert, asleep, fortified, holding, healing, idle
   return result;
+}
+function captureOccupation(reads, owner, unitData) {
+  const localPlayerID = GameContext.localPlayerID;
+  if (!(localPlayerID >= 0)) return null;
+  const diplomacy = Players.get(localPlayerID)?.Diplomacy;
+  if (!diplomacy) throw new Error('Occupation recording requires local diplomacy');
+  const cities = [];
+  for (let pid = 0; pid <= MAX_PLAYER_ID; pid++) {
+    const player = Players.get(pid);
+    if (player?.Cities) cities.push(...(reads.cities(pid, player) || []));
+  }
+  const visibilityCache = new Map();
+  const visibility = plot => {
+    if (visibilityCache.has(plot)) return visibilityCache.get(plot);
+    const location = GameplayMap.getLocationFromIndex(plot);
+    const state = GameplayMap.getRevealedState(localPlayerID, location.x, location.y);
+    const visible = state === RevealedStates.VISIBLE ? 2 : state === RevealedStates.HIDDEN ? 0 : 1;
+    visibilityCache.set(plot, visible);
+    return visible;
+  };
+  const movements = pendingTraversals.slice();
+  const owners = new Set((occupationState?.trails || []).map(([, occupant]) => occupant));
+  for (const movement of movements) owners.add(movement.owner);
+  for (const packed of unitData.u) owners.add(Math.floor((packed % 65536) / 1024));
+  const relationships = new Map(prevRelationships);
+  for (const other of owners) if (other !== localPlayerID) {
+    const war = diplomacy.isAtWarWith(other);
+    relationships.set(`${Math.min(localPlayerID, other)},${Math.max(localPlayerID, other)}`, war ? 4 : 0);
+  }
+  // Every unit's standing plot is an observation: the latest unit on a tile replaces or clears its mark.
+  for (const packed of unitData.u) {
+    const plot = Math.floor(packed / 65536), unitOwner = Math.floor((packed % 65536) / 1024);
+    movements.push({ localPlayerID, owner: unitOwner, steps: [[plot, visibility(plot)]] });
+  }
+  const landCache = new Map();
+  const isLand = plot => {
+    if (!landCache.has(plot)) {
+      const location = GameplayMap.getLocationFromIndex(plot);
+      landCache.set(plot, !GameplayMap.isWater(location.x, location.y));
+    }
+    return landCache.get(plot);
+  };
+  const clearedPlots = (occupationState?.occupation || []).filter(([plot, , occupant]) =>
+    visibility(plot) === 2 && owner[plot] !== occupant).map(([plot]) => plot);
+  occupationState = updateOccupationState({
+    previous: occupationState,
+    cities: collectOccupationCities({ cities, map: GameplayMap, localPlayerID, cityTransferTypes: CityTransferTypes }),
+    clearedPlots, movements, relationships, localPlayerID, visibility,
+    tileOwner: plot => (owner[plot] !== undefined && owner[plot] >= 0 ? owner[plot] : -1), isLand,
+  });
+  return occupationState;
 }
 const unitFormationOperations = new Map();
 const unitCombatTurns = new Map();
@@ -1334,7 +1445,9 @@ function record(turn, forceSnap) {
   ensureVictoryTypes();                    // record the victory-point column labels once
   const vp = readVictoryPoints();          // per-major victory points by class + score (full each turn)
   const met = readMet();                   // majors the local observer has met (full each turn — small)
-  const playersJson = JSON.stringify({ t: turn, s: snapshot ? 1 : 0, vp, idd, met, rel, soc });
+  const trs = readTreaties();
+  const occ = captureOccupation(reads, owner, unitData);
+  const playersJson = JSON.stringify({ t: turn, s: snapshot ? 1 : 0, vp, idd, met, rel, soc, trs, occ });
   getCatalog().getObject(OBJ_PLAYERS).write('p' + gi, playersJson);
   const payloads = [turnsJson, unitsJson, suzeJson, playersJson];
   // Deltas remain pinned to gi-1, so a nonempty delta does not imply this re-record changed.
@@ -1349,6 +1462,8 @@ function record(turn, forceSnap) {
   if (snapshot && !reRecord) { captureTerrain(); captureMapFeatures(); captureMapDetailSnapshot(); captureResources(); }
 
   prevOwner = owner; prevCls = cls;
+  unitMovementPaths.clear();
+  pendingTraversals.length = 0;
   lastTurnRecorded = turn;
   try { window.dispatchEvent(new Event('anthroprocenia-replay-updated')); }
   catch (e) { err(`replay update notification failed: ${e}`); }
@@ -1373,6 +1488,10 @@ function init(evtName) {
     getCatalog();
     recordingScope = replayStore.scope();
     manifest = loadManifest();
+    if (manifest.frames.length) {
+      const raw = getCatalog().getObject(OBJ_PLAYERS).read('p' + (manifest.frames.length - 1));
+      if (raw) occupationState = JSON.parse(raw).occ || null;
+    }
     rebuildUnitTypeMap(); rebuildBuildingTypeMap(); rebuildWonderTypeMap();   // restore typeHash→index maps across a save/reload
     log(`init via '${evtName}': map ${mapW}x${mapH}, age=${Game.age}, prior recorded frames=${manifest.frames.length}`);
     // Frame X = state at the END of turn X = state at the START of turn X+1. So we label every record
@@ -1494,6 +1613,8 @@ function resetRecordingSession() {
   baseBuildings = new Map(); baseSettlements = new Map(); baseWonders = new Map(); baseDamaged = new Map();
   baseIdentity = new Map(); baseRelationships = new Map();
   lastUnitPlot.clear(); baseUnitPlot = new Map();
+  unitMovementPaths.clear();
+  pendingTraversals.length = 0; occupationState = null;
   lastPayloadGi = -1; lastCapturePayloads = [];
   unitFormationOperations.clear(); unitCombatTurns.clear();
   pendingRecruitments.length = 0;
@@ -1502,13 +1623,22 @@ function resetRecordingSession() {
 }
 engine.on('GameStarted', () => { resetRecordingSession(); scheduleInit('GameStarted'); });
 engine.on('LoadComplete', () => { resetRecordingSession(); scheduleInit('LoadComplete'); });
-engine.on('StartSaveRequest', flushNames);
+engine.on('StartSaveRequest', () => {
+  flushNames();
+  if (started && (unitMovementPaths.size || occupationState?.trails.length)) {
+    const previous = lastTurnRecorded;
+    try { record(Game.turn, false); }
+    catch (error) { err(`saving movement history failed: ${error}`); }
+    finally { lastTurnRecorded = previous; }
+  }
+});
 engine.on('LocalPlayerTurnBegin', onTurnBegin);
 engine.on('TurnBegin', () => { if (typeof Autoplay !== 'undefined' && Autoplay.isActive) onTurnBegin(); });
 engine.on('AutoplayEnded', onTurnBegin);
-engine.on('UnitMoved', scheduleMidTurnRecord);                     // capture when a unit moves
-engine.on('UnitMoveComplete', scheduleMidTurnRecord);
+engine.on('UnitMoved', recordUnitMovement);
+engine.on('UnitMoveComplete', recordUnitMovement);
 engine.on('UnitDamageChanged', scheduleMidTurnRecord);
+engine.on('DiplomacySessionClosed', scheduleMidTurnRecord);
 engine.on('Combat', recordUnitBattle);
 engine.on('DistrictDamageChanged', scheduleMidTurnRecord);
 engine.on('RandomEventOccurred', recordDisasterEvent);

@@ -921,7 +921,7 @@
     ],
     "sources": ["https://www.britannica.com/place/Papal-States", "https://whc.unesco.org/en/list/91/", "https://www.treccani.it/enciclopedia/cancelleria_%28Enciclopedia-Italiana%29/", "https://www.treccani.it/enciclopedia/ospizio_%28Enciclopedia-Italiana%29/", "https://www.treccani.it/vocabolario/corriere/", "https://www.treccani.it/vocabolario/condottiero/", "https://www.treccani.it/enciclopedia/curia/"]
   },
-  "TAINO_EXPLORATION": {
+  "TAINO": {
     "ability": [["plot", "GOLD", 1, "fishing"], ["connected", "CULTURE", 1]],
     "buildings": [
       [["growth", 25], ["yield", "FOOD", 3]],

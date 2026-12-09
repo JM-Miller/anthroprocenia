@@ -96,10 +96,11 @@ class NavalTransportNative(unittest.TestCase):
                 self.assertEqual(units(db)["UNIT_CARRIER_COMMANDER"]["PromotionClass"],
                                  "PROMOTION_CLASS_CARRIER_COMMANDER")
                 changed = {"Units", "Types", "Tags", "TypeTags", "UnitAbilities",
-                           "UnitClass_Abilities", "UnitAbilityModifiers", "EmbarkationValidTerrains"}
+                           "AnthroCargoDefaults", "UnitPromotionClassSets", "UnitEmbarkationTypes",
+                           "UnitClass_Abilities", "UnitAbilityModifiers", "EmbarkationValidTerrains", "GameModifiers"}
                 for table in snapshot.keys() - changed:
                     self.assertEqual(rows(db, table), snapshot[table], table)
-                for table in changed - {"Units", "EmbarkationValidTerrains"}:
+                for table in changed - {"Units", "EmbarkationValidTerrains", "AnthroCargoDefaults"}:
                     self.assertTrue(snapshot[table] <= rows(db, table), table)
 
     def test_war_canoes_are_unlocked_naval_units_that_upgrade_to_galley(self):
@@ -121,13 +122,89 @@ class NavalTransportNative(unittest.TestCase):
             "AND UnitType IN (?, 'UNIT_GALLEY')", (unit,))}
         self.assertLessEqual(costs[unit], costs["UNIT_GALLEY"])
 
-    def test_active_class_ability_grants_native_land_packing_without_changing_capacities(self):
+    def test_cargo_defaults_free_manifest_and_shared_promotion_progression(self):
+        effects = ET.parse(native.MOD / "data" / "supply-logistics-gameeffects.xml").getroot()
+        modifiers = {node.get("id"): node for node in effects}
+        namespace = {"e": "GameEffects"}
+
+        def capacity(db, unit, earned=()):
+            tags = {r[0] for r in db.execute("SELECT Tag FROM TypeTags WHERE Type=?", (unit,))}
+            promotions, visited, amounts = set(), set(), [4, 1]
+            pending = ["MOD_ANTHRO_CARGO_PLAYERS"]
+
+            def grant(promotion):
+                if promotion not in promotions:
+                    promotions.add(promotion)
+                    pending.extend(r[0] for r in db.execute(
+                        "SELECT ModifierId FROM UnitPromotionModifiers WHERE UnitPromotionType=?",
+                        (promotion,)))
+
+            for promotion in earned:
+                grant(promotion)
+            while pending:
+                modifier_id = pending.pop()
+                if modifier_id in visited:
+                    continue
+                visited.add(modifier_id)
+                if modifier_id not in modifiers:
+                    self.assertFalse(modifier_id.startswith("MOD_ANTHRO_CARGO"), modifier_id)
+                    continue
+                node = modifiers[modifier_id]
+                requirements = node.findall("e:SubjectRequirements/e:Requirement", namespace)
+                if any(req.findtext("e:Argument[@name='Tag']", namespaces=namespace) not in tags
+                       for req in requirements):
+                    continue
+                args = {a.get("name"): a.text for a in node.findall("e:Argument", namespace)}
+                if node.get("effect") == "EFFECT_ATTACH_MODIFIERS":
+                    pending.extend(item.strip() for item in args["ModifierId"].split(","))
+                elif node.get("effect") == "EFFECT_GRANT_UNIT_PROMOTION":
+                    grant(args["UnitPromotionType"])
+                elif node.get("effect") == "EFFECT_ARMY_ADJUST_UNIT_CAPACITY":
+                    amounts[0 if args["IsCombat"] == "true" else 1] += int(args["Amount"])
+            return tuple(amounts), promotions
+
+        named = {"UNIT_ANTHRO_WAR_CANOES": 1, "UNIT_GALLEY": 2, "UNIT_QUADRIREME": 2,
+                 "UNIT_COG": 3, "UNIT_CARRACK": 3, "UNIT_GALLEON": 4,
+                 "UNIT_SHIP_OF_THE_LINE": 4, "UNIT_SHIP_OF_LINE": 4,
+                 "UNIT_DREADNOUGHT": 5, "UNIT_DREADNAUGHT": 5, "UNIT_BATTLESHIP": 5}
+        for age, (db, _, eligible, _) in self.samples.items():
+            self.assertFalse(db.execute(
+                "SELECT 1 FROM UnitPromotionClassSets WHERE UnitPromotionDisciplineType="
+                "'DISCIPLINE_ANTHRO_CARGO_MANIFEST'").fetchall())
+            for unit in eligible | {"UNIT_ANTHRO_SUPPLY_LINE"}:
+                with self.subTest(age=age, unit=unit):
+                    baseline = db.execute("SELECT Capacity FROM AnthroCargoDefaults WHERE UnitType=?",
+                                          (unit,)).fetchone()[0]
+                    if unit in named:
+                        self.assertEqual(baseline, named[unit])
+                    self.assertEqual(capacity(db, unit)[0], (baseline, baseline))
+                    self.assertIn("PROMOTION_ANTHRO_CARGO_MANIFEST", capacity(db, unit)[1])
+                    promotion_class = db.execute("SELECT PromotionClass FROM Units WHERE UnitType=?",
+                                                 (unit,)).fetchone()[0]
+                    self.assertTrue(db.execute(
+                        "SELECT 1 FROM UnitPromotionClassSets WHERE PromotionClassType=? "
+                        "AND UnitPromotionDisciplineType='DISCIPLINE_ANTHRO_CARGO_HANDLING'",
+                        (promotion_class,)).fetchall())
+                    for rank in range(2, 7):
+                        earned = [f"PROMOTION_ANTHRO_CARGO_{r}" for r in range(2, rank + 1)]
+                        self.assertEqual(capacity(db, unit, earned * 2)[0],
+                                         (max(baseline, rank),) * 2)
+                    legacy = ["PROMOTION_FLEET_FLOTILLA", "PROMOTION_SQUADRON_FLIGHT_DECK"]
+                    self.assertEqual(capacity(db, unit, legacy)[0], (min(6, baseline + 2),) * 2)
+                    self.assertEqual(capacity(db, unit, earned + legacy)[0], (6, 6))
+            supply = "UNIT_ANTHRO_SUPPLY_LINE"
+            self.assertEqual(capacity(db, supply, ["PROMOTION_ANTHRO_BAGGAGE_TRAIN"])[0], (2, 2))
+            self.assertEqual(capacity(db, supply, ["PROMOTION_ANTHRO_BAGGAGE_TRAIN",
+                                                  "PROMOTION_ANTHRO_RESERVE_WAGONS"])[0], (3, 3))
+    def test_active_class_ability_grants_native_land_packing(self):
         self.assertEqual(EFFECTS.tag, "{GameEffects}GameEffects")
-        self.assertEqual(len(EFFECTS), 1)
-        modifier = EFFECTS.find("e:Modifier", NS)
+        modifiers = {node.get("id"): node for node in EFFECTS.findall("e:Modifier", NS)}
+        self.assertEqual(set(modifiers), {"MOD_ANTHRO_NAVAL_TRANSPORT", "MOD_ANTHRO_FOUNDER_PLAYERS",
+                                          "MOD_ANTHRO_FOUNDER_EMBARKATION", "MOD_ANTHRO_FOUNDER_RECOVERY"})
+        modifier = modifiers["MOD_ANTHRO_NAVAL_TRANSPORT"]
         self.assertEqual((modifier.get("collection"), modifier.get("effect")),
                          ("COLLECTION_OWNER", "EFFECT_UNIT_ADJUST_ABILITY"))
-        self.assertEqual([(a.get("name"), a.text) for a in modifier],
+        self.assertEqual([(a.get("name"), a.text) for a in modifier.findall("e:Argument", NS)],
                          [("AbilityType", "ABILITY_FLEET_PACK_LAND_UNITS")])
         for age, (db, _, eligible, _) in self.samples.items():
             with self.subTest(age=age):
@@ -144,12 +221,57 @@ class NavalTransportNative(unittest.TestCase):
                 self.assertEqual(db.execute("SELECT Inactive FROM UnitAbilities WHERE UnitAbilityType="
                                             "'ABILITY_FLEET_PACK_LAND_UNITS'").fetchone()[0], 1)
 
+    def test_founders_keep_direct_water_crossing_while_other_land_units_need_transports(self):
+        modifiers = {node.get("id"): node for node in EFFECTS.findall("e:Modifier", NS)}
+        attach = modifiers["MOD_ANTHRO_FOUNDER_PLAYERS"]
+        self.assertEqual((attach.get("collection"), attach.get("effect")),
+                         ("COLLECTION_ALL_PLAYERS", "EFFECT_ATTACH_MODIFIERS"))
+        self.assertEqual([item.strip() for item in attach.findtext(
+            "e:Argument[@name='ModifierId']", namespaces=NS).split(",")],
+            ["MOD_ANTHRO_FOUNDER_EMBARKATION", "MOD_ANTHRO_FOUNDER_RECOVERY"])
+        for name, effect in (("MOD_ANTHRO_FOUNDER_EMBARKATION", "EFFECT_UNIT_ADJUST_EMBARKATION_TYPE"),
+                             ("MOD_ANTHRO_FOUNDER_RECOVERY", "EFFECT_UNIT_ADJUST_HEAL_PER_TURN")):
+            modifier = modifiers[name]
+            self.assertEqual((modifier.get("collection"), modifier.get("effect")),
+                             ("COLLECTION_PLAYER_UNITS", effect))
+            self.assertEqual([req.findtext("e:Argument[@name='Tag']", namespaces=NS) for req in
+                              modifier.findall("e:SubjectRequirements/e:Requirement", NS)],
+                             ["UNIT_CLASS_CREATE_TOWN"], name)
+        self.assertEqual(modifiers["MOD_ANTHRO_FOUNDER_EMBARKATION"].findtext(
+            "e:Argument[@name='EmbarkationType']", namespaces=NS), "UNIT_EMBARKATION_ANTHRO_FOUNDER")
+        self.assertEqual(modifiers["MOD_ANTHRO_FOUNDER_EMBARKATION"].get("permanent"), "true")
+        recovery = modifiers["MOD_ANTHRO_FOUNDER_RECOVERY"]
+        self.assertEqual(recovery.findtext("e:Argument[@name='Amount']", namespaces=NS), "50")
+        self.assertEqual([part.strip() for part in recovery.findtext(
+            "e:Argument[@name='TerritoryTypes']", namespaces=NS).split(",")],
+            ["FRIENDLY_TERRITORY", "NEUTRAL_TERRITORY", "ENEMY_TERRITORY"])
+        for age, (db, before, _, _) in self.samples.items():
+            with self.subTest(age=age):
+                self.assertEqual({tuple(r) for r in db.execute(
+                    "SELECT EmbarkationType, TerrainType FROM EmbarkationValidTerrains")},
+                    {("UNIT_EMBARKATION_ANTHRO_FOUNDER", "TERRAIN_NAVIGABLE_RIVER"),
+                     ("UNIT_EMBARKATION_ANTHRO_FOUNDER", "TERRAIN_COAST"),
+                     ("UNIT_EMBARKATION_ANTHRO_FOUNDER", "TERRAIN_OCEAN")},
+                    "only the founder whitelist remains; every native embarkation type stays landlocked")
+                self.assertTrue(db.execute("SELECT 1 FROM Types WHERE Type='UNIT_EMBARKATION_ANTHRO_FOUNDER' "
+                                           "AND Kind='KIND_EMBARKATION'").fetchone())
+                self.assertTrue(db.execute("SELECT 1 FROM UnitEmbarkationTypes WHERE "
+                                           "EmbarkationType='UNIT_EMBARKATION_ANTHRO_FOUNDER'").fetchone())
+                self.assertTrue(db.execute("SELECT 1 FROM GameModifiers WHERE "
+                                           "ModifierId='MOD_ANTHRO_FOUNDER_PLAYERS'").fetchone())
+                founders = [r[0] for r in db.execute(
+                    "SELECT Type FROM TypeTags WHERE Tag='UNIT_CLASS_CREATE_TOWN'")]
+                self.assertIn("UNIT_SETTLER", founders)
+                self.assertTrue(any(unit != "UNIT_SETTLER" for unit in founders),
+                                "unique founder replacements share the crossing")
+
     def test_embarkation_whitelist_removal_includes_navigable_rivers_and_is_idempotent(self):
         for age, (db, _, _, snapshot) in self.samples.items():
             with self.subTest(age=age):
                 self.assertIn(("UNIT_EMBARKATION_INLAND_WATER", "TERRAIN_NAVIGABLE_RIVER"),
                               snapshot["EmbarkationValidTerrains"])
-                self.assertFalse(rows(db, "EmbarkationValidTerrains"))
+                self.assertFalse([row for row in rows(db, "EmbarkationValidTerrains")
+                                  if row[0] != "UNIT_EMBARKATION_ANTHRO_FOUNDER"])
                 first = {t: rows(db, t) for t in snapshot}
                 db.executescript(SQL)
                 self.assertEqual({t: rows(db, t) for t in snapshot}, first)
@@ -162,7 +284,11 @@ class NavalTransportNative(unittest.TestCase):
         for group in GROUPS:
             if group is not PATCH and group.get("scope") == "game" and group.find("m:Actions/m:UpdateDatabase", NS) is not None:
                 sources = [native.MOD / item.text for item in group.findall("m:Actions/m:UpdateDatabase/m:Item", NS)]
-                if any(re.search(r"\b(?:Units|TypeTags|UnitClass_Abilities|Unit_Abilities)\b",
+                if any(re.search(
+                                 r"\b(?:TypeTags|UnitClass_Abilities|Unit_Abilities)\b|<Units\b|"
+                                 r'\b(?:INSERT(?:\s+OR\s+\w+)?|REPLACE)\s+INTO\s+"?Units\b|'
+                                 r'\bUPDATE\s+"?Units"?\s+SET\b[^;]*\b'
+                                 r'(?:Domain|CoreClass|FormationClass|PromotionClass|CanTrain|CanPurchase|MustPurchase)\s*=',
                                  path.read_text(encoding="utf-8")) for path in sources):
                     self.assertGreater(order(PATCH), order(group), group.get("id"))
 

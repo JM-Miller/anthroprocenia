@@ -2,9 +2,37 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import { SUPPLY_LINE, FOOD_SHIPMENT, SUPPLY_RANGE, supplyUnitKey, unitSupplyStatus } from '../anthroprocenia/ui/units/anthroprocenia-supply.js';
+import { SUPPLY_LINE, FOOD_SHIPMENT, SUPPLY_RANGE, supplyUnitKey, unitSupplyPositions, unitSupplyStatus, unitTerritoryProtection } from '../anthroprocenia/ui/units/anthroprocenia-supply.js';
 
 const source = await readFile(new URL('../anthroprocenia/ui/units/anthroprocenia-war-canoes.js', import.meta.url), 'utf8');
+test('nested Supply Lines and their cargo use the outer naval carrier location for attrition protection', () => {
+  const id = id => ({ owner: 0, id });
+  const food = { id: id(3), type: FOOD_SHIPMENT, onMap: false };
+  const supply = { id: id(2), type: SUPPLY_LINE, onMap: false, cargo: [food.id] };
+  const ship = { id: id(1), type: 'UNIT_GALLEY', onMap: true, location: { x: 10, y: 10 }, cargo: [supply.id] };
+  const roster = [food, supply, ship], positions = unitSupplyPositions(roster);
+  assert.equal(positions.get(supplyUnitKey(food.id)), ship);
+  let ownerQueries = 0;
+  const protection = unitTerritoryProtection(roster, location => {
+    assert.equal(location, ship.location); ownerQueries++; return 0;
+  }, () => false);
+  assert.equal(ownerQueries, 1);
+  assert.ok([...protection.values()].every(Boolean));
+  ship.onMap = false; ship.cargo = [supply.id]; supply.cargo.push(ship.id);
+  assert.throws(() => unitSupplyPositions(roster), /cyclic/);
+});
+test('packed cargo share supply-radius checks without losing any protected units', t => {
+  const cargo = Array.from({ length: 500 }, (_, i) => ({
+    id: { owner: 0, id: i + 1 }, type: i === 0 ? FOOD_SHIPMENT : 'UNIT_WARRIOR', onMap: false,
+  }));
+  const commander = { id: { owner: 0, id: 0 }, type: SUPPLY_LINE, onMap: true,
+    location: { x: 0, y: 0 }, cargo: cargo.map(unit => unit.id) };
+  let checks = 0;
+  const covered = unitSupplyStatus([commander, ...cargo], () => { checks++; return 0; });
+  assert.equal(covered.size, 501); assert.ok([...covered.values()].every(Boolean));
+  assert.equal(checks, 1);
+  t.diagnostic('501 colocated units -> 1 radius query instead of 501');
+});
 function runtime(network = false, host = 0, turn = 2) {
   const roster = [
     { id: { owner: 0, id: 1 }, type: 'UNIT_ANTHRO_WAR_CANOES', isOnMap: true, location: { x: 10, y: 0 } },
@@ -23,7 +51,7 @@ function runtime(network = false, host = 0, turn = 2) {
   if (turn === 0) { roster[4].isOnMap = true; roster[4].location = { x: 0, y: 0 }; }
   const player = owner => ({ Units: { getUnitIds: () => roster.filter(unit => unit.id.owner === owner).map(unit => unit.id) } });
   const context = vm.createContext({
-    SUPPLY_LINE, FOOD_SHIPMENT, SUPPLY_RANGE, supplyUnitKey, unitSupplyStatus,
+    SUPPLY_LINE, FOOD_SHIPMENT, SUPPLY_RANGE, supplyUnitKey, unitSupplyStatus, unitTerritoryProtection,
     engine: { on: (name, callback) => handlers.set(name, callback) },
     Game: { turn, age: 'AGE_ANTIQUITY', UnitCommands: {
       canStart: () => ({ Success: true }),
@@ -41,13 +69,46 @@ function runtime(network = false, host = 0, turn = 2) {
     Units: { get: id => roster.find(unit => supplyUnitKey(unit.id) === supplyUnitKey(id)) },
     Armies: { get: () => ({ getUnitIds: () => [roster[3].id, roster[4].id],
       packUnit(id) { roster.find(unit => supplyUnitKey(unit.id) === supplyUnitKey(id)).isOnMap = false; } }) },
-    GameplayMap: { getPlotDistance: (x, y, a, b) => Math.abs(x - a) + Math.abs(y - b) },
+    GameplayMap: { getPlotDistance: (x, y, a, b) => Math.abs(x - a) + Math.abs(y - b), getOwner: () => -1 },
     GameInfo: { Units: { lookup: type => ({ UnitType: type }) } }, console,
     setTimeout: callback => timers.push(callback),
   });
   vm.runInContext(source.replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, ''), context);
   return { context, roster, handlers, stored, timers, activate: handlers.get('PlayerTurnActivated') };
 }
+test('friendly territory protects all units, including Food aboard any located commander', () => {
+  for (const carrier of [SUPPLY_LINE, 'UNIT_GALLEY']) {
+    const { context, roster, activate } = runtime();
+    roster[3].type = carrier;
+    context.GameplayMap.getOwner = () => 0;
+    activate({ player: 0, firstTimeThisTurn: true });
+    assert.ok(roster.filter(unit => unit.id.owner === 0).every(unit => unit.Health.damage === 0));
+  }
+});
+test('allied and active open-borders territory protects the unit owner; wars and expired treaties do not', () => {
+  for (const mode of ['alliance', 'open', 'expired', 'war', 'third-party']) {
+    const { context, roster, activate } = runtime();
+    context.GameplayMap.getOwner = () => 1;
+    const getPlayer = context.Players.get;
+    context.Players.get = owner => ({ ...getPlayer(owner), Diplomacy: {
+      isAtWarWith: () => mode === 'war', hasAllied: () => mode === 'alliance' || mode === 'war'
+    } });
+    context.DiplomacyActionTypes = { DIPLOMACY_ACTION_OPEN_BORDERS: 7 };
+    context.DiplomacyActionTargetTypes = { NO_DIPLOMACY_TARGET: -1 };
+    context.DiplomacyActionGroups = { NO_DIPLOMACY_ACTION_GROUP: -1 };
+    context.DiplomacyProjectStatus = { PROJECT_ACTIVE: 2 };
+    context.Game.Diplomacy = {
+      getPlayerEvents: () => [{ actionType: 7, uniqueID: 10, initialPlayer: mode === 'third-party' ? 2 : 0, targetPlayer: 1 }],
+      getProjectDataForUI: () => [{ actionID: 10, projectStatus: mode === 'expired' ? 0 : 2 }]
+    };
+    activate({ player: 0, firstTimeThisTurn: true });
+    if (mode === 'alliance' || mode === 'open') {
+      assert.ok(roster.filter(unit => unit.id.owner === 0).every(unit => unit.Health.damage === 0), mode);
+    } else {
+      assert.ok(roster[0].Health.damage >= 10 && roster[4].Health.damage >= 5, mode);
+    }
+  }
+});
 test('seeded attrition spans 10-25 and repeats exactly', () => {
   const { context } = runtime(), values = new Set();
   for (let turn = 1; turn <= 1024; turn++) {
@@ -139,4 +200,15 @@ test('playback completion only retries local provisions, not every inactive play
   };
   handlers.get('GameCoreEventPlaybackComplete')();
   assert.deepEqual(visited, [0]);
+});
+test('AI starting provisions never issue local-player UI packing requests but still consume Food health', () => {
+  const { context, roster, activate } = runtime(false, 0, 1);
+  roster[4].isOnMap = true;
+  roster[4].location = { x: 0, y: 0 };
+  const getPlayer = context.Players.get;
+  context.Players.get = owner => ({ ...getPlayer(owner), isHuman: false });
+  context.Game.UnitCommands.canStart = () => { throw new Error('AI UI command must not be attempted'); };
+  activate({ player: 0, firstTimeThisTurn: true });
+  assert.equal(roster[4].isOnMap, true, 'native AI formation, not UI, owns the packing decision');
+  assert.ok(roster[4].Health.damage >= 5, 'attrition behavior is unchanged');
 });

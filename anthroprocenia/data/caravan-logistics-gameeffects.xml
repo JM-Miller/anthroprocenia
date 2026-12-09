@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameEffects xmlns="GameEffects">
+  <!-- The commander remains the radius owner. The shipped packed-tag requirement
+       establishes presence, not a count: per-Caravan stacking still needs engine support. -->
+  <Modifier id="MOD_ANTHRO_CARAVAN_RADIUS" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_UNIT_ADJUST_MOVEMENT">
+    <OwnerRequirements>
+      <Requirement type="REQUIREMENT_UNIT_HAS_PACKED_UNITS_BY_TAGS_OR_CORE_CLASSES">
+        <Argument name="Tags">UNIT_CLASS_ANTHRO_CARAVAN</Argument>
+      </Requirement>
+    </OwnerRequirements>
+    <SubjectRequirements><Requirement type="REQUIREMENT_PLOT_IN_COMMAND_RADIUS"/></SubjectRequirements>
+    <Argument name="Amount">1</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_SCOUT_MOVEMENT_RADIUS" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_UNIT_ADJUST_MOVEMENT">
+    <OwnerRequirements>
+      <Requirement type="REQUIREMENT_UNIT_HAS_PACKED_UNITS_BY_TAGS_OR_CORE_CLASSES">
+        <Argument name="Tags">UNIT_CLASS_ANTHRO_SCOUT_SUPPORT</Argument>
+      </Requirement>
+    </OwnerRequirements>
+    <SubjectRequirements><Requirement type="REQUIREMENT_PLOT_IN_COMMAND_RADIUS"/></SubjectRequirements>
+    <Argument name="Amount">1</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_SCOUT_SIGHT_RADIUS" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_ADJUST_UNIT_SIGHT">
+    <OwnerRequirements>
+      <Requirement type="REQUIREMENT_UNIT_HAS_PACKED_UNITS_BY_TAGS_OR_CORE_CLASSES">
+        <Argument name="Tags">UNIT_CLASS_ANTHRO_SCOUT_SUPPORT</Argument>
+      </Requirement>
+    </OwnerRequirements>
+    <SubjectRequirements><Requirement type="REQUIREMENT_PLOT_IN_COMMAND_RADIUS"/></SubjectRequirements>
+    <Argument name="Amount">1</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_SETTLER_MOVEMENT_RADIUS" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_UNIT_ADJUST_MOVEMENT">
+    <OwnerRequirements>
+      <Requirement type="REQUIREMENT_UNIT_HAS_PACKED_UNITS_BY_TAGS_OR_CORE_CLASSES">
+        <Argument name="Tags">UNIT_CLASS_ANTHRO_SETTLER_SUPPORT</Argument>
+      </Requirement>
+    </OwnerRequirements>
+    <SubjectRequirements><Requirement type="REQUIREMENT_PLOT_IN_COMMAND_RADIUS"/></SubjectRequirements>
+    <Argument name="Amount">1</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_SETTLER_SIGHT_RADIUS" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_ADJUST_UNIT_SIGHT">
+    <OwnerRequirements>
+      <Requirement type="REQUIREMENT_UNIT_HAS_PACKED_UNITS_BY_TAGS_OR_CORE_CLASSES">
+        <Argument name="Tags">UNIT_CLASS_ANTHRO_SETTLER_SUPPORT</Argument>
+      </Requirement>
+    </OwnerRequirements>
+    <SubjectRequirements><Requirement type="REQUIREMENT_PLOT_IN_COMMAND_RADIUS"/></SubjectRequirements>
+    <Argument name="Amount">1</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_WEAPONS_COMMAND_RADIUS" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_UNIT_ADJUST_ABILITY">
+    <OwnerRequirements>
+      <Requirement type="REQUIREMENT_UNIT_HAS_PACKED_UNITS_BY_TAGS_OR_CORE_CLASSES">
+        <Argument name="Tags">UNIT_CLASS_ANTHRO_WEAPONS_SHIPMENT</Argument>
+      </Requirement>
+    </OwnerRequirements>
+    <SubjectRequirements><Requirement type="REQUIREMENT_PLOT_IN_COMMAND_RADIUS"/></SubjectRequirements>
+    <Argument name="AbilityType">ABILITY_ANTHRO_WEAPONS_STRENGTH</Argument>
+    <Argument name="Amount">1</Argument>
+  </Modifier>
+</GameEffects>

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
 import { loadModule } from './load.mjs';
-const { unitDestinationGroups, destinationPaths, unitDestinationGroupSteps, destinationPathSteps, UNIT_DESTINATION_STYLES } = await loadModule('anthroprocenia-unit-highlights.js');
+const { unitDestinationGroups, destinationPaths, unitDestinationGroupSteps, destinationPathSteps, UNIT_DESTINATION_STYLES, nativeUnitTargets } = await loadModule('anthroprocenia-unit-highlights.js');
 function fixture(type) {
   return { type, definition: { UnitType: type, FoundCity: type === 'UNIT_SETTLER', MakeTradeRoute: type === 'UNIT_MERCHANT', SpreadCharges: type === 'UNIT_MISSIONARY' ? 3 : 0 },
     lens: type === 'UNIT_SCOUT' ? 'fxs-discovery-lens' : null,
@@ -81,7 +81,10 @@ function highlightFixture(incremental = false) {
     document: { createElement: element, createElementNS: element, body: element() }, MAP_CHROME_CLASS: 'chrome',
     engine: { on: (name, fn) => callbacks.set(name, fn) }, window: { addEventListener: (name, fn) => callbacks.set(name, fn) },
     invalidateGameOverlayCache() {}, InterfaceModeChangedEventName: 'mode', err: assert.fail,
+    nativeUnitTargets, InterfaceMode: { getCurrent: () => 'INTERFACEMODE_DEFAULT', getInterfaceModeHandler: () => null },
+    attackArrowState: { completed: '' }, clearAttackArrow() {}, stopPathPreview() {}, fadeAttackArrow() {},
   });
+  vm.runInContext(playback.slice(playback.indexOf('function refreshUnitActionTargets('), playback.indexOf('function updateAttackArrow(')), ctx);
   vm.runInContext(playback.slice(playback.indexOf('function syncUnitHighlights('), playback.indexOf('function prepareTownLeisure(')), ctx);
   const start = playback.indexOf("try {\n  engine.on('UnitSelectionChanged'");
   vm.runInContext(playback.slice(start, playback.indexOf('function sizeScreenSvg(', start)), ctx);
@@ -111,6 +114,7 @@ test('selected Supply Lines and naval commanders show their native footprint and
     assert.equal(state.paths.commandRadius.style.display, 'block');
     assert.equal(state.paths.commandRadius.attrs['fill-opacity'], '0');
     assert.equal((state.paths.commandRadius.attrs.d.match(/M/g) || []).length, 10);
+    assert.equal(state.legend.style.display, 'none', 'the commander footprint outline needs no caption');
   }
   native.unit.isCommanderUnit = false;
   ctx.syncUnitHighlights();
@@ -128,6 +132,8 @@ test('selected scout highlights update when discoveries are revealed, added or c
   assert.deepEqual(state.groups.discoveries, [1]);
   assert.equal(state.paths.discoveries.style.display, 'block');
   assert.equal(state.paths.religion.style.display, 'none');
+  assert.equal(state.legend.style.display, 'block', 'labeled highlights keep their caption');
+  assert.match(state.legend.textContent, /discoveries/);
   assert.equal(Number(state.paths.discoveries.attrs['stroke-width']) * ctx.viewZoom, 1.5, 'zoomed-out highlights remain screen-visible');
   native.map.getRevealedState = (owner, x) => x === 2 ? 0 : 2;
   callbacks.get('PlotVisibilityChanged')();
@@ -285,6 +291,44 @@ test('native action-target events support arbitrary selected units, update color
   callbacks.get('UnitSelectionChanged')({ selected: false }); ctx.syncUnitHighlights();
   assert.equal(state.paths.operationAvailable.style.display, 'none');
   assert.equal(state.legend.style.display, 'none');
+});
+
+test('reinforcement and attack buttons highlight only the native legal revealed target plots', () => {
+  for (const [mode, kind] of [
+    ['INTERFACEMODE_REINFORCE_ARMY', 'reinforce'], ['INTERFACEMODE_ADD_TO_ARMY', 'reinforce'],
+    ['INTERFACEMODE_RANGE_ATTACK', 'attack'], ['INTERFACEMODE_NAVAL_ATTACK', 'attack'],
+    ['INTERFACEMODE_COMMANDER_ATTACK', 'attack'], ['INTERFACEMODE_FOCUSED_ATTACK_LAND_MELEE', 'attack'],
+  ]) {
+    const { ctx, state, native, callbacks } = highlightFixture();
+    native.definition = { UnitType: 'UNIT_SETTLER', FoundCity: true };
+    ctx.InterfaceMode.getCurrent = () => mode;
+    ctx.InterfaceMode.getInterfaceModeHandler = () => ({ validPlots: new Set([1, 2, 3]) });
+    callbacks.get('mode')({ detail: { newMode: mode } });
+    ctx.syncUnitHighlights();
+    assert.deepEqual(Array.from(state.groups[kind]), [1, 3], mode);
+    callbacks.get('update-operation-target')({ detail: { plots: [0], canStart: false } });
+    ctx.syncUnitHighlights();
+    assert.deepEqual(Array.from(state.groups[kind]), [1, 3], 'hover classifications cannot replace legal picker targets');
+    assert.deepEqual(Array.from(state.groups.freshwater), [], 'target selection replaces the normal settler lens');
+    ctx.InterfaceMode.getCurrent = () => 'INTERFACEMODE_UNIT_SELECTED';
+    callbacks.get('mode')({ detail: { newMode: 'INTERFACEMODE_UNIT_SELECTED' } });
+    ctx.syncUnitHighlights();
+    assert.equal(state.paths[kind].style.display, 'none', 'canceling target selection removes the highlight');
+  }
+  assert.throws(() => nativeUnitTargets('INTERFACEMODE_ADD_TO_ARMY', {}, 'unit'), /unavailable/);
+});
+
+test('combat completion fades only the attacking unit preview after native playback finishes', () => {
+  const { ctx, callbacks } = highlightFixture();
+  let fades = 0;
+  ctx.attackArrowState.unit = '1'; ctx.attackArrowState.key = '1|3';
+  ctx.fadeAttackArrow = () => { fades++; ctx.attackArrowState.pending = false; };
+  callbacks.get('Combat')({ attacker: 2 }); callbacks.get('GameCoreEventPlaybackComplete')();
+  assert.equal(fades, 0);
+  callbacks.get('Combat')({ attacker: 1 });
+  assert.equal(fades, 0, 'combat-start notification does not end the preview before playback');
+  callbacks.get('GameCoreEventPlaybackComplete')();
+  assert.equal(fades, 1);
 });
 
 test('settler and native continent tiles retain their exact native colors and a shared SVG budget', () => {

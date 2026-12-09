@@ -112,15 +112,18 @@ test('coastal relief fades outward from the actual fringe and is identical in pa
   const full = stats().polygons;
   const fades = full.slice(-3).map(JSON.parse);
   assert.deepEqual(colors.slice(-3), ['rgba(35,38,42,0.14)', 'rgba(35,38,42,0.075)', 'rgba(35,38,42,0.025)']);
+  let widestBand = 0;
   for (let band = 0; band < fades.length; band++) {
     const points = fades[band], length = points.length / 2;
     for (let i = 0; i < length / 2; i++) {
       const outer = length - 1 - i;
       const separation = Math.hypot(points[i * 2] - points[outer * 2], points[i * 2 + 1] - points[outer * 2 + 1]);
-      assert.ok(separation <= ctx.hexW * 0.018 / 3 + 1e-8, 'each fade occupies one third of a very thin outer strip');
+      widestBand = Math.max(widestBand, separation);
+      assert.ok(separation <= ctx.hexW * 0.022 / 3 + 1e-8, 'each fade occupies one third of a very thin outer strip');
       assert.ok(points[outer * 2] >= points[i * 2] - 1e-8, 'relief extends toward water, not inward over land');
     }
   }
+  assert.ok(widestBand > ctx.hexW * 0.02 / 3, 'relief is visibly thicker than the former 1.8% strip');
   reset();
   ctx.paintEdgeFringe(new Set([0]), new Map(), null, false);
   assert.deepEqual(stats().polygons, full);
@@ -203,7 +206,7 @@ test('camera crossing the fringe threshold schedules a state repaint even within
     scheduleViewDetailRedraw: () => redraws++, selectionIndicatorLastUpdate: Infinity, tileArrows: [],
     scheduleDecorRefresh() {}, routePaths: null, scheduleGeographyLabelRefresh() {},
     showTerritory: true, showBorders: true, showResources: true, showWonders: true, fogMode: false,
-    showSettlements: true, showBuildingLabels: true, err: message => assert.fail(message),
+    showSettlements: true, showBuildingLabels: true, showAllianceColors: false, showOccupationStripes: true, allianceColorSignature: () => '', occupationForPos: () => ({ signature: '' }), err: message => assert.fail(message),
   });
   const detailed = ctx.stateSignature();
   ctx.viewZoom = 0.1; ctx.applyMapView();
@@ -227,7 +230,7 @@ test('viewport culling retains every on-screen boundary and invalidates state wh
   ctx.measureArea = () => ({ x: 0, y: 0, w: 240, h: 160 });
   Object.assign(ctx, {
     showTerritory: true, showBorders: true, showResources: true, showWonders: true,
-    fogMode: false, showSettlements: true, showBuildingLabels: true,
+    fogMode: false, showSettlements: true, showBuildingLabels: true, showAllianceColors: false, showOccupationStripes: true, allianceColorSignature: () => '', occupationForPos: () => ({ signature: '' }),
   });
   vm.runInContext(slice('stateSignature'), ctx);
   const initial = ctx.stateSignature();

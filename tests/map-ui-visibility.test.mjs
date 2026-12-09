@@ -8,6 +8,7 @@ const source = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-p
 const crowds = await loadModule('anthroprocenia-crowds.js');
 const ui = await loadModule('anthroprocenia-ui.js');
 const timeline = await loadModule('anthroprocenia-timeline.js');
+const diplomaticMap = await loadModule('anthroprocenia-diplomatic-map.js');
 function slice(name) {
   const start = source.indexOf(`function ${name}(`);
   assert.ok(start >= 0, name);
@@ -124,7 +125,7 @@ test('rendered townscapes hide their circles while unrendered anchors stay selec
   assert.equal(slots[0].el.style.width, '204px', 'hidden old geometry cannot shrink replacement icons');
 });
 
-test('Units hides and restores both icon-mode circles and zoomed-out flags without hiding other icons', () => {
+test('Units alone governs icon circles and flags while dot settings stay independent of them', () => {
   const slots = [];
   const unit = { kind: 'unit', owner: 0 }, building = { kind: 'building' };
   const ctx = context(['placeIcons', 'flagsActive'], {
@@ -147,21 +148,16 @@ test('Units hides and restores both icon-mode circles and zoomed-out flags witho
   ctx.showUnits = true; ctx.placeIcons();
   assert.equal(ctx.iconHits.length, 2);
   ctx.showUnitDots = false; ctx.placeIcons();
-  assert.deepEqual(Array.from(ctx.iconHits, hit => hit.item.kind), ['building']);
+  assert.equal(ctx.iconHits.length, 2, 'the squares/triangles setting leaves unit icon circles alone');
   ctx.showBuildingDots = false; ctx.placeIcons();
-  assert.equal(ctx.iconHits.length, 0, 'both dot settings hide map circles and their hit targets');
-  ctx.showUnitDots = true; ctx.placeIcons();
-  assert.deepEqual(Array.from(ctx.iconHits, hit => hit.item.kind), ['unit'], 'building and unit settings remain independent');
+  assert.deepEqual(Array.from(ctx.iconHits, hit => hit.item.kind), ['unit'], 'building dots still govern building circles');
   ctx.showUnitDots = false; ctx.townscapeActive = () => true; ctx.placeIcons();
   assert.equal(ctx.iconHits.length, 2, 'map dot settings do not remove town-view icon anchors');
   ctx.townscapeActive = () => false; ctx.showBuildingDots = ctx.showUnitDots = true;
   ctx.iconModeActive = () => false; ctx.placeIcons();
   assert.equal(ctx.flagHits.length, 1);
   ctx.showUnitDots = false; ctx.placeIcons();
-  assert.equal(ctx.flagHits.length, 0);
-  assert.ok(slots.every(slot => slot.el.style.display === 'none'), 'turning off unit dots hides retained map flags');
-  ctx.showUnitDots = true; ctx.placeIcons();
-  assert.equal(ctx.flagHits.length, 1);
+  assert.equal(ctx.flagHits.length, 1, 'unit flags no longer depend on the squares/triangles setting');
   ctx.showUnits = false; ctx.placeIcons();
   assert.equal(ctx.flagHits.length, 0);
   assert.ok(slots.every(slot => slot.el.style.display === 'none'));
@@ -934,13 +930,15 @@ test('unit health rings reuse geometry, reflect damage and disappear when an ico
 
 test('movement checkbox explicitly hides retained arrow geometry and fortification and defense paths follow their layers', () => {
   const paths = Object.fromEntries(['road', 'rail', 'ties', 'roadDim', 'railDim', 'tiesDim', 'move', 'moveUnder', 'moveHead',
-    'fort', 'defense', 'defenseUnder'].map(key => [key, element()]));
+    'fort', 'defense', 'defenseUnder', 'treaty', 'treatyHead'].map(key => [key, element()]));
   const ctx = context(['drawRouteLayer', 'syncRouteStatus'], {
     routePaths: paths, routeDom: { el: element() }, syncRouteWidths() {}, basePos: [{ x: 0, y: 0 }, { x: 20, y: 0 }],
-    terrain: [5, 5], neighborsByIndex: [[], []], ensureRoutePaths() {}, readRoutesTurn: () => new Map(), routeKey: '', roadLines: new Map(),
+    terrain: [5, 5], neighborsByIndex: [[1], [0]], ensureRoutePaths() {}, readRoutesTurn: () => new Map(), routeKey: '', roadLines: new Map(),
     hexW: 10, hexH: 10, mapPxW: 200, mapPxH: 100, colShift: 0, pos: 0, viewZoom: 1,
     frames: [[0, 1]], frameFor: () => new Map([[0, 0], [1, 0]]), riverEdges: new Set(),
-    showUnits: true, showPreviousMovement: true, showNaturalFeatures: false, showSettlements: true, mapVisible: true,
+    curFrame: new Map([[0, 0], [1, 0]]), showTreaties: false, readPlayersRec: () => ({ trs: [] }),
+    movementArrowPaths: diplomaticMap.movementArrowPaths, treatyArrowPaths: diplomaticMap.treatyArrowPaths,
+    showUnits: true, showUnitDots: true, showPreviousMovement: true, showNaturalFeatures: false, showSettlements: true, mapVisible: true,
     readUnitsTurn: () => [[1, 0, 0, 50, 0, 0, 3]],
     settlementsForPos: () => new Map([[0, ['Roma', 5, 'City', [], [25, 100]]]]),
     mapToScreen: (x, y) => ({ x, y }), window: { innerWidth: 500, innerHeight: 500 },
@@ -951,9 +949,9 @@ test('movement checkbox explicitly hides retained arrow geometry and fortificati
   ctx.showPreviousMovement = false;
   ctx.drawRouteLayer(null);
   for (const name of ['move', 'moveUnder', 'moveHead']) assert.equal(paths[name].style.display, 'none');
-  ctx.showUnits = false; ctx.showSettlements = false; ctx.syncRouteStatus(null);
+  ctx.showUnitDots = false; ctx.showSettlements = false; ctx.syncRouteStatus(null);
   for (const name of ['fort', 'defense', 'defenseUnder']) assert.equal(paths[name].style.display, 'none');
-  ctx.showPreviousMovement = true; ctx.showUnits = true; ctx.drawRouteLayer(null);
+  ctx.showPreviousMovement = true; ctx.showUnitDots = true; ctx.drawRouteLayer(null);
   assert.equal(paths.move.style.display, ''); assert.ok(paths.move.attrs.d);
   ctx.showSettlements = true;
   for (const hp of [[100, 100], [110, 100], [100, 0], [NaN, 100]]) {

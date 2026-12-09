@@ -91,7 +91,7 @@
     "motif": "sun", "note": "Early Slavic archaeology is represented through site and regional labels, not a single attested ancient state. Homeland and ethnic identifications, including Biskupin, are not certain."
   },
   {
-    "key": "TAINO", "name": "Orinoco", "adjective": "Orinoco", "age": "ANTIQUITY", "donor": "MISSISSIPPIAN",
+    "key": "ORINOCO", "name": "Orinoco", "adjective": "Orinoco", "age": "ANTIQUITY", "donor": "MISSISSIPPIAN",
     "attributes": ["ECONOMIC", "CULTURAL"], "ability": ["Riverbank Exchanges", "FOOD", 3],
     "cities": ["Saladero", "Barrancas", "Parmana", "Ronquin", "La Gruta", "Corozal", "Cotua", "Arauquin"],
     "unit": "Riverbank Defender", "donors": ["WARRIOR", "SPEARMAN", "PHALANX"], "models": ["WARRIOR", "WARRIOR", "WARRIOR"],
@@ -102,6 +102,6 @@
     "motif": "boat", "motifs": ["granary", "pavilion", "spear", "garden"], "emblemMotif": "boat",
     "intro": "Along the great river, changing waters reveal fields, fishing places, and routes between communities. Potters shape clay into vessels whose forms travel farther than their makers. Learn the seasons of the floodplain, sustain diverse harvests, and let exchange connect settlements without making them one imagined empire.",
     "overview": "Orinoco-basin societies combine river agriculture, fishing, ceramic craftsmanship, and regional exchange. Archaeological sites anchor a deliberately plural civilization whose changing foodways and material traditions are not reduced to a single language, ethnicity, or dynasty.",
-    "note": "Internal key TAINO is retained solely for save compatibility. This is now Orinoco-basin archaeological societies, not Caribbean Taíno. Site labels and ceramic sequences span different times and are not eight contemporary capitals. Original languages and many institutional names are unknown; clear English labels avoid invented indigenous vocabulary."
+    "note": "Orinoco represents Orinoco-basin archaeological societies, not Caribbean Taíno. Site labels and ceramic sequences span different times and are not eight contemporary capitals. Original languages and many institutional names are unknown; clear English labels avoid invented indigenous vocabulary."
   }
 ]

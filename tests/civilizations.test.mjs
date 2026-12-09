@@ -17,6 +17,22 @@ const { CIV_ICON_CHOICES } = await loadModule('anthroprocenia-civ-icons.js');
 const { cultureOf, NAME_CULTURES, generatedGiven } = await loadModule('anthroprocenia-namegen.js');
 const base = process.env.CIV7_BASE_PATH || String.raw`C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization VII\Base`;
 
+test('Orinoco and Taino identities select their own Age, names, culture, artwork and narration', async () => {
+  const narration = JSON.parse(await readFile(new URL('anthroprocenia/audio/narration/index.json', root), 'utf8'));
+  for (const [key, age, display] of [['ORINOCO', 'ANTIQUITY', 'Orinoco'], ['TAINO', 'EXPLORATION', 'Ta\u00edno']]) {
+    const civ = content.find(civ => civ.key === key);
+    assert.equal(civ.age, age);
+    assert.equal(civ.name, display);
+    assert.equal(cultureOf(`ANTHRO_${key}`), key.toLowerCase());
+    const recording = narration.recordings.find(entry => entry.tag === `LOC_CIVILIZATION_ANTHRO_${key}_DESCRIPTION`);
+    assert.ok(recording.text.startsWith(`${display}. `));
+    assert.ok(existsSync(new URL(`anthroprocenia/audio/narration/${recording.file}`, root)));
+    assert.ok(existsSync(new URL(`anthroprocenia/art/civilizations/${key.toLowerCase()}.png`, root)));
+    assert.ok(existsSync(new URL(`anthroprocenia/art/civilizations/scenes/scene_anthro_${key.toLowerCase()}.png`, root)));
+  }
+  assert.notDeepEqual(CIV_ICON_CHOICES.ANTHRO_ORINOCO, CIV_ICON_CHOICES.ANTHRO_TAINO);
+});
+
 test('six requested kits retain complete authored mechanics, naming, native art references and age paths', async () => {
   const kits = {};
   for (const era of ['antiquity', 'exploration', 'modern']) {
@@ -145,9 +161,9 @@ test('native cards and reactive menu stages display original art without tiling 
   assert.equal(native, props, 'native stage props and controls remain intact');
   assert.match(background.style.backgroundImage, /scenes\/scene_anthro_britons.png/);
   assert.equal(background.style.opacity, '0.4');
-  props.backgroundImage = 'bg-panel-anthro_taino';
+  props.backgroundImage = 'bg-panel-anthro_orinoco';
   effects[0]();
-  assert.match(background.style.backgroundImage, /scenes\/scene_anthro_taino.png/, 'art follows reused reactive stages');
+  assert.match(background.style.backgroundImage, /scenes\/scene_anthro_orinoco.png/, 'art follows reused reactive stages');
   props.backgroundImage = 'bg_panel_anthro_nahuatl.png';
   effects[0]();
   assert.match(background.style.backgroundImage, /scenes\/scene_anthro_nahuatl.png/,
@@ -165,7 +181,7 @@ test('existing custom civs retain alternate emblems and all custom civs have sup
   for (const { key } of content) {
     assert.equal(CIV_ICON_CHOICES['ANTHRO_' + key]?.length, 4, key);
   }
-  assert.equal(CIV_ICON_CHOICES.ANTHRO_TAINO_EXPLORATION?.length, 4);
+  assert.equal(CIV_ICON_CHOICES.ANTHRO_TAINO?.length, 4);
   for (const { key } of content) {
     const family = cultureOf('ANTHRO' + key);
     assert.notEqual(family, 'generic', key);

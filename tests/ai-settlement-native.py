@@ -13,7 +13,7 @@ SQL = (native.MOD / "data" / "ai-settlement.sql").read_text(encoding="utf-8")
 
 
 class SettlementRecruitment(unittest.TestCase):
-    def test_expansion_and_navy_use_strong_major_ai_biases_and_six_bounded_operations(self):
+    def test_expansion_and_navy_use_strong_major_ai_biases_and_bounded_operations(self):
         for age in native.AGES:
             with self.subTest(age=age), native.database(age=age, anthro=False) as db:
                 before_ops = {row["OperationName"]: dict(row) for row in db.execute("SELECT * FROM AiOperationDefs")}
@@ -24,11 +24,12 @@ class SettlementRecruitment(unittest.TestCase):
                     "SELECT l.System,f.Item,f.Value,l.LeaderType FROM AiLists l JOIN AiFavoredItems f USING(ListType) "
                     "WHERE l.ListType LIKE 'Anthro %' ORDER BY l.System,f.Item")]
                 expected = [
-                    ("AiBudgetBiases", "AI_BUDGET_EXPANSION", 300, "TRAIT_LEADER_MAJOR_CIV"),
-                    ("PseudoYieldBiases", "PSEUDOYIELD_NEW_CITY", 300, "TRAIT_LEADER_MAJOR_CIV"),
+                    ("AiBudgetBiases", "AI_BUDGET_EXPANSION", 900, "TRAIT_LEADER_MAJOR_CIV"),
+                    ("PseudoYieldBiases", "PSEUDOYIELD_NEW_CITY", 900, "TRAIT_LEADER_MAJOR_CIV"),
                     ("PseudoYieldBiases", "PSEUDOYIELD_STANDING_NAVY_COMBAT_VALUE", 300, "TRAIT_LEADER_MAJOR_CIV"),
                     ("PseudoYieldBiases", "PSEUDOYIELD_STANDING_NAVY_UNIT", 300, "TRAIT_LEADER_MAJOR_CIV"),
-                    ("UnitBiases", "UNIT_SETTLER", 600, "TRAIT_LEADER_MAJOR_CIV"),
+                ] + [("UnitBiases", row[0], 1800, "TRAIT_LEADER_MAJOR_CIV") for row in db.execute(
+                    "SELECT UnitType FROM Units WHERE FoundCity=1 AND CanTrain=1")
                 ] + [("UnitBiases", row[0], 400, "TRAIT_LEADER_MAJOR_CIV") for row in db.execute(
                     "SELECT UnitType FROM Units WHERE Domain='DOMAIN_SEA' AND (CanTrain=1 OR MustPurchase=1)")]
                 self.assertEqual(biases, sorted(expected))
@@ -37,12 +38,12 @@ class SettlementRecruitment(unittest.TestCase):
                         self.assertTrue(db.execute("SELECT 1 FROM PseudoYields WHERE PseudoYieldType=?", (item,)).fetchone())
                 operation = db.execute("SELECT * FROM AiOperationDefs WHERE OperationName='City Founding'").fetchone()
                 self.assertEqual((operation["OperationType"], operation["SelfStart"], operation["Priority"]),
-                                 ("CITY_FOUNDING", 1, 3))
-                self.assertLess(operation["Priority"], db.execute(
+                                 ("CITY_FOUNDING", 1, 4))
+                self.assertLessEqual(operation["Priority"], db.execute(
                     "SELECT Priority FROM AiOperationDefs WHERE OperationName='City Defense'").fetchone()[0])
                 self.assertEqual(db.execute("SELECT Value FROM AiFavoredItems "
                                             "WHERE ListType='BaseOperationsLimits' AND Item=?",
-                                            (operation["OperationType"],)).fetchone()[0], 6)
+                                            (operation["OperationType"],)).fetchone()[0], 12)
                 self.assertEqual(operation["BehaviorTree"], "Settle New Town")
                 self.assertTrue(db.execute("SELECT 1 FROM BehaviorTreeNodes "
                                            "WHERE TreeName=? AND NodeType='CheckSettleLocationValid'",
@@ -105,15 +106,28 @@ class SettlementRecruitment(unittest.TestCase):
             with self.subTest(age=age), native.database(age=age, anthro=False) as db:
                 before_units = dict(db.execute("SELECT UnitType, quote(PrereqPopulation)||':'||quote(CostProgressionParam1) FROM Units"))
                 before_events = dict(db.execute("SELECT DiplomacyFavorGrievanceEventType, Amount FROM DiplomacyFavorsGrievancesEventsData"))
+                founders = {row[0] for row in db.execute(
+                    "SELECT u.UnitType FROM Units u JOIN TypeTags t ON t.Type=u.UnitType "
+                    "WHERE t.Tag='UNIT_CLASS_CREATE_TOWN'")}
+                self.assertIn("UNIT_SETTLER", founders)
+                gated = {unit for unit in founders if db.execute(
+                    "SELECT PrereqPopulation FROM Units WHERE UnitType=?", (unit,)).fetchone()[0] > 0}
+                self.assertIn("UNIT_SETTLER", gated, "native settlers carry a population prerequisite")
                 db.executescript(balance)
-                self.assertEqual(tuple(db.execute("SELECT PrereqPopulation,CostProgressionParam1 FROM Units WHERE UnitType='UNIT_SETTLER'").fetchone()), (3, 3))
+                self.assertEqual(tuple(db.execute("SELECT PrereqPopulation,CostProgressionParam1 FROM Units WHERE UnitType='UNIT_SETTLER'").fetchone()), (0, 3))
+                for unit in founders:
+                    self.assertEqual(db.execute("SELECT PrereqPopulation FROM Units WHERE UnitType=?",
+                                                (unit,)).fetchone()[0], 0,
+                                     f"{unit}: founder training must not wait on settlement population")
                 after_units = dict(db.execute("SELECT UnitType, quote(PrereqPopulation)||':'||quote(CostProgressionParam1) FROM Units"))
-                self.assertEqual({key for key in before_units if before_units[key] != after_units[key]}, {"UNIT_SETTLER"})
+                changed = {key for key in before_units if before_units[key] != after_units[key]}
+                self.assertEqual(changed, gated | {"UNIT_SETTLER"},
+                                 "only founder prerequisites and the Settler escalation may change")
                 after_events = dict(db.execute("SELECT DiplomacyFavorGrievanceEventType, Amount FROM DiplomacyFavorsGrievancesEventsData"))
                 self.assertEqual({key for key in before_events if before_events[key] != after_events[key]}, {"HISTORICAL_EVENT_BORDERS_TOUCH"})
-                self.assertEqual(after_events["HISTORICAL_EVENT_BORDERS_TOUCH"], before_events["HISTORICAL_EVENT_BORDERS_TOUCH"] * 5)
+                self.assertEqual(after_events["HISTORICAL_EVENT_BORDERS_TOUCH"], before_events["HISTORICAL_EVENT_BORDERS_TOUCH"] * 5 / 2)
                 db.executescript(balance)
-                self.assertEqual(db.execute("SELECT Amount FROM DiplomacyFavorsGrievancesEventsData WHERE DiplomacyFavorGrievanceEventType='HISTORICAL_EVENT_BORDERS_TOUCH'").fetchone()[0], -50)
+                self.assertEqual(db.execute("SELECT Amount FROM DiplomacyFavorsGrievancesEventsData WHERE DiplomacyFavorGrievanceEventType='HISTORICAL_EVENT_BORDERS_TOUCH'").fetchone()[0], -25)
 
 
 if __name__ == "__main__":
