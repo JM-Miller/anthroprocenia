@@ -27,9 +27,74 @@ function unitType(unit) { return GameInfo.Units.lookup(unit.type)?.UnitType; }
 function supplyRoster(roster) {
   return roster.map(unit => ({
     id: unit.id, type: unitType(unit), onMap: unit.isOnMap, location: unit.location,
+    hp: unit.Health.maxDamage - unit.Health.damage,
     cargo: unit.isCommanderUnit ? Armies.get(unit.armyId)?.getUnitIds() : []
   }));
 }
+
+const combatLedger = new SupplyCombatLedger(), combatKnown = new Map();
+let combatRosters = new Map();
+function cacheCombatRoster(player) {
+  const native = nativeUnits(player), roster = supplyRoster(native), positions = unitSupplyPositions(roster);
+  for (let index = 0; index < roster.length; index++) {
+    const unit = roster[index], key = supplyUnitKey(unit.id), position = positions.get(key);
+    if (position) combatKnown.set(key, {
+      unit: { ...unit, onMap: true, location: { ...position.location } },
+      maxDamage: native[index].Health.maxDamage
+    });
+  }
+  return roster;
+}
+function primeCombat() {
+  combatLedger.clear(); combatKnown.clear(); combatRosters.clear();
+  if (isAuthority()) for (const player of Players.getAlive()) cacheCombatRoster(player);
+  provisionStartingArmies();
+}
+engine.on('Combat', data => {
+  if (!isAuthority()) return;
+  combatRosters = new Map();
+  const maxima = new Map();
+  for (const id of [data.attacker, data.defender]) {
+    if (!id) continue;
+    if (!combatRosters.has(id.owner)) {
+      const player = Players.get(id.owner);
+      combatRosters.set(id.owner, player ? cacheCombatRoster(player) : []);
+    }
+    const key = supplyUnitKey(id), known = combatKnown.get(key), roster = combatRosters.get(id.owner);
+    if (known) {
+      maxima.set(key, known.maxDamage);
+      if (!roster.some(unit => supplyUnitKey(unit.id) === key)) roster.push(known.unit);
+    }
+  }
+  combatLedger.begin(data, maxima);
+});
+engine.on('UnitDamageChanged', data => {
+  if (!isAuthority()) return;
+  const hit = combatLedger.damage(data);
+  if (!hit) return;
+  const units = (combatRosters.get(hit.dealer.owner) || []).map(unit => {
+    if (unit.type !== WEAPONS_SHIPMENT) return unit;
+    const live = Units.get(unit.id);
+    return { ...unit, hp: live && !live.Health.isDead ? live.Health.maxDamage - live.Health.damage : 0 };
+  });
+  const plan = weaponsDamagePlan(units, hit.dealer, hit.amount,
+    (a, b) => GameplayMap.getPlotDistance(a.x, a.y, b.x, b.y));
+  for (const unit of units) {
+    const amount = plan.get(supplyUnitKey(unit.id));
+    if (!amount) continue;
+    const live = Units.get(unit.id);
+    if (typeof live?.Health?.damageUnit !== 'function')
+      throw new Error('Weapons Shipment: native unit damage API is unavailable.');
+    live.Health.damageUnit(amount);
+  }
+});
+engine.on('UnitOperationStarted', () => combatLedger.clear());
+engine.on('UnitOperationSegmentComplete', () => combatLedger.clear());
+for (const event of ['UnitMoved', 'UnitAddedToMap']) engine.on(event, data => {
+  if (!isAuthority()) return;
+  const player = Players.get(data.unit.owner);
+  if (player) cacheCombatRoster(player);
+});
 
 function territoryAccess(playerID, player) {
   let openBorders;
@@ -59,6 +124,25 @@ function territoryAccess(playerID, player) {
     }
     return openBorders.has(territoryOwner);
   };
+}
+
+function attritionTerritoryOwner(location) {
+  const owner = GameplayMap.getOwner(location.x, location.y);
+  if (owner < 0) return owner;
+  const district = Districts.getAtLocation(location);
+  if (district && (district.type === DistrictTypes.CITY_CENTER || districtHasSettlementWalls(district))) {
+    const { current, maximum } = settlementDistrictHealth(district);
+    if (maximum > 0) return current > 0 ? owner : -1;
+  }
+  for (const id of MapConstructibles.getConstructibles(location.x, location.y)) {
+    const constructible = Constructibles.getByComponentID(id);
+    if (!constructible) throw new Error('Supply Line: native tile constructible is unavailable.');
+    if (!constructible.damaged) continue;
+    const definition = GameInfo.Constructibles.lookup(constructible.type);
+    if (!definition) throw new Error('Supply Line: native constructible definition is unavailable.');
+    if (definition.ConstructibleClass === 'BUILDING' || definition.ConstructibleClass === 'IMPROVEMENT') return -1;
+  }
+  return owner;
 }
 
 function packStartingProvisions(player) {
@@ -95,9 +179,9 @@ function provisionStartingArmies() {
   const player = Players.get(GameContext.localPlayerID);
   if (player) packStartingProvisions(player);
 }
-engine.on('GameStarted', provisionStartingArmies);
-engine.on('LoadComplete', provisionStartingArmies);
-engine.on('GameCoreEventPlaybackComplete', provisionStartingArmies);
+engine.on('GameStarted', primeCombat);
+engine.on('LoadComplete', primeCombat);
+engine.on('GameCoreEventPlaybackComplete', () => { combatLedger.clear(); provisionStartingArmies(); });
 function provisionWhenReady() {
   if (Game.turn < 1) { setTimeout(provisionWhenReady, 250); return; }
   provisionStartingArmies();
@@ -105,6 +189,9 @@ function provisionWhenReady() {
 provisionWhenReady();
 
 engine.on('PlayerTurnActivated', data => {
+  combatLedger.clear();
+  for (const [key, cached] of combatKnown) if (cached.unit.id.owner === data.player && !Units.get(cached.unit.id))
+    combatKnown.delete(key);
   if (!data.firstTimeThisTurn) return;
   const configuration = Configuration.getGame();
   if (!isAuthority()) return;
@@ -128,31 +215,23 @@ engine.on('PlayerTurnActivated', data => {
     state = { turn: stamp, units: new Set() };
     damaged.set(data.player, state);
   }
-  const applyDamage = (unit, minimum) => {
+  const units = supplyRoster(roster);
+  const protectedTerritory = unitTerritoryProtection(units, attritionTerritoryOwner, territoryAccess(data.player, player));
+  const plan = supplyAttritionPlan(units, protectedTerritory,
+    (a, b) => GameplayMap.getPlotDistance(a.x, a.y, b.x, b.y),
+    (id, minimum) => warCanoeDamage(seed, turn, data.player, id, minimum), turn);
+  for (const unit of roster) {
     const key = supplyUnitKey(unit.id);
-    if (state.units.has(key) || unit.Health?.isDead) return;
+    const amount = plan.get(key);
+    if (!amount || state.units.has(key) || unit.Health?.isDead) continue;
     if (typeof unit.Health?.damageUnit !== 'function') {
       throw new Error('Supply Line: native unit damage API is unavailable.');
     }
-    const amount = Math.min(warCanoeDamage(seed, turn, data.player, unit.id, minimum),
-      unit.Health.maxDamage - unit.Health.damage);
-    if (amount <= 0) return;
     unit.Health.damageUnit(amount);
     state.units.add(key);
-  };
-  const protectedTerritory = unitTerritoryProtection(supplyRoster(roster),
-    location => GameplayMap.getOwner(location.x, location.y), territoryAccess(data.player, player));
-  for (const unit of roster) if (unitType(unit) === FOOD_SHIPMENT &&
-      !protectedTerritory.get(supplyUnitKey(unit.id))) applyDamage(unit, 5);
-  const survivors = roster.filter(unit => !unit.Health?.isDead);
-  const supplied = unitSupplyStatus(supplyRoster(survivors),
-    (a, b) => GameplayMap.getPlotDistance(a.x, a.y, b.x, b.y));
-  if (turn > 1) for (const unit of survivors) {
-    const key = supplyUnitKey(unit.id);
-    if (unitType(unit) !== FOOD_SHIPMENT && !protectedTerritory.get(key) &&
-        supplied.has(key) && !supplied.get(key)) applyDamage(unit, 10);
   }
   writer.setValue(storeKey, stamp);
 });
 
-import { SUPPLY_LINE, FOOD_SHIPMENT, SUPPLY_RANGE, supplyUnitKey, unitSupplyStatus, unitTerritoryProtection } from './anthroprocenia-supply.js';
+import { SUPPLY_LINE, FOOD_SHIPMENT, WEAPONS_SHIPMENT, SUPPLY_RANGE, supplyUnitKey, supplyAttritionPlan, unitTerritoryProtection, unitSupplyPositions, weaponsDamagePlan, SupplyCombatLedger } from './anthroprocenia-supply.js';
+import { districtHasSettlementWalls, settlementDistrictHealth } from './anthroprocenia-settlement-defenses.js';

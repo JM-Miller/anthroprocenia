@@ -90,3 +90,10 @@ UPDATE EarthlikeRows SET MapFile='{anthroprocenia_map_history}maps/anthro-earthl
 INSERT INTO MapRestrictions SELECT * FROM EarthlikeRows;
 DROP TABLE EarthlikeRows;
 DROP TABLE EarthlikeSource;
+
+INSERT OR REPLACE INTO Parameters
+    (Key1,Key2,ParameterID,Name,Description,Domain,Hash,DefaultValue,ConfigurationGroup,
+     ConfigurationKey,GroupID,SortIndex)
+VALUES ('Map','{anthroprocenia_map_history}maps/anthro-earthlike-voronoi.js',
+    'CivilizationTSL','LOC_ANTHRO_EARTHLIKE_TSL','LOC_ANTHRO_EARTHLIKE_TSL_HELP',
+    'bool',0,1,'Map','CivilizationTSL','MapOptions',121);

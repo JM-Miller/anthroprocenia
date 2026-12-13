@@ -2,9 +2,11 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
-import { SUPPLY_LINE, FOOD_SHIPMENT, SUPPLY_RANGE, supplyUnitKey, unitSupplyPositions, unitSupplyStatus, unitTerritoryProtection } from '../anthroprocenia/ui/units/anthroprocenia-supply.js';
+import { SUPPLY_LINE, FOOD_SHIPMENT, WEAPONS_SHIPMENT, SUPPLY_RANGE, supplyUnitKey, unitSupplyPositions, unitSupplyStatus, unitTerritoryProtection, supplyAttritionPlan, weaponsDamagePlan, SupplyCombatLedger } from '../anthroprocenia/ui/units/anthroprocenia-supply.js';
 
 const source = await readFile(new URL('../anthroprocenia/ui/units/anthroprocenia-war-canoes.js', import.meta.url), 'utf8');
+const defenseSource = (await readFile(new URL('../anthroprocenia/ui/units/anthroprocenia-settlement-defenses.js', import.meta.url), 'utf8'))
+  .replace(/^export /gm, '');
 test('nested Supply Lines and their cargo use the outer naval carrier location for attrition protection', () => {
   const id = id => ({ owner: 0, id });
   const food = { id: id(3), type: FOOD_SHIPMENT, onMap: false };
@@ -51,7 +53,8 @@ function runtime(network = false, host = 0, turn = 2) {
   if (turn === 0) { roster[4].isOnMap = true; roster[4].location = { x: 0, y: 0 }; }
   const player = owner => ({ Units: { getUnitIds: () => roster.filter(unit => unit.id.owner === owner).map(unit => unit.id) } });
   const context = vm.createContext({
-    SUPPLY_LINE, FOOD_SHIPMENT, SUPPLY_RANGE, supplyUnitKey, unitSupplyStatus, unitTerritoryProtection,
+    SUPPLY_LINE, FOOD_SHIPMENT, WEAPONS_SHIPMENT, SUPPLY_RANGE, supplyUnitKey, supplyAttritionPlan, unitTerritoryProtection,
+    unitSupplyPositions, weaponsDamagePlan, SupplyCombatLedger,
     engine: { on: (name, callback) => handlers.set(name, callback) },
     Game: { turn, age: 'AGE_ANTIQUITY', UnitCommands: {
       canStart: () => ({ Success: true }),
@@ -70,12 +73,71 @@ function runtime(network = false, host = 0, turn = 2) {
     Armies: { get: () => ({ getUnitIds: () => [roster[3].id, roster[4].id],
       packUnit(id) { roster.find(unit => supplyUnitKey(unit.id) === supplyUnitKey(id)).isOnMap = false; } }) },
     GameplayMap: { getPlotDistance: (x, y, a, b) => Math.abs(x - a) + Math.abs(y - b), getOwner: () => -1 },
-    GameInfo: { Units: { lookup: type => ({ UnitType: type }) } }, console,
+    Districts: { getAtLocation: () => undefined },
+    DistrictTypes: { CITY_CENTER: 'CENTER', URBAN: 'URBAN', RURAL: 'RURAL' },
+    MapConstructibles: { getConstructibles: () => [] },
+    Constructibles: { getByComponentID: () => undefined },
+    GameInfo: { Units: { lookup: type => ({ UnitType: type }) },
+      Constructibles: { lookup: type => ({ ConstructibleClass: type }) } }, console,
     setTimeout: callback => timers.push(callback),
   });
-  vm.runInContext(source.replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, ''), context);
+  vm.runInContext(defenseSource + '\n' + source.replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, ''), context);
   return { context, roster, handlers, stored, timers, activate: handlers.get('PlayerTurnActivated') };
 }
+test('native combat consumes packed Weapons once, caps lethal loss and excludes damage after playback', () => {
+  const { roster, handlers } = runtime();
+  roster[4].type = WEAPONS_SHIPMENT;
+  handlers.get('GameStarted')();
+  const attacker = roster[2].id, defender = roster[1].id;
+  const damage = handlers.get('UnitDamageChanged');
+  damage({ unit: defender, oldDamage: 80, newDamage: 90 });
+  assert.equal(roster[4].Health.damage, 0);
+  handlers.get('Combat')({ attacker, defender });
+  const lethal = { unit: defender, oldDamage: 90, newDamage: 125 };
+  damage(lethal); damage(lethal);
+  assert.equal(roster[4].Health.damage, 10);
+  handlers.get('GameCoreEventPlaybackComplete')();
+  damage({ unit: defender, oldDamage: 0, newDamage: 20 });
+  assert.equal(roster[4].Health.damage, 10);
+});
+test('retaliation uses cached health for a removed victim', () => {
+  const { context, roster, handlers } = runtime();
+  roster[4].type = WEAPONS_SHIPMENT;
+  handlers.get('GameStarted')();
+  const victim = roster[1].id, defender = roster[2].id, getUnit = context.Units.get;
+  context.Units.get = id => supplyUnitKey(id) === supplyUnitKey(victim) ? undefined : getUnit(id);
+  handlers.get('Combat')({ attacker: victim, defender });
+  handlers.get('UnitDamageChanged')({ unit: victim, oldDamage: 89, newDamage: 100 });
+  assert.equal(roster[4].Health.damage, 11);
+});
+test('Weapons share a deterministic HP pool across overlapping lines and stop at exhaustion', () => {
+  const id = id => ({ owner: 0, id });
+  const fighter = { id: id(1), type: 'UNIT_SLINGER', onMap: true, location: { x: 1, y: 0 } };
+  const first = { id: id(2), type: WEAPONS_SHIPMENT, onMap: false, hp: 5 };
+  const second = { id: id(3), type: WEAPONS_SHIPMENT, onMap: false, hp: 7 };
+  const line = (key, cargo) => ({ id: id(key), type: SUPPLY_LINE, onMap: true, location: { x: 0, y: 0 }, cargo });
+  const units = [fighter, first, second, line(4, [second.id]), line(5, [first.id])];
+  const distance = (a, b) => Math.abs(a.x - b.x);
+  assert.deepEqual([...weaponsDamagePlan(units, fighter.id, 20, distance)],
+    [[supplyUnitKey(first.id), 5], [supplyUnitKey(second.id), 7]]);
+  first.onMap = true; first.location = { x: 0, y: 0 };
+  assert.equal(weaponsDamagePlan(units, fighter.id, 20, distance).size, 1);
+  fighter.location.x = 2;
+  assert.equal(weaponsDamagePlan(units, fighter.id, 20, distance).size, 0);
+});
+test('combat correlation excludes healing and unrelated units and is replaced by the next combat', () => {
+  const ledger = new SupplyCombatLedger(), attacker = { owner: 0, id: 1 }, defender = { owner: 1, id: 2 };
+  const other = { owner: 1, id: 3 };
+  const maxima = new Map([attacker, defender, other].map(id => [supplyUnitKey(id), 100]));
+  ledger.begin({ attacker, defender }, maxima);
+  assert.equal(ledger.damage({ unit: defender, oldDamage: 20, newDamage: 10 }), null);
+  assert.equal(ledger.damage({ unit: other, oldDamage: 0, newDamage: 30 }), null);
+  assert.deepEqual(ledger.damage({ unit: attacker, oldDamage: 0, newDamage: 15 }), { dealer: defender, amount: 15 });
+  ledger.begin({ attacker, defender: other }, maxima);
+  assert.equal(ledger.damage({ unit: defender, oldDamage: 10, newDamage: 20 }), null);
+  ledger.clear();
+  assert.equal(ledger.damage({ unit: other, oldDamage: 0, newDamage: 30 }), null);
+});
 test('friendly territory protects all units, including Food aboard any located commander', () => {
   for (const carrier of [SUPPLY_LINE, 'UNIT_GALLEY']) {
     const { context, roster, activate } = runtime();
@@ -83,6 +145,94 @@ test('friendly territory protects all units, including Food aboard any located c
     context.GameplayMap.getOwner = () => 0;
     activate({ player: 0, firstTimeThisTurn: true });
     assert.ok(roster.filter(unit => unit.id.owner === 0).every(unit => unit.Health.damage === 0));
+  }
+});
+test('destroyed defenses and pillaged unfortified tiles lose protection, but intact defenses and nearby tiles do not', () => {
+  const cases = [
+    { maximum: 100, current: 0, damaged: false, exposed: true },
+    { maximum: 100, current: -5, damaged: false, exposed: true },
+    { maximum: 100, current: 1, damaged: true, exposed: false },
+    { maximum: 0, current: 0, damaged: true, exposed: true },
+    { maximum: 0, current: 0, damaged: false, exposed: false },
+    { maximum: null, damaged: true, exposed: true },
+    { maximum: null, damaged: false, exposed: false },
+  ];
+  for (const tile of cases) for (const type of ['BUILDING', 'IMPROVEMENT']) for (const owner of [0, 1]) {
+    const { context, roster, activate } = runtime();
+    roster[4].type = WEAPONS_SHIPMENT;
+    context.GameplayMap.getOwner = () => owner;
+    context.Districts.getAtLocation = location => location.x === 0 && tile.maximum !== null ?
+      { owner, type: 'CENTER', location } : undefined;
+    const getPlayer = context.Players.get;
+    context.Players.get = id => ({ ...getPlayer(id),
+      Diplomacy: { isAtWarWith: () => false, hasAllied: () => true },
+      Districts: { getDistrictHealth: () => tile.current, getDistrictMaxHealth: () => tile.maximum }
+    });
+    context.MapConstructibles.getConstructibles = x => x === 0 ? [1, 2] : [];
+    context.Constructibles.getByComponentID = id => ({ type, damaged: id === 2 && tile.damaged });
+    activate({ player: 0, firstTimeThisTurn: true });
+    assert.equal(roster[0].Health.damage, 0, 'an unaffected tile retains its territory protection');
+    for (const unit of roster.slice(2)) assert.equal(unit.Health.damage, tile.exposed ?
+      context.warCanoeDamage(123, 2, 0, unit.id) : 0, JSON.stringify({ tile, type, owner }));
+  }
+});
+test('damaged settlement tiles use normal Food absorption and outer-carrier positions, and repairs restore protection', () => {
+  for (const nested of [false, true]) {
+    const friendly = runtime(), neutral = runtime();
+    let health = 0;
+    for (const state of [friendly, neutral]) if (nested) {
+      state.roster[2].isCommanderUnit = true; state.roster[2].armyId = 2;
+      state.roster[3].isOnMap = false; state.roster[3].location = { x: -1, y: -1 };
+      state.context.Armies.get = id => ({ getUnitIds: () => [state.roster[id === 2 ? 3 : 4].id] });
+    }
+    friendly.context.GameplayMap.getOwner = () => 0;
+    friendly.context.Districts.getAtLocation = location => location.x === 0 ? { owner: 0, type: 'CENTER', location } : undefined;
+    const getPlayer = friendly.context.Players.get;
+    friendly.context.Players.get = id => ({ ...getPlayer(id), Districts: {
+      getDistrictHealth: () => health, getDistrictMaxHealth: () => 100
+    } });
+    const event = { player: 0, firstTimeThisTurn: true };
+    friendly.activate(event); neutral.activate(event);
+    const losses = friendly.roster.slice(2).map(unit => unit.Health.damage);
+    assert.deepEqual(losses, neutral.roster.slice(2).map(unit => unit.Health.damage));
+    assert.ok(losses[2] >= 5, 'packed Food loses health just as it would on neutral territory');
+    health = 1; friendly.context.Game.turn++;
+    friendly.activate(event);
+    assert.deepEqual(friendly.roster.slice(2).map(unit => unit.Health.damage), losses);
+  }
+});
+test('missing or invalid district defenses fail explicitly rather than silently granting territory protection', () => {
+  for (const maximum of [undefined, NaN, -1]) {
+    const { context, activate } = runtime();
+    context.GameplayMap.getOwner = () => 0;
+    context.Districts.getAtLocation = location => ({ owner: 0, type: 'CENTER', location });
+    if (maximum !== undefined) {
+      const getPlayer = context.Players.get;
+      context.Players.get = id => ({ ...getPlayer(id), Districts: {
+        getDistrictHealth: () => 0, getDistrictMaxHealth: () => maximum
+      } });
+    }
+    assert.throws(() => activate({ player: 0, firstTimeThisTurn: true }), /district defense/);
+  }
+});
+test('unit-built field fortifications never protect pillaged unwalled districts or override destroyed settlement walls', () => {
+  for (const type of ['RURAL', 'URBAN']) for (const walls of [false, true]) for (const health of [0, 1]) {
+    const { context, roster, activate } = runtime();
+    roster[4].type = WEAPONS_SHIPMENT;
+    context.GameplayMap.getOwner = () => 0;
+    context.GameplayMap.getPlotEffects = () => { throw new Error('Field fortifications must not be queried as settlement defenses.'); };
+    context.Districts.getAtLocation = location => location.x === 0 ? { owner: 0, type, location } : undefined;
+    const getPlayer = context.Players.get;
+    context.Players.get = owner => ({ ...getPlayer(owner), Districts: {
+      getDistrictHealth: () => health, getDistrictMaxHealth: () => 100
+    } });
+    context.MapConstructibles.getConstructibles = x => x === 0 ? (walls ? [1, 2] : [2]) : [];
+    context.Constructibles.getByComponentID = id => ({ type: id === 1 ? 'WALL' : 'BUILDING', damaged: id === 2 });
+    context.GameInfo.Constructibles.lookup = type => ({ ConstructibleClass: 'BUILDING', DistrictDefense: type === 'WALL' });
+    activate({ player: 0, firstTimeThisTurn: true });
+    const protectedByWalls = walls && health > 0;
+    for (const unit of roster.slice(2)) assert.equal(unit.Health.damage,
+      protectedByWalls ? 0 : context.warCanoeDamage(123, 2, 0, unit.id), JSON.stringify({ type, walls, health }));
   }
 });
 test('allied and active open-borders territory protects the unit owner; wars and expired treaties do not', () => {
@@ -126,7 +276,8 @@ test('food protects other friendly units but consumes health once per turn even 
   assert.ok(damage >= 10 && damage <= 25);
   assert.deepEqual(roster.slice(2, 4).map(unit => unit.Health.damage), [0, 0]);
   const foodDamage = roster[4].Health.damage;
-  assert.ok(foodDamage >= 5 && foodDamage <= 25);
+  assert.equal(foodDamage, [2,3,4].reduce((sum, i) => sum +
+    context.warCanoeDamage(123, 2, 0, roster[i].id, i === 4 ? 5 : 10), 0));
   activate(event(0));
   assert.equal(roster[0].Health.damage, damage);
   assert.equal(roster[4].Health.damage, foodDamage);
@@ -174,7 +325,13 @@ test('food still takes attrition when packed without a located carrier or carrie
     if (carrier === 'unlocated') context.Armies.get = () => ({ getUnitIds: () => [] });
     else roster[3].type = 'UNIT_GALLEY';
     activate({ player: 0, firstTimeThisTurn: true });
-    assert.ok(roster[4].Health.damage >= 5 && roster[4].Health.damage <= 25);
+    if (carrier === 'unlocated') assert.ok(roster[4].Health.damage >= 5 && roster[4].Health.damage <= 25);
+    else {
+      assert.ok(roster[4].Health.damage >= 25 && roster[4].Health.damage <= 75,
+        'located provisions also absorb nearby friendly attrition');
+      assert.equal(roster[2].Health.damage, 0);
+      assert.equal(roster[3].Health.damage, 0);
+    }
   }
 });
 test('only the multiplayer host applies attrition and unavailable damage APIs fail explicitly', () => {

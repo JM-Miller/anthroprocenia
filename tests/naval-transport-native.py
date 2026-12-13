@@ -200,7 +200,7 @@ class NavalTransportNative(unittest.TestCase):
         self.assertEqual(EFFECTS.tag, "{GameEffects}GameEffects")
         modifiers = {node.get("id"): node for node in EFFECTS.findall("e:Modifier", NS)}
         self.assertEqual(set(modifiers), {"MOD_ANTHRO_NAVAL_TRANSPORT", "MOD_ANTHRO_FOUNDER_PLAYERS",
-                                          "MOD_ANTHRO_FOUNDER_EMBARKATION", "MOD_ANTHRO_FOUNDER_RECOVERY"})
+                                          "MOD_ANTHRO_FOUNDER_RECOVERY"})
         modifier = modifiers["MOD_ANTHRO_NAVAL_TRANSPORT"]
         self.assertEqual((modifier.get("collection"), modifier.get("effect")),
                          ("COLLECTION_OWNER", "EFFECT_UNIT_ADJUST_ABILITY"))
@@ -221,57 +221,42 @@ class NavalTransportNative(unittest.TestCase):
                 self.assertEqual(db.execute("SELECT Inactive FROM UnitAbilities WHERE UnitAbilityType="
                                             "'ABILITY_FLEET_PACK_LAND_UNITS'").fetchone()[0], 1)
 
-    def test_founders_keep_direct_water_crossing_while_other_land_units_need_transports(self):
+    def test_founders_share_the_transport_rule_and_keep_only_their_recovery(self):
         modifiers = {node.get("id"): node for node in EFFECTS.findall("e:Modifier", NS)}
         attach = modifiers["MOD_ANTHRO_FOUNDER_PLAYERS"]
         self.assertEqual((attach.get("collection"), attach.get("effect")),
                          ("COLLECTION_ALL_PLAYERS", "EFFECT_ATTACH_MODIFIERS"))
         self.assertEqual([item.strip() for item in attach.findtext(
             "e:Argument[@name='ModifierId']", namespaces=NS).split(",")],
-            ["MOD_ANTHRO_FOUNDER_EMBARKATION", "MOD_ANTHRO_FOUNDER_RECOVERY"])
-        for name, effect in (("MOD_ANTHRO_FOUNDER_EMBARKATION", "EFFECT_UNIT_ADJUST_EMBARKATION_TYPE"),
-                             ("MOD_ANTHRO_FOUNDER_RECOVERY", "EFFECT_UNIT_ADJUST_HEAL_PER_TURN")):
-            modifier = modifiers[name]
-            self.assertEqual((modifier.get("collection"), modifier.get("effect")),
-                             ("COLLECTION_PLAYER_UNITS", effect))
-            self.assertEqual([req.findtext("e:Argument[@name='Tag']", namespaces=NS) for req in
-                              modifier.findall("e:SubjectRequirements/e:Requirement", NS)],
-                             ["UNIT_CLASS_CREATE_TOWN"], name)
-        self.assertEqual(modifiers["MOD_ANTHRO_FOUNDER_EMBARKATION"].findtext(
-            "e:Argument[@name='EmbarkationType']", namespaces=NS), "UNIT_EMBARKATION_ANTHRO_FOUNDER")
-        self.assertEqual(modifiers["MOD_ANTHRO_FOUNDER_EMBARKATION"].get("permanent"), "true")
+            ["MOD_ANTHRO_FOUNDER_RECOVERY"])
+        self.assertFalse([node.get("id") for node in modifiers.values()
+                          if node.get("effect") == "EFFECT_UNIT_ADJUST_EMBARKATION_TYPE"],
+                         "no unit class may regain direct water entry")
         recovery = modifiers["MOD_ANTHRO_FOUNDER_RECOVERY"]
+        self.assertEqual((recovery.get("collection"), recovery.get("effect")),
+                         ("COLLECTION_PLAYER_UNITS", "EFFECT_UNIT_ADJUST_HEAL_PER_TURN"))
+        self.assertEqual([req.findtext("e:Argument[@name='Tag']", namespaces=NS) for req in
+                          recovery.findall("e:SubjectRequirements/e:Requirement", NS)],
+                         ["UNIT_CLASS_CREATE_TOWN"])
         self.assertEqual(recovery.findtext("e:Argument[@name='Amount']", namespaces=NS), "50")
         self.assertEqual([part.strip() for part in recovery.findtext(
             "e:Argument[@name='TerritoryTypes']", namespaces=NS).split(",")],
             ["FRIENDLY_TERRITORY", "NEUTRAL_TERRITORY", "ENEMY_TERRITORY"])
-        for age, (db, before, _, _) in self.samples.items():
+        for age, (db, _, _, snapshot) in self.samples.items():
             with self.subTest(age=age):
-                self.assertEqual({tuple(r) for r in db.execute(
-                    "SELECT EmbarkationType, TerrainType FROM EmbarkationValidTerrains")},
-                    {("UNIT_EMBARKATION_ANTHRO_FOUNDER", "TERRAIN_NAVIGABLE_RIVER"),
-                     ("UNIT_EMBARKATION_ANTHRO_FOUNDER", "TERRAIN_COAST"),
-                     ("UNIT_EMBARKATION_ANTHRO_FOUNDER", "TERRAIN_OCEAN")},
-                    "only the founder whitelist remains; every native embarkation type stays landlocked")
-                self.assertTrue(db.execute("SELECT 1 FROM Types WHERE Type='UNIT_EMBARKATION_ANTHRO_FOUNDER' "
-                                           "AND Kind='KIND_EMBARKATION'").fetchone())
-                self.assertTrue(db.execute("SELECT 1 FROM UnitEmbarkationTypes WHERE "
-                                           "EmbarkationType='UNIT_EMBARKATION_ANTHRO_FOUNDER'").fetchone())
+                self.assertFalse(rows(db, "EmbarkationValidTerrains"),
+                                 "founders and every other land unit stay landlocked")
+                self.assertEqual(rows(db, "UnitEmbarkationTypes"), snapshot["UnitEmbarkationTypes"])
+                self.assertFalse(db.execute("SELECT 1 FROM Types WHERE Type LIKE 'UNIT_EMBARKATION_ANTHRO%'").fetchall())
                 self.assertTrue(db.execute("SELECT 1 FROM GameModifiers WHERE "
                                            "ModifierId='MOD_ANTHRO_FOUNDER_PLAYERS'").fetchone())
-                founders = [r[0] for r in db.execute(
-                    "SELECT Type FROM TypeTags WHERE Tag='UNIT_CLASS_CREATE_TOWN'")]
-                self.assertIn("UNIT_SETTLER", founders)
-                self.assertTrue(any(unit != "UNIT_SETTLER" for unit in founders),
-                                "unique founder replacements share the crossing")
 
     def test_embarkation_whitelist_removal_includes_navigable_rivers_and_is_idempotent(self):
         for age, (db, _, _, snapshot) in self.samples.items():
             with self.subTest(age=age):
                 self.assertIn(("UNIT_EMBARKATION_INLAND_WATER", "TERRAIN_NAVIGABLE_RIVER"),
                               snapshot["EmbarkationValidTerrains"])
-                self.assertFalse([row for row in rows(db, "EmbarkationValidTerrains")
-                                  if row[0] != "UNIT_EMBARKATION_ANTHRO_FOUNDER"])
+                self.assertFalse(rows(db, "EmbarkationValidTerrains"))
                 first = {t: rows(db, t) for t in snapshot}
                 db.executescript(SQL)
                 self.assertEqual({t: rows(db, t) for t in snapshot}, first)

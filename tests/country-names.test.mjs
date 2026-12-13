@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { runInNewContext } from 'node:vm';
 import { territorialCountryIdentities } from '../anthroprocenia/ui/map/anthroprocenia-territorial-identities.js';
+import { CIV_POLITY_AGES, POLITY_KEY_ALIASES } from '../anthroprocenia/ui/map/anthroprocenia-polity-names.js';
+import { geographyDefinition } from '../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-geography-data.js';
 
 const playback = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-playback.js', import.meta.url), 'utf8');
 const slice = (from, to) => {
@@ -10,7 +12,12 @@ const slice = (from, to) => {
   assert.ok(start >= 0 && end > start, `missing ${from}`);
   return playback.slice(start, end);
 };
+// The naming code resolves dated roots through an imported module; its text joins each isolated context.
+const moduleSource = async file => (await readFile(new URL(`../anthroprocenia/ui/map/${file}`, import.meta.url), 'utf8'))
+  .replace(/^import [^\n]*\n/gm, '').replace(/^export /gm, '');
 const source = [
+  await moduleSource('anthroprocenia-calendar.js'),
+  await moduleSource('anthroprocenia-polity-names.js'),
   slice('const CIV_ENDONYMS', 'function ageEraKey'),
   slice('function eraNameForCiv', '// Culture-specific names'),
   slice('function hashString', '// `used`'),
@@ -21,25 +28,57 @@ const source = [
   slice('function continentDemonym', 'function countryRegionName'),
   slice('function duplicateCivKey', 'function continentDemonym'),
   slice('function pluralizeCivAdjective', 'const CIV_UI_MAIN_MENU_SELECTOR'),
-  'Object.assign(this, { countryName, normalizeCountryName, uniqueCountryNames, shortCountryLabels, countryNamingFacts, countryNameCatalogFor }); this.templates = CIV_POLITY_TEMPLATES; this.countryRoots = CIV_COUNTRY_ROOTS; this.rootAliases = CIV_COUNTRY_ROOT_ALIASES; this.endonyms = CIV_ENDONYMS;',
+  'Object.assign(this, { countryName, normalizeCountryName, uniqueCountryNames, shortCountryLabels, countryNamingFacts, countryNameCatalogFor, countryYearForTurn, duplicateCivKey, polityRootAt, polityTimeline, CIV_POLITY_TIMELINES }); this.templates = CIV_POLITY_TEMPLATES; this.countryRoots = CIV_COUNTRY_ROOTS; this.rootAliases = CIV_COUNTRY_ROOT_ALIASES; this.endonyms = CIV_ENDONYMS;',
 ].join('\n');
 const context = {
   replayEraKey: () => '',
   territorialCountryIdentities,
+  geographyDefinition,
 };
 runInNewContext(source, context);
 const identity = (civ, adjective, government) => ['', civ, adjective, 0, 0, civ.toUpperCase(), '', government];
 const name = (civ, adjective, government, cities, capital = 'Capital') =>
   context.countryName(identity(civ, adjective, government), cities, null, '', capital, 5);
 
-test('Orinoco and Taino retain distinct country roots at every settlement tier', () => {
+test('recorded subjugation preserves both the dated subject root and overlord adjective', () => {
+  const record = identity('Gaul', 'Gallic', 'Republic');
+  const title = context.countryName(record, 1, null, '', 'Tiny capital', 1, 1, [],
+    { year: 600, overlordAdjective: 'Roman', territorialIdentity: { name: 'Belgium' } });
+  assert.equal(title, 'Roman Belgica');
+  assert.notEqual(context.countryName(record, 1, null, '', 'Tiny capital', 1, 1, [], { year: 600 }), title);
+});
+test('Spanish Aztec subjects become New Spain while other subjects retain their current geographic country name', () => {
+  const aztec = identity('Aztec', 'Aztec', '');
+  aztec[5] = 'CIVILIZATION_AZTEC';
+  assert.equal(context.countryName(aztec, 1, null, '', 'Tenochtitlan', 1, 1, [],
+    { overlordAdjective: 'Spanish', overlordCiv: 'CIVILIZATION_SPAIN' }), 'New Spain');
+  const gaul = identity('Gaul', 'Gallic', '');
+  assert.equal(context.countryName(gaul, 1, null, '', 'Capital', 5, 1, [],
+    { overlordAdjective: 'Roman', territorialIdentity: { name: 'Celtica' } }), 'Roman Celtica');
+});
+test('country-name rewriting is limited to country labels, never city names or technology descriptions', () => {
+  const ctx = {};
+  runInNewContext(slice('function civUiNameScope', 'function installDiplomacySceneHandoff'), ctx);
+  const element = (classes, key = '', parent = null) => ({ nodeType: 1, parentElement: parent,
+    getAttribute: name => name === 'class' ? classes : name === 'data-l10n-id' ? key : null });
+  const header = element('civilization-name', 'LOC_CIVILIZATION_BABYLON_NAME');
+  assert.equal(ctx.civUiNameScope(header), true);
+  assert.equal(ctx.civUiNameScope(element('panel-diplomacy__civ-name-header')), true);
+  assert.equal(ctx.civUiNameScope(element('peace-deal__civ-name-text')), true);
+  assert.equal(ctx.civUiNameScope(element('city-banner__name', '', header)), false);
+  assert.equal(ctx.civUiNameScope(element('title', 'LOC_CITY_NAME_BABYLON', header)), false);
+  assert.equal(ctx.civUiNameScope(element('description', 'LOC_TECH_WRITING_DESCRIPTION', header)), false);
+  assert.equal(ctx.civUiNameScope(element('font-body', 'LOC_TECH_WRITING_DESCRIPTION')), false);
+});
+
+test('Orinoco and Taino retain distinct eligible Modern country roots at every settlement tier', () => {
   for (const [key, display] of [['ORINOCO', 'Orinoco'], ['TAINO', 'Taino']]) {
     for (const government of ['', 'Chiefdom', 'Monarchy', 'Classical Republic']) {
       for (const cities of [1, 4, 12]) {
         const record = identity(display, display, government);
         record[5] = `CIVILIZATION_ANTHRO_${key}`;
         let detail;
-        const label = context.countryName(record, cities, null, '', 'Capital', 5, 0, [],
+        const label = context.countryName(record, cities, null, 'MODERN', 'Capital', 5, 0, [],
           { trace: value => { detail = value; } });
         assert.equal(detail.countryRoot, display);
         assert.ok(label.includes(display), label);
@@ -92,7 +131,7 @@ test('compact duplicate labels use continent adjectives and the Slavs endonym', 
     ['North America', 'North American'], ['South America', 'South American'], ['Australia', 'Australian'],
     ['Oceania', 'Oceanian'], ['Antarctica', 'Antarctic'], ['Eastern Europe', 'Eastern European']]) {
     const names = new Map([[0, 'Thrace'], [1, 'Thrace']]);
-    const details = new Map([0, 1].map(owner => [owner, { countryRoot: 'Thrace',
+    const details = new Map([0, 1].map(owner => [owner, { countryRoot: 'Thrace', eraKey: 'MODERN',
       duplicateContext: { kind: 'continent', continentName: owner === 0 ? continent : 'Eurasia' } }]));
     assert.equal(context.uniqueCountryNames(names, details).get(0), `${adjective} Thrace`);
   }
@@ -103,11 +142,12 @@ test('compact duplicate labels use continent adjectives and the Slavs endonym', 
   assert.equal(detail.countryRoot, 'Slavs');
   assert.doesNotMatch(label, /Slavia/);
 });
-test('regional country qualifiers use correct adjectives rather than a blanket an suffix', () => {
-  for (const [region, expected] of [['Hanover', 'Hanoverian Gauls'], ['Lower Hanover', 'Lower Hanoverian Gauls'],
-    ['Normandy', 'Norman Gauls'], ['Brittany', 'Breton Gauls'], ['Saxony', 'Saxon Gauls'],
-    ['Flanders', 'Flemish Gauls'], ['Bavaria', 'Bavarian Gauls'], ['Bohemia', 'Bohemian Gauls'],
-    ['Eastern Europe', 'Eastern European Gauls'], ['Britain', 'British Gauls']]) {
+test('regional demonyms replace the old cultural root rather than qualifying it', () => {
+  for (const [region, expected] of [['Hanover', 'Hanoverians'], ['Lower Hanover', 'Lower Hanoverians'],
+    ['Normandy', 'Normans'], ['Brittany', 'Bretons'], ['Saxony', 'Saxons'],
+    ['Flanders', 'Flemish'], ['Bavaria', 'Bavarians'], ['Bohemia', 'Bohemians'],
+    ['Eastern Europe', 'Eastern Europeans'], ['Britain', 'Britain'], ['Scotland', 'Scotland'],
+    ['England', 'England'], ['Maghreb', 'Maghreb']]) {
     assert.equal(context.territorialCountryName(region, 'Gauls'), expected);
   }
 });
@@ -426,6 +466,13 @@ test('country names remove related word forms without dropping their government 
     ['The Ducal Saxon Duchy', 'The Saxon Duchy'],
     ['The Warring Wartime Roman Republic', 'The Warring Roman Republic'],
     ['The Great Britain Breton Republic', 'The Great Britain Breton Republic'],
+    ['The Scottish Scotland Kingdom', 'The Scottish Kingdom'],
+    ['The Scotland Scots Scottish Kingdom', 'The Scotland Kingdom'],
+    ['The English England English Republic', 'The English Republic'],
+    ['The Breton Brittany Bretons Republic', 'The Breton Republic'],
+    ['The Maghrebi Maghreb Maghrebian Republic', 'The Maghrebi Republic'],
+    ['The Hanover Hanoverians Hanoverian Republic', 'The Hanover Republic'],
+    ['The Lower Saxony Saxon Saxons Duchy', 'The Lower Saxony Duchy'],
     ['The United States of America', 'The United States of America'],
     ['The Han Zhongguo Republic', 'The Han Zhongguo Republic'],
   ]) {
@@ -443,7 +490,7 @@ test('duplicate-country qualifiers cannot reintroduce inflected repetitions', ()
 });
 
 test('country names normalize in a UI engine without Unicode-property regex support', () => {
-  const legacy = {};
+  const legacy = { geographyDefinition };
   runInNewContext(`
     const nativeReplace = String.prototype.replace;
     String.prototype.replace = function (pattern, ...args) {
@@ -572,6 +619,31 @@ test('UI names consume native articles and Civilization suffixes without transla
   }
 });
 
+test('native country labels retain owner-specific Map View names even for duplicate civilizations', () => {
+  const identity = new Map([0, 1].map(owner => [owner, ['', '', '', 0, 0, 'CIVILIZATION_BRITONS']]));
+  const ctx = {
+    CIV_POLITY_SUFFIX: '(?:Empire|Kingdom|Republic)',
+    building: false, readManifest: () => ({ frames: [0], rev: 1 }), manifest: { rev: 1 }, frames: [0],
+    frameFor: () => new Map(), subjectIdentitySnapshot: value => value, reconstructIdentity: () => identity,
+    reconstructSettlements: () => new Map(), liveEraKey: () => 'modern',
+    majorCountryNames: () => new Map([[0, 'Northern Bretons'], [1, 'Southern Bretons']]),
+    liveCountryUiNames: new Map(), liveCivUiCivilizations: new Map(),
+    countryIconSeed: () => 1, countryIconsForFrame: () => new Map(),
+    normalizedCivKey: value => value.replace(/^CIVILIZATION_/, '')
+  };
+  runInNewContext(slice('function currentCivUiName', 'function civUiReplacements') +
+    slice('function refreshLiveCountryUiNames', 'function scheduleCivUiRescan') +
+    slice('function insideParentheses', 'function installCivNameUiOverrides'), ctx);
+  ctx.refreshLiveCountryUiNames();
+  const replacements = [{ type: 'BRITONS', term: 'Briton', original: 'Britons', adjective: true }];
+  const names = new Map();
+  for (const [owner, expected] of [[0, 'Northern Bretons'], [1, 'Southern Bretons'], [0, 'Northern Bretons']]) {
+    assert.equal(ctx.translateCivUiText('Augustus of Britons', replacements, false, names, [], [], owner),
+      `Augustus of ${expected}`);
+    assert.equal(ctx.translateCivUiText('Britons', replacements, true, names, [], [], owner), 'Britons');
+  }
+});
+
 test('native name observer can group inline tooltip text without crossing blocks or excluded UI', () => {
   const ctx = { civUiMode: node => node.mode || 'normal' };
   runInNewContext(slice('function insideParentheses', 'function installCivNameUiOverrides'), ctx);
@@ -626,7 +698,7 @@ test('mod controls stay excluded when nested in a native HUD or a shadow root', 
 test('corrected country naming uses a new cache identity rather than returning previously saved duplicated labels', () => {
   const saved = new Map([['country4:old', 'The Southern Gallic Confederacies']]);
   const cacheContext = { ...context, rememberName: (key, value) => {
-    assert.ok(key.startsWith('country24:'));
+    assert.ok(key.startsWith('country29:'));
     if (!saved.has(key)) saved.set(key, value);
     return saved.get(key);
   } };
@@ -794,7 +866,7 @@ test('turn-start UI refresh uses the same full-map country name and owner seed, 
   const artwork = { name: 'Selected country emblem', path: 'M0 0L1 1Z' }, iconCalls = [];
   const ctx = { ...context, frames: [[0, 1]], manifest: { rev: 2, w: 10 }, building: false, pos: 88,
     readManifest: () => ({ rev: 2, frames: [[0, 1]] }), frameFor: () => frame, reconstructIdentity: () => recorded,
-    reconstructSettlements: () => settlements, liveEraKey: () => 'ANTIQUITY', basePos: null,
+    reconstructSettlements: () => settlements, subjectIdentitySnapshot: identity => identity, liveEraKey: () => 'ANTIQUITY', basePos: null,
     ownerMeta: () => ({ kind: 'major' }), countryRegionName: () => '', controlledCountryRegions: () => new Map(),
     territoryContinents: () => [], continentByTile: new Map(), window: {}, terrain: null, reconstructRelationships: () => new Map(),
     mapLabelText: value => value, isWaterTile: () => false, Players: { get: () => ({ isMajor: true }) },
@@ -822,8 +894,10 @@ test('turn-start UI refresh uses the same full-map country name and owner seed, 
   for (let index = 1; index < 4; index++) { frame.set(index, (7 << 3) | 3); settlements.set(index, [`City ${index}`, 5, 'Town']); }
   ctx.scheduleCivUiRescan(); callbacks.shift()();
   let choice;
+  const year = ctx.countryYearForTurn(0, 'ANTIQUITY');
+  assert.equal(year, -4000, 'an undated first turn of Antiquity opens its span of years');
   const generated = context.countryName(gallic, 4, null, 'ANTIQUITY', 'Capital', 5, 7, [],
-    { trace: value => { choice = value; } });
+    { year, trace: value => { choice = value; } });
   const expected = context.uniqueCountryNames(new Map([[7, generated]]), new Map([[7, choice]])).get(7);
   assert.equal(ctx.names.get('GAUL'), expected);
   assert.equal(ctx.names.has('ROME'), false);
@@ -837,7 +911,7 @@ test('turn-start UI refresh uses the same full-map country name and owner seed, 
   recorded.set(7, id); settlements.set(0, ['Roma', 1, 'Capital']);
   ctx.scheduleCivUiRescan(); callbacks.shift()();
   const roman = context.countryName(id, 4, null, 'ANTIQUITY', 'Roma', 1, 7, [],
-    { trace: value => { choice = value; } });
+    { year, trace: value => { choice = value; } });
   assert.equal(ctx.names.get('ROME'), context.uniqueCountryNames(new Map([[7, roman]]), new Map([[7, choice]])).get(7));
   assert.equal(rescans, 1, 'an explicitly reported icon failure does not block updated country text');
   assert.match(failures[0], /civilization UI refresh failed:.*emblem graph/);
@@ -905,19 +979,21 @@ test('geographic naming integrates mainland subregions and authored islands with
   assert.deepEqual(roots(), ['Volcanic Coast'], 'rival control of an island piece disqualifies both island names');
 });
 
-test('mainland region and subregion roots put the geographic adjective before the people name', () => {
+test('unqualified mainland regions supply roots while qualified regions only qualify cultural roots', () => {
   const record = identity('Slavs', 'Slavic', 'Monarchy'); record[5] = 'CIVILIZATION_ANTHRO_SLAVIC';
   let regionalChoices = 0;
   for (let owner = 0; owner < 64; owner++) {
     let detail;
-    const label = context.countryName(record, 4, null, '', 'Capital', 5, owner, ['Eastern Europe'],
+    const label = context.countryName(record, 4, null, '', 'Capital', 5, owner, ['Normandy'],
       { trace: value => { detail = value; } });
     if (!detail.categories.includes('Geography')) continue;
     regionalChoices++;
     const compact = context.uniqueCountryNames(new Map([[owner, label]]), new Map([[owner, detail]])).get(owner);
-    assert.equal(compact, 'Kingdom of Eastern European Slavs');
-    assert.match(label, /of Eastern European Slavs$/);
-    assert.doesNotMatch(label, /Slavic Eastern Europe/);
+    assert.equal(compact, 'Kingdom of Normans');
+    assert.match(label, /of Normans$/);
+    assert.doesNotMatch(label, /Slav/);
+    assert.equal(detail.countryRoot, 'Normans');
+    assert.equal(detail.countryAdjective, 'Norman');
   }
   assert.ok(regionalChoices > 0);
   const duplicateContext = { kind: 'region', region: 'Eastern European', territoryName: 'Eastern Europe' };
@@ -945,6 +1021,372 @@ test('mainland region and subregion roots put the geographic adjective before th
     assert.equal(context.uniqueCountryNames(names, details).get(0), 'Eastern European Slavs');
   }
   assert.ok(geographicContexts > 0, 'real geographic disambiguation retains the place noun as well as its adjective');
+});
+
+test('American geographic roots and qualifiers require Modern, including inferred and unspecified eras', () => {
+  const record = identity('Custom', 'Customian', 'Monarchy');
+  for (const [era, facts, modern] of [
+    ['', {}, false], ['ANTIQUITY', {}, false], ['EXPLORATION', {}, false], ['MODERN', {}, true],
+    ['', { year: 1700 }, false], ['', { year: 1800 }, true],
+  ]) {
+    for (const place of ['Ohio', 'Orinoco', 'Amazonia', 'North America', 'South America']) {
+      const duplicateContext = { kind: 'region', territoryName: place, region: context.continentDemonym(place) };
+      let detail;
+      const label = context.countryName(record, 3, duplicateContext, era, '', 5, 0, [],
+        { ...facts, trace: value => { detail = value; } });
+      if (!modern) {
+        assert.equal(detail.countryRoot, 'Custom', `${place}, ${era || JSON.stringify(facts)}`);
+        assert.doesNotMatch(label, /Ohio|Ohian|Orinoc|Amazon|American/);
+        const names = new Map([[0, label], [1, label]]);
+        const details = new Map([0, 1].map(owner => [owner, { ...detail, duplicateContext, regionalRoots: [place] }]));
+        assert.doesNotMatch([...context.uniqueCountryNames(names, details).values()].join(' '),
+          /Ohio|Ohian|Orinoc|Amazon|American/, 'compaction and uniqueness cannot restore excluded geography');
+      } else {
+        assert.match(label, /Ohio|Ohian|Orinoc|Amazon|American/);
+        if (['Amazonia', 'North America', 'South America'].includes(place)) {
+          assert.equal(detail.countryRoot, 'Custom', 'even Modern subcontinents and continents only qualify roots');
+        } else assert.notEqual(detail.countryRoot, 'Custom', 'unqualified Modern American regions can replace roots');
+      }
+    }
+    let selected = 0;
+    for (let owner = 0; owner < 16; owner++) {
+      let detail;
+      context.countryName(record, 3, null, era, '', 5, owner, ['Ohio', 'Orinoco', 'Amazonia'],
+        { ...facts, trace: value => { detail = value; } });
+      if (detail.categories.includes('Geography')) selected++;
+      assert.notEqual(detail.countryRoot, 'Amazonians');
+      if (!modern) assert.equal(detail.countryRoot, 'Custom');
+    }
+    assert.equal(selected > 0, modern);
+  }
+});
+
+test('continents, subcontinents and qualified geographic names never replace country roots', () => {
+  const record = identity('Custom', 'Customian', 'Monarchy');
+  const places = ['Europe', 'Asia', 'Eurasia', 'Pacific Islands', 'Amazonia', 'Eastern Europe',
+    'Inner Mongolia', 'Outer Mongolia', 'Northern Ireland', 'South Hanover', 'East Hanover', 'West Hanover',
+    'Upper Hanover', 'Lower Hanover', 'Central Hanover', 'Northeastern Hanover', 'North-West Hanover'];
+  for (const era of ['', 'ANTIQUITY', 'EXPLORATION', 'MODERN']) for (const place of places) {
+    for (let owner = 0; owner < 8; owner++) {
+      let detail;
+      context.countryName(record, 3, null, era, '', 5, owner, [place],
+        { trace: value => { detail = value; } });
+      assert.equal(detail.countryRoot, 'Custom', `${place}, ${era}: controlled territory`);
+    }
+    let detail;
+    const duplicateContext = { kind: 'region', territoryName: place, region: context.continentDemonym(place) };
+    const label = context.countryName(record, 3, duplicateContext, era, '', 5, 0, [],
+      { trace: value => { detail = value; } });
+    assert.equal(detail.countryRoot, 'Custom', `${place}, ${era}: geographic duplicate`);
+    const names = new Map([[0, label], [1, 'Custom']]);
+    const details = new Map([[0, { ...detail, duplicateContext }], [1, { countryRoot: 'Custom' }]]);
+    for (const displayed of context.uniqueCountryNames(names, details).values()) assert.match(displayed, /Custom/);
+    context.countryName(record, 3, null, era, '', 5, 0, [],
+      { territorialIdentity: { name: place }, trace: value => { detail = value; } });
+    assert.equal(detail.countryRoot, 'Custom', `${place}, ${era}: territorial identity`);
+  }
+});
+
+test('live geography ancestry and tile membership restrict renamed places through uniqueness fallbacks', () => {
+  let geography = {
+    continents: [{ id: 'na', name: 'North America', tiles: [0, 1, 2] }],
+    subcontinents: [{ id: 'amber', name: 'Amberlands', parentId: 'na' }],
+    regions: [{ id: 'cedar', name: 'Cedar March', parentId: 'amber', tiles: [0] },
+      { name: 'Birch Vale', tiles: [1] }],
+    subregions: [{ name: 'Elm Vale', parentId: 'cedar', tiles: [0] }],
+  };
+  const ctx = { ...context, window: { AnthroproceniaGeography: { getMapData: () => geography } } };
+  runInNewContext(source, ctx);
+  for (const era of ['', 'ANTIQUITY', 'EXPLORATION', 'MODERN']) {
+    for (const place of ['Amberlands', 'Cedar March', 'Birch Vale', 'Elm Vale', 'Northern Cedar March']) {
+      let detail;
+      const label = ctx.countryName(identity('Custom', 'Customian', 'Monarchy'), 3,
+        { kind: 'region', territoryName: place, region: ctx.continentDemonym(place) }, era, '', 5, 0, [],
+        { trace: value => { detail = value; } });
+      if (era !== 'MODERN') assert.equal(label.includes('Cedar') || /Amber|Birch|Elm/.test(label), false, place);
+      if (era !== 'MODERN' || place === 'Amberlands' || place.startsWith('Northern')) assert.equal(detail.countryRoot, 'Custom');
+      else assert.notEqual(detail.countryRoot, 'Custom');
+    }
+    const names = new Map([[0, 'Custom'], [1, 'Custom']]);
+    const details = new Map([0, 1].map(owner => [owner, { countryRoot: 'Custom', eraKey: era,
+      duplicateContext: { kind: 'continent', continentName: 'North America' },
+      regionalRoots: ['Cedar March'] }]));
+    const resolved = ctx.uniqueCountryNames(names, details);
+    if (era !== 'MODERN') assert.deepEqual([...resolved.values()], ['Custom', 'Custom (2)']);
+    else for (const name of resolved.values()) assert.match(name, /North American Custom/);
+    assert.deepEqual([...ctx.uniqueCountryNames(new Map([...names].reverse()), details)], [...resolved]);
+  }
+  geography = { continents: [{ id: 'eu', name: 'Europe', tiles: [0] }],
+    regions: [{ name: 'Cedar March', continentId: 'eu', tiles: [0] }] };
+  const label = ctx.countryName(identity('Custom', 'Customian', 'Monarchy'), 3,
+    { kind: 'region', territoryName: 'Cedar March', region: 'Cedar March' }, 'ANTIQUITY', '', 5);
+  assert.match(label, /Cedar/, 'switching maps rebuilds the geographic naming policy');
+});
+
+test('dated, cultural, capital and compacted roots cannot bypass known geographic root restrictions', () => {
+  const geography = { subcontinents: [{ name: 'India' }, { name: 'Elam' }] };
+  const ctx = { ...context, window: { AnthroproceniaGeography: { getMapData: () => geography } } };
+  runInNewContext(source, ctx);
+  for (const [type, year, forbidden] of [['MAURYA', 1900, 'India'], ['PERSIA', -1500, 'Elam']]) {
+    const record = identity(type, type, 'Monarchy'); record[5] = `CIVILIZATION_${type}`;
+    let detail;
+    const label = ctx.countryName(record, 4, null, ctx.calendarEraKey(year), 'Capital', 5, 0, [],
+      { year, trace: value => { detail = value; } });
+    assert.notEqual(detail.countryRoot, forbidden);
+    assert.doesNotMatch(label, new RegExp(`\\b${forbidden}(?:n|ian)?\\b`, 'i'));
+  }
+  for (const era of ['', 'ANTIQUITY', 'EXPLORATION', 'MODERN']) {
+    let adjectiveDetail;
+    const adjectiveName = ctx.countryName(identity('Safehaven', 'Indian', 'Monarchy'), 12, null, era, '', 5, 0, [],
+      { trace: value => { adjectiveDetail = value; } });
+    assert.doesNotMatch(adjectiveName, /Indian/, 'a geographic demonym cannot become the sole visible cultural root');
+    assert.doesNotMatch(ctx.uniqueCountryNames(new Map([[0, adjectiveName]]), new Map([[0, adjectiveDetail]])).get(0), /Indian/);
+    for (let owner = 0; owner < 32; owner++) {
+      let detail;
+      ctx.countryName(identity('Persia', 'Persian', 'Monarchy'), 3, null, era, '', 5, owner, [],
+        { trace: value => { detail = value; } });
+      assert.notEqual(detail.countryRoot, 'Elam', 'cultural alternate roots are checked too');
+    }
+    for (const root of ['India', 'Outer Mongolia', 'Inner Mongolia', 'Lower Hanover', 'Africa Punica']) {
+      let detail;
+      const record = identity(root, root, 'Monarchy'); record[5] = 'CUSTOM';
+      ctx.countryName(record, 3, null, era, 'Capital', 5, 0, [], { trace: value => { detail = value; } });
+      assert.equal(detail.countryRoot, 'Capital', root);
+      ctx.countryName(record, 1, null, era, root, 1, 0, [], { trace: value => { detail = value; } });
+      assert.notEqual(detail.countryRoot, root, 'capital naming cannot supply a forbidden country root');
+      for (const retainGovernment of [false, true]) {
+        const names = new Map([[0, `The ${root} Kingdom`]]);
+        const details = new Map([[0, { countryRoot: `${root} Lands`, eraKey: era, retainGovernment,
+          categories: ['Culture'], capital: { name: 'Safehaven' } }]]);
+        const displayed = ctx.uniqueCountryNames(names, details).get(0);
+        assert.equal(displayed, retainGovernment ? 'Kingdom of Safehaven' : 'Safehaven');
+      }
+    }
+    const full = new Map([[0, 'Northern Mauryan Kingdom']]);
+    assert.equal(ctx.shortCountryLabels(full, new Map([[0, { base: 'India', eraKey: era }]])).get(0), full.get(0));
+  }
+});
+
+test('cached country names cannot bypass geography loaded after their first generation', () => {
+  let geography = null;
+  const saved = new Map();
+  const ctx = { ...context, window: { AnthroproceniaGeography: { getMapData: () => geography } },
+    rememberName: (key, value) => {
+      if (!saved.has(key)) saved.set(key, value);
+      return saved.get(key);
+    } };
+  runInNewContext(source + '\n' + slice('function rememberCountryName', 'const CIV_SINGULAR_POLITY_NAMES'), ctx);
+  const record = identity('Maurya', 'Mauryan', 'Monarchy');
+  const generate = () => ctx.rememberCountryName(0, record, 12, null, 'MODERN', 'Capital', 5, [], { year: 1900 });
+  assert.match(generate(), /India/);
+  geography = { subcontinents: [{ name: 'India' }] };
+  assert.doesNotMatch(generate(), /India/);
+  assert.equal(saved.size, 2, 'a changed geographic root policy invalidates the remembered name');
+});
+
+test('root restrictions preserve proper historical multiword names unrelated to qualified geographic regions', () => {
+  for (const root of ['Great Han', 'Western Han', 'Da Ming', 'Great Britain', 'Heian Japan', 'Al-Andalus', 'Qart Hadasht']) {
+    for (const era of ['ANTIQUITY', 'EXPLORATION', 'MODERN']) {
+      const record = identity(root, root, 'Monarchy'); record[5] = 'CUSTOM';
+      let detail;
+      const label = context.countryName(record, 2, null, era, 'Capital', 5, 0, [],
+        { trace: value => { detail = value; } });
+      assert.equal(detail.countryRoot, root);
+      const displayed = context.uniqueCountryNames(new Map([[0, label]]), new Map([[0, detail]])).get(0);
+      assert.equal(displayed, root === 'Da Ming' ? 'Ming' : root);
+    }
+  }
+});
+
+test('American names cannot reenter through cultural roots, island features, capitals or dated geographic substitutions', () => {
+  const geography = {
+    continents: [{ id: 'na', name: 'North America', tiles: [0, 1, 2] }],
+    regions: [{ name: 'Yucatan', continentId: 'na', tiles: [0] }, { name: 'Eire', continentId: 'na', tiles: [2] }],
+    features: [{ name: 'Editor Cay', type: 'island', tiles: [1] }],
+  };
+  const ctx = { ...context, window: { AnthroproceniaGeography: { getMapData: () => geography } } };
+  runInNewContext(source, ctx);
+  for (const era of ['', 'ANTIQUITY', 'EXPLORATION', 'MODERN']) {
+    const roots = new Set();
+    for (let owner = 0; owner < 64; owner++) {
+      let detail;
+      const label = ctx.countryName(identity('Maya', 'Mayan', 'Monarchy'), 3, null, era, '', 5, owner, [],
+        { trace: value => { detail = value; } });
+      roots.add(detail.countryRoot);
+      if (era !== 'MODERN') assert.doesNotMatch(label, /Yucat/);
+      const island = ctx.countryName(identity('Custom', 'Customian', 'Monarchy'), 3, null, era, '', 5, owner, ['Editor Cay'],
+        { placeKinds: { 'Editor Cay': 'island' }, trace: value => { detail = value; } });
+      if (era !== 'MODERN') assert.doesNotMatch(island, /Editor/);
+    }
+    assert.equal(roots.has('Yucatan'), era === 'MODERN');
+    if (era === 'MODERN') continue;
+    for (const duplicateContext of [{ kind: 'capital', capitalName: 'Yucatan' },
+      { kind: 'region', territoryName: 'Ireland', region: 'Irish' }]) {
+      let detail;
+      const label = ctx.countryName(identity('Custom', 'Customian', 'Monarchy'), 3, duplicateContext, era, '', 5, 0, [],
+        { year: -100, trace: value => { detail = value; } });
+      const names = new Map([[0, label], [1, label]]);
+      const details = new Map([0, 1].map(owner => [owner, { ...detail, duplicateContext, capital: { name: 'Yucatan' } }]));
+      assert.doesNotMatch([...ctx.uniqueCountryNames(names, details).values()].join(' '), /Yucat|Eire/);
+    }
+  }
+});
+
+test('Breton, Scottish, English and Maghrebi territories supply standalone roots with English titles', () => {
+  for (const [territoryName, region, expected] of [
+    ['Brittany', 'Breton', 'Bretons'], ['Scotland', 'Scottish', 'Scotland'],
+    ['England', 'English', 'England'], ['Maghreb', 'Maghrebi', 'Maghreb'],
+  ]) {
+    for (const [era, threshold] of [['ANTIQUITY', 4], ['EXPLORATION', 8], ['MODERN', 12]]) {
+      for (const [government, title] of [['Monarchy', 'Kingdom'], ['Classical Republic', 'Republic']]) {
+        const record = identity('Britain', 'British', government);
+        const datedRoot = territoryName === 'Scotland' && era !== 'MODERN' ? era === 'ANTIQUITY' ? 'Scotii' : 'Alba'
+          : territoryName === 'England' && era === 'ANTIQUITY' ? 'Britannia' : expected;
+        const datedAdjective = datedRoot === 'Scotii' ? 'Scotii' : datedRoot === 'Alba' ? 'Alban'
+          : datedRoot === 'Britannia' ? 'Britannic' : region;
+        for (const cities of [threshold - 1, threshold]) {
+          let detail;
+          const label = context.countryName(record, cities, { kind: 'region', territoryName, region },
+            era, 'Capital', 5, 0, [], { trace: value => { detail = value; } });
+          assert.equal(label, `The ${title} of ${datedRoot}`);
+          assert.equal(detail.countryRoot, datedRoot);
+          assert.equal(detail.countryAdjective, datedAdjective);
+          const displayed = context.uniqueCountryNames(new Map([[0, label]]), new Map([[0, detail]])).get(0);
+          assert.equal(displayed, cities < threshold ? datedRoot : `${title} of ${datedRoot}`);
+          assert.doesNotMatch(displayed, /British|Welsh|Maghrebian|Scottish Scotland|English England/);
+        }
+      }
+    }
+    let choices = 0;
+    for (let owner = 0; owner < 64; owner++) {
+      let detail;
+      const label = context.countryName(identity('Custom', 'Customian', 'Monarchy'), 3, null, '', 'Capital', 5,
+        owner, [territoryName], { trace: value => { detail = value; } });
+      if (!detail.categories.includes('Geography')) continue;
+      choices++;
+      assert.equal(detail.countryRoot, expected);
+      assert.equal(detail.countryAdjective, region);
+      assert.doesNotMatch(label, /Custom/);
+      assert.equal(context.uniqueCountryNames(new Map([[owner, label]]), new Map([[owner, detail]])).get(owner), expected);
+    }
+    assert.ok(choices > 0, `${territoryName} remains a reachable controlled-region root`);
+  }
+});
+
+test('territorial roots stay unique and deterministic when countries share subregions', () => {
+  const names = new Map([[0, 'British'], [1, 'British'], [2, 'British']]);
+  const details = new Map([0, 1, 2].map(owner => [owner, { countryRoot: 'British',
+    duplicateContext: { kind: 'region', territoryName: owner === 2 ? 'Scotland' : 'Brittany' } }]));
+  const resolved = context.uniqueCountryNames(names, details);
+  assert.deepEqual([...resolved.values()], ['Bretons', 'Bretons (2)', 'Scotland']);
+  assert.deepEqual([...context.uniqueCountryNames(new Map([...names].reverse()), details)], [...resolved]);
+});
+
+test('regional, subregional and island country roots use earlier identities without changing map or city names', () => {
+  for (const [place, antiquity, exploration] of [
+    ['Scotland', 'Scotii', 'Alba'], ['Ireland', 'Eire', 'Eire'],
+  ]) {
+    for (const [era, expected] of [['ANTIQUITY', antiquity], ['EXPLORATION', exploration], ['MODERN', place]]) {
+      for (const island of [false, true]) {
+        const record = identity('Custom', 'Customian', 'Monarchy');
+        let detail;
+        const duplicate = { kind: 'region', territoryName: place, region: context.continentDemonym(place), island };
+        const label = context.countryName(record, 4, duplicate, era, 'Scotland', 5, 0, [],
+          { trace: value => { detail = value; } });
+        assert.equal(detail.countryRoot, expected, `${place}, ${era}, island=${island}`);
+        assert.equal(label, `${island ? '' : 'The '}Kingdom of ${expected}`);
+        assert.equal(duplicate.territoryName, place, 'the geographic data itself is never rewritten');
+        assert.doesNotMatch(label, /Scottish Scotii|Irish Eire/);
+
+        let selected = 0;
+        for (let owner = 0; owner < 16; owner++) {
+          const generated = context.countryName(record, 4, null, era, 'Capital', 5, owner, [place],
+            { placeKinds: { [place]: island ? 'island' : 'region' }, trace: value => { detail = value; } });
+          if (!detail.categories.includes('Geography')) continue;
+          selected++;
+          assert.equal(detail.countryRoot, expected);
+          assert.match(generated, new RegExp(`of ${expected}$`));
+        }
+        assert.ok(selected > 0, 'controlled regions and subregions use the same era-aware roots as duplicates');
+      }
+    }
+    assert.equal(context.countryName(identity('Custom', 'Customian', ''), 1, null, 'ANTIQUITY', place, 2), place,
+      'small-capital naming is not a geographic-country substitution');
+    for (const government of ['Chiefdom', 'Theocracy', 'Classical Republic']) {
+      const label = context.countryName(identity('Custom', 'Customian', government), 4,
+        { kind: 'region', territoryName: place, region: context.continentDemonym(place), island: true },
+        'ANTIQUITY', 'Capital', 5, 0);
+      assert.match(label, new RegExp(`of ${antiquity}$`), 'non-monarchic islands also display the substituted root');
+      assert.match(label, /Chiefdoms?|Theocracy|Republic/);
+    }
+  }
+});
+
+test('later official, authored and alternate country roots are detected, including multiword island names', async () => {
+  for (const [place, expected] of [
+    ['Southern Alba', 'Southern Scotii'], ['Western Hibernia', 'Western Eire'],
+    ['Eastern Preussen', 'Eastern Suebia'], ['Northern Brandenburg', 'Northern Suebia'],
+    ['Southern Hawaiian Islands', 'Southern Hawaiki'], ['Northern Nusantara', 'Northern Taruma'],
+    ['Western France', 'Western Gallia'], ['Eastern Sweden', 'Eastern Suiones'],
+    ['Northern Kazakhstan', 'Northern Kangju'], ['Western Colombia', 'Western Herrera'],
+  ]) {
+    assert.equal(context.geographicCountryRoot(place, 'ANTIQUITY')?.native, expected, place);
+    assert.equal(context.geographicCountryRoot(place, 'MODERN'), null, 'modern names never receive prehistoric substitutes');
+  }
+  for (const [place, expected] of [['Northern Nusantara', 'Northern Mataram'],
+    ['Western France', 'Western Francia'], ['Northern Ireland', 'Northern Eire']]) {
+    assert.equal(context.geographicCountryRoot(place, 'EXPLORATION')?.native, expected);
+  }
+  const transitions = await readFile(new URL('../anthroprocenia/config/CivilizationTransitions.sql', import.meta.url), 'utf8');
+  const official = new Set([...transitions.matchAll(/\('AGE_(?:EXPLORATION|MODERN)','CIVILIZATION_(?!ANTHRO_)([^']+)'/g)]
+    .map(match => match[1].replace(/_/g, ' ')));
+  const authored = (await Promise.all(['exploration', 'modern'].map(async era =>
+    JSON.parse(await readFile(new URL(`../tools/civilizations-${era}-additions.json`, import.meta.url), 'utf8'))))).flat();
+  for (const name of [...official, ...authored.map(civ => civ.name)]) {
+    assert.ok(context.geographicCountryRoot(name, 'ANTIQUITY'), `${name}: a later selectable civilization is recognized`);
+  }
+  const canonical = value => {
+    const key = value.replace(/^CIVILIZATION_/i, '').replace(/[^a-z0-9]/gi, '').toUpperCase().replace(/^ANTHRO/, '');
+    const alias = context.rootAliases[key] || key;
+    return POLITY_KEY_ALIASES[alias] || alias;
+  };
+  const normalize = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]/gi, '').toLowerCase();
+  const ancientNames = new Set(Object.entries(context.countryRoots)
+    .filter(([owner]) => CIV_POLITY_AGES[canonical(owner)] === 'ANTIQUITY')
+    .flatMap(([, roots]) => roots.flatMap(root => root.map(normalize))));
+  for (const [owner, roots] of Object.entries(context.countryRoots)) {
+    if (!['EXPLORATION', 'MODERN'].includes(CIV_POLITY_AGES[canonical(owner)])) continue;
+    for (const [root] of roots) {
+      if (ancientNames.has(normalize(root))) continue;
+      assert.ok(context.geographicCountryRoot(root, 'ANTIQUITY'), `${owner}: optional ${root} is recognized`);
+    }
+  }
+  assert.equal(context.geographicCountryRoot('Balearic Islands', 'ANTIQUITY'), null, 'Island is not a suffix referring to Iceland');
+  assert.equal(context.geographicCountryRoot('Eastern Europe', 'ANTIQUITY'), null, 'unrelated geography stays unchanged');
+  assert.equal(context.geographicCountryRoot('Roma', 'ANTIQUITY'), null, 'same-Age country roots stay available');
+  assert.equal(context.geographicCountryRoot('Northern Heian Japan', 'ANTIQUITY'), null, 'available multiword identities protect their constituent roots');
+  assert.equal(context.geographicCountryRoot('Northern England', 'EXPLORATION'), null, 'the country becomes available in its own Age');
+});
+
+test('compaction, uniqueness and inferred dates cannot restore the future geographic name', () => {
+  const names = new Map(), details = new Map();
+  for (const [owner, territoryName] of [[0, 'Scotland'], [1, 'Ireland'], [2, 'Scotland']]) {
+    let detail;
+    const label = context.countryName(identity('Custom', 'Customian', 'Monarchy'), 3,
+      { kind: 'region', territoryName, region: context.continentDemonym(territoryName) }, '', '', 5, owner, [],
+      { year: -100, trace: value => { detail = value; } });
+    names.set(owner, label);
+    details.set(owner, { ...detail, duplicateContext: { kind: 'region', territoryName, region: context.continentDemonym(territoryName) } });
+  }
+  const resolved = context.uniqueCountryNames(names, details);
+  assert.deepEqual([...resolved.values()], ['Scotii', 'Eire', 'Scotii (3)']);
+  assert.deepEqual([...context.uniqueCountryNames(new Map([...names].reverse()), details)], [...resolved]);
+  assert.doesNotMatch([...resolved.values()].join(' '), /Scotland|Scottish|Ireland/);
+  let detail;
+  assert.equal(context.countryName(identity('Custom', 'Customian', ''), 3, null, 'ANTIQUITY', '', 5, 0, [],
+    { territorialIdentity: { name: 'Ireland', adjective: 'Irish' }, trace: value => { detail = value; } }),
+  'Eire');
+  assert.equal(detail.countryRoot, 'Eire');
 });
 
 test('island roots replace the cultural root and keep government words, including plural island groups', () => {
@@ -1001,7 +1443,7 @@ test('place and civilization inflections share one root without deleting unrelat
   const label = context.countryName(record, 4, { kind: 'region', region: 'Sumatran', territoryName: 'Sumatra' },
     '', 'Capital', 5, 0);
   assert.match(label, /Sumatran/);
-  assert.match(label, /Java/);
+  assert.doesNotMatch(label, /Java/);
 });
 
 test('acquiring an island supplies a name only above half of the acquiring civilization territory at that recorded frame', () => {
@@ -1067,4 +1509,143 @@ test('predecessor roots like Elam and Qin yield to their mature successors above
       { trace: value => { detail = value; } });
     assert.equal(detail.countryRoot, early, 'four settlements still carry the ancestral root');
   }
+});
+const eraOfYear = year => year < 400 ? 'ANTIQUITY' : year < 1750 ? 'EXPLORATION' : 'MODERN';
+const datedName = (type, year, government = 'Monarchy', cities = 2, owner = 3, duplicateContext = null) => {
+  const record = identity('Unused', 'Unused', government);
+  record[5] = type;
+  let detail;
+  const label = context.countryName(record, cities, duplicateContext, eraOfYear(year), 'Capital', 5, owner, [],
+    { year, trace: value => { detail = value; } });
+  return { label, root: detail.countryRoot, adjective: detail.countryAdjective };
+};
+
+test('a country bears the realm that held its homeland in the chronicled year', () => {
+  const sequence = (type, years) => years.map(year => datedName(type, year).root);
+  assert.deepEqual(sequence('CIVILIZATION_GREECE', [-1700, -1101, -300, 500, 1900]),
+    ['Mycenae', 'Mycenae', 'Macedon', 'Byzantium', 'Greece'], 'the Greeks are Mycenaean until the Bronze Age ends');
+  assert.deepEqual(sequence('CIVILIZATION_HAN', [-2000, -1500, -1000, -221, -202, 100, 700, 1400, 1700, 1950]),
+    ['Xia', 'Shang', 'Zhou', 'Qin', 'Han', 'Han', 'Tang', 'Ming', 'Qing', 'China']);
+  assert.deepEqual(sequence('CIVILIZATION_ANTHRO_OSHARA', [-4000, -500, 900]), ['Oshara', 'Hisatsinom', 'Pueblo']);
+  assert.deepEqual(sequence('CIVILIZATION_ANTHRO_PUEBLO', [-4000, 900]), ['Oshara', 'Pueblo']);
+  assert.equal(datedName('CIVILIZATION_ANTHRO_APACHE', 1800).adjective, 'Apache');
+  assert.match(datedName('CIVILIZATION_GREECE', -1700).label, /Mycenae/);
+  assert.doesNotMatch(datedName('CIVILIZATION_GREECE', -1700).label, /Greek|Hellen|Unused/);
+  const shang = Array.from({ length: 40 }, (_, owner) => datedName('CIVILIZATION_HAN', -1500, 'Monarchy', 8, owner).label);
+  assert.ok(shang.every(label => /\bShang\b/.test(label) && !/Shangs/.test(label)), 'a dated realm never inflects');
+  assert.ok(shang.some(label => / of Shang$/.test(label)), 'a dated realm stands by its own name after "of"');
+  const byzantine = Array.from({ length: 40 }, (_, owner) => datedName('CIVILIZATION_GREECE', 500, 'Classical Republic', 5, owner).label);
+  assert.ok(byzantine.every(label => !/ of Byzantines?$/.test(label)), byzantine.join('; '));
+  for (const year of [-1700, -1500, 100]) {
+    assert.equal(datedName('CIVILIZATION_HAN', year).label, datedName('CIVILIZATION_HAN', year).label, 'dated names never reroll');
+  }
+  assert.equal(context.countryName(identity('Han', 'Han', 'Monarchy'), 2, null, '', 'Capital', 5, 3),
+    context.countryName(identity('Han', 'Han', 'Monarchy'), 2, null, '', 'Capital', 5, 3, [], { year: undefined }),
+    'a turn with no chronicled year keeps the traditional names');
+  assert.equal(context.polityRootAt('CIVILIZATION_UNKNOWN_PEOPLE', 100), null);
+  assert.equal(context.polityRootAt('CIVILIZATION_HAN', NaN), null);
+});
+
+test('early timelines use local cultural and geographic proxies instead of English archaeological labels', () => {
+  const archaeological = /\b(?:Windmill Hill|Bell Beaker|Beaker|Corded Ware|Globular Amphora|Grooved Ware|Urnfield|Funnelbeaker|Deer Stone|Slab Grave|Basketmaker|Plainware|Single Grave|Pitted Ware|Battle Axe|Dagger|Tumulus|Catacomb|Savannah River|Marcey Creek|Popes Creek|Mockley|Potomac Creek|Watson Brake|Poverty Point|Adena|Hopewell|Woodland|Glacial Kame|Fort Ancient|Laurentian|Meadowood|Point Peninsula|Maritime Archaic|Point Revenge|Pre-Dorset|Dorset|Thule|Shield Archaic|Moresby|Graham|Oxbow|McKean|Pelican Lake|Besant|Wilton)\b/i;
+  for (const [key, timeline] of Object.entries(context.CIV_POLITY_TIMELINES)) {
+    for (const [year, root, adjective] of timeline) {
+      if (year >= 1750) continue;
+      assert.doesNotMatch(`${root} ${adjective}`, archaeological, `${key} ${year}`);
+      assert.doesNotMatch(root, /\b(?:Golden Horde|Northern Wei|Northern Yuan|Great Bulgaria|Lower Lorraine|New Spain|New Granada)\b/);
+    }
+  }
+  for (const [key, year, expected] of [
+    ['BRITONS', -4000, 'Hafren'], ['SCOTLAND', -3000, 'Arcaibh'],
+    ['PRUSSIA', -4000, 'Baalberge'], ['SLAVIC', -3000, 'Kujawy'], ['RUS', -2500, 'Dnipro'],
+    ['MONGOLIA', -1000, 'Khangai'], ['MONGOLIA', -500, 'Khentii'],
+    ['OSHARA', -500, 'Hisatsinom'], ['TONGA', 1, 'Tongatapu'], ['AZTEC', 1600, 'Nueva Espana'],
+  ]) {
+    const result = datedName(`CIVILIZATION_ANTHRO_${key}`, year, 'Monarchy', 4);
+    assert.equal(result.root, expected);
+    assert.doesNotMatch(result.label, archaeological);
+    assert.match(result.label, /\b(Kingdom|Realm|Crown|Crownlands|Principality|Duchy|Dominion)\b/);
+  }
+});
+
+test('local prehistoric proxies do not replace modern country names or claim known prehistoric endonyms', () => {
+  for (const [type, root] of [
+    ['GREECE', 'Greece'], ['HAN', 'China'], ['MEIJI', 'Nihon'], ['MEXICO', 'Mexico'],
+    ['ENGLAND', 'Great Britain'], ['SCOTLAND', 'Scotland'], ['RUSSIA', 'Rossiya'],
+    ['BERBER', 'Morocco'], ['OSHARA', 'Pueblo'], ['APACHE', 'Apache'], ['AMERICA', 'United States'],
+  ]) assert.equal(datedName(`CIVILIZATION_${type}`, 2026).root, root);
+  assert.equal(context.polityRootAt('CIVILIZATION_ANTHRO_CALEDONIA', -2500)[3], undefined);
+  assert.equal(context.polityRootAt('CIVILIZATION_ANTHRO_GAELS', -2500)[3], undefined);
+  assert.equal(context.polityRootAt('CIVILIZATION_ANTHRO_CALEDONIA', 900)[3], true);
+  assert.equal(context.polityRootAt('CIVILIZATION_ANTHRO_GAELS', 200)[3], true);
+  const identityRecord = identity('Britons', 'British', 'Monarchy');
+  identityRecord[5] = 'CIVILIZATION_ANTHRO_BRITONS';
+  const catalog = context.countryNameCatalogFor({ identity: identityRecord, owner: 0, cityCount: 2,
+    eraKey: 'ANTIQUITY', capital: { name: 'Capital', population: 5 }, regionalRoots: [], facts: { year: -4000 } },
+    datedName(identityRecord[5], -4000).label);
+  assert.match(catalog.note, /proxies, not historically attested prehistoric endonyms/);
+  assert.match(catalog.note, /Government titles remain in English/);
+});
+
+test('every people has an ordered timeline whose every dated name is well formed', () => {
+  const timelines = Object.entries(context.CIV_POLITY_TIMELINES);
+  assert.ok(timelines.length >= 100);
+  for (const [key, timeline] of timelines) {
+    assert.ok(timeline.length > 0, key);
+    for (let index = 0; index < timeline.length; index++) {
+      const [start, root, adjective] = timeline[index];
+      assert.ok(Number.isInteger(start) && root && adjective, `${key} ${index}`);
+      assert.doesNotMatch(root, /\b(Kingdom|Empire|Republic|Dynasty|Khanate|Sultanate|Caliphate)\b/, `${key} ${root} carries no title`);
+      if (index) assert.ok(start > timeline[index - 1][0], `${key} is ordered at ${root}`);
+      for (const [government, cities] of [['', 1], ['Monarchy', 2], ['Classical Republic', 5], ['Despotism', 16]]) {
+        const { label } = datedName(`CIVILIZATION_${key}`, start, government, cities);
+        assert.doesNotMatch(label, /Unused|undefined|null|[{}]|\s{2}|^\s|\s$/, `${key} ${start}: ${label}`);
+        assert.ok(timeline[index][3] || label.includes(root) || label.includes(adjective) || label.includes('Capital') ||
+          !context.countryRootNameAllowed(root, context.calendarEraKey(start)),
+          `${key} ${start}: ${label} names ${root}`);
+      }
+    }
+  }
+  for (const key of ['GREECE', 'HAN', 'ROME', 'EGYPT', 'PERSIA', 'OSHARA', 'PUEBLO', 'APACHE', 'BRITONS', 'NORDIC']) {
+    assert.equal(context.polityTimeline(`CIVILIZATION_${key}`) || context.polityTimeline(`CIVILIZATION_ANTHRO_${key}`),
+      context.CIV_POLITY_TIMELINES[key], key);
+  }
+});
+
+test('every selectable official and authored civilization resolves by its actual database key', async () => {
+  const catalog = async name => JSON.parse(await readFile(new URL(`../tools/${name}.json`, import.meta.url), 'utf8'));
+  const official = (await catalog('official-icon-catalog')).entries.filter(entry => entry.category === 'civ' && entry.key !== 'CIVILIZATION_RANDOM');
+  const authored = (await Promise.all(['civilizations', ...['antiquity', 'exploration', 'modern']
+    .map(era => `civilizations-${era}-additions`)].map(catalog))).flat();
+  for (const type of [...official.map(entry => entry.key), ...authored.map(civ => `CIVILIZATION_ANTHRO_${civ.key}`)]) {
+    assert.ok(context.polityTimeline(type), type);
+  }
+  assert.equal(context.polityRootAt('CIVILIZATION_ANTHRO_PUEBLO', 1700)[1], 'Pueblo');
+  assert.equal(context.polityRootAt('CIVILIZATION_ANTHRO_APACHE', 1900)[1], 'Apache');
+});
+
+test('peoples under one realm in the same year collide as duplicates, and the catalog lists each era with its span', () => {
+  const entry = (type, year) => ({ owner: 1, identity: Object.assign(identity('Unused', 'Unused', 'Monarchy'), { 5: type }),
+    cityCount: 3, year, capital: { name: 'Capital', population: 5 } });
+  assert.equal(context.duplicateCivKey(entry('CIVILIZATION_HAN', 1400), 'EXPLORATION'),
+    context.duplicateCivKey(entry('CIVILIZATION_MING', 1400), 'EXPLORATION'), 'Han and Ming peoples are both Ming in 1400');
+  assert.notEqual(context.duplicateCivKey(entry('CIVILIZATION_HAN', -1500), 'ANTIQUITY'),
+    context.duplicateCivKey(entry('CIVILIZATION_HAN', 100), 'ANTIQUITY'));
+  const record = identity('Han', 'Han', 'Monarchy');
+  record[5] = 'CIVILIZATION_HAN';
+  const detail = { identity: record, cityCount: 2, eraKey: 'ANTIQUITY', owner: 3, capital: { name: 'Capital', population: 5 },
+    duplicateContext: null, regionalRoots: [], facts: { year: -1500 } };
+  const current = datedName('CIVILIZATION_HAN', -1500).label;
+  const catalog = context.countryNameCatalogFor(detail, current);
+  const row = catalog.rows.find(candidate => candidate.current);
+  assert.equal(row.name, current);
+  assert.ok(row.categories.includes('Era'));
+  assert.match(row.conditions[0], /^Borne from 1600 BCE until 1046 BCE\. /);
+  for (const root of ['Xia', 'Shang', 'Zhou', 'Qin', 'Han', 'Tang', 'Ming', 'Qing', 'China']) {
+    assert.ok(catalog.rows.some(candidate => candidate.name.includes(root) || candidate.name.includes('Chinese')), root);
+  }
+  assert.ok(catalog.rows.some(candidate => /^Borne until 1600 BCE\. /.test(candidate.conditions[0])), 'the first realm has no beginning');
+  assert.ok(catalog.rows.some(candidate => /^Borne from 1912 CE onward\. /.test(candidate.conditions[0])), 'the last realm has no end');
+  assert.match(catalog.note, /Xia, Shang, Zhou and Qin before the Han/);
+  assert.doesNotMatch(`${catalog.note} ${catalog.rules.map(rule => rule.description).join(' ')}`, /\b(game|mod|simulation|player)\b/i);
 });

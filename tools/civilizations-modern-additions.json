@@ -18,7 +18,7 @@
     "key": "IRELAND_MODERN", "name": "Ireland", "adjective": "Irish", "age": "MODERN", "donor": "AMERICA",
     "attributes": ["CULTURAL", "ECONOMIC"], "ability": ["Learning and Cooperation", "CULTURE", 3],
     "cities": ["Dublin", "Cork", "Limerick", "Galway", "Waterford", "Sligo", "Dundalk", "Kilkenny"],
-    "unit": "Irish Volunteer", "donors": ["LINE_INFANTRY", "RIFLEMAN", "INFANTRY_COMPANY"],
+    "unit": "Óglaigh na hÉireann", "donors": ["LINE_INFANTRY", "RIFLEMAN", "INFANTRY_COMPANY"],
     "scout": "Coastal Surveyor",
     "buildings": [["Mechanics Institute", "SCHOOLHOUSE", "SCIENCE"], ["Cooperative Creamery", "GROCER", "FOOD"]],
     "quarter": "Civic Square", "quarterYield": "CULTURE",
@@ -174,7 +174,7 @@
     "attributes": ["SCIENTIFIC", "ECONOMIC"], "ability": ["Ore and Public Learning", "SCIENCE", 3],
     "cities": ["Stockholm", "Gothenburg", "Malmö", "Uppsala", "Norrköping", "Falun", "Gävle", "Örebro"],
     "unit": "Indelt soldat", "donors": ["LINE_INFANTRY", "RIFLEMAN", "INFANTRY_COMPANY"], "models": ["LINE_INFANTRY", "RIFLEMAN", "INFANTRY_COMPANY"],
-    "scout": "Surveyor", "buildings": [["Motala Verkstad", "IRONWORKS", "PRODUCTION"], ["Folkhögskola", "SCHOOLHOUSE", "SCIENCE"]],
+    "scout": "Landtmätare", "buildings": [["Motala Verkstad", "IRONWORKS", "PRODUCTION"], ["Folkhögskola", "SCHOOLHOUSE", "SCIENCE"]],
     "quarter": "Bruk", "quarterYield": "SCIENCE",
     "civics": ["Forest and Foundry", "Popular Education", "Parliamentary Reform"],
     "traditions": [["Precision Engineering", "PRODUCTION"], ["Study Associations", "SCIENCE"], ["Cooperative Provision", "FOOD"]],
@@ -296,5 +296,20 @@
     "intro": "Along the forested inlets of Haida Gwaii, cedar becomes house, canoe, and a lasting record of skilled hands. Ocean routes carry visitors, goods, and obligations between communities. Sustain the knowledge behind that craftsmanship, defend the sovereignty of your households, and meet a changing coast without surrendering the right to shape its future.",
     "overview": "Monumental cedar architecture, ocean-going canoes, carving traditions, and coastal exchange sustain Haida communities. Woodlands support skilled craft and maritime work. The Haida remain a living people with distinct traditions and continuing sovereignty.",
     "note": "Village labels include historical communities and current English transliterations, not interchangeable clan identities. The Inuit predecessor path is a broad northern maritime gameplay connection, not linguistic or genealogical descent. Original carved motifs do not reproduce an identified family crest; native American 3D models remain approximations."
+  },
+  {
+    "key": "APACHE", "name": "Apache", "adjective": "Apache", "age": "MODERN", "donor": "AMERICA",
+    "attributes": ["MILITARISTIC", "CULTURAL"], "ability": ["Homelands of the Ndé", "CULTURE", 3],
+    "cities": ["Whiteriver", "Mescalero", "Dulce", "San Carlos", "Cibecue", "Ojo Caliente", "Bylas", "Camp Verde"],
+    "unit": "Ndé Mountain Rifleman", "donors": ["LINE_INFANTRY", "RIFLEMAN", "INFANTRY_COMPANY"],
+    "scout": "Ndé Tracker",
+    "buildings": [["Gowa", "CITY_PARK", "HAPPINESS"], ["Basket Weavers' Ramada", "MUSEUM", "CULTURE"]],
+    "quarter": "Gota", "quarterYield": "HAPPINESS",
+    "civics": ["Mountain Homelands", "Coiled Basketry", "Enduring Nations"],
+    "traditions": [["Gathered Provisions", "FOOD"], ["Basket Makers", "CULTURE"], ["Mountain Strongholds", "PRODUCTION"]],
+    "motif": "mesa",
+    "intro": "From pine-dark mountains to the desert floor, every spring, ridge, and canyon has a name, and every name holds a story worth remembering. Households gather in family camps, roast the mescal harvest, and weave baskets that hold water as surely as memory. Move lightly, guard the high places, and keep your people together on the land that made them, whatever the age demands.",
+    "overview": "The Ndé peoples, among them Chiricahua, Mescalero, Jicarilla, Lipan, and Western Apache, sustain family camps across mountain and desert homelands. Wooded and brush country deepens cultural strength, herds and gathered mescal feed households, and skilled riflemen move quickly to defend high ground. Basketry, kinship, and knowledge of place carry distinct living nations through an age of upheaval and renewal.",
+    "note": "Apache names several distinct peoples, including Chiricahua, Mescalero, Jicarilla, Lipan, and Western Apache groups; they were never one centralized state. The White Mountain Apache Tribe uses gowa for a home; gota is an ethnographic transcription for a Western Apache extended family cluster. Neither term is assigned to all Apache languages. Ndé Mountain Rifleman and Ndé Tracker are descriptive gameplay labels, not attested ranks. Settlement labels are present-day community seats and historic homelands, not the cities of an empire. The Modern kit spans nineteenth-century resistance, forced removal and confinement, and later ranching and self-government. Pueblo and Navajo transition paths are regional gameplay options, not claims of ancestry or absorption. Native donor models and rifle tiers are visual approximations."
   }
 ]

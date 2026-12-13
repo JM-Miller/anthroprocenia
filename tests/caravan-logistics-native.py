@@ -104,6 +104,9 @@ class CaravanNative(unittest.TestCase):
                 expected_moves = {unit: 0 if moves == 0 else
                                   1 + max(0, moves - original_moves.get(replacements.get(unit), moves))
                                   for unit, moves in original_moves.items()}
+                for unit, domain in db.execute("SELECT UnitType,Domain FROM Units"):
+                    if unit.startswith("UNIT_ANTHRO_RESEARCH_") and domain == "DOMAIN_LAND" and original_moves[unit] > 2:
+                        expected_moves[unit] = 2
                 self.assertEqual(dict(db.execute("SELECT UnitType,BaseMoves FROM Units")), expected_moves)
                 self.assertTrue(any(moves > 1 for moves in expected_moves.values()), "unique advantages survive")
                 self.assertEqual(list(map(tuple, db.execute("SELECT * FROM Routes"))), original_routes)
@@ -134,6 +137,32 @@ class CaravanNative(unittest.TestCase):
             self.assertEqual(db.execute("SELECT Cost FROM Unit_Costs WHERE UnitType=? AND YieldType='YIELD_GOLD'",
                                         (unit,)).fetchone()[0], expected)
         self.assertEqual(db.execute("SELECT Cost FROM Unit_Costs WHERE UnitType='UNIT_SETTLER' AND YieldType='YIELD_GOLD'").fetchone()[0], 8)
+
+    def test_starting_raider_retired_clubman_and_conditional_road_movement(self):
+        db = self.database("antiquity")
+        db.executescript(FINAL_SQL)
+        self.assertFalse(db.execute("SELECT 1 FROM ProgressionTreeNodeUnlocks WHERE TargetType IN "
+                                    "('UNIT_ANTHRO_RAIDER','UNIT_ANTHRO_CLUBMAN')").fetchall())
+        self.assertEqual(db.execute("SELECT Combat FROM Unit_Stats WHERE UnitType='UNIT_ANTHRO_RAIDER'").fetchone()[0],
+                         db.execute("SELECT Combat FROM Unit_Stats WHERE UnitType='UNIT_WARRIOR'").fetchone()[0])
+        self.assertEqual(tuple(db.execute("SELECT CanTrain,CanPurchase FROM Units WHERE "
+                                         "UnitType='UNIT_ANTHRO_CLUBMAN'").fetchone()), (0, 0))
+        for age in native.AGES:
+            with self.subTest(age=age):
+                db = self.database(age)
+                db.executescript(FINAL_SQL)
+                load_effect_rows(db, MOD / "data" / "unit-movement-logistics-gameeffects.xml")
+                self.assertEqual({row[0] for row in db.execute("SELECT TraitType FROM TraitModifiers WHERE "
+                    "ModifierId='MOD_ANTHRO_ROAD_MOVEMENT'")},
+                    {"TRAIT_LEADER_MAJOR_CIV", "TRAIT_LEADER_MINOR_CIV", "TRAIT_LEADER_INDEPENDENT"})
+        effect = ET.parse(MOD / "data" / "unit-movement-logistics-gameeffects.xml").getroot()[0]
+        self.assertEqual(effect.get("collection"), "COLLECTION_PLAYER_UNITS")
+        self.assertEqual(effect.get("effect"), "EFFECT_UNIT_ADJUST_MOVEMENT")
+        self.assertIsNone(effect.get("permanent"))
+        requirement = effect.find("e:SubjectRequirements/e:Requirement", NS)
+        self.assertEqual(requirement.get("type"), "REQUIREMENT_PLOT_HAS_ROUTE_TYPE")
+        self.assertEqual(requirement.findtext("e:Argument[@name='RouteType']", namespaces=NS), "ROUTE_ROAD")
+        self.assertEqual(effect.findtext("e:Argument[@name='Amount']", namespaces=NS), "1")
 
     def test_base_movement_does_not_modify_promotions_or_restoration_effects(self):
         db = self.database("modern")
@@ -222,6 +251,40 @@ class CaravanNative(unittest.TestCase):
                                    "AND Tag='UNIT_CLASS_ANTHRO_AI_SHIPMENT'").fetchall())
         self.assertEqual(tuple(db.execute("SELECT MinNumber,MaxNumber FROM OpTeamRequirements "
                                           "WHERE ClassTag='UNIT_CLASS_ANTHRO_AI_CARAVAN'").fetchone()), (0, 1))
+
+    def test_field_logistics_targets_every_ranged_weapon_and_packed_missionary_lines(self):
+        effects = ET.parse(MOD / "data" / "field-logistics-gameeffects.xml").getroot()
+        discovery = effects.find("e:Modifier[@id='MOD_ANTHRO_MISSIONARY_DISCOVERY']", NS)
+        self.assertEqual(discovery.get("effect"), "EFFECT_PLAYER_GRANT_YIELD")
+        self.assertEqual({a.get("name"): a.text for a in discovery.findall("e:Argument", NS)},
+                         {"YieldType": "YIELD_CULTURE", "Amount": "1"})
+        repeat = discovery.find("e:SubjectRequirements/e:Requirement", NS)
+        self.assertEqual(repeat.get("type"), "REQUIREMENT_PLAYER_PLOTS_REVEALED_ARE_X")
+        self.assertEqual({a.get("name"): a.text for a in repeat},
+                         {"PlotsRevealed": "1", "Repeatable": "True", "ExcludeSharedVis": "True"})
+        for age in native.AGES:
+            with self.subTest(age=age):
+                db = self.database(age)
+                ranged = {r[0] for r in db.execute(
+                    "SELECT UnitType FROM Unit_Stats WHERE Range>0 AND (RangedCombat>0 OR Bombard>0)")}
+                tagged = {r[0] for r in db.execute(
+                    "SELECT Type FROM TypeTags WHERE Tag='UNIT_CLASS_ANTHRO_RANGED_ATTACK'")}
+                self.assertEqual(tagged, ranged)
+                self.assertTrue(db.execute(
+                    "SELECT 1 FROM TypeTags JOIN TypeTags AS siege ON TypeTags.Type=siege.Type "
+                    "WHERE TypeTags.Tag='UNIT_CLASS_ANTHRO_RANGED_ATTACK' AND siege.Tag='UNIT_CLASS_SIEGE'").fetchall())
+                self.assertTrue(db.execute(
+                    "SELECT 1 FROM TraitModifiers WHERE TraitType=? AND ModifierId='MOD_ANTHRO_MISSIONARY_DISCOVERY'",
+                    ("TRAIT_" + age.upper() + "_CIV",)).fetchall())
+                missionary = db.execute(
+                    "SELECT 1 FROM TypeTags WHERE Type='UNIT_MISSIONARY' AND Tag='UNIT_CLASS_ANTHRO_MISSIONARY'").fetchall()
+                self.assertEqual(bool(missionary), age == "exploration")
+                requirements = dict(db.execute(
+                    "SELECT RequirementId,RequirementType FROM RequirementSetRequirements "
+                    "JOIN Requirements USING(RequirementId) WHERE RequirementSetId='REQSET_ANTHRO_MISSIONARY_LINES'"))
+                self.assertEqual(requirements, {
+                    "REQ_ANTHRO_MISSIONARY_LINE": "REQUIREMENT_UNIT_TYPE_MATCHES",
+                    "REQ_ANTHRO_PACKED_MISSIONARY": "REQUIREMENT_UNIT_HAS_PACKED_UNITS_BY_TAGS_OR_CORE_CLASSES"})
 
 
 if __name__ == "__main__":

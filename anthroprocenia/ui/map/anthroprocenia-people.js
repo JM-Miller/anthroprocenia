@@ -449,7 +449,7 @@ export function leaderRole(opts) {
   if (opts.home === 'center') return ['Governor', 'Deputy Governor'][index] || '';
   if (opts.home !== 'unit' || !opts.unit) return '';
   const sub = opts.unit.sub || '';
-  if (sub === 'commander') return ['Commander', "Commander's Scribe", "Commander's Aide"][index] || '';
+  if (sub === 'commander') return ['Transport Unit', "Transport Unit's Scribe", "Transport Unit's Aide"][index] || '';
   if (CIVILIAN_UNITS.has(sub)) return '';
   const rome = /ROM/.test(String(opts.civKey || '').toUpperCase());
   if (sub === 'naval') return ['Ship\'s Captain', 'First Mate'][index] || '';

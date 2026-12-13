@@ -1,4 +1,5 @@
 import { uiGlyph } from './anthroprocenia-ui.js';
+import { syncNegotiationDebugButton } from '../diplomacy/negotiation-debug.js';
 
 export const CIV_SWITCH_PAUSE_STYLES = `
 #pause-menu-button-container.anthroprocenia-pause-buttons {
@@ -27,6 +28,7 @@ export const CIV_SWITCH_PAUSE_STYLES = `
 `;
 
 export function syncCivSwitchPauseMenu(container, document, localize, activate) {
+  syncNegotiationDebugButton(container, document);
   let button = container.querySelector('#anthroprocenia-switch-civ-button');
   if (!button) {
     button = document.createElement('fxs-button');
@@ -36,7 +38,8 @@ export function syncCivSwitchPauseMenu(container, document, localize, activate) 
     button.setAttribute('data-tooltip-content', 'Permanently take control of another surviving major civilization. Save first.');
     button.addEventListener('action-activate', activate);
   }
-  const nativeButtons = Array.from(container.querySelectorAll('.pause-menu-button,fxs-button')).filter(item => item !== button);
+  const nativeButtons = Array.from(container.querySelectorAll('.pause-menu-button,fxs-button')).filter(item =>
+    item !== button && item.id !== 'anthroprocenia-negotiation-debug');
   const caption = item => String(item.getAttribute('caption') || item.textContent || '').replace(/\s+/g, ' ').trim();
   const named = (item, key) => caption(item) === key || caption(item) === localize(key).replace(/\s+/g, ' ').trim();
   const restart = nativeButtons.find(item => named(item, 'LOC_PAUSE_MENU_RESTART'));

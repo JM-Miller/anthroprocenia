@@ -27,7 +27,7 @@
       "quarter": "Craft production and patronage bring skilled hands and ambitious commissions together. Workshops draw strength from the markets and institutions around them.",
       "improvement": "Cultivated estates and gardens shaped the countryside around Florence. Productive land and carefully tended landscapes supplied households and expressed elite patronage.",
       "military": "Civic forces and later militia experiments coexisted with mercenary service. Muster defenders to protect the city and its Tuscan approaches.",
-      "scout": "Civic Envoy represents diplomacy and communication between cities and courts. It is not an invented Italian office title."
+      "scout": "Ambasciatore is the Italian term for an ambassador. A Florentine register from 1455–1470 preserves instructions and letters to ambassadors. The scout represents their journeys between courts."
     },
     "civicHistory": [
       "Guilds regulated crafts and contributed to government while preserving unequal access to status and authority.",
@@ -37,14 +37,14 @@
       "Religious bodies, guilds, families, and civic authorities commissioned art to express devotion, prestige, and power.",
       "Republican institutions and personal domination alternated and overlapped; the Signoria was not a modern democratic parliament."
     ],
-    "sources": ["https://whc.unesco.org/en/list/174/", "https://www.britannica.com/place/Florence/History"]
+    "sources": ["https://whc.unesco.org/en/list/174/", "https://www.britannica.com/place/Florence/History", "https://www.archiviodistato.firenze.it/archividigitali/unita-archivistica/?id=755", "https://cris.unibo.it/handle/11585/915799"]
   },
   "PUEBLO": {
     "ability": [["plot", "FOOD", 1, "farm"], ["connected", "CULTURE", 1]],
     "buildings": [[["growth", 15], ["yield", "HAPPINESS", 2]], [["worker", "CULTURE", 2], ["resource", 1]]],
-    "quarter": [["connected", "HAPPINESS", 2], ["worker", "CULTURE", 1]],
+    "quarter": [["connected", "HAPPINESS", 2], ["specialistRefund", 25]],
     "military": [["combat", 5, "defend"], ["heal", 10]],
-    "scout": [["move", 1], ["sight", 2]],
+    "scout": [["move", 1], ["seeTerrain"]],
     "improvement": ["Runoff Garden", "MONASTERY", "FOOD", 3, ["plot", "PRODUCTION", 1, "farm"]],
     "civics": [
       ["Dryland Fields", [], [["plot", "FOOD", 1, "farm"]]],
@@ -107,7 +107,7 @@
       "quarter": "Urban waterways carry goods between warehouses, markets, and workshops. Commerce and skilled work thrive along the canals.",
       "improvement": "A polder is reclaimed or managed low-lying land enclosed by dikes. Maintain the embankments and drainage that sustain its fields. Must be placed on existing land; does not drain water tiles.",
       "military": "The States Army served the Republic amid war, reform, and provincial rivalries. Gather infantry to defend its cities and approaches.",
-      "scout": "Survey waterways and managed landscapes to learn their routes and conditions. Practical knowledge helps connect communities across land shaped by water."
+      "scout": "A landmeter surveyed land. In seventeenth-century Haarlem, Andries van der Wal and other surveyors laid out fortifications, streets, and canals."
     },
     "civicHistory": [
       "Water boards developed across the medieval Low Countries and were not inventions of the Republic alone.",
@@ -117,7 +117,7 @@
       "Shipping connected European and overseas markets, including networks sustained by colonial coercion and enslavement.",
       "The Republic balanced provincial and urban interests; political participation remained sharply restricted."
     ],
-    "sources": ["https://www.rijksmuseum.nl/en/stories/dutch-history", "https://www.britannica.com/place/Dutch-Republic"]
+    "sources": ["https://www.rijksmuseum.nl/en/stories/dutch-history", "https://www.britannica.com/place/Dutch-Republic", "https://www.rijksmuseum.nl/nl/collectie/object/Portret-van-een-landmeter-Andries-van-der-Wal--2971c3c7af4ddc7ccbf057929860a013"]
   },
   "MADAGASCAR": {
     "ability": [["plot", "FOOD", 1, "farm"], ["connected", "GOLD", 2]],

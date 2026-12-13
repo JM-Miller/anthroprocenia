@@ -43,6 +43,14 @@ test('feature detail geometry stays within the native vector ceilings on very la
     assert.ok((result[kind].match(/[MLQZ]/g) || []).length <= 8192);
   }
 });
+test('budget sampling uses drawable cliff edges, not their indices among hidden crossings', () => {
+  const cliffs = Array.from({ length: 420 }, () => [[1, 2], [0, 1]]).flat();
+  const outline = { segments: 10, points: () => Array.from({ length: 11 }, (_, i) => [100, 25 + i * 5]) };
+  const result = mapDetailPaths({ cliffs, hills: [] }, positions, neighbors, vertex, [2, 2, 0], null, true, false, null, outline);
+  assert.ok(result.limited);
+  assert.ok(result.cliffs.includes('Z'));
+  assert.ok((result.cliffs.match(/[MLZ]/g) || []).length <= 8192);
+});
 test('frontier budgets count every painted gradient band, and distant edges are culled before drawing', () => {
   const positions = Array.from({ length: 20000 }, (_, i) => ({ x: i * 100, y: 0 }));
   const neighbors = positions.map((_, i) => [i + 1 < positions.length ? i + 1 : -1, i - 1, -1, -1, -1, -1]);
@@ -68,11 +76,28 @@ test('map details retain filled cliff decorations and gray gradient bands, and e
     pos: 0, manifest: { rev: 1 }, hexW: 100, hexH: 100, colShift: 0,
     showNaturalFeatures: true, fogMode: false, showFogFootprint: true, visForPos: () => [0, 1, 2],
     mapVisible: true, townVisible: false, townscapeActive: () => ctx.townVisible, decorViewRect: () => null,
+    fringeTier: () => 1, fringeSegments: () => 2, fringeOctaves: 3,
+    decoratedEdgeOutline: () => [[100, 25], [90, 50], [100, 75]],
     document: { createElementNS: () => ({ style: {}, attrs: {}, setAttribute(k, v) { this.attrs[k] = v; } }) },
+  });
+  test('recorded cliff edges replace both kinds of legacy scattered cliff marker without hiding neighboring features', async () => {
+    const source = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-playback.js', import.meta.url), 'utf8');
+    const ctx = vm.createContext({ terrain: [8, 8], basePos: positions, hexW: 100, hexH: 100, detailD: 1,
+      townscapeActive: () => false, MAX_DECOR_SHAPES: 100, decorCache: {}, decorViewRect: () => null,
+      mapFeatureCliffs: [0, 1], FEATURE_STYLES: { 1: ['green', 'forest', 'tree', 1], 13: ['gray', 'cliff', 'cliff', 1] } });
+    const start = source.indexOf('function pushDecorMarkers(');
+    vm.runInContext(source.slice(start, source.indexOf('\n}', start) + 2), ctx);
+    for (const [legacy, count] of [[true, 2], [false, 0]]) {
+      const markers = [];
+      ctx.pushDecorMarkers(markers, null, new Map([[0, 13], [1, 1]]), 2, 1, 1, legacy);
+      assert.equal(markers.filter(m => m.kind === 'cliff').length, count);
+      assert.equal(markers.filter(m => m.kind === 'forest').length, 1);
+    }
   });
   vm.runInContext(source.slice(source.indexOf('function syncMapDetailVisibility()'), source.indexOf('let fogLocked =')), ctx);
   ctx.drawMapDetails(null);
   const paths = ctx.mapDetailsState.paths;
+  assert.match(paths.cliffs.attrs.d, /^M100.75,25.00L90.75,50.00L100.75,75.00/);
   assert.equal(paths.cliffs.attrs.stroke, 'none'); assert.equal(paths.cliffs.attrs.fill, '#797367');
   assert.equal(paths.cliffFaces.attrs.fill, '#a39b89'); assert.equal(layer.children.length, 15);
   for (const kind of ['unseen', 'sight']) {

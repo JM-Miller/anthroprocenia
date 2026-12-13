@@ -19,7 +19,8 @@ function slice(name) {
   return source.slice(start, i + 1);
 }
 function context(names, state = {}) {
-  const ctx = vm.createContext({ ...town, ...panel, ...state });
+  const ctx = vm.createContext({ ...town, ...panel, LeaderModelManager: {}, ...state });
+  names = [...new Set([...names, 'mapScaleMetrics'])];
   vm.runInContext(names.map(slice).join('\n'), ctx);
   return ctx;
 }
@@ -345,7 +346,7 @@ test('all eras use exact 149/150 and 299/300 turn boundaries independent of repl
   const before = ctx.townEraNow();
   ctx.frames.push([2, 999]);
   assert.deepEqual(JSON.parse(JSON.stringify(ctx.townEraNow())), JSON.parse(JSON.stringify(before)));
-  assert.match(slice('popFrameSignature'), /v8\./, 'old phase-derived occupation and panel data is invalidated');
+  assert.match(slice('popFrameSignature'), /v9\./, 'old phase-derived occupation and panel data is invalidated');
 });
 
 test('bumpy palisade rings are absent, while stone, bastion and recorded tile walls remain', () => {

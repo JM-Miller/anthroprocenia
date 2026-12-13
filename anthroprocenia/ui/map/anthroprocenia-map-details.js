@@ -23,7 +23,9 @@ export function captureMapDetails(map, info, width, height, compose) {
 }
 
 export const FOG_FRONTIER_BANDS = [[0.28, 0.045], [0.235, 0.055], [0.19, 0.065], [0.145, 0.08], [0.10, 0.10], [0.055, 0.14]];
-export function mapDetailPaths(details, positions, neighbors, vertex, visibility, actualVisibility, natural, footprint, viewport = null) {
+// `outline` ({ segments, points(a, b, direction) }) supplies a tile edge's decorated outline from its first hex corner to its
+// second in at most `segments` steps; cliffs then hug that curve instead of the straight hex edge.
+export function mapDetailPaths(details, positions, neighbors, vertex, visibility, actualVisibility, natural, footprint, viewport = null, outline = null) {
   const paths = { cliffs: '', cliffFaces: '', hills: '', unseen: '', sight: '' };
   const counts = { cliffs: 0, cliffFaces: 0, hills: 0, unseen: 0, sight: 0 };
   let limited = false;
@@ -43,24 +45,54 @@ export function mapDetailPaths(details, positions, neighbors, vertex, visibility
     Math.max(...points.map(p => p[1])) < viewport.y0 || Math.min(...points.map(p => p[1])) > viewport.y1);
   const visible = index => positions[index] && (!visibility || visibility[index] > 0);
   if (natural && details) {
-    const stride = Math.max(1, Math.ceil(details.cliffs.length / 630));
-    for (let k = 0; k < details.cliffs.length; k += stride) {
+    const shown = [];
+    for (let k = 0; k < details.cliffs.length; k++) {
       const [a, b] = details.cliffs[k];
       if (!visible(a) || !visible(b)) continue;
       const direction = (neighbors[a] || []).indexOf(b);
       if (direction < 0) continue;
-      const [p, q] = edge(a, direction), top = vertex(a, 0), bottom = vertex(a, 3);
-      if (!inView([p, q])) continue;
+      const ends = edge(a, direction);
+      if (inView(ends)) shown.push([k, direction, ends]);
+    }
+    // Only cliffs that can be drawn share the vector budget, which a finer outline spends faster.
+    const segments = outline ? Math.max(1, Math.floor(outline.segments) || 1) : 1;
+    const stride = Math.max(1, Math.ceil(shown.length / Math.max(1, Math.floor(8192 / (2 * segments + 11)))));
+    for (let i = 0; i < shown.length; i += stride) {
+      const [k, direction, [p, q]] = shown[i];
+      const [a, b] = details.cliffs[k], top = vertex(a, 0), bottom = vertex(a, 3);
+      const outlined = outline && outline.points(a, b, direction);
+      const curve = outlined && outlined.length > 1 ? outlined : [p, q], last = curve.length - 1;
       const dx = q[0] - p[0], dy = q[1] - p[1];
       const inward = -dy * ((top[0] + bottom[0] - p[0] - q[0]) / 2) + dx * ((top[1] + bottom[1] - p[1] - q[1]) / 2) >= 0 ? 1 : -1;
-      const spot = (t, depth) => [p[0] + dx * t - dy * depth * inward, p[1] + dy * t + dx * depth * inward];
-      const fringe = [spot(0, -0.015), spot(1, -0.015)];
+      const spot = (t, depth) => {
+        const at = Math.min(last - 1, Math.floor(t * last)), part = t * last - at, from = curve[at], to = curve[at + 1];
+        return [from[0] + (to[0] - from[0]) * part - dy * depth * inward, from[1] + (to[1] - from[1]) * part + dx * depth * inward];
+      };
+      // Follow intermediate bends on both sides of each tooth instead of cutting across the curve.
+      const trace = (points, t0, d0, t1, d1) => {
+        const step = Math.sign(t1 - t0);
+        for (let j = step > 0 ? Math.floor(t0 * last) + 1 : Math.ceil(t0 * last) - 1; (t1 - j / last) * step > 0; j += step) {
+          const t = j / last;
+          points.push(spot(t, d0 + (d1 - d0) * (t - t0) / (t1 - t0)));
+        }
+        points.push(spot(t1, d1));
+      };
+      const fringe = curve.map((_, step) => spot(step / last, -0.015));
       for (let tooth = 4; tooth >= 0; tooth--) {
         const depth = 0.09 + ((a + b + tooth) % 3) * 0.02;
-        fringe.push(spot((tooth + 0.5) / 5, depth), spot(tooth / 5, 0.022));
-        if (tooth % 2) add('cliffFaces', polygon([spot((tooth + 1) / 5, -0.005), spot((tooth + 0.5) / 5, depth * 0.65), spot(tooth / 5, 0.015)]), 4);
+        const start = (tooth + 1) / 5, mid = (tooth + 0.5) / 5, end = tooth / 5;
+        trace(fringe, start, tooth === 4 ? -0.015 : 0.022, mid, depth);
+        trace(fringe, mid, depth, end, 0.022);
+        if (tooth % 2) {
+          const face = [spot(start, -0.005)];
+          trace(face, start, -0.005, mid, depth * 0.65);
+          trace(face, mid, depth * 0.65, end, 0.015);
+          trace(face, end, 0.015, start, -0.005);
+          face.pop(); // polygon closes back to its first point
+          add('cliffFaces', polygon(face), face.length + 1);
+        }
       }
-      add('cliffs', polygon(fringe), 13);
+      add('cliffs', polygon(fringe), fringe.length + 1);
     }
     const hillStride = Math.max(1, Math.ceil(details.hills.length / 455));
     for (let k = 0; k < details.hills.length; k += hillStride) {

@@ -1,0 +1,78 @@
+ANTHROPROCENIA STANDALONE - ASSET AND LIBRARY NOTICES
+====================================================
+
+No Civilization VII artwork, text database, music, leader/unit models,
+compiled materials or game files are included or loaded.
+
+GEOGRAPHIC DATA
+---------------
+Half-Scale (128 x 128) and Full Scale (249 x 249) are independently rasterized
+from Natural Earth public-domain land/lake polygons. Coastline, lake-shore and
+river decorations retain geographic vector geometry rather than hex-edge stairs.
+https://www.naturalearthdata.com/about/terms-of-use/
+No satellite photos or proprietary map imagery are included.
+Source URLs, pinned SHA256 hashes and projection details:
+Assets\Maps\EarthSources.json
+Rebuild with node Standalone\tools\build-standalone-earth.mjs.
+The original Anthroprocenia atlas supplies simplified climate/terrain categories;
+this is not a full native feature/resource/river-navigation port.
+
+ORIGINAL VISUALS
+---------------
+The terrain motifs, rounded glass surfaces, frames and interface are procedural artwork
+implemented in the standalone client.
+Sixteen engraved icon masks were created from a newly generated original atlas
+on 12 December 2026 for this project; they are not extracted game artwork.
+Source atlas: Standalone\art-source\engraving-atlas.png.
+Rebuild masks: python Standalone\tools\prepare-art.py <path-to-atlas>.
+The executable/window compass icons derive from the same world.png menu mask,
+on a dark slate backplate. Rebuild only these icons with the same command without
+an atlas argument. No MonoGame logo artwork is used as the application icon.
+AI-generated artwork is not a guarantee of exclusive copyright or trademark rights.
+
+FONTS
+-----
+Kalam Regular - handwritten interface/body type.
+https://github.com/google/fonts/tree/main/ofl/kalam
+Bundled license: Assets\Fonts\Kalam-OFL.txt
+
+Uncial Antiqua Regular - manuscript-inspired headings.
+https://github.com/google/fonts/tree/main/ofl/uncialantiqua
+Bundled license: Assets\Fonts\UncialAntiqua-OFL.txt
+
+Lato Regular - modern sans-serif country-name lettering.
+https://github.com/google/fonts/tree/main/ofl/lato
+Bundled license: Assets\Fonts\Lato-OFL.txt
+
+All three fonts are distributed under their included SIL Open Font License notices.
+Keep those files with redistributed font binaries. No fonts are extracted from
+Windows or Civilization VII.
+
+RUNTIME LIBRARIES
+-----------------
+MonoGame Framework DesktopGL 3.8.6.1
+https://github.com/MonoGame/MonoGame
+https://github.com/MonoGame/MonoGame/blob/develop/LICENSE.txt
+
+FontStashSharp.MonoGame 1.6.2 and its declared dependencies
+https://github.com/FontStashSharp/FontStashSharp
+https://github.com/FontStashSharp/FontStashSharp/blob/master/LICENSE
+
+The build restores libraries from NuGet, including their declared transitive
+dependencies and platform-native SDL/OpenAL/audio libraries.
+See package metadata and distribution notice files for applicable licenses.
+Bundled library notices are under Assets\Licenses. STB ports use their authors'
+public-domain option. OpenAL Soft is dynamically linked and unmodified; source
+for its shipped release is available at:
+https://github.com/kcat/openal-soft/tree/1.24.3
+https://github.com/kcat/openal-soft/releases/tag/1.24.3
+The self-contained publication also includes the Microsoft .NET runtime and its
+third-party notices. The publish script copies the exact resolved runtime
+package's LICENSE.TXT and THIRD-PARTY-NOTICES.TXT as DOTNET-prefixed files beside
+the executable. Do not remove runtime license/notice files.
+
+OPTIONAL FUTURE ASSETS
+----------------------
+No music or 3D model assets are supplied. Supply your own original or separately
+licensed source files before enabling the commented examples. Keep their source,
+license, attribution and pipeline settings with the project.

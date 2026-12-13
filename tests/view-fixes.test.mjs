@@ -22,9 +22,9 @@ const slice = name => {
 
 test('while a leader scene (diplomacy) shows, every map layer and everything inside it is hidden', () => {
   const css = slice('ensureChromeOverlayStyle');
-  assert.match(css, /body\.anthro-leader-scene \.anthro-map-render-layer \{ display: none !important; \}/);
+  assert.match(css, /body\.anthro-leader-scene \.anthro-map-render-layer \{ opacity: 0 !important; pointer-events: none !important; \}/);
   assert.match(css, /body\.anthro-game-overlay \.\$\{MAP_CHROME_CLASS\} \{ display: none !important; \}/);
-  // An explicitly visible label cannot override a display:none render root.
+  // An explicitly visible label cannot override its transparent render root.
   assert.match(playback, /style\.cssText = '[^']*visibility:visible;/);
   assert.match(slice('syncOverlayState'), /document\.body\.classList\.toggle\('anthro-leader-scene', leader\)/);
   assert.match(slice('syncOverlayState'), /const leader = mapVisible && !!LeaderModelManager\.isLeaderShowing/);
@@ -148,7 +148,7 @@ test('civilization-name observers cache batch work and avoid full-menu rescans o
   const body = element(), menu = element(body);
   const texts = Array.from({ length: 250 }, () => {
     const row = element(menu), text = { nodeType: 3, nodeValue: 'The Roman Civilization', parentNode: row, parentElement: row };
-    row.attrs.title = 'The Roman Civilization'; row.childNodes.push(text); menu.childNodes.push(row); return text;
+    row.attrs.title = 'The Roman Civilization'; row.attrs.class = 'civ-name'; row.childNodes.push(text); menu.childNodes.push(row); return text;
   });
   body.childNodes.push(menu);
   const ctx = vm.createContext({
@@ -156,11 +156,11 @@ test('civilization-name observers cache batch work and avoid full-menu rescans o
     CivColorUi, CivIconUi, civUiDiplomacyMode: () => false, scheduleCivUiRescan() {}, nativeWarUiReplacements: () => [],
     CIV_UI_MAIN_MENU_SELECTOR: 'fxs-main-menu', CIV_UI_SAVE_LOAD_SELECTOR: 'fxs-save-load-screen', CIV_POLITY_SUFFIX: '(?:Kingdom|Republic)',
     civUiReplacements: () => [{ type: 'ROME', term: 'Roman', original: 'Rome', adjective: true }, { type: 'ROME', term: 'Rome', original: 'Rome' }],
-    currentCivUiName() { names++; return generated; }, err: message => assert.fail(message),
+    currentCivUiName() { names++; return generated; }, civUiIconOwner: () => undefined, err: message => assert.fail(message),
     RegExp: class extends RegExp { constructor(...args) { super(...args); patterns++; } },
     MutationObserver: class { constructor(fn) { notify = fn; } observe() {} },
   });
-  vm.runInContext(['isMapDom', 'civUiMode', 'insideParentheses', 'translateCivUiText', 'civUiTextRun', 'installCivNameUiOverrides'].map(slice).join('\n'), ctx);
+  vm.runInContext(['isMapDom', 'civUiMode', 'insideParentheses', 'translateCivUiText', 'civUiTextRun', 'civUiNameScope', 'installCivNameUiOverrides'].map(slice).join('\n'), ctx);
   ctx.installCivNameUiOverrides();
   assert.ok(texts.every(text => text.nodeValue === generated));
   assert.ok(texts.every(text => text.parentElement.attrs.title === generated));
@@ -189,7 +189,7 @@ test('civilization-name observers cache batch work and avoid full-menu rescans o
   generated = 'The Grand Roman Republic of Rome';
   const fragment = (value, parent) => ({ nodeType: 3, nodeValue: value, parentNode: parent, parentElement: parent });
   const tooltip = element(menu), span = element(tooltip);
-  tooltip.tagName = 'DIV'; span.tagName = 'SPAN';
+  tooltip.tagName = 'DIV'; tooltip.attrs.class = 'civ-name'; span.tagName = 'SPAN';
   const first = fragment('The Roman', span), suffix = fragment(' Republic Civilization', tooltip);
   span.childNodes = [first]; tooltip.childNodes = [span, suffix];
   menu.childNodes.push(tooltip);
@@ -198,6 +198,7 @@ test('civilization-name observers cache batch work and avoid full-menu rescans o
   assert.equal(tooltip.childNodes[0], span, 'native wrappers and handlers survive');
   for (let render = 0; render < 3; render++) {
     const clone = element(menu), text = fragment(`${generated} Civilization`, clone);
+    clone.attrs.class = 'civilization-name';
     clone.childNodes = [text]; menu.childNodes.push(clone);
     notify([{ type: 'childList', target: menu, addedNodes: [clone] }]);
     assert.equal(text.nodeValue, generated, 'newly allocated native tooltip nodes cannot recursively expand');

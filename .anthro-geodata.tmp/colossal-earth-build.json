@@ -1,0 +1,4216 @@
+{
+  "projection": "lambert-cylindrical-equal-area",
+  "width": 128,
+  "height": 128,
+  "standardParallel": 52.68035112751561,
+  "cellAreaKm2": 31131.95074297313,
+  "landFraction": 0.29217529296875,
+  "georeferencingAnchors": 582,
+  "sourceAttribution": "Natural Earth public-domain geographic data; Anthroprocenia compiled climate calibration (historically calibrated with YnAMP).",
+  "sources": {
+    "ne_50m_lakes": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_lakes.geojson",
+      "sha256": "d350b75978b26fe839b797c2c529b2fb8f47fb3983c03f4964e36d5df9378a52"
+    },
+    "ne_50m_land": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_land.geojson",
+      "sha256": "e874b27a51d146452be360cafb3cc50c86001074a67d534113e6534682f9826b"
+    },
+    "ne_50m_rivers_lake_centerlines": {
+      "url": "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_rivers_lake_centerlines.geojson",
+      "sha256": "f286e0ce978fde999ca2d7a78c764be08542e19b63cded52b05c12d5173ccc51"
+    }
+  },
+  "riverFeatures": 462,
+  "rivers": {
+    "sourceFeatures": 462,
+    "sourceEdges": 2008,
+    "samples": 49590,
+    "waterSamples": 61,
+    "waterCrossings": 8,
+    "failedRoutes": 0,
+    "channels": 1682,
+    "navigable": 411,
+    "drainageExtensions": 6,
+    "maximumDrainageExtension": 3
+  },
+  "promotedHomelands": [
+    "ROME",
+    "TONGA",
+    "HAWAII",
+    "NORMAN",
+    "BULGARIA",
+    "ICELAND",
+    "MEIJI",
+    "PIRATE_REPUBLIC",
+    "ANTHRO_CARALANS",
+    "ANTHRO_NORDIC",
+    "ANTHRO_PICTISH",
+    "ANTHRO_GAELS",
+    "ANTHRO_INDONESIA",
+    "ANTHRO_PORTUGAL",
+    "ANTHRO_TAHITI",
+    "ANTHRO_DOMINICAN",
+    "ANTHRO_HAIDA"
+  ],
+  "projectedCivilizations": 115,
+  "geographicWonders": 19,
+  "gameplayLandforms": [
+    "Britain",
+    "Ireland",
+    "Brittany",
+    "Denmark",
+    "Scandinavia",
+    "Sinai",
+    "Iceland",
+    "Greenland",
+    "Italia",
+    "Sicily",
+    "Sardinia",
+    "Corsica",
+    "Iberia",
+    "Basque Country",
+    "Central North Africa",
+    "Greece",
+    "The Balkans",
+    "Crete",
+    "Cyprus",
+    "Malta",
+    "Balearic Islands",
+    "Hedjaz",
+    "The Malayan Peninsula",
+    "Sumatra",
+    "Java",
+    "Bali",
+    "Lesser Sunda Islands",
+    "Borneo",
+    "Sulawesi",
+    "New Guinea",
+    "Luzon",
+    "Visayas",
+    "Mindanao",
+    "Korea",
+    "Taiwan",
+    "Honshu",
+    "Hokkaido",
+    "Kyushu",
+    "Shikoku",
+    "Baja California",
+    "Mainland Mexico",
+    "Florida",
+    "Cuba",
+    "Hispaniola",
+    "Jamaica",
+    "Puerto Rico",
+    "Bahamas",
+    "Hawaiian Islands",
+    "North Island",
+    "South Island",
+    "Madagascar",
+    "Australia",
+    "Central America",
+    "Panama",
+    "Tonga",
+    "Tahiti",
+    "Palau",
+    "Guam",
+    "Caroline Islands",
+    "Marshall Islands",
+    "Kiribati",
+    "Solomon Islands",
+    "Vanuatu",
+    "Fiji",
+    "Samoa",
+    "New Caledonia",
+    "Marquesas Islands",
+    "Rapa Nui",
+    "Cocos Islands",
+    "Chagos Islands",
+    "Seychelles",
+    "Zanzibar",
+    "Barbados",
+    "Trinidad",
+    "Western Aleutian Islands",
+    "Central Aleutian Islands",
+    "Eastern Aleutian Islands"
+  ],
+  "migrationRoutes": 82,
+  "coastalMountainsBuffered": 64,
+  "africaShiftColumns": 2,
+  "anchors": [
+    {
+      "name": "PONTADELGADA",
+      "x": 177,
+      "y": 55,
+      "longitude": -25.666584,
+      "latitude": 37.748302
+    },
+    {
+      "name": "GIBRALTAR",
+      "x": 7,
+      "y": 52,
+      "longitude": -5.346014,
+      "latitude": 36.128342
+    },
+    {
+      "name": "CORDOBA",
+      "x": 7.666666666666657,
+      "y": 54.666666666666664,
+      "longitude": -4.770004,
+      "latitude": 37.879999
+    },
+    {
+      "name": "VALENCIA",
+      "x": 10,
+      "y": 55.5,
+      "longitude": -0.401958,
+      "latitude": 39.486963
+    },
+    {
+      "name": "MERIDA",
+      "x": 166,
+      "y": 53,
+      "longitude": -71.182522,
+      "latitude": 8.56952
+    },
+    {
+      "name": "MADRID",
+      "x": 7.666666666666657,
+      "y": 57.333333333333336,
+      "longitude": -3.685297,
+      "latitude": 40.401972
+    },
+    {
+      "name": "BARCELONA",
+      "x": 11,
+      "y": 58.5,
+      "longitude": 2.181424,
+      "latitude": 41.385245
+    },
+    {
+      "name": "VIGO",
+      "x": 3,
+      "y": 59,
+      "longitude": -8.729995,
+      "latitude": 42.220019
+    },
+    {
+      "name": "BILBAO",
+      "x": 8,
+      "y": 60,
+      "longitude": -2.929987,
+      "latitude": 43.249981
+    },
+    {
+      "name": "MONTPELLIER",
+      "x": 12.5,
+      "y": 61,
+      "longitude": 3.869986,
+      "latitude": 43.610399
+    },
+    {
+      "name": "LIMOGES",
+      "x": 12,
+      "y": 63,
+      "longitude": 1.249991,
+      "latitude": 45.829979
+    },
+    {
+      "name": "GENEVA",
+      "x": 15,
+      "y": 63,
+      "longitude": 6.140028,
+      "latitude": 46.210008
+    },
+    {
+      "name": "POITIERS",
+      "x": 11,
+      "y": 64,
+      "longitude": 0.333276,
+      "latitude": 46.583292
+    },
+    {
+      "name": "BERN",
+      "x": 16,
+      "y": 64,
+      "longitude": 7.466976,
+      "latitude": 46.916683
+    },
+    {
+      "name": "NANTES",
+      "x": 9.666666666666657,
+      "y": 65.33333333333333,
+      "longitude": -1.590017,
+      "latitude": 47.210386
+    },
+    {
+      "name": "DIJON",
+      "x": 14.5,
+      "y": 65,
+      "longitude": 5.030018,
+      "latitude": 47.330404
+    },
+    {
+      "name": "ZURICH",
+      "x": 17,
+      "y": 65,
+      "longitude": 8.548064,
+      "latitude": 47.381934
+    },
+    {
+      "name": "VADUZ",
+      "x": 18,
+      "y": 65,
+      "longitude": 9.51667,
+      "latitude": 47.133724
+    },
+    {
+      "name": "ORLEANS",
+      "x": 12,
+      "y": 66,
+      "longitude": 1.900028,
+      "latitude": 47.900421
+    },
+    {
+      "name": "BREST",
+      "x": 7,
+      "y": 67,
+      "longitude": 23.69999,
+      "latitude": 52.099984
+    },
+    {
+      "name": "REIMS",
+      "x": 14.5,
+      "y": 67.5,
+      "longitude": 4.029976,
+      "latitude": 49.25039
+    },
+    {
+      "name": "CAEN",
+      "x": 11.5,
+      "y": 68,
+      "longitude": -0.349989,
+      "latitude": 49.183754
+    },
+    {
+      "name": "LILLE",
+      "x": 14,
+      "y": 68,
+      "longitude": 3.078062,
+      "latitude": 50.651915
+    },
+    {
+      "name": "ROUEN",
+      "x": 13,
+      "y": 68,
+      "longitude": 1.079975,
+      "latitude": 49.430405
+    },
+    {
+      "name": "LEHAVRE",
+      "x": 12,
+      "y": 69,
+      "longitude": 0.10497,
+      "latitude": 49.504974
+    },
+    {
+      "name": "LUXEMBOURG",
+      "x": 16,
+      "y": 68,
+      "longitude": 6.130003,
+      "latitude": 49.61166
+    },
+    {
+      "name": "BRUSSELS",
+      "x": 14.5,
+      "y": 69.5,
+      "longitude": 4.331371,
+      "latitude": 50.835263
+    },
+    {
+      "name": "AMSTERDAM",
+      "x": 15,
+      "y": 71,
+      "longitude": 4.914694,
+      "latitude": 52.351914
+    },
+    {
+      "name": "AJACCIO",
+      "x": 17,
+      "y": 59,
+      "longitude": 8.728294,
+      "latitude": 41.927065
+    },
+    {
+      "name": "CAGLIARI",
+      "x": 17.5,
+      "y": 56,
+      "longitude": 9.103981,
+      "latitude": 39.222398
+    },
+    {
+      "name": "PALERMO",
+      "x": 20,
+      "y": 53,
+      "longitude": 13.348081,
+      "latitude": 38.126969
+    },
+    {
+      "name": "VALLETTA",
+      "x": 22,
+      "y": 51,
+      "longitude": 14.514711,
+      "latitude": 35.899732
+    },
+    {
+      "name": "BARI",
+      "x": 23,
+      "y": 56,
+      "longitude": 16.872758,
+      "latitude": 41.11422
+    },
+    {
+      "name": "LAQUILA",
+      "x": 20,
+      "y": 59,
+      "longitude": 13.390025,
+      "latitude": 42.350398
+    },
+    {
+      "name": "GENOA",
+      "x": 17.5,
+      "y": 61,
+      "longitude": 8.930039,
+      "latitude": 44.409988
+    },
+    {
+      "name": "BOLOGNA",
+      "x": 19,
+      "y": 61,
+      "longitude": 11.340021,
+      "latitude": 44.500422
+    },
+    {
+      "name": "TORINO",
+      "x": 17,
+      "y": 62.5,
+      "longitude": 7.668015,
+      "latitude": 45.072333
+    },
+    {
+      "name": "VENICE",
+      "x": 21,
+      "y": 62.5,
+      "longitude": 12.334999,
+      "latitude": 45.438659
+    },
+    {
+      "name": "TRIESTE",
+      "x": 22,
+      "y": 63,
+      "longitude": 13.800026,
+      "latitude": 45.650378
+    },
+    {
+      "name": "CARDIFF",
+      "x": 8,
+      "y": 73,
+      "longitude": -3.167598,
+      "latitude": 51.482619
+    },
+    {
+      "name": "BIRMINGHAM",
+      "x": 10,
+      "y": 73.5,
+      "longitude": -1.921943,
+      "latitude": 52.47692
+    },
+    {
+      "name": "EDINBURGH",
+      "x": 9.5,
+      "y": 78.5,
+      "longitude": -3.219091,
+      "latitude": 55.948328
+    },
+    {
+      "name": "GLASGOW",
+      "x": 8,
+      "y": 79,
+      "longitude": -4.239101,
+      "latitude": 55.86227
+    },
+    {
+      "name": "BELFAST",
+      "x": 6.5,
+      "y": 76.5,
+      "longitude": -5.928178,
+      "latitude": 54.594245
+    },
+    {
+      "name": "KRISTIANSAND",
+      "x": 19,
+      "y": 78,
+      "longitude": 7.974984,
+      "latitude": 58.14562
+    },
+    {
+      "name": "STOCKHOLM",
+      "x": 24,
+      "y": 79.5,
+      "longitude": 18.0663,
+      "latitude": 59.324127
+    },
+    {
+      "name": "HELSINKI",
+      "x": 28.5,
+      "y": 79,
+      "longitude": 24.932457,
+      "latitude": 60.163804
+    },
+    {
+      "name": "OSLO",
+      "x": 20.333333333333343,
+      "y": 80.33333333333333,
+      "longitude": 10.748033,
+      "latitude": 59.918636
+    },
+    {
+      "name": "PETROZAVODSK",
+      "x": 32.33333333333334,
+      "y": 80.66666666666667,
+      "longitude": 34.361223,
+      "latitude": 61.781318
+    },
+    {
+      "name": "SUNDSVALL",
+      "x": 24.5,
+      "y": 83.5,
+      "longitude": 17.316658,
+      "latitude": 62.400053
+    },
+    {
+      "name": "TRONDHEIM",
+      "x": 20.666666666666657,
+      "y": 84.33333333333333,
+      "longitude": 10.416666,
+      "latitude": 63.416657
+    },
+    {
+      "name": "LULEA",
+      "x": 25.666666666666657,
+      "y": 86.66666666666667,
+      "longitude": 22.158378,
+      "latitude": 65.596635
+    },
+    {
+      "name": "ROVANIEMI",
+      "x": 28.333333333333343,
+      "y": 87.66666666666667,
+      "longitude": 25.715939,
+      "latitude": 66.500035
+    },
+    {
+      "name": "TROMSO",
+      "x": 24,
+      "y": 89.33333333333333,
+      "longitude": 18.992025,
+      "latitude": 69.635076
+    },
+    {
+      "name": "HAMMERFEST",
+      "x": 26,
+      "y": 91,
+      "longitude": 23.688001,
+      "latitude": 70.66128
+    },
+    {
+      "name": "MUNICH",
+      "x": 20.333333333333343,
+      "y": 66.33333333333333,
+      "longitude": 11.573048,
+      "latitude": 48.131888
+    },
+    {
+      "name": "FRANKFURTAMMAIN",
+      "x": 18,
+      "y": 67.66666666666667,
+      "longitude": 8.675015,
+      "latitude": 50.099977
+    },
+    {
+      "name": "DRESDEN",
+      "x": 21,
+      "y": 69,
+      "longitude": 13.750003,
+      "latitude": 51.049971
+    },
+    {
+      "name": "HAMBURG",
+      "x": 19,
+      "y": 71.5,
+      "longitude": 9.998053,
+      "latitude": 53.551971
+    },
+    {
+      "name": "BERLIN",
+      "x": 21.5,
+      "y": 71,
+      "longitude": 13.399603,
+      "latitude": 52.523764
+    },
+    {
+      "name": "ATHENS",
+      "x": 28,
+      "y": 56,
+      "longitude": 23.731375,
+      "latitude": 37.985272
+    },
+    {
+      "name": "THESSALONIKI",
+      "x": 28.5,
+      "y": 58,
+      "longitude": 22.883055,
+      "latitude": 40.698052
+    },
+    {
+      "name": "SKOPJE",
+      "x": 26,
+      "y": 59.5,
+      "longitude": 21.433461,
+      "latitude": 42.000006
+    },
+    {
+      "name": "SOFIA",
+      "x": 27.19999999999999,
+      "y": 60.6,
+      "longitude": 23.314708,
+      "latitude": 42.685295
+    },
+    {
+      "name": "SARAJEVO",
+      "x": 24.666666666666657,
+      "y": 61.333333333333336,
+      "longitude": 18.383002,
+      "latitude": 43.850022
+    },
+    {
+      "name": "ZAGREB",
+      "x": 23.666666666666657,
+      "y": 62.666666666666664,
+      "longitude": 15.999995,
+      "latitude": 45.800007
+    },
+    {
+      "name": "BUCHAREST",
+      "x": 29.19999999999999,
+      "y": 62.6,
+      "longitude": 26.098001,
+      "latitude": 44.435318
+    },
+    {
+      "name": "CONSTANTA",
+      "x": 31.666666666666657,
+      "y": 62.666666666666664,
+      "longitude": 28.609974,
+      "latitude": 44.202662
+    },
+    {
+      "name": "NOVISAD",
+      "x": 26,
+      "y": 63,
+      "longitude": 19.849941,
+      "latitude": 45.250376
+    },
+    {
+      "name": "IASI",
+      "x": 31,
+      "y": 65.5,
+      "longitude": 27.574947,
+      "latitude": 47.168347
+    },
+    {
+      "name": "CHISINAU",
+      "x": 32.25,
+      "y": 66,
+      "longitude": 28.857711,
+      "latitude": 47.005024
+    },
+    {
+      "name": "BRATISLAVA",
+      "x": 25.333333333333343,
+      "y": 66.33333333333333,
+      "longitude": 17.116981,
+      "latitude": 48.150018
+    },
+    {
+      "name": "LVIV",
+      "x": 29.333333333333343,
+      "y": 67.66666666666667,
+      "longitude": 24.029995,
+      "latitude": 49.83498
+    },
+    {
+      "name": "ZHYTOMYR",
+      "x": 31.333333333333343,
+      "y": 68.33333333333333,
+      "longitude": 28.662167,
+      "latitude": 50.245575
+    },
+    {
+      "name": "VILNIUS",
+      "x": 29.333333333333343,
+      "y": 73.66666666666667,
+      "longitude": 25.316635,
+      "latitude": 54.683366
+    },
+    {
+      "name": "RIGA",
+      "x": 28.5,
+      "y": 76,
+      "longitude": 24.099965,
+      "latitude": 56.950024
+    },
+    {
+      "name": "PSKOV",
+      "x": 30,
+      "y": 76,
+      "longitude": 28.32994,
+      "latitude": 57.829996
+    },
+    {
+      "name": "TALLINN",
+      "x": 29,
+      "y": 77,
+      "longitude": 24.728041,
+      "latitude": 59.433877
+    },
+    {
+      "name": "SOCHI",
+      "x": 41,
+      "y": 61.5,
+      "longitude": 39.729967,
+      "latitude": 43.590012
+    },
+    {
+      "name": "BAKU",
+      "x": 44,
+      "y": 61,
+      "longitude": 49.860271,
+      "latitude": 40.397218
+    },
+    {
+      "name": "STAVROPOL",
+      "x": 41.33333333333334,
+      "y": 64.66666666666667,
+      "longitude": 41.980011,
+      "latitude": 45.050001
+    },
+    {
+      "name": "ODESSA",
+      "x": 34.33333333333334,
+      "y": 66.33333333333333,
+      "longitude": 30.708055,
+      "latitude": 46.491962
+    },
+    {
+      "name": "DONETSK",
+      "x": 37.66666666666666,
+      "y": 66.66666666666667,
+      "longitude": 37.828034,
+      "latitude": 48.001947
+    },
+    {
+      "name": "ATYRAU",
+      "x": 47.5,
+      "y": 66,
+      "longitude": 51.920024,
+      "latitude": 47.112691
+    },
+    {
+      "name": "PENZA",
+      "x": 41.66666666666666,
+      "y": 70,
+      "longitude": 44.999982,
+      "latitude": 53.180021
+    },
+    {
+      "name": "SAMARA",
+      "x": 43,
+      "y": 69,
+      "longitude": 50.149349,
+      "latitude": 53.196953
+    },
+    {
+      "name": "BRYANSK",
+      "x": 35,
+      "y": 70,
+      "longitude": 34.429981,
+      "latitude": 53.259991
+    },
+    {
+      "name": "RYAZAN",
+      "x": 38.33333333333334,
+      "y": 71.66666666666667,
+      "longitude": 39.719994,
+      "latitude": 54.619959
+    },
+    {
+      "name": "ULYANOVSK",
+      "x": 42,
+      "y": 72,
+      "longitude": 48.410006,
+      "latitude": 54.329977
+    },
+    {
+      "name": "MOSCOW",
+      "x": 35,
+      "y": 75,
+      "longitude": 37.613577,
+      "latitude": 55.75411
+    },
+    {
+      "name": "VOLOGDA",
+      "x": 37,
+      "y": 77.66666666666667,
+      "longitude": 39.919982,
+      "latitude": 59.209989
+    },
+    {
+      "name": "ADEN",
+      "x": 38.5,
+      "y": 37,
+      "longitude": 45.00949,
+      "latitude": 12.779723
+    },
+    {
+      "name": "ABUDHABI",
+      "x": 43,
+      "y": 42.5,
+      "longitude": 54.366593,
+      "latitude": 24.466684
+    },
+    {
+      "name": "DOHA",
+      "x": 41.5,
+      "y": 44.5,
+      "longitude": 51.532968,
+      "latitude": 25.286556
+    },
+    {
+      "name": "DUBAI",
+      "x": 44,
+      "y": 44,
+      "longitude": 55.286946,
+      "latitude": 25.214912
+    },
+    {
+      "name": "PORTSAID",
+      "x": 31.5,
+      "y": 49,
+      "longitude": 32.290008,
+      "latitude": 31.25999
+    },
+    {
+      "name": "GAZA",
+      "x": 34,
+      "y": 49,
+      "longitude": 34.445019,
+      "latitude": 31.529999
+    },
+    {
+      "name": "AMMAN",
+      "x": 37.25,
+      "y": 49.75,
+      "longitude": 35.931354,
+      "latitude": 31.951971
+    },
+    {
+      "name": "AHVAZ",
+      "x": 42.5,
+      "y": 49.5,
+      "longitude": 48.718067,
+      "latitude": 31.281934
+    },
+    {
+      "name": "BAGHDAD",
+      "x": 41,
+      "y": 51.5,
+      "longitude": 44.391923,
+      "latitude": 33.340594
+    },
+    {
+      "name": "DAMASCUS",
+      "x": 37,
+      "y": 52.666666666666664,
+      "longitude": 36.29805,
+      "latitude": 33.50198
+    },
+    {
+      "name": "NICOSIA",
+      "x": 34,
+      "y": 53,
+      "longitude": 33.366635,
+      "latitude": 35.166677
+    },
+    {
+      "name": "ALEPPO",
+      "x": 38,
+      "y": 53.5,
+      "longitude": 37.168074,
+      "latitude": 36.231917
+    },
+    {
+      "name": "TABRIZ",
+      "x": 43.5,
+      "y": 55.5,
+      "longitude": 46.2993,
+      "latitude": 38.088237
+    },
+    {
+      "name": "BURSA",
+      "x": 32,
+      "y": 58,
+      "longitude": 29.068052,
+      "latitude": 40.201933
+    },
+    {
+      "name": "TBILISI",
+      "x": 42.5,
+      "y": 60,
+      "longitude": 44.78885,
+      "latitude": 41.726956
+    },
+    {
+      "name": "CAPETOWN",
+      "x": 24.5,
+      "y": 7.5,
+      "longitude": 18.433042,
+      "latitude": -33.918065
+    },
+    {
+      "name": "GEORGE",
+      "x": 25,
+      "y": 7,
+      "longitude": 22.45004,
+      "latitude": -33.950035
+    },
+    {
+      "name": "PORTELIZABETH",
+      "x": 26.5,
+      "y": 7,
+      "longitude": 25.598083,
+      "latitude": -33.968088
+    },
+    {
+      "name": "MIDDELBURG",
+      "x": 27,
+      "y": 8,
+      "longitude": 25.009987,
+      "latitude": -31.500004
+    },
+    {
+      "name": "DURBAN",
+      "x": 28,
+      "y": 8,
+      "longitude": 31.010944,
+      "latitude": -29.860662
+    },
+    {
+      "name": "BLOEMFONTEIN",
+      "x": 26,
+      "y": 9,
+      "longitude": 26.229913,
+      "latitude": -29.119994
+    },
+    {
+      "name": "UPINGTON",
+      "x": 26,
+      "y": 10,
+      "longitude": 21.230011,
+      "latitude": -28.460034
+    },
+    {
+      "name": "JOHANNESBURG",
+      "x": 27.5,
+      "y": 10,
+      "longitude": 28.028064,
+      "latitude": -26.168099
+    },
+    {
+      "name": "MAPUTO",
+      "x": 29.333333333333343,
+      "y": 11,
+      "longitude": 32.587217,
+      "latitude": -25.953332
+    },
+    {
+      "name": "KEETMANSHOOP",
+      "x": 24,
+      "y": 11,
+      "longitude": 18.129994,
+      "latitude": -26.573896
+    },
+    {
+      "name": "GABORONE",
+      "x": 26.5,
+      "y": 11.5,
+      "longitude": 25.911948,
+      "latitude": -24.646314
+    },
+    {
+      "name": "PRETORIA",
+      "x": 27.5,
+      "y": 11.5,
+      "longitude": 28.227483,
+      "latitude": -25.704975
+    },
+    {
+      "name": "WALVISBAY",
+      "x": 22,
+      "y": 12.5,
+      "longitude": 14.505306,
+      "latitude": -22.957528
+    },
+    {
+      "name": "WINDHOEK",
+      "x": 23.400000000000006,
+      "y": 13.8,
+      "longitude": 17.083546,
+      "latitude": -22.570006
+    },
+    {
+      "name": "MAHALAPYE",
+      "x": 26.5,
+      "y": 13,
+      "longitude": 26.820006,
+      "latitude": -23.1
+    },
+    {
+      "name": "XAIXAI",
+      "x": 30,
+      "y": 13,
+      "longitude": 33.640003,
+      "latitude": -25.039984
+    },
+    {
+      "name": "SWAKOPMUND",
+      "x": 21.5,
+      "y": 14.5,
+      "longitude": 14.53502,
+      "latitude": -22.668863
+    },
+    {
+      "name": "SEROWE",
+      "x": 27,
+      "y": 14,
+      "longitude": 26.710039,
+      "latitude": -22.390017
+    },
+    {
+      "name": "FRANCISTOWN",
+      "x": 27.5,
+      "y": 14.5,
+      "longitude": 27.500016,
+      "latitude": -21.17004
+    },
+    {
+      "name": "BULAWAYO",
+      "x": 28.333333333333343,
+      "y": 15.666666666666666,
+      "longitude": 28.580002,
+      "latitude": -20.169998
+    },
+    {
+      "name": "GROOTFONTEIN",
+      "x": 24,
+      "y": 16,
+      "longitude": 18.116558,
+      "latitude": -19.566623
+    },
+    {
+      "name": "HARARE",
+      "x": 29,
+      "y": 17.5,
+      "longitude": 31.042764,
+      "latitude": -17.815844
+    },
+    {
+      "name": "BEIRA",
+      "x": 31,
+      "y": 17.5,
+      "longitude": 34.870006,
+      "latitude": -19.820045
+    },
+    {
+      "name": "ANTANANARIVO",
+      "x": 37,
+      "y": 17,
+      "longitude": 47.514678,
+      "latitude": -18.914691
+    },
+    {
+      "name": "LIVINGSTONE",
+      "x": 26.5,
+      "y": 18,
+      "longitude": 25.860013,
+      "latitude": -17.860009
+    },
+    {
+      "name": "NAMIBE",
+      "x": 20,
+      "y": 19,
+      "longitude": 12.160022,
+      "latitude": -15.190043
+    },
+    {
+      "name": "LUBANGO",
+      "x": 21,
+      "y": 19,
+      "longitude": 13.490019,
+      "latitude": -14.910008
+    },
+    {
+      "name": "LUSAKA",
+      "x": 27.333333333333343,
+      "y": 19.666666666666668,
+      "longitude": 28.281382,
+      "latitude": -15.414698
+    },
+    {
+      "name": "TETE",
+      "x": 30.5,
+      "y": 19.5,
+      "longitude": 33.580007,
+      "latitude": -16.170035
+    },
+    {
+      "name": "QUELIMANE",
+      "x": 31.5,
+      "y": 19.5,
+      "longitude": 36.889986,
+      "latitude": -17.880008
+    },
+    {
+      "name": "MAHAJANGA",
+      "x": 36.5,
+      "y": 19,
+      "longitude": 46.345016,
+      "latitude": -15.670014
+    },
+    {
+      "name": "BENGUELA",
+      "x": 21,
+      "y": 20,
+      "longitude": 13.407233,
+      "latitude": -12.578264
+    },
+    {
+      "name": "HUAMBO",
+      "x": 22.5,
+      "y": 20,
+      "longitude": 15.758064,
+      "latitude": -12.74804
+    },
+    {
+      "name": "NAMPULA",
+      "x": 33,
+      "y": 20,
+      "longitude": 39.293043,
+      "latitude": -15.136041
+    },
+    {
+      "name": "KITWE",
+      "x": 27,
+      "y": 21,
+      "longitude": 28.220024,
+      "latitude": -12.810033
+    },
+    {
+      "name": "KABWE",
+      "x": 28,
+      "y": 21,
+      "longitude": 28.449984,
+      "latitude": -14.440011
+    },
+    {
+      "name": "LILONGWE",
+      "x": 30.5,
+      "y": 21.5,
+      "longitude": 33.783302,
+      "latitude": -13.983295
+    },
+    {
+      "name": "NACALA",
+      "x": 33,
+      "y": 21,
+      "longitude": 40.715024,
+      "latitude": -14.518611
+    },
+    {
+      "name": "ANTSIRANANA",
+      "x": 38,
+      "y": 21,
+      "longitude": 49.311526,
+      "latitude": -12.276502
+    },
+    {
+      "name": "MUFULIRA",
+      "x": 27,
+      "y": 22,
+      "longitude": 28.25997,
+      "latitude": -12.549997
+    },
+    {
+      "name": "CHIPATA",
+      "x": 30,
+      "y": 22,
+      "longitude": 32.640013,
+      "latitude": -13.62957
+    },
+    {
+      "name": "PEMBA",
+      "x": 33,
+      "y": 22,
+      "longitude": 40.532347,
+      "latitude": -12.983046
+    },
+    {
+      "name": "MORONI",
+      "x": 36,
+      "y": 22,
+      "longitude": 43.240244,
+      "latitude": -11.704158
+    },
+    {
+      "name": "LUANDA",
+      "x": 20,
+      "y": 23,
+      "longitude": 13.232481,
+      "latitude": -8.83634
+    },
+    {
+      "name": "MALANJE",
+      "x": 22,
+      "y": 23,
+      "longitude": 16.340026,
+      "latitude": -9.54
+    },
+    {
+      "name": "KOLWEZI",
+      "x": 26,
+      "y": 23,
+      "longitude": 25.47244,
+      "latitude": -10.716724
+    },
+    {
+      "name": "LUBUMBASHI",
+      "x": 27,
+      "y": 23,
+      "longitude": 27.478072,
+      "latitude": -11.678079
+    },
+    {
+      "name": "MZUZU",
+      "x": 30,
+      "y": 23,
+      "longitude": 34.01998,
+      "latitude": -11.459987
+    },
+    {
+      "name": "MBEYA",
+      "x": 31,
+      "y": 24,
+      "longitude": 33.430042,
+      "latitude": -8.890014
+    },
+    {
+      "name": "MATADI",
+      "x": 20,
+      "y": 25,
+      "longitude": 13.450021,
+      "latitude": -5.81661
+    },
+    {
+      "name": "KANANGA",
+      "x": 24,
+      "y": 25,
+      "longitude": 22.398072,
+      "latitude": -5.888096
+    },
+    {
+      "name": "MBUJIMAYI",
+      "x": 25,
+      "y": 25,
+      "longitude": 23.59805,
+      "latitude": -6.148081
+    },
+    {
+      "name": "KALEMIE",
+      "x": 29,
+      "y": 25.5,
+      "longitude": 29.200016,
+      "latitude": -5.933295
+    },
+    {
+      "name": "DODOMA",
+      "x": 32,
+      "y": 25,
+      "longitude": 35.750004,
+      "latitude": -6.183306
+    },
+    {
+      "name": "DARESSALAAM",
+      "x": 33,
+      "y": 25,
+      "longitude": 39.266396,
+      "latitude": -6.798067
+    },
+    {
+      "name": "POINTENOIRE",
+      "x": 19,
+      "y": 26,
+      "longitude": 11.880039,
+      "latitude": -4.770007
+    },
+    {
+      "name": "KINSHASA",
+      "x": 21,
+      "y": 26.5,
+      "longitude": 15.313026,
+      "latitude": -4.327778
+    },
+    {
+      "name": "KIKWIT",
+      "x": 23,
+      "y": 26,
+      "longitude": 18.850002,
+      "latitude": -5.030043
+    },
+    {
+      "name": "KASONGO",
+      "x": 27.5,
+      "y": 26,
+      "longitude": 26.660016,
+      "latitude": -4.450027
+    },
+    {
+      "name": "ZANZIBAR",
+      "x": 35,
+      "y": 26,
+      "longitude": 39.200026,
+      "latitude": -6.16
+    },
+    {
+      "name": "PORTGENTIL",
+      "x": 18,
+      "y": 27,
+      "longitude": 8.780022,
+      "latitude": -0.720022
+    },
+    {
+      "name": "FRANCEVILLE",
+      "x": 19.5,
+      "y": 27.5,
+      "longitude": 13.583295,
+      "latitude": -1.633299
+    },
+    {
+      "name": "BRAZZAVILLE",
+      "x": 20,
+      "y": 27,
+      "longitude": 15.282744,
+      "latitude": -4.25724
+    },
+    {
+      "name": "BANDUNDU",
+      "x": 22,
+      "y": 27,
+      "longitude": 17.379962,
+      "latitude": -3.309993
+    },
+    {
+      "name": "BUJUMBURA",
+      "x": 30,
+      "y": 27,
+      "longitude": 29.360006,
+      "latitude": -3.376087
+    },
+    {
+      "name": "MWANZA",
+      "x": 31,
+      "y": 27,
+      "longitude": 32.930021,
+      "latitude": -2.520015
+    },
+    {
+      "name": "MOMBASA",
+      "x": 33.5,
+      "y": 27.5,
+      "longitude": 39.687972,
+      "latitude": -4.03808
+    },
+    {
+      "name": "LIBREVILLE",
+      "x": 19,
+      "y": 28.5,
+      "longitude": 9.457965,
+      "latitude": 0.385389
+    },
+    {
+      "name": "KISANGANI",
+      "x": 26.5,
+      "y": 28,
+      "longitude": 25.22,
+      "latitude": 0.520006
+    },
+    {
+      "name": "KIGALI",
+      "x": 29,
+      "y": 28,
+      "longitude": 30.058586,
+      "latitude": -1.951644
+    },
+    {
+      "name": "NAIROBI",
+      "x": 33,
+      "y": 28.5,
+      "longitude": 36.814711,
+      "latitude": -1.281401
+    },
+    {
+      "name": "MBANDAKA",
+      "x": 22.5,
+      "y": 29.5,
+      "longitude": 18.260012,
+      "latitude": 0.040035
+    },
+    {
+      "name": "BUTEMBO",
+      "x": 28,
+      "y": 29,
+      "longitude": 29.280011,
+      "latitude": 0.130004
+    },
+    {
+      "name": "MASAKA",
+      "x": 29,
+      "y": 29,
+      "longitude": 31.729991,
+      "latitude": -0.329607
+    },
+    {
+      "name": "FORTPORTAL",
+      "x": 29,
+      "y": 30,
+      "longitude": 30.275002,
+      "latitude": 0.671004
+    },
+    {
+      "name": "KAMPALA",
+      "x": 31,
+      "y": 30,
+      "longitude": 32.581378,
+      "latitude": 0.318605
+    },
+    {
+      "name": "ELDORET",
+      "x": 33,
+      "y": 30,
+      "longitude": 35.269981,
+      "latitude": 0.520006
+    },
+    {
+      "name": "MERU",
+      "x": 34,
+      "y": 30,
+      "longitude": 37.640017,
+      "latitude": 0.059982
+    },
+    {
+      "name": "YAOUNDE",
+      "x": 20.333333333333343,
+      "y": 31.666666666666668,
+      "longitude": 11.514705,
+      "latitude": 3.868647
+    },
+    {
+      "name": "ARUA",
+      "x": 29,
+      "y": 31,
+      "longitude": 30.900015,
+      "latitude": 3.02037
+    },
+    {
+      "name": "GULU",
+      "x": 30,
+      "y": 31,
+      "longitude": 32.280034,
+      "latitude": 2.779997
+    },
+    {
+      "name": "MOGADISHU",
+      "x": 37,
+      "y": 31.333333333333332,
+      "longitude": 45.364732,
+      "latitude": 2.068627
+    },
+    {
+      "name": "DOUALA",
+      "x": 19,
+      "y": 32,
+      "longitude": 9.708045,
+      "latitude": 4.062356
+    },
+    {
+      "name": "BUMBA",
+      "x": 25,
+      "y": 32,
+      "longitude": 22.459962,
+      "latitude": 2.189981
+    },
+    {
+      "name": "PORTHARCOURT",
+      "x": 18,
+      "y": 33,
+      "longitude": 7.008055,
+      "latitude": 4.811948
+    },
+    {
+      "name": "BANGUI",
+      "x": 23,
+      "y": 33,
+      "longitude": 18.558288,
+      "latitude": 4.366644
+    },
+    {
+      "name": "OBO",
+      "x": 27,
+      "y": 33,
+      "longitude": 26.500026,
+      "latitude": 5.399992
+    },
+    {
+      "name": "JUBA",
+      "x": 31,
+      "y": 33,
+      "longitude": 31.580026,
+      "latitude": 4.829975
+    },
+    {
+      "name": "BAMBARI",
+      "x": 24,
+      "y": 34,
+      "longitude": 20.667203,
+      "latitude": 5.76196
+    },
+    {
+      "name": "WAU",
+      "x": 29.5,
+      "y": 34,
+      "longitude": 27.98996,
+      "latitude": 7.699981
+    },
+    {
+      "name": "ADDISABABA",
+      "x": 35,
+      "y": 34,
+      "longitude": 38.698059,
+      "latitude": 9.035256
+    },
+    {
+      "name": "DIREDAWA",
+      "x": 36,
+      "y": 34,
+      "longitude": 41.860018,
+      "latitude": 9.589995
+    },
+    {
+      "name": "HARGEISA",
+      "x": 38,
+      "y": 34,
+      "longitude": 44.06531,
+      "latitude": 9.560022
+    },
+    {
+      "name": "BAMENDA",
+      "x": 20,
+      "y": 35,
+      "longitude": 10.150016,
+      "latitude": 5.959984
+    },
+    {
+      "name": "MOUNDOU",
+      "x": 23,
+      "y": 35,
+      "longitude": 16.090015,
+      "latitude": 8.549981
+    },
+    {
+      "name": "MALAKAL",
+      "x": 32,
+      "y": 35,
+      "longitude": 31.65599,
+      "latitude": 9.536897
+    },
+    {
+      "name": "BAHIRDAR",
+      "x": 34,
+      "y": 35,
+      "longitude": 37.383289,
+      "latitude": 11.600053
+    },
+    {
+      "name": "DJIBOUTI",
+      "x": 36,
+      "y": 35,
+      "longitude": 43.148002,
+      "latitude": 11.595014
+    },
+    {
+      "name": "BERBERA",
+      "x": 37,
+      "y": 35,
+      "longitude": 45.016415,
+      "latitude": 10.43555
+    },
+    {
+      "name": "MAKURDI",
+      "x": 20,
+      "y": 36,
+      "longitude": 8.530011,
+      "latitude": 7.729979
+    },
+    {
+      "name": "GAROUA",
+      "x": 21,
+      "y": 36,
+      "longitude": 13.390025,
+      "latitude": 9.300012
+    },
+    {
+      "name": "MAROUA",
+      "x": 22,
+      "y": 36,
+      "longitude": 14.324696,
+      "latitude": 10.595566
+    },
+    {
+      "name": "GONDAR",
+      "x": 32,
+      "y": 36,
+      "longitude": 37.460028,
+      "latitude": 12.610043
+    },
+    {
+      "name": "ASSAB",
+      "x": 36,
+      "y": 36,
+      "longitude": 42.729991,
+      "latitude": 13.010018
+    },
+    {
+      "name": "ABUJA",
+      "x": 19.5,
+      "y": 37.5,
+      "longitude": 7.489505,
+      "latitude": 9.05462
+    },
+    {
+      "name": "NDJAMENA",
+      "x": 24,
+      "y": 37.5,
+      "longitude": 15.047202,
+      "latitude": 12.115042
+    },
+    {
+      "name": "NYALA",
+      "x": 28,
+      "y": 37,
+      "longitude": 24.889995,
+      "latitude": 12.059973
+    },
+    {
+      "name": "ELOBEID",
+      "x": 31,
+      "y": 38,
+      "longitude": 30.216698,
+      "latitude": 13.18329
+    },
+    {
+      "name": "KHARTOUM",
+      "x": 33,
+      "y": 38,
+      "longitude": 32.532233,
+      "latitude": 15.590024
+    },
+    {
+      "name": "KASSALA",
+      "x": 34,
+      "y": 38,
+      "longitude": 36.390016,
+      "latitude": 15.459972
+    },
+    {
+      "name": "KANO",
+      "x": 20,
+      "y": 39,
+      "longitude": 8.518092,
+      "latitude": 12.001923
+    },
+    {
+      "name": "ABECHE",
+      "x": 27,
+      "y": 39,
+      "longitude": 20.829984,
+      "latitude": 13.839994
+    },
+    {
+      "name": "OMDURMAN",
+      "x": 32,
+      "y": 39,
+      "longitude": 32.480022,
+      "latitude": 15.616681
+    },
+    {
+      "name": "SAOTOME",
+      "x": 17,
+      "y": 31,
+      "longitude": 6.72965,
+      "latitude": 0.337466
+    },
+    {
+      "name": "ABIDJAN",
+      "x": 9,
+      "y": 32,
+      "longitude": -4.020207,
+      "latitude": 5.323126
+    },
+    {
+      "name": "MONROVIA",
+      "x": 7,
+      "y": 33.5,
+      "longitude": -10.79966,
+      "latitude": 6.314582
+    },
+    {
+      "name": "YAMOUSSOUKRO",
+      "x": 8.5,
+      "y": 33.5,
+      "longitude": -5.275503,
+      "latitude": 6.818381
+    },
+    {
+      "name": "ACCRA",
+      "x": 11.5,
+      "y": 33,
+      "longitude": -0.218662,
+      "latitude": 5.55198
+    },
+    {
+      "name": "LOME",
+      "x": 13.5,
+      "y": 33,
+      "longitude": 1.220811,
+      "latitude": 6.133883
+    },
+    {
+      "name": "COTONOU",
+      "x": 15,
+      "y": 34,
+      "longitude": 2.404355,
+      "latitude": 6.36298
+    },
+    {
+      "name": "PORTONOVO",
+      "x": 16,
+      "y": 34,
+      "longitude": 2.616626,
+      "latitude": 6.483311
+    },
+    {
+      "name": "LAGOS",
+      "x": 17,
+      "y": 34,
+      "longitude": 3.389585,
+      "latitude": 6.445208
+    },
+    {
+      "name": "FREETOWN",
+      "x": 6,
+      "y": 35,
+      "longitude": -13.236162,
+      "latitude": 8.471957
+    },
+    {
+      "name": "NZEREKORE",
+      "x": 7,
+      "y": 35,
+      "longitude": -8.829988,
+      "latitude": 7.760003
+    },
+    {
+      "name": "BOUAKE",
+      "x": 9,
+      "y": 35,
+      "longitude": -5.030014,
+      "latitude": 7.689982
+    },
+    {
+      "name": "ATAKPAME",
+      "x": 14.5,
+      "y": 35.5,
+      "longitude": 1.120024,
+      "latitude": 7.530043
+    },
+    {
+      "name": "IBADAN",
+      "x": 17,
+      "y": 35,
+      "longitude": 3.928036,
+      "latitude": 7.381972
+    },
+    {
+      "name": "CONAKRY",
+      "x": 5.5,
+      "y": 36.5,
+      "longitude": -13.682181,
+      "latitude": 9.533469
+    },
+    {
+      "name": "KANKAN",
+      "x": 7,
+      "y": 37,
+      "longitude": -9.310011,
+      "latitude": 10.389998
+    },
+    {
+      "name": "PARAKOU",
+      "x": 15,
+      "y": 37,
+      "longitude": 2.620036,
+      "latitude": 9.34001
+    },
+    {
+      "name": "OGBOMOSHO",
+      "x": 16,
+      "y": 37,
+      "longitude": 4.238043,
+      "latitude": 8.131952
+    },
+    {
+      "name": "BISSAU",
+      "x": 5,
+      "y": 38,
+      "longitude": -15.598361,
+      "latitude": 11.865024
+    },
+    {
+      "name": "BOBODIOULASSO",
+      "x": 11,
+      "y": 38,
+      "longitude": -4.289981,
+      "latitude": 11.179975
+    },
+    {
+      "name": "OUAGADOUGOU",
+      "x": 13,
+      "y": 38.5,
+      "longitude": -1.52667,
+      "latitude": 12.372262
+    },
+    {
+      "name": "BAMAKO",
+      "x": 7.666666666666657,
+      "y": 39.333333333333336,
+      "longitude": -8.001985,
+      "latitude": 12.65196
+    },
+    {
+      "name": "KADUNA",
+      "x": 18,
+      "y": 39,
+      "longitude": 7.438054,
+      "latitude": 10.521961
+    },
+    {
+      "name": "PRAIA",
+      "x": 0,
+      "y": 40,
+      "longitude": -23.516689,
+      "latitude": 14.916698
+    },
+    {
+      "name": "BANJUL",
+      "x": 5,
+      "y": 40,
+      "longitude": -16.591701,
+      "latitude": 13.453876
+    },
+    {
+      "name": "KAYES",
+      "x": 7,
+      "y": 40,
+      "longitude": -11.44001,
+      "latitude": 14.449982
+    },
+    {
+      "name": "SEGOU",
+      "x": 9.5,
+      "y": 40,
+      "longitude": -6.260016,
+      "latitude": 13.439992
+    },
+    {
+      "name": "DJENNE",
+      "x": 11,
+      "y": 40,
+      "longitude": -4.549991,
+      "latitude": 13.89999
+    },
+    {
+      "name": "NIAMEY",
+      "x": 15.5,
+      "y": 40,
+      "longitude": 7.096404,
+      "latitude": 13.491643
+    },
+    {
+      "name": "SOKOTO",
+      "x": 17.5,
+      "y": 40,
+      "longitude": 5.240031,
+      "latitude": 13.060016
+    },
+    {
+      "name": "DAKAR",
+      "x": 4,
+      "y": 41,
+      "longitude": -17.475076,
+      "latitude": 14.717778
+    },
+    {
+      "name": "NOUAKCHOTT",
+      "x": 4.5,
+      "y": 42.5,
+      "longitude": -15.97534,
+      "latitude": 18.086427
+    },
+    {
+      "name": "KAEDI",
+      "x": 6.5,
+      "y": 42,
+      "longitude": -13.499988,
+      "latitude": 16.150008
+    },
+    {
+      "name": "TIMBUKTU",
+      "x": 12,
+      "y": 42.5,
+      "longitude": -3.016596,
+      "latitude": 16.766585
+    },
+    {
+      "name": "GAO",
+      "x": 15,
+      "y": 42,
+      "longitude": -0.050008,
+      "latitude": 16.26659
+    },
+    {
+      "name": "TAHOUA",
+      "x": 18,
+      "y": 42,
+      "longitude": 5.259927,
+      "latitude": 14.899981
+    },
+    {
+      "name": "AGADEZ",
+      "x": 18.5,
+      "y": 42.5,
+      "longitude": 7.98281,
+      "latitude": 16.995873
+    },
+    {
+      "name": "LAAYOUNE",
+      "x": 5,
+      "y": 44,
+      "longitude": -13.200006,
+      "latitude": 27.149982
+    },
+    {
+      "name": "MARRAKECH",
+      "x": 6.666666666666657,
+      "y": 46.666666666666664,
+      "longitude": -8.001933,
+      "latitude": 31.631939
+    },
+    {
+      "name": "SAFI",
+      "x": 5,
+      "y": 47,
+      "longitude": -9.239989,
+      "latitude": 32.319977
+    },
+    {
+      "name": "CASABLANCA",
+      "x": 6,
+      "y": 48,
+      "longitude": -7.618313,
+      "latitude": 33.601922
+    },
+    {
+      "name": "FEZ",
+      "x": 7,
+      "y": 48.5,
+      "longitude": -5.002323,
+      "latitude": 34.056545
+    },
+    {
+      "name": "GHARDAIA",
+      "x": 13,
+      "y": 48,
+      "longitude": 3.669998,
+      "latitude": 32.489992
+    },
+    {
+      "name": "FUNCHAL",
+      "x": 2,
+      "y": 49,
+      "longitude": -16.88004,
+      "latitude": 32.649983
+    },
+    {
+      "name": "RABAT",
+      "x": 6,
+      "y": 49,
+      "longitude": -6.836408,
+      "latitude": 34.025307
+    },
+    {
+      "name": "ZUWARA",
+      "x": 18,
+      "y": 49,
+      "longitude": 12.079149,
+      "latitude": 32.93441
+    },
+    {
+      "name": "ORAN",
+      "x": 10,
+      "y": 50.5,
+      "longitude": -0.621919,
+      "latitude": 35.711948
+    },
+    {
+      "name": "CONSTANTINE",
+      "x": 15,
+      "y": 51,
+      "longitude": 6.599948,
+      "latitude": 36.359989
+    },
+    {
+      "name": "ALGIERS",
+      "x": 13,
+      "y": 52,
+      "longitude": 3.048607,
+      "latitude": 36.765011
+    },
+    {
+      "name": "TUNIS",
+      "x": 18,
+      "y": 52,
+      "longitude": 10.179678,
+      "latitude": 36.802778
+    },
+    {
+      "name": "ANNABA",
+      "x": 16,
+      "y": 53,
+      "longitude": 7.759981,
+      "latitude": 36.920006
+    },
+    {
+      "name": "MARADI",
+      "x": 19,
+      "y": 40,
+      "longitude": 7.096404,
+      "latitude": 13.491643
+    },
+    {
+      "name": "ZINDER",
+      "x": 19.666666666666657,
+      "y": 40.666666666666664,
+      "longitude": 8.983317,
+      "latitude": 13.799996
+    },
+    {
+      "name": "PORTSUDAN",
+      "x": 33.5,
+      "y": 40.5,
+      "longitude": 37.216426,
+      "latitude": 19.615791
+    },
+    {
+      "name": "DONGOLA",
+      "x": 30,
+      "y": 41,
+      "longitude": 30.483297,
+      "latitude": 19.166594
+    },
+    {
+      "name": "LUXOR",
+      "x": 32,
+      "y": 43,
+      "longitude": 32.650038,
+      "latitude": 25.700019
+    },
+    {
+      "name": "TMASSA",
+      "x": 24,
+      "y": 44,
+      "longitude": 15.800007,
+      "latitude": 26.366645
+    },
+    {
+      "name": "SABHA",
+      "x": 21.5,
+      "y": 45.5,
+      "longitude": 14.43332,
+      "latitude": 27.033271
+    },
+    {
+      "name": "ASYUT",
+      "x": 30,
+      "y": 45,
+      "longitude": 31.179947,
+      "latitude": 27.18998
+    },
+    {
+      "name": "CAIRO",
+      "x": 30,
+      "y": 47,
+      "longitude": 31.248022,
+      "latitude": 30.051906
+    },
+    {
+      "name": "TRIPOLI",
+      "x": 19.5,
+      "y": 49,
+      "longitude": 13.180012,
+      "latitude": 32.8925
+    },
+    {
+      "name": "MISRATA",
+      "x": 21,
+      "y": 49,
+      "longitude": 15.099998,
+      "latitude": 32.379973
+    },
+    {
+      "name": "ALEXANDRIA",
+      "x": 29,
+      "y": 49,
+      "longitude": 29.94805,
+      "latitude": 31.201965
+    },
+    {
+      "name": "BENGHAZI",
+      "x": 26,
+      "y": 50,
+      "longitude": 20.064777,
+      "latitude": 32.118679
+    },
+    {
+      "name": "DUNEDIN",
+      "x": 109,
+      "y": 3,
+      "longitude": 170.491016,
+      "latitude": -45.885423
+    },
+    {
+      "name": "CHRISTCHURCH",
+      "x": 110.5,
+      "y": 4.5,
+      "longitude": 172.630023,
+      "latitude": -43.535022
+    },
+    {
+      "name": "BLENHEIM",
+      "x": 111,
+      "y": 7,
+      "longitude": 173.954958,
+      "latitude": -41.513517
+    },
+    {
+      "name": "WELLINGTON",
+      "x": 113,
+      "y": 8,
+      "longitude": 174.777201,
+      "latitude": -41.292068
+    },
+    {
+      "name": "HAMILTON",
+      "x": 112,
+      "y": 11,
+      "longitude": 175.289578,
+      "latitude": -37.778269
+    },
+    {
+      "name": "AUCKLAND",
+      "x": 112,
+      "y": 12,
+      "longitude": 174.763027,
+      "latitude": -36.848055
+    },
+    {
+      "name": "HOBART",
+      "x": 100,
+      "y": 4,
+      "longitude": 147.29503,
+      "latitude": -42.850009
+    },
+    {
+      "name": "DEVONPORT",
+      "x": 99,
+      "y": 5,
+      "longitude": 146.331102,
+      "latitude": -41.192668
+    },
+    {
+      "name": "MELBOURNE",
+      "x": 100,
+      "y": 7,
+      "longitude": 144.97307,
+      "latitude": -37.818086
+    },
+    {
+      "name": "PORTLAND",
+      "x": 99,
+      "y": 8,
+      "longitude": 141.590003,
+      "latitude": -38.34
+    },
+    {
+      "name": "BUSSELTON",
+      "x": 86,
+      "y": 9,
+      "longitude": 115.348659,
+      "latitude": -33.65641
+    },
+    {
+      "name": "ALBANY",
+      "x": 87,
+      "y": 9,
+      "longitude": 117.891605,
+      "latitude": -35.016947
+    },
+    {
+      "name": "BENDIGO",
+      "x": 99,
+      "y": 9,
+      "longitude": 144.28002,
+      "latitude": -36.759993
+    },
+    {
+      "name": "CANBERRA",
+      "x": 101,
+      "y": 9,
+      "longitude": 149.129026,
+      "latitude": -35.283029
+    },
+    {
+      "name": "PORTLINCOLN",
+      "x": 95,
+      "y": 10,
+      "longitude": 135.86658,
+      "latitude": -34.733243
+    },
+    {
+      "name": "ADELAIDE",
+      "x": 97,
+      "y": 10,
+      "longitude": 138.598059,
+      "latitude": -34.933042
+    },
+    {
+      "name": "GRIFFITH",
+      "x": 100,
+      "y": 10,
+      "longitude": 146.040016,
+      "latitude": -34.290014
+    },
+    {
+      "name": "SYDNEY",
+      "x": 103,
+      "y": 10,
+      "longitude": 151.212548,
+      "latitude": -33.871373
+    },
+    {
+      "name": "WHYALLA",
+      "x": 95,
+      "y": 11,
+      "longitude": 137.561412,
+      "latitude": -33.025027
+    },
+    {
+      "name": "ORANGE",
+      "x": 101,
+      "y": 11,
+      "longitude": 149.099984,
+      "latitude": -33.279998
+    },
+    {
+      "name": "NEWCASTLE",
+      "x": 103,
+      "y": 11,
+      "longitude": 151.770249,
+      "latitude": -32.929508
+    },
+    {
+      "name": "DUBBO",
+      "x": 102,
+      "y": 12,
+      "longitude": 148.597327,
+      "latitude": -32.259957
+    },
+    {
+      "name": "GERALDTON",
+      "x": 85,
+      "y": 13.5,
+      "longitude": 114.599971,
+      "latitude": -28.76663
+    },
+    {
+      "name": "BROKENHILL",
+      "x": 98,
+      "y": 13,
+      "longitude": 141.433114,
+      "latitude": -31.94995
+    },
+    {
+      "name": "ARMIDALE",
+      "x": 102,
+      "y": 13,
+      "longitude": 151.667476,
+      "latitude": -30.512312
+    },
+    {
+      "name": "GOLDCOAST",
+      "x": 104,
+      "y": 13,
+      "longitude": 153.448246,
+      "latitude": -28.081504
+    },
+    {
+      "name": "BRISBANE",
+      "x": 104,
+      "y": 14,
+      "longitude": 153.033147,
+      "latitude": -27.453085
+    },
+    {
+      "name": "ALICESPRINGS",
+      "x": 93.33333333333331,
+      "y": 17.333333333333332,
+      "longitude": 133.880034,
+      "latitude": -23.700996
+    },
+    {
+      "name": "ROCKHAMPTON",
+      "x": 103,
+      "y": 17.5,
+      "longitude": 150.520001,
+      "latitude": -23.363911
+    },
+    {
+      "name": "MOUNTISA",
+      "x": 96,
+      "y": 19,
+      "longitude": 139.490028,
+      "latitude": -20.723865
+    },
+    {
+      "name": "TOWNSVILLE",
+      "x": 102,
+      "y": 20,
+      "longitude": 146.769997,
+      "latitude": -19.24995
+    },
+    {
+      "name": "BROOME",
+      "x": 88,
+      "y": 21,
+      "longitude": 122.230768,
+      "latitude": -17.961771
+    },
+    {
+      "name": "CAIRNS",
+      "x": 100,
+      "y": 21.5,
+      "longitude": 145.763331,
+      "latitude": -16.88784
+    },
+    {
+      "name": "KATHERINE",
+      "x": 92.33333333333331,
+      "y": 22.333333333333332,
+      "longitude": 132.266593,
+      "latitude": -14.466625
+    },
+    {
+      "name": "DARWIN",
+      "x": 92.5,
+      "y": 24,
+      "longitude": 130.850039,
+      "latitude": -12.425354
+    },
+    {
+      "name": "PORTMORESBY",
+      "x": 101.5,
+      "y": 28.5,
+      "longitude": 147.192504,
+      "latitude": -9.464708
+    },
+    {
+      "name": "LAE",
+      "x": 101,
+      "y": 30,
+      "longitude": 146.990035,
+      "latitude": -6.732988
+    },
+    {
+      "name": "JAYAPURA",
+      "x": 97,
+      "y": 32,
+      "longitude": 140.69998,
+      "latitude": -2.532986
+    },
+    {
+      "name": "TARAWA",
+      "x": 111,
+      "y": 37,
+      "longitude": 173.017571,
+      "latitude": 1.338188
+    },
+    {
+      "name": "HONIARA",
+      "x": 106,
+      "y": 29,
+      "longitude": 159.949766,
+      "latitude": -9.437994
+    },
+    {
+      "name": "PORTVILA",
+      "x": 110,
+      "y": 22,
+      "longitude": 168.316641,
+      "latitude": -17.73335
+    },
+    {
+      "name": "SUVA",
+      "x": 113,
+      "y": 24,
+      "longitude": 178.441707,
+      "latitude": -18.133016
+    },
+    {
+      "name": "HANOI",
+      "x": 77,
+      "y": 46,
+      "longitude": 105.848068,
+      "latitude": 21.035273
+    },
+    {
+      "name": "CHIANGMAI",
+      "x": 74,
+      "y": 46,
+      "longitude": 98.980046,
+      "latitude": 18.799975
+    },
+    {
+      "name": "HAIPHONG",
+      "x": 78,
+      "y": 46,
+      "longitude": 106.678147,
+      "latitude": 20.831952
+    },
+    {
+      "name": "SITTWE",
+      "x": 69,
+      "y": 45,
+      "longitude": 92.880005,
+      "latitude": 20.139997
+    },
+    {
+      "name": "DANANG",
+      "x": 79,
+      "y": 42,
+      "longitude": 108.249971,
+      "latitude": 16.060039
+    },
+    {
+      "name": "NAKHONRATCHASIMA",
+      "x": 75.5,
+      "y": 41,
+      "longitude": 102.10001,
+      "latitude": 15.000026
+    },
+    {
+      "name": "SIEMREAP",
+      "x": 78,
+      "y": 40,
+      "longitude": 103.850033,
+      "latitude": 13.366638
+    },
+    {
+      "name": "SURATTHANI",
+      "x": 73,
+      "y": 37,
+      "longitude": 99.340127,
+      "latitude": 9.150099
+    },
+    {
+      "name": "HOCHIMINHCITY",
+      "x": 78,
+      "y": 38,
+      "longitude": 106.702985,
+      "latitude": 10.762125
+    },
+    {
+      "name": "BANDAACEH",
+      "x": 72,
+      "y": 34,
+      "longitude": 95.320011,
+      "latitude": 5.549983
+    },
+    {
+      "name": "TARAKAN",
+      "x": 86,
+      "y": 32,
+      "longitude": 117.633016,
+      "latitude": 3.300017
+    },
+    {
+      "name": "BALIKPAPAN",
+      "x": 84.5,
+      "y": 30,
+      "longitude": 116.830016,
+      "latitude": -1.250015
+    },
+    {
+      "name": "BANDUNG",
+      "x": 81,
+      "y": 25,
+      "longitude": 107.568067,
+      "latitude": -6.948083
+    },
+    {
+      "name": "SEMARANG",
+      "x": 82,
+      "y": 25,
+      "longitude": 110.418074,
+      "latitude": -6.964672
+    },
+    {
+      "name": "PESHAWAR",
+      "x": 56,
+      "y": 57,
+      "longitude": 71.533057,
+      "latitude": 34.006962
+    },
+    {
+      "name": "ISLAMABAD",
+      "x": 57.5,
+      "y": 57,
+      "longitude": 73.08063,
+      "latitude": 33.689368
+    },
+    {
+      "name": "GUJRANWALA",
+      "x": 58,
+      "y": 54.5,
+      "longitude": 74.183076,
+      "latitude": 32.162372
+    },
+    {
+      "name": "LUDHIANA",
+      "x": 60,
+      "y": 54,
+      "longitude": 75.870312,
+      "latitude": 30.929708
+    },
+    {
+      "name": "MEERUT",
+      "x": 61,
+      "y": 53,
+      "longitude": 77.698055,
+      "latitude": 29.002358
+    },
+    {
+      "name": "MULTAN",
+      "x": 56.5,
+      "y": 51.5,
+      "longitude": 71.453062,
+      "latitude": 30.201923
+    },
+    {
+      "name": "THIMPHU",
+      "x": 68.5,
+      "y": 52,
+      "longitude": 89.639014,
+      "latitude": 27.472986
+    },
+    {
+      "name": "LUCKNOW",
+      "x": 61.5,
+      "y": 50.5,
+      "longitude": 80.913053,
+      "latitude": 26.856985
+    },
+    {
+      "name": "ALLAHABAD",
+      "x": 62,
+      "y": 51,
+      "longitude": 81.838061,
+      "latitude": 25.456941
+    },
+    {
+      "name": "GUWAHATI",
+      "x": 68,
+      "y": 51,
+      "longitude": 91.768049,
+      "latitude": 26.161963
+    },
+    {
+      "name": "AGRA",
+      "x": 60.5,
+      "y": 50,
+      "longitude": 78.013075,
+      "latitude": 27.172366
+    },
+    {
+      "name": "RAJSHAHI",
+      "x": 67,
+      "y": 50,
+      "longitude": 88.603074,
+      "latitude": 24.37693
+    },
+    {
+      "name": "JODHPUR",
+      "x": 57,
+      "y": 49,
+      "longitude": 73.014827,
+      "latitude": 26.293712
+    },
+    {
+      "name": "GWALIOR",
+      "x": 60,
+      "y": 49,
+      "longitude": 78.169197,
+      "latitude": 26.200035
+    },
+    {
+      "name": "BHAGALPUR",
+      "x": 66,
+      "y": 49,
+      "longitude": 86.980003,
+      "latitude": 25.229996
+    },
+    {
+      "name": "KHULNA",
+      "x": 67,
+      "y": 49,
+      "longitude": 89.558055,
+      "latitude": 22.841933
+    },
+    {
+      "name": "KOTA",
+      "x": 60,
+      "y": 48,
+      "longitude": 75.833053,
+      "latitude": 25.181945
+    },
+    {
+      "name": "RANCHI",
+      "x": 64.5,
+      "y": 47.5,
+      "longitude": 85.32808,
+      "latitude": 23.371952
+    },
+    {
+      "name": "JAMSHEDPUR",
+      "x": 65.5,
+      "y": 47.5,
+      "longitude": 86.195573,
+      "latitude": 22.789481
+    },
+    {
+      "name": "KOLKATA",
+      "x": 68,
+      "y": 48,
+      "longitude": 88.369126,
+      "latitude": 22.569579
+    },
+    {
+      "name": "INDORE",
+      "x": 59.33333333333334,
+      "y": 46.333333333333336,
+      "longitude": 75.863077,
+      "latitude": 22.717005
+    },
+    {
+      "name": "BHOPAL",
+      "x": 61,
+      "y": 47,
+      "longitude": 77.408047,
+      "latitude": 23.251934
+    },
+    {
+      "name": "JABALPUR",
+      "x": 62,
+      "y": 47,
+      "longitude": 79.953112,
+      "latitude": 23.177003
+    },
+    {
+      "name": "RAJKOT",
+      "x": 55,
+      "y": 44.5,
+      "longitude": 70.798063,
+      "latitude": 22.311965
+    },
+    {
+      "name": "VADODARA",
+      "x": 57.5,
+      "y": 45,
+      "longitude": 73.178073,
+      "latitude": 22.311965
+    },
+    {
+      "name": "CUTTACK",
+      "x": 66,
+      "y": 45,
+      "longitude": 85.889941,
+      "latitude": 20.470002
+    },
+    {
+      "name": "NASHIK",
+      "x": 58.5,
+      "y": 42.5,
+      "longitude": 73.778036,
+      "latitude": 20.002365
+    },
+    {
+      "name": "AURANGABAD",
+      "x": 59,
+      "y": 43,
+      "longitude": 75.328948,
+      "latitude": 19.861686
+    },
+    {
+      "name": "NANDED",
+      "x": 60,
+      "y": 43,
+      "longitude": 77.308337,
+      "latitude": 19.197259
+    },
+    {
+      "name": "SOLAPUR",
+      "x": 60,
+      "y": 42,
+      "longitude": 75.898062,
+      "latitude": 17.672352
+    },
+    {
+      "name": "VIJAYAWADA",
+      "x": 62,
+      "y": 41.5,
+      "longitude": 80.628057,
+      "latitude": 16.521905
+    },
+    {
+      "name": "PUNE",
+      "x": 59,
+      "y": 40.5,
+      "longitude": 73.851892,
+      "latitude": 18.516394
+    },
+    {
+      "name": "MANGALURU",
+      "x": 59,
+      "y": 37,
+      "longitude": 74.849994,
+      "latitude": 12.900025
+    },
+    {
+      "name": "COIMBATORE",
+      "x": 60,
+      "y": 36,
+      "longitude": 76.948075,
+      "latitude": 11.001906
+    },
+    {
+      "name": "MADURAI",
+      "x": 61.5,
+      "y": 36,
+      "longitude": 78.118081,
+      "latitude": 9.921972
+    },
+    {
+      "name": "THIRUVANANTHAPURAM",
+      "x": 60,
+      "y": 35,
+      "longitude": 76.925191,
+      "latitude": 8.515521
+    },
+    {
+      "name": "MACAU",
+      "x": 83,
+      "y": 48,
+      "longitude": 113.544375,
+      "latitude": 22.189135
+    },
+    {
+      "name": "HONGKONG",
+      "x": 84,
+      "y": 48,
+      "longitude": 114.183064,
+      "latitude": 22.306927
+    },
+    {
+      "name": "KAOHSIUNG",
+      "x": 87,
+      "y": 47,
+      "longitude": 120.266602,
+      "latitude": 22.633307
+    },
+    {
+      "name": "NANNING",
+      "x": 79.33333333333331,
+      "y": 49.666666666666664,
+      "longitude": 108.318099,
+      "latitude": 22.821934
+    },
+    {
+      "name": "GUIYANG",
+      "x": 78,
+      "y": 50.5,
+      "longitude": 106.718093,
+      "latitude": 26.581989
+    },
+    {
+      "name": "WUZHOU",
+      "x": 80,
+      "y": 51,
+      "longitude": 111.320016,
+      "latitude": 23.480025
+    },
+    {
+      "name": "XIAMEN",
+      "x": 85,
+      "y": 51.5,
+      "longitude": 118.078071,
+      "latitude": 24.451938
+    },
+    {
+      "name": "GUILIN",
+      "x": 79.5,
+      "y": 52,
+      "longitude": 110.278082,
+      "latitude": 25.281939
+    },
+    {
+      "name": "WENZHOU",
+      "x": 86,
+      "y": 52,
+      "longitude": 120.648147,
+      "latitude": 28.021927
+    },
+    {
+      "name": "NEIJIANG",
+      "x": 76,
+      "y": 53,
+      "longitude": 105.048066,
+      "latitude": 29.582323
+    },
+    {
+      "name": "NANCHANG",
+      "x": 84,
+      "y": 53,
+      "longitude": 115.87805,
+      "latitude": 28.681938
+    },
+    {
+      "name": "NINGBO",
+      "x": 87,
+      "y": 54,
+      "longitude": 121.548092,
+      "latitude": 29.881917
+    },
+    {
+      "name": "NANCHONG",
+      "x": 77,
+      "y": 56,
+      "longitude": 106.128051,
+      "latitude": 30.782378
+    },
+    {
+      "name": "NANJING",
+      "x": 84.5,
+      "y": 56.5,
+      "longitude": 118.778029,
+      "latitude": 32.051965
+    },
+    {
+      "name": "MIANYANG",
+      "x": 75,
+      "y": 57,
+      "longitude": 104.689993,
+      "latitude": 31.464828
+    },
+    {
+      "name": "ANKANG",
+      "x": 78.5,
+      "y": 57,
+      "longitude": 109.020002,
+      "latitude": 32.679981
+    },
+    {
+      "name": "ZHENGZHOU",
+      "x": 81,
+      "y": 59,
+      "longitude": 113.663147,
+      "latitude": 34.756942
+    },
+    {
+      "name": "LINYI",
+      "x": 84,
+      "y": 59,
+      "longitude": 118.32803,
+      "latitude": 35.081935
+    },
+    {
+      "name": "JINAN",
+      "x": 83.5,
+      "y": 60.5,
+      "longitude": 116.993073,
+      "latitude": 36.676928
+    },
+    {
+      "name": "QINGDAO",
+      "x": 84.5,
+      "y": 60,
+      "longitude": 120.328063,
+      "latitude": 36.091925
+    },
+    {
+      "name": "LANZHOU",
+      "x": 76.33333333333331,
+      "y": 61.666666666666664,
+      "longitude": 103.790054,
+      "latitude": 36.057974
+    },
+    {
+      "name": "YANTAI",
+      "x": 86,
+      "y": 61,
+      "longitude": 121.398075,
+      "latitude": 37.532354
+    },
+    {
+      "name": "HANDAN",
+      "x": 82,
+      "y": 62,
+      "longitude": 114.478032,
+      "latitude": 36.581921
+    },
+    {
+      "name": "DALIAN",
+      "x": 87,
+      "y": 66,
+      "longitude": 121.627885,
+      "latitude": 38.924784
+    },
+    {
+      "name": "URUMQI",
+      "x": 67,
+      "y": 66.33333333333333,
+      "longitude": 87.57306,
+      "latitude": 43.806958
+    },
+    {
+      "name": "BAOTOU",
+      "x": 78.66666666666669,
+      "y": 67,
+      "longitude": 109.820074,
+      "latitude": 40.654153
+    },
+    {
+      "name": "CHIFENG",
+      "x": 85,
+      "y": 67.5,
+      "longitude": 118.948044,
+      "latitude": 42.271961
+    },
+    {
+      "name": "CHANGCHUN",
+      "x": 87.33333333333331,
+      "y": 68.33333333333333,
+      "longitude": 125.338042,
+      "latitude": 43.866954
+    },
+    {
+      "name": "TONGLIAO",
+      "x": 86,
+      "y": 69,
+      "longitude": 122.268048,
+      "latitude": 43.621905
+    },
+    {
+      "name": "JIAMUSI",
+      "x": 91,
+      "y": 70,
+      "longitude": 130.348072,
+      "latitude": 46.831967
+    },
+    {
+      "name": "JIXI",
+      "x": 93,
+      "y": 71,
+      "longitude": 130.968085,
+      "latitude": 45.301906
+    },
+    {
+      "name": "QIQIHAR",
+      "x": 86,
+      "y": 72,
+      "longitude": 123.988046,
+      "latitude": 47.346923
+    },
+    {
+      "name": "DAQING",
+      "x": 87.5,
+      "y": 72,
+      "longitude": 124.998062,
+      "latitude": 46.581905
+    },
+    {
+      "name": "MIYAZAKI",
+      "x": 91,
+      "y": 53,
+      "longitude": 131.418376,
+      "latitude": 31.918244
+    },
+    {
+      "name": "MATSUYAMA",
+      "x": 93,
+      "y": 54,
+      "longitude": 132.765839,
+      "latitude": 33.845543
+    },
+    {
+      "name": "NAGOYA",
+      "x": 98.5,
+      "y": 56.5,
+      "longitude": 136.913046,
+      "latitude": 35.156943
+    },
+    {
+      "name": "GWANGJU",
+      "x": 89,
+      "y": 59,
+      "longitude": 126.908488,
+      "latitude": 35.172911
+    },
+    {
+      "name": "NAGANO",
+      "x": 97,
+      "y": 61,
+      "longitude": 138.170005,
+      "latitude": 36.649997
+    },
+    {
+      "name": "DAEJEON",
+      "x": 90,
+      "y": 62,
+      "longitude": 127.423082,
+      "latitude": 36.337491
+    },
+    {
+      "name": "PYONGYANG",
+      "x": 89,
+      "y": 64,
+      "longitude": 125.752745,
+      "latitude": 39.021385
+    },
+    {
+      "name": "DALANDZADGAD",
+      "x": 75,
+      "y": 69,
+      "longitude": 104.440281,
+      "latitude": 43.583553
+    },
+    {
+      "name": "ERDENET",
+      "x": 74.5,
+      "y": 72,
+      "longitude": 104.118337,
+      "latitude": 49.053297
+    },
+    {
+      "name": "YUZHNOSAKHALINSK",
+      "x": 97,
+      "y": 75,
+      "longitude": 142.740011,
+      "latitude": 46.964974
+    },
+    {
+      "name": "OKHA",
+      "x": 97,
+      "y": 76,
+      "longitude": 142.947853,
+      "latitude": 53.573899
+    },
+    {
+      "name": "AMBARCHIK",
+      "x": 101,
+      "y": 86.5,
+      "longitude": 162.333595,
+      "latitude": 69.651006
+    },
+    {
+      "name": "NARSARSUAQ",
+      "x": 170.33333333333337,
+      "y": 86.66666666666667,
+      "longitude": -45.416618,
+      "latitude": 61.166588
+    },
+    {
+      "name": "SISIMIUT",
+      "x": 162,
+      "y": 88,
+      "longitude": -53.666606,
+      "latitude": 66.950008
+    },
+    {
+      "name": "YELLOWKNIFE",
+      "x": 135,
+      "y": 81,
+      "longitude": -114.396981,
+      "latitude": 62.442014
+    },
+    {
+      "name": "FORTGOODHOPE",
+      "x": 128.5,
+      "y": 84,
+      "longitude": -128.633322,
+      "latitude": 66.266613
+    },
+    {
+      "name": "ARVIAT",
+      "x": 143,
+      "y": 82,
+      "longitude": -94.058607,
+      "latitude": 61.108592
+    },
+    {
+      "name": "IQALUIT",
+      "x": 157.5,
+      "y": 85.5,
+      "longitude": -68.500192,
+      "latitude": 63.750459
+    },
+    {
+      "name": "TALOYOAK",
+      "x": 147,
+      "y": 88,
+      "longitude": -93.53332,
+      "latitude": 69.533313
+    },
+    {
+      "name": "WHITEHORSE",
+      "x": 128.5,
+      "y": 80.5,
+      "longitude": -135.049984,
+      "latitude": 60.716719
+    },
+    {
+      "name": "DAWSON",
+      "x": 127,
+      "y": 83,
+      "longitude": -139.416669,
+      "latitude": 64.066644
+    },
+    {
+      "name": "LABRADORCITY",
+      "x": 159.5,
+      "y": 75,
+      "longitude": -66.915875,
+      "latitude": 52.941431
+    },
+    {
+      "name": "NAIN",
+      "x": 161,
+      "y": 78,
+      "longitude": -61.686045,
+      "latitude": 56.547351
+    },
+    {
+      "name": "KUUJJUARAPIK",
+      "x": 153.5,
+      "y": 76,
+      "longitude": -77.765832,
+      "latitude": 55.281495
+    },
+    {
+      "name": "KUUJJUAQ",
+      "x": 158,
+      "y": 79,
+      "longitude": -68.399996,
+      "latitude": 58.100005
+    },
+    {
+      "name": "SAULTSTEMARIE",
+      "x": 148,
+      "y": 71,
+      "longitude": -84.345276,
+      "latitude": 46.495261
+    },
+    {
+      "name": "NORTHBAY",
+      "x": 151,
+      "y": 71,
+      "longitude": -79.449993,
+      "latitude": 46.300002
+    },
+    {
+      "name": "TIMMINS",
+      "x": 149.5,
+      "y": 72,
+      "longitude": -81.333315,
+      "latitude": 48.466588
+    },
+    {
+      "name": "CHARLOTTETOWN",
+      "x": 160,
+      "y": 70,
+      "longitude": -63.131325,
+      "latitude": 46.249282
+    },
+    {
+      "name": "BRANDON",
+      "x": 139.5,
+      "y": 71.5,
+      "longitude": -99.949982,
+      "latitude": 49.833275
+    },
+    {
+      "name": "CHURCHILL",
+      "x": 143.5,
+      "y": 80,
+      "longitude": -94.165994,
+      "latitude": 58.765985
+    },
+    {
+      "name": "REGINA",
+      "x": 137.8,
+      "y": 72.6,
+      "longitude": -104.61701,
+      "latitude": 50.450033
+    },
+    {
+      "name": "SASKATOON",
+      "x": 137,
+      "y": 74.5,
+      "longitude": -106.669985,
+      "latitude": 52.170031
+    },
+    {
+      "name": "CALGARY",
+      "x": 135,
+      "y": 73,
+      "longitude": -114.081944,
+      "latitude": 51.084938
+    },
+    {
+      "name": "EDMONTON",
+      "x": 135,
+      "y": 77,
+      "longitude": -113.501928,
+      "latitude": 53.551971
+    },
+    {
+      "name": "FORTMCMURRAY",
+      "x": 136.5,
+      "y": 77.5,
+      "longitude": -111.383315,
+      "latitude": 56.733319
+    },
+    {
+      "name": "VANCOUVER",
+      "x": 131.5,
+      "y": 70,
+      "longitude": -123.12359,
+      "latitude": 49.275362
+    },
+    {
+      "name": "PRINCERUPERT",
+      "x": 130,
+      "y": 73.5,
+      "longitude": -130.329988,
+      "latitude": 54.31667
+    },
+    {
+      "name": "SITKA",
+      "x": 127,
+      "y": 74,
+      "longitude": -135.327549,
+      "latitude": 57.060398
+    },
+    {
+      "name": "JUNEAU",
+      "x": 127,
+      "y": 76,
+      "longitude": -134.400712,
+      "latitude": 58.303386
+    },
+    {
+      "name": "PRUDHOEBAY",
+      "x": 122,
+      "y": 88,
+      "longitude": -148.66936,
+      "latitude": 70.292181
+    },
+    {
+      "name": "NEWYORK",
+      "x": 156,
+      "y": 66.5,
+      "longitude": -73.995718,
+      "latitude": 40.721562
+    },
+    {
+      "name": "BUFFALO",
+      "x": 153,
+      "y": 67,
+      "longitude": -78.881948,
+      "latitude": 42.881924
+    },
+    {
+      "name": "ROCHESTER",
+      "x": 154,
+      "y": 68,
+      "longitude": -77.621896,
+      "latitude": 43.172371
+    },
+    {
+      "name": "PITTSBURGH",
+      "x": 154,
+      "y": 66.5,
+      "longitude": -80.001931,
+      "latitude": 40.431945
+    },
+    {
+      "name": "DETROIT",
+      "x": 150.5,
+      "y": 66,
+      "longitude": -83.051334,
+      "latitude": 42.333558
+    },
+    {
+      "name": "BALTIMORE",
+      "x": 154,
+      "y": 65,
+      "longitude": -76.614582,
+      "latitude": 39.281516
+    },
+    {
+      "name": "WILMINGTON",
+      "x": 154,
+      "y": 61,
+      "longitude": -77.94502,
+      "latitude": 34.225519
+    },
+    {
+      "name": "CHARLESTON",
+      "x": 153,
+      "y": 60,
+      "longitude": -81.632728,
+      "latitude": 38.349738
+    },
+    {
+      "name": "COLUMBIA",
+      "x": 153,
+      "y": 61,
+      "longitude": -81.031262,
+      "latitude": 33.996861
+    },
+    {
+      "name": "ATLANTA",
+      "x": 150.66666666666663,
+      "y": 59.666666666666664,
+      "longitude": -84.367642,
+      "latitude": 33.739457
+    },
+    {
+      "name": "AUGUSTA",
+      "x": 152,
+      "y": 60,
+      "longitude": -69.779989,
+      "latitude": 44.310563
+    },
+    {
+      "name": "MIAMI",
+      "x": 151.5,
+      "y": 53.5,
+      "longitude": -80.226052,
+      "latitude": 25.789557
+    },
+    {
+      "name": "ORLANDO",
+      "x": 151,
+      "y": 55,
+      "longitude": -81.381976,
+      "latitude": 28.511923
+    },
+    {
+      "name": "JACKSONVILLE",
+      "x": 151.5,
+      "y": 56.5,
+      "longitude": -81.671933,
+      "latitude": 30.331967
+    },
+    {
+      "name": "TALLAHASSEE",
+      "x": 149.5,
+      "y": 57,
+      "longitude": -84.280034,
+      "latitude": 30.449988
+    },
+    {
+      "name": "CINCINNATI",
+      "x": 150.5,
+      "y": 63.5,
+      "longitude": -84.458868,
+      "latitude": 39.163831
+    },
+    {
+      "name": "CLEVELAND",
+      "x": 152.5,
+      "y": 66,
+      "longitude": -81.696944,
+      "latitude": 41.471933
+    },
+    {
+      "name": "MINNEAPOLIS",
+      "x": 145,
+      "y": 68,
+      "longitude": -93.253732,
+      "latitude": 44.981925
+    },
+    {
+      "name": "MILWAUKEE",
+      "x": 146,
+      "y": 66,
+      "longitude": -87.916673,
+      "latitude": 43.029608
+    },
+    {
+      "name": "CHICAGO",
+      "x": 146.5,
+      "y": 65,
+      "longitude": -87.635237,
+      "latitude": 41.847961
+    },
+    {
+      "name": "INDIANAPOLIS",
+      "x": 148,
+      "y": 64,
+      "longitude": -86.171994,
+      "latitude": 39.751934
+    },
+    {
+      "name": "NASHVILLE",
+      "x": 150,
+      "y": 62,
+      "longitude": -86.781931,
+      "latitude": 36.17192
+    },
+    {
+      "name": "KNOXVILLE",
+      "x": 152,
+      "y": 62,
+      "longitude": -83.92003,
+      "latitude": 35.970012
+    },
+    {
+      "name": "MONTGOMERY",
+      "x": 148.5,
+      "y": 58.5,
+      "longitude": -86.279189,
+      "latitude": 32.361602
+    },
+    {
+      "name": "JACKSON",
+      "x": 146,
+      "y": 59.666666666666664,
+      "longitude": -90.184997,
+      "latitude": 32.298815
+    },
+    {
+      "name": "SEATTLE",
+      "x": 131,
+      "y": 68.5,
+      "longitude": -122.315322,
+      "latitude": 47.600423
+    },
+    {
+      "name": "SPOKANE",
+      "x": 133,
+      "y": 69,
+      "longitude": -117.419949,
+      "latitude": 47.669996
+    },
+    {
+      "name": "ALBUQUERQUE",
+      "x": 138.5,
+      "y": 59.5,
+      "longitude": -106.641331,
+      "latitude": 35.104975
+    },
+    {
+      "name": "SANTAFE",
+      "x": 138,
+      "y": 61,
+      "longitude": -105.937239,
+      "latitude": 35.686929
+    },
+    {
+      "name": "TUCSON",
+      "x": 136,
+      "y": 58.5,
+      "longitude": -110.891932,
+      "latitude": 32.206943
+    },
+    {
+      "name": "FLAGSTAFF",
+      "x": 136,
+      "y": 60,
+      "longitude": -111.650508,
+      "latitude": 35.198096
+    },
+    {
+      "name": "ELKO",
+      "x": 133,
+      "y": 66,
+      "longitude": -115.761989,
+      "latitude": 40.832506
+    },
+    {
+      "name": "SALTLAKECITY",
+      "x": 134,
+      "y": 66,
+      "longitude": -111.931998,
+      "latitude": 40.776962
+    },
+    {
+      "name": "BOISE",
+      "x": 133,
+      "y": 67,
+      "longitude": -116.22749,
+      "latitude": 43.60859
+    },
+    {
+      "name": "SANDIEGO",
+      "x": 131,
+      "y": 59,
+      "longitude": -117.150881,
+      "latitude": 32.718914
+    },
+    {
+      "name": "SANJOSE",
+      "x": 130,
+      "y": 62,
+      "longitude": -121.888179,
+      "latitude": 37.330943
+    },
+    {
+      "name": "FRESNO",
+      "x": 131,
+      "y": 62,
+      "longitude": -119.772984,
+      "latitude": 36.747717
+    },
+    {
+      "name": "SACRAMENTO",
+      "x": 131,
+      "y": 64,
+      "longitude": -121.471984,
+      "latitude": 38.576967
+    },
+    {
+      "name": "EUREKA",
+      "x": 129,
+      "y": 65,
+      "longitude": -124.150371,
+      "latitude": 40.793039
+    },
+    {
+      "name": "STLOUIS",
+      "x": 146,
+      "y": 63,
+      "longitude": -90.241926,
+      "latitude": 38.636964
+    },
+    {
+      "name": "KANSASCITY",
+      "x": 144,
+      "y": 63,
+      "longitude": -94.60604,
+      "latitude": 39.109034
+    },
+    {
+      "name": "NEWORLEANS",
+      "x": 145,
+      "y": 56.5,
+      "longitude": -90.088368,
+      "latitude": 29.968908
+    },
+    {
+      "name": "SHREVEPORT",
+      "x": 144.33333333333337,
+      "y": 58.333333333333336,
+      "longitude": -93.770023,
+      "latitude": 32.500017
+    },
+    {
+      "name": "DESMOINES",
+      "x": 142.5,
+      "y": 65,
+      "longitude": -93.619981,
+      "latitude": 41.57998
+    },
+    {
+      "name": "BISMARCK",
+      "x": 140,
+      "y": 69,
+      "longitude": -100.783316,
+      "latitude": 46.808317
+    },
+    {
+      "name": "MINOT",
+      "x": 140,
+      "y": 70,
+      "longitude": -101.295817,
+      "latitude": 48.232494
+    },
+    {
+      "name": "BILLINGS",
+      "x": 138,
+      "y": 69.5,
+      "longitude": -108.54,
+      "latitude": 45.788302
+    },
+    {
+      "name": "GREATFALLS",
+      "x": 136,
+      "y": 70,
+      "longitude": -111.299987,
+      "latitude": 47.50029
+    },
+    {
+      "name": "CORPUSCHRISTI",
+      "x": 141,
+      "y": 54,
+      "longitude": -97.401895,
+      "latitude": 27.742814
+    },
+    {
+      "name": "HOUSTON",
+      "x": 141,
+      "y": 55,
+      "longitude": -95.348436,
+      "latitude": 29.741273
+    },
+    {
+      "name": "ELPASO",
+      "x": 138.5,
+      "y": 56.5,
+      "longitude": -106.511941,
+      "latitude": 31.78193
+    },
+    {
+      "name": "AUSTIN",
+      "x": 140,
+      "y": 57,
+      "longitude": -97.744724,
+      "latitude": 30.268895
+    },
+    {
+      "name": "DALLAS",
+      "x": 142.5,
+      "y": 59.25,
+      "longitude": -96.794687,
+      "latitude": 32.771958
+    },
+    {
+      "name": "FORTWORTH",
+      "x": 140.66666666666663,
+      "y": 59.333333333333336,
+      "longitude": -97.340038,
+      "latitude": 32.739977
+    },
+    {
+      "name": "AMARILLO",
+      "x": 139.5,
+      "y": 60.5,
+      "longitude": -101.829997,
+      "latitude": 35.22998
+    },
+    {
+      "name": "TOPEKA",
+      "x": 141.5,
+      "y": 64,
+      "longitude": -95.669985,
+      "latitude": 39.050005
+    },
+    {
+      "name": "SIOUXFALLS",
+      "x": 141.5,
+      "y": 68,
+      "longitude": -96.729998,
+      "latitude": 43.549989
+    },
+    {
+      "name": "OMAHA",
+      "x": 141.5,
+      "y": 65.5,
+      "longitude": -96.00999,
+      "latitude": 41.240001
+    },
+    {
+      "name": "CHEYENNE",
+      "x": 137.5,
+      "y": 66.5,
+      "longitude": -104.819711,
+      "latitude": 41.140007
+    },
+    {
+      "name": "CASPER",
+      "x": 137.5,
+      "y": 68,
+      "longitude": -106.323243,
+      "latitude": 42.846872
+    },
+    {
+      "name": "ACAPULCO",
+      "x": 137.5,
+      "y": 47,
+      "longitude": -99.915979,
+      "latitude": 16.849991
+    },
+    {
+      "name": "PUEBLA",
+      "x": 139,
+      "y": 48,
+      "longitude": -98.203737,
+      "latitude": 19.032594
+    },
+    {
+      "name": "CAMPECHE",
+      "x": 145,
+      "y": 49,
+      "longitude": -90.49999,
+      "latitude": 19.82999
+    },
+    {
+      "name": "CANCUN",
+      "x": 147,
+      "y": 50,
+      "longitude": -86.830008,
+      "latitude": 21.16996
+    },
+    {
+      "name": "SANLUISPOTOSI",
+      "x": 137.5,
+      "y": 51.5,
+      "longitude": -101.001941,
+      "latitude": 22.171922
+    },
+    {
+      "name": "TAMPICO",
+      "x": 140,
+      "y": 51,
+      "longitude": -97.870006,
+      "latitude": 22.30002
+    },
+    {
+      "name": "MAZATLAN",
+      "x": 135,
+      "y": 53,
+      "longitude": -106.420001,
+      "latitude": 23.221101
+    },
+    {
+      "name": "CULIACAN",
+      "x": 135,
+      "y": 54,
+      "longitude": -107.381914,
+      "latitude": 24.831941
+    },
+    {
+      "name": "HERMOSILLO",
+      "x": 136,
+      "y": 56,
+      "longitude": -110.954065,
+      "latitude": 29.098881
+    },
+    {
+      "name": "TIJUANA",
+      "x": 132,
+      "y": 58,
+      "longitude": -117.081942,
+      "latitude": 32.501963
+    },
+    {
+      "name": "MEXICALI",
+      "x": 133,
+      "y": 57.5,
+      "longitude": -115.481962,
+      "latitude": 32.651928
+    },
+    {
+      "name": "PANAMACITY",
+      "x": 149,
+      "y": 41,
+      "longitude": -79.534983,
+      "latitude": 8.969963
+    },
+    {
+      "name": "MANAGUA",
+      "x": 148,
+      "y": 42,
+      "longitude": -86.270437,
+      "latitude": 12.154962
+    },
+    {
+      "name": "SANSALVADOR",
+      "x": 146,
+      "y": 44,
+      "longitude": -89.215576,
+      "latitude": 13.70328
+    },
+    {
+      "name": "BELMOPAN",
+      "x": 146,
+      "y": 46,
+      "longitude": -88.767073,
+      "latitude": 17.252033
+    },
+    {
+      "name": "PUERTOMONTT",
+      "x": 153,
+      "y": 9,
+      "longitude": -72.929978,
+      "latitude": -41.469989
+    },
+    {
+      "name": "VALDIVIA",
+      "x": 153,
+      "y": 11,
+      "longitude": -73.233111,
+      "latitude": -39.821651
+    },
+    {
+      "name": "MARDELPLATA",
+      "x": 160,
+      "y": 12,
+      "longitude": -57.579984,
+      "latitude": -38.00002
+    },
+    {
+      "name": "CONCEPCION",
+      "x": 153.5,
+      "y": 13,
+      "longitude": -73.050022,
+      "latitude": -36.830014
+    },
+    {
+      "name": "VALPARAISO",
+      "x": 154,
+      "y": 15,
+      "longitude": -71.617026,
+      "latitude": -33.047739
+    },
+    {
+      "name": "POSADAS",
+      "x": 160,
+      "y": 18,
+      "longitude": -55.885107,
+      "latitude": -27.357832
+    },
+    {
+      "name": "FLORIANOPOLIS",
+      "x": 164,
+      "y": 18,
+      "longitude": -48.521966,
+      "latitude": -27.578039
+    },
+    {
+      "name": "ANTOFAGASTA",
+      "x": 154,
+      "y": 19,
+      "longitude": -70.400003,
+      "latitude": -23.649992
+    },
+    {
+      "name": "SALTA",
+      "x": 156,
+      "y": 19,
+      "longitude": -65.416638,
+      "latitude": -24.783359
+    },
+    {
+      "name": "TARIJA",
+      "x": 157,
+      "y": 20,
+      "longitude": -64.749986,
+      "latitude": -21.516685
+    },
+    {
+      "name": "SOROCABA",
+      "x": 161,
+      "y": 20,
+      "longitude": -47.469981,
+      "latitude": -23.490002
+    },
+    {
+      "name": "IQUIQUE",
+      "x": 153.5,
+      "y": 22,
+      "longitude": -70.129968,
+      "latitude": -20.249993
+    },
+    {
+      "name": "CAMPINAS",
+      "x": 163.33333333333337,
+      "y": 21.666666666666668,
+      "longitude": -47.055885,
+      "latitude": -22.907898
+    },
+    {
+      "name": "CAMPOGRANDE",
+      "x": 160,
+      "y": 22,
+      "longitude": -54.618571,
+      "latitude": -20.448086
+    },
+    {
+      "name": "RIBEIRAOPRETO",
+      "x": 163,
+      "y": 22,
+      "longitude": -47.829985,
+      "latitude": -21.17004
+    },
+    {
+      "name": "GOIANIA",
+      "x": 160.5,
+      "y": 23,
+      "longitude": -49.301971,
+      "latitude": -16.718081
+    },
+    {
+      "name": "UBERLANDIA",
+      "x": 164,
+      "y": 23,
+      "longitude": -48.279984,
+      "latitude": -18.899998
+    },
+    {
+      "name": "BELOHORIZONTE",
+      "x": 166.5,
+      "y": 23,
+      "longitude": -43.91695,
+      "latitude": -19.91308
+    },
+    {
+      "name": "TRINIDAD",
+      "x": 158,
+      "y": 24,
+      "longitude": -64.899977,
+      "latitude": -14.833372
+    },
+    {
+      "name": "CUIABA",
+      "x": 160,
+      "y": 24,
+      "longitude": -56.086931,
+      "latitude": -15.567661
+    },
+    {
+      "name": "MONTESCLAROS",
+      "x": 166,
+      "y": 24,
+      "longitude": -43.860021,
+      "latitude": -16.720027
+    },
+    {
+      "name": "CUSCO",
+      "x": 155,
+      "y": 25,
+      "longitude": -71.972155,
+      "latitude": -13.525028
+    },
+    {
+      "name": "SANTACRUZDELASIERRA",
+      "x": 158,
+      "y": 25,
+      "longitude": -63.227942,
+      "latitude": -17.751972
+    },
+    {
+      "name": "FORMOSA",
+      "x": 164,
+      "y": 25,
+      "longitude": -58.182816,
+      "latitude": -26.172835
+    },
+    {
+      "name": "VITORIADACONQUISTA",
+      "x": 166,
+      "y": 25,
+      "longitude": -40.839998,
+      "latitude": -14.850012
+    },
+    {
+      "name": "LIMA",
+      "x": 153,
+      "y": 26,
+      "longitude": -77.052008,
+      "latitude": -12.046067
+    },
+    {
+      "name": "RIBERALTA",
+      "x": 157,
+      "y": 26,
+      "longitude": -66.100007,
+      "latitude": -10.983013
+    },
+    {
+      "name": "BARREIRAS",
+      "x": 165,
+      "y": 26,
+      "longitude": -45.000003,
+      "latitude": -12.139997
+    },
+    {
+      "name": "FEIRADESANTANA",
+      "x": 167,
+      "y": 26,
+      "longitude": -38.970009,
+      "latitude": -12.250016
+    },
+    {
+      "name": "RIOBRANCO",
+      "x": 157,
+      "y": 27,
+      "longitude": -67.800007,
+      "latitude": -9.966589
+    },
+    {
+      "name": "PETROLINA",
+      "x": 167,
+      "y": 28,
+      "longitude": -40.509967,
+      "latitude": -9.38001
+    },
+    {
+      "name": "MACEIO",
+      "x": 171,
+      "y": 28,
+      "longitude": -35.73192,
+      "latitude": -9.61805
+    },
+    {
+      "name": "CHIMBOTE",
+      "x": 150,
+      "y": 29,
+      "longitude": -78.569995,
+      "latitude": -9.070003
+    },
+    {
+      "name": "PUCALLPA",
+      "x": 154,
+      "y": 29,
+      "longitude": -74.534996,
+      "latitude": -8.368909
+    },
+    {
+      "name": "ALTAFLORESTA",
+      "x": 162,
+      "y": 29,
+      "longitude": -55.909983,
+      "latitude": -9.90003
+    },
+    {
+      "name": "RECIFE",
+      "x": 171,
+      "y": 29,
+      "longitude": -34.908766,
+      "latitude": -8.060532
+    },
+    {
+      "name": "MARABA",
+      "x": 159.5,
+      "y": 31.5,
+      "longitude": -49.115979,
+      "latitude": -5.349972
+    },
+    {
+      "name": "NATAL",
+      "x": 170,
+      "y": 31,
+      "longitude": -35.24195,
+      "latitude": -5.778077
+    },
+    {
+      "name": "PIURA",
+      "x": 150,
+      "y": 32,
+      "longitude": -80.629973,
+      "latitude": -5.210032
+    },
+    {
+      "name": "LETICIA",
+      "x": 153,
+      "y": 32,
+      "longitude": -69.955261,
+      "latitude": -4.201207
+    },
+    {
+      "name": "CAXIAS",
+      "x": 163,
+      "y": 32,
+      "longitude": -43.350026,
+      "latitude": -4.833001
+    },
+    {
+      "name": "FORTALEZA",
+      "x": 168,
+      "y": 32,
+      "longitude": -38.581927,
+      "latitude": -3.748072
+    },
+    {
+      "name": "IQUITOS",
+      "x": 152,
+      "y": 33,
+      "longitude": -73.25001,
+      "latitude": -3.750018
+    },
+    {
+      "name": "SAOLUIS",
+      "x": 167,
+      "y": 33,
+      "longitude": -44.267937,
+      "latitude": -2.514039
+    },
+    {
+      "name": "QUITO",
+      "x": 150,
+      "y": 34,
+      "longitude": -78.501997,
+      "latitude": -0.213042
+    },
+    {
+      "name": "MACAPA",
+      "x": 164,
+      "y": 35,
+      "longitude": -51.050021,
+      "latitude": 0.033007
+    },
+    {
+      "name": "CALI",
+      "x": 152,
+      "y": 36,
+      "longitude": -76.501912,
+      "latitude": 3.401905
+    },
+    {
+      "name": "BOAVISTA",
+      "x": 157,
+      "y": 36,
+      "longitude": -60.665998,
+      "latitude": 2.816093
+    },
+    {
+      "name": "MANIZALES",
+      "x": 152,
+      "y": 37,
+      "longitude": -75.52,
+      "latitude": 5.059987
+    },
+    {
+      "name": "BOGOTA",
+      "x": 154.5,
+      "y": 38,
+      "longitude": -74.08529,
+      "latitude": 4.598369
+    },
+    {
+      "name": "SANCRISTOBAL",
+      "x": 155,
+      "y": 38,
+      "longitude": -72.249967,
+      "latitude": 7.770003
+    },
+    {
+      "name": "PARAMARIBO",
+      "x": 161,
+      "y": 39,
+      "longitude": -55.167031,
+      "latitude": 5.83503
+    },
+    {
+      "name": "BARRANQUILLA",
+      "x": 152,
+      "y": 41,
+      "longitude": -74.801913,
+      "latitude": 10.961934
+    },
+    {
+      "name": "CARACAS",
+      "x": 157,
+      "y": 41,
+      "longitude": -66.918983,
+      "latitude": 10.502944
+    },
+    {
+      "name": "MARACAIBO",
+      "x": 154,
+      "y": 42,
+      "longitude": -71.661924,
+      "latitude": 10.731923
+    },
+    {
+      "name": "MAZARISHARIF",
+      "x": 53,
+      "y": 59,
+      "longitude": 67.100028,
+      "latitude": 36.699994
+    },
+    {
+      "name": "TASHKENT",
+      "x": 55,
+      "y": 61,
+      "longitude": 69.268823,
+      "latitude": 41.303828
+    },
+    {
+      "name": "SARATOV",
+      "x": 42,
+      "y": 69,
+      "longitude": 46.02805,
+      "latitude": 51.581936
+    }
+  ]
+}

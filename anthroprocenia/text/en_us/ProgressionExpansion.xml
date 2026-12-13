@@ -4105,6 +4105,348 @@
     <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_6_2_2_DESCRIPTION">
       <Text>+3 [icon:YIELD_HAPPINESS] Happiness from Floodplain Granary while this Policy is slotted.</Text>
     </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_1_NAME">
+      <Text>Seasonal Rounds: Seed Stewardship</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_1_DESCRIPTION">
+      <Text>Seasonal Rounds is examined through Oshara institutions. Oshara bands moved between basin floors, mesa tops, and upland woodlands as foods came into season. Familiar camps and cached supplies made each return easier. Rural knowledge joins seasonal labour to the careful custody of food. Unlocks the Seasonal Rounds: Seed Stewardship Policy: +2 [icon:YIELD_FOOD] Food from Oshara Basket Makers' Shelter while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_1_HISTORY">
+      <Text>Seasonal Rounds is examined through Oshara institutions. Oshara bands moved between basin floors, mesa tops, and upland woodlands as foods came into season. Familiar camps and cached supplies made each return easier. Rural knowledge joins seasonal labour to the careful custody of food.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_1_QUOTE">
+      <Text>A method becomes an inheritance when its workings can be taught.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_1_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_1_1_1_NAME">
+      <Text>Seasonal Rounds: Seed Stewardship</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_1_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_FOOD] Food from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_1_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_FOOD] Food from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_2_NAME">
+      <Text>Seasonal Rounds: Harvest Agreements</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_2_DESCRIPTION">
+      <Text>Seasonal Rounds is examined through Oshara institutions. Oshara bands moved between basin floors, mesa tops, and upland woodlands as foods came into season. Familiar camps and cached supplies made each return easier. Harvest obligations spread the burden of scarcity beyond a single household. Unlocks the Seasonal Rounds: Harvest Agreements Policy: +2 [icon:YIELD_HAPPINESS] Happiness from Oshara Basket Makers' Shelter while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_2_HISTORY">
+      <Text>Seasonal Rounds is examined through Oshara institutions. Oshara bands moved between basin floors, mesa tops, and upland woodlands as foods came into season. Familiar camps and cached supplies made each return easier. Harvest obligations spread the burden of scarcity beyond a single household.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_2_QUOTE">
+      <Text>Let public duty be measured by what it preserves, not by what it proclaims.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_2_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_1_2_1_NAME">
+      <Text>Seasonal Rounds: Harvest Agreements</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_1_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_HAPPINESS] Happiness from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_1_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_HAPPINESS] Happiness from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_1_NAME">
+      <Text>Twined Baskets and Sandals: Craft Apprenticeships</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_1_DESCRIPTION">
+      <Text>Twined Baskets and Sandals is examined through Oshara institutions. Yucca and other fibers were twined into baskets, bags, nets, and sandals. These light, strong containers suited an Oshara way of life in which most belongings were carried. Skilled labour is taught through practice and organised around maintained equipment. Unlocks the Twined Baskets and Sandals: Craft Apprenticeships Policy: +2 [icon:YIELD_PRODUCTION] Production from Oshara Storage Cist while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_1_HISTORY">
+      <Text>Twined Baskets and Sandals is examined through Oshara institutions. Yucca and other fibers were twined into baskets, bags, nets, and sandals. These light, strong containers suited an Oshara way of life in which most belongings were carried. Skilled labour is taught through practice and organised around maintained equipment.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_1_QUOTE">
+      <Text>A method becomes an inheritance when its workings can be taught.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_1_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_1_1_NAME">
+      <Text>Twined Baskets and Sandals: Craft Apprenticeships</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_PRODUCTION] Production from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_PRODUCTION] Production from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_1_2_NAME">
+      <Text>Twined Baskets and Sandals: Craft Apprenticeships — Refined Practice</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_1_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_PRODUCTION] Production from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_1_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_PRODUCTION] Production from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_2_NAME">
+      <Text>Twined Baskets and Sandals: Works Councils</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_2_DESCRIPTION">
+      <Text>Twined Baskets and Sandals is examined through Oshara institutions. Yucca and other fibers were twined into baskets, bags, nets, and sandals. These light, strong containers suited an Oshara way of life in which most belongings were carried. Recorded commissions link skilled work to the exchange that sustains its workshops. Unlocks the Twined Baskets and Sandals: Works Councils Policy: +2 [icon:YIELD_GOLD] Gold from Oshara Storage Cist while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_2_HISTORY">
+      <Text>Twined Baskets and Sandals is examined through Oshara institutions. Yucca and other fibers were twined into baskets, bags, nets, and sandals. These light, strong containers suited an Oshara way of life in which most belongings were carried. Recorded commissions link skilled work to the exchange that sustains its workshops.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_2_QUOTE">
+      <Text>Let public duty be measured by what it preserves, not by what it proclaims.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_2_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_2_1_NAME">
+      <Text>Twined Baskets and Sandals: Works Councils</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_GOLD] Gold from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_GOLD] Gold from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_2_2_NAME">
+      <Text>Twined Baskets and Sandals: Works Councils — Refined Practice</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_2_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_GOLD] Gold from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_2_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_GOLD] Gold from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_1_NAME">
+      <Text>Seed Grinding: Craft Apprenticeships</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_1_DESCRIPTION">
+      <Text>Seed Grinding is examined through Oshara institutions. Grinding slabs and handstones grow more common through the Oshara sequence as seeds became a larger share of the diet. Roasting in earth ovens made other gathered plants edible and storable. Skilled labour is taught through practice and organised around maintained equipment. Unlocks the Seed Grinding: Craft Apprenticeships Policy: +2 [icon:YIELD_PRODUCTION] Production from Oshara Basket Makers' Shelter while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_1_HISTORY">
+      <Text>Seed Grinding is examined through Oshara institutions. Grinding slabs and handstones grow more common through the Oshara sequence as seeds became a larger share of the diet. Roasting in earth ovens made other gathered plants edible and storable. Skilled labour is taught through practice and organised around maintained equipment.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_1_QUOTE">
+      <Text>A method becomes an inheritance when its workings can be taught.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_1_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_1_1_NAME">
+      <Text>Seed Grinding: Craft Apprenticeships</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_PRODUCTION] Production from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_PRODUCTION] Production from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_1_2_NAME">
+      <Text>Seed Grinding: Craft Apprenticeships — Refined Practice</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_1_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_PRODUCTION] Production from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_1_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_PRODUCTION] Production from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_2_NAME">
+      <Text>Seed Grinding: Works Councils</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_2_DESCRIPTION">
+      <Text>Seed Grinding is examined through Oshara institutions. Grinding slabs and handstones grow more common through the Oshara sequence as seeds became a larger share of the diet. Roasting in earth ovens made other gathered plants edible and storable. Recorded commissions link skilled work to the exchange that sustains its workshops. Unlocks the Seed Grinding: Works Councils Policy: +2 [icon:YIELD_GOLD] Gold from Oshara Basket Makers' Shelter while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_2_HISTORY">
+      <Text>Seed Grinding is examined through Oshara institutions. Grinding slabs and handstones grow more common through the Oshara sequence as seeds became a larger share of the diet. Roasting in earth ovens made other gathered plants edible and storable. Recorded commissions link skilled work to the exchange that sustains its workshops.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_2_QUOTE">
+      <Text>Let public duty be measured by what it preserves, not by what it proclaims.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_2_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_2_1_NAME">
+      <Text>Seed Grinding: Works Councils</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_GOLD] Gold from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_GOLD] Gold from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_2_2_NAME">
+      <Text>Seed Grinding: Works Councils — Refined Practice</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_2_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_GOLD] Gold from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_2_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_GOLD] Gold from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_1_NAME">
+      <Text>Atlatl and Dart: Craft Apprenticeships</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_1_DESCRIPTION">
+      <Text>Atlatl and Dart is examined through Oshara institutions. Oshara hunters made dart points, foreshafts, and throwing boards with care, repairing them at camp between hunts. Changing point styles help archaeologists tell the phases of the tradition apart. Skilled labour is taught through practice and organised around maintained equipment. Unlocks the Atlatl and Dart: Craft Apprenticeships Policy: +2 [icon:YIELD_PRODUCTION] Production from Oshara Storage Cist while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_1_HISTORY">
+      <Text>Atlatl and Dart is examined through Oshara institutions. Oshara hunters made dart points, foreshafts, and throwing boards with care, repairing them at camp between hunts. Changing point styles help archaeologists tell the phases of the tradition apart. Skilled labour is taught through practice and organised around maintained equipment.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_1_QUOTE">
+      <Text>A method becomes an inheritance when its workings can be taught.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_1_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_4_1_1_NAME">
+      <Text>Atlatl and Dart: Craft Apprenticeships</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_4_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_PRODUCTION] Production from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_4_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_PRODUCTION] Production from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_2_NAME">
+      <Text>Atlatl and Dart: Works Councils</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_2_DESCRIPTION">
+      <Text>Atlatl and Dart is examined through Oshara institutions. Oshara hunters made dart points, foreshafts, and throwing boards with care, repairing them at camp between hunts. Changing point styles help archaeologists tell the phases of the tradition apart. Recorded commissions link skilled work to the exchange that sustains its workshops. Unlocks the Atlatl and Dart: Works Councils Policy: +2 [icon:YIELD_GOLD] Gold from Oshara Storage Cist while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_2_HISTORY">
+      <Text>Atlatl and Dart is examined through Oshara institutions. Oshara hunters made dart points, foreshafts, and throwing boards with care, repairing them at camp between hunts. Changing point styles help archaeologists tell the phases of the tradition apart. Recorded commissions link skilled work to the exchange that sustains its workshops.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_2_QUOTE">
+      <Text>Let public duty be measured by what it preserves, not by what it proclaims.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_2_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_4_2_1_NAME">
+      <Text>Atlatl and Dart: Works Councils</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_4_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_GOLD] Gold from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_4_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_GOLD] Gold from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_1_NAME">
+      <Text>First Maize Gardens: Seed Stewardship</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_1_DESCRIPTION">
+      <Text>First Maize Gardens is examined through Oshara institutions. Maize arrived from the south late in the Oshara sequence and was planted in small plots near seasonal camps. For many generations it supplemented gathering and hunting rather than replacing them. Rural knowledge joins seasonal labour to the careful custody of food. Unlocks the First Maize Gardens: Seed Stewardship Policy: +2 [icon:YIELD_FOOD] Food from Oshara Basket Makers' Shelter while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_1_HISTORY">
+      <Text>First Maize Gardens is examined through Oshara institutions. Maize arrived from the south late in the Oshara sequence and was planted in small plots near seasonal camps. For many generations it supplemented gathering and hunting rather than replacing them. Rural knowledge joins seasonal labour to the careful custody of food.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_1_QUOTE">
+      <Text>A method becomes an inheritance when its workings can be taught.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_1_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_5_1_1_NAME">
+      <Text>First Maize Gardens: Seed Stewardship</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_5_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_FOOD] Food from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_5_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_FOOD] Food from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_2_NAME">
+      <Text>First Maize Gardens: Harvest Agreements</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_2_DESCRIPTION">
+      <Text>First Maize Gardens is examined through Oshara institutions. Maize arrived from the south late in the Oshara sequence and was planted in small plots near seasonal camps. For many generations it supplemented gathering and hunting rather than replacing them. Harvest obligations spread the burden of scarcity beyond a single household. Unlocks the First Maize Gardens: Harvest Agreements Policy: +2 [icon:YIELD_HAPPINESS] Happiness from Oshara Basket Makers' Shelter while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_2_HISTORY">
+      <Text>First Maize Gardens is examined through Oshara institutions. Maize arrived from the south late in the Oshara sequence and was planted in small plots near seasonal camps. For many generations it supplemented gathering and hunting rather than replacing them. Harvest obligations spread the burden of scarcity beyond a single household.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_2_QUOTE">
+      <Text>Let public duty be measured by what it preserves, not by what it proclaims.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_2_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_5_2_1_NAME">
+      <Text>First Maize Gardens: Harvest Agreements</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_5_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_HAPPINESS] Happiness from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_5_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_HAPPINESS] Happiness from Oshara Basket Makers' Shelter while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_1_NAME">
+      <Text>Winter Gatherings: Recitation Houses</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_1_DESCRIPTION">
+      <Text>Winter Gatherings is examined through Oshara institutions. Cold-season gatherings at canyon-head camps brought dispersed Oshara bands together to share stores, work, and news. From these larger, longer-lived camps the settled communities of later centuries would grow. Artists and custodians keep inherited knowledge alive through performance and discussion. Unlocks the Winter Gatherings: Recitation Houses Policy: +2 [icon:YIELD_CULTURE] Culture from Oshara Storage Cist while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_1_HISTORY">
+      <Text>Winter Gatherings is examined through Oshara institutions. Cold-season gatherings at canyon-head camps brought dispersed Oshara bands together to share stores, work, and news. From these larger, longer-lived camps the settled communities of later centuries would grow. Artists and custodians keep inherited knowledge alive through performance and discussion.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_1_QUOTE">
+      <Text>A method becomes an inheritance when its workings can be taught.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_1_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_1_1_NAME">
+      <Text>Winter Gatherings: Recitation Houses</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_1_2_NAME">
+      <Text>Winter Gatherings: Recitation Houses — Refined Practice</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_1_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_CULTURE] Culture from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_1_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_CULTURE] Culture from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_2_NAME">
+      <Text>Winter Gatherings: Patronage Assemblies</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_2_DESCRIPTION">
+      <Text>Winter Gatherings is examined through Oshara institutions. Cold-season gatherings at canyon-head camps brought dispersed Oshara bands together to share stores, work, and news. From these larger, longer-lived camps the settled communities of later centuries would grow. Public patronage gives shared memory a place in everyday community life. Unlocks the Winter Gatherings: Patronage Assemblies Policy: +2 [icon:YIELD_HAPPINESS] Happiness from Oshara Storage Cist while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_2_HISTORY">
+      <Text>Winter Gatherings is examined through Oshara institutions. Cold-season gatherings at canyon-head camps brought dispersed Oshara bands together to share stores, work, and news. From these larger, longer-lived camps the settled communities of later centuries would grow. Public patronage gives shared memory a place in everyday community life.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_2_QUOTE">
+      <Text>Let public duty be measured by what it preserves, not by what it proclaims.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_2_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_2_1_NAME">
+      <Text>Winter Gatherings: Patronage Assemblies</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_HAPPINESS] Happiness from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_HAPPINESS] Happiness from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_2_2_NAME">
+      <Text>Winter Gatherings: Patronage Assemblies — Refined Practice</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_2_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_HAPPINESS] Happiness from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_2_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_HAPPINESS] Happiness from Oshara Storage Cist while this Policy is slotted.</Text>
+    </Row>
     <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_PICTISH_1_1_NAME">
       <Text>Fort Communities: Craft Apprenticeships</Text>
     </Row>
@@ -29022,6 +29364,348 @@
     </Row>
     <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_AFGHANISTAN_6_2_2_DESCRIPTION">
       <Text>+3 [icon:YIELD_GOLD] Gold from Kārwānsarā while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_1_1_NAME">
+      <Text>Mountain Homelands: Recitation Houses</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_1_1_DESCRIPTION">
+      <Text>Mountain Homelands is examined through Apache institutions. Named places across mountain and desert carry stories that teach how to live well. Knowledge of the land is passed on through those names and the journeys between them. Artists and custodians keep inherited knowledge alive through performance and discussion. Unlocks the Mountain Homelands: Recitation Houses Policy: +2 [icon:YIELD_CULTURE] Culture from Basket Weavers' Ramada while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_APACHE_1_1_HISTORY">
+      <Text>Mountain Homelands is examined through Apache institutions. Named places across mountain and desert carry stories that teach how to live well. Knowledge of the land is passed on through those names and the journeys between them. Artists and custodians keep inherited knowledge alive through performance and discussion.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_1_1_QUOTE">
+      <Text>A method becomes an inheritance when its workings can be taught.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_1_1_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_1_1_1_NAME">
+      <Text>Mountain Homelands: Recitation Houses</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_1_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_1_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_1_2_NAME">
+      <Text>Mountain Homelands: Patronage Assemblies</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_1_2_DESCRIPTION">
+      <Text>Mountain Homelands is examined through Apache institutions. Named places across mountain and desert carry stories that teach how to live well. Knowledge of the land is passed on through those names and the journeys between them. Public patronage gives shared memory a place in everyday community life. Unlocks the Mountain Homelands: Patronage Assemblies Policy: +2 [icon:YIELD_HAPPINESS] Happiness from Basket Weavers' Ramada while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_APACHE_1_2_HISTORY">
+      <Text>Mountain Homelands is examined through Apache institutions. Named places across mountain and desert carry stories that teach how to live well. Knowledge of the land is passed on through those names and the journeys between them. Public patronage gives shared memory a place in everyday community life.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_1_2_QUOTE">
+      <Text>Let public duty be measured by what it preserves, not by what it proclaims.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_1_2_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_1_2_1_NAME">
+      <Text>Mountain Homelands: Patronage Assemblies</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_1_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_HAPPINESS] Happiness from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_1_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_HAPPINESS] Happiness from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_2_1_NAME">
+      <Text>Coiled Basketry: Recitation Houses</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_2_1_DESCRIPTION">
+      <Text>Coiled Basketry is examined through Apache institutions. Weavers gather and prepare their materials through the year, and fine work takes many weeks. Designs and techniques differ among Western Apache, Jicarilla, and Mescalero makers. Artists and custodians keep inherited knowledge alive through performance and discussion. Unlocks the Coiled Basketry: Recitation Houses Policy: +2 [icon:YIELD_CULTURE] Culture from Gowa while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_APACHE_2_1_HISTORY">
+      <Text>Coiled Basketry is examined through Apache institutions. Weavers gather and prepare their materials through the year, and fine work takes many weeks. Designs and techniques differ among Western Apache, Jicarilla, and Mescalero makers. Artists and custodians keep inherited knowledge alive through performance and discussion.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_2_1_QUOTE">
+      <Text>A method becomes an inheritance when its workings can be taught.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_2_1_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_1_1_NAME">
+      <Text>Coiled Basketry: Recitation Houses</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_1_2_NAME">
+      <Text>Coiled Basketry: Recitation Houses — Refined Practice</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_1_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_CULTURE] Culture from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_1_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_CULTURE] Culture from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_2_2_NAME">
+      <Text>Coiled Basketry: Patronage Assemblies</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_2_2_DESCRIPTION">
+      <Text>Coiled Basketry is examined through Apache institutions. Weavers gather and prepare their materials through the year, and fine work takes many weeks. Designs and techniques differ among Western Apache, Jicarilla, and Mescalero makers. Public patronage gives shared memory a place in everyday community life. Unlocks the Coiled Basketry: Patronage Assemblies Policy: +2 [icon:YIELD_HAPPINESS] Happiness from Gowa while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_APACHE_2_2_HISTORY">
+      <Text>Coiled Basketry is examined through Apache institutions. Weavers gather and prepare their materials through the year, and fine work takes many weeks. Designs and techniques differ among Western Apache, Jicarilla, and Mescalero makers. Public patronage gives shared memory a place in everyday community life.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_2_2_QUOTE">
+      <Text>Let public duty be measured by what it preserves, not by what it proclaims.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_2_2_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_2_1_NAME">
+      <Text>Coiled Basketry: Patronage Assemblies</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_HAPPINESS] Happiness from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_HAPPINESS] Happiness from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_2_2_NAME">
+      <Text>Coiled Basketry: Patronage Assemblies — Refined Practice</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_2_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_HAPPINESS] Happiness from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_2_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_HAPPINESS] Happiness from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_3_1_NAME">
+      <Text>Mescal Harvest: Craft Apprenticeships</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_3_1_DESCRIPTION">
+      <Text>Mescal Harvest is examined through Apache institutions. Gathering and roasting agave brought relatives together for days of shared labor. Stores of dried mescal supported travel and lean seasons alike. Skilled labour is taught through practice and organised around maintained equipment. Unlocks the Mescal Harvest: Craft Apprenticeships Policy: +2 [icon:YIELD_PRODUCTION] Production from Basket Weavers' Ramada while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_APACHE_3_1_HISTORY">
+      <Text>Mescal Harvest is examined through Apache institutions. Gathering and roasting agave brought relatives together for days of shared labor. Stores of dried mescal supported travel and lean seasons alike. Skilled labour is taught through practice and organised around maintained equipment.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_3_1_QUOTE">
+      <Text>A method becomes an inheritance when its workings can be taught.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_3_1_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_1_1_NAME">
+      <Text>Mescal Harvest: Craft Apprenticeships</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_PRODUCTION] Production from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_PRODUCTION] Production from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_1_2_NAME">
+      <Text>Mescal Harvest: Craft Apprenticeships — Refined Practice</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_1_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_PRODUCTION] Production from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_1_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_PRODUCTION] Production from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_3_2_NAME">
+      <Text>Mescal Harvest: Works Councils</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_3_2_DESCRIPTION">
+      <Text>Mescal Harvest is examined through Apache institutions. Gathering and roasting agave brought relatives together for days of shared labor. Stores of dried mescal supported travel and lean seasons alike. Recorded commissions link skilled work to the exchange that sustains its workshops. Unlocks the Mescal Harvest: Works Councils Policy: +2 [icon:YIELD_GOLD] Gold from Basket Weavers' Ramada while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_APACHE_3_2_HISTORY">
+      <Text>Mescal Harvest is examined through Apache institutions. Gathering and roasting agave brought relatives together for days of shared labor. Stores of dried mescal supported travel and lean seasons alike. Recorded commissions link skilled work to the exchange that sustains its workshops.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_3_2_QUOTE">
+      <Text>Let public duty be measured by what it preserves, not by what it proclaims.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_3_2_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_2_1_NAME">
+      <Text>Mescal Harvest: Works Councils</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_GOLD] Gold from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_GOLD] Gold from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_2_2_NAME">
+      <Text>Mescal Harvest: Works Councils — Refined Practice</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_2_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_GOLD] Gold from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_2_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_GOLD] Gold from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_4_1_NAME">
+      <Text>Nant'an Leadership: Craft Apprenticeships</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_4_1_DESCRIPTION">
+      <Text>Nant'an Leadership is examined through Apache institutions. A nant'an led a local group by example, generosity, and good counsel rather than command. Families were free to follow another leader, so authority had to be earned and kept. Skilled labour is taught through practice and organised around maintained equipment. Unlocks the Nant'an Leadership: Craft Apprenticeships Policy: +2 [icon:YIELD_PRODUCTION] Production from Gowa while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_APACHE_4_1_HISTORY">
+      <Text>Nant'an Leadership is examined through Apache institutions. A nant'an led a local group by example, generosity, and good counsel rather than command. Families were free to follow another leader, so authority had to be earned and kept. Skilled labour is taught through practice and organised around maintained equipment.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_4_1_QUOTE">
+      <Text>A method becomes an inheritance when its workings can be taught.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_4_1_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_4_1_1_NAME">
+      <Text>Nant'an Leadership: Craft Apprenticeships</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_4_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_PRODUCTION] Production from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_4_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_PRODUCTION] Production from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_4_2_NAME">
+      <Text>Nant'an Leadership: Works Councils</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_4_2_DESCRIPTION">
+      <Text>Nant'an Leadership is examined through Apache institutions. A nant'an led a local group by example, generosity, and good counsel rather than command. Families were free to follow another leader, so authority had to be earned and kept. Recorded commissions link skilled work to the exchange that sustains its workshops. Unlocks the Nant'an Leadership: Works Councils Policy: +2 [icon:YIELD_GOLD] Gold from Gowa while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_APACHE_4_2_HISTORY">
+      <Text>Nant'an Leadership is examined through Apache institutions. A nant'an led a local group by example, generosity, and good counsel rather than command. Families were free to follow another leader, so authority had to be earned and kept. Recorded commissions link skilled work to the exchange that sustains its workshops.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_4_2_QUOTE">
+      <Text>Let public duty be measured by what it preserves, not by what it proclaims.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_4_2_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_4_2_1_NAME">
+      <Text>Nant'an Leadership: Works Councils</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_4_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_GOLD] Gold from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_4_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_GOLD] Gold from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_5_1_NAME">
+      <Text>Stock Associations: Merchant Ledgers</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_5_1_DESCRIPTION">
+      <Text>Stock Associations is examined through Apache institutions. In the twentieth century, Apache stockmen organized cattle associations that built some of the finest herds in the Southwest. Ranching on their own land gave communities income and a measure of independence. Recorded obligations and trusted mediation make exchange less precarious. Unlocks the Stock Associations: Merchant Ledgers Policy: +2 [icon:YIELD_GOLD] Gold from Basket Weavers' Ramada while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_APACHE_5_1_HISTORY">
+      <Text>Stock Associations is examined through Apache institutions. In the twentieth century, Apache stockmen organized cattle associations that built some of the finest herds in the Southwest. Ranching on their own land gave communities income and a measure of independence. Recorded obligations and trusted mediation make exchange less precarious.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_5_1_QUOTE">
+      <Text>A method becomes an inheritance when its workings can be taught.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_5_1_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_5_1_1_NAME">
+      <Text>Stock Associations: Merchant Ledgers</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_5_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_GOLD] Gold from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_5_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_GOLD] Gold from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_5_2_NAME">
+      <Text>Stock Associations: Exchange Arbitration</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_5_2_DESCRIPTION">
+      <Text>Stock Associations is examined through Apache institutions. In the twentieth century, Apache stockmen organized cattle associations that built some of the finest herds in the Southwest. Ranching on their own land gave communities income and a measure of independence. Merchants' shared customs become part of a community's public identity. Unlocks the Stock Associations: Exchange Arbitration Policy: +2 [icon:YIELD_CULTURE] Culture from Basket Weavers' Ramada while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_APACHE_5_2_HISTORY">
+      <Text>Stock Associations is examined through Apache institutions. In the twentieth century, Apache stockmen organized cattle associations that built some of the finest herds in the Southwest. Ranching on their own land gave communities income and a measure of independence. Merchants' shared customs become part of a community's public identity.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_5_2_QUOTE">
+      <Text>Let public duty be measured by what it preserves, not by what it proclaims.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_5_2_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_5_2_1_NAME">
+      <Text>Stock Associations: Exchange Arbitration</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_5_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_5_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture from Basket Weavers' Ramada while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_6_1_NAME">
+      <Text>Enduring Nations: Craft Apprenticeships</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_6_1_DESCRIPTION">
+      <Text>Enduring Nations is examined through Apache institutions. Through war, removal, and confinement, Apache peoples kept their communities and identities. Their governments today exercise sovereignty over homelands they never ceased to know. Skilled labour is taught through practice and organised around maintained equipment. Unlocks the Enduring Nations: Craft Apprenticeships Policy: +2 [icon:YIELD_PRODUCTION] Production from Gowa while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_APACHE_6_1_HISTORY">
+      <Text>Enduring Nations is examined through Apache institutions. Through war, removal, and confinement, Apache peoples kept their communities and identities. Their governments today exercise sovereignty over homelands they never ceased to know. Skilled labour is taught through practice and organised around maintained equipment.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_6_1_QUOTE">
+      <Text>A method becomes an inheritance when its workings can be taught.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_6_1_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_1_1_NAME">
+      <Text>Enduring Nations: Craft Apprenticeships</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_PRODUCTION] Production from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_PRODUCTION] Production from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_1_2_NAME">
+      <Text>Enduring Nations: Craft Apprenticeships — Refined Practice</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_1_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_PRODUCTION] Production from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_1_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_PRODUCTION] Production from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_6_2_NAME">
+      <Text>Enduring Nations: Works Councils</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_6_2_DESCRIPTION">
+      <Text>Enduring Nations is examined through Apache institutions. Through war, removal, and confinement, Apache peoples kept their communities and identities. Their governments today exercise sovereignty over homelands they never ceased to know. Recorded commissions link skilled work to the exchange that sustains its workshops. Unlocks the Enduring Nations: Works Councils Policy: +2 [icon:YIELD_GOLD] Gold from Gowa while slotted.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_EXP_ANTHRO_APACHE_6_2_HISTORY">
+      <Text>Enduring Nations is examined through Apache institutions. Through war, removal, and confinement, Apache peoples kept their communities and identities. Their governments today exercise sovereignty over homelands they never ceased to know. Recorded commissions link skilled work to the exchange that sustains its workshops.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_6_2_QUOTE">
+      <Text>Let public duty be measured by what it preserves, not by what it proclaims.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_APACHE_6_2_QUOTE_AUTHOR">
+      <Text>Anthroprocenia</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_2_1_NAME">
+      <Text>Enduring Nations: Works Councils</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_GOLD] Gold from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_GOLD] Gold from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_2_2_NAME">
+      <Text>Enduring Nations: Works Councils — Refined Practice</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_2_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_GOLD] Gold from Gowa while this Policy is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_2_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_GOLD] Gold from Gowa while this Policy is slotted.</Text>
     </Row>
     <Row Tag="LOC_NODE_ANTHRO_EXP_ANTHRO_ASHANTI_1_1_NAME">
       <Text>Forest Provisioning: Seed Stewardship</Text>

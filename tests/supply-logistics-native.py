@@ -13,6 +13,45 @@ native = transport.native
 
 
 class SupplyLogistics(unittest.TestCase):
+    def test_food_strength_aura_stays_on_the_commander_and_requires_packed_food(self):
+        ns = {"e": "GameEffects"}
+        effects = ET.parse(native.MOD / "data" / "supply-logistics-gameeffects.xml").getroot()
+        modifiers = {node.get("id"): node for node in effects}
+        aura = modifiers["MOD_ANTHRO_FOOD_AURA"]
+        self.assertEqual((aura.get("collection"), aura.get("effect"), aura.get("subject-stack-limit")),
+                         ("COLLECTION_PLAYER_UNITS", "EFFECT_UNIT_ADJUST_ABILITY", "1"))
+        requirement = aura.find("e:OwnerRequirements/e:Requirement", ns)
+        self.assertEqual(requirement.get("type"), "REQUIREMENT_UNIT_HAS_PACKED_UNITS_BY_TAGS_OR_CORE_CLASSES")
+        self.assertEqual(requirement.findtext("e:Argument[@name='Tags']", namespaces=ns),
+                         "UNIT_CLASS_ANTHRO_FOOD_SHIPMENT")
+        self.assertEqual(aura.find("e:SubjectRequirements/e:Requirement", ns).get("type"),
+                         "REQUIREMENT_PLOT_IN_COMMAND_RADIUS")
+        strength_ability = aura.findtext("e:Argument[@name='AbilityType']", namespaces=ns)
+        for age in native.AGES:
+            with self.subTest(age=age):
+                db = native.database(age=age, anthro=False)
+                self.addCleanup(db.close)
+                transport.prepare(db, age)
+                sources = db.execute(
+                    "SELECT ca.UnitClassType FROM UnitClass_Abilities ca JOIN UnitAbilities a USING(UnitAbilityType) "
+                    "JOIN UnitAbilityModifiers m USING(UnitAbilityType) WHERE a.Inactive=0 AND m.ModifierId=?",
+                    (aura.get("id"),)).fetchall()
+                self.assertEqual([row[0] for row in sources], ["UNIT_CLASS_ANTHRO_SUPPLY_LINE"],
+                                 "the radius source must be the commander, not its off-map Food passenger")
+                self.assertEqual(db.execute("SELECT Inactive FROM UnitAbilities WHERE UnitAbilityType=?",
+                                            (strength_ability,)).fetchone()[0], 1)
+                strength_id = db.execute("SELECT ModifierId FROM UnitAbilityModifiers WHERE UnitAbilityType=?",
+                                         (strength_ability,)).fetchone()[0]
+                strength = modifiers[strength_id]
+                self.assertEqual((strength.get("collection"), strength.get("effect")),
+                                 ("COLLECTION_UNIT_COMBAT", "EFFECT_ADJUST_UNIT_STRENGTH_MODIFIER"))
+                self.assertEqual(strength.findtext("e:Argument[@name='Amount']", namespaces=ns), "2")
+                self.assertTrue(db.execute("SELECT 1 FROM TypeTags WHERE Type='UNIT_ANTHRO_FOOD_SHIPMENT' "
+                                           "AND Tag='UNIT_CLASS_ANTHRO_FOOD_SHIPMENT'").fetchone())
+                self.assertFalse(db.execute("SELECT 1 FROM UnitClass_Abilities WHERE UnitClassType="
+                                            "'UNIT_CLASS_ANTHRO_FOOD_SHIPMENT'").fetchone(),
+                                 "loose Food must not become a strength-aura source")
+
     def test_legacy_capacity_restrictions_preserve_native_subject_requirements(self):
         db = sqlite3.connect(":memory:")
         self.addCleanup(db.close)

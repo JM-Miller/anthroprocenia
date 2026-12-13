@@ -94,3 +94,17 @@ test('random-map hook applies native terrain guards and writes adjacent major-pl
   assert.equal(starts.get(2), 66);
   assert.ok(neighbors(starts.get(0)).includes(starts.get(1)));
 });
+
+test('Historical Homelands on Randomized bypasses the global duplicate relocation hook', () => {
+  let generate, recalculated = 0;
+  const runtime = vm.createContext({
+    engine: { on: (_name, callback) => { generate = callback; } },
+    Configuration: { getMapValue: key => key === 'Script' ?
+      '{anthroprocenia_map_history}maps/anthro-earthlike-voronoi.js' : key === 'CivilizationTSL' ? true : null },
+    FertilityBuilder: { recalculate() { recalculated++; } },
+    GameplayMap: { getGridWidth() { assert.fail('historical placement must own duplicate assignment'); } },
+  });
+  vm.runInContext(source.replace(/^export /gm, ''), runtime);
+  generate(); runtime.FertilityBuilder.recalculate();
+  assert.equal(recalculated, 1);
+});

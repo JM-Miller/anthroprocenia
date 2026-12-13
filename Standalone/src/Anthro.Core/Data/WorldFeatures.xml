@@ -1,0 +1,226 @@
+<?xml version='1.0' encoding='utf-8'?>
+<WorldFeatures Version="1">
+  <Continents>
+    <Continent Name="North America" />
+    <Continent Name="South America" />
+    <Continent Name="Europe" />
+    <Continent Name="Africa" />
+    <Continent Name="Asia" />
+    <Continent Name="Oceania" />
+    <Continent Name="Antarctica" />
+  </Continents>
+  <Regions>
+    <Area Id="n-america-west" Name="Western North America" West="-170" East="-105" South="12" North="73" />
+    <Area Id="n-america-east" Name="Eastern North America" West="-105" East="-30" South="12" North="85" />
+    <Area Id="s-america-north" Name="Northern South America" West="-83" East="-34" South="-15" North="12" />
+    <Area Id="s-america-south" Name="Southern South America" West="-83" East="-34" South="-60" North="-15" />
+    <Area Id="europe-west" Name="Western Europe" West="-25" East="16" South="35" North="72" />
+    <Area Id="europe-east" Name="Eastern Europe" West="16" East="45" South="35" North="72" />
+    <Area Id="africa-north" Name="Northern Africa" West="-20" East="52" South="15" North="37" />
+    <Area Id="africa-central" Name="Central Africa" West="-20" East="52" South="-15" North="15" />
+    <Area Id="africa-south" Name="Southern Africa" West="10" East="52" South="-36" North="-15" />
+    <Area Id="asia-west" Name="Western Asia" West="25" East="65" South="12" North="42" />
+    <Area Id="asia-central" Name="Central Asia" West="45" East="100" South="38" North="58" />
+    <Area Id="asia-north" Name="Northern Asia" West="45" East="180" South="58" North="85" />
+    <Area Id="asia-south" Name="Southern Asia" West="65" East="100" South="5" North="38" />
+    <Area Id="asia-east" Name="Eastern Asia" West="100" East="150" South="20" North="58" />
+    <Area Id="asia-southeast" Name="Southeast Asia" West="95" East="155" South="-11" North="20" />
+    <Area Id="australia" Name="Australia" West="110" East="155" South="-45" North="-11" />
+    <Area Id="pacific-islands" Name="Pacific Islands" West="155" East="180" South="-55" North="20" />
+    <Area Id="antarctic" Name="Antarctic Interior" West="-180" East="180" South="-90" North="-60" />
+  </Regions>
+  <Subregions>
+    <Area Id="alaska" Name="Alaska" West="-170" East="-130" South="54" North="72" />
+    <Area Id="great-plains" Name="Great Plains" West="-112" East="-94" South="29" North="55" />
+    <Area Id="mesoamerica" Name="Mesoamerica" West="-105" East="-77" South="7" North="24" />
+    <Area Id="amazon" Name="Amazon Basin" West="-78" East="-47" South="-15" North="5" />
+    <Area Id="patagonia" Name="Patagonia" West="-76" East="-63" South="-56" North="-39" />
+    <Area Id="iberia" Name="Iberia" West="-10" East="4" South="36" North="44" />
+    <Area Id="scandinavia" Name="Scandinavia" West="4" East="32" South="55" North="72" />
+    <Area Id="balkans" Name="Balkans" West="13" East="30" South="36" North="47" />
+    <Area Id="sahara" Name="Sahara" West="-17" East="35" South="16" North="31" />
+    <Area Id="nile-valley" Name="Nile Valley" West="29" East="35" South="10" North="31" />
+    <Area Id="congo" Name="Congo Basin" West="12" East="31" South="-10" North="5" />
+    <Area Id="ethiopian-highlands" Name="Ethiopian Highlands" West="35" East="43" South="4" North="16" />
+    <Area Id="arabia" Name="Arabian Peninsula" West="35" East="60" South="12" North="32" />
+    <Area Id="iran" Name="Iranian Plateau" West="44" East="64" South="25" North="40" />
+    <Area Id="ganges" Name="Ganges Plain" West="75" East="92" South="22" North="30" />
+    <Area Id="deccan" Name="Deccan Plateau" West="73" East="82" South="8" North="22" />
+    <Area Id="tibet" Name="Tibetan Plateau" West="78" East="100" South="28" North="37" />
+    <Area Id="north-china" Name="North China Plain" West="110" East="122" South="32" North="41" />
+    <Area Id="mekong" Name="Mekong Basin" West="99" East="108" South="9" North="25" />
+    <Area Id="outback" Name="Australian Interior" West="120" East="142" South="-31" North="-18" />
+  </Subregions>
+  <Islands>
+    <Area Id="greenland" Name="Greenland" West="-74" East="-12" South="59" North="85" />
+    <Area Id="britain" Name="Great Britain" West="-8" East="2" South="50" North="59" />
+    <Area Id="madagascar" Name="Madagascar" West="43" East="51" South="-26" North="-11" />
+    <Area Id="japan" Name="Japanese Islands" West="129" East="146" South="30" North="46" />
+    <Area Id="new-guinea" Name="New Guinea" West="130" East="151" South="-11" North="0" />
+    <Area Id="new-zealand" Name="New Zealand" West="165" East="179" South="-48" North="-34" />
+  </Islands>
+  <Anchors>
+    <Anchor Id="atlantic" Name="Atlantic Ocean" Kind="Water" Longitude="-35" Latitude="10">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="pacific" Name="Pacific Ocean" Kind="Water" Longitude="-150" Latitude="5">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="indian" Name="Indian Ocean" Kind="Water" Longitude="76" Latitude="-22">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="arctic" Name="Arctic Ocean" Kind="Water" Longitude="0" Latitude="85">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="southern-ocean" Name="Southern Ocean" Kind="Water" Longitude="45" Latitude="-58">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="mediterranean" Name="Mediterranean Sea" Kind="Water" Longitude="18" Latitude="35">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="caribbean" Name="Caribbean Sea" Kind="Water" Longitude="-75" Latitude="16">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="himalaya" Name="Himalaya" Kind="Mountain" Longitude="85" Latitude="29">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="andes" Name="Andes" Kind="Mountain" Longitude="-70" Latitude="-23">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="rockies" Name="Rocky Mountains" Kind="Mountain" Longitude="-112" Latitude="45">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="alps" Name="Alps" Kind="Mountain" Longitude="10" Latitude="46">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="atlas" Name="Atlas Mountains" Kind="Mountain" Longitude="-5" Latitude="32">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="urals" Name="Ural Mountains" Kind="Mountain" Longitude="60" Latitude="58">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="everest" Name="Mount Everest" Kind="NaturalWonder" Longitude="86.9" Latitude="28">
+      <Bonus Gold="0" Food="0" Science="2" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="kilimanjaro" Name="Kilimanjaro" Kind="NaturalWonder" Longitude="37.4" Latitude="-3.1">
+      <Bonus Gold="0" Food="1" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="grand-canyon" Name="Grand Canyon" Kind="NaturalWonder" Longitude="-112.1" Latitude="36.1">
+      <Bonus Gold="1" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="uluru" Name="Uluru" Kind="NaturalWonder" Longitude="131" Latitude="-25.3">
+      <Bonus Gold="1" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="iguazu" Name="Iguazu Falls" Kind="NaturalWonder" Longitude="-54.4" Latitude="-25.7">
+      <Bonus Gold="0" Food="1" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+    <Anchor Id="baikal" Name="Lake Baikal" Kind="NaturalWonder" Longitude="108" Latitude="53.5">
+      <Bonus Gold="0" Food="1" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Anchor>
+  </Anchors>
+  <Rivers>
+    <River Id="nile" Name="Nile">
+      <Point Longitude="33" Latitude="-1" />
+      <Point Longitude="31" Latitude="10" />
+      <Point Longitude="32" Latitude="20" />
+      <Point Longitude="31" Latitude="30" />
+    </River>
+    <River Id="amazon-river" Name="Amazon">
+      <Point Longitude="-73" Latitude="-4" />
+      <Point Longitude="-65" Latitude="-4" />
+      <Point Longitude="-55" Latitude="-2" />
+      <Point Longitude="-49" Latitude="-1" />
+    </River>
+    <River Id="mississippi" Name="Mississippi">
+      <Point Longitude="-95" Latitude="47" />
+      <Point Longitude="-91" Latitude="40" />
+      <Point Longitude="-90" Latitude="34" />
+      <Point Longitude="-89" Latitude="29" />
+    </River>
+    <River Id="yangtze" Name="Yangtze">
+      <Point Longitude="91" Latitude="33" />
+      <Point Longitude="103" Latitude="29" />
+      <Point Longitude="112" Latitude="30" />
+      <Point Longitude="121" Latitude="32" />
+    </River>
+    <River Id="ganges-river" Name="Ganges">
+      <Point Longitude="79" Latitude="30" />
+      <Point Longitude="82" Latitude="26" />
+      <Point Longitude="88" Latitude="25" />
+      <Point Longitude="90" Latitude="23" />
+    </River>
+    <River Id="danube" Name="Danube">
+      <Point Longitude="8" Latitude="48" />
+      <Point Longitude="16" Latitude="48" />
+      <Point Longitude="21" Latitude="45" />
+      <Point Longitude="29" Latitude="45" />
+    </River>
+    <River Id="congo-river" Name="Congo">
+      <Point Longitude="27" Latitude="-11" />
+      <Point Longitude="26" Latitude="0" />
+      <Point Longitude="19" Latitude="1" />
+      <Point Longitude="12" Latitude="-6" />
+    </River>
+    <River Id="mekong-river" Name="Mekong">
+      <Point Longitude="94" Latitude="33" />
+      <Point Longitude="100" Latitude="23" />
+      <Point Longitude="103" Latitude="18" />
+      <Point Longitude="106" Latitude="10" />
+    </River>
+    <River Id="tigris" Name="Tigris">
+      <Point Longitude="39" Latitude="38" />
+      <Point Longitude="43" Latitude="35" />
+      <Point Longitude="45" Latitude="32" />
+      <Point Longitude="48" Latitude="30" />
+    </River>
+    <River Id="indus" Name="Indus">
+      <Point Longitude="81" Latitude="32" />
+      <Point Longitude="74" Latitude="35" />
+      <Point Longitude="70" Latitude="29" />
+      <Point Longitude="67" Latitude="24" />
+    </River>
+  </Rivers>
+  <Resources>
+    <Resource Name="Grain">
+      <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+      <Terrain Id="Grass" />
+      <Terrain Id="Plains" />
+      <Terrain Id="Marsh" />
+    </Resource>
+    <Resource Name="Timber">
+      <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+      <Terrain Id="Forest" />
+      <Terrain Id="Jungle" />
+    </Resource>
+    <Resource Name="Copper">
+      <Bonus Gold="1" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+      <Terrain Id="Hills" />
+    </Resource>
+    <Resource Name="Salt">
+      <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+      <Terrain Id="Desert" />
+    </Resource>
+    <Resource Name="Medicinal plants" Default="true">
+      <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Resource>
+  </Resources>
+  <Disasters>
+    <Disaster Name="Drought">
+      <Terrain Id="Desert" />
+      <Terrain Id="Plains" />
+    </Disaster>
+    <Disaster Name="Earth tremor">
+      <Terrain Id="Mountain" />
+      <Terrain Id="Hills" />
+    </Disaster>
+    <Disaster Name="Wildfire">
+      <Terrain Id="Forest" />
+      <Terrain Id="Jungle" />
+    </Disaster>
+    <Disaster Name="Winter storm">
+      <Terrain Id="Tundra" />
+      <Terrain Id="Snow" />
+    </Disaster>
+    <Disaster Name="Flood" Default="true" />
+  </Disasters>
+</WorldFeatures>

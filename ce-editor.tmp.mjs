@@ -1,0 +1,21 @@
+﻿import { readFile, writeFile } from 'node:fs/promises';
+import { parseProjectModule, serializeProject } from './tools/map-editor/project.mjs';
+import { reconcileProjectStarts } from './tools/map-editor/reconcile.mjs';
+const file = './anthroprocenia/maps/colossal-earth/anthro-colossal-earth-editor-map.js';
+const text = await readFile(file, 'utf8');
+if (text.includes('\r')) throw new Error('unexpected CR');
+const project = parseProjectModule(text);
+if (serializeProject(project) !== text) throw new Error('editor map is not in canonical serialized form');
+const civs = new Set(project.starts.map(s => s.civilization));
+const additions = [['CIVILIZATION_ANTHRO_OSHARA', 25, 101], ['CIVILIZATION_ANTHRO_PUEBLO', 25, 101], ['CIVILIZATION_ANTHRO_APACHE', 25, 98]]
+  .filter(([c]) => !civs.has(c)).map(([civilization, x, y]) => ({ civilization, x, y, alternate: 0 }));
+if (additions.length !== 3) throw new Error('already present');
+const corrected = reconcileProjectStarts({ ...project, starts: [...project.starts, ...additions] });
+const fresh = corrected.starts.filter(s => additions.some(a => a.civilization === s.civilization));
+const marker = '}],"wonders":[';
+if (text.split(marker).length !== 2) throw new Error('ambiguous insertion point');
+const updated = text.replace(marker, '},' + fresh.map(s => JSON.stringify(s)).join(',') + '],"wonders":[');
+const expected = serializeProject({ ...project, starts: [...project.starts, ...fresh] });
+if (updated !== expected) throw new Error('targeted insertion differs from canonical serialization');
+await writeFile(file, updated);
+console.log('inserted', fresh.length, 'starts; bytes', text.length, '->', updated.length);

@@ -1,0 +1,361 @@
+ANTHROPROCENIA STANDALONE: ORIGINAL PLAYABLE ROSTER PROTOTYPE
+=========================================================
+
+This is original prototype balancing for the user-supplied roster names, NOT
+Civilization VII unit data, art, models, rules, or a full native-game conversion.
+UnitRoster.Types is the complete inspectable, strongly typed 221-choice catalog. It exposes
+every choice's exact effective base stats, domain, role, regional scope, era,
+work cost, target bonuses, armor, cargo/supply capacities and research gate.
+The client uses the existing 16 original icons, not commercial civilization art.
+
+Additional persistent IDs SUPPLY_LINE and FOOD_SHIPMENT append two original
+types without renumbering any roster IDs. Supply Lines have separate one-military
+and one-civilian holds, radius one, and can board ships with nested cargo.
+All controlled naval hulls have separate military/civilian allowances progressing
+from one to six by era (existing larger military holds are retained).
+Land companies, including settlers, cannot directly embark onto water.
+Capacity remains exposed through UnitDefinition.CargoCapacity/SupplyCapacity;
+civilians include land Recon/Settler/Signal/Supply roles, shipments and Supply Lines;
+other nonfighting companies are civilian too. Recon can still fight when deployed.
+Campaign.IsCivilianCargo(Unit) exposes the same policy used for legal loading and
+save validation. Recon and Settler types have no fabricated Food hold: pack the
+supporting Recon/Settler/Caravan inside a deployed Supply Line instead, granting
+presence-based radius-one support to nearby own companies (see WORLD_SYSTEMS.txt).
+Aircraft Carriers retain air-only military cargo and separate civilian cargo.
+Recon-role aircraft use military flight-deck slots, not civilian naval holds.
+An empty land carrier may board; only Supply Lines may board with existing cargo.
+Off-map passengers cannot act, project Supply Line aura, or independently see.
+WorkCost is an unscaled catalog base. Use Campaign.UnitWorkCost(actor,typeId)
+for actual recruitment and Campaign.ProjectCost(city) for ongoing production.
+Ordinary costs are 4x, settlers 8x escalating with owned settlement count.
+
+IDENTITIES, RESEARCH AND PRODUCTION
+---------------------------------
+The nine semicolon-separated columns below are eras 0 through 8, not ten eras.
+An ordinary slash means separately recruitable choices. "baseline ~ NW variant"
+means an Old World choice replaced ONLY for the shared New World homeland test;
+East Asia and Oceania are not silently classified as New World.
+Regional selection uses Campaign.IsNewWorldCivilization, also used by research.
+
+IDs: roster-ROW-ERA-CHOICE, zero-based; NW replacements append "-nw".
+CHOICE is the ordinary slash alternative's index, independently per region.
+Examples: roster-3-2-1 = Horse Archers; roster-3-2-0-nw = Bola Throwers.
+Bracketed aliases and parenthesized equipment are part of the one unit's name,
+not extra choices. Parentheses describing both chariots apply to either choice.
+
+Recruiting requires the actual completed technology tech-ERA-0 and an era at
+least ERA. This is the explicit era-foundation research gate, not a claim that
+every roster row already has a separate corresponding research art. Era-0
+foundations are initially inherited in normal multi-people campaigns; later
+foundations are researched through the existing technology tree. Later starts
+inherit earlier foundations. Nothing bypasses the homeland gate. Historical
+two-player legacy fixtures retain their original research/Guard/Founder rules.
+
+Project.UnitType carries Settlement.ProjectUnitTypeId. QueueUnitType/production/
+Purchase create a real Unit.TypeId identity; they do not replace UnitKind.
+Settlers retain UnitKind.Founder; all other types retain UnitKind.Guard for
+compatibility. Empty TypeId uses the original two-kind behavior. Unknown IDs
+are rejected, never silently changed to Guards. Generic Queue rejects UnitType
+without a catalog ID. Switching to ordinary/equipment production clears it.
+Blocked launch spaces delay completion; ships need legal nearby water or a
+mapped river, never a free illegal land spawn. The live company ceiling is 15000.
+
+COMPLETE NINE-ERA ROSTER (ROW NUMBERS ARE PERSISTENT ID COMPONENTS)
+---------------------------------------------------------------
+0 RANGED
+Slingers; Bowmen (Shortbows); Longbowmen; Warbowmen;
+Countermarch Crossbowmen ~ NW Spear Launchers; Culverin Infantrymen;
+Arquebuisers; Grenadiers; Rocket-Propelled Grenade Launchers
+
+1 INFANTRY
+Axemen (Flint Axes, Wood and Stone Weapons);
+Shortsword Warriors (Bronze Weapons, Armored);
+Armored Swordsmen (Iron Weapons, Shortswords, Armored) ~ NW Hatchetmen
+(Shortbows, Hatchets, Knives); Broadswordsmen ~ NW Obsidian Hand-Wood Clubsmen;
+Macemen; Foot Knights [Longswordsmen] (Superheavy-Armored) ~ NW Stockclubsmen;
+Sabre and Pistol Infantrymen; Line Infantry; Service Riflemen
+
+2 ANTI-MOUNTED
+Spearmen; Shield Spear Warriors (Bronze Weapons, Shortspears, Armor);
+Longspearmen (Iron Weapons, Heavy Armor, Wooden-Shaft-Longspears);
+Pikemen (Heavily-Armored) ~ NW Carved Lances;
+Halberdiers ~ NW Long Hand-Wood Clubsmen;
+Pike-and-Musketmen (Pike & Shot) ~ NW Pike-and-Hatchet Warbowmen;
+Bayonet Musketmen; Skirmisher Riflemen; Paratroopers
+
+3 MOUNTED / NEW WORLD RUNNER RECON
+Horse Riders (Wood and Stone Weapons, Axe) ~ NW Knife Runners
+(Guerrilla, Axes, Wood and Stone Weapons);
+Horsemen (Bronze Weapons, Spears, Saddles) ~ NW Shortspear Runners (Guerrilla);
+Spear Cavalry / Horse Archers ~ NW Bola Throwers;
+Pike Cavalry (High-Speed, Heavily-Armored War Horses) ~ NW Dart Runners;
+Lancer Coursers (Courser Horses) ~ NW Javelin Runners;
+Demilancers ~ NW Shortbow Rangers; Pistoleers; Dragoons;
+General Purpose Armored Cars [Jeeps]
+
+4 HEAVY
+Horse-Drawn Carts (Hunting Spears, Single-Horse Chariots aka Horse Carts) ~
+NW Fullshields (Tower Shields, Axes);
+Chariot Spearmen / Chariot Archers (Two-Horse Chariots with a Driver) ~
+NW Heavy Shield Warriors (Wood and Stone Weapons, Heavy Armor, Tower Shields,
+Axes, Spears, Bows);
+War Chariots (Four-Horse Chariots with Spearmen and Bowmen) ~ NW Ax Throwers;
+Cataphracts (Heavily-Armored Horses, Lances) ~ NW Armored Sleds
+(Hand-Pulled Sled-Carts, Guerrilla, Armor and Obsidian Weapons);
+Mounted Knights (Super Heavily-Armored Horses) ~ NW War Caravans
+(Train of Armored Sleds, Unit Transport Capacity, Well-Supplied);
+Men-at-Arms ~ NW Champions (High-Speed, Armored, Wood/Stone Weapons, Axes,
+Shortbows, Fire-Weapons, Tower Shields, Super-Heavy Armor and Super-High Speed);
+Cuirassiers; Mounted Guns; Armored Tanks
+
+5 SIEGE
+Battering Rams; Onagers; Ballistas; Mangonels; Trebuchets; Bombards; Cannons;
+Heavy Long Guns / Armored Railway Trains; Artillery Mortars
+
+6 SETTLER
+Wanderers; Travelers; Voyagers; Expeditionaries; Cartographers; Navigators;
+Settlers; Emigrants; Surveyors
+
+7 SIGNAL
+Sprinters; Riders; Signal Fire Crews; Messenger Pigeon Keepers; Heralds;
+Envoys; Liaisons; Semaphore Telegraphers; Telegraph Operators
+
+8 SUPPLY
+Amphorae; Pack Mules; Yoke Carts; Sprung Wagons; Rocking Carriages;
+Harness Wagons; Covered Wagons; Stagecoaches / Steam Locomotive Railways;
+Diesel Transport Trucks / Diesel Train Railways
+
+9 CARGO SHIP
+Dugout Canoes (carry 1 Unit and 1 Good or Material, shallow rivers/coasts);
+Wooden Barges; Outrigger Sailboat Trains; Ruddered Flat-Hull Ships; Cogs;
+Galleasses; Carracks; Steamboats; Diesel Cargo Ships
+
+10 WARSHIP
+Reed Oarboats (carry 1 Unit, shallow rivers/coasts); Penteconters (Monoremes);
+Triremes; Corvus Quinqueremes; Longships;
+Armored Sailboats (TurtleShips, pre-industrial ironclads); Caravels;
+Ironclad Warships; Diesel-Electric Submarines
+
+11 TRANSPORT
+Tied-Wooden Rafts (carry 2 Units, shallow rivers/coasts); Onager Biremes;
+Ballista Quadriremes; Tower Double-Quinqueremes; Holks; Galleons;
+Ships-of-the-Line; Steam Frigates; Destroyer Warships / Aircraft Carriers
+
+12 RECON
+Naturalists; Scouting Parties; Assassins; Shock Infantry Crews;
+Irregular Infantry Crews; Rangers; Frontiersmen; Biplane Fighters;
+Fixed-Wing Fighter Planes
+
+13 ENGINEER / BOMBARDMENT
+Fliers [Fast Club Warriors in Spread Formation for War or RiotControl];
+Ambush Crews; Saboteurs; Wrecking Crews; Breaching Crews; Military Engineers;
+Congreve Rockets; Airship Bombers; Multi-Engine Bomber Planes
+
+14 SUPPORT
+Trackers; Professional Guards; Fire Brigades;
+Military Patrols (Heavy Armor, Repair Improvements, Establish Supply Lines);
+Fortification Crews; Infiltrator Crews; Bounty Hunters; Snipers; Howitzers
+
+15 MILITIA
+Able-Bodied Brawlers; Designated Defenders; Armed Protectors; Trained Volunteers;
+Career Conscripts; Arms-Stockpile Draftees; Organized Militiamen;
+Coast Guard / National Guard; Militarized Police Departments
+
+16 RAIDER
+Thieves; Looters; Pillagers; Marauders; Raiders; Pirates; Partisans; Outlaws;
+Criminal Syndicates
+
+17 WEAPON SHIPMENT (EACH ALTERNATIVE IS A CONSUMABLE COMPANY)
+War Clubs / Spear-Throwers; Falxes / Javelins; Glaives / Recurve Bows;
+Lances / Compound Bows; Pole-Axes / Foot-Pull Crossbows; Bills / Repeating
+Crossbows; War Messers / Muskets; Repeating Rifles; Drum-Fed Submachine Guns
+
+18 MATERIAL SHIPMENT
+Stone Slabs; Copper Ingots; Bronze Ingots; Iron Ingots; Mold Iron Plates;
+Furnace Steel Ingots; Blister Steel Plates; Blast Steel Ingots;
+Composite Steel Plates / Petroleum
+
+19 TOOL SHIPMENT
+Stone Tools; Copper Nails ~ NW Fiber Ties; Lime Mortar ~ NW Sun-Dried Clay;
+Iron Fasteners ~ NW Fibrous Fasteners; Iron Tools ~ NW Measuring Devices;
+Gears and Cogs ~ NW Shell Temper; Textiles; Fasteners; Synthetic Fabrics
+
+EXACT ORIGINAL STAT RECIPE FOR EVERY DEFINITION
+---------------------------------------------
+e is the zero-based era, // is integer division. These are deliberately modest
+prototype numbers. Named overrides below are applied after row adjustments.
+Maximum health = 100. Start each definition with:
+  Attack 14+4e, Defense 12+3e, Movement 2, Range 1, Armor 0,
+  AntiMounted 0, SiegeBonus 0, ArmorPiercing 0, Cargo 0, SupplyHold 0.
+  WorkCost = 7+3e + (5 for rows 4,5,11) + 2*CargoCapacity.
+  Sight 2; air Sight 5; Recon role Sight 4 (row 12 and NW row-3 runners).
+Rows 6,7,8,17,18,19 are civilian: Attack 0 and Defense 7+e instead.
+
+Row adjustments:
+  0: Attack +2, Defense -3, Range 2; e>=4 ArmorPiercing=4+e.
+  1: Attack +3, Armor=2+e//2.
+  2: Defense +3, AntiMounted=16+2e.
+  3: Movement 3. NW replacements use Recon role (not mounted targets).
+  4: Attack +6, Defense +6, Armor=5+e.
+  5: Attack -4, Movement 1, Range 2 after era 0,
+     SiegeBonus=24+3e, ArmorPiercing=5+e.
+  6: Settler founding ability; otherwise civilian defaults.
+  7: Movement 3, Defense +2, SupplyHold 1, SupplyValue=4+e.
+  8: SupplyHold=2+e//3; Cargo 1 after era 1; SupplyValue=4+e.
+  9: Attack=5+2e; Cargo 1 in era 0, else 2+e//3;
+     SupplyHold 1 in era 0, else 2; SupplyValue=4+e.
+ 10: Attack +5, Armor=e, separate Cargo/SupplyHold=1+5e//8.
+ 11: Attack +2, Cargo=2+e//3, Range 2 after era 0.
+ 12: Movement 3, Sight 4.
+ 13: Builds/repairs in eras 0..5. Eras 6+ are bombardment, not builders.
+ 14: Defense +6, Armor=3+e//2; Range 2 in eras 7..8.
+     Builds/repairs in eras 2..4.
+ 15: Attack -3, Defense +8.
+ 16: Movement 3; actual pillaging ability.
+ 17,18,19: SupplyValue=6+2e; each is an actual consumable shipment.
+
+Domain:
+  Land except rows 9..11 and late air in rows 12..13.
+  Rows 9 and 11: Coast in eras 0..1, Ocean in eras 2..8.
+  Row 10: Coast in eras 0..3, Ocean in eras 4..8.
+  Rows 12 and 13: Air only in eras 7..8.
+  Coast Guard is Coast; Pirates are Ocean.
+  Coast allows Coast terrain and mapped river hexes, not deep Ocean.
+  Ocean allows all water and mapped rivers; Land allows land; Air all terrain.
+  A river city can launch a river-capable boat on its own mapped river hex.
+
+Named overrides:
+  Aircraft: Movement 5, Range 2 (row 12) or 3 (row 13), ArmorPiercing 5.
+  Names containing Archers, Throwers, Rangers, Shortbows, Bowmen, or ", Bows":
+     Range 2 (Bowmen matching ignores case).
+  Combat names containing Armor: Armor at least 3+e//2.
+  Heavy Armor / Heavily-Armored: Armor at least 5+e//2.
+  Superheavy / Super Heavily: Armor at least 8+e.
+  War Caravans: Cargo 2, SupplyHold 2.
+  Champions: Movement 4.
+  Aircraft Carriers: Cargo 3 AIRCRAFT ONLY, SupplyHold 2.
+  Congreve Rockets: Range 3, SiegeBonus 12, ArmorPiercing 10.
+  Howitzers: Range 3, SiegeBonus 20, ArmorPiercing 8.
+  Mounted Guns: Range 2, ArmorPiercing 5.
+WorkCost is calculated after cargo overrides. Other ordinary alternatives
+share the row's stats unless a named override applies; equipment shipment
+alternatives deliberately share a delivery effect rather than imaginary
+individual resource inventories.
+
+COMBAT, MOVEMENT AND REAL EFFECTS
+--------------------------------
+EffectiveAttack adds national/heritage/equipment attack and delivered supply
+equipment to the type's attack rating. Civilian companies cannot attack.
+Base melee/ranged damage in a battle involving typed units:
+  clamp(24 + effective attack + applicable target bonuses
+        - defender Defense//2 - max(0, Armor-ArmorPiercing), 4, 95).
+AntiMounted applies to non-NW land Mounted before era 8 or Heavy before era 7;
+it does not treat modern tanks/jeeps or NW runners/sleds as warhorses.
+SiegeBonus applies when the defending company occupies a settlement.
+Melee retaliation is half the defender's damage, or zero for civilians.
+Legacy-vs-legacy melee keeps the preexisting damage rules unchanged.
+Only land combat companies capture settlements. There is no separate city
+hit-point siege simulation; siege bonuses affect defending companies.
+
+Range 2+ companies can RangedAttack a hostile non-embarked company within
+hex distance Range, spending all remaining movement. They do not teleport to
+the target or receive melee retaliation. A melee Move is still adjacent.
+Air has actual all-terrain movement and ranged fire, but no mission/fuel layer.
+Terrain movement costs are the original land costs; water/air cost one.
+Land units beginning on roads receive +1 movement. Air/ships do not.
+
+CargoCapacity counts military companies; SupplyCapacity separately counts
+role-classified civilian slots. Dugouts and reed oarboats carry one of each; tied
+rafts two troops and one civilian. All hulls' minimum separate allowances
+progress from one to six by era. Aircraft carriers take aircraft in military
+slots; other transports take land units. Supply Lines alone may embark with
+existing nested cargo. Loading needs same-owner companies within one hex
+and movement on both; it costs one carrier move, sets cargo moves to zero,
+and disables cargo movement, building, combat, founding, waiting and delivery.
+Cargo follows the carrier position. Unloading requires a legal same/adjacent
+landing hex and one carrier move; unloaded units wait until next turn.
+Destroyed carriers remove their cargo, including legacy Founder/Guard cargo.
+Embarked units do not render, select or contribute independent sight.
+
+Recon's larger radius changes actual VisiblePlots and permanent exploration.
+Builders use Road for road construction/repair and Repair for +20 nearby
+friendly health, costing two gold and all remaining moves. Settler companies
+Found a real settlement under original spacing and settlement-limit rules.
+
+Raider Pillage requires an adjacent road within one hex of a hostile city.
+It removes the road, disrupts up to two city production, transfers up to five
+gold FROM the hostile treasury, and consumes all movement. LastPillageTurn
+also prevents repeats if movement is restored during that same turn.
+
+Weapon DeliverSupply targets a nearby friendly non-embarked combat company.
+It consumes the shipment and grants +2+e//2 retained equipment attack, capped
+at +12 total on the target, actually included in combat. Other supply-bearing
+companies deliver their SupplyValue to nearby peaceful friendly settlement
+production and are consumed. Tool shipments also restore the city road.
+Unload all cargo before a carrier can be consumed in delivery. Signal crews,
+wagons and cargo ships thus provide transport/logistics or consumable work,
+not a claim about a nonexistent attrition system or decorative supply stat.
+
+AI preserves the deterministic legacy opening, founding and infrastructure.
+After infrastructure, nations with civilizations choose an unlocked combat type
+for intended Guard work, preferring newer eras and stable IDs. Nearby mounted
+threats favor anti-mounted companies, hostile holds favor siege, and naval
+threats allow legally launched warships; otherwise infantry/ranged are chosen.
+Typed AI uses legal ranged attacks, raids, repairs and local deliveries before
+its domain-aware pathfinding. It does not claim sophisticated naval invasion,
+air mission, or automated embarkation planning.
+
+PUBLIC COMMAND SURFACE
+----------------------
+IReadOnlyList<UnitDefinition> AvailableUnitTypes(int actor, int cityId)
+CommandResult CanQueueUnitType / QueueUnitType(int actor,int cityId,string typeId)
+CommandResult CanRangedAttack / RangedAttack(int actor,int unitId,int targetUnitId)
+CommandResult CanLoad / LoadUnit(int actor,int unitId,int carrierId)
+CommandResult CanUnload / UnloadUnit(int actor,int cargoUnitId,int targetPlot)
+CommandResult CanPillage / Pillage(int actor,int unitId,int targetPlot)
+CommandResult CanDeliver / DeliverSupply(int actor,int unitId,int targetEntityId)
+CommandResult CanRepair / Repair(int actor,int unitId,int targetUnitId)
+Target entity is a combat UNIT for weapon shipments, a SETTLEMENT otherwise.
+All rejected commands validate before mutation. Normal Move/Found/Road/Queue/
+Purchase/EndTurn integrate these types rather than bypassing normal turns.
+EffectiveAttack(Unit), static EffectiveDefense(Unit), static AttackRange(Unit),
+static SightRadius(Unit), static UnitType(Unit), CombatDamage(Unit,Unit,bool),
+and static DomainAllows(World,UnitDefinition,int) expose effective rules.
+UnitTypeUnlocked(int actor,string typeId) exposes actual research/era/homeland
+eligibility without city placement. UnitDefinition.Cohort is the persistent row.
+The branching unit tree represents each type as "unit-type:" + TypeId, retaining
+the 18 original equipment nodes; typed completion is virtual from real research,
+not an invented second currency. Previous-cohort-era alternatives are OR links,
+combined with the current type's real technology requirement.
+
+Client partial hooks, called by the existing selection/rendering frontend:
+  AddRosterOrders(List<(string Caption,Action Activate)>,Unit?,Settlement?,bool)
+  UnitOnMap(Unit), UnitIcon(Unit), UnitStatsLine(Unit), SettlementWorkLine(Settlement)
+Roster actions include ranged fire, load/unload, repair, delivery, raids,
+recruitment, and an inspectable COMPANY RECORD with effective stats/effects.
+Actions delegate through the existing ExecuteSelection result/selection flow.
+
+SAVES, VALIDATION AND LIMITS
+---------------------------
+Missing new fields deserialize as legacy defaults. Retained companies may
+outlive homeland succession and retain their original type and equipment;
+queued new production must match current research/geography. Reads validate
+live state AND every Chronicle snapshot; writes validate both before touching
+the destination. Validation rejects unknown IDs, future types, wrong legacy
+kinds, typed/equipment mixing, illegal domain positions, impossible movement,
+invalid pillage/equipment counters, orphan/cyclic/foreign/nested cargo, nonzero
+cargo movement, mismatched positions, unsuitable cargo and exceeded holds.
+The previous valid save is preserved if validation fails.
+
+ExpandedUnitChecks.Run(Action<bool,string>) exercises all definitions completing
+typed recruitment, gates, geography, domains and river movement, ranged damage,
+target bonuses/armor, cargo capacity/following/landing/destruction, real supply,
+repair/founding/raids/sight, and malformed live/history saves.
+
+Not implemented: 3D/native unit assets, full resource inventories, per-weapon
+manufacturing chains, tactical formations, stealth/assassination systems,
+paradrops, rail networks, aircraft missions/basing/fuel/interception, separate
+submarine concealment, carrier flight operations, full native supply/attrition,
+or commercial-game special abilities suggested by historical roster names.
+Names establish a coherent prototype role; only effects documented above
+and exposed in UnitDefinition/commands are claimed to work.

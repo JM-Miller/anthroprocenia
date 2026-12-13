@@ -201,6 +201,9 @@
 					<Item>maps/anthro-earthlike-voronoi.js</Item>
 					<Item>maps/earthlike-voronoi.js</Item>
 					<Item>maps/earthlike-geometry.js</Item>
+					<Item>maps/earthlike-features.js</Item>
+					<Item>maps/earthlike-starts.js</Item>
+					<Item>maps/civilization-homelands.js</Item>
 					<Item>maps/coastal-mountain-buffer.js</Item>
 				</ImportFiles>
 			</Actions>
@@ -911,6 +914,25 @@
 					<Item>art/civilizations/icons/unit_anthro_orinoco_4.png</Item>
 					<Item>art/civilizations/orinoco.png</Item>
 					<Item>art/civilizations/scenes/scene_anthro_orinoco.png</Item>
+					<Item>art/civilizations/apache.png</Item>
+					<Item>art/civilizations/icons/building_anthro_apache_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_apache_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_oshara_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_oshara_2.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_apache.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_oshara.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_apache.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_oshara.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_apache_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_apache_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_apache_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_apache_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_oshara_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_oshara_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_oshara_3.png</Item>
+					<Item>art/civilizations/oshara.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_apache.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_oshara.png</Item>
 				</ImportFiles>
 			</Actions>
 		</ActionGroup>
@@ -1617,6 +1639,25 @@
 					<Item>art/civilizations/icons/unit_anthro_orinoco_4.png</Item>
 					<Item>art/civilizations/orinoco.png</Item>
 					<Item>art/civilizations/scenes/scene_anthro_orinoco.png</Item>
+					<Item>art/civilizations/apache.png</Item>
+					<Item>art/civilizations/icons/building_anthro_apache_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_apache_2.png</Item>
+					<Item>art/civilizations/icons/building_anthro_oshara_1.png</Item>
+					<Item>art/civilizations/icons/building_anthro_oshara_2.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_apache.png</Item>
+					<Item>art/civilizations/icons/improvement_anthro_oshara.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_apache.png</Item>
+					<Item>art/civilizations/icons/quarter_anthro_oshara.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_apache_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_apache_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_apache_3.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_apache_4.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_oshara_1.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_oshara_2.png</Item>
+					<Item>art/civilizations/icons/unit_anthro_oshara_3.png</Item>
+					<Item>art/civilizations/oshara.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_apache.png</Item>
+					<Item>art/civilizations/scenes/scene_anthro_oshara.png</Item>
 				</ImportFiles>
 			</Actions>
 		</ActionGroup>
@@ -1818,6 +1859,7 @@
 			<Actions>
 				<UpdateDatabase>
 					<Item>data/ai-settlement.sql</Item>
+					<Item>data/ai-settlement-gameeffects.xml</Item>
 				</UpdateDatabase>
 			</Actions>
 		</ActionGroup>
@@ -2057,6 +2099,8 @@
 					<Item>maps/anthro-terra-incognita-voronoi.js</Item>
 					<Item>maps/anthro-donut-voronoi.js</Item>
 					<Item>ui/map/anthroprocenia-calendar.js</Item>
+					<Item>ui/map/anthroprocenia-polity-names.js</Item>
+					<Item>ui/map/anthroprocenia-country-colors.js</Item>
 					<Item>ui/map/anthroprocenia-skipahead.js</Item>
 					<Item>ui/map/anthroprocenia-civ-switch.js</Item>
 					<Item>ui/map/anthroprocenia-unit-art.js</Item>
@@ -2092,6 +2136,40 @@
 					<Item>ui/map/anthroprocenia-linenames.js</Item>
 				</ImportFiles>
 			</Actions>
+		</ActionGroup>
+		<ActionGroup id="subjugation" scope="game" criteria="always">
+			<Properties>
+				<LoadOrder>29000</LoadOrder>
+			</Properties>
+			<Actions>
+				<UpdateDatabase>
+					<Item>data/subjugation.xml</Item>
+					<Item>data/subjugation-rules.sql</Item>
+					<Item>data/subjugation-gameeffects.xml</Item>
+				</UpdateDatabase>
+				<UpdateText>
+					<Item>text/en_us/Subjugation.xml</Item>
+				</UpdateText>
+				<ImportFiles>
+					<Item>ui/diplomacy/subjugation-state.js</Item>
+					<Item>ui/diplomacy/negotiation-debug.js</Item>
+					<Item>ui/diplomacy/subjugation-peace-state.js</Item>
+					<Item>ui/diplomacy/subjugation-ai.js</Item>
+					<Item>ui/diplomacy/subjugation-peace.js</Item>
+				</ImportFiles>
+				<UIScripts>
+					<Item>ui/diplomacy/subjugation.js</Item>
+					<Item>ui/diplomacy/subjugation-peace.js</Item>
+				</UIScripts>
+			</Actions>
+		</ActionGroup>
+		<ActionGroup id="transport-wording-shell" scope="shell" criteria="always">
+			<Properties><LoadOrder>99999</LoadOrder></Properties>
+			<Actions><UpdateText><Item>text/en_us/TransportUnits.xml</Item></UpdateText></Actions>
+		</ActionGroup>
+		<ActionGroup id="transport-wording" scope="game" criteria="always">
+			<Properties><LoadOrder>99999</LoadOrder></Properties>
+			<Actions><UpdateText><Item>text/en_us/TransportUnits.xml</Item></UpdateText></Actions>
 		</ActionGroup>
 		<ActionGroup id="immediate-peace" scope="game" criteria="always">
 			<Properties>
@@ -3145,6 +3223,8 @@
 				<UpdateDatabase>
 					<Item>data/caravan-logistics.sql</Item>
 					<Item>data/caravan-logistics-gameeffects.xml</Item>
+					<Item>data/field-logistics.sql</Item>
+					<Item>data/field-logistics-gameeffects.xml</Item>
 				</UpdateDatabase>
 				<UpdateIcons>
 					<Item>data/caravan-logistics-icons.xml</Item>
@@ -3174,6 +3254,7 @@
 			<Actions>
 				<UpdateDatabase>
 					<Item>data/unit-movement-logistics.sql</Item>
+					<Item>data/unit-movement-logistics-gameeffects.xml</Item>
 				</UpdateDatabase>
 				<UIScripts>
 					<Item>ui/units/anthroprocenia-caravan.js</Item>
@@ -3235,6 +3316,7 @@
 				</UIScripts>
 				<ImportFiles>
 					<Item>ui/units/anthroprocenia-supply.js</Item>
+					<Item>ui/units/anthroprocenia-settlement-defenses.js</Item>
 				</ImportFiles>
 			</Actions>
 		</ActionGroup>
@@ -3245,6 +3327,7 @@
 			<Actions>
 				<UpdateDatabase>
 					<Item>data/realistic-production.sql</Item>
+					<Item>data/realistic-growth.sql</Item>
 				</UpdateDatabase>
 			</Actions>
 		</ActionGroup>

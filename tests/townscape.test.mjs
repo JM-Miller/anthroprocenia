@@ -160,7 +160,7 @@ test('the townscape highlight is cleared whenever the hover handler does not kee
   const playback = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-playback.js', import.meta.url), 'utf8');
   assert.match(playback, /function onMapHover\(e\) \{\s*townHoverKeep = false;[\s\S]*?finally \{ if \(!townHoverKeep\) \{ try \{ setTownHighlight\(null\); \}/);
   assert.match(playback, /townHoverKeep = true;/);
-  assert.match(playback, /document\.addEventListener\('mouseleave', \(\) => \{ hideRegionHover\(true\); lastHoverPoint = null; try \{ setTownHighlight\(null\)/);
+  assert.match(playback, /document\.addEventListener\('mouseleave', \(\) => \{ cancelMapHover\(\); hidePathPreview\(\); clearHover\(\); lastHoverPoint = null; try \{ setTownHighlight\(null\)/);
   assert.match(playback, /townLayer\.style\.display = 'block';\s*placeIcons\(\);\s*syncTownElementVisibility\(\);\s*syncTownCompass\(\);\s*revalidateTownHover\(\);/);
   // The extracted highlight logic behaves: set, keep, then clear.
   const start = playback.indexOf('function setTownHighlight(key) {'), end = playback.indexOf('function townBuildingAt', start);

@@ -1,0 +1,2417 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Geography>
+  <Homelands>
+    <Homeland CivilizationId="e0-caralans" Longitude="-77.52" Latitude="-10.89" Region="andes" />
+    <Homeland CivilizationId="e0-olmecs" Longitude="-94.77" Latitude="17.76" Region="mesoamerica" />
+    <Homeland CivilizationId="e0-xinca" Longitude="-90.42" Latitude="14.08" Region="mesoamerica" />
+    <Homeland CivilizationId="e0-plano" Longitude="-102.1" Latitude="34.2" Region="north-america-west" />
+    <Homeland CivilizationId="e0-tuniit" Longitude="-55.75" Latitude="50.7" Region="arctic" />
+    <Homeland CivilizationId="e0-malay" Longitude="100.41" Latitude="5.69" Region="southeast-asia" />
+    <Homeland CivilizationId="e0-xia" Longitude="112.69" Latitude="34.69" Region="east-asia" />
+    <Homeland CivilizationId="e0-jomon" Longitude="140.7" Latitude="40.81" Region="east-asia" />
+    <Homeland CivilizationId="e0-harrapans" Longitude="68.14" Latitude="27.33" Region="south-asia" />
+    <Homeland CivilizationId="e0-scythians" Longitude="34.3" Latitude="47.5" Region="steppe" />
+    <Homeland CivilizationId="e0-minoans" Longitude="25.16" Latitude="35.3" Region="mediterranean" />
+    <Homeland CivilizationId="e0-celts" Longitude="9.41" Latitude="48.1" Region="europe-central" />
+    <Homeland CivilizationId="e0-germanic" Longitude="9.5" Latitude="54.5" Region="europe-north" />
+    <Homeland CivilizationId="e0-italics" Longitude="12.7" Latitude="41.8" Region="mediterranean" />
+    <Homeland CivilizationId="e0-millarense" Longitude="-2.52" Latitude="36.96" Region="europe-atlantic" />
+    <Homeland CivilizationId="e0-artenacians" Longitude="0.28" Latitude="45.81" Region="europe-atlantic" />
+    <Homeland CivilizationId="e0-caananites" Longitude="35.57" Latitude="33.12" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e0-elamites" Longitude="48.25" Latitude="32.19" Region="iran-central-asia" />
+    <Homeland CivilizationId="e0-sumerians" Longitude="45.64" Latitude="31.32" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e0-aegyptians" Longitude="31.25" Latitude="29.85" Region="nile-horn" />
+    <Homeland CivilizationId="e0-nok" Longitude="8" Latitude="9.5" Region="west-africa" />
+    <Homeland CivilizationId="e1-moche" Longitude="-78.99" Latitude="-8.13" Region="andes" />
+    <Homeland CivilizationId="e1-nahuas" Longitude="-99.1" Latitude="19.3" Region="mesoamerica" />
+    <Homeland CivilizationId="e1-maya" Longitude="-89.62" Latitude="17.22" Region="mesoamerica" />
+    <Homeland CivilizationId="e1-ouachita" Longitude="-92.07" Latitude="32.51" Region="north-america-east" />
+    <Homeland CivilizationId="e1-ancestral-pueblo" Longitude="-107.96" Latitude="36.06" Region="north-america-west" />
+    <Homeland CivilizationId="e1-na-dene" Longitude="-135" Latitude="62" Region="north-america-west" />
+    <Homeland CivilizationId="e1-lapita" Longitude="150.4" Latitude="-2.55" Region="oceania" />
+    <Homeland CivilizationId="e1-shang" Longitude="114.32" Latitude="36.12" Region="east-asia" />
+    <Homeland CivilizationId="e1-gojoseon" Longitude="125.75" Latitude="39.03" Region="east-asia" />
+    <Homeland CivilizationId="e1-vedic" Longitude="77.7" Latitude="29.16" Region="south-asia" />
+    <Homeland CivilizationId="e1-cimmerians" Longitude="35" Latitude="45.5" Region="steppe" />
+    <Homeland CivilizationId="e1-myceneans" Longitude="22.76" Latitude="37.73" Region="mediterranean" />
+    <Homeland CivilizationId="e1-thracians" Longitude="25.35" Latitude="42.63" Region="europe-east" />
+    <Homeland CivilizationId="e1-gaels" Longitude="-6.61" Latitude="53.58" Region="europe-atlantic" />
+    <Homeland CivilizationId="e1-nordic" Longitude="11.5" Latitude="55.5" Region="europe-north" />
+    <Homeland CivilizationId="e1-latins" Longitude="12.48" Latitude="41.68" Region="mediterranean" />
+    <Homeland CivilizationId="e1-etruscans" Longitude="11.76" Latitude="42.25" Region="mediterranean" />
+    <Homeland CivilizationId="e1-iberians" Longitude="-0.6" Latitude="39.7" Region="europe-atlantic" />
+    <Homeland CivilizationId="e1-occitanians" Longitude="3.12" Latitude="43.31" Region="europe-atlantic" />
+    <Homeland CivilizationId="e1-phoenecians" Longitude="35.2" Latitude="33.27" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e1-assyrians" Longitude="43.26" Latitude="35.46" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e1-hittites" Longitude="34.62" Latitude="40.02" Region="anatolia" />
+    <Homeland CivilizationId="e1-kassites" Longitude="44.2" Latitude="33.35" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e1-babylonians" Longitude="44.42" Latitude="32.54" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e1-medes" Longitude="48.52" Latitude="34.8" Region="iran-central-asia" />
+    <Homeland CivilizationId="e1-kushites" Longitude="31.82" Latitude="18.54" Region="nile-horn" />
+    <Homeland CivilizationId="e1-tsonga" Longitude="33.88" Latitude="-24.71" Region="central-south-africa" />
+    <Homeland CivilizationId="e2-chavin" Longitude="-77.18" Latitude="-9.59" Region="andes" />
+    <Homeland CivilizationId="e2-mixtec" Longitude="-97.33" Latitude="17.28" Region="mesoamerica" />
+    <Homeland CivilizationId="e2-lenca" Longitude="-87.65" Latitude="14.36" Region="mesoamerica" />
+    <Homeland CivilizationId="e2-adena" Longitude="-82.99" Latitude="39.36" Region="north-america-east" />
+    <Homeland CivilizationId="e2-caddo" Longitude="-94.95" Latitude="31.6" Region="north-america-east" />
+    <Homeland CivilizationId="e2-athabaskans" Longitude="-111.5" Latitude="62" Region="north-america-west" />
+    <Homeland CivilizationId="e2-tongans" Longitude="-175.12" Latitude="-21.18" Region="oceania" />
+    <Homeland CivilizationId="e2-zhou" Longitude="108.8" Latitude="34.23" Region="east-asia" />
+    <Homeland CivilizationId="e2-yayoi" Longitude="130.39" Latitude="33.6" Region="east-asia" />
+    <Homeland CivilizationId="e2-mauryans" Longitude="85.14" Latitude="25.61" Region="south-asia" />
+    <Homeland CivilizationId="e2-huns" Longitude="20.15" Latitude="46.25" Region="steppe" />
+    <Homeland CivilizationId="e2-delians" Longitude="23.73" Latitude="37.98" Region="mediterranean" />
+    <Homeland CivilizationId="e2-peloponnesians" Longitude="22.43" Latitude="37.08" Region="mediterranean" />
+    <Homeland CivilizationId="e2-macedonians" Longitude="22.32" Latitude="40.48" Region="mediterranean" />
+    <Homeland CivilizationId="e2-scotii" Longitude="-5.48" Latitude="56.09" Region="europe-atlantic" />
+    <Homeland CivilizationId="e2-eire" Longitude="-6.61" Latitude="53.58" Region="europe-atlantic" />
+    <Homeland CivilizationId="e2-suebi" Longitude="8.5" Latitude="50.5" Region="europe-central" />
+    <Homeland CivilizationId="e2-romans" Longitude="12.49" Latitude="41.89" Region="mediterranean" />
+    <Homeland CivilizationId="e2-syracusians" Longitude="15.29" Latitude="37.07" Region="mediterranean" />
+    <Homeland CivilizationId="e2-aquitanians" Longitude="0.1" Latitude="43.86" Region="europe-atlantic" />
+    <Homeland CivilizationId="e2-belgae" Longitude="4.03" Latitude="49.26" Region="europe-atlantic" />
+    <Homeland CivilizationId="e2-judahites" Longitude="35.23" Latitude="31.78" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e2-isrealites" Longitude="35.19" Latitude="32.28" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e2-lydians" Longitude="28.04" Latitude="38.49" Region="anatolia" />
+    <Homeland CivilizationId="e2-achaemanids" Longitude="53.17" Latitude="30.2" Region="iran-central-asia" />
+    <Homeland CivilizationId="e2-numidians" Longitude="6.61" Latitude="36.37" Region="north-africa" />
+    <Homeland CivilizationId="e2-nabateans" Longitude="35.44" Latitude="30.33" Region="arabia" />
+    <Homeland CivilizationId="e3-tiwanaku" Longitude="-68.67" Latitude="-16.55" Region="andes" />
+    <Homeland CivilizationId="e3-toltecs" Longitude="-99.34" Latitude="20.06" Region="mesoamerica" />
+    <Homeland CivilizationId="e3-hopewell" Longitude="-83.09" Latitude="39.36" Region="north-america-east" />
+    <Homeland CivilizationId="e3-algonquians" Longitude="-76.46" Latitude="37.41" Region="north-america-east" />
+    <Homeland CivilizationId="e3-polynesians" Longitude="-176.17" Latitude="-13.3" Region="oceania" />
+    <Homeland CivilizationId="e3-han" Longitude="108.94" Latitude="34.26" Region="east-asia" />
+    <Homeland CivilizationId="e3-goguryeo" Longitude="126.19" Latitude="41.14" Region="east-asia" />
+    <Homeland CivilizationId="e3-kofun" Longitude="135.84" Latitude="34.55" Region="east-asia" />
+    <Homeland CivilizationId="e3-kushans" Longitude="71.58" Latitude="34.01" Region="iran-central-asia" />
+    <Homeland CivilizationId="e3-gokturks" Longitude="102.8" Latitude="47.4" Region="steppe" />
+    <Homeland CivilizationId="e3-seleucids" Longitude="35.64" Latitude="36.2" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e3-angles" Longitude="9.6" Latitude="54.7" Region="europe-north" />
+    <Homeland CivilizationId="e3-britons" Longitude="-0.88" Latitude="51.37" Region="europe-atlantic" />
+    <Homeland CivilizationId="e3-picts" Longitude="-4.25" Latitude="57.5" Region="europe-atlantic" />
+    <Homeland CivilizationId="e3-saxons" Longitude="9" Latitude="53" Region="europe-north" />
+    <Homeland CivilizationId="e3-jutes" Longitude="9.5" Latitude="56" Region="europe-north" />
+    <Homeland CivilizationId="e3-vandals" Longitude="17" Latitude="51" Region="europe-central" />
+    <Homeland CivilizationId="e3-goths" Longitude="30" Latitude="49" Region="europe-east" />
+    <Homeland CivilizationId="e3-gauls" Longitude="4.04" Latitude="46.92" Region="europe-atlantic" />
+    <Homeland CivilizationId="e3-palmyrene" Longitude="38.27" Latitude="34.55" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e3-pontus" Longitude="35.83" Latitude="40.65" Region="anatolia" />
+    <Homeland CivilizationId="e3-parthians" Longitude="58.21" Latitude="37.95" Region="iran-central-asia" />
+    <Homeland CivilizationId="e3-sassainians" Longitude="52.89" Latitude="29.97" Region="iran-central-asia" />
+    <Homeland CivilizationId="e3-ptolemaics" Longitude="29.92" Latitude="31.2" Region="nile-horn" />
+    <Homeland CivilizationId="e3-garamantes" Longitude="13.06" Latitude="26.54" Region="north-africa" />
+    <Homeland CivilizationId="e4-aymara" Longitude="-69.89" Latitude="-15.89" Region="andes" />
+    <Homeland CivilizationId="e4-marajoara" Longitude="-49.6" Latitude="-0.95" Region="amazon" />
+    <Homeland CivilizationId="e4-mexica" Longitude="-99.13" Latitude="19.43" Region="mesoamerica" />
+    <Homeland CivilizationId="e4-teotihuacan" Longitude="-98.84" Latitude="19.69" Region="mesoamerica" />
+    <Homeland CivilizationId="e4-taino" Longitude="-70" Latitude="18.8" Region="caribbean" />
+    <Homeland CivilizationId="e4-mississippians" Longitude="-90.06" Latitude="38.66" Region="north-america-east" />
+    <Homeland CivilizationId="e4-thule" Longitude="-99.5" Latitude="69" Region="arctic" />
+    <Homeland CivilizationId="e4-dine" Longitude="-108" Latitude="36.5" Region="north-america-west" />
+    <Homeland CivilizationId="e4-lakota" Longitude="-102.5" Latitude="44.5" Region="north-america-west" />
+    <Homeland CivilizationId="e4-javanese" Longitude="110.4" Latitude="-7.6" Region="southeast-asia" />
+    <Homeland CivilizationId="e4-tang" Longitude="108.94" Latitude="34.26" Region="east-asia" />
+    <Homeland CivilizationId="e4-kamakura" Longitude="139.55" Latitude="35.32" Region="east-asia" />
+    <Homeland CivilizationId="e4-gupta" Longitude="85.14" Latitude="25.61" Region="south-asia" />
+    <Homeland CivilizationId="e4-mongols" Longitude="109.4" Latitude="47.5" Region="steppe" />
+    <Homeland CivilizationId="e4-rus" Longitude="30.52" Latitude="50.45" Region="europe-east" />
+    <Homeland CivilizationId="e4-norse" Longitude="17.64" Latitude="59.9" Region="europe-north" />
+    <Homeland CivilizationId="e4-franks" Longitude="3.39" Latitude="50.61" Region="europe-atlantic" />
+    <Homeland CivilizationId="e4-lombards" Longitude="9.16" Latitude="45.19" Region="mediterranean" />
+    <Homeland CivilizationId="e4-lithuanians" Longitude="25.28" Latitude="54.69" Region="europe-east" />
+    <Homeland CivilizationId="e4-polish" Longitude="17.6" Latitude="52.53" Region="europe-central" />
+    <Homeland CivilizationId="e4-papacy" Longitude="12.45" Latitude="41.9" Region="mediterranean" />
+    <Homeland CivilizationId="e4-byzantines" Longitude="28.98" Latitude="41.01" Region="mediterranean" />
+    <Homeland CivilizationId="e4-catalans" Longitude="2.17" Latitude="41.39" Region="europe-atlantic" />
+    <Homeland CivilizationId="e4-aragonese" Longitude="-0.55" Latitude="42.57" Region="europe-atlantic" />
+    <Homeland CivilizationId="e4-umayyads" Longitude="36.3" Latitude="33.51" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e4-aq-qoyunlu" Longitude="40.23" Latitude="37.91" Region="anatolia" />
+    <Homeland CivilizationId="e4-bedouins" Longitude="38" Latitude="28" Region="arabia" />
+    <Homeland CivilizationId="e4-mali" Longitude="-8.4" Latitude="12" Region="west-africa" />
+    <Homeland CivilizationId="e4-zimbabweans" Longitude="30.93" Latitude="-20.27" Region="central-south-africa" />
+    <Homeland CivilizationId="e5-inca" Longitude="-71.97" Latitude="-13.52" Region="andes" />
+    <Homeland CivilizationId="e5-xingu" Longitude="-53.3" Latitude="-12.5" Region="amazon" />
+    <Homeland CivilizationId="e5-aztecs" Longitude="-99.13" Latitude="19.43" Region="mesoamerica" />
+    <Homeland CivilizationId="e5-pueblo" Longitude="-108.77" Latitude="35.07" Region="north-america-west" />
+    <Homeland CivilizationId="e5-seminole" Longitude="-82.3" Latitude="29.5" Region="north-america-east" />
+    <Homeland CivilizationId="e5-cherokee" Longitude="-84.13" Latitude="35.56" Region="north-america-east" />
+    <Homeland CivilizationId="e5-muscogee" Longitude="-85.01" Latitude="32.33" Region="north-america-east" />
+    <Homeland CivilizationId="e5-kainenkehaka" Longitude="-74.65" Latitude="42.95" Region="north-america-east" />
+    <Homeland CivilizationId="e5-innu" Longitude="-69.72" Latitude="48.14" Region="north-america-east" />
+    <Homeland CivilizationId="e5-majapahit" Longitude="112.39" Latitude="-7.55" Region="southeast-asia" />
+    <Homeland CivilizationId="e5-ming" Longitude="118.8" Latitude="32.06" Region="east-asia" />
+    <Homeland CivilizationId="e5-ayutthaya" Longitude="100.56" Latitude="14.36" Region="southeast-asia" />
+    <Homeland CivilizationId="e5-silla" Longitude="129.22" Latitude="35.86" Region="east-asia" />
+    <Homeland CivilizationId="e5-baekje" Longitude="126.91" Latitude="36.28" Region="east-asia" />
+    <Homeland CivilizationId="e5-mughals" Longitude="78.01" Latitude="27.18" Region="south-asia" />
+    <Homeland CivilizationId="e5-timurids" Longitude="66.97" Latitude="39.65" Region="iran-central-asia" />
+    <Homeland CivilizationId="e5-poles" Longitude="19.94" Latitude="50.06" Region="europe-central" />
+    <Homeland CivilizationId="e5-english" Longitude="-0.13" Latitude="51.51" Region="europe-atlantic" />
+    <Homeland CivilizationId="e5-irish" Longitude="-6.26" Latitude="53.35" Region="europe-atlantic" />
+    <Homeland CivilizationId="e5-scottish" Longitude="-3.19" Latitude="55.95" Region="europe-atlantic" />
+    <Homeland CivilizationId="e5-holy-romans" Longitude="8.68" Latitude="50.11" Region="europe-central" />
+    <Homeland CivilizationId="e5-austrians" Longitude="16.37" Latitude="48.21" Region="europe-central" />
+    <Homeland CivilizationId="e5-polish-lithuanians" Longitude="21.01" Latitude="52.23" Region="europe-east" />
+    <Homeland CivilizationId="e5-genoans" Longitude="8.93" Latitude="44.41" Region="mediterranean" />
+    <Homeland CivilizationId="e5-venitians" Longitude="12.34" Latitude="45.44" Region="mediterranean" />
+    <Homeland CivilizationId="e5-sicilians" Longitude="13.36" Latitude="38.12" Region="mediterranean" />
+    <Homeland CivilizationId="e5-spanish" Longitude="-4.02" Latitude="39.86" Region="europe-atlantic" />
+    <Homeland CivilizationId="e5-french" Longitude="2.35" Latitude="48.86" Region="europe-atlantic" />
+    <Homeland CivilizationId="e5-mamluks" Longitude="31.24" Latitude="30.04" Region="nile-horn" />
+    <Homeland CivilizationId="e5-ottomans" Longitude="29.06" Latitude="40.19" Region="anatolia" />
+    <Homeland CivilizationId="e5-medri-bahri" Longitude="38.83" Latitude="15.09" Region="nile-horn" />
+    <Homeland CivilizationId="e5-abbasids" Longitude="44.37" Latitude="33.32" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e5-songhai" Longitude="-0.05" Latitude="16.27" Region="west-africa" />
+    <Homeland CivilizationId="e5-rozvi" Longitude="29.42" Latitude="-20.2" Region="central-south-africa" />
+    <Homeland CivilizationId="e6-bahians" Longitude="-38.5" Latitude="-12.97" Region="amazon" />
+    <Homeland CivilizationId="e6-new-spanish" Longitude="-99.13" Latitude="19.43" Region="mesoamerica" />
+    <Homeland CivilizationId="e6-louisianans" Longitude="-90.07" Latitude="29.95" Region="north-america-east" />
+    <Homeland CivilizationId="e6-comanche" Longitude="-101.67" Latitude="34.94" Region="north-america-west" />
+    <Homeland CivilizationId="e6-apache" Longitude="-109.99" Latitude="33.82" Region="north-america-west" />
+    <Homeland CivilizationId="e6-colonial-americans" Longitude="-75.16" Latitude="39.95" Region="north-america-east" />
+    <Homeland CivilizationId="e6-northwest-tribes" Longitude="-131.23" Latitude="52.1" Region="north-america-west" />
+    <Homeland CivilizationId="e6-haudenosaunee" Longitude="-76.15" Latitude="43" Region="north-america-east" />
+    <Homeland CivilizationId="e6-inuit" Longitude="-51.1" Latitude="69.22" Region="arctic" />
+    <Homeland CivilizationId="e6-hawaiins" Longitude="-156.68" Latitude="20.88" Region="oceania" />
+    <Homeland CivilizationId="e6-qin" Longitude="108.71" Latitude="34.33" Region="east-asia" />
+    <Homeland CivilizationId="e6-joseon" Longitude="126.98" Latitude="37.57" Region="east-asia" />
+    <Homeland CivilizationId="e6-yedo" Longitude="139.69" Latitude="35.69" Region="east-asia" />
+    <Homeland CivilizationId="e6-maratha" Longitude="73.44" Latitude="18.23" Region="south-asia" />
+    <Homeland CivilizationId="e6-georgians" Longitude="44.79" Latitude="41.72" Region="caucasus" />
+    <Homeland CivilizationId="e6-russians" Longitude="37.62" Latitude="55.75" Region="europe-east" />
+    <Homeland CivilizationId="e6-dutch" Longitude="4.3" Latitude="52.08" Region="europe-central" />
+    <Homeland CivilizationId="e6-habsburgs" Longitude="16.37" Latitude="48.21" Region="europe-central" />
+    <Homeland CivilizationId="e6-brandenburg-prussians" Longitude="13.4" Latitude="52.52" Region="europe-central" />
+    <Homeland CivilizationId="e6-austro-hungarians" Longitude="16.37" Latitude="48.21" Region="europe-central" />
+    <Homeland CivilizationId="e6-tuscans" Longitude="11.26" Latitude="43.77" Region="mediterranean" />
+    <Homeland CivilizationId="e6-sardinians" Longitude="9.12" Latitude="39.22" Region="mediterranean" />
+    <Homeland CivilizationId="e6-portuguese" Longitude="-9.14" Latitude="38.72" Region="europe-atlantic" />
+    <Homeland CivilizationId="e6-safavids" Longitude="51.68" Latitude="32.65" Region="iran-central-asia" />
+    <Homeland CivilizationId="e6-hejaz" Longitude="39.83" Latitude="21.42" Region="arabia" />
+    <Homeland CivilizationId="e6-ayubids" Longitude="31.24" Latitude="30.04" Region="nile-horn" />
+    <Homeland CivilizationId="e6-morrocans" Longitude="-5" Latitude="34.03" Region="north-africa" />
+    <Homeland CivilizationId="e6-algerians" Longitude="3.06" Latitude="36.75" Region="north-africa" />
+    <Homeland CivilizationId="e6-tripoli" Longitude="13.19" Latitude="32.89" Region="north-africa" />
+    <Homeland CivilizationId="e6-swahili" Longitude="39.19" Latitude="-6.16" Region="central-south-africa" />
+    <Homeland CivilizationId="e6-kongolese" Longitude="14.25" Latitude="-6.27" Region="central-south-africa" />
+    <Homeland CivilizationId="e7-gran-columbians" Longitude="-74.07" Latitude="4.71" Region="andes" />
+    <Homeland CivilizationId="e7-brazillians" Longitude="-43.17" Latitude="-22.91" Region="amazon" />
+    <Homeland CivilizationId="e7-mexicans" Longitude="-99.13" Latitude="19.43" Region="mesoamerica" />
+    <Homeland CivilizationId="e7-texans" Longitude="-96.15" Latitude="30.32" Region="north-america-west" />
+    <Homeland CivilizationId="e7-american-unionists" Longitude="-77.04" Latitude="38.91" Region="north-america-east" />
+    <Homeland CivilizationId="e7-american-southerners" Longitude="-77.44" Latitude="37.54" Region="north-america-east" />
+    <Homeland CivilizationId="e7-oceti-sakowin" Longitude="-100.5" Latitude="45" Region="north-america-west" />
+    <Homeland CivilizationId="e7-austrailians" Longitude="151.21" Latitude="-33.87" Region="oceania" />
+    <Homeland CivilizationId="e7-khmer" Longitude="104.93" Latitude="11.56" Region="southeast-asia" />
+    <Homeland CivilizationId="e7-koreans" Longitude="126.98" Latitude="37.57" Region="east-asia" />
+    <Homeland CivilizationId="e7-meiji" Longitude="139.69" Latitude="35.69" Region="east-asia" />
+    <Homeland CivilizationId="e7-napalese" Longitude="85.32" Latitude="27.72" Region="south-asia" />
+    <Homeland CivilizationId="e7-turks" Longitude="32.85" Latitude="39.93" Region="anatolia" />
+    <Homeland CivilizationId="e7-austrians" Longitude="16.37" Latitude="48.21" Region="europe-central" />
+    <Homeland CivilizationId="e7-british" Longitude="-0.13" Latitude="51.51" Region="europe-atlantic" />
+    <Homeland CivilizationId="e7-prussians" Longitude="13.4" Latitude="52.52" Region="europe-central" />
+    <Homeland CivilizationId="e7-swiss" Longitude="7.45" Latitude="46.95" Region="europe-central" />
+    <Homeland CivilizationId="e7-italians" Longitude="12.49" Latitude="41.9" Region="mediterranean" />
+    <Homeland CivilizationId="e7-belgians" Longitude="4.35" Latitude="50.85" Region="europe-central" />
+    <Homeland CivilizationId="e7-afsharids" Longitude="59.6" Latitude="36.3" Region="iran-central-asia" />
+    <Homeland CivilizationId="e7-pakistanis" Longitude="74.36" Latitude="31.55" Region="south-asia" />
+    <Homeland CivilizationId="e7-bani-khalid" Longitude="49.59" Latitude="25.41" Region="arabia" />
+    <Homeland CivilizationId="e7-ethiopians" Longitude="38.75" Latitude="9.03" Region="nile-horn" />
+    <Homeland CivilizationId="e7-zulu" Longitude="31.42" Latitude="-28.3" Region="central-south-africa" />
+    <Homeland CivilizationId="e8-chileans" Longitude="-70.67" Latitude="-33.45" Region="andes" />
+    <Homeland CivilizationId="e8-argentinians" Longitude="-58.38" Latitude="-34.6" Region="andes" />
+    <Homeland CivilizationId="e8-peruvians" Longitude="-77.04" Latitude="-12.05" Region="andes" />
+    <Homeland CivilizationId="e8-panamanians" Longitude="-79.52" Latitude="8.98" Region="mesoamerica" />
+    <Homeland CivilizationId="e8-haitians" Longitude="-72.34" Latitude="18.54" Region="caribbean" />
+    <Homeland CivilizationId="e8-dominicans" Longitude="-69.93" Latitude="18.49" Region="caribbean" />
+    <Homeland CivilizationId="e8-cubans" Longitude="-82.37" Latitude="23.11" Region="caribbean" />
+    <Homeland CivilizationId="e8-united-states" Longitude="-77.04" Latitude="38.91" Region="north-america-east" />
+    <Homeland CivilizationId="e8-canadians" Longitude="-75.7" Latitude="45.42" Region="north-america-east" />
+    <Homeland CivilizationId="e8-indonesians" Longitude="106.85" Latitude="-6.21" Region="southeast-asia" />
+    <Homeland CivilizationId="e8-filipinos" Longitude="120.98" Latitude="14.6" Region="southeast-asia" />
+    <Homeland CivilizationId="e8-new-zealanders" Longitude="174.78" Latitude="-41.29" Region="oceania" />
+    <Homeland CivilizationId="e8-chinese" Longitude="116.4" Latitude="39.9" Region="east-asia" />
+    <Homeland CivilizationId="e8-taiwanese" Longitude="121.57" Latitude="25.03" Region="east-asia" />
+    <Homeland CivilizationId="e8-vietnamese" Longitude="105.85" Latitude="21.03" Region="southeast-asia" />
+    <Homeland CivilizationId="e8-japanese" Longitude="139.69" Latitude="35.69" Region="east-asia" />
+    <Homeland CivilizationId="e8-thai" Longitude="100.5" Latitude="13.76" Region="southeast-asia" />
+    <Homeland CivilizationId="e8-indians" Longitude="77.21" Latitude="28.61" Region="south-asia" />
+    <Homeland CivilizationId="e8-bangladesh" Longitude="90.41" Latitude="23.81" Region="south-asia" />
+    <Homeland CivilizationId="e8-mongolians" Longitude="106.91" Latitude="47.92" Region="steppe" />
+    <Homeland CivilizationId="e8-kazakstanis" Longitude="76.89" Latitude="43.24" Region="steppe" />
+    <Homeland CivilizationId="e8-soviets" Longitude="37.62" Latitude="55.75" Region="europe-east" />
+    <Homeland CivilizationId="e8-united-kingdom" Longitude="-0.13" Latitude="51.51" Region="europe-atlantic" />
+    <Homeland CivilizationId="e8-germans" Longitude="13.4" Latitude="52.52" Region="europe-central" />
+    <Homeland CivilizationId="e8-san-marino" Longitude="12.45" Latitude="43.94" Region="mediterranean" />
+    <Homeland CivilizationId="e8-netherlanders" Longitude="4.9" Latitude="52.37" Region="europe-central" />
+    <Homeland CivilizationId="e8-israelis" Longitude="35.23" Latitude="31.78" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e8-palestinians" Longitude="35.23" Latitude="31.78" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e8-saudis" Longitude="46.68" Latitude="24.71" Region="arabia" />
+    <Homeland CivilizationId="e8-afghanistanis" Longitude="69.21" Latitude="34.56" Region="iran-central-asia" />
+    <Homeland CivilizationId="e8-iraqis" Longitude="44.37" Latitude="33.32" Region="levant-mesopotamia" />
+    <Homeland CivilizationId="e8-kurds" Longitude="45.07" Latitude="36.2" Region="iran-central-asia" />
+    <Homeland CivilizationId="e8-arab-egpytians" Longitude="31.24" Latitude="30.04" Region="nile-horn" />
+    <Homeland CivilizationId="e8-south-africans" Longitude="28.19" Latitude="-25.75" Region="central-south-africa" />
+  </Homelands>
+  <Peoples>
+    <People Id="people-chimu" Name="Chimú" Longitude="-79.07" Latitude="-8.11" Region="andes">
+      <Name>Chan Chan</Name>
+      <Name>Farfán</Name>
+    </People>
+    <People Id="people-wari" Name="Wari" Longitude="-74.19" Latitude="-13.06" Region="andes">
+      <Name>Huari</Name>
+      <Name>Pikillacta</Name>
+      <Name>Viracochapampa</Name>
+    </People>
+    <People Id="people-nazca" Name="Nazca" Longitude="-74.99" Latitude="-14.82" Region="andes">
+      <Name>Cahuachi</Name>
+      <Name>La Estaquería</Name>
+    </People>
+    <People Id="people-paracas" Name="Paracas" Longitude="-76.26" Latitude="-13.85" Region="andes">
+      <Name>Cerro Colorado</Name>
+      <Name>Wari Kayan</Name>
+    </People>
+    <People Id="people-recuay" Name="Recuay" Longitude="-77.48" Latitude="-9.72" Region="andes">
+      <Name>Pashash</Name>
+      <Name>Huilcahuain</Name>
+    </People>
+    <People Id="people-lambayeque" Name="Lambayeque" Longitude="-79.77" Latitude="-6.49" Region="andes">
+      <Name>Batán Grande</Name>
+      <Name>Túcume</Name>
+    </People>
+    <People Id="people-chachapoya" Name="Chachapoya" Longitude="-77.92" Latitude="-6.42" Region="andes">
+      <Name>Kuélap</Name>
+      <Name>Gran Pajatén</Name>
+    </People>
+    <People Id="people-chincha" Name="Chincha" Longitude="-76.13" Latitude="-13.45" Region="andes">
+      <Name>La Centinela</Name>
+      <Name>Tambo de Mora</Name>
+    </People>
+    <People Id="people-chancay" Name="Chancay" Longitude="-77.37" Latitude="-11.56" Region="andes">
+      <Name>Pisquillo Chico</Name>
+      <Name>Lauri</Name>
+    </People>
+    <People Id="people-lima-culture" Name="Lima culture" Longitude="-77.03" Latitude="-12.1" Region="andes">
+      <Name>Maranga</Name>
+      <Name>Huaca Pucllana</Name>
+      <Name>Cajamarquilla</Name>
+    </People>
+    <People Id="people-ychsma" Name="Ychsma" Longitude="-76.9" Latitude="-12.26" Region="andes">
+      <Name>Pachacamac</Name>
+      <Name>Armatambo</Name>
+    </People>
+    <People Id="people-casma-sechin" Name="Casma-Sechín tradition" Longitude="-78.25" Latitude="-9.48" Region="andes">
+      <Name>Cerro Sechín</Name>
+      <Name>Sechín Alto</Name>
+    </People>
+    <People Id="people-cupisnique" Name="Cupisnique" Longitude="-79.11" Latitude="-7.98" Region="andes">
+      <Name>Caballo Muerto</Name>
+      <Name>Huaca de los Reyes</Name>
+    </People>
+    <People Id="people-salinar" Name="Salinar" Longitude="-78.95" Latitude="-8.05" Region="andes">
+      <Name>Cerro Arena</Name>
+    </People>
+    <People Id="people-gallinazo" Name="Gallinazo" Longitude="-78.76" Latitude="-8.42" Region="andes">
+      <Name>Huaca Gallinazo</Name>
+    </People>
+    <People Id="people-pukara" Name="Pukara" Longitude="-70.36" Latitude="-15.04" Region="andes">
+      <Name>Pukara</Name>
+    </People>
+    <People Id="people-lupaqa" Name="Lupaqa" Longitude="-69.89" Latitude="-15.89" Region="andes">
+      <Name>Chucuito</Name>
+      <Name>Juli</Name>
+    </People>
+    <People Id="people-canas" Name="Canas" Longitude="-71.45" Latitude="-14.22" Region="andes">
+      <Name>Hatun Cana</Name>
+    </People>
+    <People Id="people-canari" Name="Cañari" Longitude="-78.87" Latitude="-2.55" Region="andes">
+      <Name>Ingapirca</Name>
+      <Name>Cojitambo</Name>
+    </People>
+    <People Id="people-manteno" Name="Manteño" Longitude="-80.73" Latitude="-0.97" Region="andes">
+      <Name>Cerro de Hojas</Name>
+      <Name>Agua Blanca</Name>
+    </People>
+    <People Id="people-valdivia" Name="Valdivia culture" Longitude="-80.75" Latitude="-1.93" Region="andes">
+      <Name>Real Alto</Name>
+      <Name>Valdivia</Name>
+    </People>
+    <People Id="people-tumaco-la-tolita" Name="Tumaco-La Tolita" Longitude="-79.05" Latitude="1.18" Region="andes">
+      <Name>La Tolita</Name>
+      <Name>Inguapí</Name>
+    </People>
+    <People Id="people-muisca" Name="Muisca" Longitude="-73.37" Latitude="5.72" Region="andes">
+      <Name>Hunza</Name>
+      <Name>Sugamuxi</Name>
+      <Name>Bacatá</Name>
+    </People>
+    <People Id="people-tairona" Name="Tairona" Longitude="-73.93" Latitude="11.04" Region="andes">
+      <Name>Teyuna</Name>
+      <Name>Pueblito</Name>
+    </People>
+    <People Id="people-quimbaya" Name="Quimbaya" Longitude="-75.76" Latitude="4.62" Region="andes">
+      <Name>La Soledad</Name>
+      <Name>El Ocaso</Name>
+    </People>
+    <People Id="people-mapuche" Name="Mapuche" Longitude="-73.16" Latitude="-38.7" Region="andes">
+      <Name>Purén</Name>
+      <Name>Lumaco</Name>
+    </People>
+    <People Id="people-diaguita" Name="Diaguita" Longitude="-66" Latitude="-27" Region="andes">
+      <Name>Quilmes</Name>
+      <Name>La Paya</Name>
+    </People>
+    <People Id="people-calchaqui" Name="Calchaquí" Longitude="-66.02" Latitude="-25.51" Region="andes">
+      <Name>Tastil</Name>
+      <Name>El Pichao</Name>
+    </People>
+    <People Id="people-tehuelche" Name="Tehuelche" Longitude="-70.93" Latitude="-47.15" Region="andes">
+      <Name>Cueva de las Manos</Name>
+    </People>
+    <People Id="people-selk-nam" Name="Selk'nam" Longitude="-68.67" Latitude="-53.78" Region="andes">
+      <Name>Tres Arroyos</Name>
+    </People>
+    <People Id="people-zapotec" Name="Zapotec" Longitude="-96.77" Latitude="17.04" Region="mesoamerica">
+      <Name>Monte Albán</Name>
+      <Name>Mitla</Name>
+    </People>
+    <People Id="people-purepecha" Name="Purépecha" Longitude="-101.58" Latitude="19.63" Region="mesoamerica">
+      <Name>Tzintzuntzan</Name>
+      <Name>Ihuatzio</Name>
+    </People>
+    <People Id="people-totonac" Name="Totonac" Longitude="-97.38" Latitude="20.45" Region="mesoamerica">
+      <Name>El Tajín</Name>
+      <Name>Cempoala</Name>
+    </People>
+    <People Id="people-huastec" Name="Huastec" Longitude="-99.02" Latitude="21.99" Region="mesoamerica">
+      <Name>Tamtoc</Name>
+      <Name>Tamohi</Name>
+    </People>
+    <People Id="people-otomi" Name="Otomí" Longitude="-99.18" Latitude="20.2" Region="mesoamerica">
+      <Name>Xihuingo</Name>
+      <Name>Huamango</Name>
+    </People>
+    <People Id="people-mazahua" Name="Mazahua" Longitude="-99.95" Latitude="19.71" Region="mesoamerica">
+      <Name>Mazahuacán</Name>
+      <Name>Jocotitlán</Name>
+    </People>
+    <People Id="people-matlatzinca" Name="Matlatzinca" Longitude="-99.75" Latitude="19.11" Region="mesoamerica">
+      <Name>Calixtlahuaca</Name>
+      <Name>Teotenango</Name>
+    </People>
+    <People Id="people-tlaxcaltec" Name="Tlaxcaltec" Longitude="-98.24" Latitude="19.32" Region="mesoamerica">
+      <Name>Ocotelulco</Name>
+      <Name>Tizatlan</Name>
+    </People>
+    <People Id="people-chalca" Name="Chalca" Longitude="-98.9" Latitude="19.26" Region="mesoamerica">
+      <Name>Chalco</Name>
+      <Name>Amecameca</Name>
+    </People>
+    <People Id="people-acolhua" Name="Acolhua" Longitude="-98.88" Latitude="19.51" Region="mesoamerica">
+      <Name>Texcoco</Name>
+      <Name>Huexotla</Name>
+    </People>
+    <People Id="people-tepanec" Name="Tepanec" Longitude="-99.18" Latitude="19.48" Region="mesoamerica">
+      <Name>Azcapotzalco</Name>
+      <Name>Tlacopan</Name>
+    </People>
+    <People Id="people-cholultec" Name="Cholultec" Longitude="-98.3" Latitude="19.06" Region="mesoamerica">
+      <Name>Cholula</Name>
+    </People>
+    <People Id="people-yopitzinco" Name="Yopitzinco" Longitude="-99.45" Latitude="16.98" Region="mesoamerica">
+      <Name>Tehuacalco</Name>
+    </People>
+    <People Id="people-mezcala" Name="Mezcala culture" Longitude="-99.6" Latitude="17.85" Region="mesoamerica">
+      <Name>La Organera-Xochipala</Name>
+      <Name>Cuetlajuchitlán</Name>
+    </People>
+    <People Id="people-chupicuaro" Name="Chupícuaro culture" Longitude="-100.51" Latitude="20.03" Region="mesoamerica">
+      <Name>Chupícuaro</Name>
+    </People>
+    <People Id="people-chalchihuites" Name="Chalchihuites culture" Longitude="-103.92" Latitude="23.48" Region="mesoamerica">
+      <Name>Altavista</Name>
+      <Name>La Quemada</Name>
+    </People>
+    <People Id="people-guanajuato-chichimeca" Name="Guamares" Longitude="-101.26" Latitude="21.02" Region="mesoamerica">
+      <Name>Guanajuato</Name>
+      <Name>Pénjamo</Name>
+    </People>
+    <People Id="people-caxcan" Name="Caxcan" Longitude="-103.16" Latitude="21.47" Region="mesoamerica">
+      <Name>Nochistlán</Name>
+      <Name>Juchipila</Name>
+    </People>
+    <People Id="people-zacateco" Name="Zacateco" Longitude="-102.58" Latitude="22.77" Region="mesoamerica">
+      <Name>Zacatecas</Name>
+      <Name>Fresnillo</Name>
+    </People>
+    <People Id="people-chiapanec" Name="Chiapanec" Longitude="-93.03" Latitude="16.71" Region="mesoamerica">
+      <Name>Chiapa de Corzo</Name>
+    </People>
+    <People Id="people-zoque" Name="Zoque" Longitude="-93.27" Latitude="16.76" Region="mesoamerica">
+      <Name>San Isidro</Name>
+      <Name>Ocozocoautla</Name>
+    </People>
+    <People Id="people-mixe" Name="Mixe" Longitude="-96.07" Latitude="17.06" Region="mesoamerica">
+      <Name>Totontepec</Name>
+      <Name>Ayutla</Name>
+    </People>
+    <People Id="people-kiche" Name="K'iche'" Longitude="-91.17" Latitude="15.02" Region="mesoamerica">
+      <Name>Q'umarkaj</Name>
+      <Name>Jakawitz</Name>
+    </People>
+    <People Id="people-kaqchikel" Name="Kaqchikel" Longitude="-90.99" Latitude="14.74" Region="mesoamerica">
+      <Name>Iximche</Name>
+      <Name>Mixco Viejo</Name>
+    </People>
+    <People Id="people-tzutujil" Name="Tz'utujil" Longitude="-91.23" Latitude="14.64" Region="mesoamerica">
+      <Name>Chuitinamit</Name>
+    </People>
+    <People Id="people-mam" Name="Mam" Longitude="-91.49" Latitude="15.33" Region="mesoamerica">
+      <Name>Zaculeu</Name>
+    </People>
+    <People Id="people-pipil" Name="Pipil" Longitude="-89.36" Latitude="13.8" Region="mesoamerica">
+      <Name>Cihuatán</Name>
+      <Name>Cuzcatlán</Name>
+    </People>
+    <People Id="people-nicarao" Name="Nicarao" Longitude="-85.83" Latitude="11.44" Region="mesoamerica">
+      <Name>Quauhcapolca</Name>
+      <Name>Ometepe</Name>
+    </People>
+    <People Id="people-choluteca" Name="Chorotega" Longitude="-85.45" Latitude="10.15" Region="mesoamerica">
+      <Name>Nicoya</Name>
+      <Name>Nambí</Name>
+    </People>
+    <People Id="people-diquis" Name="Diquís" Longitude="-83.48" Latitude="8.91" Region="mesoamerica">
+      <Name>Finca 6</Name>
+      <Name>Batambal</Name>
+    </People>
+    <People Id="people-gran-cocle" Name="Gran Coclé" Longitude="-80.72" Latitude="8.26" Region="mesoamerica">
+      <Name>Sitio Conte</Name>
+      <Name>El Caño</Name>
+    </People>
+    <People Id="people-guna" Name="Guna" Longitude="-78.9" Latitude="9.3" Region="mesoamerica">
+      <Name>Ailigandí</Name>
+      <Name>Ustupu</Name>
+    </People>
+    <People Id="people-lucayan" Name="Lucayan" Longitude="-74.45" Latitude="24.05" Region="caribbean">
+      <Name>Long Bay</Name>
+      <Name>Three Dog Site</Name>
+    </People>
+    <People Id="people-ciboney" Name="Ciboney" Longitude="-81.5" Latitude="22.3" Region="caribbean">
+      <Name>Cayo Redondo</Name>
+      <Name>Guayabo Blanco</Name>
+    </People>
+    <People Id="people-guanahatabey" Name="Guanahatabey" Longitude="-84.2" Latitude="22" Region="caribbean">
+      <Name>Cueva Funche</Name>
+    </People>
+    <People Id="people-igneri" Name="Igneri" Longitude="-61.65" Latitude="16.2" Region="caribbean">
+      <Name>Morel</Name>
+      <Name>Pearls</Name>
+    </People>
+    <People Id="people-kalinago" Name="Kalinago" Longitude="-61.28" Latitude="15.5" Region="caribbean">
+      <Name>Salybia</Name>
+      <Name>Sineku</Name>
+    </People>
+    <People Id="people-garifuna" Name="Garifuna" Longitude="-61.2" Latitude="13.15" Region="caribbean">
+      <Name>Balliceaux</Name>
+      <Name>Punta Gorda</Name>
+    </People>
+    <People Id="people-saladoid" Name="Saladoid tradition" Longitude="-62.2" Latitude="10.1" Region="caribbean">
+      <Name>Saladero</Name>
+      <Name>Hacienda Grande</Name>
+    </People>
+    <People Id="people-ostionoid" Name="Ostionoid tradition" Longitude="-67.16" Latitude="18.11" Region="caribbean">
+      <Name>Punta Ostiones</Name>
+      <Name>Maisabel</Name>
+    </People>
+    <People Id="people-tupinamba" Name="Tupinambá" Longitude="-38.5" Latitude="-12.97" Region="amazon">
+      <Name>Olivença</Name>
+      <Name>Uruçumirim</Name>
+    </People>
+    <People Id="people-tupiniquim" Name="Tupiniquim" Longitude="-40.3" Latitude="-19.82" Region="amazon">
+      <Name>Santa Cruz</Name>
+      <Name>Caieiras Velhas</Name>
+    </People>
+    <People Id="people-guarani" Name="Guaraní" Longitude="-55.87" Latitude="-27.26" Region="amazon">
+      <Name>San Ignacio Miní</Name>
+      <Name>São Miguel das Missões</Name>
+    </People>
+    <People Id="people-omagua" Name="Omagua" Longitude="-70.5" Latitude="-3.5" Region="amazon">
+      <Name>San Joaquín de Omaguas</Name>
+    </People>
+    <People Id="people-tapajo" Name="Tapajó" Longitude="-54.71" Latitude="-2.44" Region="amazon">
+      <Name>Santarém</Name>
+      <Name>Aldeia</Name>
+    </People>
+    <People Id="people-munduruku" Name="Munduruku" Longitude="-57.06" Latitude="-7.57" Region="amazon">
+      <Name>Sai Cinza</Name>
+      <Name>Missão Cururu</Name>
+    </People>
+    <People Id="people-kayapo" Name="Kayapó" Longitude="-51.5" Latitude="-7.8" Region="amazon">
+      <Name>Gorotire</Name>
+      <Name>Kubenkokre</Name>
+    </People>
+    <People Id="people-kuikuro" Name="Kuikuro" Longitude="-53.09" Latitude="-12.54" Region="amazon">
+      <Name>Ipatse</Name>
+      <Name>Kuhikugu</Name>
+    </People>
+    <People Id="people-kalapalo" Name="Kalapalo" Longitude="-53.36" Latitude="-12.7" Region="amazon">
+      <Name>Aiha</Name>
+      <Name>Tanguro</Name>
+    </People>
+    <People Id="people-wauja" Name="Wauja" Longitude="-53.41" Latitude="-12.33" Region="amazon">
+      <Name>Piyulaga</Name>
+    </People>
+    <People Id="people-ashaninka" Name="Asháninka" Longitude="-74.25" Latitude="-10.9" Region="amazon">
+      <Name>Puerto Ocopa</Name>
+      <Name>Cutivireni</Name>
+    </People>
+    <People Id="people-shipibo-konibo" Name="Shipibo-Konibo" Longitude="-74.55" Latitude="-8.36" Region="amazon">
+      <Name>San Francisco de Yarinacocha</Name>
+      <Name>Panaillo</Name>
+    </People>
+    <People Id="people-moxo" Name="Moxo" Longitude="-65.45" Latitude="-14.99" Region="amazon">
+      <Name>Loma Suárez</Name>
+      <Name>Loma Mendoza</Name>
+    </People>
+    <People Id="people-upano" Name="Upano culture" Longitude="-78.16" Latitude="-2.07" Region="amazon">
+      <Name>Sangay</Name>
+      <Name>Kilamope</Name>
+    </People>
+    <People Id="people-maraca" Name="Maracá culture" Longitude="-51.8" Latitude="-0.15" Region="amazon">
+      <Name>Gruta das Caretas</Name>
+    </People>
+    <People Id="people-koriabo" Name="Koriabo tradition" Longitude="-59.8" Latitude="7.7" Region="amazon">
+      <Name>Koriabo</Name>
+    </People>
+    <People Id="people-onondaga" Name="Onondaga" Longitude="-76.15" Latitude="42.96" Region="north-america-east">
+      <Name>Onondaga</Name>
+      <Name>Indian Castle</Name>
+    </People>
+    <People Id="people-oneida" Name="Oneida" Longitude="-75.65" Latitude="43" Region="north-america-east">
+      <Name>Kanonwalohale</Name>
+      <Name>Oneida Castle</Name>
+    </People>
+    <People Id="people-cayuga" Name="Cayuga" Longitude="-76.7" Latitude="42.8" Region="north-america-east">
+      <Name>Goiogouen</Name>
+      <Name>Chonodote</Name>
+    </People>
+    <People Id="people-seneca" Name="Seneca" Longitude="-77.41" Latitude="42.98" Region="north-america-east">
+      <Name>Ganondagan</Name>
+      <Name>Little Beard's Town</Name>
+    </People>
+    <People Id="people-tuscarora" Name="Tuscarora" Longitude="-77.3" Latitude="35.4" Region="north-america-east">
+      <Name>Nooherooka</Name>
+      <Name>Catechna</Name>
+    </People>
+    <People Id="people-wendat" Name="Wendat" Longitude="-79.55" Latitude="44.75" Region="north-america-east">
+      <Name>Wendake</Name>
+      <Name>Cahiagué</Name>
+    </People>
+    <People Id="people-tionontati" Name="Tionontati" Longitude="-80.2" Latitude="44.4" Region="north-america-east">
+      <Name>Etharita</Name>
+      <Name>Ekarenniondi</Name>
+    </People>
+    <People Id="people-attawandaron" Name="Attawandaron" Longitude="-80" Latitude="43" Region="north-america-east">
+      <Name>Southwold Earthworks</Name>
+      <Name>Walker site</Name>
+    </People>
+    <People Id="people-susquehannock" Name="Susquehannock" Longitude="-76.45" Latitude="39.9" Region="north-america-east">
+      <Name>Washington Boro</Name>
+      <Name>Schultz site</Name>
+    </People>
+    <People Id="people-lenape" Name="Lenape" Longitude="-75.15" Latitude="40.1" Region="north-america-east">
+      <Name>Shackamaxon</Name>
+      <Name>Minisink</Name>
+    </People>
+    <People Id="people-shawnee" Name="Shawnee" Longitude="-83.85" Latitude="39.04" Region="north-america-east">
+      <Name>Chillicothe</Name>
+      <Name>Piqua</Name>
+    </People>
+    <People Id="people-miami" Name="Miami" Longitude="-85.14" Latitude="41.08" Region="north-america-east">
+      <Name>Kekionga</Name>
+      <Name>Pickawillany</Name>
+    </People>
+    <People Id="people-illiniwek" Name="Illiniwek" Longitude="-90" Latitude="40" Region="north-america-east">
+      <Name>Grand Village of the Illinois</Name>
+      <Name>Cahokia village</Name>
+    </People>
+    <People Id="people-ojibwe" Name="Ojibwe" Longitude="-84.35" Latitude="46.5" Region="north-america-east">
+      <Name>Baawitigong</Name>
+      <Name>La Pointe</Name>
+    </People>
+    <People Id="people-odawa" Name="Odawa" Longitude="-84.92" Latitude="45.42" Region="north-america-east">
+      <Name>L'Arbre Croche</Name>
+      <Name>Michilimackinac</Name>
+    </People>
+    <People Id="people-potawatomi" Name="Potawatomi" Longitude="-86.25" Latitude="41.68" Region="north-america-east">
+      <Name>Pokagon</Name>
+      <Name>Nottawaseppi</Name>
+    </People>
+    <People Id="people-menominee" Name="Menominee" Longitude="-88.63" Latitude="44.88" Region="north-america-east">
+      <Name>Keshena</Name>
+      <Name>Menekaunee</Name>
+    </People>
+    <People Id="people-ho-chunk" Name="Ho-Chunk" Longitude="-89.46" Latitude="43.42" Region="north-america-east">
+      <Name>Red Banks</Name>
+      <Name>Trempealeau</Name>
+    </People>
+    <People Id="people-sauk" Name="Sauk" Longitude="-90.57" Latitude="41.47" Region="north-america-east">
+      <Name>Saukenuk</Name>
+    </People>
+    <People Id="people-meskwaki" Name="Meskwaki" Longitude="-92.65" Latitude="42" Region="north-america-east">
+      <Name>Meskwaki Settlement</Name>
+    </People>
+    <People Id="people-pequot" Name="Pequot" Longitude="-72" Latitude="41.35" Region="north-america-east">
+      <Name>Mystic</Name>
+      <Name>Mashantucket</Name>
+    </People>
+    <People Id="people-narragansett" Name="Narragansett" Longitude="-71.65" Latitude="41.45" Region="north-america-east">
+      <Name>Great Swamp</Name>
+      <Name>Canonchet</Name>
+    </People>
+    <People Id="people-wampanoag" Name="Wampanoag" Longitude="-71.2" Latitude="41.7" Region="north-america-east">
+      <Name>Sowams</Name>
+      <Name>Pokanoket</Name>
+    </People>
+    <People Id="people-abenaki" Name="Abenaki" Longitude="-72.82" Latitude="46.08" Region="north-america-east">
+      <Name>Odanak</Name>
+      <Name>Norridgewock</Name>
+    </People>
+    <People Id="people-mikmaq" Name="Mi'kmaq" Longitude="-64.5" Latitude="45.9" Region="north-america-east">
+      <Name>Kejimkujik</Name>
+      <Name>Eskasoni</Name>
+    </People>
+    <People Id="people-wolastoqiyik" Name="Wolastoqiyik" Longitude="-66.65" Latitude="45.95" Region="north-america-east">
+      <Name>Meductic</Name>
+      <Name>Sitansisk</Name>
+    </People>
+    <People Id="people-natchez" Name="Natchez" Longitude="-91.37" Latitude="31.55" Region="north-america-east">
+      <Name>Grand Village of the Natchez</Name>
+      <Name>Emerald Mound</Name>
+    </People>
+    <People Id="people-choctaw" Name="Choctaw" Longitude="-89.05" Latitude="32.8" Region="north-america-east">
+      <Name>Nanih Waiya</Name>
+      <Name>Chukalissa</Name>
+    </People>
+    <People Id="people-chickasaw" Name="Chickasaw" Longitude="-88.7" Latitude="34.3" Region="north-america-east">
+      <Name>Chokkilissa</Name>
+      <Name>Ackia</Name>
+    </People>
+    <People Id="people-timucua" Name="Timucua" Longitude="-81.5" Latitude="30" Region="north-america-east">
+      <Name>Saturiwa</Name>
+      <Name>San Juan del Puerto</Name>
+    </People>
+    <People Id="people-calusa" Name="Calusa" Longitude="-82.22" Latitude="26.66" Region="north-america-east">
+      <Name>Mound Key</Name>
+      <Name>Pineland</Name>
+    </People>
+    <People Id="people-guale" Name="Guale" Longitude="-81.42" Latitude="31.64" Region="north-america-east">
+      <Name>Santa Catalina de Guale</Name>
+    </People>
+    <People Id="people-osage" Name="Osage" Longitude="-94" Latitude="37.75" Region="north-america-west">
+      <Name>Old Osage Village</Name>
+      <Name>Pawhuska</Name>
+    </People>
+    <People Id="people-pawnee" Name="Pawnee" Longitude="-98.2" Latitude="41.15" Region="north-america-west">
+      <Name>Kitkahahki Town</Name>
+      <Name>Genoa site</Name>
+    </People>
+    <People Id="people-arikara" Name="Arikara" Longitude="-100.38" Latitude="45.76" Region="north-america-west">
+      <Name>Leavenworth site</Name>
+    </People>
+    <People Id="people-mandan" Name="Mandan" Longitude="-100.85" Latitude="46.82" Region="north-america-west">
+      <Name>On-a-Slant</Name>
+      <Name>Double Ditch</Name>
+    </People>
+    <People Id="people-hidatsa" Name="Hidatsa" Longitude="-101.39" Latitude="47.36" Region="north-america-west">
+      <Name>Knife River villages</Name>
+      <Name>Hidatsa village</Name>
+    </People>
+    <People Id="people-crow" Name="Crow" Longitude="-107.5" Latitude="45.5" Region="north-america-west">
+      <Name>Crow Agency</Name>
+      <Name>Bighorn Canyon</Name>
+    </People>
+    <People Id="people-cheyenne" Name="Cheyenne" Longitude="-102.5" Latitude="39" Region="north-america-west">
+      <Name>Biesterfeldt</Name>
+      <Name>Sand Creek</Name>
+    </People>
+    <People Id="people-arapaho" Name="Arapaho" Longitude="-105" Latitude="40" Region="north-america-west">
+      <Name>Wind River</Name>
+      <Name>Sand Creek</Name>
+    </People>
+    <People Id="people-kiowa" Name="Kiowa" Longitude="-98.8" Latitude="34.8" Region="north-america-west">
+      <Name>Rainy Mountain</Name>
+    </People>
+    <People Id="people-wichita" Name="Wichita" Longitude="-97.04" Latitude="37.07" Region="north-america-west">
+      <Name>Etzanoa</Name>
+      <Name>Deer Creek</Name>
+    </People>
+    <People Id="people-tonkawa" Name="Tonkawa" Longitude="-97.5" Latitude="30.7" Region="north-america-west">
+      <Name>Fort Griffin</Name>
+      <Name>San Gabriel missions</Name>
+    </People>
+    <People Id="people-shoshone" Name="Shoshone" Longitude="-112.5" Latitude="41.8" Region="north-america-west">
+      <Name>Bear River</Name>
+      <Name>Washakie</Name>
+    </People>
+    <People Id="people-bannock" Name="Bannock" Longitude="-112.44" Latitude="43.03" Region="north-america-west">
+      <Name>Fort Hall</Name>
+    </People>
+    <People Id="people-ute" Name="Ute" Longitude="-109" Latitude="39" Region="north-america-west">
+      <Name>Whiterocks</Name>
+      <Name>Ignacio</Name>
+    </People>
+    <People Id="people-hopi" Name="Hopi" Longitude="-110.62" Latitude="35.87" Region="north-america-west">
+      <Name>Walpi</Name>
+      <Name>Shungopavi</Name>
+    </People>
+    <People Id="people-zuni" Name="Zuni" Longitude="-108.77" Latitude="35.07" Region="north-america-west">
+      <Name>Hawikuh</Name>
+      <Name>Halona</Name>
+    </People>
+    <People Id="people-tohono-oodham" Name="Tohono O'odham" Longitude="-111.88" Latitude="31.91" Region="north-america-west">
+      <Name>Baboquivari</Name>
+      <Name>San Xavier del Bac</Name>
+    </People>
+    <People Id="people-akimel-oodham" Name="Akimel O'odham" Longitude="-111.8" Latitude="33.1" Region="north-america-west">
+      <Name>Snaketown</Name>
+      <Name>Casa Blanca</Name>
+    </People>
+    <People Id="people-hohokam" Name="Hohokam" Longitude="-111.54" Latitude="32.99" Region="north-america-west">
+      <Name>Casa Grande</Name>
+      <Name>Pueblo Grande</Name>
+    </People>
+    <People Id="people-mogollon" Name="Mogollon culture" Longitude="-108.27" Latitude="33.42" Region="north-america-west">
+      <Name>Mimbres</Name>
+      <Name>Mogollon Village</Name>
+    </People>
+    <People Id="people-salado" Name="Salado culture" Longitude="-111.25" Latitude="33.65" Region="north-america-west">
+      <Name>Tonto cliff dwellings</Name>
+      <Name>Besh-Ba-Gowah</Name>
+    </People>
+    <People Id="people-paquime" Name="Paquimé tradition" Longitude="-107.95" Latitude="30.37" Region="north-america-west">
+      <Name>Paquimé</Name>
+      <Name>Cueva de la Olla</Name>
+    </People>
+    <People Id="people-chumash" Name="Chumash" Longitude="-119.7" Latitude="34.42" Region="north-america-west">
+      <Name>Syuxtun</Name>
+      <Name>Humaliwo</Name>
+    </People>
+    <People Id="people-tongva" Name="Tongva" Longitude="-118.24" Latitude="34.05" Region="north-america-west">
+      <Name>Yaanga</Name>
+      <Name>Puvunga</Name>
+    </People>
+    <People Id="people-pomo" Name="Pomo" Longitude="-122.9" Latitude="39.1" Region="north-america-west">
+      <Name>Metini</Name>
+      <Name>Elem</Name>
+    </People>
+    <People Id="people-yurok" Name="Yurok" Longitude="-124.06" Latitude="41.55" Region="north-america-west">
+      <Name>Rekwoi</Name>
+      <Name>Weitchpec</Name>
+    </People>
+    <People Id="people-chinook" Name="Chinook" Longitude="-123.85" Latitude="46.28" Region="north-america-west">
+      <Name>Cathlapotle</Name>
+      <Name>Middle Village</Name>
+    </People>
+    <People Id="people-coast-salish" Name="Coast Salish" Longitude="-123.1" Latitude="49.1" Region="north-america-west">
+      <Name>c̓əsnaʔəm</Name>
+      <Name>X̱wáýx̱way</Name>
+    </People>
+    <People Id="people-nuu-chah-nulth" Name="Nuu-chah-nulth" Longitude="-126.62" Latitude="49.6" Region="north-america-west">
+      <Name>Yuquot</Name>
+      <Name>Hesquiat</Name>
+    </People>
+    <People Id="people-kwakwakawakw" Name="Kwakwaka'wakw" Longitude="-126.92" Latitude="50.59" Region="north-america-west">
+      <Name>Tsaxis</Name>
+      <Name>Mimkwamlis</Name>
+    </People>
+    <People Id="people-tsimshian" Name="Tsimshian" Longitude="-130.3" Latitude="54.35" Region="north-america-west">
+      <Name>Metlakatla</Name>
+      <Name>Lax Kw'alaams</Name>
+    </People>
+    <People Id="people-tlingit" Name="Tlingit" Longitude="-135.32" Latitude="57.05" Region="north-america-west">
+      <Name>Sheet'ká</Name>
+      <Name>Klukwan</Name>
+    </People>
+    <People Id="people-eyak" Name="Eyak" Longitude="-145.76" Latitude="60.54" Region="north-america-west">
+      <Name>Eyak</Name>
+      <Name>Alaganik</Name>
+    </People>
+    <People Id="people-gwichin" Name="Gwich'in" Longitude="-145.25" Latitude="66.57" Region="north-america-west">
+      <Name>Vashraii K'oo</Name>
+      <Name>Fort Yukon</Name>
+    </People>
+    <People Id="people-saqqaq" Name="Saqqaq culture" Longitude="-51.94" Latitude="70.01" Region="arctic">
+      <Name>Qeqertasussuk</Name>
+      <Name>Saqqaq</Name>
+    </People>
+    <People Id="people-independence-i" Name="Independence I culture" Longitude="-30" Latitude="82.2" Region="arctic">
+      <Name>Deltaterrasserne</Name>
+      <Name>Adam C. Knuth site</Name>
+    </People>
+    <People Id="people-pre-dorset" Name="Pre-Dorset tradition" Longitude="-81.8" Latitude="69.4" Region="arctic">
+      <Name>Port Refuge</Name>
+    </People>
+    <People Id="people-unangan" Name="Unangan" Longitude="-166.53" Latitude="53.87" Region="arctic">
+      <Name>Unalaska</Name>
+      <Name>Nikolski</Name>
+    </People>
+    <People Id="people-alutiiq" Name="Alutiiq" Longitude="-152.4" Latitude="57.8" Region="arctic">
+      <Name>Karluk</Name>
+      <Name>Old Harbor</Name>
+    </People>
+    <People Id="people-yupik" Name="Yup'ik" Longitude="-161.76" Latitude="60.79" Region="arctic">
+      <Name>Nunalleq</Name>
+      <Name>Qissunaq</Name>
+    </People>
+    <People Id="people-inupiat" Name="Iñupiat" Longitude="-156.79" Latitude="71.29" Region="arctic">
+      <Name>Utqiaġvik</Name>
+      <Name>Point Hope</Name>
+    </People>
+    <People Id="people-old-bering-sea" Name="Old Bering Sea culture" Longitude="-171.7" Latitude="64.7" Region="arctic">
+      <Name>Okvik</Name>
+      <Name>Ekven</Name>
+    </People>
+    <People Id="people-helvetii" Name="Helvetii" Longitude="7.45" Latitude="46.88" Region="europe-central">
+      <Name>Aventicum</Name>
+      <Name>Brenodurum</Name>
+    </People>
+    <People Id="people-raetians" Name="Raetians" Longitude="11.3" Latitude="46.5" Region="europe-central">
+      <Name>Sanzeno</Name>
+      <Name>Fritzens</Name>
+    </People>
+    <People Id="people-vindelici" Name="Vindelici" Longitude="10.9" Latitude="48.37" Region="europe-central">
+      <Name>Cambodunum</Name>
+      <Name>Damasia</Name>
+    </People>
+    <People Id="people-boii" Name="Boii" Longitude="14.4" Latitude="49.96" Region="europe-central">
+      <Name>Závist</Name>
+      <Name>Stradonice</Name>
+    </People>
+    <People Id="people-taurisci" Name="Taurisci" Longitude="15.17" Latitude="46.24" Region="europe-central">
+      <Name>Celeia</Name>
+      <Name>Nauportus</Name>
+    </People>
+    <People Id="people-norici" Name="Norici" Longitude="14.43" Latitude="46.72" Region="europe-central">
+      <Name>Noreia</Name>
+      <Name>Magdalensberg</Name>
+    </People>
+    <People Id="people-marcomanni" Name="Marcomanni" Longitude="16.57" Latitude="48.87" Region="europe-central">
+      <Name>Mušov</Name>
+      <Name>Staré Hradisko</Name>
+    </People>
+    <People Id="people-quadi" Name="Quadi" Longitude="17.13" Latitude="48.15" Region="europe-central">
+      <Name>Iža</Name>
+      <Name>Cífer-Pác</Name>
+    </People>
+    <People Id="people-cherusci" Name="Cherusci" Longitude="9.1" Latitude="52.1" Region="europe-central">
+      <Name>Kalkriese</Name>
+    </People>
+    <People Id="people-chatti" Name="Chatti" Longitude="9.35" Latitude="51.13" Region="europe-central">
+      <Name>Altenburg bei Niedenstein</Name>
+      <Name>Mattium</Name>
+    </People>
+    <People Id="people-ubii" Name="Ubii" Longitude="6.96" Latitude="50.94" Region="europe-central">
+      <Name>Oppidum Ubiorum</Name>
+    </People>
+    <People Id="people-batavii" Name="Batavi" Longitude="5.86" Latitude="51.85" Region="europe-central">
+      <Name>Batavodurum</Name>
+    </People>
+    <People Id="people-cananefates" Name="Cananefates" Longitude="4.35" Latitude="52.07" Region="europe-central">
+      <Name>Forum Hadriani</Name>
+    </People>
+    <People Id="people-frisians" Name="Frisians" Longitude="5.8" Latitude="53.2" Region="europe-central">
+      <Name>Wijnaldum</Name>
+      <Name>Dorestad</Name>
+    </People>
+    <People Id="people-alemanni" Name="Alemanni" Longitude="8.5" Latitude="48" Region="europe-central">
+      <Name>Runder Berg</Name>
+      <Name>Zähringer Burgberg</Name>
+    </People>
+    <People Id="people-burgundians" Name="Burgundians" Longitude="6.03" Latitude="47.24" Region="europe-central">
+      <Name>Worms</Name>
+      <Name>Geneva</Name>
+    </People>
+    <People Id="people-thuringii" Name="Thuringii" Longitude="11.1" Latitude="51.1" Region="europe-central">
+      <Name>Schichtshöhle</Name>
+      <Name>Weimar</Name>
+    </People>
+    <People Id="people-bavarians" Name="Bavarians" Longitude="12.1" Latitude="49.02" Region="europe-central">
+      <Name>Regensburg</Name>
+      <Name>Freising</Name>
+    </People>
+    <People Id="people-sorbs" Name="Sorbs" Longitude="14.43" Latitude="51.18" Region="europe-central">
+      <Name>Bautzen</Name>
+      <Name>Raddusch</Name>
+    </People>
+    <People Id="people-moravians" Name="Moravians" Longitude="17.09" Latitude="48.8" Region="europe-central">
+      <Name>Mikulčice</Name>
+      <Name>Staré Město</Name>
+    </People>
+    <People Id="people-bohemians" Name="Bohemians" Longitude="14.42" Latitude="50.09" Region="europe-central">
+      <Name>Prague</Name>
+      <Name>Levý Hradec</Name>
+    </People>
+    <People Id="people-silesians" Name="Silesians" Longitude="17.04" Latitude="51.11" Region="europe-central">
+      <Name>Wrocław</Name>
+      <Name>Opole</Name>
+    </People>
+    <People Id="people-pomeranians" Name="Pomeranians" Longitude="14.55" Latitude="53.43" Region="europe-central">
+      <Name>Wolin</Name>
+      <Name>Szczecin</Name>
+    </People>
+    <People Id="people-kashubians" Name="Kashubians" Longitude="18.2" Latitude="54.35" Region="europe-central">
+      <Name>Kartuzy</Name>
+      <Name>Kościerzyna</Name>
+    </People>
+    <People Id="people-obotrites" Name="Obotrites" Longitude="11.43" Latitude="53.63" Region="europe-central">
+      <Name>Mecklenburg</Name>
+      <Name>Reric</Name>
+    </People>
+    <People Id="people-veleti" Name="Veleti" Longitude="13.43" Latitude="53.57" Region="europe-central">
+      <Name>Rethra</Name>
+      <Name>Demmin</Name>
+    </People>
+    <People Id="people-aedui" Name="Aedui" Longitude="4.04" Latitude="46.92" Region="europe-atlantic">
+      <Name>Bibracte</Name>
+      <Name>Augustodunum</Name>
+    </People>
+    <People Id="people-arverni" Name="Arverni" Longitude="3.12" Latitude="45.72" Region="europe-atlantic">
+      <Name>Gergovia</Name>
+      <Name>Corent</Name>
+    </People>
+    <People Id="people-sequani" Name="Sequani" Longitude="6.03" Latitude="47.24" Region="europe-atlantic">
+      <Name>Vesontio</Name>
+    </People>
+    <People Id="people-bituriges" Name="Bituriges" Longitude="2.4" Latitude="47.08" Region="europe-atlantic">
+      <Name>Avaricum</Name>
+      <Name>Argentomagus</Name>
+    </People>
+    <People Id="people-carnutes" Name="Carnutes" Longitude="1.49" Latitude="48.45" Region="europe-atlantic">
+      <Name>Autricum</Name>
+      <Name>Cenabum</Name>
+    </People>
+    <People Id="people-parisii" Name="Parisii" Longitude="2.35" Latitude="48.86" Region="europe-atlantic">
+      <Name>Lutetia</Name>
+    </People>
+    <People Id="people-senones" Name="Senones" Longitude="3.28" Latitude="48.2" Region="europe-atlantic">
+      <Name>Agedincum</Name>
+    </People>
+    <People Id="people-remi" Name="Remi" Longitude="4.03" Latitude="49.26" Region="europe-atlantic">
+      <Name>Durocortorum</Name>
+      <Name>Condé-sur-Suippe</Name>
+    </People>
+    <People Id="people-nervii" Name="Nervii" Longitude="3.79" Latitude="50.3" Region="europe-atlantic">
+      <Name>Bagacum</Name>
+    </People>
+    <People Id="people-atrebates" Name="Atrebates" Longitude="2.78" Latitude="50.29" Region="europe-atlantic">
+      <Name>Nemetacum</Name>
+      <Name>Calleva</Name>
+    </People>
+    <People Id="people-treveri" Name="Treveri" Longitude="6.13" Latitude="49.54" Region="europe-atlantic">
+      <Name>Titelberg</Name>
+      <Name>Augusta Treverorum</Name>
+    </People>
+    <People Id="people-veneti-armorica" Name="Armorican Veneti" Longitude="-2.76" Latitude="47.66" Region="europe-atlantic">
+      <Name>Darioritum</Name>
+      <Name>Locmariaquer</Name>
+    </People>
+    <People Id="people-osismii" Name="Osismii" Longitude="-3.57" Latitude="48.28" Region="europe-atlantic">
+      <Name>Vorgium</Name>
+    </People>
+    <People Id="people-redones" Name="Redones" Longitude="-1.68" Latitude="48.11" Region="europe-atlantic">
+      <Name>Condate</Name>
+    </People>
+    <People Id="people-pictones" Name="Pictones" Longitude="0.34" Latitude="46.58" Region="europe-atlantic">
+      <Name>Lemonum</Name>
+      <Name>Ratiatum</Name>
+    </People>
+    <People Id="people-santones" Name="Santones" Longitude="-0.63" Latitude="45.75" Region="europe-atlantic">
+      <Name>Mediolanum Santonum</Name>
+    </People>
+    <People Id="people-volcae" Name="Volcae" Longitude="4.36" Latitude="43.84" Region="europe-atlantic">
+      <Name>Nemausus</Name>
+      <Name>Tolosa</Name>
+    </People>
+    <People Id="people-lusitanians" Name="Lusitanians" Longitude="-7.7" Latitude="40" Region="europe-atlantic">
+      <Name>Ammaia</Name>
+      <Name>Caurium</Name>
+    </People>
+    <People Id="people-vettones" Name="Vettones" Longitude="-5.37" Latitude="40.6" Region="europe-atlantic">
+      <Name>Ulaca</Name>
+      <Name>Las Cogotas</Name>
+    </People>
+    <People Id="people-vaccaei" Name="Vaccaei" Longitude="-4.12" Latitude="41.62" Region="europe-atlantic">
+      <Name>Pintia</Name>
+      <Name>Intercatia</Name>
+    </People>
+    <People Id="people-arevaci" Name="Arevaci" Longitude="-2.45" Latitude="41.81" Region="europe-atlantic">
+      <Name>Numantia</Name>
+      <Name>Uxama</Name>
+    </People>
+    <People Id="people-cantabri" Name="Cantabri" Longitude="-4" Latitude="43" Region="europe-atlantic">
+      <Name>Monte Bernorio</Name>
+      <Name>La Ulaña</Name>
+    </People>
+    <People Id="people-astures" Name="Astures" Longitude="-5.89" Latitude="43.36" Region="europe-atlantic">
+      <Name>Lancia</Name>
+      <Name>Noega</Name>
+    </People>
+    <People Id="people-turdetani" Name="Turdetani" Longitude="-5.99" Latitude="37.39" Region="europe-atlantic">
+      <Name>Hispalis</Name>
+      <Name>Italica</Name>
+    </People>
+    <People Id="people-tartessians" Name="Tartessians" Longitude="-6.62" Latitude="37.29" Region="europe-atlantic">
+      <Name>El Carambolo</Name>
+      <Name>Casas del Turuñuelo</Name>
+    </People>
+    <People Id="people-vascones" Name="Vascones" Longitude="-1.64" Latitude="42.82" Region="europe-atlantic">
+      <Name>Pompaelo</Name>
+      <Name>Andelos</Name>
+    </People>
+    <People Id="people-caristii" Name="Caristii" Longitude="-2.7" Latitude="42.85" Region="europe-atlantic">
+      <Name>Veleia</Name>
+      <Name>Suessatio</Name>
+    </People>
+    <People Id="people-celtici" Name="Celtici" Longitude="-7.2" Latitude="38.5" Region="europe-atlantic">
+      <Name>Nertobriga</Name>
+      <Name>Mirobriga</Name>
+    </People>
+    <People Id="people-cantii" Name="Cantii" Longitude="1.08" Latitude="51.28" Region="europe-atlantic">
+      <Name>Durovernum</Name>
+      <Name>Richborough</Name>
+    </People>
+    <People Id="people-iceni" Name="Iceni" Longitude="1.24" Latitude="52.55" Region="europe-atlantic">
+      <Name>Venta Icenorum</Name>
+    </People>
+    <People Id="people-catuvellauni" Name="Catuvellauni" Longitude="-0.34" Latitude="51.75" Region="europe-atlantic">
+      <Name>Verlamion</Name>
+      <Name>Wheathampstead</Name>
+    </People>
+    <People Id="people-trinovantes" Name="Trinovantes" Longitude="0.9" Latitude="51.89" Region="europe-atlantic">
+      <Name>Camulodunum</Name>
+    </People>
+    <People Id="people-brigantes" Name="Brigantes" Longitude="-1.86" Latitude="54.48" Region="europe-atlantic">
+      <Name>Stanwick</Name>
+      <Name>Isurium Brigantum</Name>
+    </People>
+    <People Id="people-silures" Name="Silures" Longitude="-2.96" Latitude="51.61" Region="europe-atlantic">
+      <Name>Venta Silurum</Name>
+    </People>
+    <People Id="people-ordovices" Name="Ordovices" Longitude="-3.95" Latitude="52.8" Region="europe-atlantic">
+      <Name>Dinas Dinlle</Name>
+      <Name>Garn Boduan</Name>
+    </People>
+    <People Id="people-demetae" Name="Demetae" Longitude="-4.31" Latitude="51.86" Region="europe-atlantic">
+      <Name>Moridunum</Name>
+    </People>
+    <People Id="people-dumnonii" Name="Dumnonii" Longitude="-3.53" Latitude="50.72" Region="europe-atlantic">
+      <Name>Isca Dumnoniorum</Name>
+    </People>
+    <People Id="people-durotriges" Name="Durotriges" Longitude="-2.45" Latitude="50.71" Region="europe-atlantic">
+      <Name>Maiden Castle</Name>
+      <Name>Hod Hill</Name>
+    </People>
+    <People Id="people-corieltauvi" Name="Corieltauvi" Longitude="-1.13" Latitude="52.64" Region="europe-atlantic">
+      <Name>Ratae</Name>
+      <Name>Lindum</Name>
+    </People>
+    <People Id="people-votadini" Name="Votadini" Longitude="-2.73" Latitude="55.96" Region="europe-atlantic">
+      <Name>Traprain Law</Name>
+      <Name>Din Eidyn</Name>
+    </People>
+    <People Id="people-damnonii" Name="Damnonii" Longitude="-4.42" Latitude="55.95" Region="europe-atlantic">
+      <Name>Dumbarton Rock</Name>
+    </People>
+    <People Id="people-dal-gcais" Name="Dál gCais" Longitude="-8.45" Latitude="52.81" Region="europe-atlantic">
+      <Name>Kincora</Name>
+    </People>
+    <People Id="people-ui-neill" Name="Uí Néill" Longitude="-7.43" Latitude="54.29" Region="europe-atlantic">
+      <Name>Tara</Name>
+      <Name>Aileach</Name>
+    </People>
+    <People Id="people-laigin" Name="Laigin" Longitude="-6.78" Latitude="53.05" Region="europe-atlantic">
+      <Name>Dún Ailinne</Name>
+      <Name>Naas</Name>
+    </People>
+    <People Id="people-bretons" Name="Bretons" Longitude="-4.1" Latitude="48" Region="europe-atlantic">
+      <Name>Quimper</Name>
+      <Name>Vannes</Name>
+    </People>
+    <People Id="people-basques" Name="Basques" Longitude="-1.64" Latitude="43.15" Region="europe-atlantic">
+      <Name>Irulegi</Name>
+      <Name>Baiona</Name>
+    </People>
+    <People Id="people-navarrese" Name="Navarrese" Longitude="-1.64" Latitude="42.82" Region="europe-atlantic">
+      <Name>Pamplona</Name>
+      <Name>Olite</Name>
+    </People>
+    <People Id="people-galicians" Name="Galicians" Longitude="-8.54" Latitude="42.88" Region="europe-atlantic">
+      <Name>Santiago de Compostela</Name>
+      <Name>Lugo</Name>
+    </People>
+    <People Id="people-leonese" Name="Leonese" Longitude="-5.57" Latitude="42.6" Region="europe-atlantic">
+      <Name>León</Name>
+      <Name>Zamora</Name>
+    </People>
+    <People Id="people-sami" Name="Sámi" Longitude="23.04" Latitude="69.01" Region="europe-north">
+      <Name>Guovdageaidnu</Name>
+      <Name>Jokkmokk</Name>
+    </People>
+    <People Id="people-kvens" Name="Kvens" Longitude="29.72" Latitude="69.17" Region="europe-north">
+      <Name>Pyssyjoki</Name>
+      <Name>Vadsø</Name>
+    </People>
+    <People Id="people-finns" Name="Finns" Longitude="22.27" Latitude="60.45" Region="europe-north">
+      <Name>Turku</Name>
+      <Name>Rikala</Name>
+    </People>
+    <People Id="people-tavastians" Name="Tavastians" Longitude="24.46" Latitude="61" Region="europe-north">
+      <Name>Varikkoniemi</Name>
+      <Name>Hämeenlinna</Name>
+    </People>
+    <People Id="people-karelians" Name="Karelians" Longitude="30.13" Latitude="61.04" Region="europe-north">
+      <Name>Korela</Name>
+      <Name>Olonets</Name>
+    </People>
+    <People Id="people-estonians" Name="Estonians" Longitude="24.75" Latitude="59.44" Region="europe-north">
+      <Name>Lindanise</Name>
+      <Name>Tarbatu</Name>
+    </People>
+    <People Id="people-livonians" Name="Livonians" Longitude="24.86" Latitude="57.16" Region="europe-north">
+      <Name>Turaida</Name>
+      <Name>Daugmale</Name>
+    </People>
+    <People Id="people-curonians" Name="Curonians" Longitude="21.01" Latitude="56.54" Region="europe-north">
+      <Name>Grobiņa</Name>
+      <Name>Apuolė</Name>
+    </People>
+    <People Id="people-semigallians" Name="Semigallians" Longitude="23.38" Latitude="56.48" Region="europe-north">
+      <Name>Tērvete</Name>
+      <Name>Mežotne</Name>
+    </People>
+    <People Id="people-sudovians" Name="Sudovians" Longitude="23" Latitude="54" Region="europe-north">
+      <Name>Szurpiły</Name>
+    </People>
+    <People Id="people-old-prussians" Name="Old Prussians" Longitude="20.5" Latitude="54.7" Region="europe-north">
+      <Name>Truso</Name>
+      <Name>Kaup</Name>
+    </People>
+    <People Id="people-geats" Name="Geats" Longitude="13.55" Latitude="58.39" Region="europe-north">
+      <Name>Varnhem</Name>
+      <Name>Gudhem</Name>
+    </People>
+    <People Id="people-gutes" Name="Gutes" Longitude="18.3" Latitude="57.64" Region="europe-north">
+      <Name>Paviken</Name>
+      <Name>Visby</Name>
+    </People>
+    <People Id="people-jamts" Name="Jämts" Longitude="14.65" Latitude="63.18" Region="europe-north">
+      <Name>Frösön</Name>
+    </People>
+    <People Id="people-vend-culture" Name="Vendel culture" Longitude="17.6" Latitude="60.16" Region="europe-north">
+      <Name>Vendel</Name>
+      <Name>Valsgärde</Name>
+    </People>
+    <People Id="people-ertebolle" Name="Ertebølle culture" Longitude="9.17" Latitude="56.78" Region="europe-north">
+      <Name>Ertebølle</Name>
+      <Name>Tybrind Vig</Name>
+    </People>
+    <People Id="people-funnel-beaker" Name="Funnel Beaker culture" Longitude="11.11" Latitude="54.3" Region="europe-north">
+      <Name>Wangels</Name>
+      <Name>Sarup</Name>
+    </People>
+    <People Id="people-corded-ware" Name="Corded Ware culture" Longitude="11.87" Latitude="51.94" Region="europe-central">
+      <Name>Eulau</Name>
+      <Name>Esperstedt</Name>
+    </People>
+    <People Id="people-unetice" Name="Únětice culture" Longitude="14.35" Latitude="50.15" Region="europe-central">
+      <Name>Únětice</Name>
+      <Name>Leubingen</Name>
+    </People>
+    <People Id="people-lusatian" Name="Lusatian culture" Longitude="17.65" Latitude="52.79" Region="europe-central">
+      <Name>Biskupin</Name>
+    </People>
+    <People Id="people-cucuteni-trypillia" Name="Cucuteni-Trypillia culture" Longitude="28.1" Latitude="48.3" Region="europe-east">
+      <Name>Talianki</Name>
+      <Name>Maidanetske</Name>
+    </People>
+    <People Id="people-dacians" Name="Dacians" Longitude="23.31" Latitude="45.62" Region="europe-east">
+      <Name>Sarmizegetusa Regia</Name>
+      <Name>Costești</Name>
+    </People>
+    <People Id="people-getae" Name="Getae" Longitude="26.45" Latitude="43.75" Region="europe-east">
+      <Name>Helis</Name>
+      <Name>Popești</Name>
+    </People>
+    <People Id="people-illyrians" Name="Illyrians" Longitude="19.51" Latitude="42.06" Region="europe-east">
+      <Name>Scodra</Name>
+      <Name>Rhizon</Name>
+    </People>
+    <People Id="people-dalmatae" Name="Dalmatae" Longitude="17.23" Latitude="43.72" Region="europe-east">
+      <Name>Delminium</Name>
+      <Name>Tilurium</Name>
+    </People>
+    <People Id="people-liburnians" Name="Liburnians" Longitude="15.23" Latitude="44.12" Region="europe-east">
+      <Name>Iader</Name>
+      <Name>Aenona</Name>
+    </People>
+    <People Id="people-paeonians" Name="Paeonians" Longitude="22.09" Latitude="41.48" Region="europe-east">
+      <Name>Bylazora</Name>
+      <Name>Stobi</Name>
+    </People>
+    <People Id="people-triballi" Name="Triballi" Longitude="22" Latitude="43.3" Region="europe-east">
+      <Name>Hissar</Name>
+      <Name>Vratsa</Name>
+    </People>
+    <People Id="people-bessi" Name="Bessi" Longitude="24.7" Latitude="41.8" Region="europe-east">
+      <Name>Bessapara</Name>
+      <Name>Dabene</Name>
+    </People>
+    <People Id="people-serbs" Name="Serbs" Longitude="20.42" Latitude="43.13" Region="europe-east">
+      <Name>Ras</Name>
+      <Name>Prizren</Name>
+    </People>
+    <People Id="people-croats" Name="Croats" Longitude="16.2" Latitude="44.04" Region="europe-east">
+      <Name>Nin</Name>
+      <Name>Knin</Name>
+    </People>
+    <People Id="people-bosnians" Name="Bosnians" Longitude="18.18" Latitude="43.99" Region="europe-east">
+      <Name>Visoki</Name>
+      <Name>Bobovac</Name>
+    </People>
+    <People Id="people-bulgars" Name="Bulgars" Longitude="27.13" Latitude="43.36" Region="europe-east">
+      <Name>Pliska</Name>
+      <Name>Preslav</Name>
+    </People>
+    <People Id="people-volga-bulgars" Name="Volga Bulgars" Longitude="49.05" Latitude="54.97" Region="europe-east">
+      <Name>Bolghar</Name>
+      <Name>Bilyar</Name>
+    </People>
+    <People Id="people-khazars" Name="Khazars" Longitude="47.5" Latitude="46" Region="europe-east">
+      <Name>Sarkel</Name>
+      <Name>Samandar</Name>
+    </People>
+    <People Id="people-pechenegs" Name="Pechenegs" Longitude="29" Latitude="47" Region="steppe">
+      <Name>Sarkel</Name>
+    </People>
+    <People Id="people-cumans" Name="Cumans" Longitude="35" Latitude="48" Region="steppe">
+      <Name>Sharukan</Name>
+      <Name>Sugrov</Name>
+    </People>
+    <People Id="people-volhynians" Name="Volhynians" Longitude="24.32" Latitude="50.85" Region="europe-east">
+      <Name>Volodymyr</Name>
+      <Name>Lutsk</Name>
+    </People>
+    <People Id="people-drevlians" Name="Drevlians" Longitude="28.64" Latitude="50.95" Region="europe-east">
+      <Name>Iskorosten</Name>
+    </People>
+    <People Id="people-krivichs" Name="Krivichs" Longitude="32.05" Latitude="54.78" Region="europe-east">
+      <Name>Smolensk</Name>
+      <Name>Gnezdovo</Name>
+    </People>
+    <People Id="people-vyatichi" Name="Vyatichi" Longitude="36.6" Latitude="54.5" Region="europe-east">
+      <Name>Dedoslavl</Name>
+      <Name>Serensk</Name>
+    </People>
+    <People Id="people-meria" Name="Merya" Longitude="39.42" Latitude="57.19" Region="europe-east">
+      <Name>Sarskoye Gorodishche</Name>
+    </People>
+    <People Id="people-mordvins" Name="Mordvins" Longitude="45.18" Latitude="54.19" Region="europe-east">
+      <Name>Saransk</Name>
+      <Name>Temnikov</Name>
+    </People>
+    <People Id="people-komi" Name="Komi" Longitude="50.82" Latitude="61.67" Region="europe-east">
+      <Name>Ust-Vym</Name>
+      <Name>Cherdyn</Name>
+    </People>
+    <People Id="people-carni" Name="Carni" Longitude="13.43" Latitude="46.09" Region="mediterranean">
+      <Name>Iulium Carnicum</Name>
+    </People>
+    <People Id="people-ligurians" Name="Ligurians" Longitude="8.5" Latitude="44.4" Region="mediterranean">
+      <Name>Albintimilium</Name>
+      <Name>Albingaunum</Name>
+    </People>
+    <People Id="people-insubres" Name="Insubres" Longitude="9.19" Latitude="45.46" Region="mediterranean">
+      <Name>Mediolanum</Name>
+    </People>
+    <People Id="people-cenomani" Name="Cenomani" Longitude="10.22" Latitude="45.54" Region="mediterranean">
+      <Name>Brixia</Name>
+      <Name>Verona</Name>
+    </People>
+    <People Id="people-veneti-adriatic" Name="Adriatic Veneti" Longitude="11.66" Latitude="45.23" Region="mediterranean">
+      <Name>Ateste</Name>
+      <Name>Patavium</Name>
+    </People>
+    <People Id="people-umbrians" Name="Umbrians" Longitude="12.58" Latitude="43.35" Region="mediterranean">
+      <Name>Iguvium</Name>
+      <Name>Tuder</Name>
+    </People>
+    <People Id="people-sabines" Name="Sabines" Longitude="12.85" Latitude="42.41" Region="mediterranean">
+      <Name>Reate</Name>
+      <Name>Cures</Name>
+    </People>
+    <People Id="people-samnites" Name="Samnites" Longitude="14.51" Latitude="41.79" Region="mediterranean">
+      <Name>Bovianum</Name>
+      <Name>Pietrabbondante</Name>
+    </People>
+    <People Id="people-volsci" Name="Volsci" Longitude="13.14" Latitude="41.6" Region="mediterranean">
+      <Name>Antium</Name>
+      <Name>Velitrae</Name>
+    </People>
+    <People Id="people-picentes" Name="Picentes" Longitude="13.58" Latitude="42.85" Region="mediterranean">
+      <Name>Asculum</Name>
+      <Name>Numana</Name>
+    </People>
+    <People Id="people-lucanians" Name="Lucanians" Longitude="15.37" Latitude="40.45" Region="mediterranean">
+      <Name>Paestum</Name>
+      <Name>Grumentum</Name>
+    </People>
+    <People Id="people-bruttians" Name="Bruttians" Longitude="16.25" Latitude="39.3" Region="mediterranean">
+      <Name>Consentia</Name>
+      <Name>Petelia</Name>
+    </People>
+    <People Id="people-messapians" Name="Messapians" Longitude="18.17" Latitude="40.35" Region="mediterranean">
+      <Name>Lupiae</Name>
+      <Name>Manduria</Name>
+    </People>
+    <People Id="people-daunians" Name="Daunians" Longitude="15.57" Latitude="41.66" Region="mediterranean">
+      <Name>Arpi</Name>
+      <Name>Salapia</Name>
+    </People>
+    <People Id="people-sicels" Name="Sicels" Longitude="14.69" Latitude="37.43" Region="mediterranean">
+      <Name>Paliké</Name>
+      <Name>Morgantina</Name>
+    </People>
+    <People Id="people-sicani" Name="Sicani" Longitude="13.08" Latitude="37.78" Region="mediterranean">
+      <Name>Sant'Angelo Muxaro</Name>
+    </People>
+    <People Id="people-elymians" Name="Elymians" Longitude="12.84" Latitude="37.94" Region="mediterranean">
+      <Name>Segesta</Name>
+      <Name>Eryx</Name>
+    </People>
+    <People Id="people-nuragic" Name="Nuragic culture" Longitude="8.99" Latitude="39.71" Region="mediterranean">
+      <Name>Su Nuraxi</Name>
+      <Name>Santa Cristina</Name>
+    </People>
+    <People Id="people-torrean" Name="Torrean culture" Longitude="9.07" Latitude="41.65" Region="mediterranean">
+      <Name>Filitosa</Name>
+      <Name>Cucuruzzu</Name>
+    </People>
+    <People Id="people-achaeans" Name="Achaeans" Longitude="22.08" Latitude="38.25" Region="mediterranean">
+      <Name>Aigion</Name>
+      <Name>Helike</Name>
+    </People>
+    <People Id="people-aetolians" Name="Aetolians" Longitude="21.67" Latitude="38.56" Region="mediterranean">
+      <Name>Thermon</Name>
+      <Name>Calydon</Name>
+    </People>
+    <People Id="people-acarnanians" Name="Acarnanians" Longitude="21.11" Latitude="38.67" Region="mediterranean">
+      <Name>Stratos</Name>
+      <Name>Oiniadai</Name>
+    </People>
+    <People Id="people-epirotes" Name="Epirotes" Longitude="20.79" Latitude="39.55" Region="mediterranean">
+      <Name>Dodona</Name>
+      <Name>Ambracia</Name>
+    </People>
+    <People Id="people-thessalians" Name="Thessalians" Longitude="22.42" Latitude="39.64" Region="mediterranean">
+      <Name>Larissa</Name>
+      <Name>Pherai</Name>
+    </People>
+    <People Id="people-boeotians" Name="Boeotians" Longitude="23.32" Latitude="38.32" Region="mediterranean">
+      <Name>Thebes</Name>
+      <Name>Orchomenos</Name>
+    </People>
+    <People Id="people-phocians" Name="Phocians" Longitude="22.5" Latitude="38.48" Region="mediterranean">
+      <Name>Delphi</Name>
+      <Name>Elateia</Name>
+    </People>
+    <People Id="people-locrians" Name="Locrians" Longitude="23.06" Latitude="38.65" Region="mediterranean">
+      <Name>Opous</Name>
+      <Name>Amphissa</Name>
+    </People>
+    <People Id="people-euboeans" Name="Euboeans" Longitude="23.6" Latitude="38.46" Region="mediterranean">
+      <Name>Chalcis</Name>
+      <Name>Eretria</Name>
+    </People>
+    <People Id="people-naxians" Name="Naxians" Longitude="25.38" Latitude="37.1" Region="mediterranean">
+      <Name>Naxos</Name>
+      <Name>Sangri</Name>
+    </People>
+    <People Id="people-samians" Name="Samians" Longitude="26.94" Latitude="37.69" Region="mediterranean">
+      <Name>Samos</Name>
+      <Name>Heraion</Name>
+    </People>
+    <People Id="people-rhodians" Name="Rhodians" Longitude="28.23" Latitude="36.44" Region="mediterranean">
+      <Name>Rhodes</Name>
+      <Name>Lindos</Name>
+    </People>
+    <People Id="people-cypriots" Name="Cypriots" Longitude="33.89" Latitude="35.18" Region="mediterranean">
+      <Name>Salamis</Name>
+      <Name>Kition</Name>
+      <Name>Paphos</Name>
+    </People>
+    <People Id="people-hattians" Name="Hattians" Longitude="34.7" Latitude="40.23" Region="anatolia">
+      <Name>Alaca Höyük</Name>
+      <Name>Hattusa</Name>
+    </People>
+    <People Id="people-luwians" Name="Luwians" Longitude="36.01" Latitude="36.76" Region="anatolia">
+      <Name>Carchemish</Name>
+      <Name>Arslantepe</Name>
+    </People>
+    <People Id="people-palaians" Name="Palaians" Longitude="33" Latitude="41" Region="anatolia">
+      <Name>Hattusa</Name>
+    </People>
+    <People Id="people-kaskians" Name="Kaskians" Longitude="34" Latitude="41.2" Region="anatolia">
+      <Name>Nerik</Name>
+    </People>
+    <People Id="people-phrygians" Name="Phrygians" Longitude="31.99" Latitude="39.65" Region="anatolia">
+      <Name>Gordion</Name>
+      <Name>Midas City</Name>
+    </People>
+    <People Id="people-lycians" Name="Lycians" Longitude="29.32" Latitude="36.36" Region="anatolia">
+      <Name>Xanthos</Name>
+      <Name>Patara</Name>
+    </People>
+    <People Id="people-carians" Name="Carians" Longitude="27.42" Latitude="37.04" Region="anatolia">
+      <Name>Halicarnassus</Name>
+      <Name>Mylasa</Name>
+    </People>
+    <People Id="people-leleges" Name="Leleges" Longitude="27.4" Latitude="37.08" Region="anatolia">
+      <Name>Pedasa</Name>
+      <Name>Termera</Name>
+    </People>
+    <People Id="people-pisidians" Name="Pisidians" Longitude="30.46" Latitude="37.68" Region="anatolia">
+      <Name>Sagalassos</Name>
+      <Name>Termessos</Name>
+    </People>
+    <People Id="people-pamphylians" Name="Pamphylians" Longitude="30.86" Latitude="36.96" Region="anatolia">
+      <Name>Perge</Name>
+      <Name>Aspendos</Name>
+    </People>
+    <People Id="people-cilicians" Name="Cilicians" Longitude="34.9" Latitude="36.92" Region="anatolia">
+      <Name>Tarsus</Name>
+      <Name>Anazarbus</Name>
+    </People>
+    <People Id="people-isaurians" Name="Isaurians" Longitude="32.32" Latitude="37.19" Region="anatolia">
+      <Name>Isaura</Name>
+      <Name>Claudiopolis</Name>
+    </People>
+    <People Id="people-paphlagonians" Name="Paphlagonians" Longitude="33.7" Latitude="41.38" Region="anatolia">
+      <Name>Gangra</Name>
+      <Name>Pompeiopolis</Name>
+    </People>
+    <People Id="people-bithynians" Name="Bithynians" Longitude="29.72" Latitude="40.43" Region="anatolia">
+      <Name>Nicomedia</Name>
+      <Name>Prusa</Name>
+    </People>
+    <People Id="people-galatians" Name="Galatians" Longitude="32.85" Latitude="39.93" Region="anatolia">
+      <Name>Ancyra</Name>
+      <Name>Tavium</Name>
+    </People>
+    <People Id="people-troas" Name="Troas communities" Longitude="26.24" Latitude="39.96" Region="anatolia">
+      <Name>Troy</Name>
+      <Name>Alexandria Troas</Name>
+    </People>
+    <People Id="people-ionians" Name="Ionians" Longitude="27.34" Latitude="37.94" Region="anatolia">
+      <Name>Ephesus</Name>
+      <Name>Miletus</Name>
+    </People>
+    <People Id="people-aeolians" Name="Aeolians" Longitude="26.84" Latitude="38.91" Region="anatolia">
+      <Name>Cyme</Name>
+      <Name>Myrina</Name>
+    </People>
+    <People Id="people-urartians" Name="Urartians" Longitude="43.33" Latitude="38.5" Region="caucasus">
+      <Name>Tushpa</Name>
+      <Name>Erebuni</Name>
+    </People>
+    <People Id="people-mannaeans" Name="Mannaeans" Longitude="46.47" Latitude="36.82" Region="iran-central-asia">
+      <Name>Hasanlu</Name>
+      <Name>Qalaichi</Name>
+    </People>
+    <People Id="people-colchians" Name="Colchians" Longitude="42.69" Latitude="42.27" Region="caucasus">
+      <Name>Vani</Name>
+      <Name>Phasis</Name>
+    </People>
+    <People Id="people-iberia-caucasus" Name="Caucasian Iberians" Longitude="44.72" Latitude="41.84" Region="caucasus">
+      <Name>Mtskheta</Name>
+      <Name>Uplistsikhe</Name>
+    </People>
+    <People Id="people-albanians-caucasus" Name="Caucasian Albanians" Longitude="47.83" Latitude="40.98" Region="caucasus">
+      <Name>Qabala</Name>
+      <Name>Partav</Name>
+    </People>
+    <People Id="people-armenians" Name="Armenians" Longitude="44.54" Latitude="40" Region="caucasus">
+      <Name>Artaxata</Name>
+      <Name>Dvin</Name>
+    </People>
+    <People Id="people-laz" Name="Laz" Longitude="41.55" Latitude="41.4" Region="caucasus">
+      <Name>Petra</Name>
+      <Name>Apsaros</Name>
+    </People>
+    <People Id="people-abkhaz" Name="Abkhaz" Longitude="41.02" Latitude="43" Region="caucasus">
+      <Name>Anacopia</Name>
+      <Name>Sukhumi</Name>
+    </People>
+    <People Id="people-alans" Name="Alans" Longitude="44.7" Latitude="43.1" Region="caucasus">
+      <Name>Maghas</Name>
+      <Name>Nizhny Arkhyz</Name>
+    </People>
+    <People Id="people-circassians" Name="Circassians" Longitude="39.72" Latitude="44.61" Region="caucasus">
+      <Name>Shanjir</Name>
+      <Name>Anapa</Name>
+    </People>
+    <People Id="people-hurrians" Name="Hurrians" Longitude="40.74" Latitude="37.06" Region="levant-mesopotamia">
+      <Name>Urkesh</Name>
+      <Name>Nuzi</Name>
+    </People>
+    <People Id="people-mitanni" Name="Mitanni" Longitude="40.04" Latitude="36.9" Region="levant-mesopotamia">
+      <Name>Tell Brak</Name>
+      <Name>Taite</Name>
+    </People>
+    <People Id="people-amorites" Name="Amorites" Longitude="40.89" Latitude="34.55" Region="levant-mesopotamia">
+      <Name>Mari</Name>
+      <Name>Terqa</Name>
+    </People>
+    <People Id="people-akkadians" Name="Akkadians" Longitude="44.3" Latitude="33.1" Region="levant-mesopotamia">
+      <Name>Kish</Name>
+      <Name>Tell Brak</Name>
+    </People>
+    <People Id="people-eblaites" Name="Eblaites" Longitude="36.8" Latitude="35.8" Region="levant-mesopotamia">
+      <Name>Ebla</Name>
+    </People>
+    <People Id="people-aramaeans" Name="Aramaeans" Longitude="36.3" Latitude="33.51" Region="levant-mesopotamia">
+      <Name>Damascus</Name>
+      <Name>Tell Halaf</Name>
+    </People>
+    <People Id="people-suteans" Name="Suteans" Longitude="40" Latitude="34.5" Region="levant-mesopotamia">
+      <Name>Mari</Name>
+    </People>
+    <People Id="people-hatra" Name="Hatra polity" Longitude="42.72" Latitude="35.59" Region="levant-mesopotamia">
+      <Name>Hatra</Name>
+    </People>
+    <People Id="people-characene" Name="Characene" Longitude="47.5" Latitude="30.7" Region="levant-mesopotamia">
+      <Name>Charax Spasinu</Name>
+    </People>
+    <People Id="people-adiabene" Name="Adiabene" Longitude="44.01" Latitude="36.19" Region="levant-mesopotamia">
+      <Name>Arbela</Name>
+      <Name>Nineveh</Name>
+    </People>
+    <People Id="people-osrhoene" Name="Osrhoene" Longitude="38.8" Latitude="37.16" Region="levant-mesopotamia">
+      <Name>Edessa</Name>
+      <Name>Batnae</Name>
+    </People>
+    <People Id="people-commagene" Name="Commagene" Longitude="38.48" Latitude="37.55" Region="anatolia">
+      <Name>Samosata</Name>
+      <Name>Arsameia</Name>
+    </People>
+    <People Id="people-philistines" Name="Philistines" Longitude="34.55" Latitude="31.67" Region="levant-mesopotamia">
+      <Name>Ashkelon</Name>
+      <Name>Ekron</Name>
+      <Name>Gath</Name>
+    </People>
+    <People Id="people-ammonites" Name="Ammonites" Longitude="35.93" Latitude="31.95" Region="levant-mesopotamia">
+      <Name>Rabbath Ammon</Name>
+      <Name>Tall al-Umayri</Name>
+    </People>
+    <People Id="people-moabites" Name="Moabites" Longitude="35.75" Latitude="31.5" Region="levant-mesopotamia">
+      <Name>Dibon</Name>
+      <Name>Kir-Hareseth</Name>
+    </People>
+    <People Id="people-edomites" Name="Edomites" Longitude="35.62" Latitude="30.73" Region="levant-mesopotamia">
+      <Name>Bozrah</Name>
+      <Name>Tawilan</Name>
+    </People>
+    <People Id="people-samaritans" Name="Samaritans" Longitude="35.28" Latitude="32.2" Region="levant-mesopotamia">
+      <Name>Mount Gerizim</Name>
+      <Name>Shechem</Name>
+    </People>
+    <People Id="people-ghassanids" Name="Ghassanids" Longitude="36.3" Latitude="32.5" Region="levant-mesopotamia">
+      <Name>Jabiya</Name>
+      <Name>Resafa</Name>
+    </People>
+    <People Id="people-lakhmids" Name="Lakhmids" Longitude="44.32" Latitude="31.88" Region="levant-mesopotamia">
+      <Name>Al-Hira</Name>
+    </People>
+    <People Id="people-dilmun" Name="Dilmun" Longitude="50.52" Latitude="26.23" Region="arabia">
+      <Name>Qal'at al-Bahrain</Name>
+      <Name>Saar</Name>
+    </People>
+    <People Id="people-magan" Name="Magan" Longitude="56.76" Latitude="22.99" Region="arabia">
+      <Name>Bat</Name>
+      <Name>Umm an-Nar</Name>
+    </People>
+    <People Id="people-umm-an-nar" Name="Umm an-Nar culture" Longitude="54.48" Latitude="24.44" Region="arabia">
+      <Name>Umm an-Nar</Name>
+      <Name>Hili</Name>
+    </People>
+    <People Id="people-dadan" Name="Dadan" Longitude="37.92" Latitude="26.63" Region="arabia">
+      <Name>Dadan</Name>
+      <Name>Jabal Ikmah</Name>
+    </People>
+    <People Id="people-lihyan" Name="Lihyan" Longitude="37.92" Latitude="26.63" Region="arabia">
+      <Name>Dadan</Name>
+    </People>
+    <People Id="people-sabaeans" Name="Sabaeans" Longitude="45.33" Latitude="15.43" Region="arabia">
+      <Name>Marib</Name>
+      <Name>Sirwah</Name>
+    </People>
+    <People Id="people-minaeans" Name="Minaeans" Longitude="44.82" Latitude="16.13" Region="arabia">
+      <Name>Qarnawu</Name>
+      <Name>Yathill</Name>
+    </People>
+    <People Id="people-qataban" Name="Qataban" Longitude="45.75" Latitude="14.87" Region="arabia">
+      <Name>Timna</Name>
+      <Name>Hajar ibn Humayd</Name>
+    </People>
+    <People Id="people-hadramites" Name="Hadramites" Longitude="47" Latitude="15.32" Region="arabia">
+      <Name>Shabwa</Name>
+      <Name>Sumhuram</Name>
+    </People>
+    <People Id="people-himyarites" Name="Himyarites" Longitude="44.41" Latitude="14.21" Region="arabia">
+      <Name>Zafar</Name>
+      <Name>Sana'a</Name>
+    </People>
+    <People Id="people-kinda" Name="Kinda" Longitude="45.15" Latitude="19.79" Region="arabia">
+      <Name>Qaryat al-Faw</Name>
+    </People>
+    <People Id="people-nabhanids" Name="Nabhanids" Longitude="57.3" Latitude="22.96" Region="arabia">
+      <Name>Bahla</Name>
+    </People>
+    <People Id="people-qajars" Name="Qajars" Longitude="51.39" Latitude="35.69" Region="iran-central-asia">
+      <Name>Tehran</Name>
+      <Name>Astarabad</Name>
+    </People>
+    <People Id="people-zands" Name="Zands" Longitude="52.54" Latitude="29.61" Region="iran-central-asia">
+      <Name>Shiraz</Name>
+    </People>
+    <People Id="people-saffarids" Name="Saffarids" Longitude="61.5" Latitude="30.94" Region="iran-central-asia">
+      <Name>Zaranj</Name>
+    </People>
+    <People Id="people-samanids" Name="Samanids" Longitude="64.42" Latitude="39.77" Region="iran-central-asia">
+      <Name>Bukhara</Name>
+      <Name>Samarkand</Name>
+    </People>
+    <People Id="people-buyids" Name="Buyids" Longitude="52.54" Latitude="29.61" Region="iran-central-asia">
+      <Name>Shiraz</Name>
+      <Name>Rayy</Name>
+    </People>
+    <People Id="people-ziyarids" Name="Ziyarids" Longitude="54.44" Latitude="36.84" Region="iran-central-asia">
+      <Name>Gorgan</Name>
+      <Name>Gonbad-e Qabus</Name>
+    </People>
+    <People Id="people-ghaznavids" Name="Ghaznavids" Longitude="68.42" Latitude="33.55" Region="iran-central-asia">
+      <Name>Ghazni</Name>
+      <Name>Lashkari Bazar</Name>
+    </People>
+    <People Id="people-ghurids" Name="Ghurids" Longitude="64.52" Latitude="34.4" Region="iran-central-asia">
+      <Name>Firuzkuh</Name>
+      <Name>Jam</Name>
+    </People>
+    <People Id="people-khwarazmians" Name="Khwarazmians" Longitude="60.01" Latitude="42.32" Region="iran-central-asia">
+      <Name>Gurganj</Name>
+      <Name>Toprak Kala</Name>
+    </People>
+    <People Id="people-sogdians" Name="Sogdians" Longitude="66.97" Latitude="39.65" Region="iran-central-asia">
+      <Name>Afrasiab</Name>
+      <Name>Panjikent</Name>
+      <Name>Varakhsha</Name>
+    </People>
+    <People Id="people-bactrians" Name="Bactrians" Longitude="66.9" Latitude="36.76" Region="iran-central-asia">
+      <Name>Bactra</Name>
+      <Name>Ai Khanoum</Name>
+    </People>
+    <People Id="people-margiana" Name="Margiana" Longitude="62.19" Latitude="37.66" Region="iran-central-asia">
+      <Name>Merv</Name>
+      <Name>Gonur Depe</Name>
+    </People>
+    <People Id="people-dahae" Name="Dahae" Longitude="54.5" Latitude="39" Region="iran-central-asia">
+      <Name>Dahistan</Name>
+    </People>
+    <People Id="people-saka" Name="Saka" Longitude="78.54" Latitude="43.25" Region="steppe">
+      <Name>Issyk</Name>
+      <Name>Besshatyr</Name>
+    </People>
+    <People Id="people-sarmatians" Name="Sarmatians" Longitude="44" Latitude="48" Region="steppe">
+      <Name>Prokhorovka</Name>
+      <Name>Filippovka</Name>
+    </People>
+    <People Id="people-pazyryk" Name="Pazyryk culture" Longitude="88.07" Latitude="50.74" Region="steppe">
+      <Name>Pazyryk</Name>
+      <Name>Bashadar</Name>
+    </People>
+    <People Id="people-tagar" Name="Tagar culture" Longitude="91.5" Latitude="53.7" Region="steppe">
+      <Name>Salbyk</Name>
+      <Name>Barsuchiy Log</Name>
+    </People>
+    <People Id="people-afanasievo" Name="Afanasievo culture" Longitude="91" Latitude="54" Region="steppe">
+      <Name>Afanasyeva Gora</Name>
+      <Name>Balyktyul</Name>
+    </People>
+    <People Id="people-sintashta" Name="Sintashta culture" Longitude="60.2" Latitude="52.5" Region="steppe">
+      <Name>Sintashta</Name>
+      <Name>Arkaim</Name>
+    </People>
+    <People Id="people-andronovo" Name="Andronovo horizon" Longitude="69" Latitude="53" Region="steppe">
+      <Name>Petrovka</Name>
+      <Name>Alekseyevka</Name>
+    </People>
+    <People Id="people-xiongnu" Name="Xiongnu" Longitude="106.25" Latitude="48.75" Region="steppe">
+      <Name>Noin-Ula</Name>
+      <Name>Ivolga</Name>
+    </People>
+    <People Id="people-xianbei" Name="Xianbei" Longitude="124" Latitude="50" Region="steppe">
+      <Name>Gaxian Cave</Name>
+      <Name>Shengle</Name>
+    </People>
+    <People Id="people-uyghurs" Name="Uyghurs" Longitude="89.19" Latitude="42.95" Region="iran-central-asia">
+      <Name>Qocho</Name>
+      <Name>Beshbalik</Name>
+    </People>
+    <People Id="people-karluks" Name="Karluks" Longitude="72.25" Latitude="42.9" Region="iran-central-asia">
+      <Name>Suyab</Name>
+      <Name>Taraz</Name>
+    </People>
+    <People Id="people-karakhanids" Name="Karakhanids" Longitude="75.3" Latitude="42.75" Region="iran-central-asia">
+      <Name>Balasagun</Name>
+      <Name>Uzgen</Name>
+    </People>
+    <People Id="people-khitans" Name="Khitans" Longitude="119.4" Latitude="43.98" Region="steppe">
+      <Name>Shangjing</Name>
+      <Name>Zhongjing</Name>
+    </People>
+    <People Id="people-jurchens" Name="Jurchens" Longitude="126.98" Latitude="45.54" Region="east-asia">
+      <Name>Huining</Name>
+      <Name>Zhongdu</Name>
+    </People>
+    <People Id="people-tanguts" Name="Tanguts" Longitude="106.23" Latitude="38.49" Region="east-asia">
+      <Name>Xingqing</Name>
+      <Name>Khara-Khoto</Name>
+    </People>
+    <People Id="people-gandharans" Name="Gandharans" Longitude="72.84" Latitude="33.75" Region="south-asia">
+      <Name>Taxila</Name>
+      <Name>Takht-i-Bahi</Name>
+    </People>
+    <People Id="people-mehrgarh" Name="Mehrgarh culture" Longitude="67.62" Latitude="29.39" Region="south-asia">
+      <Name>Mehrgarh</Name>
+      <Name>Nausharo</Name>
+    </People>
+    <People Id="people-baluch" Name="Baluch" Longitude="60.86" Latitude="27.2" Region="iran-central-asia">
+      <Name>Bampur</Name>
+      <Name>Kalat</Name>
+    </People>
+    <People Id="people-brahui" Name="Brahui" Longitude="66.59" Latitude="29.02" Region="south-asia">
+      <Name>Kalat</Name>
+      <Name>Khuzdar</Name>
+    </People>
+    <People Id="people-sindhis" Name="Sindhis" Longitude="68.28" Latitude="24.75" Region="south-asia">
+      <Name>Thatta</Name>
+      <Name>Mansura</Name>
+    </People>
+    <People Id="people-kashmiris" Name="Kashmiris" Longitude="74.8" Latitude="34.08" Region="south-asia">
+      <Name>Srinagar</Name>
+      <Name>Parihaspura</Name>
+    </People>
+    <People Id="people-magadha" Name="Magadha" Longitude="85.42" Latitude="25.03" Region="south-asia">
+      <Name>Rajagriha</Name>
+      <Name>Pataliputra</Name>
+    </People>
+    <People Id="people-kosala" Name="Kosala" Longitude="82.05" Latitude="26.8" Region="south-asia">
+      <Name>Ayodhya</Name>
+      <Name>Shravasti</Name>
+    </People>
+    <People Id="people-vajji" Name="Vajji" Longitude="85.13" Latitude="25.99" Region="south-asia">
+      <Name>Vaishali</Name>
+    </People>
+    <People Id="people-malla" Name="Malla republics" Longitude="83.89" Latitude="26.74" Region="south-asia">
+      <Name>Kushinagar</Name>
+      <Name>Pava</Name>
+    </People>
+    <People Id="people-surasena" Name="Surasena" Longitude="77.67" Latitude="27.49" Region="south-asia">
+      <Name>Mathura</Name>
+    </People>
+    <People Id="people-avanti" Name="Avanti" Longitude="75.79" Latitude="23.18" Region="south-asia">
+      <Name>Ujjain</Name>
+      <Name>Mahishmati</Name>
+    </People>
+    <People Id="people-kalinga" Name="Kalinga" Longitude="85.85" Latitude="20.26" Region="south-asia">
+      <Name>Sisupalgarh</Name>
+      <Name>Dantapura</Name>
+    </People>
+    <People Id="people-satavahanas" Name="Satavahanas" Longitude="75.38" Latitude="19.48" Region="south-asia">
+      <Name>Pratishthana</Name>
+      <Name>Dharanikota</Name>
+    </People>
+    <People Id="people-vakatakas" Name="Vakatakas" Longitude="79.19" Latitude="21.37" Region="south-asia">
+      <Name>Nandivardhana</Name>
+      <Name>Pravarapura</Name>
+    </People>
+    <People Id="people-chalukyas" Name="Chalukyas" Longitude="75.68" Latitude="15.92" Region="south-asia">
+      <Name>Badami</Name>
+      <Name>Pattadakal</Name>
+    </People>
+    <People Id="people-rashtrakutas" Name="Rashtrakutas" Longitude="77.16" Latitude="17.2" Region="south-asia">
+      <Name>Manyakheta</Name>
+      <Name>Ellora</Name>
+    </People>
+    <People Id="people-hoysalas" Name="Hoysalas" Longitude="75.99" Latitude="13.21" Region="south-asia">
+      <Name>Belur</Name>
+      <Name>Halebidu</Name>
+    </People>
+    <People Id="people-pallavas" Name="Pallavas" Longitude="79.7" Latitude="12.84" Region="south-asia">
+      <Name>Kanchipuram</Name>
+      <Name>Mamallapuram</Name>
+    </People>
+    <People Id="people-cholas" Name="Cholas" Longitude="79.14" Latitude="10.79" Region="south-asia">
+      <Name>Thanjavur</Name>
+      <Name>Gangaikonda Cholapuram</Name>
+    </People>
+    <People Id="people-pandyas" Name="Pandyas" Longitude="78.12" Latitude="9.93" Region="south-asia">
+      <Name>Madurai</Name>
+      <Name>Korkai</Name>
+    </People>
+    <People Id="people-cheras" Name="Cheras" Longitude="76.2" Latitude="10.2" Region="south-asia">
+      <Name>Kodungallur</Name>
+      <Name>Karur</Name>
+    </People>
+    <People Id="people-sinhalese" Name="Sinhalese" Longitude="80.4" Latitude="8.31" Region="south-asia">
+      <Name>Anuradhapura</Name>
+      <Name>Polonnaruwa</Name>
+    </People>
+    <People Id="people-palas" Name="Palas" Longitude="88.98" Latitude="25.03" Region="south-asia">
+      <Name>Somapura</Name>
+      <Name>Vikramashila</Name>
+    </People>
+    <People Id="people-senas" Name="Senas" Longitude="88.5" Latitude="23.4" Region="south-asia">
+      <Name>Nabadwip</Name>
+      <Name>Vikramapura</Name>
+    </People>
+    <People Id="people-ahom" Name="Ahom" Longitude="94.63" Latitude="26.98" Region="south-asia">
+      <Name>Charaideo</Name>
+      <Name>Rangpur</Name>
+    </People>
+    <People Id="people-meitei" Name="Meitei" Longitude="93.94" Latitude="24.82" Region="south-asia">
+      <Name>Kangla</Name>
+      <Name>Moirang</Name>
+    </People>
+    <People Id="people-newar" Name="Newar" Longitude="85.32" Latitude="27.72" Region="south-asia">
+      <Name>Patan</Name>
+      <Name>Bhaktapur</Name>
+    </People>
+    <People Id="people-licchavi-nepal" Name="Licchavi of Nepal" Longitude="85.32" Latitude="27.72" Region="south-asia">
+      <Name>Hadigaon</Name>
+      <Name>Changu Narayan</Name>
+    </People>
+    <People Id="people-tibetans" Name="Tibetans" Longitude="91.13" Latitude="29.65" Region="east-asia">
+      <Name>Lhasa</Name>
+      <Name>Yumbu Lakhang</Name>
+    </People>
+    <People Id="people-qiang" Name="Qiang" Longitude="103.85" Latitude="31.68" Region="east-asia">
+      <Name>Taoping</Name>
+      <Name>Maoxian</Name>
+    </People>
+    <People Id="people-shu" Name="Shu" Longitude="104.2" Latitude="30.99" Region="east-asia">
+      <Name>Sanxingdui</Name>
+      <Name>Jinsha</Name>
+    </People>
+    <People Id="people-ba" Name="Ba" Longitude="106.55" Latitude="29.56" Region="east-asia">
+      <Name>Zhongba</Name>
+      <Name>Xiaotianxi</Name>
+    </People>
+    <People Id="people-chu" Name="Chu" Longitude="112.19" Latitude="30.35" Region="east-asia">
+      <Name>Jinan Cheng</Name>
+      <Name>Shouchun</Name>
+    </People>
+    <People Id="people-yue" Name="Yue" Longitude="120.58" Latitude="30" Region="east-asia">
+      <Name>Shaoxing</Name>
+      <Name>Yinshan</Name>
+    </People>
+    <People Id="people-wu" Name="Wu" Longitude="120.58" Latitude="31.3" Region="east-asia">
+      <Name>Suzhou</Name>
+      <Name>Helü City</Name>
+    </People>
+    <People Id="people-qi" Name="Qi" Longitude="118.31" Latitude="36.82" Region="east-asia">
+      <Name>Linzi</Name>
+    </People>
+    <People Id="people-yan" Name="Yan" Longitude="116.4" Latitude="39.9" Region="east-asia">
+      <Name>Ji</Name>
+      <Name>Xiadu</Name>
+    </People>
+    <People Id="people-zhao" Name="Zhao" Longitude="114.49" Latitude="36.61" Region="east-asia">
+      <Name>Handan</Name>
+      <Name>Jinyang</Name>
+    </People>
+    <People Id="people-wei-warring" Name="Wei state" Longitude="114.31" Latitude="34.8" Region="east-asia">
+      <Name>Daliang</Name>
+      <Name>Anyi</Name>
+    </People>
+    <People Id="people-lu" Name="Lu" Longitude="116.99" Latitude="35.6" Region="east-asia">
+      <Name>Qufu</Name>
+    </People>
+    <People Id="people-liangzhu" Name="Liangzhu culture" Longitude="119.99" Latitude="30.4" Region="east-asia">
+      <Name>Liangzhu</Name>
+      <Name>Yaoshan</Name>
+    </People>
+    <People Id="people-hongshan" Name="Hongshan culture" Longitude="119.5" Latitude="41.3" Region="east-asia">
+      <Name>Niuheliang</Name>
+      <Name>Dongshanzui</Name>
+    </People>
+    <People Id="people-yangshao" Name="Yangshao culture" Longitude="109.05" Latitude="34.27" Region="east-asia">
+      <Name>Banpo</Name>
+      <Name>Jiangzhai</Name>
+    </People>
+    <People Id="people-longshan" Name="Longshan culture" Longitude="117.36" Latitude="36.71" Region="east-asia">
+      <Name>Chengziya</Name>
+      <Name>Taosi</Name>
+    </People>
+    <People Id="people-hemudu" Name="Hemudu culture" Longitude="121.36" Latitude="29.97" Region="east-asia">
+      <Name>Hemudu</Name>
+      <Name>Tianluoshan</Name>
+    </People>
+    <People Id="people-dawenkou" Name="Dawenkou culture" Longitude="117.06" Latitude="35.9" Region="east-asia">
+      <Name>Dawenkou</Name>
+      <Name>Liangchengzhen</Name>
+    </People>
+    <People Id="people-majiayao" Name="Majiayao culture" Longitude="103.86" Latitude="35.35" Region="east-asia">
+      <Name>Majiayao</Name>
+      <Name>Banshan</Name>
+    </People>
+    <People Id="people-shijiahe" Name="Shijiahe culture" Longitude="113.08" Latitude="30.77" Region="east-asia">
+      <Name>Shijiahe</Name>
+      <Name>Tanjialing</Name>
+    </People>
+    <People Id="people-shimao" Name="Shimao center" Longitude="110.32" Latitude="38.57" Region="east-asia">
+      <Name>Shimao</Name>
+    </People>
+    <People Id="people-buyeo" Name="Buyeo" Longitude="126.55" Latitude="43.84" Region="east-asia">
+      <Name>Dongtuanshan</Name>
+      <Name>Mao'ershan</Name>
+    </People>
+    <People Id="people-okjeo" Name="Okjeo" Longitude="127.54" Latitude="39.92" Region="east-asia">
+      <Name>Hamhung</Name>
+    </People>
+    <People Id="people-dongye" Name="Dongye" Longitude="128.9" Latitude="37.75" Region="east-asia">
+      <Name>Gangneung</Name>
+    </People>
+    <People Id="people-gaya" Name="Gaya" Longitude="128.88" Latitude="35.23" Region="east-asia">
+      <Name>Gimhae</Name>
+      <Name>Daegaya</Name>
+    </People>
+    <People Id="people-tamna" Name="Tamna" Longitude="126.53" Latitude="33.5" Region="east-asia">
+      <Name>Samseonghyeol</Name>
+      <Name>Yongdam-dong</Name>
+    </People>
+    <People Id="people-balhae" Name="Balhae" Longitude="129.21" Latitude="44.11" Region="east-asia">
+      <Name>Longquanfu</Name>
+      <Name>Balhae Junggyeong</Name>
+    </People>
+    <People Id="people-goryeo" Name="Goryeo" Longitude="126.55" Latitude="37.97" Region="east-asia">
+      <Name>Kaesong</Name>
+      <Name>Ganghwa</Name>
+    </People>
+    <People Id="people-emishi" Name="Emishi" Longitude="141.11" Latitude="39" Region="east-asia">
+      <Name>Isawa</Name>
+      <Name>Shiwa</Name>
+    </People>
+    <People Id="people-ainu" Name="Ainu" Longitude="142" Latitude="43" Region="east-asia">
+      <Name>Nibutani</Name>
+      <Name>Shiraoi</Name>
+    </People>
+    <People Id="people-satsumon" Name="Satsumon culture" Longitude="141.57" Latitude="42.91" Region="east-asia">
+      <Name>Kiusu</Name>
+      <Name>Sapporo K-39</Name>
+    </People>
+    <People Id="people-okhotsk" Name="Okhotsk culture" Longitude="142.16" Latitude="44.35" Region="east-asia">
+      <Name>Moyoro</Name>
+      <Name>Tokoro</Name>
+    </People>
+    <People Id="people-ryukyuans" Name="Ryukyuans" Longitude="127.72" Latitude="26.22" Region="east-asia">
+      <Name>Shuri</Name>
+      <Name>Nakijin</Name>
+    </People>
+    <People Id="people-amis" Name="Amis" Longitude="121.6" Latitude="23.98" Region="east-asia">
+      <Name>Fata'an</Name>
+      <Name>Dulan</Name>
+    </People>
+    <People Id="people-paiwan" Name="Paiwan" Longitude="120.65" Latitude="22.6" Region="east-asia">
+      <Name>Djineljepan</Name>
+      <Name>Kuljaljau</Name>
+    </People>
+    <People Id="people-atayal" Name="Atayal" Longitude="121.42" Latitude="24.87" Region="east-asia">
+      <Name>Wulai</Name>
+      <Name>Smangus</Name>
+    </People>
+    <People Id="people-peinan" Name="Peinan culture" Longitude="121.13" Latitude="22.79" Region="east-asia">
+      <Name>Beinan</Name>
+    </People>
+    <People Id="people-dapenkeng" Name="Dapenkeng culture" Longitude="121.41" Latitude="25.14" Region="east-asia">
+      <Name>Dapenkeng</Name>
+      <Name>Nanguanli</Name>
+    </People>
+    <People Id="people-mon" Name="Mon" Longitude="100.04" Latitude="13.82" Region="southeast-asia">
+      <Name>Nakhon Pathom</Name>
+      <Name>Thaton</Name>
+    </People>
+    <People Id="people-pyu" Name="Pyu" Longitude="95.28" Latitude="18.8" Region="southeast-asia">
+      <Name>Sri Ksetra</Name>
+      <Name>Beikthano</Name>
+      <Name>Halin</Name>
+    </People>
+    <People Id="people-bamar" Name="Bamar" Longitude="94.86" Latitude="21.17" Region="southeast-asia">
+      <Name>Bagan</Name>
+      <Name>Ava</Name>
+    </People>
+    <People Id="people-rakhine" Name="Rakhine" Longitude="93.19" Latitude="20.6" Region="southeast-asia">
+      <Name>Mrauk U</Name>
+      <Name>Vesali</Name>
+    </People>
+    <People Id="people-shan" Name="Shan" Longitude="97.4" Latitude="22.94" Region="southeast-asia">
+      <Name>Hsipaw</Name>
+      <Name>Mong Mao</Name>
+    </People>
+    <People Id="people-lanna" Name="Lan Na" Longitude="98.99" Latitude="18.79" Region="southeast-asia">
+      <Name>Chiang Mai</Name>
+      <Name>Wiang Kum Kam</Name>
+    </People>
+    <People Id="people-lan-xang" Name="Lan Xang" Longitude="102.14" Latitude="19.89" Region="southeast-asia">
+      <Name>Luang Prabang</Name>
+      <Name>Vientiane</Name>
+    </People>
+    <People Id="people-cham" Name="Cham" Longitude="108.84" Latitude="13.87" Region="southeast-asia">
+      <Name>Vijaya</Name>
+      <Name>My Son</Name>
+      <Name>Tra Kieu</Name>
+    </People>
+    <People Id="people-funan" Name="Funan" Longitude="105.15" Latitude="10.25" Region="southeast-asia">
+      <Name>Oc Eo</Name>
+      <Name>Angkor Borei</Name>
+    </People>
+    <People Id="people-dong-son" Name="Đông Sơn culture" Longitude="105.78" Latitude="19.82" Region="southeast-asia">
+      <Name>Đông Sơn</Name>
+      <Name>Cổ Loa</Name>
+    </People>
+    <People Id="people-sa-huynh" Name="Sa Huỳnh culture" Longitude="109.05" Latitude="14.67" Region="southeast-asia">
+      <Name>Sa Huỳnh</Name>
+      <Name>Lai Nghi</Name>
+    </People>
+    <People Id="people-ban-chiang" Name="Ban Chiang culture" Longitude="103.36" Latitude="17.41" Region="southeast-asia">
+      <Name>Ban Chiang</Name>
+    </People>
+    <People Id="people-srivijaya" Name="Srivijaya" Longitude="104.76" Latitude="-2.99" Region="southeast-asia">
+      <Name>Palembang</Name>
+      <Name>Muaro Jambi</Name>
+    </People>
+    <People Id="people-sundanese" Name="Sundanese" Longitude="106.8" Latitude="-6.6" Region="southeast-asia">
+      <Name>Pakuan Pajajaran</Name>
+      <Name>Kawali</Name>
+    </People>
+    <People Id="people-balinese" Name="Balinese" Longitude="115.3" Latitude="-8.4" Region="southeast-asia">
+      <Name>Pejeng</Name>
+      <Name>Gelgel</Name>
+    </People>
+    <People Id="people-bugis" Name="Bugis" Longitude="120.33" Latitude="-4.54" Region="southeast-asia">
+      <Name>Watampone</Name>
+      <Name>Sengkang</Name>
+    </People>
+    <People Id="people-makassarese" Name="Makassarese" Longitude="119.46" Latitude="-5.2" Region="southeast-asia">
+      <Name>Somba Opu</Name>
+      <Name>Gowa</Name>
+    </People>
+    <People Id="people-acehnese" Name="Acehnese" Longitude="95.32" Latitude="5.55" Region="southeast-asia">
+      <Name>Banda Aceh</Name>
+      <Name>Samudra Pasai</Name>
+    </People>
+    <People Id="people-tausug" Name="Tausug" Longitude="121" Latitude="6.05" Region="southeast-asia">
+      <Name>Jolo</Name>
+      <Name>Maimbung</Name>
+    </People>
+    <People Id="people-cebuano" Name="Cebuano" Longitude="123.89" Latitude="10.3" Region="southeast-asia">
+      <Name>Sugbu</Name>
+      <Name>Mactan</Name>
+    </People>
+    <People Id="people-ifugao" Name="Ifugao" Longitude="121.06" Latitude="16.91" Region="southeast-asia">
+      <Name>Kiangan</Name>
+      <Name>Banaue</Name>
+    </People>
+    <People Id="people-chamorro" Name="Chamorro" Longitude="144.75" Latitude="13.47" Region="oceania">
+      <Name>Hagåtña</Name>
+      <Name>Ritidian</Name>
+    </People>
+    <People Id="people-carolinian" Name="Carolinian" Longitude="145.75" Latitude="15.18" Region="oceania">
+      <Name>Garapan</Name>
+      <Name>Satawal</Name>
+    </People>
+    <People Id="people-palauans" Name="Palauans" Longitude="134.62" Latitude="7.5" Region="oceania">
+      <Name>Koror</Name>
+      <Name>Badrulchau</Name>
+    </People>
+    <People Id="people-yapese" Name="Yapese" Longitude="138.13" Latitude="9.52" Region="oceania">
+      <Name>Gachpar</Name>
+    </People>
+    <People Id="people-pohnpeians" Name="Pohnpeians" Longitude="158.33" Latitude="6.84" Region="oceania">
+      <Name>Nan Madol</Name>
+      <Name>Sokehs</Name>
+    </People>
+    <People Id="people-kosraeans" Name="Kosraeans" Longitude="163.02" Latitude="5.34" Region="oceania">
+      <Name>Leluh</Name>
+      <Name>Menka</Name>
+    </People>
+    <People Id="people-samoans" Name="Samoans" Longitude="-171.77" Latitude="-13.82" Region="oceania">
+      <Name>Mulifanua</Name>
+      <Name>Sapapali'i</Name>
+    </People>
+    <People Id="people-fijians" Name="Fijians" Longitude="178.84" Latitude="-17.68" Region="oceania">
+      <Name>Levuka</Name>
+      <Name>Bau</Name>
+    </People>
+    <People Id="people-niueans" Name="Niueans" Longitude="-169.92" Latitude="-19.06" Region="oceania">
+      <Name>Alofi</Name>
+      <Name>Hakupu</Name>
+    </People>
+    <People Id="people-rapanui" Name="Rapanui" Longitude="-109.43" Latitude="-27.15" Region="oceania">
+      <Name>Hanga Roa</Name>
+      <Name>Orongo</Name>
+    </People>
+    <People Id="people-maori" Name="Māori" Longitude="174.92" Latitude="-35.26" Region="oceania">
+      <Name>Rangihoua</Name>
+      <Name>Ōtātara</Name>
+    </People>
+    <People Id="people-moriori" Name="Moriori" Longitude="-176.55" Latitude="-43.95" Region="oceania">
+      <Name>Manukau</Name>
+      <Name>Te Awapatiki</Name>
+    </People>
+    <People Id="people-kanak" Name="Kanak" Longitude="165.63" Latitude="-21.68" Region="oceania">
+      <Name>Oundjo</Name>
+      <Name>Koné</Name>
+    </People>
+    <People Id="people-motu" Name="Motu" Longitude="147.15" Latitude="-9.48" Region="oceania">
+      <Name>Hanuabada</Name>
+      <Name>Porebada</Name>
+    </People>
+    <People Id="people-gunditjmara" Name="Gunditjmara" Longitude="141.88" Latitude="-38.06" Region="oceania">
+      <Name>Budj Bim</Name>
+      <Name>Tae Rak</Name>
+    </People>
+    <People Id="people-wurundjeri" Name="Wurundjeri" Longitude="145" Latitude="-37.75" Region="oceania">
+      <Name>Sunbury earth rings</Name>
+      <Name>Coranderrk</Name>
+    </People>
+    <People Id="people-noongar" Name="Noongar" Longitude="115.86" Latitude="-31.95" Region="oceania">
+      <Name>Walyunga</Name>
+    </People>
+    <People Id="people-naqada" Name="Naqada culture" Longitude="32.72" Latitude="25.9" Region="nile-horn">
+      <Name>Naqada</Name>
+      <Name>Hierakonpolis</Name>
+    </People>
+    <People Id="people-badarian" Name="Badarian culture" Longitude="31.42" Latitude="26.99" Region="nile-horn">
+      <Name>El-Badari</Name>
+      <Name>Mostagedda</Name>
+    </People>
+    <People Id="people-a-group" Name="Nubian A-Group" Longitude="31.93" Latitude="22.24" Region="nile-horn">
+      <Name>Qustul</Name>
+      <Name>Seyala</Name>
+    </People>
+    <People Id="people-c-group" Name="Nubian C-Group" Longitude="32.75" Latitude="22.25" Region="nile-horn">
+      <Name>Aniba</Name>
+      <Name>Faras</Name>
+    </People>
+    <People Id="people-blemmyes" Name="Blemmyes" Longitude="34.6" Latitude="23.96" Region="nile-horn">
+      <Name>Berenike</Name>
+      <Name>Kalabsha</Name>
+    </People>
+    <People Id="people-nobatia" Name="Nobatia" Longitude="31.49" Latitude="22.34" Region="nile-horn">
+      <Name>Faras</Name>
+      <Name>Qasr Ibrim</Name>
+    </People>
+    <People Id="people-makuria" Name="Makuria" Longitude="30.75" Latitude="18.22" Region="nile-horn">
+      <Name>Old Dongola</Name>
+      <Name>Banganarti</Name>
+    </People>
+    <People Id="people-alodia" Name="Alodia" Longitude="32.62" Latitude="15.52" Region="nile-horn">
+      <Name>Soba</Name>
+    </People>
+    <People Id="people-aksumites" Name="Aksumites" Longitude="38.72" Latitude="14.13" Region="nile-horn">
+      <Name>Aksum</Name>
+      <Name>Adulis</Name>
+    </People>
+    <People Id="people-zagwe" Name="Zagwe" Longitude="39.05" Latitude="12.03" Region="nile-horn">
+      <Name>Lalibela</Name>
+    </People>
+    <People Id="people-afar" Name="Afar" Longitude="40.6" Latitude="11.8" Region="nile-horn">
+      <Name>Asaita</Name>
+      <Name>Tadjoura</Name>
+    </People>
+    <People Id="people-adal" Name="Adal" Longitude="43.47" Latitude="11.36" Region="nile-horn">
+      <Name>Zeila</Name>
+      <Name>Harar</Name>
+    </People>
+    <People Id="people-mauri" Name="Mauri" Longitude="-5.81" Latitude="35.17" Region="north-africa">
+      <Name>Volubilis</Name>
+      <Name>Lixus</Name>
+    </People>
+    <People Id="people-gaetuli" Name="Gaetuli" Longitude="3" Latitude="33" Region="north-africa">
+      <Name>Dimmidi</Name>
+    </People>
+    <People Id="people-nasamones" Name="Nasamones" Longitude="21.87" Latitude="29.12" Region="north-africa">
+      <Name>Augila</Name>
+    </People>
+    <People Id="people-ghirza" Name="Ghirza community" Longitude="14.57" Latitude="30.95" Region="north-africa">
+      <Name>Ghirza</Name>
+    </People>
+    <People Id="people-zenata" Name="Zenata" Longitude="5.73" Latitude="34.85" Region="north-africa">
+      <Name>Tahert</Name>
+      <Name>Sijilmasa</Name>
+    </People>
+    <People Id="people-sanhaja" Name="Sanhaja" Longitude="-13.02" Latitude="20.56" Region="north-africa">
+      <Name>Azougui</Name>
+    </People>
+    <People Id="people-kutama" Name="Kutama" Longitude="5.77" Latitude="36.45" Region="north-africa">
+      <Name>Ikjan</Name>
+    </People>
+    <People Id="people-masmuda" Name="Masmuda" Longitude="-7.93" Latitude="31" Region="north-africa">
+      <Name>Tinmel</Name>
+    </People>
+    <People Id="people-tuareg" Name="Tuareg" Longitude="8.08" Latitude="23.49" Region="north-africa">
+      <Name>Agadez</Name>
+      <Name>Tadmekka</Name>
+    </People>
+    <People Id="people-soninke" Name="Soninke" Longitude="-10.9" Latitude="15.67" Region="west-africa">
+      <Name>Koumbi Saleh</Name>
+      <Name>Dia</Name>
+    </People>
+    <People Id="people-sosso" Name="Sosso" Longitude="-7.2" Latitude="13" Region="west-africa">
+      <Name>Sosso</Name>
+    </People>
+    <People Id="people-wolof" Name="Wolof" Longitude="-15.6" Latitude="15.4" Region="west-africa">
+      <Name>Yang-Yang</Name>
+      <Name>Linguère</Name>
+    </People>
+    <People Id="people-serer" Name="Serer" Longitude="-16.3" Latitude="14.35" Region="west-africa">
+      <Name>Diakhao</Name>
+      <Name>Sine Ngayène</Name>
+    </People>
+    <People Id="people-fulani" Name="Fulani" Longitude="-12.2" Latitude="10.7" Region="west-africa">
+      <Name>Timbo</Name>
+      <Name>Fugumba</Name>
+    </People>
+    <People Id="people-hausa" Name="Hausa" Longitude="8.52" Latitude="12" Region="west-africa">
+      <Name>Kano</Name>
+      <Name>Daura</Name>
+      <Name>Zaria</Name>
+    </People>
+    <People Id="people-kanuri" Name="Kanuri" Longitude="13.6" Latitude="12.6" Region="west-africa">
+      <Name>Ngazargamu</Name>
+      <Name>Kukawa</Name>
+    </People>
+    <People Id="people-yoruba" Name="Yoruba" Longitude="4.56" Latitude="7.49" Region="west-africa">
+      <Name>Ile-Ife</Name>
+      <Name>Oyo-Ile</Name>
+    </People>
+    <People Id="people-edo" Name="Edo" Longitude="5.62" Latitude="6.34" Region="west-africa">
+      <Name>Benin City</Name>
+      <Name>Udo</Name>
+    </People>
+    <People Id="people-igbo" Name="Igbo" Longitude="6.9" Latitude="6.17" Region="west-africa">
+      <Name>Igbo-Ukwu</Name>
+      <Name>Nri</Name>
+    </People>
+    <People Id="people-akan" Name="Akan" Longitude="-1.62" Latitude="6.69" Region="west-africa">
+      <Name>Kumasi</Name>
+      <Name>Bono Manso</Name>
+    </People>
+    <People Id="people-mossi" Name="Mossi" Longitude="-1.52" Latitude="12.37" Region="west-africa">
+      <Name>Ouagadougou</Name>
+      <Name>Tenkodogo</Name>
+    </People>
+    <People Id="people-dagomba" Name="Dagomba" Longitude="-0.01" Latitude="9.44" Region="west-africa">
+      <Name>Yendi</Name>
+      <Name>Yendi Dabari</Name>
+    </People>
+    <People Id="people-jukun" Name="Jukun" Longitude="9.85" Latitude="7.87" Region="west-africa">
+      <Name>Wukari</Name>
+      <Name>Kororofa</Name>
+    </People>
+    <People Id="people-tichitt" Name="Tichitt tradition" Longitude="-9.5" Latitude="18.45" Region="west-africa">
+      <Name>Dhar Tichitt</Name>
+      <Name>Dhar Walata</Name>
+    </People>
+    <People Id="people-djenne-djenno" Name="Djenné-Djenno culture" Longitude="-4.55" Latitude="13.89" Region="west-africa">
+      <Name>Djenné-Djenno</Name>
+      <Name>Hambarketolo</Name>
+    </People>
+    <People Id="people-luba" Name="Luba" Longitude="26.8" Latitude="-8.2" Region="central-south-africa">
+      <Name>Mwibele</Name>
+      <Name>Kamilamba</Name>
+    </People>
+    <People Id="people-lunda" Name="Lunda" Longitude="22.6" Latitude="-8.7" Region="central-south-africa">
+      <Name>Musumba</Name>
+    </People>
+    <People Id="people-kuba" Name="Kuba" Longitude="21.42" Latitude="-4.86" Region="central-south-africa">
+      <Name>Mushenge</Name>
+    </People>
+    <People Id="people-ndongo" Name="Ndongo" Longitude="14.2" Latitude="-9.4" Region="central-south-africa">
+      <Name>Kabasa</Name>
+      <Name>Pungo Andongo</Name>
+    </People>
+    <People Id="people-matamba" Name="Matamba" Longitude="16.17" Latitude="-9.53" Region="central-south-africa">
+      <Name>Matamba</Name>
+    </People>
+    <People Id="people-loango" Name="Loango" Longitude="11.81" Latitude="-4.64" Region="central-south-africa">
+      <Name>Bwali</Name>
+    </People>
+    <People Id="people-buganda" Name="Buganda" Longitude="32.58" Latitude="0.31" Region="central-south-africa">
+      <Name>Kasubi</Name>
+      <Name>Mengo</Name>
+    </People>
+    <People Id="people-bunyoro" Name="Bunyoro" Longitude="31.35" Latitude="1.43" Region="central-south-africa">
+      <Name>Mparo</Name>
+      <Name>Bigo</Name>
+    </People>
+    <People Id="people-rwanda" Name="Kingdom of Rwanda" Longitude="29.74" Latitude="-2.35" Region="central-south-africa">
+      <Name>Nyanza</Name>
+    </People>
+    <People Id="people-merina" Name="Merina" Longitude="47.56" Latitude="-18.76" Region="central-south-africa">
+      <Name>Ambohimanga</Name>
+      <Name>Antananarivo</Name>
+    </People>
+    <People Id="people-betsimisaraka" Name="Betsimisaraka" Longitude="49.4" Latitude="-17.38" Region="central-south-africa">
+      <Name>Fenoarivo Atsinanana</Name>
+    </People>
+    <People Id="people-sakalava" Name="Sakalava" Longitude="44.27" Latitude="-20.28" Region="central-south-africa">
+      <Name>Mahabo</Name>
+      <Name>Belo sur Tsiribihina</Name>
+    </People>
+    <People Id="people-mutapa" Name="Mutapa" Longitude="31.69" Latitude="-16.83" Region="central-south-africa">
+      <Name>Zvongombe</Name>
+      <Name>Mount Fura</Name>
+    </People>
+    <People Id="people-torwa" Name="Torwa" Longitude="28.43" Latitude="-20.16" Region="central-south-africa">
+      <Name>Khami</Name>
+    </People>
+    <People Id="people-venda" Name="Venda" Longitude="29.76" Latitude="-22.99" Region="central-south-africa">
+      <Name>Dzata</Name>
+      <Name>Mapungubwe</Name>
+    </People>
+    <People Id="people-sotho" Name="Basotho" Longitude="27.67" Latitude="-29.36" Region="central-south-africa">
+      <Name>Thaba Bosiu</Name>
+      <Name>Butha-Buthe</Name>
+    </People>
+    <People Id="people-tswana" Name="Tswana" Longitude="26.7" Latitude="-25.11" Region="central-south-africa">
+      <Name>Kaditshwene</Name>
+      <Name>Dithakong</Name>
+    </People>
+    <People Id="people-xhosa" Name="Xhosa" Longitude="27.25" Latitude="-32.88" Region="central-south-africa">
+      <Name>Gcuwa</Name>
+      <Name>Qonce</Name>
+    </People>
+    <People Id="people-ndebele" Name="Ndebele" Longitude="28.58" Latitude="-20.15" Region="central-south-africa">
+      <Name>Bulawayo</Name>
+      <Name>Mhlahlandlela</Name>
+    </People>
+    <People Id="people-swazi" Name="Swazi" Longitude="31.21" Latitude="-26.45" Region="central-south-africa">
+      <Name>Lobamba</Name>
+      <Name>Nkanini</Name>
+    </People>
+  </Peoples>
+</Geography>

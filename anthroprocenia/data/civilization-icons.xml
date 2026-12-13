@@ -250,6 +250,18 @@
     <Row ID="UNIT_ANTHRO_INNU_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_innu_1.png" />
     <Row ID="UNIT_ANTHRO_INNU_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_innu_2.png" />
     <Row ID="UNIT_ANTHRO_INNU_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_innu_3.png" />
+    <Row ID="CIVILIZATION_ANTHRO_OSHARA" Path="fs://game/anthroprocenia/art/civilizations/oshara.png" />
+    <Row ID="cult_anthro_oshara" Path="fs://game/anthroprocenia/art/civilizations/oshara.png" />
+    <Row ID="CIVILIZATION_ANTHRO_OSHARA" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_oshara.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_OSHARA" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_oshara.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_OSHARA" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_oshara.png" />
+    <Row ID="BUILDING_ANTHRO_OSHARA_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_oshara_1.png" />
+    <Row ID="BUILDING_ANTHRO_OSHARA_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_oshara_2.png" />
+    <Row ID="QUARTER_ANTHRO_OSHARA" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_oshara.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_OSHARA" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_oshara.png" />
+    <Row ID="UNIT_ANTHRO_OSHARA_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_oshara_1.png" />
+    <Row ID="UNIT_ANTHRO_OSHARA_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_oshara_2.png" />
+    <Row ID="UNIT_ANTHRO_OSHARA_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_oshara_3.png" />
     <Row ID="CIVILIZATION_ANTHRO_FLORENCE" Path="fs://game/anthroprocenia/art/civilizations/florence.png" />
     <Row ID="cult_anthro_florence" Path="fs://game/anthroprocenia/art/civilizations/florence.png" />
     <Row ID="CIVILIZATION_ANTHRO_FLORENCE" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_florence.png" IconSize="1080" />
@@ -848,5 +860,18 @@
     <Row ID="UNIT_ANTHRO_HAIDA_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_haida_2.png" />
     <Row ID="UNIT_ANTHRO_HAIDA_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_haida_3.png" />
     <Row ID="UNIT_ANTHRO_HAIDA_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_haida_4.png" />
+    <Row ID="CIVILIZATION_ANTHRO_APACHE" Path="fs://game/anthroprocenia/art/civilizations/apache.png" />
+    <Row ID="cult_anthro_apache" Path="fs://game/anthroprocenia/art/civilizations/apache.png" />
+    <Row ID="CIVILIZATION_ANTHRO_APACHE" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_apache.png" IconSize="1080" />
+    <Row ID="CIVILIZATION_ANTHRO_APACHE" Context="BACKGROUND" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_apache.png" IconSize="720" />
+    <Row ID="CIVILIZATION_ANTHRO_APACHE" Context="BACKGROUND_VERT" Path="fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_apache.png" />
+    <Row ID="BUILDING_ANTHRO_APACHE_1" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_apache_1.png" />
+    <Row ID="BUILDING_ANTHRO_APACHE_2" Path="fs://game/anthroprocenia/art/civilizations/icons/building_anthro_apache_2.png" />
+    <Row ID="QUARTER_ANTHRO_APACHE" Path="fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_apache.png" />
+    <Row ID="IMPROVEMENT_ANTHRO_APACHE" Path="fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_apache.png" />
+    <Row ID="UNIT_ANTHRO_APACHE_1" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_apache_1.png" />
+    <Row ID="UNIT_ANTHRO_APACHE_2" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_apache_2.png" />
+    <Row ID="UNIT_ANTHRO_APACHE_3" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_apache_3.png" />
+    <Row ID="UNIT_ANTHRO_APACHE_4" Path="fs://game/anthroprocenia/art/civilizations/icons/unit_anthro_apache_4.png" />
   </IconDefinitions>
 </Database>

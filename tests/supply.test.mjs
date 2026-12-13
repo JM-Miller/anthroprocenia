@@ -1,8 +1,8 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { SUPPLY_LINE, FOOD_SHIPMENT, supplyUnitKey, unitSupplyStatus } from '../anthroprocenia/ui/units/anthroprocenia-supply.js';
+import { SUPPLY_LINE, FOOD_SHIPMENT, WEAPONS_SHIPMENT, supplyUnitKey, unitSupplyStatus, supplyAttritionPlan, weaponsDamagePlan } from '../anthroprocenia/ui/units/anthroprocenia-supply.js';
 
-test('only packed food in a friendly Supply Line supplies units within one tile, including carrier cargo', () => {
+test('loose and packed friendly Food supplies units within one tile, including carrier cargo', () => {
   const unit = (id, owner, x, type = 'UNIT_SETTLER', onMap = true) =>
     ({ id: { id, owner }, location: { x, y: 0 }, type, onMap });
   const supply = unit(1, 0, 0, SUPPLY_LINE), food = unit(2, 0, -1, FOOD_SHIPMENT, false);
@@ -18,6 +18,19 @@ test('only packed food in a friendly Supply Line supplies units within one tile,
   assert.equal(status.has(supplyUnitKey(absent.id)), false);
   food.onMap = true;
   assert.equal(check().get(supplyUnitKey(near.id)), false);
+  food.location.x = 0;
+  assert.equal(check().get(supplyUnitKey(near.id)), true);
   food.onMap = false; supply.type = 'UNIT_ARMY_COMMANDER';
-  assert.equal(check().get(supplyUnitKey(near.id)), false);
+  assert.equal(check().get(supplyUnitKey(near.id)), true);
+});
+
+test('unpacked Food absorbs friendly attrition with the same finite health budget, but loose Weapons do not arm units', () => {
+  const food = { id: { owner: 0, id: 1 }, type: FOOD_SHIPMENT, onMap: true, location: { x: 0 }, hp: 12 };
+  const warrior = { id: { owner: 0, id: 2 }, type: 'UNIT_WARRIOR', onMap: true, location: { x: 1 }, hp: 100 };
+  const weapons = { ...food, id: { owner: 0, id: 3 }, type: WEAPONS_SHIPMENT, hp: 100 };
+  const distance = (a, b) => Math.abs(a.x - b.x);
+  const damage = supplyAttritionPlan([food, warrior], new Map(), distance, (_id, min) => min, 2);
+  assert.equal(damage.get(supplyUnitKey(food.id)), 12);
+  assert.equal(damage.get(supplyUnitKey(warrior.id)), 3);
+  assert.equal(weaponsDamagePlan([food, warrior, weapons], warrior.id, 10, distance).size, 0);
 });

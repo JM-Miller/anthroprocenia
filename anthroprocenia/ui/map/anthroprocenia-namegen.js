@@ -54,6 +54,13 @@ const FAMILIES = {
 // Unknown Orinoco languages use the neutral fictional palette, not Caribbean Taino names.
 FAMILIES.orinoco = { ...FAMILIES.generic, s: ['Saladero', 'Barrancas', 'Parmana', 'Ronquin'],
   p: ['Saladero', 'Barrancas', 'Parmana', 'Ronquin', 'La Gruta', 'Corozal', 'Cotua', 'Arauquin'] };
+// No Oshara language survives: given names come from the neutral fictional palette, bynames are descriptive English,
+// and places are the modern names of the tradition's archaeological localities.
+FAMILIES.oshara = { a: [''], b: [''],
+  m: Array.from({ length: 16 }, (_, i) => generatedGiven('generic', false, `oshara${i}`)),
+  f: Array.from({ length: 16 }, (_, i) => generatedGiven('generic', true, `oshara${i}`)),
+  s: ['Dart Maker', 'Basket Weaver', 'Seed Gatherer', 'Sandal Maker', 'Trail Finder', 'Hearth Keeper'],
+  p: ['Arroyo Cuervo', 'Rio Puerco', 'Chaco Wash', 'San Juan Basin', 'Armijo Rockshelter', 'En Medio Shelter', 'La Bajada', 'Gallegos Mesa'] };
 
 // These smaller pools retain whole attested names instead of combining unrelated language families.
 for (const [family, male, female, surnames, places] of [
@@ -72,6 +79,7 @@ for (const [family, male, female, surnames, places] of [
   ['purupecha', ['Tariacuri', 'Tangaxoan', 'Hiripan', 'Ticatame'], ['Maria', 'Juana', 'Catalina', 'Ana'], ['Cuiriz', 'Tzintzun', 'Huerta', 'Ramos'], ['Tzintzuntzan', 'Ihuatzio', 'Patzcuaro', 'Cheran']],
   ['guatemalan', ['Pablo', 'Mateo', 'Jacinto', 'Juan'], ['Maria', 'Juana', 'Antonia', 'Petrona'], ['Ajpop', 'Caal', 'Choc', 'Perez'], ['Quetzaltenango', 'Totonicapan', 'Coban', 'Solola']],
   ['haida', ['Charles', 'John', 'Robert', 'William'], ['Florence', 'Isabella', 'Eda', 'Mary'], ['Edenshaw', 'Davidson', 'Reid', 'Brown'], ['Skidegate', 'Old Massett', 'Tanu', 'Hiellen']],
+  ['apache', ['Cochise', 'Victorio', 'Naiche', 'Alchesay'], ['Lozen', 'Dahteste', 'Gouyen', 'Ishton'], ['Chino', 'Kaywaykla', 'Lupe', 'Daklugie'], ['Whiteriver', 'Cibecue', 'Mescalero', 'Dulce']],
   ['kanienkeha', ['Thayendanegea', 'Teyoninhokarawen', 'Ayonwahta'], ['Konwatsiatsienni', 'Tekakwitha', 'Kateri'], ['Karonghyontye', 'Orenhyatekha', 'Satekariwate'], ['Kahnawake', 'Kanatsiohareke', 'Akwesasne']],
   ['akan', ['Kofi', 'Kwame', 'Kwesi', 'Kwadwo', 'Yaw'], ['Akua', 'Abena', 'Afia', 'Ama', 'Yaa'], ['Bonsu', 'Osei', 'Opoku', 'Agyeman'], ['Kumasi', 'Mampong', 'Bekwai', 'Ejisu']],
   ['magyar', ['Istvan', 'Lajos', 'Ferenc', 'Laszlo'], ['Ilona', 'Erzsebet', 'Judit', 'Eszter'], ['Nagy', 'Kovacs', 'Szabo', 'Toth'], ['Szeged', 'Debrecen', 'Pecs', 'Gyor']],
@@ -89,6 +97,7 @@ const CULTURE_BY_CIV = {
   ANTHROGAELS: 'irish', ANTHROIRELAND: 'irish', ANTHROIRELANDMODERN: 'irish', ANTHROCALEDONIA: 'celtic', ANTHROATHABASKANS: 'dene',
   ANTHRONAHUATL: 'nahuatl', ANTHROALGONQUIN: 'algonquin', ANTHROINNU: 'innu',
   ANTHROPURUPECHA: 'purupecha', ANTHROINUIT: 'inuit', ANTHROGUATEMALA: 'guatemalan', ANTHROHAIDA: 'haida',
+  ANTHROOSHARA: 'oshara', OSHARA: 'oshara', ANTHROAPACHE: 'apache', APACHE: 'apache',
   ANTHROBRITONS: 'celtic', ANTHROSUEBI: 'germanic', ANTHROWAGADU: 'mande',
   ANTHROJAVANESE: 'austronesian', ANTHROSLAVIC: 'slavic',
   ANTHROMADAGASCAR: 'malagasy', MADAGASCAR: 'malagasy',

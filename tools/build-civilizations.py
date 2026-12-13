@@ -41,6 +41,8 @@ LEADER_MATCHES = {
     "INUIT": [("HARRIET_TUBMAN", "GEOGRAPHIC"), ("IBN_BATTUTA", "GEOGRAPHIC")],
     "GUATEMALA": [("LAFAYETTE", "DIPLOMATIC"), ("BENJAMIN_FRANKLIN", "SCIENTIFIC")],
     "HAIDA": [("HARRIET_TUBMAN", "GEOGRAPHIC"), ("JOSE_RIZAL", "ECONOMIC")],
+    "OSHARA": [("HARRIET_TUBMAN", "GEOGRAPHIC"), ("PACHACUTI", "CULTURAL")],
+    "APACHE": [("HARRIET_TUBMAN", "GEOGRAPHIC"), ("TRUNG_TRAC", "MILITARISTIC")],
     "BRITONS": [("CATHERINE", "CULTURAL"), ("CHARLEMAGNE", "MILITARISTIC")],
     "SUEBI": [("FRIEDRICH", "MILITARISTIC"), ("CHARLEMAGNE", "EXPANSIONIST")],
     "XIONGNU": [("XERXES", "EXPANSIONIST"), ("AMINA", "ECONOMIC")],
@@ -222,6 +224,11 @@ def generate(base, allow_missing_art=False):
                     "connected": f"+{amount} {yield_name.title()} per connected settlement",
                     "worker": f"+{amount} {yield_name.title()} per Specialist"}[effect]
             return city, "EFFECT_CITY_ADJUST_" + suffix, {"YieldType": "YIELD_" + yield_name, "Amount": amount}, reqs, text
+        if effect == "specialistRefund":
+            if scope != "player":
+                raise ValueError(f"{effect} requires a player owner")
+            percent, = values
+            return city, "EFFECT_CITY_ADD_FOOD_AFTER_GROWTH_EVENT", {"Percent": percent, "Worker": "true"}, reqs, f"Refund {percent}% of Food when a city grows by adding a Specialist"
         if effect == "plot":
             yield_name, amount, terrain = values
             conditions = {
@@ -263,6 +270,15 @@ def generate(base, allow_missing_art=False):
             }
             labels = {"attack": "when attacking", "defend": "when defending", "coast": "on Coast tiles"}
             return "COLLECTION_UNIT_COMBAT", "EFFECT_ADJUST_UNIT_STRENGTH_MODIFIER", {"Amount": amount}, [conditions[condition]], f"+{amount} Combat Strength {labels[condition]}"
+        if effect in ["seeFeatures", "seeTerrain", "ignoreControl"]:
+            if scope != "unit":
+                raise ValueError(f"{effect} requires a unit owner")
+            suffix, argument, text = {
+                "seeFeatures": ("SEE_THROUGH_FEATURES", "CanSee", "Sight is not blocked by vegetation"),
+                "seeTerrain": ("SEE_THROUGH_TERRAIN", "CanSee", "Sight is not blocked by terrain"),
+                "ignoreControl": ("IGNORE_ZOC", "Ignore", "Ignore enemy Zones of Control"),
+            }[effect]
+            return unit, "EFFECT_ADJUST_UNIT_" + suffix, {argument: "true"}, reqs, text
         if effect in ["move", "sight", "heal", "ignore"]:
             suffix = {"move": "EFFECT_UNIT_ADJUST_MOVEMENT", "sight": "EFFECT_ADJUST_UNIT_SIGHT",
                       "heal": "EFFECT_UNIT_ADJUST_HEAL_PER_TURN", "ignore": "EFFECT_UNIT_ADJUST_IGNORE_MOVEMENT_OBSTACLE"}[effect]

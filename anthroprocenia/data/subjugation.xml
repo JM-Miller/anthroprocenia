@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+  <Types>
+    <Row Type="DIPLOMACY_ACTION_ANTHRO_SUBJUGATION" Kind="KIND_DIPLOMACY_ACTION"/>
+    <Row Type="DIPLOMACY_ANTHRO_SUBJUGATION_ACTIVE" Kind="KIND_DIPLOMACY_ACTION_STAGE"/>
+  </Types>
+  <DiplomacyActions>
+    <Row DiplomacyActionType="DIPLOMACY_ACTION_ANTHRO_SUBJUGATION" Name="LOC_ANTHRO_SUBJUGATION" Description="LOC_ANTHRO_SUBJUGATION_TERMS" RequestString="LOC_ANTHRO_SUBJUGATION_REQUEST" AllyOnly="true" AlwaysNotifyTarget="true" BaseTokenCost="0" BaseDuration="1" SingleInstanceProject="false" Symmetrical="true" IsMutualSupport="true" UIIconPath="blp:dip_pod_alliance"/>
+  </DiplomacyActions>
+  <DiplomaticActionValidTokens>
+    <Row DiplomacyActionType="DIPLOMACY_ACTION_ANTHRO_SUBJUGATION" TokenType="DIPLOMACY_TOKEN_GLOBAL"/>
+  </DiplomaticActionValidTokens>
+  <DiplomaticActionInfluenceCosts>
+    <Row DiplomacyActionType="DIPLOMACY_ACTION_ANTHRO_SUBJUGATION" InfCostFriendly="0" InfCostHelpful="0"/>
+  </DiplomaticActionInfluenceCosts>
+  <DiplomacyBonusEnvoyData>
+    <Row DiplomacyActionType="DIPLOMACY_ACTION_ANTHRO_SUBJUGATION" InitialUnfriendly="0" InitialFriendly="0" TargetUnfriendly="0" TargetFriendly="0"/>
+  </DiplomacyBonusEnvoyData>
+  <DiplomaticActionStages>
+    <Row DiplomacyActionType="DIPLOMACY_ACTION_ANTHRO_SUBJUGATION" StageType="DIPLOMACY_ANTHRO_SUBJUGATION_ACTIVE" ProgressRequirement="0" Name="LOC_ANTHRO_SUBJUGATION" Description="LOC_ANTHRO_SUBJUGATION_TERMS"/>
+  </DiplomaticActionStages>
+  <DiplomaticProjects_UI_Data>
+    <Row DiplomacyActionType="DIPLOMACY_ACTION_ANTHRO_SUBJUGATION" DiplomacyActionGroup="DIPLOMACY_ACTION_GROUP_UNIQUE" PlayerOperationType="COOPERATIVE_YIELDS_DIPLOMATIC_ACTION" Target1Type="DIPLOMACY_TARGET_PLAYER" Target2Type="DIPLOMACY_TARGET_NONE" MaxNumEnvoys="1" MinNumVirtEnvoys="1" MaxNumVirtEnvoys="1" MaxNumSupportEnvoys="0" MaxNumOpposeEnvoys="0" Description="LOC_ANTHRO_SUBJUGATION_TERMS" ActiveDescription="LOC_ANTHRO_SUBJUGATION_TERMS"/>
+  </DiplomaticProjects_UI_Data>
+  <DiplomaticActionResponses>
+    <Row DiplomacyActionType="DIPLOMACY_ACTION_ANTHRO_SUBJUGATION" DiplomaticResponseType="DIPLOMACY_RESPONSE_ACCEPT" Name="LOC_DIPLOMACY_RESPONSE_ACCEPT" Description="LOC_ANTHRO_SUBJUGATION_TERMS"/>
+    <Row DiplomacyActionType="DIPLOMACY_ACTION_ANTHRO_SUBJUGATION" DiplomaticResponseType="DIPLOMACY_RESPONSE_REJECT" Name="LOC_DIPLOMACY_RESPONSE_REJECT" Description="LOC_ANTHRO_SUBJUGATION_REJECT"/>
+  </DiplomaticActionResponses>
+  <TraitModifiers>
+    <Row TraitType="TRAIT_LEADER_IBN_BATTUTA_ABILITY" ModifierId="ANTHRO_IBN_BATTUTA_FREE_MAPS"/>
+  </TraitModifiers>
+</Database>

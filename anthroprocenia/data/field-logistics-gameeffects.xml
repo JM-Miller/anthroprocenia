@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameEffects xmlns="GameEffects">
+  <Modifier id="MOD_ANTHRO_AMMUNITION_PAIR" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_ADJUST_UNIT_NUM_ATTACKS" subject-stack-limit="1">
+    <OwnerRequirements><Requirement type="REQUIREMENT_COLLECTION_COUNT_ATLEAST">
+      <Argument name="Count">2</Argument><Argument name="CollectionType">COLLECTION_PLAYER_UNITS</Argument>
+      <Argument name="RequirementSetId">REQSET_ANTHRO_ARMY_AMMUNITION</Argument>
+    </Requirement></OwnerRequirements>
+    <SubjectRequirements><Requirement type="REQUIREMENT_PLOT_IN_COMMAND_RADIUS"/>
+      <Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_RANGED_ATTACK</Argument></Requirement>
+    </SubjectRequirements><Argument name="Amount">1</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_SHOCK_PAIR" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_ADJUST_UNIT_ATTACK_RANGE" subject-stack-limit="1">
+    <OwnerRequirements><Requirement type="REQUIREMENT_COLLECTION_COUNT_ATLEAST">
+      <Argument name="Count">2</Argument><Argument name="CollectionType">COLLECTION_PLAYER_UNITS</Argument>
+      <Argument name="RequirementSetId">REQSET_ANTHRO_ARMY_SHOCK</Argument>
+    </Requirement></OwnerRequirements>
+    <SubjectRequirements><Requirement type="REQUIREMENT_PLOT_IN_COMMAND_RADIUS"/>
+      <Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_RANGED_ATTACK</Argument></Requirement>
+    </SubjectRequirements><Argument name="Amount">1</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_MISSIONARY_DISCOVERY" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_GRANT_YIELD" permanent="true">
+    <OwnerRequirements><Requirement type="REQUIREMENT_COLLECTION_COUNT_ATLEAST">
+      <Argument name="Count">1</Argument><Argument name="CollectionType">COLLECTION_PLAYER_UNITS</Argument>
+      <Argument name="RequirementSetId">REQSET_ANTHRO_MISSIONARY_LINES</Argument>
+    </Requirement></OwnerRequirements>
+    <SubjectRequirements><Requirement type="REQUIREMENT_PLAYER_PLOTS_REVEALED_ARE_X">
+      <Argument name="PlotsRevealed">1</Argument><Argument name="Repeatable">True</Argument>
+      <Argument name="ExcludeSharedVis">True</Argument>
+    </Requirement></SubjectRequirements>
+    <Argument name="YieldType">YIELD_CULTURE</Argument><Argument name="Amount">1</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_UNLOCK_VOLLEY" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_VOLLEY_DRILLS</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_UNLOCK_OBSERVERS" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_FORWARD_OBSERVERS</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_POLICY_VOLLEY" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_ADJUST_UNIT_NUM_ATTACKS">
+    <SubjectRequirements><Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_RANGED_ATTACK</Argument></Requirement></SubjectRequirements>
+    <Argument name="Amount">1</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_POLICY_OBSERVERS" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_ADJUST_UNIT_ATTACK_RANGE">
+    <SubjectRequirements><Requirement type="REQUIREMENT_UNIT_TAG_MATCHES"><Argument name="Tag">UNIT_CLASS_ANTHRO_RANGED_ATTACK</Argument></Requirement></SubjectRequirements>
+    <Argument name="Amount">1</Argument>
+  </Modifier>
+</GameEffects>

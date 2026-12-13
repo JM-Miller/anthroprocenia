@@ -1,0 +1,2457 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Progression>
+  <Node Id="tech-0-0" Name="Seed Keeping" Tree="Technology" Era="0" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="12" Scope="Global">
+    <Prerequisites />
+    <Groups />
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-0-1" Name="Kiln Firing" Tree="Technology" Era="0" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="16" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-0-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-0-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-0-2" Name="River Surveying" Tree="Technology" Era="0" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="20" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-0-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-0-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="tech-0-3" Name="Village Engineering" Tree="Technology" Era="0" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="24" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-0-1" />
+      <Ref Id="tech-0-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-0-1" />
+      </Group>
+      <Group>
+        <Ref Id="tech-0-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-0-0" Name="Oral Traditions" Tree="Civic" Era="0" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="12" Scope="Global">
+    <Prerequisites />
+    <Groups />
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-0-1" Name="Reciprocal Labor" Tree="Civic" Era="0" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="16" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-0-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-0-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-0-2" Name="Council Fires" Tree="Civic" Era="0" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="20" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-0-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-0-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="civic-0-3" Name="Village Compacts" Tree="Civic" Era="0" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="24" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-0-1" />
+      <Ref Id="civic-0-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-0-1" />
+      </Group>
+      <Group>
+        <Ref Id="civic-0-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-0-0" Name="Stone Spear" Tree="Unit" Era="0" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="2" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-0-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-0-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="1" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-0-0" Name="Elders' Council" Tree="Government" Era="0" Description="Central administration: +1 work, -1 Guard work." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-0-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-0-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="1" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-0-1" Name="Woven Shield" Tree="Unit" Era="0" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="4" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-0-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-0-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="2" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-0-1" Name="Village Assembly" Tree="Government" Era="0" Description="Deliberative administration: +1 gold, +1 knowledge, one extra policy slot." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-0-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-0-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Civilizations Era="0" />
+  <Node Id="tech-1-0" Name="Bronze Casting" Tree="Technology" Era="1" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="20" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-0-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-0-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-1-1" Name="Sail Weaving" Tree="Technology" Era="1" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="24" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-1-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-1-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-1-2" Name="Masonry" Tree="Technology" Era="1" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-1-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-1-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="tech-1-3" Name="Palace Workshops" Tree="Technology" Era="1" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="32" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-1-1" />
+      <Ref Id="tech-1-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-1-1" />
+      </Group>
+      <Group>
+        <Ref Id="tech-1-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-1-0" Name="Written Accounts" Tree="Civic" Era="1" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="20" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-0-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-0-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-1-1" Name="Temple Stewardship" Tree="Civic" Era="1" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="24" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-1-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-1-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-1-2" Name="Customary Law" Tree="Civic" Era="1" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-1-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-1-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="civic-1-3" Name="Royal Administration" Tree="Civic" Era="1" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="32" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-1-1" />
+      <Ref Id="civic-1-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-1-1" />
+      </Group>
+      <Group>
+        <Ref Id="civic-1-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-1-0" Name="Bronze Spear" Tree="Unit" Era="1" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="3" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-1-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-1-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="2" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-1-0" Name="Palace Court" Tree="Government" Era="1" Description="Central administration: +1 work, -1 Guard work." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-1-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-1-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="1" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-1-1" Name="Composite Bow" Tree="Unit" Era="1" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="5" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-1-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-1-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="3" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-1-1" Name="Temple Council" Tree="Government" Era="1" Description="Deliberative administration: +1 gold, +1 knowledge, one extra policy slot." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-1-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-1-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Civilizations Era="1" />
+  <Node Id="tech-2-0" Name="Iron Working" Tree="Technology" Era="2" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-1-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-1-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-2-1" Name="Alphabetic Scripts" Tree="Technology" Era="2" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="32" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-2-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-2-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-2-2" Name="Canal Building" Tree="Technology" Era="2" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-2-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-2-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="tech-2-3" Name="Urban Engineering" Tree="Technology" Era="2" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="40" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-2-1" />
+      <Ref Id="tech-2-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-2-1" />
+      </Group>
+      <Group>
+        <Ref Id="tech-2-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-2-0" Name="Public Assemblies" Tree="Civic" Era="2" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-1-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-1-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-2-1" Name="Citizen Service" Tree="Civic" Era="2" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="32" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-2-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-2-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-2-2" Name="Merchant Charters" Tree="Civic" Era="2" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-2-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-2-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="civic-2-3" Name="Codified Rights" Tree="Civic" Era="2" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="40" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-2-1" />
+      <Ref Id="civic-2-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-2-1" />
+      </Group>
+      <Group>
+        <Ref Id="civic-2-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-2-0" Name="Iron Spear" Tree="Unit" Era="2" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="4" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-2-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-2-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="3" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-2-0" Name="Citizen Republic" Tree="Government" Era="2" Description="Central administration: +1 work, -1 Guard work." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-2-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-2-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="1" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-2-1" Name="Lamellar Armor" Tree="Unit" Era="2" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="6" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-2-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-2-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="4" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-2-1" Name="Territorial Monarchy" Tree="Government" Era="2" Description="Deliberative administration: +1 gold, +1 knowledge, one extra policy slot." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-2-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-2-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Civilizations Era="2" />
+  <Node Id="tech-3-0" Name="Natural Philosophy" Tree="Technology" Era="3" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-2-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-2-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-3-1" Name="Mechanics" Tree="Technology" Era="3" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="40" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-3-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-3-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-3-2" Name="Aqueducts" Tree="Technology" Era="3" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="44" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-3-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-3-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="tech-3-3" Name="Applied Geometry" Tree="Technology" Era="3" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="48" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-3-1" />
+      <Ref Id="tech-3-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-3-1" />
+      </Group>
+      <Group>
+        <Ref Id="tech-3-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-3-0" Name="Rhetoric" Tree="Civic" Era="3" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-2-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-2-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-3-1" Name="Civil Service" Tree="Civic" Era="3" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="40" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-3-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-3-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-3-2" Name="Public Patronage" Tree="Civic" Era="3" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="44" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-3-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-3-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="civic-3-3" Name="Imperial Law" Tree="Civic" Era="3" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="48" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-3-1" />
+      <Ref Id="civic-3-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-3-1" />
+      </Group>
+      <Group>
+        <Ref Id="civic-3-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-3-0" Name="Steel Sword" Tree="Unit" Era="3" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="5" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-3-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-3-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="4" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-3-0" Name="Imperial Bureaucracy" Tree="Government" Era="3" Description="Central administration: +1 work, -1 Guard work." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-3-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-3-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="1" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-3-1" Name="Siege Crossbow" Tree="Unit" Era="3" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="7" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-3-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-3-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="5" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-3-1" Name="Federated Republic" Tree="Government" Era="3" Description="Deliberative administration: +1 gold, +1 knowledge, one extra policy slot." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-3-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-3-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Civilizations Era="3" />
+  <Node Id="tech-4-0" Name="Water Mills" Tree="Technology" Era="4" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="44" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-3-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-3-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-4-1" Name="Paper Making" Tree="Technology" Era="4" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="48" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-4-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-4-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-4-2" Name="Steel Forging" Tree="Technology" Era="4" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="52" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-4-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-4-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="tech-4-3" Name="Scholastic Instruments" Tree="Technology" Era="4" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="56" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-4-1" />
+      <Ref Id="tech-4-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-4-1" />
+      </Group>
+      <Group>
+        <Ref Id="tech-4-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-4-0" Name="Monastic Learning" Tree="Civic" Era="4" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="44" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-3-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-3-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-4-1" Name="Guild Charters" Tree="Civic" Era="4" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="48" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-4-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-4-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-4-2" Name="Estate Councils" Tree="Civic" Era="4" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="52" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-4-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-4-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="civic-4-3" Name="Feudal Contracts" Tree="Civic" Era="4" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="56" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-4-1" />
+      <Ref Id="civic-4-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-4-1" />
+      </Group>
+      <Group>
+        <Ref Id="civic-4-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-4-0" Name="Tempered Blade" Tree="Unit" Era="4" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="6" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-4-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-4-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="5" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-4-0" Name="Feudal Crown" Tree="Government" Era="4" Description="Central administration: +1 work, -1 Guard work." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-4-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-4-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="1" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-4-1" Name="Mail Harness" Tree="Unit" Era="4" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="8" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-4-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-4-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="6" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-4-1" Name="Guild Commune" Tree="Government" Era="4" Description="Deliberative administration: +1 gold, +1 knowledge, one extra policy slot." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-4-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-4-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Civilizations Era="4" />
+  <Node Id="tech-5-0" Name="Printing" Tree="Technology" Era="5" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="52" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-4-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-4-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-5-1" Name="Oceanic Navigation" Tree="Technology" Era="5" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="56" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-5-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-5-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-5-2" Name="Gunpowder" Tree="Technology" Era="5" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-5-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-5-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="tech-5-3" Name="Scientific Instruments" Tree="Technology" Era="5" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="64" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-5-1" />
+      <Ref Id="tech-5-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-5-1" />
+      </Group>
+      <Group>
+        <Ref Id="tech-5-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-5-0" Name="Civic Humanism" Tree="Civic" Era="5" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="52" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-4-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-4-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-5-1" Name="Diplomatic Missions" Tree="Civic" Era="5" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="56" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-5-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-5-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-5-2" Name="Municipal Rights" Tree="Civic" Era="5" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-5-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-5-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="civic-5-3" Name="Sovereign States" Tree="Civic" Era="5" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="64" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-5-1" />
+      <Ref Id="civic-5-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-5-1" />
+      </Group>
+      <Group>
+        <Ref Id="civic-5-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-5-0" Name="Pike" Tree="Unit" Era="5" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="7" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-5-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-5-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="6" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-5-0" Name="Sovereign Monarchy" Tree="Government" Era="5" Description="Central administration: +1 work, -1 Guard work." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-5-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-5-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="1" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-5-1" Name="Matchlock" Tree="Unit" Era="5" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="9" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-5-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-5-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="7" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-5-1" Name="Merchant Republic" Tree="Government" Era="5" Description="Deliberative administration: +1 gold, +1 knowledge, one extra policy slot." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-5-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-5-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Civilizations Era="5" />
+  <Node Id="tech-6-0" Name="Experimental Science" Tree="Technology" Era="6" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-5-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-5-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-6-1" Name="Steam Power" Tree="Technology" Era="6" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="64" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-6-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-6-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-6-2" Name="Precision Tools" Tree="Technology" Era="6" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-6-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-6-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="tech-6-3" Name="Industrial Engineering" Tree="Technology" Era="6" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="72" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-6-1" />
+      <Ref Id="tech-6-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-6-1" />
+      </Group>
+      <Group>
+        <Ref Id="tech-6-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-6-0" Name="Enlightenment" Tree="Civic" Era="6" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-5-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-5-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-6-1" Name="Constitutional Rights" Tree="Civic" Era="6" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="64" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-6-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-6-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-6-2" Name="Public Finance" Tree="Civic" Era="6" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-6-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-6-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="civic-6-3" Name="Representative Institutions" Tree="Civic" Era="6" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="72" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-6-1" />
+      <Ref Id="civic-6-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-6-1" />
+      </Group>
+      <Group>
+        <Ref Id="civic-6-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-6-0" Name="Flintlock" Tree="Unit" Era="6" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="8" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-6-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-6-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="7" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-6-0" Name="Constitutional Crown" Tree="Government" Era="6" Description="Central administration: +1 work, -1 Guard work." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-6-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-6-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="1" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-6-1" Name="Rifled Musket" Tree="Unit" Era="6" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="10" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-6-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-6-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="8" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-6-1" Name="Parliamentary Republic" Tree="Government" Era="6" Description="Deliberative administration: +1 gold, +1 knowledge, one extra policy slot." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-6-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-6-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Civilizations Era="6" />
+  <Node Id="tech-7-0" Name="Electricity" Tree="Technology" Era="7" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-6-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-6-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-7-1" Name="Telegraphy" Tree="Technology" Era="7" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="72" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-7-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-7-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-7-2" Name="Combustion" Tree="Technology" Era="7" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-7-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-7-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="tech-7-3" Name="Mass Production" Tree="Technology" Era="7" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-7-1" />
+      <Ref Id="tech-7-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-7-1" />
+      </Group>
+      <Group>
+        <Ref Id="tech-7-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-7-0" Name="Mass Literacy" Tree="Civic" Era="7" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-6-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-6-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-7-1" Name="Organized Labor" Tree="Civic" Era="7" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="72" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-7-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-7-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-7-2" Name="Professional Service" Tree="Civic" Era="7" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-7-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-7-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="civic-7-3" Name="Universal Suffrage" Tree="Civic" Era="7" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-7-1" />
+      <Ref Id="civic-7-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-7-1" />
+      </Group>
+      <Group>
+        <Ref Id="civic-7-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-7-0" Name="Repeating Rifle" Tree="Unit" Era="7" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="9" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-7-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-7-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="8" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-7-0" Name="Federal Republic" Tree="Government" Era="7" Description="Central administration: +1 work, -1 Guard work." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-7-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-7-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="1" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-7-1" Name="Field Gun" Tree="Unit" Era="7" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="11" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-7-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-7-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="9" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-7-1" Name="Social Republic" Tree="Government" Era="7" Description="Deliberative administration: +1 gold, +1 knowledge, one extra policy slot." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-7-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-7-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Civilizations Era="7" />
+  <Node Id="tech-8-0" Name="Electronics" Tree="Technology" Era="8" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-7-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-7-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-8-1" Name="Aviation" Tree="Technology" Era="8" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-8-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-8-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="tech-8-2" Name="Antibiotics" Tree="Technology" Era="8" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="84" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-8-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-8-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="tech-8-3" Name="Systems Engineering" Tree="Technology" Era="8" Description="Research with knowledge. Permanent arts yield bonuses are capped at +3 per kind." Cost="88" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-8-1" />
+      <Ref Id="tech-8-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-8-1" />
+      </Group>
+      <Group>
+        <Ref Id="tech-8-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-8-0" Name="Public Broadcasting" Tree="Civic" Era="8" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-7-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-7-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-8-1" Name="Social Insurance" Tree="Civic" Era="8" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-8-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-8-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="civic-8-2" Name="International Cooperation" Tree="Civic" Era="8" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="84" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-8-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-8-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="1" />
+  </Node>
+  <Node Id="civic-8-3" Name="Human Rights" Tree="Civic" Era="8" Description="Research with culture. This named policy grants its bonus only while equipped." Cost="88" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-8-1" />
+      <Ref Id="civic-8-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-8-1" />
+      </Group>
+      <Group>
+        <Ref Id="civic-8-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="1" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-8-0" Name="Motorized Infantry" Tree="Unit" Era="8" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="10" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-8-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-8-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="9" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-8-0" Name="Parliamentary Democracy" Tree="Government" Era="8" Description="Central administration: +1 work, -1 Guard work." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-8-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-8-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="1" RoadDiscount="0" />
+  </Node>
+  <Node Id="unit-8-1" Name="Combined Arms" Tree="Unit" Era="8" Description="Guard equipment: extra attack and work cost; existing companies keep their equipment." Cost="12" Scope="Global">
+    <Prerequisites>
+      <Ref Id="tech-8-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="tech-8-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="10" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="government-8-1" Name="Federal Democracy" Tree="Government" Era="8" Description="Deliberative administration: +1 gold, +1 knowledge, one extra policy slot." Cost="0" Scope="Global">
+    <Prerequisites>
+      <Ref Id="civic-8-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="civic-8-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Civilizations Era="8" />
+  <Node Id="art-0-0" Name="Well Water" Tree="Technology" Era="0" Description="Permanent art: +1 food. Retained through succession." Cost="12" Scope="Global">
+    <Prerequisites />
+    <Groups />
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-0-1" Name="Irrigation" Tree="Technology" Era="1" Description="Permanent art: +1 food. Retained through succession." Cost="20" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-0-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-0-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-0-2" Name="Architectural Ventilation" Tree="Technology" Era="2" Description="Permanent art: +1 food. Retained through succession." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-0-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-0-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-0-3" Name="Cement Pipe Sewers" Tree="Technology" Era="3" Description="Permanent art: +1 food. Retained through succession." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-0-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-0-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-0-4" Name="Watermills" Tree="Technology" Era="4" Description="Permanent art: +1 food. Retained through succession." Cost="44" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-0-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-0-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-0-5" Name="Grindstones" Tree="Technology" Era="5" Description="Permanent art: +1 food. Retained through succession." Cost="52" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-0-4" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-0-4" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-0-6" Name="Gears and Cogs" Tree="Technology" Era="6" Description="Permanent art: +1 food. Retained through succession." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-0-5" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-0-5" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-0-7" Name="Machine Looms" Tree="Technology" Era="7" Description="Permanent art: +1 food. Retained through succession." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-0-6" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-0-6" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-0-8" Name="Pasteurization" Tree="Technology" Era="8" Description="Permanent art: +1 food. Retained through succession." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-0-7" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-0-7" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-0-9" Name="Ammonia Production" Tree="Technology" Era="8" Description="Permanent art: +1 food. Retained through succession." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-0-8" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-0-8" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-1-0" Name="Postholes and Wood Frames" Tree="Technology" Era="0" Description="Permanent art: +1 work. Retained through succession." Cost="12" Scope="Global">
+    <Prerequisites />
+    <Groups />
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-1-1" Name="Scaffolds" Tree="Technology" Era="1" Description="Permanent art: +1 work. Retained through succession." Cost="20" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-1-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-1-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-1-2" Name="Defensive Architecture" Tree="Technology" Era="2" Description="Permanent art: +1 work. Retained through succession." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-1-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-1-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-1-3" Name="Streetlights and Heating" Tree="Technology" Era="3" Description="Permanent art: +1 work. Retained through succession." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-1-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-1-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-1-4" Name="Glass Blowing" Tree="Technology" Era="4" Description="Permanent art: +1 work. Retained through succession." Cost="44" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-1-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-1-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-1-5" Name="Plasters and Mortars" Tree="Technology" Era="5" Description="Permanent art: +1 work. Retained through succession." Cost="52" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-1-4" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-1-4" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-1-6" Name="Material Glues" Tree="Technology" Era="6" Description="Permanent art: +1 work. Retained through succession." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-1-5" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-1-5" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-1-7" Name="Steam Power" Tree="Technology" Era="7" Description="Permanent art: +1 work. Retained through succession." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-1-6" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-1-6" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-1-8" Name="Electricity" Tree="Technology" Era="8" Description="Permanent art: +1 work. Retained through succession." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-1-7" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-1-7" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-1-9" Name="Radioactivity" Tree="Technology" Era="8" Description="Permanent art: +1 work. Retained through succession." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-1-8" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-1-8" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-2-0" Name="Hearths and Kilns" Tree="Technology" Era="0" Description="Permanent art: +1 work. Retained through succession." Cost="12" Scope="Global">
+    <Prerequisites />
+    <Groups />
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-2-1" Name="Charcoal Furnaces" Tree="Technology" Era="1" Description="Permanent art: +1 work. Retained through succession." Cost="20" Scope="OldWorld">
+    <Prerequisites>
+      <Ref Id="art-2-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-2-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-2-1-nw" Name="Natural Glues" Tree="Technology" Era="1" Description="Permanent art: +1 work. Retained through succession." Cost="20" Scope="NewWorld">
+    <Prerequisites>
+      <Ref Id="art-2-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-2-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-2-2" Name="Bellows" Tree="Technology" Era="2" Description="Permanent art: +1 work. Retained through succession." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-2-1" />
+      <Ref Id="art-2-1-nw" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-2-1" />
+        <Ref Id="art-2-1-nw" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-2-3" Name="Mixed Steel" Tree="Technology" Era="3" Description="Permanent art: +1 work. Retained through succession." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-2-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-2-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-2-4" Name="Iron Molds" Tree="Technology" Era="4" Description="Permanent art: +1 work. Retained through succession." Cost="44" Scope="OldWorld">
+    <Prerequisites>
+      <Ref Id="art-2-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-2-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-2-4-nw" Name="Glass Carving" Tree="Technology" Era="4" Description="Permanent art: +1 work. Retained through succession." Cost="44" Scope="NewWorld">
+    <Prerequisites>
+      <Ref Id="art-2-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-2-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-2-5" Name="Powered Bloomery" Tree="Technology" Era="5" Description="Permanent art: +1 work. Retained through succession." Cost="52" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-2-4" />
+      <Ref Id="art-2-4-nw" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-2-4" />
+        <Ref Id="art-2-4-nw" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-2-6" Name="Blister Steel" Tree="Technology" Era="6" Description="Permanent art: +1 work. Retained through succession." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-2-5" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-2-5" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-2-7" Name="Blast Furnaces" Tree="Technology" Era="7" Description="Permanent art: +1 work. Retained through succession." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-2-6" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-2-6" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-2-8" Name="Coke Steel" Tree="Technology" Era="8" Description="Permanent art: +1 work. Retained through succession." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-2-7" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-2-7" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-2-9" Name="Ethanol Enrichment" Tree="Technology" Era="8" Description="Permanent art: +1 work. Retained through succession." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-2-8" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-2-8" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-3-0" Name="Crop Cycling" Tree="Technology" Era="0" Description="Permanent art: +1 work. Retained through succession." Cost="12" Scope="Global">
+    <Prerequisites />
+    <Groups />
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-3-1" Name="Calendar" Tree="Technology" Era="1" Description="Permanent art: +1 work. Retained through succession." Cost="20" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-3-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-3-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-3-2" Name="Apprenticeship" Tree="Civic" Era="2" Description="Policy: +1 work while enacted in a government slot." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-3-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-3-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-3-3" Name="Construction Planning" Tree="Technology" Era="3" Description="Permanent art: +1 work. Retained through succession." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-3-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-3-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-3-4" Name="Vaulted Ceilings" Tree="Technology" Era="4" Description="Permanent art: +1 work. Retained through succession." Cost="44" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-3-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-3-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-3-5" Name="Metal Banding" Tree="Technology" Era="5" Description="Permanent art: +1 work. Retained through succession." Cost="52" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-3-4" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-3-4" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-3-6" Name="Pearl Ash" Tree="Technology" Era="6" Description="Permanent art: +1 work. Retained through succession." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-3-5" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-3-5" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-3-7" Name="Coal Engines" Tree="Technology" Era="7" Description="Permanent art: +1 work. Retained through succession." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-3-6" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-3-6" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-3-8" Name="Screw Propellers" Tree="Technology" Era="8" Description="Permanent art: +1 work. Retained through succession." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-3-7" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-3-7" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-3-9" Name="Air Fluidity" Tree="Technology" Era="8" Description="Permanent art: +1 work. Retained through succession." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-3-8" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-3-8" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-4-0" Name="Leather Tanning" Tree="Technology" Era="0" Description="Permanent art: +1 work. Retained through succession." Cost="12" Scope="Global">
+    <Prerequisites />
+    <Groups />
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-4-1" Name="Linens" Tree="Technology" Era="1" Description="Permanent art: +1 work. Retained through succession." Cost="20" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-4-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-4-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-4-2" Name="Hide-Belt Pulleys" Tree="Technology" Era="2" Description="Permanent art: +1 work. Retained through succession." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-4-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-4-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-4-3" Name="Corrugated Armor" Tree="Technology" Era="3" Description="Permanent art: +1 Guard attack. Retained through succession." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-4-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-4-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="1" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-4-4" Name="Latches and Yokes" Tree="Technology" Era="4" Description="Permanent art: +1 Guard attack. Retained through succession." Cost="44" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-4-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-4-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="1" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-4-5" Name="Stirrups and Couches" Tree="Technology" Era="5" Description="Permanent art: +1 Guard attack. Retained through succession." Cost="52" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-4-4" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-4-4" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="1" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-4-6" Name="Black Powder" Tree="Technology" Era="6" Description="Permanent art: +1 Guard attack. Retained through succession." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-4-5" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-4-5" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="1" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-4-7" Name="Smoothbore Weapons" Tree="Technology" Era="7" Description="Permanent art: +1 Guard attack. Retained through succession." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-4-6" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-4-6" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="1" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-4-8" Name="Dynamite" Tree="Technology" Era="8" Description="Permanent art: +1 Guard attack. Retained through succession." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-4-7" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-4-7" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="1" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-4-9" Name="Rocketry" Tree="Technology" Era="8" Description="Permanent art: +1 Guard attack. Retained through succession." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-4-8" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-4-8" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="1" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-5-0" Name="Rope Making" Tree="Technology" Era="0" Description="Permanent art: +1 work. Retained through succession." Cost="12" Scope="Global">
+    <Prerequisites />
+    <Groups />
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-5-1" Name="Spoked Wheels" Tree="Technology" Era="1" Description="Permanent art: +1 work. Retained through succession." Cost="20" Scope="OldWorld">
+    <Prerequisites>
+      <Ref Id="art-5-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-5-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-5-1-nw" Name="Sled Tracks" Tree="Technology" Era="1" Description="Permanent art: +1 work. Retained through succession." Cost="20" Scope="NewWorld">
+    <Prerequisites>
+      <Ref Id="art-5-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-5-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-5-2" Name="Wood Jointing" Tree="Technology" Era="2" Description="Permanent art: +1 work. Retained through succession." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-5-1" />
+      <Ref Id="art-5-1-nw" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-5-1" />
+        <Ref Id="art-5-1-nw" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-5-3" Name="Wood Treatments" Tree="Technology" Era="3" Description="Permanent art: +1 work. Retained through succession." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-5-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-5-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-5-4" Name="Siege Defenses" Tree="Technology" Era="4" Description="Permanent art: +1 work. Retained through succession." Cost="44" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-5-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-5-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-5-5" Name="Lapstrake Planking" Tree="Technology" Era="5" Description="Permanent art: +1 work. Retained through succession." Cost="52" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-5-4" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-5-4" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-5-6" Name="Breech-loading" Tree="Technology" Era="6" Description="Permanent art: +1 work. Retained through succession." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-5-5" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-5-5" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-5-7" Name="Full-Rigging" Tree="Technology" Era="7" Description="Permanent art: +1 work. Retained through succession." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-5-6" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-5-6" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-5-8" Name="Railroad Locomotives" Tree="Technology" Era="8" Description="Permanent art: +1 work. Retained through succession." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-5-7" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-5-7" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-5-9" Name="Interterritorial Highways" Tree="Technology" Era="8" Description="Permanent art: +1 work. Retained through succession." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-5-8" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-5-8" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-6-0" Name="Organized Burial" Tree="Civic" Era="0" Description="Policy: +1 knowledge while enacted in a government slot." Cost="12" Scope="Global">
+    <Prerequisites />
+    <Groups />
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-6-1" Name="Codification" Tree="Civic" Era="1" Description="Policy: +1 knowledge while enacted in a government slot." Cost="20" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-6-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-6-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-6-2" Name="Acoustics" Tree="Technology" Era="2" Description="Permanent art: +1 knowledge. Retained through succession." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-6-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-6-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-6-3" Name="Philosophical Schools" Tree="Civic" Era="3" Description="Policy: +1 knowledge while enacted in a government slot." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-6-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-6-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-6-4" Name="Guilds and Societies" Tree="Civic" Era="4" Description="Policy: +1 knowledge while enacted in a government slot." Cost="44" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-6-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-6-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-6-5" Name="Assessment Examinations" Tree="Civic" Era="5" Description="Policy: +1 knowledge while enacted in a government slot." Cost="52" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-6-4" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-6-4" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-6-6" Name="Theological Institutions" Tree="Civic" Era="6" Description="Policy: +1 knowledge while enacted in a government slot." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-6-5" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-6-5" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-6-7" Name="Research Grants" Tree="Civic" Era="7" Description="Policy: +1 knowledge while enacted in a government slot." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-6-6" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-6-6" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-6-8" Name="Academic Committees" Tree="Civic" Era="8" Description="Policy: +1 knowledge while enacted in a government slot." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-6-7" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-6-7" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-6-9" Name="Scientific Peer Review" Tree="Civic" Era="8" Description="Policy: +1 knowledge while enacted in a government slot." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-6-8" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-6-8" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-7-0" Name="Shepherding" Tree="Technology" Era="0" Description="Permanent art: +1 food. Retained through succession." Cost="12" Scope="Global">
+    <Prerequisites />
+    <Groups />
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-7-1" Name="Domestication" Tree="Technology" Era="1" Description="Permanent art: +1 food. Retained through succession." Cost="20" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-7-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-7-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-7-2" Name="Saddles" Tree="Technology" Era="2" Description="Permanent art: +1 knowledge. Retained through succession." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-7-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-7-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-7-3" Name="Art and Literature" Tree="Civic" Era="3" Description="Policy: +1 gold while enacted in a government slot." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-7-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-7-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-7-4" Name="Dyes and Bleaches" Tree="Technology" Era="4" Description="Permanent art: +1 knowledge. Retained through succession." Cost="44" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-7-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-7-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-7-5" Name="Instructional Manuals" Tree="Civic" Era="5" Description="Policy: +1 knowledge while enacted in a government slot." Cost="52" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-7-4" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-7-4" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-7-6" Name="Inductive Experimentation" Tree="Technology" Era="6" Description="Permanent art: +1 knowledge. Retained through succession." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-7-5" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-7-5" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-7-7" Name="Taxonomic Classification" Tree="Technology" Era="7" Description="Permanent art: +1 knowledge. Retained through succession." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-7-6" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-7-6" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-7-8" Name="Postal Systems" Tree="Civic" Era="8" Description="Policy: +1 knowledge while enacted in a government slot." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-7-7" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-7-7" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-7-9" Name="Assembly Line Production" Tree="Technology" Era="8" Description="Permanent art: +1 knowledge. Retained through succession." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-7-8" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-7-8" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-8-0" Name="Pathmarking" Tree="Technology" Era="0" Description="Permanent art: +1 knowledge. Retained through succession." Cost="12" Scope="Global">
+    <Prerequisites />
+    <Groups />
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-8-1" Name="Travel Itineraries" Tree="Civic" Era="1" Description="Policy: +1 knowledge while enacted in a government slot." Cost="20" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-8-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-8-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-8-2" Name="Courier Networks" Tree="Civic" Era="2" Description="Policy: +1 knowledge while enacted in a government slot." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-8-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-8-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-8-3" Name="Coordinated Movements" Tree="Civic" Era="3" Description="Policy: +1 knowledge while enacted in a government slot." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-8-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-8-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-8-4" Name="Cartography" Tree="Technology" Era="4" Description="Permanent art: +1 knowledge. Retained through succession." Cost="44" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-8-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-8-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-8-5" Name="Sextants and Astrolabes" Tree="Technology" Era="5" Description="Permanent art: +1 knowledge. Retained through succession." Cost="52" Scope="OldWorld">
+    <Prerequisites>
+      <Ref Id="art-8-4" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-8-4" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-8-5-nw" Name="Tomes and Tablets" Tree="Civic" Era="5" Description="Policy: +1 knowledge while enacted in a government slot." Cost="52" Scope="NewWorld">
+    <Prerequisites>
+      <Ref Id="art-8-4" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-8-4" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-8-6" Name="Compass" Tree="Technology" Era="6" Description="Permanent art: +1 knowledge. Retained through succession." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-8-5" />
+      <Ref Id="art-8-5-nw" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-8-5" />
+        <Ref Id="art-8-5-nw" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-8-7" Name="Portable Chronographs" Tree="Technology" Era="7" Description="Permanent art: +1 knowledge. Retained through succession." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-8-6" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-8-6" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-8-8" Name="Telegraph Machines" Tree="Technology" Era="8" Description="Permanent art: +1 knowledge. Retained through succession." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-8-7" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-8-7" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-8-9" Name="Radio Broadcasting" Tree="Civic" Era="8" Description="Policy: +1 knowledge while enacted in a government slot." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-8-8" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-8-8" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-9-0" Name="Contractual Obligations" Tree="Civic" Era="0" Description="Policy: +1 gold while enacted in a government slot." Cost="12" Scope="Global">
+    <Prerequisites />
+    <Groups />
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-9-1" Name="Mathematical Zero" Tree="Technology" Era="1" Description="Permanent art: +1 gold. Retained through succession." Cost="20" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-9-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-9-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-9-2" Name="Currency" Tree="Technology" Era="2" Description="Permanent art: +1 gold. Retained through succession." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-9-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-9-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-9-3" Name="Standards of Measurement" Tree="Technology" Era="3" Description="Permanent art: +1 gold. Retained through succession." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-9-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-9-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-9-4" Name="Ownership Associations" Tree="Civic" Era="4" Description="Policy: +1 gold while enacted in a government slot." Cost="44" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-9-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-9-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-9-5" Name="Power Projection" Tree="Civic" Era="5" Description="Policy: +1 gold while enacted in a government slot." Cost="52" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-9-4" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-9-4" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-9-6" Name="Private Banking" Tree="Civic" Era="6" Description="Policy: +1 gold while enacted in a government slot." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-9-5" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-9-5" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-9-7" Name="Wealth Insurance" Tree="Civic" Era="7" Description="Policy: +1 gold while enacted in a government slot." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-9-6" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-9-6" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-9-8" Name="Strategic Military-Economic Projection" Tree="Civic" Era="8" Description="Policy: +1 gold while enacted in a government slot." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-9-7" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-9-7" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-9-9" Name="Fiat Currencies" Tree="Civic" Era="8" Description="Policy: +1 gold while enacted in a government slot." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-9-8" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-9-8" />
+      </Group>
+    </Groups>
+    <Bonus Gold="1" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-10-0" Name="Storehouses" Tree="Technology" Era="0" Description="Permanent art: +1 food. Retained through succession." Cost="12" Scope="Global">
+    <Prerequisites />
+    <Groups />
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-10-1" Name="Pickling and Alcohol" Tree="Technology" Era="1" Description="Permanent art: +1 food. Retained through succession." Cost="20" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-10-0" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-10-0" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-10-2" Name="Feasts and Celebrations" Tree="Civic" Era="2" Description="Policy: +1 food while enacted in a government slot." Cost="28" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-10-1" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-10-1" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-10-3" Name="Games and Festivals" Tree="Civic" Era="3" Description="Policy: +1 food while enacted in a government slot." Cost="36" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-10-2" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-10-2" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-10-4" Name="Military Training" Tree="Civic" Era="4" Description="Policy: +1 Guard attack while enacted in a government slot." Cost="44" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-10-3" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-10-3" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="1" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-10-5" Name="War Summons" Tree="Civic" Era="5" Description="Policy: +1 Guard attack while enacted in a government slot." Cost="52" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-10-4" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-10-4" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="1" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-10-6" Name="Moveable Typeface" Tree="Technology" Era="6" Description="Permanent art: +1 work. Retained through succession." Cost="60" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-10-5" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-10-5" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-10-7" Name="Locking and Latching Mechanisms" Tree="Technology" Era="7" Description="Permanent art: +1 work. Retained through succession." Cost="68" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-10-6" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-10-6" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-10-8" Name="Steered and Powered Flight" Tree="Technology" Era="8" Description="Permanent art: +1 work. Retained through succession." Cost="76" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-10-7" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-10-7" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <Node Id="art-10-9" Name="Commercial Flight" Tree="Technology" Era="8" Description="Permanent art: +1 work. Retained through succession." Cost="80" Scope="Global">
+    <Prerequisites>
+      <Ref Id="art-10-8" />
+    </Prerequisites>
+    <Groups>
+      <Group>
+        <Ref Id="art-10-8" />
+      </Group>
+    </Groups>
+    <Bonus Gold="0" Food="0" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+  </Node>
+  <TypedUnits />
+</Progression>

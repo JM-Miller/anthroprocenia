@@ -26,6 +26,20 @@
     <Argument name="Amount">3</Argument>
     <String context="Preview">LOC_ANTHRO_WEAPONS_STRENGTH_PREVIEW</String>
   </Modifier>
+  <Modifier id="MOD_ANTHRO_FOOD_AURA" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_UNIT_ADJUST_ABILITY" subject-stack-limit="1">
+    <OwnerRequirements>
+      <Requirement type="REQUIREMENT_UNIT_HAS_PACKED_UNITS_BY_TAGS_OR_CORE_CLASSES">
+        <Argument name="Tags">UNIT_CLASS_ANTHRO_FOOD_SHIPMENT</Argument>
+      </Requirement>
+    </OwnerRequirements>
+    <SubjectRequirements><Requirement type="REQUIREMENT_PLOT_IN_COMMAND_RADIUS"/></SubjectRequirements>
+    <Argument name="AbilityType">ABILITY_ANTHRO_FOOD_STRENGTH</Argument>
+    <Argument name="Amount">1</Argument>
+  </Modifier>
+  <Modifier id="MOD_ANTHRO_FOOD_STRENGTH" collection="COLLECTION_UNIT_COMBAT" effect="EFFECT_ADJUST_UNIT_STRENGTH_MODIFIER">
+    <Argument name="Amount">2</Argument>
+    <String context="Preview">LOC_ANTHRO_FOOD_STRENGTH_PREVIEW</String>
+  </Modifier>
   <Modifier id="MOD_ANTHRO_SUPPLY_MOVEMENT" collection="COLLECTION_OWNER" effect="EFFECT_ARMY_ADJUST_MOVEMENT_RATE">
     <Argument name="Amount">1</Argument>
   </Modifier>

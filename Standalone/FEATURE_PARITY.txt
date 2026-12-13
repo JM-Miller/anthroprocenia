@@ -1,0 +1,179 @@
+STANDALONE FEATURE REGISTER - 12 DECEMBER 2026
+=============================================
+
+Target: a standalone equivalent of the combined Civilization VII +
+Anthroprocenia rules and features, with original assets and a glass UI.
+This release is an EARLY VERTICAL SLICE, not full parity.
+Exact reference build/DLC choices still need a frozen inventory.
+
+IMPLEMENTED PROTOTYPE CAPABILITIES
+---------------------------------
+- Editable startup XML catalogs preserve the existing unit/progression/civilization
+  rosters, kits, effects and historical/settlement datasets. Missing/invalid XML
+  fails with diagnostics; see CONTENT_XML.txt. Definitions ship beside the executable.
+- XML-defined Granary/Market costs and yields; buildable Commons/Exchange districts
+  and Civic Quarter with prerequisites, real work/gold completion, saved built IDs,
+  municipal records, townscape markers and economy/tribute effects.
+- Flat negotiated subjugation in either direction, deterministic real refusals,
+  paid concessions, preserved-treaty release, negotiated/war independence,
+  mutual military access, bounded subject war obligations and per-round
+  Gold/Science/Culture/Food/Production bonus receipts (see WORLD_SYSTEMS.txt for limitations).
+- Supply Lines/Food Shipments, separate naval military/civilian holds, nested
+  Supply Line cargo, seeded finite-supply attrition with saved per-round receipts,
+  packed-Food presence bonuses and actual-damage packed-Weapons expenditure.
+- Ordinary work/commissioning costs increased 4x; Founders/Settlers 8x with
+  settlement-count escalation. Starting parties remain free; monthly work rates,
+  saved work and unrelated research pricing remain unchanged.
+- Independent .NET 10 C# core; MonoGame DesktopGL client.
+- Two fading startup screens: original placeholder studio seal and a stylized
+  handwritten Anthroprocenia title, before the main menu.
+- Rounded translucent glass main menu, new-game setup, civilization/era selection, local load
+  library/archives, working persistent options, tutorial, content catalog,
+  local chronicle ledger, credits and pause/council menu. No multiplayer.
+- Gall-Peters projected maps with correct pi/2 world aspect and 45-degree parallels.
+- Seeded Earthlike in three sizes; Half-Scale 128 x 128 and Full Scale 249 x 249.
+- Both geographic Earth masks independently rasterized from pinned Natural Earth
+  land/lake polygons; shared geographic coastline/lake/river decoration geometry.
+- Training retains the deterministic 18 x 12 wrapping world.
+- Land, coast, ocean, forests and hills; distinct movement costs.
+- Nine requested eras and 252 selectable civilization kits with distinct working
+  ability, unique Guard, heritage building and inherited tradition combinations.
+- Starting-era selection and mandatory successor choice; AI successor selection;
+  persistent settlements, earlier buildings/units, traditions and history.
+- New campaigns have 300 active peoples (one human, 299 AI), each beginning with
+  a Founder and Guard, without pre-founded settlements. Smaller legacy fixtures
+  remain available to core tests. AI turns resolve for every participating people.
+- Curated historical settlement lists for all 252 kits, with source/caveat notes.
+- Explicit historical anchors for 252 kits. New peoples use the selected era's
+  curated roster, repeating with placement-based geographic qualifiers to reach
+  300 unique identities. Undated auxiliary identities remain for legacy records,
+  not new-spawn eligibility. Archaeological category suffixes are hidden in names.
+- Full-viewport map, round icon seals and dark-backed tree/council/history/pause
+  overlays; compact translucent left-side context panels only when selected.
+- Direction-correct full-span clickable/draggable scrollbars with smoothly translated, clipped
+  list/branch content, wheel easing and continuous drag. Historical era/time
+  selection remains discrete while its handles animate between selections.
+- Explanatory hover tooltips for buttons, including unavailable choices.
+- Original fog/exploration, passive resources and six wonders, approximate named
+  geography/rivers, peace/alliance/trade/war, yielding routes and bounded disasters.
+- All 43 native visibility categories backed by the original prototype systems.
+- Lazy 10-mile/1-mile/500-foot/50-foot/5-foot continuous hex detail grids;
+  map-dependent parent scales and double-precision camera-relative rendering.
+  Readonly townscapes derive from real population, built projects and roads.
+  Zoom alone approaches streets; townscape parts appear only at 50-foot/5-foot
+  detail. Panning overrides gentle settlement/hearth zoom assistance.
+- Uniform ocean/coastal blue and matching background, horizontally wrapping
+  panning and a full-height zoom-out limit with polar viewport clamping.
+  Strong faction-color washes replace weak tint; no dark interior footprint
+  hexes or orange war-front network. Rotating, width-variable one/two-line arched
+  names require every glyph to fit visible owned land and wait for room otherwise.
+- Adjacent movement, combat/retaliation, capture, unrest and conquest victory.
+- Food, growth, gold, production and commissioning purchases.
+- Granary/Market construction; branching technology/civic/civilization/equipment/
+  government trees: 121 technologies, 65 civics, 252 successors, 221 typed units,
+  18 legacy equipment unlocks and 18 governments. The requested ten-step chains
+  span nine eras, with their final two steps in the last era. Geographic New
+  World alternatives and cross-tree AND/OR prerequisites work.
+  An interactive ancestry graph uses 222 curated cultural/political links.
+  Named civic policies use legal government slots
+  and atomic once-per-turn reforms. This is not the full native modifier system.
+- Simple AI production, pathfinding, founding and attacks.
+- 221 typed companies with original stats, roles, domains, regional variants and
+  research/production gates. Actual ranged combat, armor/counter/siege bonuses,
+  boats/air movement, capacity-checked transports, reconnaissance, repair,
+  pillaging and consumable supply deliveries; type/cargo state is save-validated.
+- Roads grant start-of-turn movement, not the complete mod's road semantics.
+- Isolated end-turn snapshots, read-only history navigation and Chronicle entries.
+- Versioned JSON save/load, previous-save backup and explicit invalid-save errors.
+- Icon-aware selection, contextual available-order popups and stacked selectors.
+- Keyboard/mouse controls, arrow-key panning, company focus, zoom, help,
+  confirmation and resize scaling. Dark coastline ink replaces pale linework;
+  fine river decoration is suppressed at distant zoom.
+- Rounded dark-glass/pale-text styling, text shadows, hand-lettering and engraved masks.
+- Quick subtle menu/HUD/popup fade, slide and zoom transitions, animated hover
+  lighting and notices; pointer coordinates follow the same surface transform.
+- Self-contained Windows x64 folder publication, no native game assets.
+
+DISABLED EXAMPLES, NOT ACTIVE FEATURES
+--------------------------------------
+- Commented-out BasicEffect 3D leader and courtyard rendering.
+- Commented-out centralized main-menu/war/peace Song playlists and
+  interaction/modal/menu/scroll/drag/input/outcome SoundEffect routing. Assets\AudioCatalog.json
+  is the only cue-to-folder registry; publishing creates folders from it.
+  Hooks remain disabled. No recordings are included.
+These are compile-checked but cannot be playback/render-accepted without assets.
+There are no included music tracks, 3D models or active diplomacy scene.
+
+NOT YET IMPLEMENTED / NOT PARITY
+-------------------------------
+ANT-001 Full recorder/replay, event-complete history, seeking and fog-safe exports.
+ANT-002 Full realistic pacing/all speeds; prototype nine-era calendar implemented.
+ANT-003 Geographic partitions, languages and full dynamic country names.
+ANT-004 Full native Earth/Earthlike gameplay features, resources/wonders, homelands
+        and map editor. Geographic masks/linework, homeland placement and bounded
+        passive resource/wonder prototypes are implemented, not full parity.
+ANT-005 Full fog, last-observed occupation and complete overlays/target previews.
+        Human-only exploration/current sight and layer controls are implemented.
+ANT-006 Full townscapes, roads/bridges, crowds and walking navigation.
+        Readonly multiscale hex townscapes and population-derived walkers exist;
+        there is no microtile construction or individual-life simulation.
+ANT-007 Individual people, occupations, families, lives and their panels.
+ANT-008 Population commands, rewards and synchronized state changes.
+ANT-009 Complete native kit effects, full unit/building behavior, original art
+        per definition, leaders and succession presentation. The requested
+        252-entry prototype roster/kit bonuses and era succession are implemented.
+ANT-010 Full research, civics, masteries and modifier parity. Five branching
+        prototype trees, typed-unit unlocks and government/policy enactment are
+        implemented; legacy equipment remains retained Guard modifiers and
+        policies use generic slot types.
+ANT-011 Full settlement types, economy, caps, districts/quarters and projects.
+        XML-defined municipal districts/quarter are buildable settlement improvements;
+        separate hex placement and native adjacency effects remain absent.
+ANT-012 Domains, naval/air units, commanders, cargo, supply and attrition.
+        Typed domain movement, ranged fire, carriers/cargo and bounded supply
+        effects exist; full air missions, fleets, commanders and attrition do not.
+ANT-013 Diplomacy, subject treaties, tribute, independence and AI negotiation.
+        Player peace/alliance/trade/war prototype implemented; no subject system
+        or complete AI-to-AI negotiation/attitude model.
+ANT-014 General atomic deals, gifts, research transfers, levies and endeavors.
+ANT-015 Reference-quality strategic/tactical AI, logistics and expansion behavior.
+ANT-016 Disasters, environment and complete event consequences.
+        Deterministic bounded damage/economy events implemented, not full climate.
+ANT-017 Complete original art catalog, leader scenes, animation, audio/narration.
+ANT-018 Remaining advanced setup, player switching, autoplay and full settings;
+        local setup/menu/options implemented. Content is a catalog, not a loader;
+        Legends is a local ledger, not account/memento/unlock progression.
+ANT-019 Standalone Earth editor and validated map formats.
+ANT-020 Debug acceptance, comprehensive diagnostics and observer privacy.
+REF-001 Ages, religion, trade, independent powers, all enabled victory families,
+        narrative, tutorials, reference content and baseline feature inventory.
+REF-002 Optional official DLC/revised rules such as Test of Time and Triumphs.
+NET-001 Multiplayer, hotseat, reconnect, authoritative network commands.
+        Deliberately excluded from the current user-requested standalone UI.
+
+This register is deliberately incomplete at the per-definition level.
+Full parity requires splitting each family into independently accepted features,
+freezing the reference build/content and supplying evidence for every entry.
+Adding a button or a disabled example is not implementation of its feature.
+
+ASSET COVERAGE
+--------------
+Original engraving atlas, 16 symbols:
+guard, founder, granary, market, seeds, stonework, writing, council,
+aurelian, verdant, leader-aurelian, leader-verdant, gold, chronicle,
+diplomacy, world.
+No original Civ VII art is used. Remaining content needs original replacements.
+The prototype does not contain every Civ VII content type or a unique icon for
+each of the 252 civilization kits.
+
+VALIDATION
+-----------
+Run Standalone\publish.ps1 for core behavior checks, enabled-example compile
+checks and self-contained publication. Run the EXE with --smoke-test to exercise
+real native window/graphics/font/icon rendering; inspect the saved image.
+These checks do not prove complete campaign parity or music/model compatibility.
+Rebuild geographic assets with node Standalone\tools\build-standalone-earth.mjs;
+--check validates pinned-source reproducibility, land fraction, bounds and
+dateline splitting without rewriting generated output.
+
+Maintain alongside source changes, as required by the migration guide.

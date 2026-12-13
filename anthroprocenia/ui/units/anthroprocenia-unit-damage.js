@@ -1,15 +1,10 @@
 import WorldAnchorTextManager from '/base-standard/ui/world-anchor-text/world-anchor-text-manager.js';
+import { damageLoss } from './anthroprocenia-supply.js';
+export { damageLoss };
 
 const damageStyle = document.createElement('style');
 damageStyle.textContent = 'world-anchor-text[data-anchor-text-msg^="-"] .world-anchor-text { color: #ff625c; }';
 document.head.appendChild(damageStyle);
-
-export function damageLoss(oldDamage, newDamage, maxDamage) {
-  if (![oldDamage, newDamage, maxDamage].every(Number.isFinite) || maxDamage <= 0) {
-    throw new Error('Unit damage text: invalid native health values.');
-  }
-  return Math.max(0, Math.min(maxDamage, newDamage) - Math.max(0, oldDamage));
-}
 
 const known = new Map(), pending = new Map(), recent = [];
 const anchors = new Set(), waiting = [];

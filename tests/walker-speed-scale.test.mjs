@@ -138,7 +138,7 @@ test('walker speed cycles 5,1,2,3,4,5 and pause stays synchronized with the Popu
   assert.equal(walkerPause.firstChild.children.length, 2);
   assert.equal(popPause.firstChild.children.length, 2);
   ctx.buildWalkerControls();
-  assert.equal(ctx.document.body.children.length, 6, 'repeated UI sync never duplicates controls, including History and Skip Ahead');
+  assert.equal(ctx.document.body.children.length, 7, 'repeated UI sync never duplicates controls, including Hide UI');
 });
 
 test('walker speed lettering has explicit nonshrinking dimensions at every UI scale', () => {

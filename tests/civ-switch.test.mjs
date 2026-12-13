@@ -5,6 +5,7 @@ import { runInNewContext } from 'node:vm';
 import { loadModule } from './load.mjs';
 
 const { switchLocalCivilization, CivSwitchPicker, syncCivSwitchPauseMenu } = await loadModule('anthroprocenia-civ-switch.js');
+globalThis.Configuration = { getGame: () => ({ isNetworkMultiplayer: true }) };
 const playback = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-playback.js', import.meta.url), 'utf8');
 function playbackFunction(name) {
   const start = playback.indexOf(`function ${name}(`);

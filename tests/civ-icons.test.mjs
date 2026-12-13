@@ -301,7 +301,7 @@ test('country icons reuse SVG nodes, restore the native mask and obey the icons 
   const ctx = vm.createContext({
     countryDom: { el: element() }, civIconDom: { el: element() }, countryLabelSlots: slots,
     document: { createElement: element, createElementNS: () => { created++; return element(); } },
-    showCountryLabels: false, showCivIcons: true, showBorders: false, frames: [0], hexW: 20,
+    showCountryLabels: false, showCivIcons: true, showBorders: false, frames: [0], hexW: 20, civSwitchPicker: null,
     settlementsForPos: () => new Map(), replayEraKey: () => '', pos: 0,
     countryTerritories: () => new Map([[0, [{ x: 32, y: 32, index: 0 }]]]),
     countryLabelComponents: (frame, tiles) => [tiles],

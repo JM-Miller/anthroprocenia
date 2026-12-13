@@ -5,6 +5,13 @@ This guide describes the formats and workflow used by this repository.
 It is a contributor guide, not a description of the game's undocumented APIs.
 Use the existing implementation and tests as the authority when an API changes.
 
+For the separate C#/Microsoft XNA standalone-game migration, native dependency
+replacement, full feature-parity planning and known gaps, read
+STANDALONE_XNA_MIGRATION_GUIDE.txt at the repository root.
+Keep that guide current in the same change whenever mod features, dependencies,
+limitations, content pipelines or acceptance tests change. It is a migration
+specification, not a claim that a standalone engine already exists.
+
 HOW TO USE THIS GUIDE
 ---------------------
 Read sections 1-3 before making your first change. Then use the feature section
@@ -27,6 +34,11 @@ Navigation:
   22    Backup commands, verification, and safe rollback
   23    Symptom-to-file troubleshooting and in-game acceptance checks
   24    Shipping the guide and handing off a finished change
+  25    Unit/constructible statistics, traits, and prerequisites
+  26    Editing content names, descriptions, and effects, with worked recipes
+  27    Complete shipped-effect catalog, arguments, and native examples
+  28    Negotiation controls, debug acceptance, and final unit movement
+  29    Standalone MonoGame prototype, original art, and optional media
 
 Examples marked "illustrative" teach a format. They do not represent changes
 already installed in the mod, and should not be pasted into unrelated systems.
@@ -171,6 +183,8 @@ ui\map\anthroprocenia-placement.js and anthroprocenia-unit-highlights.js
 6) Update all directly affected consumers, cache signatures, and formats.
 7) Add focused tests for the new behavior and important edge cases.
 8) Update README.md and this guide if their instructions changed.
+   Also update STANDALONE_XNA_MIGRATION_GUIDE.txt for changed features,
+   dependencies, limitations, content pipelines or acceptance tests.
 9) Run targeted tests first, then broader tests for coupled changes.
 10) Back up, install the coherent source set, restart, and test in the game.
 11) Do not describe a browser/mock test as proof of a native Gameface repair.
@@ -676,8 +690,9 @@ Run commands from the repository root in PowerShell.
    installed SHA256 hashes, and exactly one active local mod identity.
    It preserves extra files and disables duplicate local manifests rather
    than deleting their content.
-8) When installing source directly, copy root README.md and MODDING_GUIDE.txt
-   to the installed directory if you want the documentation there. The source
+8) When installing source directly, copy root README.md, MODDING_GUIDE.txt and
+   STANDALONE_XNA_MIGRATION_GUIDE.txt to the installed directory if you want
+   the documentation there. The source
    installer copies its Source directory; it does not collect root documents.
 9) Never install playback alone after changing its imported helpers.
    Install the coherent mod source directory.
@@ -726,6 +741,14 @@ Run commands from the repository root in PowerShell.
    successful empty output as a workaround.
 9) Verify the repair in tests, install it, restart, and repeat the actual
    in-game action. Clearly distinguish verified fixes from remaining uncertainty.
+
+For "Too many command sets" or "Rendering Job count over limit", measure total
+submitted SVG geometry as well as individual path sizes. Retained Map View paint
+culls complete subpaths before submission and keeps the full geometry for later
+pans; check zoom, aspect changes, edge strokes, holes, and minimap restoration.
+These renderer messages alone do not identify a native exception. If the crash
+reporter could not save its dump, keep native crash resolution unverified until
+the matching action has been repeated successfully.
 
 For a confirmed V8 heap-exhaustion dump, distinguish the heap ceiling from a
 proven leaking cache. With the user's approval, back up AppOptions.txt beside
@@ -1235,14 +1258,16 @@ at the dense/zoomed-in case that originally failed. Do not remove safety caps.
 -------------------------------------------------------
 1) Keep this file at the repository root, next to README.md. It is plain text
    and can be opened without an editor extension or the game.
-2) The release-preparation script copies it beside the packaged README.
+2) The release-preparation script copies it and STANDALONE_XNA_MIGRATION_GUIDE.txt
+   beside the packaged README.
    Do not register it as a UIScripts entry or an imported executable module.
 3) Direct source installation does not automatically copy root documentation.
    After a successful coherent installation, optionally run:
 
    $destination = Join-Path $env:LOCALAPPDATA `
        "Firaxis Games\Sid Meier's Civilization VII\Mods\anthroprocenia"
-   Copy-Item -LiteralPath '.\README.md', '.\MODDING_GUIDE.txt' `
+   Copy-Item -LiteralPath '.\README.md', '.\MODDING_GUIDE.txt', `
+       '.\STANDALONE_XNA_MIGRATION_GUIDE.txt' `
        -Destination $destination -Force
 
    Copy matching documentation only; do not advertise source features that
@@ -1332,6 +1357,2363 @@ The final research-cost pass runs after progression/calendar generation and
 multiplies technology/civic costs and additive repeat increments by ten;
 account for that final pass when inspecting base costs.
 
+26. MODIFY CONTENT NAMES, DESCRIPTIONS, AND GAMEPLAY EFFECTS
+-----------------------------------------------------------
+This section covers civilizations, traditions, policies, technologies, civics,
+buildings, units, improvements, districts, and unique quarters. "Quarters" here
+means Civ VII's UniqueQuarters records, not a new kind of district.
+
+A. Find the authoring source before changing anything
+
+1) Identify the stable ID: CIVILIZATION_..., TRADITION_..., NODE_...,
+   BUILDING_..., UNIT_..., IMPROVEMENT_..., DISTRICT_..., or QUARTER_....
+   Search for that ID in tools, anthroprocenia\data, anthroprocenia\config,
+   anthroprocenia\text, and the manifest. Do not rename an ID to rename its
+   visible label: saves, prerequisites, replacements, artwork and scripts
+   may all retain that ID.
+2) Decide whether the change is:
+   - A name/description edit only: change localized text or its producer.
+   - A statistic: change the relevant database field/yield/cost row.
+   - A passive or conditional effect: change a modifier and its attachment.
+   - An unlock: change ProgressionTreeNodeUnlocks and its depth/trait gates.
+   - A scripted mechanic: change the existing JavaScript implementation.
+   These are separate changes. A description saying "+3 Culture" does not
+   grant Culture, and a modifier does not automatically rewrite its description.
+3) For generated content, edit the producer first:
+
+   Content                     Authoring source and generator
+   --------------------------  ---------------------------------------------
+   New civilization identity   tools\civilizations.json and
+   and named kit elements      tools\civilizations-<age>-additions.json;
+                               tools\build-civilizations.py
+   Civilization kit effects    tools\civilization-kits.json and
+   and unique civic/tradition   tools\civilization-kits-<age>-additions.json;
+   names                       tools\build-civilizations.py
+   Expanded techs/civics,       tools\progression-content.py and
+   their policies, buildings   tools\build-progression.py;
+   and units                   tools\progression-inventory.json is output,
+                               not the primary authoring source
+   Opening policy names and    tools\opening-politics.json and
+   target building/yield       tools\build-opening-politics.py
+   Hand-authored content       Its existing data\*.sql or *-gameeffects.xml
+                               and text\en_us\*.xml; no generator required
+
+   <age> is antiquity, exploration or modern. Find the actual record; do not
+   put the same civilization key in several source files. A generated SQL/XML
+   edit made without updating its producer will disappear on regeneration.
+4) Preserve existing uncommitted work. Generators rebuild several outputs,
+   and some also write artwork, setup previews or succession rules. Do not
+   run them merely to change a hand-authored caption.
+
+B. Edit names and descriptions correctly
+
+1) Follow the Name, FullName, Adjective, Description, Tooltip or other LOC_
+   reference in the entity's row to the corresponding localized text.
+   These are localization keys, not the displayed strings themselves.
+
+   Entity                      Gameplay names and effect attachment
+   --------------------------  ---------------------------------------------
+   Civilization                Civilizations.Name/FullName/Adjective/
+                               Description; Civilizations -> CivilizationTraits
+                               -> Traits -> TraitModifiers -> modifier
+   Civilization ability        Traits.Name/Description; TraitModifiers
+   Tradition or Policy         Traditions.Name/Description; TraditionModifiers
+   Technology or Civic         ProgressionTreeNodes.Name/Description;
+                               ProgressionTreeNodeUnlocks, KIND_MODIFIER
+   Building or Improvement     Constructibles.Name/Description/Tooltip;
+                               ConstructibleModifiers
+   Unit                        Units.Name/Description; UnitAbilities,
+                               Unit_Abilities, UnitClass_Abilities and
+                               UnitAbilityModifiers
+   District                    Districts.Name/Description and district fields;
+                               use a player/city/plot modifier with the correct
+                               district requirement for additional mechanics
+   Unique Quarter              UniqueQuarters.Name/Description/Tooltip;
+                               UniqueQuarterModifiers and the existing
+                               civilization trait's quarter-gated modifiers
+
+   Policies and Traditions use the same Traditions/TraditionModifiers system
+   in this repository. Do not invent a separate Policies table.
+   Technologies and Civics are nodes in SYSTEM_TECH and SYSTEM_CULTURE trees,
+   not interchangeable IDs in a new Technologies or Civics effects table.
+   Districts are not buildings or improvements; do not invent DistrictModifiers
+   without checking the actual installed schema.
+2) For a generated civilization, edit name, adjective, intro, overview,
+   ability[0], building names, unit, scout and quarter in its civilizations
+   record. Edit civic and tradition names in its civilization-kits record.
+   Effect descriptions are normally generated from the kit's effect tuples;
+   changing the tuples changes both the mechanics and generated descriptions.
+   If special wording is needed, change the generator's relevant text producer
+   rather than keeping an unrepeatable patch in generated XML.
+3) For expanded research, edit SUBJECTS/FOUNDATION_NAMES, SUBJECT_EFFECTS,
+   application profiles, BUILDINGS or UNITS in progression-content.py as
+   appropriate; inspect the caller in build-progression.py. Base names,
+   precursor names, policy names and mastery descriptions are distinct outputs.
+   OpeningPolitics.xml is generated from opening-politics.json and its builder.
+4) For an existing hand-authored key or native override, use a language-qualified
+   replacement. Illustrative text file:
+
+   <?xml version="1.0" encoding="utf-8"?>
+   <Database>
+     <LocalizedText>
+       <Replace Tag="LOC_ANTHRO_EXAMPLE_NAME" Language="en_US">
+         <Text>Hall of Records</Text>
+       </Replace>
+       <Replace Tag="LOC_ANTHRO_EXAMPLE_DESCRIPTION" Language="en_US">
+         <Text>Preserves civic records. +3 [icon:YIELD_CULTURE] Culture.</Text>
+       </Replace>
+     </LocalizedText>
+   </Database>
+
+   Preserve actual keys used by the entity. Do not add a second EnglishText/Row
+   for an existing native key: duplicate keys can roll back a text action.
+   Existing generators may emit EnglishText/Row for genuinely new unique keys;
+   follow that producer rather than changing every generated file's format.
+5) Keep gameplay text immersive. State the actual amount, recipient, range,
+   condition and duration. Do not mention implementation details, "the mod,"
+   "the game," or comparisons to another unit's cost scaling.
+   Preserve [icon:...] markup and {1_...} placeholders and escape XML characters
+   such as & as &amp;. Update other languages explicitly if translations exist.
+6) Update every directly related description: entity tooltip, ability text,
+   modifier Description/Preview, mastery text and setup/loading information.
+   ModifierStrings or XML String context="Preview" controls combat previews;
+   editing only Units.Description will not change the combat breakdown.
+7) Setup uses a separate database. Civilization previews use config\Civilizations.xml
+   fields such as CivilizationName and CivilizationFullName; gameplay uses
+   Civilizations.Name and FullName. Keep generated config and gameplay outputs
+   consistent. Register new text with UpdateText in each scope that consumes it.
+8) Native civilization names and Map View country names are different systems.
+   Changing a civilization label does not necessarily change its dynamic country
+   root. Check the country-name helpers/data in ui\map\anthroprocenia-playback.js
+   and their tests if the requested name is a Map View country identity.
+   Do not rename cities or rewrite descriptive prose as a country-name shortcut.
+
+C. Change existing effects and base statistics
+
+1) Trace the complete attachment chain from the table in part B. For SQL
+   modifiers, inspect Modifiers, DynamicModifiers, ModifierArguments,
+   ModifierStrings, Requirements and RequirementSets. For XML modifiers,
+   inspect the Modifier's effect, collection, direct Arguments, requirements
+   and String elements. Locate scripts too if the effect is implemented there.
+2) Change the existing Amount, Percent, YieldType, UnitClass, Domain, range
+   or other supported argument, not the effect's ID or its localized caption.
+   Illustrative change to an existing amount row:
+
+   UPDATE ModifierArguments SET Value='3'
+   WHERE ModifierId='MOD_ANTHRO_EXAMPLE_CULTURE' AND Name='Amount';
+
+   Check that exactly the intended row exists. UPDATE cannot create an absent
+   argument. Do not use INSERT OR IGNORE to hide a misspelled key or silently
+   retain an old value.
+3) Base statistics do not always require modifiers:
+   - Units/Unit_Stats/Unit_Costs: movement, sight, combat, range and yield costs.
+   - Constructibles: cost, population, defense and placement/unlock flags.
+   - Constructible_YieldChanges: flat building/improvement yields.
+   - Constructible_Adjacencies/Adjacency_YieldChanges: adjacency yields.
+   - Districts: capacity, maintenance, defense and placement-related fields.
+   - ProgressionTreeNodes: research cost, repeatability and layout.
+   Check the real schema and existing native rows before selecting a column.
+4) Check later load orders. Research/calendar generation and final cost scaling
+   can replace earlier values. Edit the owning pass rather than adding another
+   competing override. A base cost and the final in-game price are not the same.
+5) Preserve scope and removal behavior. A slotted policy should stop applying
+   when removed; a building bonus should stop when its intended source is lost.
+   Do not set permanent="true" or run-once="true" on a reversible bonus merely
+   to make its initial grant work. Conversely, one-time grants can repeat if
+   their lifecycle is not properly gated.
+
+D. Add a new native modifier: universal recipe
+
+1) Choose a real effect from section 27 and open its native example. Copy the
+   proven collection/effect/argument shape, not an unrelated effect with a
+   similar name. Confirm that the effect exists in the intended Age/DLC.
+2) Determine the owner: player, city, constructible, unit or diplomacy action.
+   Determine the subjects the collection supplies. COLLECTION_OWNER is only
+   valid when the owner exposes the interfaces the effect expects.
+   COLLECTION_PLAYER_CITIES supplies cities; COLLECTION_PLAYER_UNITS supplies
+   units; COLLECTION_UNIT_COMBAT supplies combat context. An Army-looking
+   modifier can still require a Unit subject representing the commander.
+3) Give the modifier and any dynamic type, ability, tag or requirement set
+   unique stable IDs. Modify the existing generator when adding generated
+   content. For hand-authored content, choose XML or SQL as follows.
+4) XML route, illustrative player-owned flat Culture bonus:
+
+   <?xml version="1.0" encoding="utf-8"?>
+   <GameEffects xmlns="GameEffects">
+     <Modifier id="MOD_ANTHRO_EXAMPLE_CULTURE"
+               collection="COLLECTION_PLAYER_CITIES"
+               effect="EFFECT_CITY_ADJUST_YIELD">
+       <Argument name="YieldType">YIELD_CULTURE</Argument>
+       <Argument name="Amount">3</Argument>
+       <String context="Description">LOC_ANTHRO_EXAMPLE_DESCRIPTION</String>
+     </Modifier>
+   </GameEffects>
+
+   In a matching SQL action, attach it to a real trait carried by the intended
+   civilization:
+
+   INSERT INTO TraitModifiers (TraitType, ModifierId)
+   VALUES ('TRAIT_ANTHRO_EXAMPLE', 'MOD_ANTHRO_EXAMPLE_CULTURE');
+
+   The illustrative trait must already exist and be granted by CivilizationTraits.
+   An unattached modifier does nothing. Ensure both actions load coherently.
+5) Equivalent relational SQL route, useful inside the existing SQL generators:
+
+   INSERT INTO Types (Type, Kind)
+   VALUES ('MOD_ANTHRO_EXAMPLE_CULTURE_TYPE', 'KIND_MODIFIER');
+   INSERT INTO DynamicModifiers (ModifierType, CollectionType, EffectType)
+   VALUES ('MOD_ANTHRO_EXAMPLE_CULTURE_TYPE',
+           'COLLECTION_PLAYER_CITIES', 'EFFECT_CITY_ADJUST_YIELD');
+   INSERT INTO Modifiers (ModifierId, ModifierType)
+   VALUES ('MOD_ANTHRO_EXAMPLE_CULTURE', 'MOD_ANTHRO_EXAMPLE_CULTURE_TYPE');
+   INSERT INTO ModifierArguments (ModifierId, Name, Value) VALUES
+     ('MOD_ANTHRO_EXAMPLE_CULTURE', 'YieldType', 'YIELD_CULTURE'),
+     ('MOD_ANTHRO_EXAMPLE_CULTURE', 'Amount', '3');
+   INSERT INTO ModifierStrings (ModifierId, Context, Text)
+   VALUES ('MOD_ANTHRO_EXAMPLE_CULTURE', 'Description',
+           'LOC_ANTHRO_EXAMPLE_DESCRIPTION');
+   INSERT INTO TraitModifiers (TraitType, ModifierId)
+   VALUES ('TRAIT_ANTHRO_EXAMPLE', 'MOD_ANTHRO_EXAMPLE_CULTURE');
+
+   Use ONE route for a given ModifierId; do not define the same modifier twice.
+   DynamicModifier types are KIND_MODIFIER records in the existing generators.
+   The native XML loader expands XML modifiers into relational records.
+6) Select the correct attachment:
+   - Civilization: TraitModifiers on a granted trait.
+   - Policy/Tradition: TraditionModifiers on the slottable Traditions record.
+   - Tech/Civic: ProgressionTreeNodeUnlocks, TargetKind='KIND_MODIFIER',
+     TargetType=your ModifierId, and the intended UnlockDepth/RequiredTraitType.
+     Update matching config preview rows when those are generated.
+   - Building/Improvement: ConstructibleModifiers on its ConstructibleType.
+   - Unit: UnitAbilityModifiers on a registered UnitAbilityType; grant the
+     ability through the existing Unit_Abilities/class-tag wiring.
+   - Unique Quarter: follow the existing generator's quarter attachment and
+     REQUIREMENT_CITY_HAS_UNIQUE_QUARTER gate. Do not add a second unconditional
+     trait attachment that duplicates or globalizes its effect.
+   - All players: GameModifiers plus an appropriately filtered player collector,
+     only if the intended mechanic genuinely applies globally.
+7) Add OwnerRequirements to test the source/owner and SubjectRequirements to
+   test each recipient. SQL equivalents are OwnerRequirementSetId and
+   SubjectRequirementSetId on Modifiers. RequirementSets with TEST_ALL require
+   every listed condition; TEST_ANY requires one. An inverse requirement
+   negates that condition. Copy the native requirement's exact argument names.
+8) Use the correct units: Amount is not automatically a percentage; Percent is
+   not a flat yield. YIELD_DIPLOMACY is Influence. A tile distance is not a world
+   coordinate. A tag is not a unit type ID. Treat comma-separated argument lists
+   as lists only where the native example/argument definition supports them.
+9) Register new SQL/XML with UpdateDatabase in the appropriate game ActionGroup.
+   Use age criteria for age-local definitions and always only for truly common
+   content. Use forward slashes in manifest Items, for example
+   data/example-gameeffects.xml. Register localized text with UpdateText.
+   Do not put gameplay updates in shell config or list XML as UIScripts.
+10) Test both positive and negative conditions, source removal, save/reload,
+    Age changes and multiplayer authority where applicable. A valid XML file
+    or populated modifier table is not proof that the engine applies the effect.
+
+E. Entity-specific worked changes
+
+Civilization kit:
+  In civilization-kits*.json, an illustrative ability tuple list is:
+    "ability": [["yield", "CULTURE", 3], ["growth", 10]]
+  The generator describes and attaches both bonuses. Existing supported tuples:
+    ["yield", YIELD, AMOUNT]             flat city/settlement yield
+    ["connected", YIELD, AMOUNT]         yield per connected settlement
+    ["worker", YIELD, AMOUNT]            yield per Specialist
+    ["plot", YIELD, AMOUNT, CONDITION]   tile yield; CONDITION is vegetated,
+                                       river, farm, pasture or fishing
+    ["growth", PERCENT]                 growth
+    ["wonder", PERCENT]                 Wonder Production
+    ["resource", AMOUNT]                Resource capacity
+    ["production", DOMAIN, PERCENT]     LAND, SEA or AIR unit production
+    ["trade", AMOUNT]                   player trade capacity with majors
+    ["settlements", AMOUNT]             player Settlement Limit
+    ["specialistRefund", PERCENT]       player-owned Food refund on Specialist
+                                       growth events
+    ["combat", AMOUNT, CONDITION]       attack, defend or coast
+    ["move", AMOUNT]                    movement
+    ["sight", AMOUNT]                   sight
+    ["heal", AMOUNT]                    healing per turn
+    ["ignore", FEATURE_SUFFIX]          movement-obstacle exception
+    ["seeFeatures"] / ["seeTerrain"]    unit-only vision through obstacles
+    ["ignoreControl"]                  unit-only Zone of Control exception
+  YIELD is FOOD, PRODUCTION, GOLD, SCIENCE, CULTURE, HAPPINESS or another
+  actually supported yield suffix; amounts and scopes must match effect_data.
+  Player-only tuples cannot be put on a city-owned building or unit ability.
+  Unsupported tuples raise an error; adding a new native effect requires
+  extending effect_data, its description and its appropriate attachment.
+  These shorthand tuples are the generator's vocabulary, not all native effects.
+
+Tradition/Policy:
+  Change its effect tuple/spec and name in the owning source. A civilization
+  tradition record is [NAME, UNLOCK_CIVIC_NUMBER, EFFECT_TUPLES].
+  The generated TraditionModifiers apply while slotted. Do not also attach
+  the same bonus directly to the civilization unless both bonuses are intended.
+  Opening policies target a particular building/yield; changing their displayed
+  name alone does not change that target.
+  progression-content.py's KINDS/resolve implements additional colon-separated
+  policy specifications, such as train:CAVALRY and specialist:SCIENCE. Inspect
+  the selected handler and native_contracts/unsupported checks before extending
+  it; parameter grammar is handler-specific, not a free-form string API.
+
+Technology/Civic:
+  Change its ProgressionTreeNodeUnlocks entries rather than treating every
+  benefit as an automatic research-cost effect. UnlockDepth=1 and mastery
+  depths are different grants. A KIND_CONSTRUCTIBLE unlock makes a building
+  available; KIND_UNIT unlocks training; KIND_TRADITION unlocks a policy;
+  KIND_MODIFIER grants the referenced modifier. Retain existing trait gates.
+  In civilization kits, civics are [NAME, PREREQUISITE_NUMBERS, EFFECT_TUPLES].
+  Changes to tree edges must preserve valid, reachable research paths.
+
+Building/Improvement:
+  Attach a city-owned effect using ConstructibleModifiers. For example,
+  COLLECTION_OWNER + EFFECT_CITY_ADJUST_GROWTH with Percent=10 is a city bonus,
+  not a player-wide growth bonus.
+  For a tile bonus around a city, use the proven
+  COLLECTION_CITY_PLOT_YIELDS + EFFECT_PLOT_ADJUST_YIELD shape and appropriate
+  plot requirements. Check whether the modifier counts an owned, worked or
+  qualifying tile. Do not claim a yield applies to every tile without testing.
+  Direct Constructible_YieldChanges is simpler for a flat yield on the
+  constructible itself. Preserve placement, replacement and unlock constraints.
+
+Unit:
+  For +2 Combat Strength, use COLLECTION_UNIT_COMBAT and
+  EFFECT_ADJUST_UNIT_STRENGTH_MODIFIER, Amount=2, on an appropriate unit ability.
+  Define the ability in Types/UnitAbilities, its class in Tags, the unit's
+  TypeTags and UnitClass_Abilities, and the existing Unit_Abilities linkage.
+  Attach the modifier using UnitAbilityModifiers. Copy the new-civ generator's
+  class-scoped initialization pattern; a description or an isolated ability
+  row is not sufficient. Include a localized Preview string.
+  Use SubjectRequirements for attack-only/defend-only/terrain combat bonuses.
+  Do not grant an inactive aura-recipient ability directly as an always-on bonus.
+
+District:
+  Change Districts fields for district rules. For conditional yields or defense,
+  use the actual city/plot effect and native district requirement.
+  Check Constructible_ValidDistricts when changing where buildings/improvements
+  are allowed. Adding a new DistrictType also needs native placement, UI and
+  artwork support; a renamed district or a quarter is not a new district type.
+
+Unique Quarter:
+  Set both BuildingType1 and BuildingType2 to the correct unique buildings.
+  Update Name, Description and Tooltip text together. In civilization kits,
+  the "quarter" effect list is gated to cities that have the matching quarter;
+  the displayed quarter name comes from the civilization record.
+  The existing generator uses REQUIREMENT_CITY_HAS_UNIQUE_QUARTER with
+  UniqueQuarterType and ConqueredValid, and nested city/plot modifiers where
+  necessary. Verify incomplete pairs, completed pairs, capture and rebuilding.
+
+Conditional commander aura, using Food as a real repository example:
+  data\supply-logistics-gameeffects.xml keeps MOD_ANTHRO_FOOD_AURA on the
+  Supply Line. OwnerRequirements tests
+  REQUIREMENT_UNIT_HAS_PACKED_UNITS_BY_TAGS_OR_CORE_CLASSES with the Food tag.
+  SubjectRequirements tests REQUIREMENT_PLOT_IN_COMMAND_RADIUS, then grants
+  the inactive recipient ability ABILITY_ANTHRO_FOOD_STRENGTH.
+  That ability's combat modifier supplies Amount=2.
+  This is why packed Food can enable strength while loose Food cannot.
+  Attrition protection is a DIFFERENT mechanic in ui\units\anthroprocenia-supply.js:
+  it considers both loose and packed Food at their resolved on-map positions.
+  Editing the XML strength gate must not accidentally remove loose Food's
+  scripted attrition protection. Mock/data tests and native combat acceptance
+  remain separate checks.
+
+F. Generate, validate, and deploy
+
+Run only the generator that owns the edited records, from the repository root:
+  python -B .\tools\build-civilizations.py
+  python -B .\tools\build-progression.py
+  python -B .\tools\build-opening-politics.py
+
+These are real rebuilds, not previews. They may rewrite multiple generated
+files and artwork. Missing tools/dependencies should be reported by the chosen
+command; do not install packages or run every generator preemptively.
+Inspect the generator's actual outputs and preserve unrelated authored work.
+
+Select the existing tests appropriate to the changed content, for example:
+  python -B .\tests\civilizations-native.py
+  python -B .\tests\progression-native.py
+  python -B .\tests\opening-politics-native.py
+  python -B .\tests\supply-logistics-native.py
+  python -B .\tests\caravan-logistics-native.py
+  node --test .\tests\country-names.test.mjs
+  node --test .\tests\supply.test.mjs .\tests\war-canoes.test.mjs
+
+Also parse edited XML and run scoped git diff --check. New effects need focused
+tests of their newly introduced behavior and edge cases, not a full test suite
+for a caption-only change.
+
+Close Civilization VII and install the source:
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\install-publish.ps1 `
+      -Source .\anthroprocenia
+
+The installer verifies hashes and a single active identity. Root documentation
+is copied separately as described in section 24. Fully restart the game.
+Back up and verify the ENTIRE Saves directory outside the game's save tree
+before any native new-game/save-load test. Check the intended Age, UI language,
+unlock depth, entity name, tooltip, effect amount, trigger condition, removal
+and reload behavior. Measure actual yields/combat/availability, not merely
+whether an XML row exists. Keep any unverified native behavior explicit.
+
+27. COMPLETE SHIPPED-EFFECT CATALOG AND HOW TO USE EACH ENTRY
+------------------------------------------------------------
+Coverage: the catalog below is generated from the installed game's
+Base\modules\*\data\*.xml and DLC\*\modules\data\*.xml, across all three Ages
+and all locally installed DLC. It includes explicit GameEffects Modifier
+definitions and relational DynamicModifiers effect declarations, including
+TRIGGER_ identifiers. It does not enumerate imaginary effect names.
+
+"Complete" means every distinct effect identifier found in those shipped
+definitions, NOT a claim that undocumented engine effects, future updates,
+uninstalled DLC, or arbitrary JavaScript mechanics have been exhaustively
+documented. Some listed effects are specialized narrative/diplomacy/challenge
+operations, not reusable passive civilization bonuses. Availability must be
+checked in the target runtime. A shipped example is evidence of a supported
+shape, not proof that a different owner/collection can use it.
+
+For EVERY entry, implementation is:
+  1) Open the Example file beneath the Civilization VII installation directory
+     and find the named modifier/relational record.
+  2) Preserve that example's collection and valid argument shape. Examine its
+     owner, subject requirements, nested modifiers, permanence and trigger.
+  3) Give the new modifier unique IDs, adjust only documented argument values,
+     and attach it to the entity using section 26D.
+  4) Add matching localized Description/Preview text and manifest actions.
+  5) Verify the positive condition, negative condition, removal and native
+     numerical result. Do not assume every entry is reversible or multiplayer-safe.
+
+Entry notation:
+  C = the collection in the chosen native example.
+  A = direct argument NAMES in that example, not a required/default/complete
+      argument schema. Read its native values and any argument definitions
+      before changing them. "(none in this XML example)" is not proof that
+      an effect has no optional arguments.
+  Example = native relative file path plus modifier ID. For a relational
+      DynamicModifiers-only entry, follow its ModifierType to Modifiers and
+      ModifierArguments; metadata alone is not an instantiated gameplay recipe.
+
+Typical effect families:
+  EFFECT_CITY_*          city yields/growth, production, resource capacity,
+                         upkeep, purchases, defense, specialists and trade.
+  EFFECT_PLAYER_*        player economy, research, traditions, diplomacy,
+                         settlement limits, visibility and one-time grants.
+  EFFECT_ADJUST_PLAYER_* player or city/owner-specific rules; check interfaces.
+  EFFECT_UNIT_* and
+  EFFECT_ADJUST_UNIT_*   unit stats, abilities, movement, health and combat;
+                         combat effects often require COLLECTION_UNIT_COMBAT.
+  EFFECT_ARMY_*          commander radius, movement, capacity and recruitment;
+                         the owning/recipient object can still be a Unit.
+  EFFECT_PLOT_*          plot yields, terrain, features and discoveries.
+  EFFECT_DAE_*           diplomacy-action execution, targets, project progress
+                         and completion; usually requires diplomacy context.
+  TRIGGER_*              event-driven city/player changes; do not substitute
+                         them for passive yield modifiers.
+  EFFECT_METAPROGRESSION_* profile/challenge systems, not ordinary civ bonuses.
+  Other effects          read the exact native example; names alone do not
+                         determine required owner or execution context.
+
+Advanced runtime reference:
+  The gameplay schema defines GameEffects (Type, ContextInterfaces,
+  SubjectInterfaces, SupportsRemove, GameCapabilities) and GameEffectArguments
+  (Type, Name, ArgumentType, DatabaseKind, DefaultValue, Required, MinValue,
+  MaxValue, Description). If your current native database export exposes these
+  populated engine tables, inspect them read-only:
+
+    SELECT * FROM GameEffects WHERE Type='EFFECT_CITY_ADJUST_YIELD';
+    SELECT * FROM GameEffectArguments
+    WHERE Type='EFFECT_CITY_ADJUST_YIELD' ORDER BY Name;
+    SELECT Type FROM GameEffects ORDER BY Type;
+
+  The repository's offline schema/XML loader does not reconstruct every
+  engine-populated registry row. An empty offline GameEffects table does not
+  mean an effect is unsupported. Conversely, a registered effect may require
+  capabilities or context unavailable to your feature.
+  Requirements have their own arguments: do not copy a requirement argument
+  into a modifier's direct Argument list.
+
+To discover additional IDs after a game/DLC update without changing files:
+  $native = 'C:\Program Files (x86)\Steam\steamapps\common\Sid Meier''s Civilization VII'
+  $xml = @(
+      Get-ChildItem -Path "$native\Base\modules\*\data\*.xml" -File
+      Get-ChildItem -Path "$native\DLC\*\modules\data\*.xml" -File
+  )
+  $ids = foreach ($file in $xml) {
+      [xml]$data = Get-Content -LiteralPath $file.FullName -Raw
+      foreach ($node in $data.SelectNodes('//*[@effect]')) {
+          $node.GetAttribute('effect')
+      }
+      foreach ($row in $data.SelectNodes('/Database/DynamicModifiers/*')) {
+          if ($row.HasAttribute('EffectType')) { $row.GetAttribute('EffectType') }
+          elseif ($row.EffectType) { [string]$row.EffectType }
+      }
+  }
+  $ids | Where-Object { $_ } | Sort-Object -Unique
+
+Search this catalog with Ctrl+F for an exact effect ID or a term such as YIELD,
+MOVEMENT, PRODUCTION, TRADITION, SETTLEMENT, RESEARCH, PURCHASE or DIPLOMACY.
+
+BEGIN GENERATED NATIVE EFFECT CATALOG
+465 distinct identifiers: 454 EFFECT_ and 11 TRIGGER_; scanned 1764 native XML files.
+
+EFFECT_ADD_BELIEF
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\progression-trees-culture-common-gameeffects.xml | Modifier id=MOD_REFORMATION_BELIEF
+
+EFFECT_ADD_COMMANDER_WITH_UNITS
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: CommanderType, UnitTags
+  Example: Base\modules\age-modern\data\age-transition-gameeffects.xml | Modifier id=CARD_MOD_AT_MO_MILITARISTIC_2
+
+EFFECT_ADD_EVENT_FREQUENCY_OVERRIDE
+  C: COLLECTION_OWNER | A: Frequency, RandomEventTypes, RealismSettingTypes
+  Example: Base\modules\age-antiquity\data\narrative-crises-stories-gameeffects.xml | Modifier id=APC001B_NARRATIVE_MODIFIER4
+
+EFFECT_ADD_FREE_COASTAL_RAID_TURNS
+  C: COLLECTION_OWNER | A: Amount
+  Example: DLC\iceland\modules\data\greatpeople-gameeffects.xml | Modifier id=FREYDIS_EIRIKSDOTTIR_FREE_PILLAGE
+
+EFFECT_ADD_PANTHEON
+  C: COLLECTION_OWNER | A: Amount
+  Example: DLC\assyria\modules\data\narrative-stories-gameeffects-antiquity.xml | Modifier id=11074B_NARRATIVE_MODIFIER2
+
+EFFECT_ADD_PLAYER_UNITS_PILLAGE_BUILDING_PLUNDER
+  C: COLLECTION_OWNER | A: Amount, PlunderType
+  Example: DLC\sayyida-al-hurra\modules\data\narrative-stories-gameeffects-exploration.xml | Modifier id=10075B_NARRATIVE_MODIFIER3
+
+EFFECT_ADD_PLAYER_UNITS_PILLAGE_IMPROVEMENT_PLUNDER
+  C: COLLECTION_OWNER | A: Amount, PlunderType
+  Example: DLC\sayyida-al-hurra\modules\data\narrative-stories-gameeffects-exploration.xml | Modifier id=10075B_NARRATIVE_MODIFIER4
+
+EFFECT_ADD_RELIGIOUS_BELIEF_YIELD
+  C: COLLECTION_OWNER | A: Amount, BeliefYieldType, YieldType
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_CITIES_FOLLOWING_CULTURE
+
+EFFECT_ADJUST_BUILDING_PRODUCTION_EFFICIENCY_PER_NUM_ACTIVE_DIPLOMATIC_ACTIONS
+  C: COLLECTION_PLAYER_CITIES | A: ConstructibleClass, CountOnlyStartedOrSupportedActions, DiplomaticActionGroup, Percent
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=FRANKLIN_MOD_PRODUCTION_BUILDING_RATE_PER_NUM_ACTIVE_DIPLOMATIC_ACTIONS
+
+EFFECT_ADJUST_BUILDING_PRODUCTION_EFFICIENCY_PER_RESOURCE_TYPE
+  C: COLLECTION_ALL_CITIES | A: BuildingType, Percent, ResourceType
+  Example: Base\modules\age-modern\data\resources-gameeffects-v2.xml | Modifier id=MOD_PITCH_FACTORY_PRODUCTION_EFFICIENCY
+
+EFFECT_ADJUST_CITY_AUTO_TREASURE_FLEET
+  C: COLLECTION_PLAYER_CITIES | A: VP
+  Example: Base\modules\age-exploration\data\progression-trees-culture-unique-gameeffects.xml | Modifier id=MOD_KANTA_AUTO_TREASURE_FLEET
+
+EFFECT_ADJUST_CITY_BUILDING_PURCHASE_EFFICIENCY_WITH_DISCOUNTS
+  C: COLLECTION_PLAYER_CITIES | A: Percent, PurchaseDiscountReason, Tooltip
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=AUGUSTUS_MOD_TOWN_PURCHASE_RATE_SAME_BUILDING_IN_CAPITAL
+
+EFFECT_ADJUST_CITY_COMMANDER_UNHAPPINESS_REDUCTION
+  C: COLLECTION_PLAYER_CITIES | A: Percent, Tooltip
+  Example: Base\modules\base-standard\data\progression-trees-common-gameeffects.xml | Modifier id=MOD_ATTRIBUTE_MILITARISTIC_06
+
+EFFECT_ADJUST_CITY_IGNORE_UNHAPPINESS_EFFECT
+  C: COLLECTION_PLAYER_CITIES | A: UnhappinessEffect
+  Example: Base\modules\base-standard\data\progression-trees-common-gameeffects.xml | Modifier id=MOD_ATTRIBUTE_MILITARISTIC_05
+
+EFFECT_ADJUST_CITY_LIMIT
+  C: COLLECTION_OWNER | A: Amount
+  Example: DLC\carthage\modules\data\civilizations-shared-gameeffects.xml | Modifier id=MOD_FORBID_CITIES_FROM_TOWNS
+
+EFFECT_ADJUST_CITY_REPAIR_PURCHASE_EFFICIENCY
+  C: COLLECTION_PLAYER_CITIES | A: Percent
+  Example: DLC\iceland\modules\data\traditions-gameeffects.xml | Modifier id=REIDI_GUDANNA_MOD_REPAIR_DISCOUNT
+
+EFFECT_ADJUST_CITY_TREASURE_FLEET_MOD
+  C: COLLECTION_PLAYER_CITIES | A: Percent, Tooltip
+  Example: Base\modules\base-standard\data\progression-trees-common-gameeffects.xml | Modifier id=MOD_ATTRIBUTE_ECONOMIC_LEGEND_AMINA_L1_01
+
+EFFECT_ADJUST_PLAYER_ADDITIONAL_ARTIFACTS_IN_TERRITORY
+  C: COLLECTION_OWNER | A: Amount
+  Example: DLC\ottomans\modules\data\civilizations-shared-gameeffects.xml | Modifier id=MOD_CIV_OTTOMAN_ARTIFACTS
+
+EFFECT_ADJUST_PLAYER_ALLIANCE_CAPITAL_ROUTES
+  C: COLLECTION_OWNER | A: AllianceCapitalRoutes, CapitalRoutesAwardGold
+  Example: DLC\silla\modules\data\civilizations-shared-gameeffects.xml | Modifier id=MOD_SILLA_ALLIANCE_ROUTE
+
+EFFECT_ADJUST_PLAYER_ALLIANCE_TRADE
+  C: COLLECTION_OWNER | A: OtherPercent, SelfPercent, Tooltip, YieldTypeOther, YieldTypeSelf
+  Example: DLC\silla\modules\data\traditions-gameeffects.xml | Modifier id=STRATEGIC_ALLIES_MOD_ALLIANCE_ROUTE_YIELDS
+
+EFFECT_ADJUST_PLAYER_AUTO_SPREAD_COASTAL_RAID
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: DLC\iceland\modules\data\greatpeople-gameeffects.xml | Modifier id=HRAFNKELL_HALLFREDSSON_COASTAL_RAID_SPREAD_RELIGION
+
+EFFECT_ADJUST_PLAYER_FORBID_CS_INCORPORATE
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: DLC\tonga\modules\data\civilizations-gameeffects.xml | Modifier id=MOD_TONGA_FORBID_INCOPERATE
+
+EFFECT_ADJUST_PLAYER_FREE_POLPULATION_CAPITAL_ON_CITY_STATE
+  C: COLLECTION_OWNER | A: Amount, CityStateType
+  Example: Base\modules\age-exploration\data\independents-gameeffects.xml | Modifier id=ATTACH_MOD_CS_EXPANSIONIST_POPULATION_PER_EXPANSIONIST
+
+EFFECT_ADJUST_PLAYER_INVENTORY_ITEM_COUNT
+  C: COLLECTION_OWNER | A: Amount, Type
+  Example: Base\modules\age-modern\data\constructibles-gameeffects.xml | Modifier id=MOD_MANHATTAN_PROJECT_GRANT_NUCLEAR_DEVICE
+
+EFFECT_ADJUST_PLAYER_NEW_CONTINENT_GREAT_WORK
+  C: COLLECTION_OWNER | A: Amount
+  Example: DLC\elizabeth\modules\data\leaders-gameeffects.xml | Modifier id=ELIZABETH_MOD_GREAT_WORK
+
+EFFECT_ADJUST_PLAYER_OR_CITY_BUILDING_PURCHASE_EFFICIENCY
+  C: COLLECTION_PLAYER_CITIES | A: BuildingTag, Percent
+  Example: Base\modules\age-antiquity\data\golden-ages-gameeffects.xml | Modifier id=MOD_OLIGARCHY_PASSIVE_FARMING_WAREHOUSE_PURCHASE
+
+EFFECT_ADJUST_PLAYER_OR_CITY_UNIT_PURCHASE_EFFICIENCY
+  C: COLLECTION_OWNER | A: Percent, UnitTag
+  Example: Base\modules\age-antiquity\data\golden-ages-gameeffects.xml | Modifier id=MOD_GOLDEN_AGE_DESPOTISM_UNIT_PURCHASING
+
+EFFECT_ADJUST_PLAYER_RELIC_CONVERTING_CAPITAL
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_RELIC_CAPITAL
+
+EFFECT_ADJUST_PLAYER_RELIC_CONVERTING_CITY_STATE
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_RELIC_CITY_STATE
+
+EFFECT_ADJUST_PLAYER_RELIC_CONVERTING_CITY_WITH_NATURAL_WONDER
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_RELIC_NATURAL_WONDER
+
+EFFECT_ADJUST_PLAYER_RELIC_CONVERTING_CITY_WITH_X_SPECIALISTS
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_RELIC_CITY_WITH_X_SPECIALITS
+
+EFFECT_ADJUST_PLAYER_RELIC_CONVERTING_HOLY_CITY
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_RELIC_HOLY_CITY
+
+EFFECT_ADJUST_PLAYER_RELIC_CONVERTING_OWNED_CITY_FIRST_TIME
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_RELIC_FIRST_TIME_OWNED_CITY
+
+EFFECT_ADJUST_PLAYER_RELIC_CONVERTING_RELIGIOUS_BUILDING
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_RELIC_CONVERTING_RELIGIOUS_BUILDING
+
+EFFECT_ADJUST_PLAYER_RELIC_CONVERTING_RURAL_POP
+  C: COLLECTION_OWNER | A: Amount, Population
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_RELIC_RURAL_POP
+
+EFFECT_ADJUST_PLAYER_RELIC_CONVERTING_TREASURE_FLEETS
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_RELIC_TREASURE_FLEETS
+
+EFFECT_ADJUST_PLAYER_RELIC_CONVERTING_URBAN_POP
+  C: COLLECTION_OWNER | A: Amount, Population
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_RELIC_URBAN_POP
+
+EFFECT_ADJUST_PLAYER_RELIC_CONVERTING_WONDER
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_RELIC_WONDER
+
+EFFECT_ADJUST_PLAYER_RELIC_FOR_BUILDING_WONDER
+  C: COLLECTION_OWNER | A: Amount
+  Example: DLC\bulgaria\modules\data\constructibles-gameeffects.xml | Modifier id=MOD_RILA_MONASTERY_WONDER_RELICS
+
+EFFECT_ADJUST_PLAYER_RELIC_FOR_CIVIC_TREE_MASTERY
+  C: COLLECTION_OWNER | A: Amount
+  Example: DLC\iceland\modules\data\civilizations-shared-gameeffects.xml | Modifier id=ICELAND_MOD_MISSIONARY_RELIC_CIVIC_MASTERY
+
+EFFECT_ADJUST_PLAYER_RELIC_NEW_WORLD
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_RELIC_NEW_WORLD
+
+EFFECT_ADJUST_PLAYER_RETAIN_CS_INCORPORATE_UNITS
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: DLC\lakshmibai\modules\data\leaders-gameeffects.xml | Modifier id=LAKSHMIBAI_MOD_CS_INCORPORATE_UNITS
+
+EFFECT_ADJUST_PLAYER_SUZERAIN_CAPITAL_ROUTES
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: DLC\tonga\modules\data\civilizations-gameeffects.xml | Modifier id=MOD_TONGA_CS_TRADE
+
+EFFECT_ADJUST_PLAYER_TRADE_DURING_WAR
+  C: COLLECTION_OWNER | A: TradeDuringWar
+  Example: Base\modules\age-modern\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_ZOLLVEREIN_TRADE_DURING_WAR
+
+EFFECT_ADJUST_PLAYER_TRADE_UNITS_SAFE_DEEP_WATER
+  C: COLLECTION_OWNER | A: Safe
+  Example: Base\modules\age-exploration\data\progression-trees-tech-gameeffects.xml | Modifier id=MOD_EX_DEEP_OCEAN_TRADE
+
+EFFECT_ADJUST_PLAYER_UNITS_PILLAGE_BUILDING_MODIFIER
+  C: COLLECTION_PLAYER_UNITS | A: Percent
+  Example: Base\modules\age-exploration\data\narrative-stories-gameeffects.xml | Modifier id=3042B_NARRATIVE_MODIFIER
+
+EFFECT_ADJUST_PLAYER_UNITS_PILLAGE_IMPROVEMENT_MODIFIER
+  C: COLLECTION_PLAYER_UNITS | A: Percent
+  Example: Base\modules\age-exploration\data\narrative-stories-gameeffects.xml | Modifier id=3042B_NARRATIVE_MODIFIER2
+
+EFFECT_ADJUST_PLAYER_UNLIMITED_RANGE_TRADE_ROUTES
+  C: COLLECTION_OWNER | A: UnlimitedRange
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_KINGDOM_OF_NATURAL_WEALTH_TRADE_ROUTE_UNLIMITED_RANGE
+
+EFFECT_ADJUST_PLAYER_VALID_UNIT_BUILD
+  C: COLLECTION_OWNER | A: UnitType
+  Example: Base\modules\age-antiquity\data\independents-gameeffects.xml | Modifier id=ATTACH_FOEDERATI
+
+EFFECT_ADJUST_PLAYER_YIELD_FOR_RESOURCE
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: Base\modules\age-modern\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_FRONTIER_EXPANSION_GOLD_ON_IMPROVED_RESOURCES
+
+EFFECT_ADJUST_PLAYER_YIELD_PER_SLOTTED_RESOURCE
+  C: COLLECTION_ALL_PLAYERS | A: Amount, ResourceType, YieldType
+  Example: Base\modules\age-modern\data\resources-gameeffects.xml | Modifier id=MOD_COCOA_EXCESS_HAPPINESS
+
+EFFECT_ADJUST_TOWN_CAN_PURCHASE_TAGGED_CONSTRUCTIBLES
+  C: COLLECTION_OWNER | A: ConstructibleTag
+  Example: Base\modules\age-antiquity\data\projects-gameeffects.xml | Modifier id=ATTACH_FOOD_BUILDINGS_FROM_PROJECT
+
+EFFECT_ADJUST_UNIT_ACTIVE_DIPLOMACY_GROUP_COMBAT_STRENGTH
+  C: COLLECTION_PLAYER_UNITS | A: Amount, DiplomacyActionGroups
+  Example: DLC\napoleon\modules\data\leaders-gameeffects.xml | Modifier id=NAPOLEON_MOD_COMBAT_STRENGTH_PER_ACTIVE_SANCTION
+
+EFFECT_ADJUST_UNIT_ADVANCED_PILLAGING
+  C: COLLECTION_OWNER | A: Range, UseAdvancedPillaging
+  Example: Base\modules\age-antiquity\data\units-gameeffects.xml | Modifier id=BURNING_ARROW_MOD_ADVANCED_PILLAGE
+
+EFFECT_ADJUST_UNIT_ATTACK_CREATES_PLOT_EFFECT
+  C: COLLECTION_PLAYER_UNITS | A: PlotEffect, Tooltip
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=MISSISSIPPIAN_SYNCRETISM_MOD_RANGED_BURNING
+
+EFFECT_ADJUST_UNIT_ATTACK_RANGE
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-modern\data\constructibles-gameeffects.xml | Modifier id=SHORE_BATTERY_MOD_RANGE
+
+EFFECT_ADJUST_UNIT_BASE_COMBAT_STRENGTH
+  C: COLLECTION_PLAYER_UNITS | A: Amount, Type
+  Example: Base\modules\age-exploration\data\advanced-start-gameeffects.xml | Modifier id=LEADER_CARD_EXP_COMBAT_BANE
+
+EFFECT_ADJUST_UNIT_BUILDING_PILLAGE_YIELD_MODIFIER
+  C: COLLECTION_OWNER | A: Amount, PlunderTypes
+  Example: Base\modules\age-modern\data\civilizations-shared-gameeffects.xml | Modifier id=TOT_RIVER_RAIDS_MOD_PILLAGE_BUILDINGS_CULTURE
+
+EFFECT_ADJUST_UNIT_CIV_UNIQUE_TRADITION_COMBAT_MODIFIER
+  C: COLLECTION_PLAYER_UNITS | A: Amount
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=ROME_SYNCRETISM_EXPLORATION_MOD_COMBAT_PER_TRADITION
+
+EFFECT_ADJUST_UNIT_COASTAL_RAID_ONLY_DISCOVERIES
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: DLC\tonga\modules\data\units-gameeffects.xml | Modifier id=MOD_COASTAL_RAID_DISCOVERIES
+
+EFFECT_ADJUST_UNIT_COASTAL_RAID_YIELD_MODIFIER
+  C: COLLECTION_PLAYER_UNITS | A: Percent, PlunderTypes
+  Example: DLC\iceland\modules\data\traditions-gameeffects.xml | Modifier id=MOD_DROTTKVAETT_COASTAL_RAID_CULTURE
+
+EFFECT_ADJUST_UNIT_COMBAT_CAPTURE
+  C: COLLECTION_OWNER | A: CanCapture
+  Example: Base\modules\age-exploration\data\units-gameeffects.xml | Modifier id=CORSAIR_MOD_CAPTURE
+
+EFFECT_ADJUST_UNIT_COMBAT_STRENGTH_MULTIPLE_ADJACENT_ENEMIES_MODIFIER
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-modern\data\units-gameeffects.xml | Modifier id=GUSA_MOD_COMBAT_FROM_ADJACENT_GUSA
+
+EFFECT_ADJUST_UNIT_COMBAT_STRENGTH_PREVIOUS_ENGAGEMENT_KILL_BONUS
+  C: COLLECTION_PLAYER_UNITS | A: Amount
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_AMINA_RAWANI_MODIFIER
+
+EFFECT_ADJUST_UNIT_CONVERT_INDEPENDENT_CHARGES
+  C: COLLECTION_OWNER | A: Amount
+  Example: DLC\genghis-khan\modules\data\leaders-gameeffects.xml | Modifier id=GENGHIS_KHAN_ARMY_COMMANDER_CONVERT_INDEPENDENT_CHARGE
+
+EFFECT_ADJUST_UNIT_EMBARKED_MOVEMENT
+  C: COLLECTION_ALL_UNITS | A: Amount
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=BONUS_2_EMBARKED_MOVEMENT
+
+EFFECT_ADJUST_UNIT_EMBARKED_STRENGTH_MODIFIER
+  C: COLLECTION_PLAYER_COMBAT | A: Amount
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_ENHANCER_BELIEF_TREASURE_DEFENSE_COMBAT_BONUS_LAND
+
+EFFECT_ADJUST_UNIT_ENTER_FOREIGN_LANDS
+  C: COLLECTION_OWNER | A: Enter
+  Example: Base\modules\base-standard\data\units-gameeffects.xml | Modifier id=ENTER_FOREIGN_MOD_ADJUST_UNIT_ENTER_FOREIGN_LANDS
+
+EFFECT_ADJUST_UNIT_FOCUSED_ATTACK_DAMAGE
+  C: COLLECTION_PLAYER_UNITS | A: Amount, IsAllTypes
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_FRIEDRICH_OBLIQUE_KRONE_VON_FRIEDRICH_MODIFIER
+
+EFFECT_ADJUST_UNIT_HIDDEN_VISIBILITY
+  C: COLLECTION_OWNER | A: Hidden
+  Example: Base\modules\base-standard\data\units-gameeffects.xml | Modifier id=UNIT_HIDDEN_VISIBILITY
+
+EFFECT_ADJUST_UNIT_IGNORE_ZOC
+  C: COLLECTION_PLAYER_UNITS | A: Ignore
+  Example: Base\modules\age-modern\data\traditions-tot-gameeffects.xml | Modifier id=BATAILLON_CARRE_MOD_IGNORE_ZOC
+
+EFFECT_ADJUST_UNIT_IMPROVEMENT_PILLAGE_YIELD_MODIFIER
+  C: COLLECTION_OWNER | A: Amount, PlunderTypes
+  Example: Base\modules\age-modern\data\civilizations-shared-gameeffects.xml | Modifier id=TOT_RIVER_RAIDS_MOD_PILLAGE_IMPROVEMENTS_CULTURE
+
+EFFECT_ADJUST_UNIT_INITIATION_YIELD
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: Base\modules\age-exploration\data\units-gameeffects.xml | Modifier id=INITIATION_MOD_GOLD_ON_CONVERSION
+
+EFFECT_ADJUST_UNIT_NEIGHBOR_COMBAT_MODIFIER
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-antiquity\data\units-gameeffects.xml | Modifier id=FOEDERATI_MOD_NEIGHBOR_COMBAT
+
+EFFECT_ADJUST_UNIT_NO_REDUCTION_DAMAGE
+  C: COLLECTION_PLAYER_UNITS | A: (none in this example)
+  Example: DLC\sengoku\modules\data\traditions-gameeffects.xml | Modifier id=DAIMYO_MOD_UNIT_NO_REDUCTION_DAMAGE
+
+EFFECT_ADJUST_UNIT_NUM_ATTACKS
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\units-gameeffects.xml | Modifier id=KALAM_MOD_TWO_ATTACKS
+
+EFFECT_ADJUST_UNIT_PERCENT_PILLAGE_BUILDING_MODIFIER
+  C: COLLECTION_PLAYER_UNITS | A: Percent
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_MAUSOLEUM_OF_THEODORIC_PILLAGE_BUILDINGS
+
+EFFECT_ADJUST_UNIT_PERCENT_PILLAGE_IMPROVEMENT_MODIFIER
+  C: COLLECTION_PLAYER_UNITS | A: Percent
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_MAUSOLEUM_OF_THEODORIC_PILLAGE_IMPROVEMENTS
+
+EFFECT_ADJUST_UNIT_PLUNDER_YIELDS
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\units-gameeffects.xml | Modifier id=GOLD_BANGLES_PLUNDER
+
+EFFECT_ADJUST_UNIT_POST_COMBAT_HEAL
+  C: COLLECTION_PLAYER_UNITS | A: AttackAmount, DefendAmount, Tooltip
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=KARA_II_MOD_INFANTRY_HEALING
+
+EFFECT_ADJUST_UNIT_POST_COMBAT_YIELD
+  C: COLLECTION_UNIT_COMBAT | A: PercentDefeatedStrength, YieldType
+  Example: Base\modules\age-exploration\data\units-gameeffects.xml | Modifier id=CULTURE_KILLS_LEIOMANO
+
+EFFECT_ADJUST_UNIT_RELATIONSHIP_COMBAT_STRENGTH
+  C: COLLECTION_PLAYER_UNITS | A: Amount, RelationshipTypes
+  Example: Base\modules\age-modern\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_BLOOD_AND_IRON_COMBAT_STRENGTH
+
+EFFECT_ADJUST_UNIT_RESOURCE_DAMAGE
+  C: COLLECTION_OWNER | A: Amount, ResourceClassType
+  Example: DLC\carthage\modules\data\traditions-gameeffects.xml | Modifier id=ATTACH_QUINQUEREME_II_MOD_RESOURCE_COMBAT
+
+EFFECT_ADJUST_UNIT_ROUGH_COMBAT_IGNORE_MODIFIER
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: DLC\bulgaria\modules\data\units-gameeffects.xml | Modifier id=BOYAR_IGNORE_ROUGH_COMBAT
+
+EFFECT_ADJUST_UNIT_SEE_HIDDEN
+  C: COLLECTION_OWNER | A: SeeHidden
+  Example: Base\modules\base-standard\data\units-gameeffects.xml | Modifier id=MOD_ADJUST_UNIT_SEE_HIDDEN
+
+EFFECT_ADJUST_UNIT_SEE_THROUGH_FEATURES
+  C: COLLECTION_OWNER | A: CanSee
+  Example: Base\modules\age-antiquity\data\units-gameeffects.xml | Modifier id=HULCHE_MOD_SEE_THROUGH_VEGETATED
+
+EFFECT_ADJUST_UNIT_SEE_THROUGH_TERRAIN
+  C: COLLECTION_OWNER | A: CanSee
+  Example: Base\modules\age-exploration\data\units-gameeffects.xml | Modifier id=CHASQUI_MOD_IGNORE_TERRAIN
+
+EFFECT_ADJUST_UNIT_SIGHT
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=HILLFORT_MOD_SIGHT
+
+EFFECT_ADJUST_UNIT_SPLASH_DAMAGE
+  C: COLLECTION_OWNER | A: Percent
+  Example: Base\modules\age-modern\data\units-gameeffects.xml | Modifier id=KATYUSHA_MOD_SPLASH_ABILITY
+
+EFFECT_ADJUST_UNIT_SPREAD_CHARGES
+  C: COLLECTION_PLAYER_UNITS | A: Amount
+  Example: Base\modules\age-exploration\data\age-transition-gameeffects.xml | Modifier id=CARD_AT_DARK_AGE_CULTURE_1
+
+EFFECT_ADJUST_UNIT_STRENGTH_MODIFIER
+  C: COLLECTION_UNIT_COMBAT | A: Amount
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=HAMARANA_COUNCIL_MOD_COMBAT_ATTACK
+
+EFFECT_ADJUST_UNIT_SUZERAIN_OF_COMBAT_MODIFIER
+  C: COLLECTION_PLAYER_UNITS | A: Amount, CityStateType
+  Example: Base\modules\age-antiquity\data\independents-gameeffects.xml | Modifier id=ATTACH_CITY_STATE_COMBAT
+
+EFFECT_ADJUST_UNIT_TRADE_ROUTE_COMBAT_MODIFIER
+  C: COLLECTION_PLAYER_UNITS | A: Amount
+  Example: Base\modules\age-exploration\data\traditions-tot-gameeffects.xml | Modifier id=MARAKKALAM_MOD_HEAVY_NAVAL_COMBAT
+
+EFFECT_ADJUST_UNIT_UNDER_SETTLEMENT_CAP_COMBAT_MODIFIER
+  C: COLLECTION_PLAYER_UNITS | A: Amount
+  Example: DLC\qajar\modules\data\traditions-gameeffects.xml | Modifier id=QULLARAQASI_UNDER_CAP_COMBAT
+
+EFFECT_ADJUST_UNIT_VALID_TERRAIN
+  C: COLLECTION_PLAYER_UNITS | A: TerrainType, Valid
+  Example: Base\modules\age-antiquity\data\advanced-start.xml | ModifierId=AGE_ANTIQUITY_MOD_OCEAN_TERRAIN_INVALID
+
+EFFECT_ADJUST_UNIT_WATER_DAMAGE_PROTECTION
+  C: COLLECTION_PLAYER_UNITS | A: WaterDamage
+  Example: Base\modules\age-exploration\data\progression-trees-tech-gameeffects.xml | Modifier id=MOD_TECH_EX_NO_OCEAN_DAMAGE
+
+EFFECT_ADJUST_UNIT_WMD_BLAST_RADIUS
+  C: COLLECTION_PLAYER_UNITS | A: BlastRadius
+  Example: Base\modules\age-modern\data\projects-gameeffects.xml | Modifier id=MOD_OPERATION_IVY_BLAST_RADIUS
+
+EFFECT_ADJUST_WAR_SUPPORT_BONUS
+  C: COLLECTION_OWNER | A: Amount, IsAggressor
+  Example: Base\modules\age-antiquity\data\traditions-gameeffects.xml | Modifier id=FAJIA_MOD_WAR_SUPPORT_AGGRO
+
+EFFECT_ADJUST_YIELD_FOR_ALLIES
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_BENJAMIN_FRANKLIN_GLASS_ARMONICA_MODIFIER_2
+
+EFFECT_ADVANCED_START_ADD_ARMY
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: ArmyID
+  Example: Base\modules\age-exploration\data\advanced-start-gameeffects.xml | Modifier id=CARD_ADD_ARMY_CAVALRY
+
+EFFECT_ADVANCED_START_MEET_PLAYERS
+  C: COLLECTION_OWNER | A: HomelandsOnly
+  Example: Base\modules\age-exploration\data\civilizations-common-gameeffects.xml | Modifier id=TRAIT_MOD_ADVANCED_START_MEET_PLAYERS
+
+EFFECT_ARMY_ADJUST_AIR_INTERCEPTION_RANGE
+  C: COLLECTION_ALL_UNITS | A: Amount
+  Example: Base\modules\age-modern\data\constructibles-gameeffects.xml | Modifier id=MOD_AIRFIELD_INTERCEPT_RANGE
+
+EFFECT_ARMY_ADJUST_ALWAYS_FULL_MOVE
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: DLC\genghis-khan\modules\data\leaders-gameeffects.xml | Modifier id=GENGHIS_KHAN_ARMY_COMMANDER_FULL_MOVEMENT
+
+EFFECT_ARMY_ADJUST_COMMANDER_ATTACK_DAMAGE
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\base-standard\data\unit-promotions-gameeffects.xml | Modifier id=MOD_PROMOTION_COMMENDATION_DUTY_ADJUST_ATTACK_DAMAGE
+
+EFFECT_ARMY_ADJUST_COMMAND_RADIUS
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\base-standard\data\unit-promotions-gameeffects.xml | Modifier id=MOD_PROMOTION_COMMENDATION_MERIT
+
+EFFECT_ARMY_ADJUST_EXPERIENCE_RATE
+  C: COLLECTION_PLAYER_UNITS | A: Percent
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_TERRACOTTA_ARMY_COMMANDER_XP
+
+EFFECT_ARMY_ADJUST_MOVEMENT_RATE
+  C: COLLECTION_PLAYER_UNITS | A: Amount
+  Example: Base\modules\age-exploration\data\traditions-gameeffects.xml | Modifier id=COMMISSIONED_OFFICERS_MOD_COMMANDER_MOVEMENT
+
+EFFECT_ARMY_ADJUST_NAME
+  C: COLLECTION_OWNER | A: Name
+  Example: Base\modules\age-modern\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_RENAME_COMMANDER
+
+EFFECT_ARMY_ADJUST_RESPAWN_SPEED
+  C: COLLECTION_PLAYER_UNITS | A: Percent
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=TRUNG_TRAC_MOD_TRUNG_NHI_FASTER_RESPAWN
+
+EFFECT_ARMY_ADJUST_UNIT_CAPACITY
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\base-standard\data\unit-promotions-gameeffects.xml | Modifier id=MOD_PROMOTION_ARMY_REGIMENTS_CAPACITY
+
+EFFECT_ARMY_ADJUST_UNIT_REINFORCE_SPEED
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\base-standard\data\unit-promotions-gameeffects.xml | Modifier id=MOD_PROMOTION_ARMY_REGIMENTS_REINFORCE_SPEED
+
+EFFECT_ARMY_GRANT_UNIT
+  C: COLLECTION_OWNER | A: Amount, DomainType, UnitTag
+  Example: Base\modules\age-exploration\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_1_INFANTRY
+
+EFFECT_ATTACH_MODIFIERS
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: ModifierId
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_MO_TWELVE_TABLES_CAPITAL
+
+EFFECT_BASIC_DIPLOMACY_MODS
+  C: COLLECTION_OWNER | A: ModName, Modifier1Type, Modifier1Value, NotifyMessage, NotifySummary, Tooltip
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=FRANKLIN_MOD_AGENDA_CIVIC_VIRTUE
+
+EFFECT_BLOCK_DIPLOMAITC_ACTION_GROUP_FOR_X_TURNS
+  C: COLLECTION_OWNER | A: BlockActions, NumTurns, TargetType
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_BLOCK_ALLIANCE_10
+
+EFFECT_CHANGE_INDEPENDENT_AT_LOCATION_INVESTMENT
+  C: COLLECTION_HOMELANDS_INDEPENDENT_NEAREST_STORY | A: Amount, Reveal, Set
+  Example: Base\modules\age-antiquity\data\discovery-stories-gameeffects.xml | Modifier id=DISCOVERY_21135B_NARRATIVE_MODIFIER
+
+EFFECT_CHANGE_INDEPENDENT_INVESTMENT
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\base-standard\data\diplomacy-actions.xml | ModifierId=INFLUENCE_INDEPENDENT_FRIENDLY_FIRST_GIFT
+
+EFFECT_CITY_ACTIVATE_CONSTRUCTIBLE_ADJACENCY
+  C: COLLECTION_PLAYER_CITIES | A: ConstructibleAdjacency
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_GOOSE_SOCIETIES
+
+EFFECT_CITY_ACTIVATE_CONSTRUCTIBLE_WAREHOUSE_YIELD
+  C: COLLECTION_PLAYER_CITIES | A: ConstructibleWarehouseYield
+  Example: Base\modules\age-antiquity\data\religion-gameeffects.xml | Modifier id=ATTACH_PANTHEON_ALTAR_ATOLL_WAREHOUSE
+
+EFFECT_CITY_ADD_FOOD_AFTER_GROWTH_EVENT
+  C: COLLECTION_PLAYER_CITIES | A: Percent, Worker
+  Example: Base\modules\base-standard\data\progression-trees-common-gameeffects.xml | Modifier id=MOD_ATTRIBUTE_EXPANSIONIST_04
+
+EFFECT_CITY_ADD_RESOURCE_TO_PLOT
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: ResourceType
+  Example: Base\modules\age-antiquity\data\independents-gameeffects.xml | Modifier id=ATTACH_LAPIS_LAZULI
+
+EFFECT_CITY_ADJUST_ADJACENCY_FLAT_AMOUNT
+  C: COLLECTION_PLAYER_CITIES | A: Adjacency_YieldChange, Amount, Divisor
+  Example: Base\modules\base-standard\data\progression-trees-common-gameeffects.xml | Modifier id=MOD_ATTRIBUTE_SCIENTIFIC_LEGEND_BENJAMIN_FRANKLIN_L2_01
+
+EFFECT_CITY_ADJUST_AVOID_RANDOM_EVENT
+  C: COLLECTION_PLAYER_CITIES | A: RandomEventClass
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_BARAY_RIVER_FLOOD_IMMUNITY
+
+EFFECT_CITY_ADJUST_BIOME_WONDER_PRODUCTION_PER_RESOURCE
+  C: COLLECTION_ALL_CITIES | A: Amount, BiomeType, Empire, ResourceType
+  Example: Base\modules\age-antiquity\data\resources-gameeffects-v2.xml | Modifier id=MOD_LIMESTONE_DESERT_WONDER_PRODUCTION
+
+EFFECT_CITY_ADJUST_BUILDING_MAINTENANCE_EFFICIENCY
+  C: COLLECTION_PLAYER_CITIES | A: Amount, Gold, Happiness, Tooltip
+  Example: Base\modules\age-modern\data\traditions-gameeffects.xml | Modifier id=LIVING_STANDARDS_MOD_BUILDING_MAINTENANCE
+
+EFFECT_CITY_ADJUST_BUILDING_PRODUCTION_PRODUCTION_PER_LEGACY_POINT
+  C: COLLECTION_PLAYER_CITIES | A: ConstructibleType, LegacyPathType, Percent
+  Example: Base\modules\base-standard\data\legacy-path-gameeffects.xml | Modifier id=MOD_AGE_REWARD_CULTURE_VICTORY_WORLDS_FAIR_LP_BOOST
+
+EFFECT_CITY_ADJUST_CAN_PURCHASE_IN_UNREST
+  C: COLLECTION_PLAYER_CITIES | A: (none in this example)
+  Example: DLC\bolivar\modules\data\leaders-gameeffects.xml | Modifier id=BOLIVAR_MOD_PURCHASE_UNREST
+
+EFFECT_CITY_ADJUST_CONSTRUCTIBLE_ADDS_GROWTH_EVENT
+  C: COLLECTION_PLAYER_CITIES | A: Amount, Tag
+  Example: DLC\babylon\modules\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_GROWTH_EVENT_CULTURE_BUILDINGS
+
+EFFECT_CITY_ADJUST_CONSTRUCTIBLE_PRODUCTION
+  C: COLLECTION_PLAYER_CITIES | A: ConstructibleClass, Percent, Tooltip
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_GOOSE_SOCIETIES_BUILDING_PRODUCTION
+
+EFFECT_CITY_ADJUST_CONSTRUCTIBLE_PRODUCTION_PER_MASTERY
+  C: COLLECTION_PLAYER_CITIES | A: Amount, ConstructibleClass, SystemType
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=TRADITION_AQ_ATTRIBUTE_SCIENTIFIC_01_TECH_MASTERY_CONSTRUCTION_BONUS
+
+EFFECT_CITY_ADJUST_CONSTRUCTIBLE_PRODUCTION_PER_RESOURCE
+  C: COLLECTION_ALL_CITIES | A: Amount, ConstructibleClass, ResourceType
+  Example: Base\modules\age-antiquity\data\resources-gameeffects.xml | Modifier id=MOD_GYPSUM_BUILDING_PRODUCTION
+
+EFFECT_CITY_ADJUST_CONSTRUCTIBLE_PRODUCTION_PER_SLOTTED_RESOURCE
+  C: COLLECTION_ALL_CITIES | A: Amount, ConstructibleClass, ResourceType
+  Example: Base\modules\age-modern\data\resources-gameeffects.xml | Modifier id=MOD_COFFEE_CITY_BUILDING_PRODUCTION
+
+EFFECT_CITY_ADJUST_CONSTRUCTIBLE_PRODUCTION_PER_SUZERAIN_OF
+  C: COLLECTION_PLAYER_CITIES | A: CityStateType, ConstructibleClass, Percent
+  Example: Base\modules\age-antiquity\data\independents-gameeffects.xml | Modifier id=ATTACH_SCIENCE_BUILDINGS_PRODUCTION_SUZERAIN
+
+EFFECT_CITY_ADJUST_CONSTRUCTIBLE_YIELD
+  C: COLLECTION_OWNER_CITY | A: Amount, Description, Tag, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_DUR_SHARRUKIN_FORTIFICATION_SCIENCE
+
+EFFECT_CITY_ADJUST_CONSTRUCTIBLE_YIELD_PER_PLAYER_ALLIANCE
+  C: COLLECTION_PLAYER_CITIES | A: Amount, ConstructibleType, YieldType
+  Example: Base\modules\age-exploration\data\age-transition-gameeffects.xml | Modifier id=CARD_MOD_AT_EX_DIPLOMATIC_3_HAPPINESS_PER_ALLIANCE
+
+EFFECT_CITY_ADJUST_CONSTRUCTIBLE_YIELD_PER_RESOURCE
+  C: COLLECTION_ALL_CITIES | A: Amount, ResourceType, Tag, YieldType
+  Example: Base\modules\age-antiquity\data\resources-gameeffects-v2.xml | Modifier id=MOD_CLAY_WAREHOUSE_PRODUCTION
+
+EFFECT_CITY_ADJUST_CONSTRUCTIBLE_YIELD_PER_SUZERAINED_CITY_STATE_TYPE
+  C: COLLECTION_PLAYER_CITIES | A: Amount, CityStateType, ConstructibleType, YieldType
+  Example: Base\modules\age-exploration\data\independents-gameeffects.xml | Modifier id=ATTACH_CS_TEMPLE_CULTURE_PER_TYPE
+
+EFFECT_CITY_ADJUST_FAVORED_WONDER_PRODUCTION
+  C: COLLECTION_PLAYER_CITIES | A: Percent
+  Example: Base\modules\age-antiquity\data\civilizations-gameeffects.xml | Modifier id=MOD_CIV_WONDER_PRODUCTION_AKSUM
+
+EFFECT_CITY_ADJUST_GOLDEN_AGE_OF_CONSTRUCTIBLE_YIELD
+  C: COLLECTION_OWNER | A: Amount, ConstructibleType, YieldType
+  Example: DLC\iceland\modules\data\greatpeople-gameeffects.xml | Modifier id=NJALL_THORGEIRSSON_THING_CULTURE
+
+EFFECT_CITY_ADJUST_GREAT_WORK_SLOTS
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: Amount, ConstructibleType
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=BON_OM_TOUK_GREAT_WORKS_SLOTS
+
+EFFECT_CITY_ADJUST_GROWTH
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: Percent, Tooltip
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_KSEKAM_CHAMNON_CAPITAL_GROWTH
+
+EFFECT_CITY_ADJUST_GROWTH_PER_RESOURCE
+  C: COLLECTION_ALL_CITIES | A: GlobalSlots, Percent, ResourceType
+  Example: Base\modules\age-modern\data\resources-gameeffects-v2.xml | Modifier id=MOD_TIN_GROWTH_PERCENT
+
+EFFECT_CITY_ADJUST_GROWTH_PER_WORKER
+  C: COLLECTION_PLAYER_CITIES | A: Max, Percent
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_CONFUCIUS_BRUSH_SCROLL_MODIFIER
+
+EFFECT_CITY_ADJUST_OVERBUILD_PRODUCTION_MOD
+  C: COLLECTION_PLAYER_CITIES | A: Percent
+  Example: Base\modules\age-exploration\data\golden-ages-gameeffects.xml | Modifier id=MOD_PLUTOCRACY_PASSIVE_OVERBUILDING
+
+EFFECT_CITY_ADJUST_POPULATION
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: Amount
+  Example: Base\modules\age-antiquity\data\civilizations-common-gameeffects.xml | Modifier id=TRAIT_MOD_CAPITAL_FREE_FOOD
+
+EFFECT_CITY_ADJUST_PROJECT_PRODUCTION
+  C: COLLECTION_PLAYER_CITIES | A: Percent
+  Example: Base\modules\age-antiquity\data\legacies-gameeffects.xml | Modifier id=MOD_LEGACY_AQ_SCIENTIFIC_4
+
+EFFECT_CITY_ADJUST_PROJECT_PRODUCTION_PER_COMPLETED_MASTERY
+  C: COLLECTION_PLAYER_CITIES | A: Percent, SystemType
+  Example: Base\modules\age-modern\data\traditions-tot-gameeffects.xml | Modifier id=TRADITION_MO_ATTRIBUTE_SCIENTIFIC_01_MASTERY_PROJECT_BONUS
+
+EFFECT_CITY_ADJUST_PROJECT_PRODUCTION_PER_LEGACY_POINT
+  C: COLLECTION_PLAYER_CITIES | A: LegacyPathType, Percent, ProjectType
+  Example: Base\modules\base-standard\data\legacy-path-gameeffects.xml | Modifier id=MOD_AGE_REWARD_MILITARY_VICTORY_OPERATION_IVY_LP_BOOST
+
+EFFECT_CITY_ADJUST_RANDOM_EVENT_CONSTRUCTIBLE_YIELD
+  C: COLLECTION_PLAYER_CITIES | A: Amount, ConstructibleType, Tooltip, YieldType
+  Example: DLC\dai-viet\modules\data\constructibles-gameeffects.xml | Modifier id=MOD_CIV_WATER_PUPPET_THEATER_CULTURE
+
+EFFECT_CITY_ADJUST_RAZE_RATE
+  C: COLLECTION_UNIT_OCCUPIED_CITY | A: Amount
+  Example: DLC\qajar\modules\data\units-gameeffects.xml | Modifier id=SOLTAN_MOD_RAIZING
+
+EFFECT_CITY_ADJUST_RESOURCE_CAP
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: Amount
+  Example: Base\modules\age-antiquity\data\civilizations-common-gameeffects.xml | Modifier id=TRAIT_MOD_CAPITAL_RESOURCE_CAP
+
+EFFECT_CITY_ADJUST_RESOURCE_CAP_PER_SUZERAIN
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: Amount
+  Example: DLC\shawnee-tecumseh\modules\data\civilizations-shared-gameeffects.xml | Modifier id=MOD_SHAWNEE_CITY_STATE_RESOURCES
+
+EFFECT_CITY_ADJUST_SPECIFIC_CONSTRUCTIBLE_MAINTENANCE
+  C: COLLECTION_PLAYER_CITIES | A: Percent, Tag, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=TRADITION_AQ_ATTRIBUTE_DIPLOMATIC_01_HAPPINESS_BUILDING_MAINTENANCE
+
+EFFECT_CITY_ADJUST_SUZERAIN_OF_CONSTRUCTIBLE_YIELD
+  C: COLLECTION_ALL_CITIES | A: Amount, ConstructibleType, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_GREECE_ACROPOLIS_PARTHENON_GOLD_PER_SUZERAIN
+
+EFFECT_CITY_ADJUST_TOTAL_DISTRICT_HEALTH
+  C: COLLECTION_UNIT_OCCUPIED_CITY | A: Amount
+  Example: Base\modules\base-standard\data\unit-promotions-gameeffects.xml | Modifier id=MOD_PROMOTION_ARMY_GARRISON
+
+EFFECT_CITY_ADJUST_TOWN_UPGRADE_DISCOUNT
+  C: COLLECTION_PLAYER_CITIES | A: Percent
+  Example: Base\modules\age-exploration\data\constructibles-gameeffects.xml | Modifier id=MOD_MAJAPAHIT_TOWN_UPGRADE_DISCOUNT_ATTACH
+
+EFFECT_CITY_ADJUST_TRADE_ROUTE_RANGE
+  C: COLLECTION_PLAYER_CITIES | A: Amount, DomainType
+  Example: Base\modules\age-antiquity\data\progression-trees-tech-gameeffects.xml | Modifier id=MOD_TECH_AQ_TRADE_RANGE_LAND
+
+EFFECT_CITY_ADJUST_TRADE_ROUTE_RANGE_PER_SUZERAIN_OF
+  C: COLLECTION_PLAYER_CITIES | A: Amount, CityStateType, DomainType
+  Example: Base\modules\age-antiquity\data\independents-gameeffects.xml | Modifier id=ATTACH_LAND_TRADE_ROUTE_RANGE_SUZERAIN
+
+EFFECT_CITY_ADJUST_TRADE_YIELD
+  C: COLLECTION_PLAYER_CITIES | A: Percent, Tooltip
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=PORT_OF_NATIONS_II_MOD_TRADE_INCOME
+
+EFFECT_CITY_ADJUST_UNHAPPINESS_EFFECT
+  C: COLLECTION_PLAYER_CITIES | A: UnhappinessEffect
+  Example: Base\modules\age-antiquity\data\narrative-crises-stories-gameeffects.xml | Modifier id=ALC002C_NARRATIVE_MODIFIER
+
+EFFECT_CITY_ADJUST_UNIT_DOMAIN_PRODUCTION
+  C: COLLECTION_UNIT_OCCUPIED_CITY | A: DomainType, Percent
+  Example: Base\modules\base-standard\data\unit-promotions-gameeffects.xml | Modifier id=MOD_ABILITY_ARMY_RECRUITMENT
+
+EFFECT_CITY_ADJUST_UNIT_PRODUCTION
+  C: COLLECTION_OWNER | A: Domain, Percent
+  Example: Base\modules\age-antiquity\data\constructibles-no-persist-gameeffects.xml | Modifier id=MOD_BARRACKS_UNIT_PRODUCTION
+
+EFFECT_CITY_ADJUST_UNIT_PRODUCTION_MOD_PER_SETTLEMENT
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: Percent, Towns, UnitClass
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=AUXILIA_II_MOD_MILITARY_UNIT_PRODUCTION
+
+EFFECT_CITY_ADJUST_UNIT_PRODUCTION_PER_GREAT_WORK
+  C: COLLECTION_OWNER | A: Percent, UnitTag
+  Example: DLC\iceland\modules\data\constructibles-gameeffects.xml | Modifier id=MOD_REYKHOLT_GREAT_WORK_UNIT_PRODUCTION
+
+EFFECT_CITY_ADJUST_UNIT_PRODUCTION_PER_RESOURCE
+  C: COLLECTION_ALL_CITIES | A: Percent, ResourceType
+  Example: Base\modules\age-antiquity\data\resources-gameeffects.xml | Modifier id=MOD_SALT_UNIT_PRODUCTION
+
+EFFECT_CITY_ADJUST_UNIT_PRODUCTION_PER_SLOTTED_RESOURCE
+  C: COLLECTION_ALL_CITIES | A: Domain, Percent, ResourceType
+  Example: Base\modules\age-modern\data\resources-gameeffects.xml | Modifier id=MOD_CITRUS_NAVAL_PRODUCTION
+
+EFFECT_CITY_ADJUST_WONDER_PRODUCTION
+  C: COLLECTION_OWNER | A: Percent
+  Example: Base\modules\age-antiquity\data\constructibles-no-persist-gameeffects.xml | Modifier id=MOD_AMPHITHEATER_WONDER_PRODUCTION
+
+EFFECT_CITY_ADJUST_WORKER_CAP
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_ANGKOR_WAT_WORKER_CAP
+
+EFFECT_CITY_ADJUST_WORKER_MAINTENANCE_EFFICIENCY
+  C: COLLECTION_PLAYER_CITIES | A: Amount, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-gameeffects.xml | Modifier id=ETHICS_MOD_HAPPINESS_MAINTENANCE_PER_SPECIALIST
+
+EFFECT_CITY_ADJUST_WORKER_YIELD
+  C: COLLECTION_PLAYER_CITIES | A: Amount, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-gameeffects.xml | Modifier id=ETHICS_MOD_WORKER_CULTURE
+
+EFFECT_CITY_ADJUST_YIELD
+  C: COLLECTION_PLAYER_CITIES | A: Amount, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_KSEKAM_CHAMNON_CITY_HAPPINESS_PENALTY
+
+EFFECT_CITY_ADJUST_YIELDS_PER_SETTLEMENT_OVER_CAP
+  C: COLLECTION_PLAYER_CITIES | A: Amount, MaxReduction, YieldTypes
+  Example: Base\modules\base-standard\data\civilizations-gameeffects.xml | Modifier id=TRAIT_MOD_PENALTY_OVER_SETTLEMENT_CAP_SETTLEMENTS
+
+EFFECT_CITY_ADJUST_YIELD_CONVERSION
+  C: COLLECTION_OWNER | A: FromYieldType, Percent, ToYieldType
+  Example: Base\modules\age-antiquity\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_CULTURE_PER_DIPLO
+
+EFFECT_CITY_ADJUST_YIELD_PER_ACTIVE_TRADITION
+  C: COLLECTION_ALL_CITIES | A: Amount, CivUnique, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_ROME_FORUM_CULTURE_PER_TRADITION
+
+EFFECT_CITY_ADJUST_YIELD_PER_ATTRIBUTE
+  C: COLLECTION_PLAYER_CITIES | A: Amount, AttributeType, YieldType
+  Example: Base\modules\age-modern\data\traditions-gameeffects.xml | Modifier id=COLLECTIVIZATION_MOD_TOWN_FOOD_EQUAL_TO_EXPANSIONIST_ATTRIBUTE
+
+EFFECT_CITY_ADJUST_YIELD_PER_AVAILABLE_RESOURCE_TYPE
+  C: COLLECTION_ALL_CITIES | A: Amount, PercentMultiplier, ResourceType, YieldType
+  Example: Base\modules\age-antiquity\data\resources-gameeffects-v2.xml | Modifier id=MOD_RICE_CITY_FLAT_FOOD
+
+EFFECT_CITY_ADJUST_YIELD_PER_CITY_STATE_TRADE_ROUTE
+  C: COLLECTION_ALL_CITIES | A: Amount, YieldType
+  Example: DLC\tonga\modules\data\constructibles-gameeffects.xml | Modifier id=MOD_TONGA_TOFI_A_CULTURE
+
+EFFECT_CITY_ADJUST_YIELD_PER_COMMANDER_LEVEL
+  C: COLLECTION_PLAYER_CITIES | A: Amount, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-gameeffects.xml | Modifier id=REBELLIOUS_COMMANDERS_MOD_HAPPINESS
+
+EFFECT_CITY_ADJUST_YIELD_PER_CONNECTED_CITY
+  C: COLLECTION_PLAYER_CITIES | A: Amount, YieldType
+  Example: Base\modules\age-antiquity\data\golden-ages-gameeffects.xml | Modifier id=MOD_GOLDEN_AGE_OLIGARCHY_CONNECTED_FOOD
+
+EFFECT_CITY_ADJUST_YIELD_PER_GREAT_WORK
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: Base\modules\age-antiquity\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_CODEX_SCIENCE
+
+EFFECT_CITY_ADJUST_YIELD_PER_NUM_CITIES
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: Amount, Cities, Tooltip, Towns, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=ROME_SYNCRETISM_MODERN_MOD_CAPITAL_CULTURE_PER_TOWN
+
+EFFECT_CITY_ADJUST_YIELD_PER_NUM_TRADE_ROUTES
+  C: COLLECTION_PLAYER_CITIES | A: Amount, Tooltip, YieldType
+  Example: DLC\sengoku\modules\data\traditions-gameeffects.xml | Modifier id=KABUNAKAMA_II_MOD_PRODUCTION_TRADE_ROUTES
+
+EFFECT_CITY_ADJUST_YIELD_PER_POPULATION
+  C: COLLECTION_PLAYER_CITIES | A: Amount, Divisor, Rural, Tooltip, Urban, YieldType
+  Example: Base\modules\age-exploration\data\traditions-tot-gameeffects.xml | Modifier id=QUIPU_MOD_RURAL_PRODUCTION
+
+EFFECT_CITY_ADJUST_YIELD_PER_RESOURCE
+  C: COLLECTION_ALL_CITIES | A: Amount, PercentMultiplier, ResourceType, YieldType
+  Example: Base\modules\age-antiquity\data\resources-gameeffects-v2.xml | Modifier id=MOD_COWRIE_CITY_FLAT_GOLD
+
+EFFECT_CITY_ADJUST_YIELD_PER_RESOURCE_CLASS
+  C: COLLECTION_PLAYER_CITIES | A: Amount, ResourceClassType, YieldType
+  Example: Base\modules\age-modern\data\independents-gameeffects.xml | Modifier id=ATTACH_CS_SCIENTIFIC_SCIENCE_ON_FACTORY_RESOURCES
+
+EFFECT_CITY_ADJUST_YIELD_PER_SURPLUS_HAPPINESS
+  C: COLLECTION_OWNER | A: Amount, Divisor, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_SANCHI_STUPA_HAPPINESS_CULTURE
+
+EFFECT_CITY_ADJUST_YIELD_PER_SUZERAIN
+  C: COLLECTION_PLAYER_CITIES | A: Amount, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=GREECE_SYNCRETISM_EXPLORATION_CITY_STATE_HAPPINESS
+
+EFFECT_CITY_ADJUST_YIELD_PER_SUZERAINED_CITY_STATE_TYPE
+  C: COLLECTION_PLAYER_CITIES | A: Amount, CityStateType, YieldType
+  Example: Base\modules\age-antiquity\data\independents-gameeffects.xml | Modifier id=ATTACH_MOD_CS_EXPANSIONIST_SETTLEMENT_FOOD_PER_EXPANSIONIST_CITY
+
+EFFECT_CITY_ADJUST_YIELD_PER_TOTAL_NUM_TRADE_ROUTES
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: Amount, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=AKSUM_SYNCRETISM_EXPLORATION_TRADE_ROUTE_PRODUCTION
+
+EFFECT_CITY_ADJUST_YIELD_PER_UNDER_SETTLEMENT_CAP
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: Amount, YieldType
+  Example: DLC\qajar\modules\data\civilizations-shared-gameeffects.xml | Modifier id=MOD_CIV_QAJAR_YIELDS_UNDER_SETTLEMENT_CAP_AQ
+
+EFFECT_CITY_ADJUST_YIELD_PER_UNLOCKED_PROGRESSION_TREE_NODE
+  C: COLLECTION_PLAYER_CITIES | A: Amount, SystemType, YieldType
+  Example: DLC\ada-lovelace\modules\data\leaders-gameeffects.xml | Modifier id=ADA_LOVELACE_MOD_CIVIC_MASTERY
+
+EFFECT_CITY_ADJUST_YIELD_PER_YOUR_TOWN_FOLLOWING_RELIGION
+  C: COLLECTION_ALL_CITIES | A: Amount, Tooltip, YieldType
+  Example: DLC\england\modules\data\constructibles-gameeffects.xml | Modifier id=MOD_CULTURE_ABBEY
+
+EFFECT_CITY_ADJUST_YIELD_WITH_DECAY
+  C: COLLECTION_PLAYER_CITIES | A: Percent, Scale, TurnDecayPercent, YieldType
+  Example: Base\modules\age-exploration\data\age-transition-gameeffects.xml | Modifier id=MOD_INCREASE_RESPAWNED_PLAYER_YIELDS
+
+EFFECT_CITY_CHANGE_TO_CAPITAL
+  C: COLLECTION_ANY_CITY_AT_STORY | A: (none in this example)
+  Example: DLC\alexander\modules\data\narrative-stories-gameeffects-antiquity.xml | Modifier id=10111B_NARRATIVE_MODIFIER
+
+EFFECT_CITY_DAMAGE_CONSTRUCTIBLES
+  C: COLLECTION_CITIES_FOLLOWING_OWNER_RELIGION | A: Amount, DamageType
+  Example: Base\modules\age-exploration\data\traditions-gameeffects.xml | Modifier id=IUS_REFORMANDI_MOD_PILLAGE
+
+EFFECT_CITY_GRANT_FREE_BUILDING
+  C: COLLECTION_OWNER | A: Amount
+  Example: DLC\bolivar\modules\data\leaders-gameeffects.xml | Modifier id=ATTACH_BOLIVAR_MOD_FREE_BUILDING
+
+EFFECT_CITY_GRANT_FREE_PURCHASE_CHARGE
+  C: COLLECTION_PLAYER_CITIES | A: Amount, BuildingType
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_NAGARIKA_ALTAR_PURCHASE
+
+EFFECT_CITY_GRANT_GREAT_WORK
+  C: COLLECTION_OWNER | A: Amount, ObjectType
+  Example: Base\modules\age-exploration\data\constructibles-gameeffects.xml | Modifier id=MOD_HOUSE_OF_WISDOM_FREE_RELICS
+
+EFFECT_CITY_GRANT_NATURAL_YIELDS
+  C: COLLECTION_PLAYER_CITIES | A: MinorRivers, Tooltip
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_KSEKAM_CHAMNON_MINOR_RIVER
+
+EFFECT_CITY_GRANT_UNIT
+  C: COLLECTION_PLAYER_CITIES | A: Amount, UnitType
+  Example: Base\modules\age-antiquity\data\civilizations-gameeffects.xml | Modifier id=TRAIT_MOD_GRANT_LOGIOS_QUARTER
+
+EFFECT_CITY_GRANT_WAREHOUSE_YIELD
+  C: COLLECTION_PLAYER_CITIES | A: Tooltip, WarehouseYieldChange
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_KINGDOM_OF_NATURAL_WEALTH_RESOURCE
+
+EFFECT_CITY_GRANT_YIELD
+  C: COLLECTION_TRADE_ROUTE_TARGET_CITY | A: Amount, YieldType
+  Example: Base\modules\age-exploration\data\civilizations-shared-gameeffects.xml | Modifier id=MANDARIN_MOD_NAVAL_TRADE_TARGET_CULTURE
+
+EFFECT_CITY_GRANT_YIELD_DISCOVERY
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: MultiplierType, YieldType
+  Example: Base\modules\age-antiquity\data\discovery-stories-gameeffects.xml | Modifier id=DISCOVERY_11002B_NARRATIVE_MODIFIER2
+
+EFFECT_CITY_GRANT_YIELD_PER_POP_DEFENSE_CONSTRUCTED
+  C: COLLECTION_PLAYER_CITIES | A: Amount, YieldType
+  Example: DLC\dai-viet\modules\data\civilizations-shared-gameeffects.xml | Modifier id=MOD_CIV_WALL_AQ_YIELD
+
+EFFECT_CITY_RENAME
+  C: COLLECTION_PLAYER_CITIES | A: AppendtoRename, Rename
+  Example: DLC\alexander\modules\data\leaders-gameeffects.xml | Modifier id=ALEXANDER_MOD_ALEXANDRIA_RENAME
+
+EFFECT_CITY_TRANSFER_OWNER
+  C: COLLECTION_ANY_CITY_AT_STORY | A: TransferType
+  Example: Base\modules\base-standard\data\narrative-crises-stories-gameeffects.xml | Modifier id=LOYALTY001B_NARRATIVE_MODIFIER
+
+EFFECT_CITY_UNLOCK_PROJECT
+  C: COLLECTION_PLAYER_CITIES | A: ProjectType
+  Example: Base\modules\age-exploration\data\civilizations-common-gameeffects.xml | Modifier id=TRAIT_MOD_TOWN_TRADE_PROJECT
+
+EFFECT_COMPLETE_LAND_CLAIM
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\base-standard\data\diplomacy-actions.xml | ModifierId=LAND_CLAIM_COMPLETE
+
+EFFECT_CONSTRUCTIBLE_ADJUST_GREAT_WORK_SLOTS
+  C: COLLECTION_PLAYER_CONSTRUCTIBLES | A: Amount, SlotType
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=CATHERINE_MOD_CONSTRUCTIBLE_GREAT_WORK_SLOTS
+
+EFFECT_CONSTRUCTIBLE_ADJUST_YIELD
+  C: COLLECTION_PLAYER_CONSTRUCTIBLES | A: Amount, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=MAYA_SYNCRETISM_EXPLORATION_SCIENCE_VEGETATION_SCIENCE
+
+EFFECT_DAE_ADJUST_SETTLEMENT_YIELD
+  C: COLLECTION_OWNER | A: Percent, YieldType
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_SABOTAGE_FOOD_PRODUCTION_START
+
+EFFECT_DAE_APPLY_NON_AGGRESSION_PACT
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_DENOUNCE_MILITARY_PRESENCE_COMPLETE
+
+EFFECT_DAE_BUY_LOYALTY
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\age-exploration\data\diplomacy-gameeffects.xml | Modifier id=DIPLOMACY_MOD_ESPIONAGE_ACTION_COMPLETE
+
+EFFECT_DAE_BUY_LOYALTY_COST
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\age-exploration\data\diplomacy-gameeffects.xml | Modifier id=DIPLOMACY_MOD_ESPIONAGE_BUY_LOYALTY_IN_PROGRESS
+
+EFFECT_DAE_COMPLETE_APPLY_BEHAVIOR
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_APPLY_BEHAVIOR_MOD
+
+EFFECT_DAE_COMPLETE_FREE_CAPTURED_COMMANDER
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_FREE_CAPTURED_COMMANDER_COMPLETE
+
+EFFECT_DAE_COMPLETE_GRANT_FAVORS_GRIEVANCES
+  C: COLLECTION_OWNER | A: EventType, GrievancesAmount
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=DIPLOMACY_MACHINATIONS_START
+
+EFFECT_DAE_COMPLETE_IMPROVE_TRADE_RELATIONS
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_IMPROVE_TRADE_RELATIONS_COMPLETE
+
+EFFECT_DAE_COOPERATIVE_ATTACH_MODIFIER
+  C: COLLECTION_OWNER | A: InitialPlayerAccept, InitialPlayerSupport, TargetPlayerSupport
+  Example: Base\modules\age-antiquity\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_PIONEERING_MOVEMENT_START
+
+EFFECT_DAE_DESCRIBE_GRANT_COOPERATIVE_YIELD
+  C: COLLECTION_OWNER | A: Amount, EnvoyMultAmount, TargetAmount, TargetEnvoyMultAmount, YieldType
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_CS_PROMOTE_GROWTH_DESCRIBE
+
+EFFECT_DAE_DESCRIBE_GRANT_FAVORS_GRIEVANCES
+  C: COLLECTION_OWNER | A: GrievancesAmount
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_CS_ORDER_ATTACK_DESCRIBE
+
+EFFECT_DAE_DESCRIBE_IMPROVE_TRADE_RELATIONS
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_IMPROVE_TRADE_RELATIONS_DESCRIBE
+
+EFFECT_DAE_DESCRIBE_INDEPENDENT_AND_TARGET
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_INCITE_RAID_DESCRIBE
+
+EFFECT_DAE_ESPIONAGE_ADJUST_CITY_CONSTRUCTIBLE_PRODUCTION
+  C: COLLECTION_OWNER | A: ConstructibleType, Percent
+  Example: Base\modules\age-modern\data\diplomacy-gameeffects.xml | Modifier id=DIPLOMACY_MOD_ESPIONAGE_SABOTAGE_SPACE_PROGRAM_IN_PROGRESS_CONSTRUCTIBLE_PRODUCTION
+
+EFFECT_DAE_ESPIONAGE_ADJUST_CITY_PROJECT_PRODUCTION
+  C: COLLECTION_OWNER | A: Percent, ProjectType
+  Example: Base\modules\age-modern\data\diplomacy-gameeffects.xml | Modifier id=DIPLOMACY_MOD_ESPIONAGE_SABOTAGE_SPACE_PROGRAM_IN_PROGRESS_PROJECT_PRODUCTION
+
+EFFECT_DAE_ESPIONAGE_ATTACH_MODIFIER
+  C: COLLECTION_OWNER | A: TargetEspionageActionModifierName
+  Example: Base\modules\age-modern\data\diplomacy-gameeffects.xml | Modifier id=DIPLOMACY_MOD_ESPIONAGE_INFILTRATE_ENEMY_POSITIONS_IN_PROGRESS
+
+EFFECT_DAE_ESPIONAGE_BLOCK_CITY_GREAT_WORKS
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\age-modern\data\diplomacy-gameeffects.xml | Modifier id=DIPLOMACY_MOD_ESPIONAGE_FAKE_ARTIFACTS_IN_PROGRESS
+
+EFFECT_DAE_ESPIONAGE_CONVERT_SETTLEMENT
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\age-exploration\data\diplomacy-gameeffects.xml | Modifier id=DIPLOMACY_MOD_ESPIONAGE_CONVERT_POPULATION_IN_PROGRESS
+
+EFFECT_DAE_ESPIONAGE_DESTROY_TARGET_INFRASTRUCTURE
+  C: COLLECTION_OWNER | A: BuildingType
+  Example: Base\modules\age-exploration\data\diplomacy-gameeffects.xml | Modifier id=DIPLOMACY_MOD_ESPIONAGE_OPEN_THE_GATES_IN_PROGRESS
+
+EFFECT_DAE_ESPIONAGE_DESTROY_TARGET_INFRASTRUCTURE_WITH_RESOURCE_TYPE
+  C: COLLECTION_OWNER | A: DestroyAll, ResourceClassType
+  Example: Base\modules\age-exploration\data\diplomacy-gameeffects.xml | Modifier id=DIPLOMACY_MOD_ESPIONAGE_STEAL_RICHES_IN_PROGRESS_DESTROY_RESOURCES
+
+EFFECT_DAE_ESPIONAGE_DISABLE_SETTLEMENT_WORKERS
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\age-exploration\data\diplomacy-gameeffects.xml | Modifier id=DIPLOMACY_MOD_ESPIONAGE_SABOTAGE_WORKERS_IN_PROGRESS
+
+EFFECT_DAE_ESPIONAGE_GRANT_TARGET_COMMANDER_VISION
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=DIPLOMACY_MOD_ESPIONAGE_MILITARY_INFILTRATION_IN_PROGRESS
+
+EFFECT_DAE_ESPIONAGE_SPAWN_TREASURE_FLEET
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_DEMAND_TRIBUTE_COMPLETE
+
+EFFECT_DAE_ESPIONAGE_STEAL_TREE_NODE
+  C: COLLECTION_OWNER | A: SystemType
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=DIPLOMACY_MOD_ESPIONAGE_STEAL_CIVIC_COMPLETE
+
+EFFECT_DAE_FREE_CAPTURED_COMMANDER_CHANGE_INITIATOR_GOLD
+  C: COLLECTION_OWNER | A: RemoveGold
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_FREE_CAPTURED_COMMANDER_IN_PROGRESS
+
+EFFECT_DAE_GRANT_CAPITAL_DISTRICT_VISION
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\age-antiquity\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_CAPITAL_VISION
+
+EFFECT_DAE_GRANT_COOPERATIVE_YIELD_SUPPORT_BASE_PER_TURN
+  C: COLLECTION_OWNER | A: Amount, AyalyzeNumTurns, SupportAmount, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_ACTION_SEND_DELEGATION_DIPLOMATIC_CITY_STATE_BONUS_COMPLETE
+
+EFFECT_DAE_GRANT_YIELD_PER_RELATIONSHIP
+  C: COLLECTION_OWNER | A: AdjustByGameSpeed, Amount, YieldType
+  Example: DLC\nepal\modules\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_GIFT_GURKHA_INITIAL_PLAYER_ACCEPT
+
+EFFECT_DAE_INCORPORATE_CITY_STATE
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_CS_INCORPORATE_COMPLETE
+
+EFFECT_DAE_LEVY_UNIT
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_CS_LEVY_UNIT_COMPLETE
+
+EFFECT_DAE_SEND_GOLD
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_MOD_SEND_GOLD
+
+EFFECT_DAE_TARGET_ATTACH_MODIFIER
+  C: COLLECTION_OWNER | A: TargetPlayerAccept
+  Example: Base\modules\age-exploration\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_DEMAND_TRIBUTE_STARTED
+
+EFFECT_DAE_TRADE_MAP
+  C: COLLECTION_OWNER | A: CapitalRadius
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_TRADE_MAP_1
+
+EFFECT_DECLARE_WAR
+  C: COLLECTION_OPPONENT_AT_STORY | A: (none in this example)
+  Example: DLC\great-britain\modules\data\narrative-stories-gameeffects-modern.xml | Modifier id=11019B_NARRATIVE_MODIFIER2
+
+EFFECT_DIPLOMACY_ADJUST_CITY_YIELD_PER_PLAYER_RELATIONSHIP
+  C: COLLECTION_PLAYER_CITIES | A: Percent, UseAlliances, YieldType
+  Example: Base\modules\age-modern\data\traditions-gameeffects.xml | Modifier id=GRAND_ALLIANCE_MOD_PRODUCTION
+
+EFFECT_DIPLOMACY_ADJUST_DIPLOMATIC_ACTION_TOKEN_BONUS
+  C: COLLECTION_OWNER | A: ActionType, Amount
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_GATE_OF_ALL_NATIONS_WAR_SUPPORT
+
+EFFECT_DIPLOMACY_ADJUST_DIPLOMATIC_ACTION_TYPE_EFFICIENCY
+  C: COLLECTION_OWNER | A: ActionType, Percent
+  Example: Base\modules\age-antiquity\data\legacies-gameeffects.xml | Modifier id=MOD_LEGACY_AQ_CONQUEROR_2
+
+EFFECT_DIPLOMACY_ADJUST_DIPLOMATIC_ACTION_TYPE_EFFICIENCY_PER_GREAT_WORK
+  C: COLLECTION_OWNER | A: ActionGroupType, GreatWorkObjectType, Percent
+  Example: Base\modules\age-modern\data\traditions-gameeffects.xml | Modifier id=NATIONAL_PRESTIGE_MOD_INFLUENCE_ENDEAVORS
+
+EFFECT_DIPLOMACY_ADJUST_DIPLOMATIC_ACTION_TYPE_EFFICIENCY_PER_SUZERAINED_CITY_STATE_TYPE
+  C: COLLECTION_OWNER | A: ActionGroupType, CityStateType, Percent
+  Example: Base\modules\age-antiquity\data\independents-gameeffects.xml | Modifier id=ATTACH_MOD_CS_DIPLOMATIC_ADJUST_ESPIONAGE_EFFICIENCY_PER_DIPLOMATIC_SUZERAINED
+
+EFFECT_DIPLOMACY_ADJUST_DIPLOMATIC_RESPONSE_EFFICIENCY
+  C: COLLECTION_OWNER | A: ApplyToTarget, Percent, ResponseType
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=DELIAN_LEAGUE_II_MOD_ADJUST_SUPPORT
+
+EFFECT_DIPLOMACY_ADJUST_RELATIONSHIP_GAIN_FROM_EVENT
+  C: COLLECTION_OWNER | A: EventType, Percent
+  Example: Base\modules\age-antiquity\data\legacies-gameeffects.xml | Modifier id=MOD_LEGACY_AQ_DIPLOMATIC_4
+
+EFFECT_DIPLOMACY_ADJUST_RELATIONSHIP_GAIN_FROM_FIRST_MEET_RESPONSE
+  C: COLLECTION_OWNER | A: Percent, ResponseType, Tooltip
+  Example: DLC\gilgamesh\modules\data\mementos-gameeffects.xml | Modifier id=MEMENTO_GILGAMESH_MAGIC_PLANT_MODIFIER
+
+EFFECT_DIPLOMACY_ADJUST_UNIT_MAINTENANCE_PER_PLAYER_RELATIONSHIP
+  C: COLLECTION_PLAYER_COMBAT | A: Amount, UnitTag, UseAlliances
+  Example: Base\modules\age-modern\data\traditions-gameeffects.xml | Modifier id=GRAND_ALLIANCE_MOD_UNIT_MAINTENANCE
+
+EFFECT_DIPLOMACY_ADJUST_YIELD_PER_PLAYER_INVOLVED_ACTION
+  C: COLLECTION_OWNER | A: ActionGroupType, Amount, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_DEMOKRATIA_CULTURE_ENDEAVOR
+
+EFFECT_DIPLOMACY_ADJUST_YIELD_PER_PLAYER_RELATIONSHIP
+  C: COLLECTION_OWNER | A: Amount, Tooltip, UseAlliances, YieldType
+  Example: Base\modules\age-exploration\data\traditions-gameeffects.xml | Modifier id=HEQIN_MOD_CULTURE_ALLIANCES
+
+EFFECT_DIPLOMACY_ADJUST_YIELD_PER_SANCTIONED_PLAYER
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: DLC\napoleon\modules\data\leaders-gameeffects.xml | Modifier id=NAPOLEON_MOD_CULTURE_PER_SANCTIONED_PLAYER
+
+EFFECT_DIPLOMACY_AGENDA_ON_DISPERSE_IP
+  C: COLLECTION_OWNER | A: AwardAmtType, NotifyMessage, NotifySummary
+  Example: DLC\shawnee-tecumseh\modules\data\leaders-gameeffects.xml | Modifier id=TECUMSEH_MOD_AGENDA_SUZERAIN_OF_THE_WORLD_1
+
+EFFECT_DIPLOMACY_AGENDA_ON_WAR_START
+  C: COLLECTION_OWNER | A: AwardAmtTypeFormal, AwardAmtTypeSurprise, ModName, NotifyMessage, NotifySummary, Tooltip
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=HARRIET_TUBMAN_MOD_AGENDA_VERACITY
+
+EFFECT_DIPLOMACY_AGENDA_TIMED_UPDATE
+  C: COLLECTION_OWNER | A: ApplyToPlayers, AwardAmt1, AwardAmt2, AwardAmtType1, AwardAmtType2, AwardTo1, AwardTo2, FirstMeetDelay, ModName, ShowNotification, Tooltip, UpdateFreq, WeightType
+  Example: Base\modules\age-modern\data\civilizations-common-gameeffects.xml | Modifier id=TRAIT_MOD_IDEOLOGIES_AGENDA
+
+EFFECT_DIPLOMACY_GRANT_DIPLOMATIC_ACTION
+  C: COLLECTION_OWNER | A: ActionType
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_EMILE_BELL_DIPLOMATIC_ACTION
+
+EFFECT_DIPLOMACY_SET_NO_LIMIT_FOR_ENDEAVOR_TYPES_WITH_ALLIES
+  C: COLLECTION_OWNER | A: Value
+  Example: DLC\gilgamesh\modules\data\leaders-gameeffects.xml | Modifier id=GILGAMESH_ENDEAVORS_WITH_ALLIES_HAVE_NO_LIMIT_PER_TYPE
+
+EFFECT_DISTRICT_ADJUST_FORTIFIED_COMBAT_STRENGTH
+  C: COLLECTION_PLAYER_DISTRICTS | A: Amount, Tooltip
+  Example: Base\modules\age-exploration\data\traditions-gameeffects.xml | Modifier id=COMMUNE_MOD_FORTIFIED_DISTRICT_COMBAT_STRENGTH
+
+EFFECT_DISTRICT_ADJUST_HEAL_PER_TURN
+  C: COLLECTION_PLAYER_DISTRICTS | A: Amount
+  Example: Base\modules\age-exploration\data\narrative-stories-gameeffects.xml | Modifier id=8023C_NARRATIVE_MODIFIER
+
+EFFECT_DISTRICT_ADJUST_TOTAL_HEALTH
+  C: COLLECTION_PLAYER_DISTRICTS | A: Amount
+  Example: Base\modules\age-exploration\data\age-transition-gameeffects.xml | Modifier id=CARD_AT_WALL_HEALTH
+
+EFFECT_DISTRICT_ADJUST_WORKER_CAP
+  C: COLLECTION_PLAYER_DISTRICTS | A: Amount
+  Example: Base\modules\age-exploration\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_NEGARA_SPECIALIST_CAP_INCREASE
+
+EFFECT_DO_NOTHING
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\age-antiquity\data\attributes-gameeffects.xml | Modifier id=MOD_TRAIT_LEADER_ATTRIBUTE_CULTURAL
+
+EFFECT_ELEVATE_INDEPENDENT
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\base-standard\data\diplomacy-actions.xml | ModifierId=INFLUENCE_INDEPENDENT_SUZERAIN_INVESTMENT
+
+EFFECT_ENABLE_RELIGION_AUTO_SPREAD_CONQUERED
+  C: COLLECTION_OWNER | A: Enable
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=BONUS_4_AUTO_SPREAD_CONQUERED
+
+EFFECT_ENABLE_RELIGION_AUTO_SPREAD_FOREIGN_HEMISPHERE
+  C: COLLECTION_OWNER | A: Enable
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=BONUS_1_AUTO_SPREAD_FOREIGN_HEMISPHERE
+
+EFFECT_ENABLE_RELIGION_AUTO_SPREAD_TRADE_ROUTE
+  C: COLLECTION_OWNER | A: Enable
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=BONUS_5_AUTO_SPREAD_TRADE_ROUTE
+
+EFFECT_GRANT_ALL_PLAYERS_FAVORS_GRIEVANCES
+  C: COLLECTION_OWNER | A: FavorsAmount, FavorsEventType
+  Example: DLC\nepal\modules\data\constructibles-gameeffects.xml | Modifier id=MOD_BOUDHANATH_INCREASED_RELATIONSHIP
+
+EFFECT_GRANT_BUILDING_IN_CITY_ADJACENT_TO_TERRAIN
+  C: COLLECTION_OWNER | A: AdjacentTerrainType, BuildingType
+  Example: DLC\carthage\modules\data\constructibles-gameeffects.xml | Modifier id=MOD_BYRSA_WALLS
+
+EFFECT_GRANT_CITY_FROM_CITY_STATE_PLOT
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\age-modern\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_CITY_STATE_TO_YOU
+
+EFFECT_GRANT_CITY_YIELD_BIOME
+  C: COLLECTION_PLAYER_CITIES | A: Amount, BiomeType, YieldType
+  Example: DLC\dai-viet\modules\data\civilizations-gameeffects.xml | Modifier id=TRAIT_MOD_VIET_KIEU_BIOME_YIELD
+
+EFFECT_GRANT_COMBAT_ADJACENCY
+  C: COLLECTION_OWNER | A: Enable
+  Example: Base\modules\age-antiquity\data\progression-trees-tech-gameeffects.xml | Modifier id=MOD_AQ_TECH_UNLOCK_UNIT_FLANKING
+
+EFFECT_GRANT_DIPLOMATIC_ENVOYS
+  C: COLLECTION_OWNER | A: Amount, Tooltip
+  Example: Base\modules\age-exploration\data\civilizations-common-gameeffects.xml | Modifier id=TRAIT_MOD_EXPLORATION_CIV_DIPLOMACY_TOKENS
+
+EFFECT_GRANT_EXHIBIT_GREAT_WORK
+  C: COLLECTION_OWNER | A: ArchaeologyAge, MatchProvenance, ObjectType, Provenance
+  Example: Base\modules\age-modern\data\narrative-stories-gameeffects.xml | Modifier id=ARCHAEOLOGY_14A_NARRATIVE_MODIFIER
+
+EFFECT_GRANT_GREAT_WORK
+  C: COLLECTION_OWNER | A: Amount, ObjectType
+  Example: Base\modules\age-antiquity\data\constructibles-no-persist-gameeffects.xml | Modifier id=MOD_NALANDA_FREE_CODEX
+
+EFFECT_GRANT_PRODUCTION_IN_CITY
+  C: COLLECTION_OWNER | A: Amount, KeepOverflow
+  Example: Base\modules\age-antiquity\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_WONDER_PRODUCTION_LARGE
+
+EFFECT_GRANT_RETURNED_CITIES_BONUS
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_FOUNDATION_SWORD_BRENNUS_MODIFIER_1
+
+EFFECT_GRANT_REVEAL_TYPE
+  C: COLLECTION_OWNER | A: RevealType
+  Example: Base\modules\age-exploration\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_REVEAL
+
+EFFECT_GRANT_SUZERAIN_UNIT_PLOT
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\age-exploration\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_INDEPENDENT
+
+EFFECT_GRANT_UNIT_ABILITY_CHARGE
+  C: COLLECTION_OWNER | A: Amount, ChargedAbilityType
+  Example: Base\modules\age-antiquity\data\units-gameeffects.xml | Modifier id=DHOW_MOD_MAKE_TRADE_ROUTE_CHARGE
+
+EFFECT_GRANT_UNIT_EXPERIENCE
+  C: COLLECTION_PLAYER_UNITS | A: Amount
+  Example: Base\modules\age-antiquity\data\narrative-stories-gameeffects.xml | Modifier id=8094B_NARRATIVE_MODIFIER
+
+EFFECT_GRANT_UNIT_OF_CLASS_AND_APPLY_ABILITY
+  C: COLLECTION_UNIT_NEAREST_OWNER_CITY | A: Amount, UnitAbilityType, UnitTag
+  Example: Base\modules\age-antiquity\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_GRANT_CAVALRY
+
+EFFECT_GRANT_UNIT_ON_SUCCESSFUL_UNDETECTED_ESPIONAGE_ACTION
+  C: COLLECTION_OWNER | A: UnitType
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=HARRIET_TUBMAN_MOD_ESPIONAGE_MIGRANT
+
+EFFECT_GRANT_UNIT_PROMOTION
+  C: COLLECTION_PLAYER_UNITS | A: Amount
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_HAMARANA_COMMANDER_PROMOTION
+
+EFFECT_GRANT_UNIT_RESPAWN_CHARGE
+  C: COLLECTION_OWNER | A: Amount, Health, TurnTimer
+  Example: Base\modules\age-modern\data\units-gameeffects.xml | Modifier id=MIKASA_MOD_RESPAWN_ON_DEATH
+
+EFFECT_GRANT_UNIT_YIELD_ADJACENT_NATURAL_WONDERS
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: Base\modules\age-exploration\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_GOLD_NATURAL_WONDER
+
+EFFECT_GRANT_UNIT_YIELD_PER_RESOURCES_IN_CITY
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: Base\modules\age-exploration\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_GOLD_RESOURCES
+
+EFFECT_GRANT_UNIT_YIELD_PROMOTION
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: Base\modules\age-modern\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_CULTURE_FOR_PROMOTIONS
+
+EFFECT_GRANT_UNIT_YIELD_RIVER_LENGTH
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: Base\modules\age-exploration\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_GOLD_RIVER
+
+EFFECT_GRANT_WALLS
+  C: COLLECTION_PLAYER_CITIES | A: Amount, BuildingType
+  Example: Base\modules\age-antiquity\data\difficulties.xml | ModifierId=AQ_HANDICAP_CITY_WALLS
+
+EFFECT_GRANT_YIELD_FOR_GREAT_WORK
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: DLC\asia-wonders\modules\data\constructibles-exploration-gameeffects.xml | Modifier id=MOD_WAT_XIENG_THONG_GW_GOLD
+
+EFFECT_GRANT_YIELD_PER_XP_EARNED
+  C: COLLECTION_PLAYER_UNITS | A: Amount, YieldType
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_XERXES_KING_SCYTHIAN_AXE_MODIFIER
+
+EFFECT_METAPROGRESSION_COMPLETE_CHALLENGE
+  C: COLLECTION_OWNER | A: Challenge
+  Example: Base\modules\age-antiquity\data\metaprogression-gameeffects.xml | Modifier id=CHALLENGE_AKSUM_FOUR_MAJOR_TRIUMPHS_ACHIEVED
+
+EFFECT_METAPROGRESSION_SEND_EVENT
+  C: COLLECTION_OWNER | A: Event
+  Example: Base\modules\base-standard\data\metaprogression-gameeffects.xml | Modifier id=CHALLENGE_MONTHLY_BUILD_WONDERS_PROGRESS
+
+EFFECT_MODIFY_CITY_YIELD_FOR_X_TURNS
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: ReductionPercent, Turns, YieldType
+  Example: Base\modules\age-antiquity\data\discovery-stories-gameeffects.xml | Modifier id=DISCOVERY_24001B_NARRATIVE_MODIFIER
+
+EFFECT_MODIFY_PLAYER_TRADE_YIELD_CONVERSION
+  C: COLLECTION_OWNER | A: FromYieldType, Percent, ToYieldType, Tooltip
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=THRONE_OF_MY_FATHERS_MOD_TRADE_INCOME_CULTURE
+
+EFFECT_MODIFY_PLAYER_YIELD_FOR_X_TURNS
+  C: COLLECTION_OWNER | A: ReductionPercent, Turns, YieldType
+  Example: Base\modules\age-antiquity\data\discovery-stories-gameeffects.xml | Modifier id=DISCOVERY_21004B_NARRATIVE_MODIFIER
+
+EFFECT_PLAYER_ACTIVATE_VICTORY_POINT_TRACKER
+  C: COLLECTION_OWNER | A: TrackerName
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_DEMOKRATIA_CITY_STATE_TOURISM
+
+EFFECT_PLAYER_ADD_GOLDEN_AGE_CHOICE
+  C: COLLECTION_OWNER | A: GoldenAgeType
+  Example: Base\modules\age-modern\data\civilizations-antiquity-gameeffects.xml | Modifier id=TRAIT_MOD_LIBERTE_AQ_GOVERNMENT_CHANGE
+
+EFFECT_PLAYER_ADD_LEGACY
+  C: COLLECTION_OWNER | A: LegacyType
+  Example: Base\modules\age-antiquity\data\legacies-gameeffects.xml | Modifier id=ATTACH_AQ_INVASION_CRISIS_1
+
+EFFECT_PLAYER_ADD_YIELD_DEBT_NARRATIVE
+  C: COLLECTION_OWNER | A: MultiplierType, YieldType
+  Example: Base\modules\age-antiquity\data\narrative-stories-gameeffects.xml | Modifier id=1277B_NARRATIVE_MODIFIER2
+
+EFFECT_PLAYER_ADJUST_AGE_PROGRESS
+  C: COLLECTION_OWNER | A: HumanOnly, eventType
+  Example: Base\modules\age-antiquity\data\progression-trees-culture-common-gameeffects.xml | Modifier id=MOD_AQ_FUTURE_CIVIC_AGE_PROGRESS
+
+EFFECT_PLAYER_ADJUST_ARTIFACT_EXTRACTION_SPEED
+  C: COLLECTION_OWNER | A: Percent
+  Example: Base\modules\age-modern\data\age-transition-gameeffects.xml | Modifier id=CARD_AT_MOD_DARK_AGE_CULTURE_1
+
+EFFECT_PLAYER_ADJUST_COASTAL_RAID_ARTIFACTS
+  C: COLLECTION_OWNER | A: Amount
+  Example: DLC\iceland\modules\data\civilizations-modern-gameeffects.xml | Modifier id=ICELAND_MO_MOD_COASTAL_RAID_ARTIFACTS
+
+EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD
+  C: COLLECTION_OWNER | A: Amount, ConstructibleType, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_DEMOKRATIA_INFLUENCE
+
+EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD_BY_ATTRIBUTE
+  C: COLLECTION_OWNER | A: Amount, AttributeType, ConstructibleType, Tooltip, YieldType
+  Example: Base\modules\age-modern\data\traditions-gameeffects.xml | Modifier id=DEMAGOGY_MOD_PALACE_HAPPINESS
+
+EFFECT_PLAYER_ADJUST_GOLDEN_AGE_DURATION
+  C: COLLECTION_OWNER | A: Percent, Tooltip
+  Example: Base\modules\age-modern\data\constructibles-gameeffects.xml | Modifier id=MOD_TAJ_MAHAL_GOLDEN_AGE
+
+EFFECT_PLAYER_ADJUST_LEGACY_PATH_GREAT_WORK_SCORING
+  C: COLLECTION_OWNER | A: GreatWorkObjectType, LegacyPathType, VP
+  Example: Base\modules\age-antiquity\data\victories.xml | ModifierId=VICTORY_ANTIQUITY_SCIENCE_GREAT_WORK_SCORING
+
+EFFECT_PLAYER_ADJUST_LEGACY_PATH_HIGH_YIELD_DISTRICT_SCORING
+  C: COLLECTION_OWNER | A: LegacyPathType, VP, YieldNeeded
+  Example: Base\modules\age-exploration\data\victories.xml | ModifierId=VICTORY_EXPLORATION_SCIENCE_HIGH_YIELD_DISTRICT_SCORING
+
+EFFECT_PLAYER_ADJUST_LEGACY_PATH_RESOURCE_SCORING
+  C: COLLECTION_OWNER | A: CitiesOnly, LegacyPathType, VP
+  Example: Base\modules\age-antiquity\data\victories.xml | ModifierId=VICTORY_ANTIQUITY_ECONOMIC_RESOURCE_SCORING
+
+EFFECT_PLAYER_ADJUST_LEGACY_PATH_SETTLEMENT_COUNT_SCORING
+  C: COLLECTION_OWNER | A: Conquest, LegacyPathType, VP
+  Example: Base\modules\age-antiquity\data\victories.xml | ModifierId=VICTORY_ANTIQUITY_MILITARY_CONQUEST_SCORING
+
+EFFECT_PLAYER_ADJUST_LEGACY_PATH_SETTLEMENT_SCORING
+  C: COLLECTION_OWNER | A: Conquer, LegacyPathType, OncePerLocation, OpposingIdeology, VP
+  Example: Base\modules\age-modern\data\victories.xml | ModifierId=VICTORY_MODERN_MILITARY_CONQUER_OPPOSITE_IDEOLOGY_SCORING
+
+EFFECT_PLAYER_ADJUST_LEGACY_PATH_WONDER_SCORING
+  C: COLLECTION_OWNER | A: LegacyPathType, Reversible, VP
+  Example: Base\modules\age-antiquity\data\victories.xml | ModifierId=VICTORY_ANTIQUITY_CULTURE_WONDER_SCORING
+
+EFFECT_PLAYER_ADJUST_NO_INFLUENCE_PENALTY_REVEALED_SPIES
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: DLC\sayyida-al-hurra\modules\data\leaders-gameeffects.xml | Modifier id=SAYYIDA_MOD_NO_INFLUENCE_PENALTY_REVEALED_SPIES
+
+EFFECT_PLAYER_ADJUST_NO_OPPOSING_COUNTER_ESPIONAGE
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: DLC\sayyida-al-hurra\modules\data\leaders-gameeffects.xml | Modifier id=SAYYIDA_MOD_NO_COUNTERSPY_AGAINST
+
+EFFECT_PLAYER_ADJUST_OPPONENT_DAMAGE_ATTACK_MODIFIER
+  C: COLLECTION_OWNER | A: Percent
+  Example: DLC\toyotomi-hideyoshi\modules\data\leaders-gameeffects.xml | Modifier id=TOYOTOMI_HIDEYOSHI_MOD_OPPONENTS_DOUBLE_DAMAGE_ATTACK
+
+EFFECT_PLAYER_ADJUST_PROGRESSION_TREE_EFFICIENCY
+  C: COLLECTION_OWNER | A: Percent, ProgressionTreeNodeType, SystemType
+  Example: Base\modules\age-modern\data\traditions-gameeffects.xml | Modifier id=SYSTEM_OF_IDEAS_MOD_CULTURE
+
+EFFECT_PLAYER_ADJUST_PROGRESSION_TREE_MASTERY_EFFICIENCY
+  C: COLLECTION_OWNER | A: Percent, SystemType
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_BENJAMIN_FRANKLIN_KITE_MODIFIER
+
+EFFECT_PLAYER_ADJUST_PURCHASE_EFFICIENCY_PER_RESOURCE
+  C: COLLECTION_ALL_PLAYERS | A: AffectBuildings, Percent, ResourceType
+  Example: Base\modules\age-antiquity\data\resources-gameeffects.xml | Modifier id=MOD_GOLD_DISTANT_LANDS_BUILDING_PURCHASE_DISCOUNT
+
+EFFECT_PLAYER_ADJUST_RESOURCE_COUNT_PER_INSTANCE
+  C: COLLECTION_OWNER | A: Amount, ResourceType
+  Example: Base\modules\age-exploration\data\civilizations-common-gameeffects.xml | Modifier id=TRAIT_MOD_GOLD_INSTANCE_COUNT
+
+EFFECT_PLAYER_ADJUST_SETTLEMENT_CAP
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-antiquity\data\civilizations-common-gameeffects.xml | Modifier id=TRAIT_INITIAL_SETTLEMENT_CAP
+
+EFFECT_PLAYER_ADJUST_TRADE_CAPACITY
+  C: COLLECTION_OWNER | A: Amount, MajorsOnly, RoutesToPlayer
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_KINGDOM_OF_NATURAL_WEALTH_TRADE_ROUTE_CAP_OTHERS
+
+EFFECT_PLAYER_ADJUST_UNIT_CAPTURE_ADDITIONAL_BOOTY
+  C: COLLECTION_OWNER | A: Amount
+  Example: DLC\pirate-republic\modules\data\progression-trees-culture-unique-gameeffects.xml | Modifier id=ENEMY_OF_ALL_NATIONS_MOD_TREASURE_FLEET_EXTRA_VP
+
+EFFECT_PLAYER_ADJUST_UNIT_EXTRA_COPY
+  C: COLLECTION_OWNER | A: Amount, PurchaseValid, Tag
+  Example: DLC\carthage\modules\data\civilizations-shared-gameeffects.xml | Modifier id=MOD_CIV_DOUBLE_COLONISTS
+
+EFFECT_PLAYER_ADJUST_UNIT_MAINTENANCE_EFFICIENCY
+  C: COLLECTION_OWNER | A: Percent, UnitTag
+  Example: Base\modules\age-antiquity\data\traditions-gameeffects.xml | Modifier id=BARBARIAN_MERCENARIES_MOD_UNIT_MAINTENANCE
+
+EFFECT_PLAYER_ADJUST_UNIT_PRODUCTION_PER_GREAT_WORK
+  C: COLLECTION_OWNER | A: GreatWorkObjectType, Percent, UnitTag
+  Example: Base\modules\age-exploration\data\religion-gameeffects.xml | Modifier id=ATTACH_RELIC_MISSIONARY_PRODUCTION
+
+EFFECT_PLAYER_ADJUST_UNIT_PRODUCTION_PER_RESOURCE
+  C: COLLECTION_ALL_PLAYERS | A: Domain, Percent, ResourceType
+  Example: Base\modules\age-antiquity\data\resources-gameeffects-v2.xml | Modifier id=MOD_HARDWOOD_NAVAL_PRODUCTION
+
+EFFECT_PLAYER_ADJUST_YIELD
+  C: COLLECTION_OWNER | A: Amount, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\civilizations-common-gameeffects.xml | Modifier id=TRAIT_MOD_DEFAULT_YIELD_10
+
+EFFECT_PLAYER_ADJUST_YIELDS_PENALTY_PER_HAPPINESS_DEFICIT
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-antiquity\data\golden-ages-gameeffects.xml | Modifier id=MOD_DESPOTISM_PASSIVE_UNHAPPINESS_MITIGATION
+
+EFFECT_PLAYER_ADJUST_YIELD_CONVERSION
+  C: COLLECTION_OWNER | A: FromYieldType, Percent, ToYieldType
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_XERXES_KING_LOTUS_BLOSSOM_MODIFIER
+
+EFFECT_PLAYER_ADJUST_YIELD_FOR_BECOMING_SUZERAIN
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_FOUNDATION_SHISA_NECKLACE_MODIFIER
+
+EFFECT_PLAYER_ADJUST_YIELD_FOR_COMPLETING_NARRATIVE_EVENTS
+  C: COLLECTION_OWNER | A: Amount, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_ORACLE_NARRATIVE_EVENT_CULTURE
+
+EFFECT_PLAYER_ADJUST_YIELD_FOR_GOLDEN_AGE_START
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: DLC\ashoka-himiko-alt\modules\data\mementos-gameeffects.xml | Modifier id=MEMENTO_HIMIKO_SHAMAN_YATA_NO_KAGAMI_MODIFIER
+
+EFFECT_PLAYER_ADJUST_YIELD_FROM_DISTATERS
+  C: COLLECTION_ALL_PLAYERS | A: Amount, Tooltip, YieldType
+  Example: DLC\mountain-natural-wonders\modules\data\terrain-gameeffects.xml | Modifier id=VIHREN_CULTURE_DISASTERS
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_ACTIVE_TRADITION
+  C: COLLECTION_OWNER | A: Amount, CivUnique, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=MOD_XUMIN_ZHAO_INFLUENCE_PER_TRADITION
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_ATTRIBUTE_AND_ALLIANCES
+  C: COLLECTION_OWNER | A: Amount, AttributeType, Divisor, Tooltip, YieldType
+  Example: Base\modules\age-modern\data\traditions-gameeffects.xml | Modifier id=SPHERE_OF_INFLUENCE_MOD_CULTURE_ALLIANCES
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_COMMANDER_LEVEL
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: DLC\sengoku\modules\data\traditions-gameeffects.xml | Modifier id=SENGOKU_SYNCRETISM_ANTIQUITY_MOD_CULTURE_PER_COMMANDER_LEVEL
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_COMPLETED_MASTERY
+  C: COLLECTION_OWNER | A: Amount, SystemType, Tooltip, YieldType
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_HIMIKO_QUEEN_YASAKANI_NO_MAGATAMA_MODIFIER
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_COMPLETED_TRIUMPH
+  C: COLLECTION_OWNER | A: Amount, MajorOnly, YieldTypes
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_RIZAL_NOLI_ME_TANGERE_MODIFIER
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_CONQUERED_CITY
+  C: COLLECTION_OWNER | A: Amount, Tooltip, YieldType
+  Example: Base\modules\base-standard\data\civilizations-gameeffects.xml | Modifier id=TRAIT_MOD_NEGATIVE_INFLUENCE_CONQUERED_SETTLEMENTS
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_CONQUERED_SETTLEMENT
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: Base\modules\age-antiquity\data\golden-ages-gameeffects.xml | Modifier id=MOD_DESPOTISM_PASSIVE_CONQUEST_SCIENCE
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_NUM_CIVS_TRADING_WITH
+  C: COLLECTION_OWNER | A: Percent, Tooltip, YieldType
+  Example: Base\modules\age-modern\data\constructibles-gameeffects.xml | Modifier id=MOD_CHENGDE_MOUNTAIN_RESORT_CULTURE_PER_TRADE_ROUTE
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_NUM_SETTLED_CONTINENTS
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: DLC\elizabeth\modules\data\mementos-gameeffects.xml | Modifier id=MEMENTO_ELIZABETH_MASK_OF_YOUTH_MODIFIER
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_NUM_TRADE_ROUTES
+  C: COLLECTION_OWNER | A: Amount, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=PORT_OF_NATIONS_II_MOD_TRADE_ROUTE_CULTURE
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_NUM_TRADE_ROUTES_AND_SUZERAINED_TYPE
+  C: COLLECTION_OWNER | A: Amount, CityStateType, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\independents-gameeffects.xml | Modifier id=ATTACH_CS_GOLD_PER_TRADE_AND_SUZERAIN
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_PROMOTION_LEVEL
+  C: COLLECTION_OWNER | A: Amount, CommendationsOnly, YieldType
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=FRIEDRICH_MOD_COMMENDATION_SCIENCE_YIELD
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_PROPERTY_VALUE
+  C: COLLECTION_OWNER | A: Multiplier, PropertyName, YieldType
+  Example: Base\modules\age-exploration\data\age-transition-gameeffects.xml | Modifier id=CARD_AT_VICTORY_ECONOMIC_ADJUST_GOLD_PER_TRADE_ROUTE
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_RAZED_SETTLEMENT
+  C: COLLECTION_OWNER | A: Amount, Tooltip, YieldType
+  Example: Base\modules\base-standard\data\civilizations-gameeffects.xml | Modifier id=TRAIT_MOD_NEGATIVE_INFLUENCE_RAZED_SETTLEMENTS
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_RESOURCE
+  C: COLLECTION_OWNER | A: Amount, Unassigned, YieldType
+  Example: Base\modules\age-antiquity\data\civilizations-common-gameeffects.xml | Modifier id=TRAIT_MOD_GOLD_UNASSIGNED_RESOURCE
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_RESOURCE_CLASS
+  C: COLLECTION_OWNER | A: Amount, ResourceClassType, YieldType
+  Example: Base\modules\age-antiquity\data\legacies-gameeffects.xml | Modifier id=MOD_LEGACY_AQ_ECONOMIC_5
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_RESOURCE_TYPE
+  C: COLLECTION_ALL_PLAYERS | A: Amount, PercentMultiplier, ResourceType, YieldType
+  Example: Base\modules\age-antiquity\data\resources-gameeffects.xml | Modifier id=MOD_WINE_GOLDEN_AGE_CULTURE
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_SUZERAIN
+  C: COLLECTION_OWNER | A: Amount, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-gameeffects.xml | Modifier id=HOSPITALITY_MOD_SUZERAINS
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_UNIQUE_CIV_CONQUERED_CITY
+  C: COLLECTION_OWNER | A: Amount, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=SHAHANSHAH_II_MOD_CAPTURED_CIV_CULTURE
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_UNIQUE_RESOURCE
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: Base\modules\age-modern\data\age-transition-gameeffects.xml | Modifier id=CARD_AT_VICTORY_ECONOMIC_SECOND
+
+EFFECT_PLAYER_ADJUST_YIELD_PER_UNIT_LEVEL
+  C: COLLECTION_PLAYER_UNITS | A: Amount, YieldType
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_TRUNG_KIEM_MODIFIER
+
+EFFECT_PLAYER_ATTRIBUTE
+  C: COLLECTION_OWNER | A: Amount, AttributeType, PropertyName
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_COLOSSUS_ECONOMIC_ATTRIBUTE
+
+EFFECT_PLAYER_BLOCK_GOVERNMENT_SELECTION
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\age-antiquity\data\civilizations-common-gameeffects.xml | Modifier id=TRAIT_MOD_CHIEFDOM_UNLOCKS_GOVERNMENT
+
+EFFECT_PLAYER_BYPASS_NARRATIVE_SUPPRESSION
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=RIZAL_MOD_EXTRA_STORIES2
+
+EFFECT_PLAYER_CAN_MEET_DISTANT_LAND_CIVS
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: DLC\tonga\modules\data\civilizations-gameeffects.xml | Modifier id=MOD_TONGA_MEET_DISTANT_LAND_CIVS
+
+EFFECT_PLAYER_DEDUCT_TREASURY
+  C: COLLECTION_OWNER | A: Amount, Scale
+  Example: Base\modules\age-antiquity\data\discovery-stories-gameeffects.xml | Modifier id=DISCOVERY_21003B_NARRATIVE_MODIFIER2
+
+EFFECT_PLAYER_DEDUCT_TREASURY_DISCOVERY
+  C: COLLECTION_OWNER | A: MultiplierType
+  Example: Base\modules\age-antiquity\data\discovery-stories-gameeffects.xml | Modifier id=DISCOVERY_21001B_NARRATIVE_MODIFIER
+
+EFFECT_PLAYER_DEDUCT_TREASURY_NARRATIVE
+  C: COLLECTION_OWNER | A: MultiplierType
+  Example: Base\modules\age-antiquity\data\narrative-stories-gameeffects.xml | Modifier id=1046C_NARRATIVE_MODIFIER
+
+EFFECT_PLAYER_DESTROY_UNIT_WITH_HIGHEST_LEVEL
+  C: COLLECTION_OWNER | A: MatchAllTags, PrioritizeCommendations, Tags
+  Example: DLC\edward-teach\modules\data\narrative-stories-gameeffects-exploration.xml | Modifier id=10091D_NARRATIVE_MODIFIER2
+
+EFFECT_PLAYER_DIPLOMACY_ACTION_BASIC_DIPLOMACY_MODS
+  C: COLLECTION_OWNER | A: ActionGroup, ApplyToTarget, IsCounterSpy, Modifier1Type, Modifier1Value, Modifier2Type, Modifier2Value, Modifier3Type, Modifier3Value
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_COUNTER_SPY_ACTIVE
+
+EFFECT_PLAYER_DIPLOMACY_ACTION_DESCRIBE_PROGRESS_ENVOY_MOD
+  C: COLLECTION_OWNER | A: ActionType, ApplyToOtherPlayers, FactorEnvoys, Percent, Range
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_OPPOSE_LAND_CLAIMS_DESCRIBE
+
+EFFECT_PLAYER_DIPLOMACY_ACTION_GROUP_MOD
+  C: COLLECTION_OWNER | A: ActionGroup, Percent
+  Example: Base\modules\age-antiquity\data\independents-gameeffects.xml | Modifier id=ATTACH_MOD_CS_DIPLOMATIC_ADJUST_ESPIONAGE_EFFICIENCY_COMPLETE_SPEED
+
+EFFECT_PLAYER_DIPLOMACY_ACTION_PROGRESS_ENVOY_MOD
+  C: COLLECTION_OWNER | A: ActionType, ApplyToOtherPlayers, FactorEnvoys, Percent, Range
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_OPPOSE_LAND_CLAIMS_ACTIVE
+
+EFFECT_PLAYER_DIPLOMACY_ADJUST_HAS_BOOSTED_SUPPORT_EFFECTS
+  C: COLLECTION_OWNER | A: IsBoosted, Tooltip
+  Example: Base\modules\age-modern\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_ADJUST_SUPPORT_EFFECT_YIELD
+
+EFFECT_PLAYER_DIPLOMACY_ALLOW_LEVY_FROM_ALL_CITY_STATES
+  C: COLLECTION_OWNER | A: AllowLevy
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=MACHIAVELLI_MOD_CITY_STATE_LEVY
+
+EFFECT_PLAYER_DIPLOMACY_CHANGE_TRADE_ROUTE_CAPACITY
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\civilizations-shared-gameeffects.xml | Modifier id=MOD_TOT_CHANGE_TRADE_ROUTE_CAPACITY
+
+EFFECT_PLAYER_DIPLOMACY_FAVOR_ACCRUE_MOD
+  C: COLLECTION_OWNER | A: Percent
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=LEND_LEASE_MOD_FAVOR_ON_ACTION_SUPPORT
+
+EFFECT_PLAYER_DIPLOMACY_IGNORE_WAR_REQUIREMENTS
+  C: COLLECTION_OWNER | A: WarType
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=MACHIAVELLI_MOD_FORMAL_WAR
+
+EFFECT_PLAYER_DIPLOMACY_INCITE_RAID
+  C: COLLECTION_OWNER | A: OperationName
+  Example: Base\modules\base-standard\data\diplomacy-gameeffects.xml | Modifier id=PLAYER_DIPLOMACY_INCITE_RAID_COMPLETE
+
+EFFECT_PLAYER_DISABLE_BUILD_UNIT
+  C: COLLECTION_OWNER | A: UnitType
+  Example: Base\modules\age-exploration\data\age-transition-gameeffects.xml | Modifier id=MOD_PLAYER_RESPAWN_BLOCK_SETTLERS
+
+EFFECT_PLAYER_FORCE_MILITARY_OPERATION
+  C: COLLECTION_HOMELANDS_INDEPENDENT_NEAREST_STORY | A: OperationName
+  Example: Base\modules\age-antiquity\data\discovery-stories-gameeffects.xml | Modifier id=DISCOVERY_21135E_NARRATIVE_MODIFIER
+
+EFFECT_PLAYER_GRANT_BONUS_STORIES
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=RIZAL_MOD_EXTRA_STORIES
+
+EFFECT_PLAYER_GRANT_CONSTRUCTIBLE_UNLOCK
+  C: COLLECTION_OWNER | A: ConstructibleType
+  Example: Base\modules\age-antiquity\data\independents-gameeffects.xml | Modifier id=ATTACH_FESTIVAL_GROUNDS
+
+EFFECT_PLAYER_GRANT_FAVORS_GRIEVANCES
+  C: COLLECTION_OWNER | A: Amount, TargetCivilization
+  Example: Base\modules\age-exploration\data\narrative-stories-gameeffects.xml | Modifier id=253C_NARRATIVE_MODIFIER
+
+EFFECT_PLAYER_GRANT_FREE_PURCHASE_CHARGE
+  C: COLLECTION_OWNER | A: Amount, BuildingType
+  Example: Base\modules\age-antiquity\data\projects-gameeffects.xml | Modifier id=MOD_CHART_THE_STARS_ALTAR_PURCHASE
+
+EFFECT_PLAYER_GRANT_GOLDEN_AGE
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\age-antiquity\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_GOLDEN_AGE
+
+EFFECT_PLAYER_GRANT_LEGACY_POINTS
+  C: COLLECTION_OWNER | A: Amount, Type
+  Example: Base\modules\base-standard\data\legacy-path-gameeffects.xml | Modifier id=MOD_AGE_REWARD_LEGACY_POINT_CULTURE
+
+EFFECT_PLAYER_GRANT_NARRATIVE_TAG
+  C: COLLECTION_PLAYER_CITIES | A: Amount, NarrativeTagType
+  Example: Base\modules\age-exploration\data\age-transition-gameeffects.xml | Modifier id=CARD_AT_DARK_AGE_SCIENCE_1
+
+EFFECT_PLAYER_GRANT_NAVAL_UNIT_WITH_OCEAN_ACCESS
+  C: COLLECTION_OWNER | A: AllowUniqueOverride, Amount, UnitType
+  Example: Base\modules\age-exploration\data\advanced-start-gameeffects.xml | Modifier id=CARD_GRANT_COGS
+
+EFFECT_PLAYER_GRANT_PROGRESSION
+  C: COLLECTION_OWNER | A: Amount, FreeProgressionType, SystemType
+  Example: Base\modules\age-antiquity\data\goody-huts.xml | ModifierId=GOODY_CULTURE_GRANT_FULL_CIVIC
+
+EFFECT_PLAYER_GRANT_SYNCRETIC_CHOICE
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\base-standard\data\progression-trees-common-gameeffects.xml | Modifier id=MOD_SYNCRETISM
+
+EFFECT_PLAYER_GRANT_TRADITION_SLOTS
+  C: COLLECTION_OWNER | A: Amount, SlotType
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_WEIYANG_PALACE_TRADITION_SLOT
+
+EFFECT_PLAYER_GRANT_UNIT_AT_PLOT
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: AllowUniqueOverride, Amount, Levels, UnitType
+  Example: Base\modules\age-exploration\data\age-transition-gameeffects.xml | Modifier id=CARD_MOD_AT_EX_MILITARISTIC_3
+
+EFFECT_PLAYER_GRANT_UNIT_ON_CAPTURE_CITY
+  C: COLLECTION_OWNER | A: UnitTag
+  Example: Base\modules\age-exploration\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_CONQUER_UNIT
+
+EFFECT_PLAYER_GRANT_UNLOCK
+  C: COLLECTION_OWNER | A: Unlock
+  Example: Base\modules\age-antiquity\data\legacies-gameeffects.xml | Modifier id=MOD_LEGACY_AQ_CONQUEROR_1
+
+EFFECT_PLAYER_GRANT_VICTORY_POINT
+  C: COLLECTION_OWNER | A: Amount, LegacyPathType
+  Example: Base\modules\age-modern\data\projects-gameeffects.xml | Modifier id=MOD_BREAK_SOUND_BARRIER_VP_FROM_PROJECT
+
+EFFECT_PLAYER_GRANT_VICTORY_POINT_TRACKER_BONUS
+  C: COLLECTION_OWNER | A: Percent, TrackerType
+  Example: Base\modules\age-modern\data\civilizations-antiquity-gameeffects.xml | Modifier id=TRAIT_MOD_REVOLUCION_AQ_CELEBRATION_TOURISM
+
+EFFECT_PLAYER_GRANT_VICTORY_TRACKER_POINTS
+  C: COLLECTION_OWNER | A: ItemName, Points, ReplacePoints, TypeData, VictoryType
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_GREAT_LIBRARY_SCIENCE_VP
+
+EFFECT_PLAYER_GRANT_WONDER_APPEAL
+  C: COLLECTION_OWNER | A: Amount
+  Example: DLC\heian\modules\data\constructibles-gameeffects.xml | Modifier id=MOD_HEIAN_HOO_DO_HALL_WONDERS_APPEAL
+
+EFFECT_PLAYER_GRANT_YIELD
+  C: COLLECTION_OWNER | A: Amount, YieldType
+  Example: Base\modules\age-antiquity\data\golden-ages-gameeffects.xml | Modifier id=MOD_GOLDEN_AGE_CLASSICAL_REPUBLIC_INFLUENCE
+
+EFFECT_PLAYER_GRANT_YIELD_ASSIGNED_WORKERS
+  C: COLLECTION_OWNER | A: Amount, Tooltip, YieldType
+  Example: Base\modules\age-exploration\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_GOLD_SPECIALISTS
+
+EFFECT_PLAYER_GRANT_YIELD_DISCOVERY
+  C: COLLECTION_OWNER | A: MultiplierType, YieldType
+  Example: Base\modules\age-antiquity\data\discovery-stories-gameeffects.xml | Modifier id=DISCOVERY_11001B_NARRATIVE_MODIFIER
+
+EFFECT_PLAYER_GRANT_YIELD_NARRATIVE
+  C: COLLECTION_OWNER | A: MultiplierType, YieldType
+  Example: Base\modules\age-antiquity\data\narrative-stories-gameeffects.xml | Modifier id=1000B_NARRATIVE_MODIFIER
+
+EFFECT_PLAYER_GRANT_YIELD_PER_RURAL_POPULATION_ON_GROWTH_EVENT
+  C: COLLECTION_OWNER | A: Amount, Rural, Tooltip, Worker, YieldType
+  Example: Base\modules\age-exploration\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_TOT_AQ_GOLD_SPECIALISTS
+
+EFFECT_PLAYER_LOWER_ALL_INDEPENDENT_RELATIONSHIPS
+  C: COLLECTION_OWNER | A: Amount
+  Example: DLC\shawnee-tecumseh\modules\data\narrative-stories-gameeffects-antiquity.xml | Modifier id=3725C_NARRATIVE_MODIFIER2
+
+EFFECT_PLAYER_OPEN_ARCHAEOLOGY
+  C: COLLECTION_OWNER | A: AllowNaturalWonders
+  Example: Base\modules\age-modern\data\progression-trees-culture-common-gameeffects.xml | Modifier id=MOD_MO_NATURAL_WONDER_ARCHAEOLOGY
+
+EFFECT_PLAYER_PROPERTY
+  C: COLLECTION_OWNER | A: Key, Operation, Value
+  Example: Base\modules\age-antiquity\data\progression-trees-culture-common-gameeffects.xml | Modifier id=MOD_AQ_FUTURE_CIVIC_BOOST
+
+EFFECT_PLAYER_RESET_RELATIONSHIP_ON_PEACE
+  C: COLLECTION_PLAYER_CAPITAL_CITY | A: (none in this example)
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=BUZZARD_CULT_MOD_RESET_ON_PEACE
+
+EFFECT_PLAYER_REVEAL_CULTURE_TREE
+  C: COLLECTION_OWNER | A: ProgressionTreeType
+  Example: Base\modules\age-antiquity\data\progression-trees-culture-common-gameeffects.xml | Modifier id=MOD_CODE_OF_LAWS_REVEAL_CIV_CULTURE_TREE_AKSUM
+
+EFFECT_PLAYER_SET_ALL_INDEPENDENT_RELATIONSHIPS
+  C: COLLECTION_OWNER | A: IndependentRelationship
+  Example: DLC\shawnee-tecumseh\modules\data\leaders-gameeffects.xml | Modifier id=TECUMSEH_MOD_IP_FRIENDLY
+
+EFFECT_PLAYER_SET_GOVERNMENT
+  C: COLLECTION_OWNER | A: GovernmentType
+  Example: Base\modules\age-modern\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_REVOLUCION_GOVERNMENT_UNIQUE
+
+EFFECT_PLAYER_SPAWN_TRIBE_ARMY
+  C: COLLECTION_INDEPENDENT_PLAYERS | A: (none in this example)
+  Example: Base\modules\age-antiquity\data\narrative-crises-stories-gameeffects.xml | Modifier id=AC003B_NARRATIVE_MODIFIER5
+
+EFFECT_PLAYER_SPAWN_TRIBE_NEAR
+  C: COLLECTION_OWNER | A: NumCities, TribeType
+  Example: Base\modules\age-antiquity\data\narrative-crises-stories-gameeffects.xml | Modifier id=AC001A_NARRATIVE_MODIFIER
+
+EFFECT_PLAYER_UNLOCK_PANTHEON
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\age-antiquity\data\progression-trees-culture-common-gameeffects.xml | Modifier id=MOD_PANTHEON_UNLOCK
+
+EFFECT_PLAYER_UNLOCK_TRADITION
+  C: COLLECTION_OWNER | A: Tradition
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=MOD_UNLOCK_AKSUM_SYNCRETISM_EXPLORATION
+
+EFFECT_PLAYER_WAR_DIPLOMATIC_RELATIONSHIP_CHANGE
+  C: COLLECTION_OWNER | A: Amount, OnlyWarChangedTurn
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_MACHIAVELLI_IL_PRINCIPE_MODIFIER
+
+EFFECT_PLOT_ADJUST_WORKER_MAINTENANCE
+  C: COLLECTION_PLAYER_PLOT_YIELDS | A: Amount, Tooltip, YieldType
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=PACHACUTI_MOD_MOUNTAIN_SPECIALIST_HAPPINESS
+
+EFFECT_PLOT_ADJUST_WORKER_YIELD
+  C: COLLECTION_PLAYER_PLOT_YIELDS | A: Amount, Tooltip, YieldType
+  Example: Base\modules\age-exploration\data\traditions-tot-gameeffects.xml | Modifier id=PANJI_CULTURE_WORKERS
+
+EFFECT_PLOT_ADJUST_YIELD
+  C: COLLECTION_CITY_PLOT_YIELDS | A: Amount, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=ATTACH_MOD_MO_TWELVE_TABLES_CAPITAL
+
+EFFECT_PLOT_ADJUST_YIELD_PER_PLAYER_NATURAL_WONDER
+  C: COLLECTION_PLAYER_PLOT_YIELDS | A: Percent, Tooltip, YieldType
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=ISABELLA_MOD_DOUBLE_NATURAL_WONDERS_ABILITY
+
+EFFECT_PLOT_DESTROY_DISCOVERY
+  C: COLLECTION_OWNER | A: (none in this example)
+  Example: Base\modules\base-standard\data\discovery-stories-gameeffects.xml | Modifier id=DISCOVERY_BASE_BASIC_EXPLORATION_OCEAN_NARRATIVE_MODIFIER
+
+EFFECT_PLOT_PLACE_RESOURCE
+  C: COLLECTION_NARRATIVE_STORY | A: ResourceType
+  Example: Base\modules\age-antiquity\data\discovery-stories-gameeffects.xml | Modifier id=DISCOVERY_21002D_NARRATIVE_MODIFIER
+
+EFFECT_PROMOTE_TOWN_TO_CITY
+  C: COLLECTION_PLAYER_CITIES | A: (none in this example)
+  Example: Base\modules\age-exploration\data\age-transition-gameeffects.xml | Modifier id=MOD_PLAYER_RESPAWN_PROMOTE_TOWN_TO_CITY
+
+EFFECT_RESTORE_UNIT_MOVEMENT
+  C: COLLECTION_PLAYER_UNITS | A: MovementOnly, RestoreAfterMoving
+  Example: Base\modules\base-standard\data\civilizations-gameeffects.xml | Modifier id=TRAIT_MOD_ORTOO_RESTORE_MOVEMENT
+
+EFFECT_RETURN_UNIT_HOME_CITY
+  C: COLLECTION_PLAYER_UNITS | A: (none in this example)
+  Example: DLC\yi-sun-sin\modules\data\narrative-stories-gameeffects-antiquity.xml | Modifier id=10136C_NARRATIVE_MODIFIER2
+
+EFFECT_REVEAL_PLOTS
+  C: COLLECTION_ALL_PLOT_YIELDS | A: SharesContinentFeature
+  Example: Base\modules\base-standard\data\marvelous-mountains-terrain-gameeffects.xml | Modifier id=MOUNT_EVEREST_REVEAL_ALL_MOUNTAIN_TILES
+
+EFFECT_REVEAL_UNIT_PLOT_FOR_PLAYER
+  C: COLLECTION_ALL_UNITS | A: (none in this example)
+  Example: Base\modules\base-standard\data\unit-promotions-gameeffects.xml | Modifier id=MOD_PROMOTION_SQUADRON_SPOTTING_REVEAL
+
+EFFECT_START_LAND_CLAIM
+  C: COLLECTION_OWNER | A: (follow linked ModifierArguments)
+  Example: Base\modules\base-standard\data\diplomacy-actions.xml | DynamicModifiers.ModifierType=MODIFIER_START_LAND_CLAIM
+
+EFFECT_STEAL_MAP
+  C: COLLECTION_OPPONENT_FROM_STORY | A: (none in this example)
+  Example: DLC\edward-teach\modules\data\narrative-stories-gameeffects-exploration.xml | Modifier id=10092B_NARRATIVE_MODIFIER
+
+EFFECT_TELEPORT_UNIT
+  C: COLLECTION_ALL_UNITS | A: TerrainType
+  Example: Base\modules\base-standard\data\racetowonders-terrain-gameeffects.xml | Modifier id=BERMUDA_TRIANGLE_UNIT_TELEPORT
+
+EFFECT_TRADE_ROUTE_SET_TRADE_ROUTE_PROTECTED
+  C: COLLECTION_PLAYER_TRADE_ROUTES | A: (none in this example)
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=AKSUM_SYNCRETISM_EXPLORATION_TRADE_ROUTE_PROTECTION
+
+EFFECT_UNITS_EXTRA_RANDOM_EVENT_DAMAGE
+  C: COLLECTION_OWNER | A: Amount, RandomEventClass
+  Example: Base\modules\age-modern\data\traditions-tot-gameeffects.xml | Modifier id=MOD_TRADITION_GENERAL_MOROZ_II_ENEMY_BLIZZARD_VULNERABILITY
+
+EFFECT_UNITS_IMMUNE_TO_RANDOM_EVENTS
+  C: COLLECTION_OWNER | A: RandomEventClass
+  Example: Base\modules\age-antiquity\data\units-gameeffects.xml | Modifier id=DANTINAS_TATHA_MOD_FLOOD_IMMUNITY
+
+EFFECT_UNIT_ADJUST_ABILITY
+  C: COLLECTION_PLAYER_UNITS | A: AbilityType
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_HAMARANA_COUNCIL
+
+EFFECT_UNIT_ADJUST_COMBAT_STRENGTH_BY_TERRAIN
+  C: COLLECTION_OWNER | A: Amount, CombatType, TerrainType
+  Example: DLC\joseon\modules\data\units-gameeffects.xml | Modifier id=TURTLE_SHIP_BOMBARD_COMBAT_STRENGTH
+
+EFFECT_UNIT_ADJUST_COMBAT_STRENGTH_PER_GAME_DIFFICULTY
+  C: COLLECTION_PLAYER_UNITS | A: Amount, Type
+  Example: Base\modules\base-standard\data\difficulties.xml | ModifierId=HANDICAP_COMBAT_SCALING
+
+EFFECT_UNIT_ADJUST_COMBAT_STRENGTH_PER_RESOURCE
+  C: COLLECTION_ALL_UNITS | A: Amount, ResourceType
+  Example: Base\modules\age-antiquity\data\resources-gameeffects.xml | Modifier id=MOD_HORSES_CAVALRY_COMBAT_STRENGTH
+
+EFFECT_UNIT_ADJUST_COMMAND_AWARD
+  C: COLLECTION_OWNER | A: Amount, CommandType, PerResource, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=ATTACH_MISSISSIPPIAN_SYNCRETISM_MODERN_TRADE_ROUTE_GOLD
+
+EFFECT_UNIT_ADJUST_DAMAGE
+  C: COLLECTION_PLAYER_UNITS | A: Amount
+  Example: Base\modules\age-exploration\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_HEAL_UNITS
+
+EFFECT_UNIT_ADJUST_DAMAGE_ATTACK_MODIFIER
+  C: COLLECTION_PLAYER_UNITS | A: Percent
+  Example: DLC\toyotomi-hideyoshi\modules\data\leaders-gameeffects.xml | Modifier id=TOYOTOMI_HIDEYOSHI_MOD_DOUBLE_DAMAGE_ATTACK
+
+EFFECT_UNIT_ADJUST_EMBARKATION_TYPE
+  C: COLLECTION_PLAYER_UNITS | A: EmbarkationType
+  Example: Base\modules\age-antiquity\data\civilizations-common-gameeffects.xml | Modifier id=MOD_DEFAULT_CIV_RIVER_EMBARKATION
+
+EFFECT_UNIT_ADJUST_FLANKING_ATTACK_MODIFIER
+  C: COLLECTION_PLAYER_UNITS | A: Percent
+  Example: Base\modules\age-exploration\data\traditions-tot-gameeffects.xml | Modifier id=MONGOLIA_SYNCRETISM_MODERN_MOD_CAVALRY_FLANKING
+
+EFFECT_UNIT_ADJUST_FLANK_DEFENSE_MODIFIER
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\base-standard\data\unit-promotions-gameeffects.xml | Modifier id=MOD_ABILITY_FLEET_BRACE
+
+EFFECT_UNIT_ADJUST_FORTIFICATION_CONSTRUCTION_TIME
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\base-standard\data\unit-promotions-gameeffects.xml | Modifier id=MOD_ABILITY_ARMY_BULWARK
+
+EFFECT_UNIT_ADJUST_HEAL_PER_RESOURCE
+  C: COLLECTION_ALL_UNITS | A: Amount, ResourceType
+  Example: Base\modules\age-modern\data\resources-gameeffects.xml | Modifier id=MOD_QUININE_HEAL_UNIT_PER_TURN
+
+EFFECT_UNIT_ADJUST_HEAL_PER_TURN
+  C: COLLECTION_OWNER | A: Amount, TerritoryTypes
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=HILLFORT_MOD_HEALING
+
+EFFECT_UNIT_ADJUST_IGNORE_MOVEMENT_OBSTACLE
+  C: COLLECTION_PLAYER_UNITS | A: Obstacle
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_GIFTS_OF_OSIRIS_UNITS_IGNORE_MINOR_RIVER
+
+EFFECT_UNIT_ADJUST_MOVEMENT
+  C: COLLECTION_PLAYER_UNITS | A: Amount
+  Example: Base\modules\age-antiquity\data\progression-trees-tech-gameeffects.xml | Modifier id=MOD_AQ_TECH_SIEGE_MOVEMENT
+
+EFFECT_UNIT_ADJUST_MOVE_AFTER_ATTACK
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-modern\data\units-gameeffects.xml | Modifier id=CHANG_BEUN_MOD_MOVE_AFTER_ATTACK
+
+EFFECT_UNIT_ADJUST_NATURAL_WONDER_COMBAT_BONUS
+  C: COLLECTION_PLAYER_UNITS | A: Amount, Tooltip
+  Example: DLC\iceland\modules\data\traditions-gameeffects.xml | Modifier id=ICELAND_SYNCRETISM_NATURAL_WONDER_COMBAT_BONUS
+
+EFFECT_UNIT_ADJUST_OPERATION_AWARD
+  C: COLLECTION_OWNER | A: Amount, DistanceToCapital, OperationType, YieldType
+  Example: DLC\great-britain\modules\data\units-gameeffects.xml | Modifier id=ANTIQUARIAN_EXCAVATE_CULTURE_DISTANCETOCAPITAL
+
+EFFECT_UNIT_ADJUST_PLAYER_YIELD
+  C: COLLECTION_PLAYER_UNITS | A: Amount, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=MOD_ABILITY_AQ_ATTRIBUTE_MILITARISTIC_01_PACKED_UNIT_GOLD
+
+EFFECT_UNIT_GRANT_UNASSIGNED_WORKERS
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\age-exploration\data\greatpeople-gameeffects.xml | Modifier id=GREATPERSON_ONE_SPECIALIST
+
+EFFECT_UNIT_PROPERTY
+  C: COLLECTION_PLAYER_UNITS | A: Key, Operation, Value
+  Example: Base\modules\age-antiquity\data\traditions-gameeffects.xml | Modifier id=COMMANDERIES_MOD_UPGRADE_DISCOUNT
+
+EFFECT_UNIT_SET_CAN_PLUNDER_TRADE_ROUTES_BETWEEN_OTHER_CIVS
+  C: COLLECTION_OWNER | A: CanPlunder
+  Example: Base\modules\age-exploration\data\units-gameeffects.xml | Modifier id=PRIVATEER_MOD_PLUNDER_TRADE_ROUTES_BETWEEN_OTHER_CIVS
+
+EFFECT_UNIT_SET_PRIVATEER
+  C: COLLECTION_OWNER | A: Privateer
+  Example: Base\modules\age-exploration\data\units-gameeffects.xml | Modifier id=MODIFIER_PRIVATEER_ABILITY
+
+EFFECT_UNIT_SET_TRADE_ROUTE_PROTECTED
+  C: COLLECTION_PLAYER_UNITS | A: (none in this example)
+  Example: Base\modules\base-standard\data\unit-promotions-gameeffects.xml | Modifier id=MOD_PROMOTION_FLEET_CONVOYS_TRADE_PROTECTION
+
+TRIGGER_CITY_ADJUST_POPULATION_ON_GOLDEN_AGE
+  C: COLLECTION_OWNER_CITY | A: Amount
+  Example: Base\modules\age-modern\data\constructibles-gameeffects.xml | Modifier id=MOD_DOGO_ONSEN_GOLDEN_AGE_POPULATION
+
+TRIGGER_CITY_GRANT_YIELD_ON_CONSTRUCTIBLE_CREATED
+  C: COLLECTION_ALL_CITIES | A: Amount, ConstructibleClass, YieldType
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_EGYPT_NECROPOLIS_GOLD_ON_WONDER_CREATED
+
+TRIGGER_CITY_GRANT_YIELD_ON_PROGRESSION_TREE_NODE_DEPTH_UNLOCKED
+  C: COLLECTION_ALL_CITIES | A: PercentCost, SystemType, YieldType
+  Example: Base\modules\age-antiquity\data\constructibles-gameeffects.xml | Modifier id=MOD_MAYA_UWAYBIL_KUH_PRODUCTION_ON_TECH_COMPLETED
+
+TRIGGER_PLAYER_ADJUST_POPULATION_ON_CELEBRATION_STARTED
+  C: COLLECTION_OWNER | A: Amount
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_FOUNDATION_GARUDA_STATUE_MODIFIER
+
+TRIGGER_PLAYER_ADJUST_YIELD_PER_ATTRIBUTE_TREE_UNLOCKED
+  C: COLLECTION_OWNER | A: Amount, ProgressionTreeType, YieldType
+  Example: Base\modules\base-standard\data\mementos-gameeffects.xml | Modifier id=MEMENTO_BATTUTA_RIHLA_MODIFIER
+
+TRIGGER_PLAYER_GRANT_HEALING_ON_GOLDEN_AGE
+  C: COLLECTION_OWNER | A: Amount, DomainType
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_DHAMMA_THAMBHA_CELEBRATION_HEAL
+
+TRIGGER_PLAYER_GRANT_UNIT_ON_GOLDEN_AGE
+  C: COLLECTION_OWNER | A: AllowUniqueOverride, Amount, UnitTag
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=CHARLEMAGNE_MOD_UNITS_ON_GOLDEN_AGE
+
+TRIGGER_PLAYER_GRANT_UNIT_ON_PROGRESSION_TREE_NODE_DEPTH_UNLOCKED
+  C: COLLECTION_OWNER | A: AllowUniqueOverride, Amount, Depth, SystemType, UnitTag
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=FRIEDRICH_MOD_INFANTRY_TECH
+
+TRIGGER_PLAYER_GRANT_YIELD_ON_FIND_WONDER
+  C: COLLECTION_OWNER | A: Amount, DistantLandBonus, Tooltip, YieldType
+  Example: Base\modules\base-standard\data\leaders-gameeffects.xml | Modifier id=ISABELLA_MOD_NATURAL_WONDER_DISCOVERY
+
+TRIGGER_PLAYER_GRANT_YIELD_ON_PROGRESSION_TREE_NODE_DEPTH_UNLOCKED
+  C: COLLECTION_OWNER | A: PercentCost, SystemType, Tooltip, YieldType
+  Example: Base\modules\age-antiquity\data\civilizations-shared-gameeffects.xml | Modifier id=TRAIT_MOD_SKIES_OF_ITZAMNA_CULTURE_FOR_TECH
+
+TRIGGER_PLAYER_GRANT_YIELD_ON_UNIT_CREATED
+  C: COLLECTION_OWNER | A: AcquisitionType, Combat, PercentCost, UnitTags, YieldType
+  Example: Base\modules\age-antiquity\data\traditions-tot-gameeffects.xml | Modifier id=AUXILIA_II_MOD_UNIT_CULTURE
+END GENERATED NATIVE EFFECT CATALOG
+
 QUICK CHECKLIST
 ---------------
 [ ] Correct source copy edited; existing work preserved.
@@ -1345,3 +3727,164 @@ QUICK CHECKLIST
 [ ] Installed mod backed up outside Mods.
 [ ] Coherent tested source installed and hashes checked.
 [ ] Game fully restarted; native behavior and save/load retested.
+
+28. NEGOTIATION CONTROLS, DEBUG ACCEPTANCE, AND FINAL UNIT MOVEMENT
+-----------------------------------------------------------------
+1) ui\diplomacy\subjugation-peace.js patches the shared native peace panel.
+   Propose Deal opens with neither submission direction selected. Independence
+   and incoming AI offers retain their required selected terms. Only nonwar
+   openings hide the secondary war heading; real peace openings keep it.
+2) Exact Gold/Influence editors use fxs-textbox text-changed and confirmed
+   text-edit-stop events, plus a native Confirm button. Do not substitute raw
+   HTML number inputs. Validate whole amounts against the treasury, flush pending
+   native edits, verify the retained amount, and restore earlier terms on failure.
+3) ui\diplomacy\negotiation-debug.js owns the hidden GameTutorial save property
+   AnthroNegotiationDebug_v1 and the floating pause button. Keep multiplayer off.
+   Debug bypasses AI refusal and treaty valuation, not affordability or partner
+   eligibility. subjugation-peace-state.js must still wait for native enactment.
+4) Subject endeavor reconciliation includes the zero-duration Trade Maps action.
+   AnthroSubjectMaps_v1_<from>_<to> records a request once per direction per Age.
+   Do not treat BaseDuration > 0 as the definition of all helpful endeavors.
+5) data\unit-movement-logistics.sql runs at 30000 after generated progression.
+   Fast land research units retain two base Movement. Raiders have no progression
+   unlock and copy Warrior combat strength. Retain the disabled Clubman identifier
+   and its Warrior upgrade for existing saves.
+6) data\unit-movement-logistics-gameeffects.xml adds +1 Movement to units whose
+   plot has ROUTE_ROAD. This is a conditional, nonpermanent unit modifier, not a
+   change to route costs. Bind it for major, minor and independent leaders.
+   Update the Caravan audit's base Movement and road inputs when changing this.
+7) Targeted checks:
+   node --test tests\subjugation.test.mjs tests\civ-switch.test.mjs tests\caravan-logistics.test.mjs
+   python tests\caravan-logistics-native.py
+   python tests\subjugation-native.py
+   Native-schema/VM checks do not prove live Gameface input or engine modifier
+   reevaluation; test those in a restarted game after backing up all Saves.
+8) Expanded selectable alliance/endeavor/research/unit gifts remain unfinished.
+   Do not show a gift as delivered merely because an operation was requested.
+   Preserve unit identity, promotions and damage; deleting and recreating a unit
+   is not a verified ownership transfer. Classic Leader Screens uses compiled
+   3D painting assets: CSS/Icons PNG replacements do not replace their materials.
+
+29. STANDALONE MONOGAME PROTOTYPE, ORIGINAL ART, AND OPTIONAL MEDIA
+-----------------------------------------------------------------
+The standalone C# game is separate from the installed Civilization VII mod.
+Read Standalone\README.txt and Standalone\FEATURE_PARITY.txt before changing it.
+It is a small vertical slice, NOT completed Civ VII/Anthroprocenia parity.
+
+Source:
+  Standalone\src\Anthro.Core
+    Deterministic map/state, legal commands, economy/research, AI and saves.
+  Standalone\src\Anthro.Client.Xna
+    MonoGame DesktopGL input, map rendering, glass panels and calligraphy.
+  Standalone\src\Anthro.Client.Xna\OptionalPresentation.cs
+    Commented-out rigid leader/background models.
+    Remove only the code block's delimiters; read asset/pipeline instructions
+    and enable its matching call sites. Do not uncomment the explanatory prose.
+  Standalone\src\Anthro.Client.Xna\Assets
+    Sixteen original engraved icon masks and OFL-licensed handwritten fonts.
+  Standalone\tools\prepare-art.py
+    Rebuild icon masks from the original atlas under Standalone\art-source.
+    Without an atlas argument, rebuild only compass.ico / compass.bmp from the
+    existing world.png menu mask. ApplicationIcon sets the executable resource;
+    embedded LogicalName Icon.bmp supplies MonoGame SDL's runtime window icon.
+
+Checks and publication:
+  dotnet run --project .\Standalone\tests\Anthro.Core.Tests\Anthro.Core.Tests.csproj -c Release
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\Standalone\tools\check-optional-code.ps1
+  powershell -NoProfile -ExecutionPolicy Bypass -File .\Standalone\publish.ps1
+
+Run Standalone\dist\win-x64\Anthroprocenia.exe after publication. Keep the whole
+directory, including native DLLs, Assets and license notices, together.
+The --smoke-test argument renders a bounded native window and writes a screenshot
+and marker under %LOCALAPPDATA%\AnthroproceniaStandalone. It does not save a game.
+Campaign saves and crash logs also belong to that separate directory.
+
+Do not install this executable inside the mod or overwrite native game files.
+Do not use Civ VII artwork, fonts, meshes or music as placeholder dependencies.
+Keep rounded translucent glass, shadowed handwritten text and engraved icons
+consistent across new standalone screens; do not restyle world geometry as UI.
+Disabled examples are not proof of actual model compatibility or music playback.
+Full parity still requires the substantial systems listed in the feature register.
+Update STANDALONE_XNA_MIGRATION_GUIDE.txt and that register with feature changes.
+
+The local title/setup flow now selects Earthlike, Half-Scale (128 x 128) and
+Full Scale (249 x 249), plus one of nine eras and its civilizations. Multiplayer
+is intentionally absent. Maps use actual Gall-Peters display geometry, not only
+an equal-area label: +/-45-degree standard parallels and width/height pi/2.
+Source geography and shared linework can be rebuilt/verified with:
+  node .\Standalone\tools\build-standalone-earth.mjs
+  node .\Standalone\tools\build-standalone-earth.mjs --check
+The builder pins source hashes and rasterizes both sizes independently.
+River/coast decorations are visual; they do not supply all native river mechanics.
+
+CivilizationCatalog.cs and CIVILIZATION_KITS.txt define the requested roster.
+CivilizationRules.cs applies supported ability, unit, heritage-building and
+inherited-tradition bonuses. It is an adaptation layer, not a native modifier VM.
+Era choices preserve city/unit identities, past buildings, traditions and history.
+Use Frontend.cs for menu/setup/civilization selection and GeographicPresentation.cs
+for coastline/river rendering; do not put authoritative rules into draw handlers.
+
+New campaigns start 300 real peoples with Founder/Guard companies and no holds.
+Campaign.cs resolves every AI actor; AvailableCommands.cs shares legal-action
+checks with the contextual order scroll in SelectionCommands.cs. Keep popup
+eligibility consistent with the authoritative commands, including historical views.
+SettlementNames.cs and SETTLEMENT_NAME_SOURCES.txt cover all 252 civilizations:
+use attested capitals/centers and document nonurban archaeological interpretations.
+Progression.cs owns branching research, equipment and atomic government/policy
+rules; ProgressionFrontend.cs renders the trees and draft policy selection.
+PROGRESSION.txt documents prerequisites, currencies, generic policy slots and
+the intentional prototype limits. Save validation must cover added progression
+and equipment state. Keep dark slate and pale lettering as the dominant UI colors.
+
+HistoricalStarts.cs places primary kits and uniquely named related peoples near
+the explicit HistoricalGeography.cs homelands; preserve minimum founding spacing.
+MapMenus.cs / MapLayers.cs connect all native visibility categories to original
+standalone fog, geography, resources, diplomacy/trade and disaster prototypes.
+These limits are recorded in WORLD_SYSTEMS.txt, not claimed as native parity.
+SubtileGeometry.cs generates only visible continuous 10-mile/1-mile/500-foot/
+50-foot/5-foot hexes and readonly population/building/road-derived townscapes.
+SubtileView.cs uses double-precision, camera-relative coordinates: never project
+planet-sized five-foot coordinates through float world matrices.
+Subtile dimensions are nominal across-flats distances; the parent scale depends
+on map width. Whole hexes cross coarse boundaries; no ten-across perfect nesting
+or local geodetic precision is claimed. See SUBTILE_TOWNSCAPES.txt.
+SelectionCommands.cs uses a small translucent left panel; Scrollbars.cs supplies
+shared track clicking/dragging rather than previous/next navigation buttons.
+Scroll content and hit targets by the same continuous offset, clip both to their
+viewport and make tracks span their panel in the content's scrolling direction:
+right-side vertical tracks for lists, horizontal tracks for lineage/time.
+Do not reintroduce page snapping. Give each button an action-specific hover
+explanation; unavailable choices must still reveal their tooltips.
+Zoom alone enters townscapes; only 50-foot/5-foot detail draws buildings/walkers.
+Manual panning overrides settlement/hearth approach assistance. Uniform water
+matches the beyond-map background. Horizontal map copies wrap across the date
+line; zoom-out fits the complete viewport height and both cameras clamp polar
+view extents rather than merely their center points.
+MapCartography.cs anchors labels within connected territory rather than cities
+or empty centroids. CountryLettering.cs / CountryNamesView.cs vary width,
+orientation and one/two-line curvature. Every rotated glyph's padded bounds must
+pass exact hex-territory containment, including concavities and the wrapped seam.
+Suppress names that cannot fit at readable size. Preserve fog and the strong
+faction-color wash; do not restore black interior footprint hexes, dark political
+halos or universal orange hostility strokes.
+UiMotion.cs / UiAnimations.cs animate complete glass surfaces, not just frames.
+Preserve inverse-transformed hit testing and scissor coordinates when drawing
+into logical-size UI render targets. Outgoing images must retain their opacity
+on interrupted transitions; dispose the retained render targets on unloading.
+StartupSplash.cs / StartupTimeline.cs present the fading placeholder studio seal
+and stylized title before the menu; normal-launch acceptance covers both.
+UnitRoster.cs / UnitRules.cs implement typed companies with explicit domains,
+combat stats, cargo and role commands. UnitRosterFrontend.cs must use the same
+Can* eligibility; loaded units are not independently rendered or controlled.
+UNIT_ROSTER.txt documents balancing and remaining native-mechanic limitations.
+Expanded research uses cross-tree AND/OR groups and shared New World homeland
+eligibility; do not infer scope from icon/name strings. CivilizationLineages.cs
+provides curated many-to-many cultural/polity links rather than index matching.
+
+Optional audio has one registry: Assets\AudioCatalog.json. OptionalAudio.cs is
+the disabled player; all UI hooks remain comments. The registry defines the
+main-menu/war/peace music and UI interaction/menu/modal/input/drag/outcome folders.
+Observe actual state changes and input, not draw calls or animation frames.
+Publication creates those directories from the registry. Do not duplicate its
+paths in another code switch. Supply pipeline-compiled, licensed Song and
+SoundEffect assets before uncommenting playback.

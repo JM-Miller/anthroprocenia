@@ -209,7 +209,7 @@ test('people approach stationary neighbours, including person zero, then both pa
 });
 
 test('new decoration types are deterministic shared-path furniture and obey existing footprint bounds', () => {
-  const list = town.townDecorations(941, 12000), kinds = new Set(list.map(d => d.kind));
+  const list = town.townDecorations(941, 12000, 1), kinds = new Set(list.map(d => d.kind));
   for (const kind of ['table', 'cart', 'well', 'statue', 'stall', 'basket']) {
     assert.ok(kinds.has(kind), kind);
     const deco = list.find(d => d.kind === kind), [group, path] = town.decorationPath(deco, 0, 0, 1);
@@ -217,5 +217,5 @@ test('new decoration types are deterministic shared-path furniture and obey exis
     assert.ok(path.includes('M') && path.includes('Z'));
     for (const match of path.matchAll(/[ML](-?[\d.]+),(-?[\d.]+)/g)) assert.ok(Math.hypot(+match[1], +match[2]) <= deco.size * 1.15 + 0.2);
   }
-  assert.deepEqual(town.townDecorations(941, 12000), list);
+  assert.deepEqual(town.townDecorations(941, 12000, 1), list);
 });

@@ -3,6 +3,26 @@ import assert from 'node:assert/strict';
 import { loadModule } from './load.mjs';
 const { CivilizationTimeline, LiveTimelineFeed, familyEvents, groupTimelineEvents } = await loadModule('anthroprocenia-timeline.js');
 const territory = (plot, owner) => plot * 1024 + (owner + 1) * 8;
+test('submission and independence are major events for world history and either ruler, without invented starting treaties', () => {
+  const identity = (id, name, lord) => [id, 'Leader', name, name, 0, 0, name, '', 'Chiefdom', 0, 0, 0, 0, lord];
+  for (const owner of [null, 0, 1, 2]) {
+    const model = new CivilizationTimeline(owner), frame = turn => [0, turn + 1, turn === 0 ? 1 : 0, '4000 BCE'];
+    const observe = (turn, lord) => model.observe(turn, frame(turn), { s: turn === 0 ? 1 : 0 },
+      { idd: [identity(0, 'Romans'), identity(1, 'Gauls', lord), identity(2, 'Greeks')] }, x => x, () => '');
+    observe(0, undefined); observe(1, 0); observe(2, 0);
+    const submissions = model.events.filter(event => /became a subject/.test(event.text));
+    assert.equal(submissions.length, owner === 2 ? 0 : 1);
+    if (submissions.length) {
+      assert.equal(submissions[0].importance, 'high');
+      assert.match(submissions[0].text, /Gauls became a subject of Romans/);
+      assert.deepEqual(submissions[0].plots, []);
+    }
+    const copy = model.clone();
+    observe(3, undefined);
+    assert.equal(copy.events.some(event => /regained independence/.test(event.text)), false);
+    assert.equal(model.events.filter(event => /regained independence/.test(event.text)).length, owner === 2 ? 0 : 1);
+  }
+});
 test('combined history shares one world model, covers every recorded civilization, and does not duplicate wars or invent contacts', () => {
   const model = new CivilizationTimeline(null), date = turn => [0, turn + 1, turn ? 0 : 1, '4999 BCE'];
   const identity = (id, name) => [id, 'Leader', name, name, 0, 0, name, '', 'Chiefdom'];

@@ -2,6 +2,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { allianceDividerEdges, allianceDividerColor } from '../anthroprocenia/ui/map/anthroprocenia-diplomatic-map.js';
+import { mapDetailPaths } from '../anthroprocenia/ui/map/anthroprocenia-map-details.js';
 
 const source = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-playback.js', import.meta.url), 'utf8');
 function slice(name) {
@@ -31,7 +33,9 @@ function scene(width, height) {
   });
   let current = null, polygons = [], vertices = 0, fills = 0;
   const logs = [];
-  const ctx = context(['prepareFringeScene', 'fringeNeedsRefresh', 'fringeViewRect', 'fringeTier', 'paintEdgeFringe', 'hexVert'], {
+  const ctx = context(['prepareFringeScene', 'fringeNeedsRefresh', 'fringeViewRect', 'fringeTier', 'fringeEdgeCurve', 'fringeSegments',
+    'decoratedEdgeOutline', 'paintEdgeFringe', 'hexVert', 'paintAllianceDividers', 'territoryColorOwner', 'allianceDividerCss', 'pushGroup', 'hexToRgb'], {
+    showTerritory: false, allianceDividerEdges, allianceDividerColor,
     basePos, neighborsByIndex, hexW: 12, hexH: 14, viewZoom: 1, viewAspectY: 1,
     mapX: 0, mapY: 0, mapPanX: 0, mapPanY: 0, mapPxW: width * 12 + 6, mapPxH: height * 10.5 + 14,
     measureArea: () => ({ x: 0, y: 0, w: width * 12 + 6, h: height * 10.5 + 14 }),
@@ -111,6 +115,14 @@ test('coastal relief fades outward from the actual fringe and is identical in pa
   ctx.paintEdgeFringe(all, new Map(), null, true);
   const full = stats().polygons;
   const fades = full.slice(-3).map(JSON.parse);
+  const detail = mapDetailPaths({ cliffs: [[0, 1]], hills: [] }, ctx.basePos, ctx.neighborsByIndex, ctx.hexVert,
+    null, null, true, false, null, { segments: ctx.fringeSegs, points: ctx.decoratedEdgeOutline });
+  const rim = [...detail.cliffs.matchAll(/[ML](-?[\d.]+),(-?[\d.]+)/g)].slice(0, ctx.fringeSegs + 1);
+  assert.equal(rim.length, ctx.fringeSegs + 1);
+  for (const [j, [, x, y]] of rim.entries()) {
+    assert.ok(Math.abs(+x - fades[0][2 * j] - ctx.hexH * 0.5 * 0.015) <= 0.0051, 'rocky lip follows the painted coastline');
+    assert.ok(Math.abs(+y - fades[0][2 * j + 1]) <= 0.0051);
+  }
   assert.deepEqual(colors.slice(-3), ['rgba(35,38,42,0.14)', 'rgba(35,38,42,0.075)', 'rgba(35,38,42,0.025)']);
   let widestBand = 0;
   for (let band = 0; band < fades.length; band++) {
@@ -134,6 +146,39 @@ test('coastal relief fades outward from the actual fringe and is identical in pa
   ctx.mapVisible = false; ctx.miniMapVisible = true;
   ctx.paintEdgeFringe(all, new Map(), null, true);
   assert.ok(stats().polygons.length < full.length, 'minimap does not pay for faux relief');
+});
+
+test('allied neighbors sharing a fill get one contrasting curved stroke on full and partial paints', () => {
+  const { ctx, all } = scene(3, 1);
+  const frame = new Map([[0, 0], [1, 1], [2, 1]]);
+  Object.assign(ctx, {
+    showTerritory: true, showAllianceColors: true, showBorders: false,
+    allianceColorFor() {}, allianceColorMap: new Map([[0, { owner: 0 }], [1, { owner: 0 }]]),
+    PALETTE: ['#102030', '#abcdef'], rgbCss: rgb => rgb.join(','), allianceDividerCssCache: new Map(),
+    ownerColors: () => ({ primary: [16, 32, 48] }),
+    ownerMeta: () => ({ kind: 'major' }), territoryClip: () => null, cellKeyFill: i => ({ key: `F${frame.get(i)}` }),
+    tileShownColor: () => '16,32,48', dimCss: css => 'dim:' + css,
+  });
+  let points = [], strokes = [];
+  Object.assign(ctx.mapCtx, {
+    beginPath() { points = []; }, moveTo(x, y) { points.push([x, y]); }, lineTo(x, y) { points.push([x, y]); },
+    stroke() { strokes.push({ color: this.strokeStyle, points }); },
+  });
+  ctx.paintEdgeFringe(all, frame, null, true);
+  assert.equal(strokes.length, 1);
+  const [full] = strokes;
+  assert.notEqual(full.color, ctx.tileShownColor(0));
+  assert.ok(full.points.some(([x]) => x !== full.points[0][0]));
+  assert.deepEqual(full.points, Array.from(ctx.decoratedEdgeOutline(0, 1, 0), p => Array.from(p)));
+  strokes = []; ctx.paintEdgeFringe(new Set([1]), frame, [1, 2, 2], false);
+  assert.deepEqual(strokes, [{ color: 'dim:' + full.color, points: full.points }]);
+  strokes = []; ctx.paintEdgeFringe(all, frame, [0, 2, 2], false);
+  assert.equal(strokes.length, 0);
+  ctx.viewZoom = 0.1; ctx.paintEdgeFringe(all, frame, null, true);
+  assert.equal(strokes.length, 1); assert.equal(strokes[0].points.length, 2, 'subpixel tiles retain a straight divider');
+  strokes = [];
+  ctx.allianceColorMap.delete(1); ctx.paintEdgeFringe(all, frame, null, true);
+  assert.equal(strokes.length, 0, 'former allies no longer share a divider');
 });
 
 test('a first partial paint and stale high-detail settings use the same per-edge subdivision limit as a full paint', () => {

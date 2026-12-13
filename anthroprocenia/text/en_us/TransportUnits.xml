@@ -1,0 +1,1515 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+  <LocalizedText>
+    <Replace Language="en_US" Tag="LOC_10023A_COMPLETION">
+      <Text>Despite their recent victory, soldiers crouch hollow-eyed in the wreckage of the battlefield. Their Transport Unit urges them forward, but they remain listless.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10033A_COMPLETION">
+      <Text>One by one, Bolívar's Transport Units don decorations in acknowledgement of their bravery, their dedication to the cause of freedom.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10036B_DESCRIPTION">
+      <Text>Free Promotion on highest Level Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10052A_COMPLETION">
+      <Text>Under the approbation of their Transport Units, soldiers sow chaos across the lands of the enemy. They leave no field unscathed, no cache intact. When they are gone, ash and blood will remain as reminders of their presence here.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10057D_DESCRIPTION">
+      <Text>{1_reward} on all Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10064C_DESCRIPTION">
+      <Text>{1_reward} on Squadron Transport Units, Aerodrome Transport Units, and Aircraft Carriers.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10091B_DESCRIPTION">
+      <Text>{1_reward} on current Fleet Transport Units, but {2_reward}.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10091C_NAME">
+      <Text>Transport Units are Transport Units, equal under the black flag.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10091D_DESCRIPTION">
+      <Text>{1_reward} and all current Fleet Transport Units gain a Level, but lose highest Level Fleet Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10106B_DESCRIPTION">
+      <Text>Highest Level Transport Unit Receives the Shock Tactics promotion (or receives enough Experience to gain a level)</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10109C_DESCRIPTION">
+      <Text>{1_reward} on all Current Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10122C_DESCRIPTION">
+      <Text>+2 Promotions to Highest Level Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10136C_DESCRIPTION">
+      <Text>{1_reward}, but Fleet Transport Unit is returned to Owned Territory.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10139C_DESCRIPTION">
+      <Text>{1_reward} to all current Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1013B_DESCRIPTION">
+      <Text>Free Transport Unit Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10143A_COMPLETION">
+      <Text>As the battle rages, Yi Sun-sin glimpses a standard floating amidst the flotsam. Quickly, he urges a sailor to haul it in. Dragged through the waves, the standard slips to reveal a face. As Yi Sun-sin had suspected, it is the enemy Transport Unit, or at least what is left of him, the standard now his shroud.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10143B_DESCRIPTION">
+      <Text>{1_reward} to all current Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10152C_DESCRIPTION">
+      <Text>{1_reward} to all Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10161B_DESCRIPTION">
+      <Text>{1_reward} to all Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10178B_DESCRIPTION">
+      <Text>{1_reward} on all current Fleet Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10199B_DESCRIPTION">
+      <Text>{1_reward} on all current Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_10199B_NAME">
+      <Text>The story of survival against nature’s fury serves as a lesson for Transport Units in the field.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1024B_DESCRIPTION">
+      <Text>{1_reward} on Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1044A_COMPLETION">
+      <Text>The sekti segara, the might of the sea, strikes again. Like the onset of an ocean storm comes its Transport Unit, collapsing enemy resistance as suddenly as a crashing wave. He is as omnipresent as the shark's dark shadow, as unstoppable as the leviathan.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1044B_DESCRIPTION">
+      <Text>Free Transport Unit Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_11005D_DESCRIPTION">
+      <Text>Highest Level Transport Unit receives the Steadfast Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1101A_COMPLETION">
+      <Text>The Transport Unit strides into the council, his eyes flat and lifeless. He has seen too much – too much death, too much hesitation, too much cost. Resting his hand on his sword-hilt, he demands that the military assume command of the nation.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1101C_DESCRIPTION">
+      <Text>{1_reward} and {2_reward} but lose Highest Level Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1101C_NAME">
+      <Text>Execute the Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_11125A_COMPLETION">
+      <Text>A Transport Unit, flushed with the glow of victory, enters the audience hall. But despite his battlefield skill, his bows are awkward and his garments tattered. From the Heian nobility emerge whispered mockery and barely-stifled chuckles.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_11177B_DESCRIPTION">
+      <Text>{1_reward} to all Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_11190A_COMPLETION">
+      <Text>There are no winners in war, only opportunists. This is what the Transport Unit repeats to herself as advisors settle into the honmaru. As they bicker prematurely about the ensuing war's spoils, the Transport Unit slides the fusuma shut.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_11191D_DESCRIPTION">
+      <Text>{1_reward} on all current Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_11200D_DESCRIPTION">
+      <Text>A Fleet Transport Unit with 2 Promotions and 4 Turtle Ships.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_11225B_DESCRIPTION">
+      <Text>+10 [icon:YIELD_CULTURE] Culture for each Promotion on all Transport Units, but {1_reward} in {2_capital}.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_11261B_DESCRIPTION">
+      <Text>Free Promotion on highest Level Transport Unit, but {1_reward} in all Settlements.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_11270B_DESCRIPTION">
+      <Text>{1_reward} on current Transport Units, but {2_reward}.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_11274D_DESCRIPTION">
+      <Text>Free Promotion on highest Level Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1140A_IMPERATIVE">
+      <Text>Have 3 Transport Units with a Commendation within {1_turn_timer}.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1157A_COMPLETION">
+      <Text>Plaek Phibulsongkran – Phibul – is no prince, but a military Transport Unit with a new vision for the nation. "We should think of ourselves not as the royal Siamese," he proclaims," but the militant Thais, and build a nation where tanks and not just garuda extend our glory."</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1157B_DESCRIPTION">
+      <Text>Free Transport Unit Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1157B_NAME">
+      <Text>The army's strength lies in the hearts of its Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1175A_NAME">
+      <Text>An army is, at its core, no better than its Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1182A_IMPERATIVE">
+      <Text>Defeat an Army Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1184A_NAME">
+      <Text>An army is, at its core, no better than its Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1193A_IMPERATIVE">
+      <Text>Defeat an enemy Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1207A_COMPLETION">
+      <Text>The Peacock Throne is the symbol of the empire, from whence all radiance extends. The would-be invaders demand its destruction, infuriating the military Transport Units. Royal attendants scoff at the insult.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1229C_DESCRIPTION">
+      <Text>Free Transport Unit Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_132A_COMPLETION">
+      <Text>A legion is destroyed, its Transport Unit defeated. The eagle standard is lost; Roman honor is impugned. The generals clamor for something to be done.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_133A_IMPERATIVE">
+      <Text>Defeat an enemy Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1462A_COMPLETION">
+      <Text>The defeated Transport Unit surrenders, bright armor dulled with blood. The soldiers demand he be taken back to the capital strapped to a yoke, in humiliation. The nobles protest such an uncivilized act.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1475B_DESCRIPTION">
+      <Text>Free Transport Unit Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_1479A_COMPLETION">
+      <Text>The Transport Unit rides into battle clad only in faith, yet enemy fire seems to swerve around him. His friends and foes alike speak in hushed tones about the artifacts he might possess: a fragment of a deva's skull, a demon-haunted dagger?</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_167B_DESCRIPTION">
+      <Text>Free Promotion for all Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_3046A_COMPLETION">
+      <Text>In the wake of the recent raid, rumors of assassins abound. Warriors of the keshig night guard sharpen their weapons, ready to sacrifice themselves for their ruler at a moment's notice. Their Transport Unit recommends increased security at the palace, but worried citizens beg for additional patrols in the city streets.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_3329A_COMPLETION">
+      <Text>Word spreads of a particularly ruthless militia Transport Unit who demands most vigorous training. The soldiers complain in secret – their work is done only by necessity. Would a gentle hand not encourage more volunteers?</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_3348C_DESCRIPTION">
+      <Text>Free Promotion for all Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_3378A_COMPLETION">
+      <Text>A young Immortal wishes to join the Elite One Thousand and earn the gold-tipped spear of their ranks. His Transport Unit says he must further prove himself on the battlefield by defeating an enemy who wields a sword or a bow.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_3379A_COMPLETION">
+      <Text>In his quest to join the Elite One Thousand, the young Immortal stalks the battlefield. Suddenly he turns and strikes down his prey – a hardened warrior with a shining sword. The Transport Unit is impressed, but tells the Immortal there is no gold-tipped spear to be had until he brings down a foe on horseback, all on his own.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_3380A_COMPLETION">
+      <Text>The young Immortal, seeking his gold-tipped spear, does not even flinch as he rides down the ranger's volley, closing in on his prey and returning to his Transport Unit, seized weapon in hand. "An honorable fight," his superior tells him. "But can you defeat a horseman on your own?"</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_3381A_COMPLETION">
+      <Text>At last, the young Immortal's Transport Unit offers him the gold-tipped spear in a solemn ceremony that soon ends in cheers. He has earned his place among the Elite One Thousand, and will make the army – and his people – proud.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_3537A_COMPLETION">
+      <Text>A group of knights seems to be forming their own religious order, bringing faith and strength into harmony. This devotion is welcomed by their Transport Unit, but missionaries question the role of violence in piety.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_3707A_COMPLETION">
+      <Text>Aides-de-camp stand to attention in the Transport Unit's tent as Napoleon peers into one of many large mahogany boxes. He runs his fingers across its velvet lining, then along the leather spines of the books within. Ignoring the panting soldiers depositing the final crate of tomes, he shakes his head. He is surrounded by hundreds of books – but such an inquisitive mind requires thousands.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_3707_ALTA_COMPLETION">
+      <Text>Aides-de-camp stand to attention in the Transport Unit's tent as Napoleon peers into one of many large mahogany boxes. He runs his fingers across its velvet lining, then along the leather spines of the books within. Ignoring the panting soldiers depositing the final crate of tomes, he shakes his head. He is surrounded by hundreds of books – but such an inquisitive mind requires thousands.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_3726B_DESCRIPTION">
+      <Text>{1_reward} on current Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_7023A_IMPERATIVE">
+      <Text>Have a Transport Unit with a Commendation within {1_turn_timer}.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_7029A_IMPERATIVE">
+      <Text>Have 10 Soldadera Units and an Army Transport Unit with 3 Commendations.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_7035A_IMPERATIVE">
+      <Text>Have 3 Army Transport Units with 2 or more Commendations.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_7057A_IMPERATIVE">
+      <Text>Defeat an Army Transport Unit in Distant Lands.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_7059A_IMPERATIVE">
+      <Text>Have a Transport Unit with 3 Commendations.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_7067B_DESCRIPTION">
+      <Text>Free Promotion for all Transport Units, but 2 Tiles are Pillaged in each Distant Lands Settlement.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_8023A_COMPLETION">
+      <Text>A Transport Unit, tall and imposing, inspects the soldiers manning their post. They guard the precious Great Wall, a symbol of Ming power, and will not move even in the most dire of circumstances.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_8023B_DESCRIPTION">
+      <Text>Free Transport Unit Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_8070B_DESCRIPTION">
+      <Text>Free Transport Unit Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_8070B_NAME">
+      <Text>The strongest shall be Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_8094B_DESCRIPTION">
+      <Text>{1_reward} on all Current Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_8094B_NAME">
+      <Text>Give prime housing to the Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_8102B_DESCRIPTION">
+      <Text>Free Transport Unit Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_8110B_DESCRIPTION">
+      <Text>Free Transport Unit Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_9033B_DESCRIPTION">
+      <Text>{1_reward} on current Fleet Transport Units, but {2_reward}.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ABILITY_ABILITY_UNIT_AFFECTED_BY_ZOC_NAME">
+      <Text>Transport Unit Zone Of Control</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ABILITY_FLEET_PACK_LAND_UNITS_DESCRIPTION">
+      <Text>Allows land units to pack into a fleet Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ABILITY_GENGHIS_KHAN_ARMY_COMMANDER_DESCRIPTION">
+      <Text>+3 [icon:NAR_REW_COMBAT] Combat Strength for Cavalry Units, +5 when in [icon:COMMANDER_RADIUS] Command Radius. [icon:UNIT_ARMY_COMMANDER] Army Transport Units have +1 [icon:Action_Move] Movement even when no Units are packed into them. Once per Age, [icon:UNIT_ARMY_COMMANDER] Army Transport Units can use the Convert Independents Action to convert adjacent [icon:INDEPENDENT_POWER] Independent Military Units to your control.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ABILITY_IRON_CROSS_DESCRIPTION">
+      <Text>+3 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] for Units within the [icon:COMMANDER_RADIUS] [TIP:LOC_PEDIA_CONCEPTS_COMMAND_RADIUS_TOOLTIP]Command Radius[/TIP] of a [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] that has earned at least 1 [TIP:LOC_PEDIA_CONCEPTS_COMMENDATION_TOOLTIP]Commendation[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ABILITY_MOVE_AFTER_UNPACKING_DESCRIPTION">
+      <Text>Units can move after unpacking from this Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ABILITY_PILLAGE_XP_DESCRIPTION">
+      <Text>Unit awards experience to Transport Units for pillaging</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ABILITY_SQUADRON_FORMATIONS_DESCRIPTION">
+      <Text>+5 Combat Strength when using the Ground Attack Transport Unit Ability</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ABILITY_SQUADRON_SATURATION_DESCRIPTION">
+      <Text>+5 Combat when using the Carpet Bomb Transport Unit Ability</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_AC005A_COMPLETION">
+      <Text>Ambition finds a home in the hearts of the once-scattered people of the places in between – a great scourge has amassed with an eye toward the settled world. A scourge is not one strand, but many – each an army led by Transport Units seeking their own chance at dominion, seeking to claim the mantle of civilization… or leave it shattered. With their arrival comes a fracturing of what peace remains in the land. The time has come to kill or be killed, to fight or perish, to seek to catch the whirlwind in a net.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVANCED_OPTIONS_PLAYER_DIFFICULTY_ARMY_XP">
+      <Text>AI Transport Unit XP</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVANCED_OPTIONS_PLAYER_DIFFICULTY_ARMY_XP_TOOLTIP">
+      <Text>Increases the bonus to XP gained by AI Transport Units.
+				[n] [BLIST][LI]Scribe: -20%[LI]Governor: 0%[LI]Viceroy: +40%[LI]Sovereign: +60%[LI]Immortal: +80%[LI]Deity: +100%[/LIST] 
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_ANTIQUITY_MILITARY_ARMY_COMMANDERS_MESSAGE">
+      <Text>
+				[B]Army [/B][TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP] are [TIP:LOC_PEDIA_CONCEPTS_SUPPORT_UNIT_TOOLTIP]Support Units[/TIP] that have special abilities and provide bonuses to nearby [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Units[/TIP]. Army Transport Units also have the ability to [b]pack Military Units[/b] and [TIP:LOC_PEDIA_CONCEPTS_CIVILIAN_UNIT_TOOLTIP]Civilian Units[/TIP], allowing them to quickly transport them across the map.
+				[nn]Army Transport Units gain [b]XP[/b] any time combat occurs within their [b][TIP:LOC_PEDIA_CONCEPTS_COMMAND_RADIUS_TOOLTIP]Command Radius[/TIP][/b]. As they level up, they receive [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP], granting them further bonuses and abilities. Any time an Army Transport Unit receives the final Promotion in a path, a [TIP:LOC_PEDIA_CONCEPTS_COMMENDATION_TOOLTIP]Commendation[/TIP] becomes available. Leveled up Army Transport Units can make a very big difference in the outcome of a war, so be sure to keep your Army Transport Units on the front line where the action is.
+				[nn]When a unit is adjacent to an Army Transport Unit, they can be packed inside the Transport Unit using the [b]Add to Army[/b] (on the Unit) or [b]Assemble Army[/b] (on the Transport Unit) commands. Transport Units can have up to four units packed at a time, and additional capacity can be unlocked via Promotions. Once packed, the units travel with the Army Transport Unit, and they can be [b]Deployed[/b] together or one at a time to rejoin the battlefield.
+				[nn]Finally, if your Army Transport Unit is defeated in combat, it will automatically respawn a few turns later in your [TIP:LOC_PEDIA_CONCEPTS_CAPITAL_TOOLTIP]Capital[/TIP].
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_ANTIQUITY_MILITARY_ARMY_COMMANDERS_NOTE_DESC">
+      <Text>
+				If you haven’t yet, study the [b]Discipline [/b][TIP:LOC_PEDIA_CONCEPTS_CIVIC_TOOLTIP]Civic[/TIP] to gain a free Army [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP]. Bring several units and your Transport Unit together and use the [b]Assemble Army[/b] command to pack them. From there, move your army across the battlefield toward a hostile unit or [TIP:LOC_PEDIA_CONCEPTS_INDEPENDENT_POWER_TOOLTIP]Independent Power[/TIP]. [b]Deploy[/b] the units and attack, earning XP until your Transport Unit earns a [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP].
+				[nn]If in doubt for which Promotion to choose, Assault is a good first choice.
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_ANTIQUITY_MILITARY_ARMY_COMMANDERS_QUOTE">
+      <Text>Our Armies need Transport Units to lead them. Even the sharpest sword is useless without a strong hand to wield it.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_ANTIQUITY_MILITARY_ARMY_COMMANDERS_TITLE">
+      <Text>Army Transport Units</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_ANTIQUITY_MILITARY_COMBAT_STRENGTH_MESSAGE">
+      <Text>
+				When a [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Unit[/TIP] attacks, damage is based on the difference in [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] between the two units. Combat Strength is derived from many factors, including the unit’s base strength, the terrain it occupies, any bonuses or penalties on the unit, nearby [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP], and the unit’s current health.
+				[nn][b]Infantry[/b] and [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry[/TIP] units take [TIP:LOC_PEDIA_CONCEPTS_RECIPROCAL_DAMAGE_TOOLTIP]Reciprocal Damage[/TIP] when they attack, meaning they lose health based on the Combat Strength of the defender. [TIP:LOC_PEDIA_CONCEPTS_RANGED_UNITS_TOOLTIP]Ranged Units[/TIP], on the other hand, safely attack from a distance, but they’re vulnerable to being attacked. It’s often better to first soften an enemy unit with Ranged Units before sending in the Infantry or Cavalry, but be sure you don’t leave your Ranged Units exposed!
+				[nn]Your Transport Units are also an important source of Combat Strength. As they level up, they can provide bonuses to nearby units for different situations. You can also increase Combat Strength by studying specific [TIP:LOC_PEDIA_CONCEPTS_MASTERY_TOOLTIP]Tech Masteries[/TIP], having access to certain [TIP:LOC_PEDIA_CONCEPTS_EMPIRE_RESOURCES_TOOLTIP]Empire Resources[/TIP], becoming [TIP:LOC_PEDIA_CONCEPTS_SUZERAIN_TOOLTIP]Suzerain[/TIP] of [b]Military [/b][TIP:LOC_PEDIA_CONCEPTS_CITY_STATE_TOOLTIP]City-States[/TIP], having positive [TIP:LOC_PEDIA_CONCEPTS_WAR_SUPPORT_TOOLTIP]War Support[/TIP], and through the [b]Military Aid [/b][TIP:LOC_PEDIA_CONCEPTS_ENDEAVOR_TOOLTIP]Endeavor[/TIP].
+				[nn]Remember, each bit of Combat Strength can add up to make a big difference during battle.
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_ANTIQUITY_MILITARY_TERRAIN_TACTICS_MESSAGE">
+      <Text>
+				Terrain plays a key role in battle. Different terrain types can provide bonuses or penalties to attackers and defenders. For example, [TIP:LOC_PEDIA_CONCEPTS_ROUGH_TERRAIN_TOOLTIP]Rough Terrain[/TIP] tiles provide a bonus when defending and [TIP:LOC_PEDIA_CONCEPTS_MINOR_RIVER_TOOLTIP]Minor River[/TIP] tiles provide a penalty when attacking.
+				[nn]Terrain can also drive how units are positioned. Rough, [b]Vegetated[/b], and Minor River tiles end movement, slowing how units advance or retreat. Any tiles that block vision, like Vegetated and Mountainous tiles, also prevent [TIP:LOC_PEDIA_CONCEPTS_RANGED_UNITS_TOOLTIP]Ranged Units[/TIP] from attacking past them, so keep that in mind when positioning units like Archers.
+				[nn]Taking advantage of terrain can make a real difference. Forcing the enemy to cross [b]Marine[/b] tiles or positioning Ranged Units on [b]Cliffs[/b] can make short work of a passing army. Chokepoints formed by impassable terrain, like Mountainous tiles, are much easier to defend than open Flat lands. Preparations before a war, like where to settle a new [TIP:LOC_PEDIA_CONCEPTS_TOWN_TOOLTIP]Town[/TIP] or place [TIP:LOC_PEDIA_CONCEPTS_DEFENSIVE_FORTIFICATION_TOOLTIP]Defensive Fortifications[/TIP], can have a lasting impact on your ability to defend.
+				[nn]Finally, [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP], [TIP:LOC_PEDIA_CONCEPTS_UNIQUE_UNITS_TOOLTIP]Unique Units[/TIP], leader or civilization abilities, Mementos, [TIP:LOC_PEDIA_CONCEPTS_WONDERS_TOOLTIP]Wonders[/TIP], and other effects can affect how your units interact with the terrain. Strategically taking advantage of your strengths is an important part of battle!
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_EXPLORATION_MILITARY_FORTIFYING_NOTE_DESC">
+      <Text>Fortifying takes time. Certain [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP] and abilities can speed up how long it takes for a [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Unit[/TIP] to create Fortifications.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_EXPLORATION_MILITARY_MILITARY_VICTORY_MESSAGE">
+      <Text>
+				The [TIP:LOC_PEDIA_CONCEPTS_EXPLORATION_AGE_TOOLTIP]Exploration Age[/TIP] has begun! This new [TIP:LOC_PEDIA_CONCEPTS_AGE_TOOLTIP]Age[/TIP] provides new gameplay mechanics, like Naval [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP], and the first opportunity to cross the sea and reach [TIP:LOC_PEDIA_CONCEPTS_DISTANT_LANDS_TOOLTIP]Distant Lands[/TIP].
+				[nn]For the first time, victory is now possible. The [TIP:LOC_PEDIA_CONCEPTS_MILITARY_VICTORY_TOOLTIP]Military Victory[/TIP] is awarded to a leader when they achieve military dominance against all other leaders. This is measured by Dominion Points, and you’ve been earning these points with every [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlement[/TIP] you control.
+				[nn]At first, the amount of military dominance you need to achieve is extremely high. Victory this early is only awarded to those who have 6x the score of the next best player. This Transcendent Victory is very difficult to achieve.
+				[nn]As the Exploration Age continues, this threshold is reduced. At 50% [TIP:LOC_PEDIA_CONCEPTS_AGE_PROGRESS_TOOLTIP]Age Progress[/TIP] you’ll earn a Crushing Victory if you achieve 4x the score of the next best player. Later at 75% Age Progress, the threshold is reduced again to 4x and awards the Decisive Victory.
+				[nn]If no victor is declared, which is common, the game continues into the [TIP:LOC_PEDIA_CONCEPTS_MODERN_AGE_TOOLTIP]Modern Age[/TIP].
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_EXPLORATION_MILITARY_NAVAL_UNITS_MESSAGE">
+      <Text>
+				The oceans, lakes, and rivers of the world are full of more than fish and sand. [TIP:LOC_PEDIA_CONCEPTS_NAVAL_UNITS_TOOLTIP]Naval Units[/TIP], or ships that can traverse water biomes, loom large on the horizon. Now more than ever in the [TIP:LOC_PEDIA_CONCEPTS_EXPLORATION_AGE_TOOLTIP]Exploration Age[/TIP], Naval Units are a necessity in War. Reaching [TIP:LOC_PEDIA_CONCEPTS_DISTANT_LANDS_TOOLTIP]Distant Lands[/TIP] means crossing the Deep Ocean, where Naval and [TIP:LOC_PEDIA_CONCEPTS_EMBARK_TOOLTIP]Embarked[/TIP] Units have reduced movement and take damage in Rough Seas.
+				[nn]Naval Units are capable of dealing massive damage when under the guidance of a Fleet [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] who functions similarly to an Army Transport Unit.
+				[nn]Not to be confused with Embarked Units, the Naval Unit is only able to traverse water biomes and cannot disembark onto land biomes. Naval Units are what you’ll want in the water surrounding your Armies to take and overwhelm enemy coastal [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlements[/TIP].
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_EXPLORATION_MILITARY_PILLAGING_MESSAGE">
+      <Text>
+				[TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Buildings[/TIP] and [TIP:LOC_PEDIA_CONCEPTS_IMPROVEMENT_TOOLTIP]Improvements[/TIP] contain valuable prizes of War. The act of Pillaging them returns a combination of Healing and Yields from the targeted constructible. This is an excellent way to keep your [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Units[/TIP] healthy while they’re in enemy territory.
+				[nn]While [TIP:LOC_PEDIA_CONCEPTS_LAND_UNITS_TOOLTIP]Land Units[/TIP] Pillage, [TIP:LOC_PEDIA_CONCEPTS_NAVAL_UNITS_TOOLTIP]Naval Units[/TIP] participate in Coastal Raiding. This allows the Naval Unit to receive Healing and Yields from coastal Buildings and Improvements in a [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlement[/TIP]. Discoveries on the coast can also be triggered by Coastal Raiding.
+				[nn]Certain Units and Abilities, as well as certain [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP], can boost the potency of Pillaging. The defending party must also Repair the Pillaged item to regain its benefits, costing them precious [icon:YIELD_GOLD][b]Gold[/b] or [icon:YIELD_PRODUCTION][b]Production[/b].
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_EXPLORATION_MILITARY_REINFORCING_MESSAGE">
+      <Text>
+				Army [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP] provide more than just combat bonuses for your [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Units[/TIP]. They also act as a rallying flag for new, incoming Units from across your empire.
+				[nn]It’s often important to send fresh Units to the front line when you’re at War. Instead of individually moving them, you can use the Reinforce Army action on the Military Unit. This causes that Unit to vanish from the map and automatically travel to the selected Army Transport Unit.
+				[nn]After a number of turns based on Movement Speed and the terrain, the Unit will appear stacked in the Army Transport Unit. Any number of Units can Reinforce the Transport Unit at one time, and if the Army Transport Unit is full when they arrive, they’ll appear nearby.
+				[nn]Any Land Military Unit within friendly territory and at full Health can use the Reinforce Army action. Note that there must be a viable path to the Transport Unit, and Transport Units that are too close are ineligible.
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_EXPLORATION_MILITARY_REINFORCING_NOTE_DESC">
+      <Text>Select a Land [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Unit[/TIP] at full Health in friendly territory and choose the Reinforce Army action. Find an eligible Army [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] and select it. After some turns, the Unit will appear with the Army Transport Unit. You can monitor progress by selecting the Army Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_EXPLORATION_MILITARY_REINFORCING_QUOTE">
+      <Text>Military Units can Reinforce Armies, automatically sending them to Transport Units to provide support.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_EXPLORATION_MILITARY_TRIUMPH_NOTE_DESC">
+      <Text>
+				The Master and Transport Unit [TIP:LOC_PEDIA_CONCEPTS_TRIUMPH_TOOLTIP]Triumph[/TIP] is an excellent Triumph to pursue when you’re pursuing the [TIP:LOC_PEDIA_CONCEPTS_MILITARY_VICTORY_TOOLTIP]Military Victory[/TIP], since it’s important to have a strong and active Fleet Transport Unit.
+				[nn]Your [TIP:LOC_PEDIA_CONCEPTS_NAVAL_UNITS_TOOLTIP]Naval Units[/TIP] are an important part of conquest in the [TIP:LOC_PEDIA_CONCEPTS_EXPLORATION_AGE_TOOLTIP]Exploration Age[/TIP], and they should be supported by a Fleet Transport Unit. Train one early, and be sure to have them accompany your Naval Units like an Army Transport Unit would. To earn 8 [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP], you’ll likely need to have a prolonged War with many Naval skirmishes and coastal [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlements[/TIP] captured. This is a challenging Triumph and may take you a few tries.
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_EXPLORATION_MILITARY_TRIUMPH_QUOTE">
+      <Text>The best leaders are born of adversity. Let's see if one of our Fleet Transport Units has what it takes.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_EXPLORATION_MILITARY_TRIUMPH_TITLE">
+      <Text>Triumph: Master and Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_MODERN_MILITARY_AIR_COMBAT_MESSAGE">
+      <Text>
+				With the advent of flight in the [TIP:LOC_PEDIA_CONCEPTS_MODERN_AGE_TOOLTIP]Modern Age[/TIP], it’s now possible to build planes to rule the skies.
+				[nn]To begin, you first need to research Flight. Once researched, you can construct an Aerodrome in any [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlement[/TIP], which is a special [TIP:LOC_PEDIA_CONCEPTS_DISTRICT_TOOLTIP]District[/TIP] that allows you to train [TIP:LOC_PEDIA_CONCEPTS_AIR_UNITS_TOOLTIP]Air Units[/TIP].
+				[nn]Each Aerodrome comes with an Aerodrome [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP], which allows you to pack Air Units and earns [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP]. Unlike other Transport Units, Aerodrome Transport Units are stationary. Squadron Transport Units are similar to Aerodrome Transport Units, except that they can move and establish temporary Air Base tiles. Aircraft Carriers are Naval Air Transport Units that act as floating Air Bases for Air Units.
+				[nn]There are three types of Air Units, each specializing in a type of combat:
+				[nn]- Fighters excel at air-to-air combat and can be set to Intercept incoming Air Units.
+				[n]- Ground Attackers specialize in attacking [TIP:LOC_PEDIA_CONCEPTS_LAND_UNITS_TOOLTIP]Land Units[/TIP] and can cause heavy damage to an invading force.
+				[n]- Bombers have high Bombard Strength and are great for damaging Districts, pillaging [TIP:LOC_PEDIA_CONCEPTS_IMPROVEMENT_TOOLTIP]Improvements[/TIP], and even bypassing Fortifications to directly attack the Units within.
+				[nn]Air Units can only be [TIP:LOC_PEDIA_CONCEPTS_STATIONED_TOOLTIP]Stationed[/TIP] on Air Transport Units, but can use the Rebase action to move between them.
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_MODERN_MILITARY_AIR_COMBAT_NOTE_DESC">
+      <Text>
+				It’s important to maintain air superiority while at war in the [TIP:LOC_PEDIA_CONCEPTS_MODERN_AGE_TOOLTIP]Modern Age[/TIP]. Failing to do so can cause your Units to suffer major losses as they attack or defend. Bringing along a Squadron [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] on a forward push or an Aircraft Carrier while at sea can make a major difference in the outcome of a war.
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ADVICE_MODERN_MILITARY_TRIUMPH_MESSAGE">
+      <Text>
+				[TIP:LOC_PEDIA_CONCEPTS_TRIUMPH_TOOLTIP]Triumphs[/TIP] can award [TIP:LOC_PEDIA_CONCEPTS_MILITARY_VICTORY_TOOLTIP]Military Victory[/TIP] Points or grant boosts to make it easier to conquer and control a large empire.
+				[nn]For example, Terror From Above will provide a large boost to the range of your [TIP:LOC_PEDIA_CONCEPTS_AIR_UNITS_TOOLTIP]Air Units[/TIP] if you have an Air [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] with 6 [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP]. Additionally, Moral Imperative will award 3 Dominion Points if you conquer 6 [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlements[/TIP] from a leader with a different Ideology.
+				[nn]Consider the various Triumphs available to see which can help you best in your pursuit of Victory.
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ATTR_COMMANDER_PRESENCE">
+      <Text>Transport Unit Presence</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ATTR_UNIT_ADJUST_CITY_YIELD_PENALTY_PER_COMMANDER_APPLIED_PROMOTIONS">
+      <Text>Yield Penalty from Transport Unit Promotions</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ATTR_UNIT_ADJUST_CITY_YIELD_PER_COMMANDER_APPLIED_PROMOTIONS">
+      <Text>Yield from Transport Unit Promotions</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ATTR_UNIT_ADJUST_CITY_YIELD_PER_COMMANDER_LEVEL">
+      <Text>Yield from Transport Unit Promotions</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ATTR_UNIT_ADJUST_PLAYER_YIELD_PER_COMMANDER_LEVEL">
+      <Text>Yield per Transport Unit Level</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ATTR_UNIT_ADJUST_PLAYER_YIELD_PER_COMMENDATION_LEVEL">
+      <Text>Yield per Transport Unit Commendations</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_ATTR_UNIT_ADJUST_PLAYER_YIELD_PER_PROMOTION_LEVEL">
+      <Text>Yield per Transport Unit Promotions</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_BUILDING_MILITARY_ACADEMY_DESCRIPTION">
+      <Text>+9[icon:YIELD_PRODUCTION] Production. [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Units[/TIP] trained in this [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlement[/TIP] will spawn at this [icon:CITY_BUILDING_LIST] [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Building's[/TIP] location. Grants a free [icon:NAR_REW_PROMOTION] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Level[/TIP] to new [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP] trained in this Settlement.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_BUILDING_MILITARY_ACADEMY_TOOLTIP">
+      <Text>[B]Effect:[/B] [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Units[/TIP] trained in this [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlement[/TIP] will spawn at this [icon:CITY_BUILDING_LIST] [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Building's[/TIP] location. Grants a free [icon:NAR_REW_PROMOTION] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Level[/TIP] to new [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP] trained in this Settlement.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_CARD_AT_EXP_INVASION_NOBLES_DESCRIPTION">
+      <Text>[B]+1 [icon:YIELD_PRODUCTION][/B] and [B]+1 [icon:YIELD_CULTURE][/B] but [B]-1 [icon:YIELD_GOLD][/B] in the [icon:NOTIFICATION_SELECT_CAPITAL] [TIP:LOC_PEDIA_CONCEPTS_CAPITAL_TOOLTIP]Capital[/TIP] for every [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_CITY_STATE_BONUS_ANTIQUITY_2_DESCRIPTION">
+      <Text>[icon:UNIT_ARMY_COMMANDER] Transport Units earn +50% Experience.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_CITY_STATE_BONUS_EXPLORATION_2_DESCRIPTION">
+      <Text>[icon:UNIT_ARMY_COMMANDER] Transport Units in Distant Lands earn double experience.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_CITY_STATE_BONUS_MODERN_2_DESCRIPTION">
+      <Text>[icon:UNIT_ARMY_COMMANDER] Transport Units earn double experience.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_CIVILIZATION_PERSIA_DESCRIPTION">
+      <Text>+3 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] for [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Units[/TIP] when attacking. Army Transport Units start with a free Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_CIVILIZATION_SENGOKU_DESCRIPTION">
+      <Text>+1 [icon:YIELD_DIPLOMACY] Influence, +2[icon:YIELD_CULTURE] Culture and +2[icon:YIELD_SCIENCE] Science for every [icon:UNIT_ARMY_COMMANDER] Army [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] XP earned in Combat.
+			[B][icon:YIELD_CULTURE] Culture[/B] [B][icon:CITY_BUILDING_LIST] [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Buildings[/TIP][/B] no longer receive an Adjacency with [icon:CITY_UNIMPROVED] Mountain Terrain.
+			[B][icon:YIELD_SCIENCE] Science[/B] [B][icon:CITY_BUILDING_LIST] [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Buildings[/TIP][/B] no longer receive an Adjacency with [TIP:LOC_PEDIA_CONCEPTS_RESOURCES_TOOLTIP]Resources[/TIP].
+			[B]+30%[icon:YIELD_PRODUCTION] Production [/B]towards constructing [B]Himeji Castle[/B].
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_COMMANDER_PRESENCE_UNHAPPINESS_REDUCTION">
+      <Text>Transport Unit Presence</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DIPLOMACY_ACTION_FREE_CAPTURED_COMMANDER_DESCRIPTION">
+      <Text>{1_initiatorName} has attempted to pay a ransom to {2_targetName} for the safe return of their captured Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DIPLOMACY_AGENDA_VAN_MINH_DESC">
+      <Text>Likes the Leader with the fewest [icon:NAR_REW_PROMOTION] Transport Unit Promotions. Dislikes the one with the most [icon:NAR_REW_PROMOTION] Transport Unit Promotions.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DIPLOMACY_AGENDA_VAN_MINH_DESC_DISLIKES">
+      <Text>Trung Trac dislikes the Leader with the most [icon:NAR_REW_PROMOTION] Transport Unit Promotions.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DIPLOMACY_AGENDA_VAN_MINH_DESC_LIKES">
+      <Text>Trung Trac likes the Leader with the fewest [icon:NAR_REW_PROMOTION] Transport Unit Promotions.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DIPLOMACY_ESPIONAGE_MILITARY_INFILTRATION_DESCRIPTION">
+      <Text>Gain vision of all of the target's [icon:UNIT_ARMY_COMMANDER] Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DIPLOMACY_ESPIONAGE_MILITARY_INFILTRATION_DESCRIPTION_TARGET">
+      <Text>{1_leaderName} has vision of all of your [icon:UNIT_ARMY_COMMANDER] Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DIPLOMACY_PROJECT_FREE_CAPTURED_COMMANDER_INITIAL">
+      <Text>Pay a ransom to a Leader to free a Transport Unit they have captured.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DIPLOMACY_PROJECT_FREE_CAPTURED_COMMANDER_MESSAGE">
+      <Text>A Leader is negotiating to free their captured Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DIPLOMACY_PROJECT_FREE_CAPTURED_COMMANDER_NAME">
+      <Text>Free Captured Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DIPLOMACY_PROJECT_FREE_CAPTURED_COMMANDER_NO_DATA">
+      <Text>Offer a ransom to another Leader to free a Transport Unit they have captured in battle.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DIPLOMACY_PROJECT_FREE_CAPTURED_COMMANDER_SUMMARY">
+      <Text>Another Leader has offered you ransom[icon:YIELD_GOLD] Gold for the return of their captured Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DIPLOMATIC_ESPIONAGE_MILITARY_INFILTRATION_EFFECT">
+      <Text>We gained vision of their [icon:UNIT_ARMY_COMMANDER] Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DIPLOMATIC_ESPIONAGE_MILITARY_INFILTRATION_EFFECT_TARGET">
+      <Text>They gained vision of our [icon:UNIT_ARMY_COMMANDER] Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DISCOVERY_40014A_COMPLETION">
+      <Text>A navy Transport Unit summons her crew to examine the debris. This shipwrecked vessel is a lesson in defeat – but how was it felled?</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_DISCOVERY_40026A_COMPLETION">
+      <Text>Inside a collapsed stronghold, workers have unearthed a ceremonial dagger engraved with the sigil of a once-mighty Transport Unit. The find would be invaluable to its original heirs … but a rival house could probably name a price.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GOLDEN_AGE_FEUDAL_MONARCHY_2_DESCRIPTION">
+      <Text>Your highest level [icon:UNIT_ARMY_COMMANDER] Transport Unit receives a free Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GOODYHUT_SURVIVORS_GRANT_COMMANDER_DESCRIPTION">
+      <Text>Free Army Transport Unit in nearest Settlement</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREATPERSON_ACTION_USAGE_ARMY_SLOTS">
+      <Text>Activate in an Army Transport Unit with empty slots.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREATPERSON_ACTION_USAGE_COMMANDER">
+      <Text>Activate on a Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREATPERSON_FLEET_COMMANDER_MOVEMENT">
+      <Text>+2 [icon:Action_Move] Movement for this Fleet Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREATPERSON_FLEET_COMMANDER_SIGHT">
+      <Text>+2 [icon:Action_Showall] Sight for this Fleet Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREATPERSON_GRANT_COMMANDER">
+      <Text>Creates a Transport Unit in this City.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREAT_PERSON_INDIVIDUAL_CONQUISTADOR_FERDINAND_MAGELLAN_DESCIPTION">
+      <Text>Activate in Distant Lands on a Fleet Transport Unit, this Unit gains +2 [icon:Action_Move] Movement and [icon:Action_Showall] Sight.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREAT_PERSON_INDIVIDUAL_CONQUISTADOR_FRANCISCO_PIZARRO_DESCRIPTION">
+      <Text>Activate in Distant Lands on an Army Transport Unit with 3 empty slots. This Transport Unit gains 2 Infantry Units and 1 Cavalry Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREAT_PERSON_INDIVIDUAL_CONQUISTADOR_HERNAN_CORTES_DESCRIPTION">
+      <Text>Activate in Distant Lands on an Army Transport Unit with 3 empty slots. This Transport Unit gains 3 Infantry Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREAT_PERSON_INDIVIDUAL_CONQUISTADOR_MIGUEL_LOPEZ_DE_LEGAZPI_DESCRIPTION">
+      <Text>Activate in Distant Lands on an Army Transport Unit with 3 empty slots. This Transport Unit gains 2 Ranged Units and 1 Infantry Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREAT_PERSON_INDIVIDUAL_JACOBIN_SAINT_JUST_DESCRIPTION">
+      <Text>Activate on an Army Transport Unit to change its name to “Archangel of the Terror.” Units within this Command Radius gain +4 [icon:NAR_REW_COMBAT] Combat Strength.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREAT_PERSON_INDIVIDUAL_REVOLUCIONARIO_HERRERA_DESCRIPTION">
+      <Text>Activate on an Army Transport Unit. All Soldaderas Units within the Command Radius gain +3 [icon:NAR_REW_COMBAT] Combat Strength.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREAT_PERSON_INDIVIDUAL_REVOLUCIONARIO_JIMENEZ_DESCRIPTION">
+      <Text>Activate on an Army Transport Unit to grant +10[icon:YIELD_CULTURE] Culture for every Transport Unit Promotion it has.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREAT_PERSON_INDIVIDUAL_REVOLUCIONARIO_MORELOS_DESCRIPTION">
+      <Text>Activate on an Army Transport Unit to [icon:Action_Heal] Heal all Units in the Command Radius to full.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREAT_PERSON_INDIVIDUAL_REVOLUCIONARIO_SANTA_ANNA_DESCRIPTION">
+      <Text>Activate on an Army Transport Unit to grant it enough experience for 5 [icon:NAR_REW_PROMOTION] Promotions.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREAT_PERSON_INDIVIDUAL_REVOLUCIONARIO_VILLA_DESCRIPTION">
+      <Text>Activate on an Army Transport Unit. When a Unit within this Transport Unit’s Command Radius defeats an enemy Unit, gain[icon:YIELD_GOLD] Gold equal to 25% of its Combat Strength.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREAT_PERSON_INDIVIDUAL_SHI_DAFU_WANG_YANGMING_DESCRIPTION">
+      <Text>Activate on an Army Transport Unit to grant it 1 [icon:NAR_REW_PROMOTION] Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_GREAT_PERSON_INDIVIDUAL_UPARAT_SENANURAK_DESCRIPTION">
+      <Text>Activate on a Transport Unit to grant Units in the Command Radius +1 [icon:NAR_REW_COMBAT] Combat Strength for every [TIP:LOC_PEDIA_CONCEPTS_CITY_STATE_TOOLTIP]City-State[/TIP] you are [TIP:LOC_PEDIA_CONCEPTS_SUZERAIN_TOOLTIP]Suzerain[/TIP] of.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1000B_DESCRIPTION">
+      <Text>Free Transport Unit Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1000B_IMPERATIVE">
+      <Text>Have a Transport Unit with 2 Promotions.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1020C_COMPLETION">
+      <Text>Soldiers stand tall before their Transport Units. They will perform well on the battlefields to come. Augustus will make sure of it.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1020C_IMPERATIVE">
+      <Text>Have a Transport Unit with 3 Promotions.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1026A_COMPLETION">
+      <Text>Augustus's soldiers have begun displaying more loyalty to their Transport Units than to their realm. A worrying trend, perhaps, for feudal loyalties to rise above admiration of the Caesar himself.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1029B_IMPERATIVE">
+      <Text>Build an Aerodrome and Train a Squadron Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1045B_IMPERATIVE">
+      <Text>Have a Transport Unit with 5 Promotions.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1070B_COMPLETION">
+      <Text>Friedrich watches as his Transport Unit drills the growing army. Soon they will meet their enemies in the field – and they will be ready.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1070B_IMPERATIVE">
+      <Text>Train a Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1070E_COMPLETION">
+      <Text>Friedrich's Transport Units are conductors on the battlefield, leading the greatest symphonies of life and death.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1070E_IMPERATIVE">
+      <Text>Train a Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1072A_COMPLETION">
+      <Text>A young, impassioned Transport Unit is brought to tears before Friedrich. Having given his men sophisticated reading materials on the art and philosophy of war throughout the ages, he has discovered that not a one of them can read!</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1075B_IMPERATIVE">
+      <Text>Defeat a Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1075C_IMPERATIVE">
+      <Text>Defeat a Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1086B_COMPLETION">
+      <Text>As Tubman's soldiers secure the conquered settlement, one Transport Unit stands in the central square, reassuring the townsfolk that their lives are safe. Tubman listens to his words, pleased that her values permeate her army even in times of strife.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1120C_IMPERATIVE">
+      <Text>Train a Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1147B_IMPERATIVE">
+      <Text>Have a Transport Unit with 5 Promotions.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1169B_IMPERATIVE">
+      <Text>Build an Aerodrome and Train a Squadron Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1190C_IMPERATIVE">
+      <Text>Have 2 Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1190F_IMPERATIVE">
+      <Text>Have 2 Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1204B_IMPERATIVE">
+      <Text>Defeat an enemy Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1226B_COMPLETION">
+      <Text>Once like arrows without a target, Bolívar's soldiers now take their purpose from their Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1226B_IMPERATIVE">
+      <Text>Have a Transport Unit with 8 Promotions.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1227B_IMPERATIVE">
+      <Text>Defeat an Army Transport Unit in Distant Lands.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1230C_IMPERATIVE">
+      <Text>Have a Transport Unit with 3 Promotions.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1240C_IMPERATIVE">
+      <Text>Have a Transport Unit with 3 Promotions</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1247B_COMPLETION">
+      <Text>The Transport Unit lies slain on the battlefield, as Lakshmibai's warriors make a respectful circle. This is not only a victory; it is a message.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1247B_DESCRIPTION">
+      <Text>Free Transport Unit Promotion on highest level Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1247B_IMPERATIVE">
+      <Text>Defeat a Transport Unit from a Distant Lands Player in Distant Lands.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1253A_COMPLETION">
+      <Text>The fleet Transport Unit awaits his lady's orders – carry a message of cooperation and trade, or tell tales of the greatness and beauty of Sayyida al Hurra's cities?</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1256A_COMPLETION">
+      <Text>Feet stomp to the beat of a drum, and voices join in with poetry. Sayyida al Hurra oversees the festivities when her fleet Transport Unit returns with a group of people huddled together, eyes sunken and wearing tattered clothes.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1264B_DESCRIPTION">
+      <Text>Fleet Transport Unit with 4 Privateers.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1270B_DESCRIPTION">
+      <Text>Free Promotion on current Fleet Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1271B_IMPERATIVE">
+      <Text>Have a Fleet Transport Unit with a Commendation.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1275B_IMPERATIVE">
+      <Text>Have a Fleet Transport Unit with 2 Commendations.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1280B_IMPERATIVE">
+      <Text>Have a Transport Unit with 3 Promotions.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1285A_COMPLETION">
+      <Text>Recently, Alexander has heard his men speak of one of the enemy’s Transport Units. Hailing from the far continent, this general uses tactics never before seen. Facing him will be a worthy challenge.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1285B_IMPERATIVE">
+      <Text>Defeat an Army Transport Unit in Distant Lands.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1306A_COMPLETION">
+      <Text>The matters of state occupy Gilgamesh’s mind. He collects stories of military power from his Transport Units, then, in absentia. The greater the destruction, the better.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1306B_DESCRIPTION">
+      <Text>{1_reward} on all Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_CHAIN_1317B_DESCRIPTION">
+      <Text>Army Transport Unit with Infantry, Ranged, Cavalry, and Siege Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_FRIEDRICH_DESCRIPTION">
+      <Text>[icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Units[/TIP] start with the Merit [TIP:LOC_PEDIA_CONCEPTS_COMMENDATION_TOOLTIP]Commendation[/TIP], granting them +1 [icon:COMMANDER_RADIUS] [TIP:LOC_PEDIA_CONCEPTS_COMMAND_RADIUS_TOOLTIP]Command Radius[/TIP]. Gain an [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP] in your [icon:NOTIFICATION_SELECT_CAPITAL] [TIP:LOC_PEDIA_CONCEPTS_CAPITAL_TOOLTIP]Capital[/TIP] when you complete a [icon:RADIAL_TECH] [TIP:LOC_PEDIA_CONCEPTS_TECH_TOOLTIP]Technology Mastery[/TIP], and in [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlements[/TIP] where you construct a [icon:YIELD_SCIENCE] [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Science Building[/TIP]. +2 [icon:YIELD_SCIENCE] Science per [TIP:LOC_PEDIA_CONCEPTS_AGE_TOOLTIP]Age[/TIP] for each [TIP:LOC_PEDIA_CONCEPTS_COMMENDATION_TOOLTIP]Commendation[/TIP] earned by your [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_GENGHIS_KHAN_DESCRIPTION">
+      <Text>+3 [icon:NAR_REW_COMBAT] Combat Strength for Cavalry Units, or +5 when in an Army [icon:COMMANDER_RADIUS] Command Radius. [icon:UNIT_ARMY_COMMANDER]Army Transport Units have +1 [icon:Action_Move] Movement even when no Units are packed into them. Once per Age, [icon:UNIT_ARMY_COMMANDER] Army Transport Units can use the Convert Independents Action to convert adjacent [icon:INDEPENDENT_POWER] Independent Military Units to your control.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_NAPOLEON_ALT_DESCRIPTION">
+      <Text>+1 [icon:Action_Move] Movement for all Land Units. Defeating an enemy Unit provides [icon:YIELD_CULTURE] Culture equal to 100% of its [icon:NAR_REW_COMBAT] Combat Strength. The first time each Age that a [icon:WAR] War is declared against you, gain an [icon:UNIT_ARMY_COMMANDER]Army Transport Unit in your [icon:NOTIFICATION_SELECT_CAPITAL] Capital packed with 1 Infantry Unit, 1 Cavalry Unit, 1 Ranged Unit, and 1 Siege Unit, even if those Units have not been unlocked.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_TRUNG_TRAC_DESCRIPTION">
+      <Text>Gain the Unique [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP] Trung Nhi after obtaining your first Land [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Unit[/TIP] of the [TIP:LOC_PEDIA_CONCEPTS_AGE_TOOLTIP]Age[/TIP]. [icon:UNIT_ARMY_COMMANDER] Trung Nhi persists across [TIP:LOC_PEDIA_CONCEPTS_AGE_TOOLTIP]Age[/TIP] Transitions, and begins with 2 [icon:NAR_REW_PROMOTION] Promotions in Exploration Advanced Starts or 3 [icon:NAR_REW_PROMOTION] Promotions in Modern Advanced Starts, and has a unique  [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP] Tree. +20% [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]Transport Unit Experience[/TIP]. +10% [icon:YIELD_SCIENCE] Science in [icon:YIELD_CITIES] [TIP:LOC_PEDIA_CONCEPTS_CITIES_TOOLTIP]Cities[/TIP] in Tropical. This is doubled while in a [icon:WAR] Formal War you declare.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEADER_YI_SUN_SIN_DESCRIPTION">
+      <Text>Can construct [b] [icon:UNIT_FLEET_COMMANDER] Fleet [/b][TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP] after studying [b] [icon:RADIAL_CIVICS] Discipline[/b] in Antiquity. Receive a Fleet Transport Unit once you have both discovered Discipline and have a Harbor [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Building[/TIP] with access to the Ocean. Defeating an enemy with a Naval Unit provides [icon:YIELD_SCIENCE] [b]Science [/b]equal to [b]100% [/b]of the defeated unit's [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP]. On construction of [b]Science Buildings[/b] receive 10 XP to all [icon:UNIT_FLEET_COMMANDER] [b]Fleet Transport Units[/b]. [b]+3 [icon:YIELD_GOLD] Gold[/b] per [TIP:LOC_PEDIA_CONCEPTS_AGE_TOOLTIP]Age[/TIP] for every [icon:UNIT_FLEET_COMMANDER] [b]Fleet Transport Unit[/b] XP earned in Combat.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_AQ_MILITARISTIC_3_DESCRIPTION">
+      <Text>Gain an [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP] with [B]3[/B] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_AQ_MILITARISTIC_3_RACE_TRIGGER_DESCRIPTION">
+      <Text>First to have a Level [B]8 [icon:UNIT_ARMY_COMMANDER][/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_AQ_MILITARISTIC_3_TRIGGER_DESCRIPTION">
+      <Text>Have a Level [B]8 [icon:UNIT_ARMY_COMMANDER][/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_AQ_MILITARISTIC_4_DESCRIPTION">
+      <Text>Gain [B]1[/B] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP] for free on all [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP], including future [icon:UNIT_ARMY_COMMANDER] Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_EX_EXPANSIONIST_5_DESCRIPTION">
+      <Text>[B]+1 [icon:Action_Move] Movement[/B] on [icon:UNIT_FLEET_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Fleet Transport Units[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_EX_MILITARISTIC_2_DESCRIPTION">
+      <Text>Gain an [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP] with [B]4[/B] [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Units[/TIP], one of each type.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_EX_MILITARISTIC_3_DESCRIPTION">
+      <Text>All [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP] gain [B]+1[/B] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP], including future [icon:UNIT_ARMY_COMMANDER] Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_EX_MILITARISTIC_3_NAME">
+      <Text>Master &amp; Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_EX_MILITARISTIC_3_RACE_TRIGGER_DESCRIPTION">
+      <Text>First to have a Level [B]8 [icon:UNIT_FLEET_COMMANDER][/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Fleet Transport Unit[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_EX_MILITARISTIC_3_TRIGGER_DESCRIPTION">
+      <Text>Have a Level [B]8 [icon:UNIT_FLEET_COMMANDER][/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Fleet Transport Unit[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_MO_CONQUEROR_3_DESCRIPTION">
+      <Text>[B]+1 [icon:Action_Move] Movement[/B] for Army and [icon:UNIT_FLEET_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Fleet Transport Units[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_MO_EXPLORER_3_TRIGGER_DESCRIPTION">
+      <Text>Have [B]3 [icon:UNIT_SQUADRON_COMMANDER][/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Squadron Transport Units[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_MO_MILITARISTIC_2_RACE_TRIGGER_DESCRIPTION">
+      <Text>First to have a Level [B]6 [icon:UNIT_SQUADRON_COMMANDER][/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Squadron Transport Unit[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_MO_MILITARISTIC_2_TRIGGER_DESCRIPTION">
+      <Text>Have a Level 6 Squadron or Aerodrome [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_PATH_ANTIQUITY_ECONOMIC_DARK_AGE_DESCRIPTION">
+      <Text>Naval Transport Units gain a charge to create a new Settlement for every 2 Promotions earned, BUT Settlers cost 100% more.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LEGACY_PATH_EXPLORATION_MILITARY_DARK_AGE_DESCRIPTION">
+      <Text>Gain 2 free Promotions on all Transport Units and new Transport Units start with 2 additional Promotions, BUT all military units cost 25% more.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LOADING_CIV_TIPS_TEXT_BUGANDA">
+      <Text>The Ng’oma Tradition grants combat strength and embarked movement, making lakes a dangerous place for Buganda's neighbors. Bring the Mwami Transport Unit to pillage your opponents' tiles for big yields!</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LOADING_CIV_TIP_11">
+      <Text>Newly conquered Settlements experience unrest. You can send a Transport Unit to the City Center to reduce the unhappiness caused by the Unrest while they are present.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LOADING_CIV_TIP_12">
+      <Text>Units don't get Promotions, but Transport Units do! These are a wide range of powerful effects that stay with the Transport Unit throughout the Ages.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_LOADING_CIV_TIP_13">
+      <Text>Squadron Transport Units can make air bases. These open new aircraft actions for powerful attacks.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MEMENTO_ASHOKA_CONQUEROR_LION_CAPITAL_FUNCTIONAL_DESCRIPTION">
+      <Text>[icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP] receive [B]+50%[/B][TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]XP[/TIP] during a [icon:CELEBRATION] [TIP:LOC_PEDIA_CONCEPTS_CELEBRATIONS_TOOLTIP]Celebration[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MEMENTO_CATHERINE_POTEMKINS_SWORD_KNOT_FUNCTIONAL_DESCRIPTION">
+      <Text>[B]+1 [icon:Action_Move] Movement[/B] for [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MEMENTO_FOUNDATION_ART_OF_WAR_FUNCTIONAL_DESCRIPTION">
+      <Text>[B]+10%[/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]Transport Unit Experience[/TIP]. +50% when within the [TIP:LOC_PEDIA_CONCEPTS_COMMAND_RADIUS_TOOLTIP]Command Radius[/TIP] of a higher level [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MEMENTO_FOUNDATION_EQUESTRIAN_FIGURE_FUNCTIONAL_DESCRIPTION">
+      <Text>+50% Reduction in [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] Recovery Time.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MEMENTO_LAKSHMIBAI_FLAG_OF_JHANSI_FUNCTIONAL_DESCRIPTION">
+      <Text>[B]+2 [icon:YIELD_DIPLOMACY][/B] for each [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MEMENTO_NAPOLEON_REVOLUTIONARY_ARTILLERYMAN_GLOVES_FUNCTIONAL_DESCRIPTION">
+      <Text>[B]+2 [icon:YIELD_CULTURE][/B] for each [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MEMENTO_TRUNG_KIEM_FUNCTIONAL_DESCRIPTION">
+      <Text>[B]+2 [icon:YIELD_SCIENCE][/B] for each [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MEMENTO_XERXES_KING_SCYTHIAN_AXE_FUNCTIONAL_DESCRIPTION">
+      <Text>[B]+1 [icon:YIELD_GOLD][/B] per [TIP:LOC_PEDIA_CONCEPTS_AGE_TOOLTIP]Age[/TIP] for every [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]XP[/TIP] earned.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MEMENTO_YI_SUN_SIN_JANGGEOM_FUNCTIONAL_DESCRIPTION">
+      <Text>+20% [B]Fleet Transport Unit[/B] [B]XP[/B].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_FOUNDATION_MILITARY_DREAM_TEAM_DESC">
+      <Text>Load a Transport Unit with 1 Infantry, 1 Ranged, 1 Cavalry, 1 Siege, and 1 Non-Combat Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_FOUNDATION_MILITARY_FEED_THE_GRINDER_DESC">
+      <Text>Reinforce the same Transport Unit 3 or more times over the course of a single war.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_FOUNDATION_MILITARY_THREE_COMMANDERS_TWO_DISCIPLINES_MAXED_DESC">
+      <Text>Have 3 Transport Units with 2 maxed out tree.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_100_DESC">
+      <Text>Promote your Transport Units a total of 100 times.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_100_NAME">
+      <Text>Transport Unit Promotions 100</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_10_DESC">
+      <Text>Promote your Transport Units a total of 10 times.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_10_NAME">
+      <Text>Transport Unit Promotions 10</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_20_DESC">
+      <Text>Promote your Transport Units a total of 20 times.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_20_NAME">
+      <Text>Transport Unit Promotions 20</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_30_DESC">
+      <Text>Promote your Transport Units a total of 30 times.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_30_NAME">
+      <Text>Transport Unit Promotions 30</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_40_DESC">
+      <Text>Promote your Transport Units a total of 40 times.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_40_NAME">
+      <Text>Transport Unit Promotions 40</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_50_DESC">
+      <Text>Promote your Transport Units a total of 50 times.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_50_NAME">
+      <Text>Transport Unit Promotions 50</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_60_DESC">
+      <Text>Promote your Transport Units a total of 60 times.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_60_NAME">
+      <Text>Transport Unit Promotions 60</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_70_DESC">
+      <Text>Promote your Transport Units a total of 70 times.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_70_NAME">
+      <Text>Transport Unit Promotions 70</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_80_DESC">
+      <Text>Promote your Transport Units a total of 80 times.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_80_NAME">
+      <Text>Transport Unit Promotions 80</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_90_DESC">
+      <Text>Promote your Transport Units a total of 90 times.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_INCREMENTALS_COMMANDER_PROMOTIONS_90_NAME">
+      <Text>Transport Unit Promotions 90</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_MILITARY_ASSAULT_DISCIPLINE_MAXED_DESC">
+      <Text>Max out the Assault tree with a Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_MILITARY_BASTION_DISCIPLINE_MAXED_DESC">
+      <Text>Max out the Bastion tree with a Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_MILITARY_LEADERSHIP_DISCIPLINE_MAXED_DESC">
+      <Text>Max out the Leadership tree with a Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_MILITARY_LOGISTICS_DISCIPLINE_MAXED_DESC">
+      <Text>Max out the Logistics tree with a Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_MILITARY_MANEUVER_DISCIPLINE_MAXED_DESC">
+      <Text>Max out the Maneuver tree with a Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_MILITARY_THREE_DISCIPLINES_MAXED_DESC">
+      <Text>Max out any 3 trees with a single Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_TUTORIAL_FULL_HOUSE_DESC">
+      <Text>Load 4 Units into a Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_TUTORIAL_PROMOTE_COMMANDER_DESC">
+      <Text>Earn 100 XP for an Army Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_METAPROGRESSION_CHALLENGE_TUTORIAL_REINFORCE_COMMANDER_DESC">
+      <Text>Reinforce a Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MODULE_TRUNG_NHI_DESCRIPTION">
+      <Text>Contains Trung Trac's unique Transport Unit, Trung Nhi.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MOD_AERODROME_FREE_SQUADRON_COMMANDER_DESCRIPTION">
+      <Text>When built for the first time, grants a free Squadron Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MOD_ATTRIBUTE_MILITARISTIC_06_DESCRIPTION">
+      <Text>Garrisoned [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP] reduce [icon:YIELD_HAPPINESS] Happiness penalties by an additional 10%.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MOD_ATTRIBUTE_MILITARISTIC_09_DESCRIPTION">
+      <Text>[icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP] gain a free [icon:NAR_REW_PROMOTION] Promotion. New [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP] start with a free [icon:NAR_REW_PROMOTION] Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MOD_DISCIPLINE_FREE_COMMANDER_DESCRIPTION">
+      <Text>Gain a free [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MOD_EXPLORATION_DEEP_OCEAN_COMMANDER_DESCRIPTION">
+      <Text>[icon:UNIT_FLEET_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Fleet Transport Units[/TIP] may enter deep Ocean Terrain.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_MOD_PROMOTION_ARMY_RECRUITMENT_DESCRIPTION">
+      <Text>+15% Production towards training Land Units from a Transport Unit with the Recruitment Promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_NOTIFICATION_COMMANDER_RESPAWN_MESSAGE">
+      <Text>Transport Unit Has Returned!</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_NOTIFICATION_DIPLOMATIC_ESPIONAGE_MILITARY_INFILTRATION_EFFECT">
+      <Text>You have vision of all of their Transport Units for {1_EffectDuration} turns.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_NOTIFICATION_DIPLOMATIC_ESPIONAGE_MILITARY_INFILTRATION_EFFECT_TARGET">
+      <Text>They have vision of all of our Transport Units for {1_EffectDuration} turns.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_NOTIFICATION_ENTERED_ENEMY_ARMY_ZOC_SUMMARY">
+      <Text>Your Transport Unit has encountered an enemy Army. You must deploy your troops in order to attack.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_NOTIFICATION_NINJA_SIGHTED_SUMMARY">
+      <Text>We have spotted Shinobi approaching our City of {1_CityName}. They can kill Army Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_NOTIFICATION_UNIT_PROMOTION_AVAILABLE_MESSAGE">
+      <Text>Transport Unit has available Promotion Points</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_AIR_UNITS_TOOLTIP">
+      <Text>Air Units are always packed in a [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] and can attack any visible unit or [TIP:LOC_PEDIA_CONCEPTS_DISTRICT_TOOLTIP]District[/TIP] in their movement range.[NN]Air Units must use Rebase to move from one Transport Unit to another.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP">
+      <Text>Experience is gained by [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] as units engage in combat within their [TIP:LOC_PEDIA_CONCEPTS_COMMAND_RADIUS_TOOLTIP]Command Radius[/TIP].[NN]When a Transport Unit gains enough Experience, they receive a [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP">
+      <Text>Transport Units are a special type of [TIP:LOC_PEDIA_CONCEPTS_SUPPORT_UNIT_TOOLTIP]Support Unit[/TIP] that can gain [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]Experience[/TIP] and can assemble other units of the same domain to form an Army, Fleet, or Air Squadron, allowing them to move together with their Transport Unit.[NN]Assembled Units are vulnerable and cannot attack until the units have been deployed onto tiles adjacent to the Transport Unit.[NN]Defeated Transport Units will respawn in your [TIP:LOC_PEDIA_CONCEPTS_CAPITAL_TOOLTIP]Capital[/TIP] after a delay.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_COMMAND_RADIUS_TOOLTIP">
+      <Text>Command Radius is the number of tiles around a [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] that gain benefits from their [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP] and [TIP:LOC_PEDIA_CONCEPTS_COMMENDATION_TOOLTIP]Commendations[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_COMMENDATION_TOOLTIP">
+      <Text>Commendations are extremely powerful bonuses that a [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] can choose each time they reach the final [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP] in a tree.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_ARMY_1_CHAPTER_CONTENT_PARA_1">
+      <Text>Civilization VII introduces new rules surrounding the ability to combine multiple units into an Army that moves as a single entity thanks to the use of Transport Units. Additionally, players can use Army-level commands to automate certain operations and tasks, reducing micromanagement.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_ARMY_1_CHAPTER_CONTENT_PARA_2">
+      <Text>Basic Rules for the Armies Mechanic:[BLIST][LI]Army Formation: Each player can form one or more Armies. Armies can only be formed by a Transport Unit unit. Once an Army is established, units can be added or removed either individually or in groups through the 'Assemble' and 'Deploy' Transport Unit actions.[LI]Army Capacity: Each Army has a capacity limit for both primary and civilian units. An Army’s initial capacity is 4 units, but this can be increased through various advancements like Promotions, Techs, Civics, etc.[LI]Movement: Transport Unit units have a base Movement of 2. When packed with other combat units, the Transport Unit gains a +1 Movement bonus.[LI]Unit Commands: Units and Armies possess unit-level commands that facilitate the addition and removal of units.[LI]Civilian Protection: Civilian layer units are typically unpacked as a stacked group with a primary layer unit for protection.[LI]Unpacking Requirements: Armies must Deploy when they get attacked by enemies with sufficient strength.[LI]Transport Unit Actions: Army Transport Unit units can perform special actions when packed and unpacked. When Unpacked, Transport Unit actions apply to all friendly units within their Command range (default range of 1).[LI]Overrun Attack: Armies can brush off smaller enemy forces with a special Overrun attack, allowing them to kill the opposing unit and enter their tile (expending a movement cost to enter that hex). Armies need combat odds of approximately 5:1 or greater to Overrun an opponent.[LI]Promotions: Promotions are assigned to the Transport Unit unit at the 'army level.' Individual units no longer gain experience or promotions. Transport Unit units with suitable experience levels will advance from one Age to the next, allowing investments in military action to continue through the Ages.[LI]Respawning: Defeated Transport Units respawn at the nearest Settlement after 20 turns on Standard Speed. They also respawn after Age transitions.[/LIST]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_ARMY_1_CHAPTER_CONTENT_PARA_3">
+      <Text>Tip: Unlike previous Civilization titles where different units had their own promotions, promotions are now exclusive to Transport Units. They are also Ageless units, meaning they can survive through all Ages. Transport Units are your most valuable asset on the battlefield. Never fight a war without one!</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_ARMY_1_TITLE">
+      <Text>Army and Transport Units</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_ARMY_2_CHAPTER_CONTENT_PARA_1">
+      <Text>To Assemble an Army, select a Transport Unit’s "Assemble" command, which consolidates surrounding units into a single stack. Alternatively, Units can be individually packed into a Transport Unit. While Assembled, the Army moves as a single entity, allowing for streamlined travel across the map. If an Assembled Army is attacked, it defends as a single unit, leveraging the combined strength of all its components. Assembled Armies can initiate attacks and overrun weaker enemy units, but if an Army takes significant damage, it unpacks.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_ARMY_3_CHAPTER_CONTENT_PARA_1">
+      <Text>Reinforcement streamlines moving units across the map. To use this operation, the unit must be a combat unit with full movement, undamaged, at least six tiles from a Transport Unit, and in friendly territory. Each Transport Unit can have at most four reinforcing units, but can reinforce while fully assembled. Land units cannot reinforce an embarked Army or cross the open ocean.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_ARMY_3_CHAPTER_CONTENT_PARA_2">
+      <Text>The selected unit travels with its base movement range while ignoring terrain modifiers. Upon arrival the unit will join the Transport Unit's Army if there is available capacity, or enter a nearby tile if not.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_ARMY_4_CHAPTER_CONTENT_PARA_1">
+      <Text>When Assembled, the Transport Unit and all the units under them can move as a single unit. They can also add or remove units from the Army, overrun weaker enemies (requires 5:1 combat odds), and promote units within the formation.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_ARMY_4_CHAPTER_CONTENT_PARA_2">
+      <Text>When Deployed, the Transport Unit can re-Assemble the units into a stacked formation, order ranged units to focus fire on a specific target, and coordinate melee units to attack simultaneously.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_ARMY_5_CHAPTER_CONTENT_PARA_1">
+      <Text>Naval Fleets, commanded by a Fleet Transport Unit, can Assemble into a single stack, Deploy into adjacent tiles, execute naval focus fire, and perform coastal bombardments. They can also escort packed Armies across bodies of water.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_ARMY_5_CHAPTER_CONTENT_PARA_2">
+      <Text>Tip: Use Fleet Transport Units to escort units across the water and coordinate powerful coastal bombardments.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_ARMY_6_CHAPTER_CONTENT_PARA_1">
+      <Text>Air Squadrons, commanded by a Squadron Transport Unit, can Establish Air Bases on flat tiles with no Urban District that are not owned by another player. They can patrol to intercept enemy aircraft, conduct reconnaissance to reveal an area, execute carpet bombs, perform air strikes, rebase to nearby air bases, and airdrop infantry units to selected hexes.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_COMBAT_11_CHAPTER_CONTENT_PARA_2">
+      <Text>Naval units operate much like their land counterparts, and in Exploration can assemble into Fleet Transport Units (excepting some leader abilities that grant Fleet Transport Units in Antiquity) the same way land units can assemble into Army Transport Units. These two Transport Unit types share the same packing, unpacking, and overrun mechanics.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_COMBAT_1_CHAPTER_CONTENT_PARA_2">
+      <Text>Combat in Civilization VII retains many core principles from previous titles. Each military unit has a set of statistics that defines its combat capabilities, which can be enhanced through Transport Unit promotions, terrain advantages, and other special bonuses. Key statistics include:[BLIST][LI]Hit Points (HP): Each unit has 100 hit points, also known as Health. When a unit takes damage, its HP decreases; stronger attacks cause more significant HP loss. A unit is destroyed if its HP drops to 0.[LI]Combat Strength (CS): This stat indicates a unit’s overall combat effectiveness. For melee units, this represents both its offensive and defensive power. For ranged units, this only accounts for its defensive power.[LI]Ranged Strength (RS): Specific to ranged units, this stat measures a unit’s attack power from a distance. However, ranged attacks are less effective against City Defenses and naval units.[LI]Range: This stat determines the distance a unit can attack and is relevant to ranged/siege units, some recon units, and Immortals. For example, a Range of 1 limits attacks to adjacent tiles, while a Range of 3 allows attacks up to three tiles away.[LI]Movement Points (MP): These points are used when units move or perform actions. Typically, 1 MP per tile is required to move over plains and water, but this can change with roads, hills, river crossings, and enemy zones of control. Units need sufficient MPs to move and attack, making high MP values beneficial for covering territory with fewer units.[LI]Sight: This stat indicates how many tiles a unit can reveal around its position, removing the "fog of war." Most units have a Sight range of 2. While not a direct combat stat, Sight is crucial for allowing ranged units to identify targets.[LI]Bombard Strength: Bombard attacks are more effective against fortified tiles compared to ranged attacks, making actual siege units the preferred choice for delivering superior firepower against such defenses. Both ranged and siege land units use their bombard strength when attacking naval units, resulting in ranged units inflicting less damage and siege units inflicting more damage on naval targets.[/LIST]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_COMBAT_4_CHAPTER_CONTENT_PARA_3">
+      <Text>Air units are always tied to a Transport Unit: either an Aerodrome Transport Unit, Squadron Transport Unit or Aircraft Carrier. Air Units can use the Rebase action to move from one Transport Unit to another that is within range, but cannot move on their own. Instead, their Movement determines the range of their actions. Air units cannot Rebase to a Squadron Transport Unit until that Squadron Transport Unit has used its Establish Air Base action. Air units cannot be built or purchased unless there are available slots on a Transport Unit in that settlement.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_COMBAT_4_CHAPTER_CONTENT_PARA_4">
+      <Text>Tip: Air units can attack while packed in a Transport Unit by selecting them individually or all Air units of a single type can attack together by using the Transport Unit's Focused Attack. Eligible targets for an attack will be highlighted on the map. Enemy units can only be attacked if they are visible but districts can be attacked as long as they have been explored.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_COMBAT_7_CHAPTER_CONTENT_PARA_1">
+      <Text>A Fighter Sweep draws out and damages—or even destroys—enemy fighters, paving the way for a safer bombing run. By assigning your fighter units to a Squadron Transport Unit, you can use the Sweep ability on a target location, forcing defending fighters to intercept. Once these hostile aircraft have been engaged or eliminated, your bombers can operate with far less risk.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_TOWN_6_CHAPTER_CONTENT_PARA_2">
+      <Text>Placing a Transport Unit in the Settlement will help lower this unhappiness. If you conquer a Settlement that originally belonged to you, all unrest penalties disappear because the city is considered liberated.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_TOWN_8_CHAPTER_CONTENT_PARA_3">
+      <Text>Tip: If your City is starving, consider specializing a connected Town to help feed it. If low Happiness is the issue, stationing a high-level Transport Unit in the City can significantly reduce the Unhappiness it generates. </Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_UNHAPPINESS_1_CHAPTER_METHODS_PARA_1">
+      <Text>[BLIST][LI]City Happiness Buildings: Serves as a must-have Happiness building before other buildings are constructed.[LI]Resources allocation: Dates, Dyes, Wool, Pearls, and Wine are sources of Happiness during a Celebration.[LI]Transport Unit Influence: Transport Units reduce Settlement unhappiness by 10% when stationed in a City/Town center, and each Transport Unit promotion adds 10% more to their effectiveness. This effect is removed from the Settlement as soon as the Transport Unit moves away.[/LIST]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_UNHAPPINESS_1_CHAPTER_METHODS_PARA_2">
+      <Text>Tip: Boost your Happiness by stationing Transport Units in your City/Town centers when not at war. </Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PAGE_UNITS_1_CHAPTER_SUPPORT_PARA_1">
+      <Text>Support units have no combat strength and can be attacked by military units without recourse. Support units offer exploration gameplay and other valuable interactions such as trade. Examples of support units include Settlers, Transport Units, and Treasure Convoys.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP">
+      <Text>Promotions are bonuses that a [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] can gain through [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]Experience[/TIP].[NN]Reaching the final Promotion in a tree unlocks a [TIP:LOC_PEDIA_CONCEPTS_COMMENDATION_TOOLTIP]Commendation[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_LEADERS_PAGE_LEADER_AUGUSTUS_CHAPTER_HISTORY_PARA_5">
+      <Text>What followed was a massive civil war. The common people were outraged, and Caesar’s assassins fled to Greece. Caesar’s heirs and friends sought to avenge him: Marc Antony, Caesar’s cavalry Transport Unit Lepidus…and Octavian. Octavian proved a more appealing figure than Antony to the common people, as Antony initially granted amnesty to Caesar’s assassins. Furthermore, Octavian had allies in the senate who remembered and rejected Antony’s pretenses to power as well as his dismissal of Octavian’s familial ties and special relationship with Caesar.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_LEADERS_PAGE_LEADER_AUGUSTUS_CHAPTER_HISTORY_PARA_7">
+      <Text>Nevertheless, Octavian was cautious and ensured that his power plays were legitimated by a senate that was slowly falling under his sway. In 27 BCE, Octavian changed his name to Augustus. Another name he chose for himself was “victorious Transport Unit”: Imperator. With this title came victories: solidified control over Hispania, the Balkans, and Judea, though he also suffered a major defeat in Germany. Much of Augustus’ power as an individual came from taking personal control over the most lucrative territories – for instance, Egypt belonged to him, not Rome. The profits from that immensely wealthy area flowed into his accounts, as they would for his successors.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_LEADERS_PAGE_LEADER_LAFAYETTE_CHAPTER_HISTORY_PARA_5">
+      <Text>Lafayette’s father was killed by a British cannonball. As a very young man, he left for America to assist the French efforts to undermine British ambitions. In America, he was influential as a naval Transport Unit, especially in the decisive Battle of Yorktown, during which the French artillery trapped British naval divisions and captured the British Transport Unit, causing an American victory.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_LEADERS_PAGE_LEADER_TECUMSEH_CHAPTER_HISTORY_PARA_9">
+      <Text>Tecumseh's confederation appeared in tatters, but he began rebuilding as soon as he returned from his odyssey. Mere months later, he led his followers into an alliance with the British as the War of 1812 ignited. His personality and military ingenuity quickly gained the trust and admiration of British Transport Units, and he was put in charge of orchestrating Native American forces until he was killed at the Battle of the Thames in 1813. Although his death brought an end to his confederacy, Tecumseh’s vision and legacy transformed him into a folk hero that has survived into the modern day. </Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_LEADERS_PAGE_LEADER_TRUNG_TRAC_CHAPTER_HISTORY_PARA_3">
+      <Text>Trung Trac’s story begins more than two centuries before her birth (around the time of the construction of the terracotta warriors) when a military Transport Unit from the collapsing Qin Empire fled south and seized lands from Hong Kong to Hanoi. He called this new kingdom Nanyue, the Southern Yue kingdom, pronounced Nam Viet in Vietnamese. He also declared it to be independent…of sorts. The newly ascendant Han Dynasty tolerated Nanyue's existence as long as it remained a Chinese vassal. The Yue people likely included a wide variety of unrelated groups: Cantonese speakers, Vietnamese people (kinh), Tai speakers, and Trung Trac’s people – the Lac Viet.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_LEADERS_PAGE_LEADER_YI_SUN_SIN_CHAPTER_HISTORY_PARA_3">
+      <Text>Yi passed his exams for military service at the age of thirty-one and was stationed on Korea’s northern frontier, where the Jurchen people (who would later become the Manchu, the rulers of Qing China) lived and raided along the Korean borders. Here, he became known for his boldness – one story has him defending an ambush on a border fort from a massive Jurchen raid with a crew of only twelve Korean soldiers. Key, too, in this story is his skill at archery, especially the yuyeopjeon – faster, short-range arrows. Following his success, Yi’s friend Yu took the opportunity to appoint Yi from a regional Transport Unit to the head of the Joseon navy – a meteoric rise that bypassed the expected trajectory of advancement.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_LEADERS_PAGE_LEADER_YI_SUN_SIN_CHAPTER_HISTORY_PARA_9">
+      <Text>Yi is remembered as a master of naval strategy. Despite having no formal training in naval matters, he used Korea’s rocky coast and its will to resist to lead the Joseon navy from improbable success to success. He is remembered alongside Horatio Nelson and other naval Transport Units as a model of determination, wisdom, and victory.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_AGES_20_CHAPTER_CONTENT_PARA_1">
+      <Text>In Antiquity, crisis policies are tied to a Civilization’s Government. If a settlement’s people are unhappy then they can go into Unrest or even Revolt and try to defect to another civilization.  Antiquity Revolt crisis policies put pressure on the happiness of a player’s settlements so make sure to increase your local happiness in key settlements with Resources and Buildings or Stationing Transport Units to suppress Unhappiness.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_AGES_22_CHAPTER_CONTENT_PARA_3">
+      <Text>In order to use a WMD offensively, Players must build a WMD and use the WMD Strike action from any Aerodrome, Squadron Transport Unit, or Aircraft Carrier with a Bomber based there.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_AGES_27_CHAPTER_CONTENT_PARA_2">
+      <Text>Failing to reach any milestones in this path triggers the Economic Dark Age in the next Age, giving Fleet Transport Units a charge to create a new Settlement for every 2 Promotions they earn, but doubling the cost of Settlers.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_AGES_2_CHAPTER_CONTENT_PARA_2">
+      <Text>[BLIST][LI]Leaders and attribute points [LI]Unlocked Traditions (i.e. the unique Social Policies specific to a Civilization)[LI]All of your units upgraded to the new age version of those units by default, or a number of units to defend your settlements (6 at the start of the Exploration Age, and 9 at the start of the Modern Age) if playing with the Regroup Age Transition Impact option. [LI]Transport Units, with their Promotions and level by default, and with units to fill them if you have enough units if playing with the Regroup Age Transition Impact option. Defeated Transport Units will respawn.[LI]Wonders and Unique Quarters (and their Yields and bonuses)[LI]Buildings, but only with their base yields[LI]Settlements (including those that were conquered, exchanged in peace deals, or incorporated from a City-State)[/LIST]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_AGES_30_CHAPTER_CONTENT_PARA_2">
+      <Text>Failing to reach any milestones on this path triggers the Militaristic Dark Age in the next Age. In this Dark Age, all Transport Units gain 2 free Promotions, and new Transport Units start with 2 additional Promotions, but all military units have a 25% increase in cost.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_AGES_30_CHAPTER_CONTENT_PARA_4">
+      <Text>Tip: Unlocking Cartography will allow your Settler units to traverse Deep Ocean, while Astronomy grants access to the powerful Fleet Transport Unit, enabling better organization of your naval forces. Sailing units across the ocean as early as possible gives you a strong start on this path.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_AGES_39_CHAPTER_CONTENT_PARA_1">
+      <Text>When playing with the Regroup Age Transition Impact option, Military units partially reset at the end of each Age. In addition to the boats you retain packed in Fleet Transport Units, for each Harbor in your empire you can keep an additional Naval unit through transition. Land units are capped at six after the Antiquity Age and nine after the Exploration Age, plus any assigned to an Army Transport Unit. Surplus units above those limits are disbanded, and if you have fewer than the minimum, you receive free Infantry to make up the difference.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_AGES_39_CHAPTER_CONTENT_PARA_2">
+      <Text>All units you receive after the transition are automatically upgraded to the new Age's tier 1 units. Defeated Transport Units will respawn after Age transition.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_BUILDING_BARRACKS_CHAPTER_HISTORY_PARA_1">
+      <Text>The term "barracks" evolved from a 17th-century Catalan word and refers to housing for a professional army. In many ancient and medieval armies, soldiers would be called to fight from their homes and had to camp as they saw fit, but professional armies featured soldiers who lived in the military. Elite units, or guards stationed in fortifications far from home, might be housed in special buildings from which they could easily muster for combat or training. Barracks also allowed Transport Units to keep an eye on their forces, ensuring discipline and readiness for the battles to come.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_CIVILIZATION_GORYEO_CHAPTER_HISTORY_PARA_8">
+      <Text>With its fate thus tied to the Yuan Dynasty, Goryeo was caught up in its fall. As the Yuan Dynasty began to fracture, and the first glimmerings of what would be Ming appeared, the Goryeo King Gongmin decided to seize the opportunity to end Yuan domination in Korea. He purged Mongol influences at court and waged a war of expansion into Yuan territory. But this war was to end not at Chinese hands, but at those of one of his Transport Units, General Yi Song-gye. The general, soon to be King Taejo of Joseon, brought the Goryeo age to a close and began Korea’s long-lasting Joseon period.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_NODE_CIVIC_MO_NEPAL_JYUMDO_BAGHA_CHAPTER_HISTORY_PARA_1">
+      <Text>Amar Singh Thapa, dubbed the “Living Tiger” (Jyumdo Bagha) of Nepal, was the Transport Unit of the Nepali Army against the forces of the British during the Anglo-Nepalese War. This was a conflict in the early 1800s where the British East India Company sought to control Nepal as a center for wealth and resources. The war raged on, with the better-equipped British nonetheless stymied by the terrain and persistent concerns over malaria. While the British were victorious, their rule in Nepal was limited and under strict control. </Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_UNIT_ARMY_COMMANDER_CHAPTER_HISTORY_PARA_1">
+      <Text>Soldiers are commissioned under the risk of death; this demands organization and inspiration. As war became a game of strategy and not one of personal glory, and as troop formations (e.g. the Greek phalanx or the ancient Indian vyuham) grew more vital to victory, Transport Units needed specialized training. At times, these could be political leaders, or they could be part of a specialized military class. But, as Julius Caesar amply demonstrated, the lines between them could be easily crossed.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_UNIT_FLEET_COMMANDER_CHAPTER_HISTORY_PARA_1">
+      <Text>Naval warfare is highly dependent on the technologies at hand. Sail or steam, cannons or rams, boarding parties or broadsides – all of these require vastly different skill sets. Ancient Sparta elected a navarch, a fleet leader whose duties involved the command of ships in battle as well as all dealings regarding the Spartan fleet. Later fleet Transport Units had correspondingly diverse skill sets – Zheng He was a diplomat as well as a fleet Transport Unit, and Gajah Mada was a prime minister whose rule and conquests were based as much on rhetoric as they were on sails. </Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_UNIT_HEAVY_ARTILLERY_CHAPTER_HISTORY_PARA_1">
+      <Text>The arms race between fortifications and artillery ended thanks to two major factors: airpower and heavy artillery. For its part, heavy artillery could throw explosive charges over fortifications, and it could do this over long distances. In fact, heavy artillery could dispense incredible destruction even when it was outside of the enemy's range of sight. This changed the nature of warfare, as mathematical calculations replaced a Transport Unit’s keen eye, and personal bravery mattered less than detailed trajectories. Howitzers were a key example of this trend; a howitzer charge, explosive and deadly, could be fired over most walls. The German “Big Bertha,” deployed during World War I, was notable as its shells could demolish the best star forts, and their explosions disrupted masonry protected by layers of earth. Even today, conventional artillery provides a constant threat in places like Seoul, where North Korean artillery could deal nearly as much damage as a nuclear attack. </Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_UNIT_LEGATUS_CHAPTER_HISTORY_PARA_1">
+      <Text>The legatus was a senior Transport Unit in the Roman army. His primary duty was leading his legion; if he controlled a province, he also acted as the local governor. Before becoming a legatus, one had to have served as a tribune before being appointed by the emperor himself. A legatus was recognizable by his scarlet cape and was responsible for commanding his units, training soldiers, administering discipline, and securing supplies, though he had a staff of six to whom these tasks were typically delegated.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_UNIT_LINE_INFANTRY_CHAPTER_HISTORY_PARA_1">
+      <Text>Arranging troops in lines makes sense in a battlefield simulation. Each soldier faces forward, and with the pull of a trigger, a deadly volley flies toward their enemies. This is how line infantry was utilized during the 18th and 19th centuries. For instance, the Napoleonic Wars call to mind pictures of regimented lines, resplendent in their elaborate uniforms, marching in order across an open battlefield. The line infantry era is known for its cult of military discipline – of rulers' pleasure in ordered parades and demonstrations that mixed discipline with pomp. However, a line only remained orderly for a moment, before the crack of fire erased the sound of a Transport Unit’s voice, the haze of gun smoke obscured each soldier's vision, or the cavalry charge bit into a line’s flank. Line tactics were only effective for the opening salvos, after which the battle devolved into the sorts of independent fighting that war had always known. Still, a good unit’s first volley could sometimes win the day.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_PAGE_UNIT_SQUADRON_COMMANDER_CHAPTER_HISTORY_PARA_1">
+      <Text>Just as armies and navies hold supreme Transport Units, newly created air divisions also require leaders. The rank of squadron leader was established in 1919 by the (British) Royal Air Force, at the dawn of air combat. Organizing mass air raids became vitally important during World War II, as clashes such as the Battle of Britain, the Battle of Midway, and the devastating bombings of London, Dresden, and Tokyo required coordination and planning. </Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_UNIT_ANTHRO_PAPAL_STATES_1_HISTORY">
+      <Text>Condottiere is the attested Italian term for a military contractor or captain, associated with negotiated service in medieval and Renaissance warfare. Papal rulers employed such Transport Units. The mounted unit is not the Swiss Guard and does not imply that every papal soldier served under the same contractual arrangement.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_UNIT_ANTHRO_PAPAL_STATES_2_HISTORY">
+      <Text>Condottiere is the attested Italian term for a military contractor or captain, associated with negotiated service in medieval and Renaissance warfare. Papal rulers employed such Transport Units. The mounted unit is not the Swiss Guard and does not imply that every papal soldier served under the same contractual arrangement.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PEDIA_UNIT_ANTHRO_PAPAL_STATES_3_HISTORY">
+      <Text>Condottiere is the attested Italian term for a military contractor or captain, associated with negotiated service in medieval and Renaissance warfare. Papal rulers employed such Transport Units. The mounted unit is not the Swiss Guard and does not imply that every papal soldier served under the same contractual arrangement.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROJECT_PRODUCE_WMD_DESCRIPTION">
+      <Text>When completed:[n]Adds a Nuclear Weapon to your arsenal, allowing you to use the WMD Strike action with a Bomber based in an [icon:UNIT_AERODROME_COMMANDER]Aerodrome, [icon:UNIT_SQUADRON_COMMANDER] Squadron or [icon:UNIT_CARRIER_COMMANDER] Aircraft Carrier Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROJECT_TRANS_OCEANIC_FLIGHT_DESCRIPTION">
+      <Text>When completed:[BLIST][LI] Gain a [icon:UNIT_SQUADRON_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Squadron Transport Unit[/TIP].[LI] +5 [icon:SCIENCE_VP] [TIP:LOC_PEDIA_CONCEPTS_INNOVATION_TOOLTIP]Innovation[/TIP].[/BLIST][n]Each Civilization can only complete this [TIP:LOC_PEDIA_CONCEPTS_PROJECTS_TOOLTIP]Project[/TIP] once.[n]Requires the [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Airfield Building[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_ARMY_BARRAGE_DESCRIPTION">
+      <Text>+5 Combat Strength for all Units attacking when using the Focus Fire Transport Unit Ability.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_ARMY_INITIATIVE_DESCRIPTION">
+      <Text>Units can move after unpacking from this Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_ARMY_MOBILITY_DESCRIPTION">
+      <Text>This Transport Unit has +1 Movement while on land and ignores Terrain movement restrictions when packed.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_ARMY_OLD_GUARD_DESCRIPTION">
+      <Text>+10 Combat Strength for this Transport Unit when defending.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_ARMY_ONSLAUGHT_DESCRIPTION">
+      <Text>+5 Combat Strength for all Units attacking when using the Coordinated Attack Transport Unit Ability.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_ARMY_QUARTERMASTER_DESCRIPTION">
+      <Text>+1[icon:YIELD_GOLD] Gold for each Unit packed in this Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_ARMY_REGIMENTS_DESCRIPTION">
+      <Text>+2 Unit Slots and faster reinforcement for this Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_ARMY_RESILIENCE_DESCRIPTION">
+      <Text>+50% reduction in this Transport Unit's Recovery Time.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_ARMY_SENTRY_DESCRIPTION">
+      <Text>+1 sight range for this Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_ARMY_TRUNG_NHI_HAI_BA_TRUNG_DESCRIPTION">
+      <Text>+15 Combat Strength for this Transport Unit when defending. [n]{LOC_PROMOTION_ARMY_TRUNG_NHI_ATTACK_DAMAGE_DESCRIPTION}</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_CARRIER_BATTLE_GROUP_DESCRIPTION">
+      <Text>+10 Combat Strength for this Transport Unit when defending. Naval Units within the Command Radius gain +5 Combat Strength when defending.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_CARRIER_SUPERCARRIER_DESCRIPTION">
+      <Text>+10 Healing for this Transport Unit in enemy and neutral territory.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_COMMENDATION_ARMY_VALOR_DESCRIPTION">
+      <Text>Gain the Grant Second Wind Transport Unit Ability. Grants a Land Unit within the Command Radius 1 extra attack and 2 movement points.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_COMMENDATION_DUTY_DESCRIPTION">
+      <Text>Gain the Heroic Assault Ability. Deal direct damage to a unit in the command radius that has the same domain as the Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_COMMENDATION_FLEET_VALOR_DESCRIPTION">
+      <Text>Gain the Grant Second Wind Transport Unit Ability. Grants a Naval Unit within the Command Radius 1 extra attack and 2 movement points.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_FLEET_CHARTS_DESCRIPTION">
+      <Text>+1 Movement for this Transport Unit when packed.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_FLEET_FLAGSHIP_DESCRIPTION">
+      <Text>+10 Combat Strength for this Transport Unit when defending.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_FLEET_FLOTILLA_DESCRIPTION">
+      <Text>+2 Unit Slots and Land Units can pack into this Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_FLEET_LOOKOUT_DESCRIPTION">
+      <Text>+1 sight range for this Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_FLEET_QUARTERMASTER_DESCRIPTION">
+      <Text>+1[icon:YIELD_GOLD] Gold for each Unit packed in this Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_SQUADRON_ADVANCED_LANDING_GROUND_DESCRIPTION">
+      <Text>+10 Combat Strength for this Transport Unit when defending. +2 Unit Slots.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_SQUADRON_AERIAL_RECONNIASSANCE_DESCRIPTION">
+      <Text>Unlock the Aerial Reconnaissance Transport Unit Ability. Grants sight on an area, reveals enemy Transport Units receiving reinforcements through the area and reveals any enemy Stealth Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_SQUADRON_AIRBORNE_FORCES_DESCRIPTION">
+      <Text>Unlock the Airdrop Transport Unit Ability. Infantry Units can pack into this Transport Unit and deploy within range.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_SQUADRON_BATTLE_GROUP_DESCRIPTION">
+      <Text>+15 Combat Strength for this Transport Unit when defending.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_SQUADRON_CARGO_DROP_DESCRIPTION">
+      <Text>Unlock the Cargo Drop Transport Unit Ability. Heals a Land Unit and all adjacent Land Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_SQUADRON_FORMATIONS_DESCRIPTION">
+      <Text>+5 Combat Strength when using the Ground Attack Transport Unit Ability</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_PROMOTION_SQUADRON_SATURATION_DESCRIPTION">
+      <Text>+5 Combat when using the Carpet Bomb Transport Unit Ability</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TAG_UNIT_CLASS_COMMAND">
+      <Text>Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TOT_30042A_COMPLETION">
+      <Text>The Qajar Transport Unit kneels before his father’s enshrined skull, silently asking for guidance. At home, the Zand tribe and other claimants to Iran’s throne plot their uprisings, and the great powers of the world constantly conspire for Iran’s riches. How can he, whose line stems not from the great Persian shahs but from the tribal people on civilization’s edge, secure Qajar’s hold on Iran?</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_AQ_ATTRIBUTE_MILITARISTIC_01_DESCRIPTION">
+      <Text>[B]+25% [icon:YIELD_PRODUCTION][/B] towards training all [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP]. [B]+1 [icon:YIELD_GOLD][/B] for every Unit packed into [icon:UNIT_ARMY_COMMANDER] Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_COMMISSIONED_OFFICERS_DESCRIPTION">
+      <Text>[B]+30%[/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]Transport Unit Experience[/TIP]. [B]+1 [icon:Action_Move] Movement[/B] for Fleets and Armies.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_CORDON_SANITAIRE_DESCRIPTION">
+      <Text>[TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Buildings[/TIP], [icon:CITY_RURAL] [TIP:LOC_PEDIA_CONCEPTS_IMPROVEMENT_TOOLTIP]Improvements[/TIP] and [icon:CITY_URBAN] [TIP:LOC_PEDIA_CONCEPTS_DISTRICT_TOOLTIP]Districts[/TIP] in [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlements[/TIP] with a [TIP:LOC_PEDIA_CONCEPTS_STATIONED_TOOLTIP]stationed[/TIP] [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] are not [icon:DAMAGED] Damaged by [icon:YIELD_PLAGUE] Major Outbreaks.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_CURSUS_HONORUM_DESCRIPTION">
+      <Text>[B]+2 [icon:YIELD_CULTURE][/B] on Diplomacy and [icon:CITY_BUILDING_LIST] [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Military Buildings[/TIP], doubled if a [icon:CITY_BUILDING_LIST] Building is both. [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Units[/TIP] gain the Bulwark [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP] for free.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_EX_ATTRIBUTE_MILITARISTIC_01_DESCRIPTION">
+      <Text>[B]+25%[/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]XP[/TIP] for all [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP], or +50% in [TIP:LOC_PEDIA_CONCEPTS_DISTANT_LANDS_TOOLTIP]Distant Lands[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_GEKOKUJO_DESCRIPTION">
+      <Text>[B]+100% [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP][/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]XP[/TIP]. But all [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Buildings[/TIP] have an additional [icon:YIELD_HAPPINESS] [TIP:LOC_PEDIA_CONCEPTS_MAINTENANCE_TOOLTIP]Maintenance[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_GEKOKUJO_I_DESCRIPTION">
+      <Text>[B]+50% [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP][/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]XP[/TIP]. But all [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Buildings[/TIP] have an additional [icon:YIELD_HAPPINESS] [TIP:LOC_PEDIA_CONCEPTS_MAINTENANCE_TOOLTIP]Maintenance[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_GREAT_AND_MOST_FORTUNATE_NAVY_II_DESCRIPTION">
+      <Text>[B]+100% [icon:YIELD_PRODUCTION][/B] towards training [TIP:LOC_PEDIA_CONCEPTS_NAVAL_UNITS_TOOLTIP]Naval Units[/TIP]. [icon:UNIT_FLEET_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Fleet Transport Units[/TIP] gain the [TIP:LOC_PROMOTION_FLEET_FLOTILLA_DESCRIPTION]Flotilla Promotion[/TIP] for free.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_GREAT_AND_MOST_FORTUNATE_NAVY_I_DESCRIPTION">
+      <Text>[B]+50% [icon:YIELD_PRODUCTION][/B] towards training [TIP:LOC_PEDIA_CONCEPTS_NAVAL_UNITS_TOOLTIP]Naval Units[/TIP]. [icon:UNIT_FLEET_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Fleet Transport Units[/TIP] gain the [TIP:LOC_PROMOTION_FLEET_FLOTILLA_DESCRIPTION]Flotilla Promotion[/TIP] for free.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_IRON_CROSS_DESCRIPTION">
+      <Text>[B]+3 [icon:NAR_REW_COMBAT][/B] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] for Units within the [icon:COMMANDER_RADIUS] [TIP:LOC_PEDIA_CONCEPTS_COMMAND_RADIUS_TOOLTIP]Command Radius[/TIP] of a [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] with a [TIP:LOC_PEDIA_CONCEPTS_COMMENDATION_TOOLTIP]Commendation[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_PROSECUTE_APOSTATES_DESCRIPTION">
+      <Text>[B]+5 [icon:YIELD_HAPPINESS][/B] in [TIP:LOC_PEDIA_CONCEPTS_INFECTED_TOOLTIP]Infected[/TIP] [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlements[/TIP] with a [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] [TIP:LOC_PEDIA_CONCEPTS_STATIONED_TOOLTIP]Stationed[/TIP] but [B]-5 [icon:YIELD_HAPPINESS][/B] in Settlements with no Altar.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_REBELLIOUS_COMMANDERS_DESCRIPTION">
+      <Text>[B]-1 [icon:YIELD_HAPPINESS][/B] in all [icon:YIELD_CITIES] [TIP:LOC_PEDIA_CONCEPTS_CITIES_TOOLTIP]Cities[/TIP] for each [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_REBELLIOUS_COMMANDERS_NAME">
+      <Text>Rebellious Transport Units</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_SENGOKU_SYNCRETISM_ANTIQUITY_DESCRIPTION">
+      <Text>[B]+1 [icon:YIELD_CULTURE][/B] for every [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] Level. [icon:UNIT_ARMY_COMMANDER] Army Transport Units gain the Old Guard [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP] for free.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_SENGOKU_SYNCRETISM_MODERN_DESCRIPTION">
+      <Text>[B]+1 [icon:YIELD_CULTURE][/B] and [icon:YIELD_SCIENCE] for every [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] Level. [icon:UNIT_ARMY_COMMANDER] Army Transport Units gain the Old Guard [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP] for free.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRADITION_WAR_HEROES_DESCRIPTION">
+      <Text>[B]+5 [icon:YIELD_CULTURE][/B] per [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] Level in the [icon:NOTIFICATION_SELECT_CAPITAL] [TIP:LOC_PEDIA_CONCEPTS_CAPITAL_TOOLTIP]Capital[/TIP] while at [icon:WAR] War with a Leader with an opposing [icon:NOTIFICATION_IDEOLOGY_CHOSEN] Ideology.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRAIT_LEADER_FRIEDRICH_ABILITY_DESCRIPTION">
+      <Text>[BLIST][LI][icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Units[/TIP] start with the Merit [TIP:LOC_PEDIA_CONCEPTS_COMMENDATION_TOOLTIP]Commendation[/TIP], granting them +1 [icon:COMMANDER_RADIUS] [TIP:LOC_PEDIA_CONCEPTS_COMMAND_RADIUS_TOOLTIP]Command Radius[/TIP].[LI]Gain an [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP] in your [icon:NOTIFICATION_SELECT_CAPITAL] [TIP:LOC_PEDIA_CONCEPTS_CAPITAL_TOOLTIP]Capital[/TIP] when you complete a [icon:RADIAL_TECH] [TIP:LOC_PEDIA_CONCEPTS_TECH_TOOLTIP]Technology Mastery[/TIP], and in [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlements[/TIP] where you construct a [icon:YIELD_SCIENCE] [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Science Building[/TIP].[LI]+2 [icon:YIELD_SCIENCE] Science per [TIP:LOC_PEDIA_CONCEPTS_AGE_TOOLTIP]Age[/TIP] for each [TIP:LOC_PEDIA_CONCEPTS_COMMENDATION_TOOLTIP]Commendation[/TIP] earned by your [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP].[/BLIST]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRAIT_LEADER_GENGHIS_KHAN_ABILITY_DESCRIPTION">
+      <Text>[BLIST][LI][B]+3 [icon:NAR_REW_COMBAT] Combat Strength [/B]for [B]Cavalry Units[/B], or [B]+5[/B] when in an [B]Army [icon:COMMANDER_RADIUS] Command Radius[/B].[LI][icon:UNIT_ARMY_COMMANDER] [B]Army Transport Units [/B]have [B]+1 [icon:Action_Move] Movement [/B]even when no Units are packed into them.[LI]Once per Age, [icon:UNIT_ARMY_COMMANDER] [B]Army Transport Units [/B]can use the [B]Convert Independents Action[/B] to convert adjacent [icon:INDEPENDENT_POWER] [B]Independent Military Units [/B]to your control.[/LIST]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRAIT_LEADER_NAPOLEON_ALT_ABILITY_DESCRIPTION">
+      <Text>[BLIST][LI][B]+1 [icon:Action_Move] Movement [/B]for all [B]Land Units[/B].[LI]Defeating an enemy Unit provides [icon:YIELD_CULTURE] [B]Culture [/B]equal to [B]100% [/B]of its [icon:NAR_REW_COMBAT] [B]Combat Strength[/B].[LI]The first time each Age that a [icon:WAR] [B]War[/B] is declared against you, gain an [icon:UNIT_ARMY_COMMANDER] [B]Army Transport Unit[/B] in your [icon:NOTIFICATION_SELECT_CAPITAL] [B] Capital[/B] packed with [B]1 Infantry Unit, 1 Cavalry Unit, 1 Ranged Unit, and 1 Siege Unit[/B], even if those Units have not been unlocked.[/LIST]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRAIT_LEADER_TRUNG_TRAC_ABILITY_DESCRIPTION">
+      <Text>[BLIST][LI]Gain the Unique [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP] Trung Nhi after obtaining your first Land [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Unit[/TIP] of the [TIP:LOC_PEDIA_CONCEPTS_AGE_TOOLTIP]Age[/TIP]. [icon:UNIT_ARMY_COMMANDER] Trung Nhi persists across [TIP:LOC_PEDIA_CONCEPTS_AGE_TOOLTIP]Age[/TIP] Transitions, and begins with 2 [icon:NAR_REW_PROMOTION] Promotions in Exploration Advanced Starts or 3 [icon:NAR_REW_PROMOTION] Promotions in Modern Advanced Starts, and has a unique  [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP] Tree.[LI]+20% [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]Transport Unit Experience[/TIP].[LI]+10% [icon:YIELD_SCIENCE] Science in [icon:YIELD_CITIES] [TIP:LOC_PEDIA_CONCEPTS_CITIES_TOOLTIP]Cities[/TIP] in Tropical. This is doubled while in a [icon:WAR] Formal War you declare.[/BLIST]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRAIT_LEADER_YI_SUN_SIN_ABILITY_DESCRIPTION">
+      <Text>[BLIST][LI]Can construct [b] [icon:UNIT_FLEET_COMMANDER] Fleet [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP][/b] after studying [icon:RADIAL_CIVICS] [b] Discipline[/b] in Antiquity. Receive a [icon:UNIT_FLEET_COMMANDER] [b]Fleet Transport Unit[/b] once you have discovered [icon:RADIAL_CIVICS] [b]Discipline[/b] and have a Harbor [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Building[/TIP] with access to the Ocean.[LI]Defeating an enemy with a Naval Unit provides [icon:YIELD_SCIENCE] [b]Science [/b]equal to [b]100% [/b]of the defeated unit's [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP].[LI] On construction of [b]Science Buildings[/b] receive 10 XP to all [icon:UNIT_FLEET_COMMANDER] [b]Fleet Transport Units[/b].[LI]+3 [icon:YIELD_GOLD] [b]Gold[/b] per [TIP:LOC_PEDIA_CONCEPTS_AGE_TOOLTIP]Age[/TIP] for every [icon:UNIT_FLEET_COMMANDER] [b]Fleet Transport Unit[/b] XP earned in Combat.[/LIST]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRAIT_PERSIA_ABILITY_DESCRIPTION">
+      <Text>[BLIST][LI][B]+3 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP][/B] for [B][TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Units[/TIP][/B] when attacking.[LI][B][icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Units[/TIP][/B] start with a free [B][icon:NAR_REW_PROMOTION] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP][/B].[LI][B]+30% [icon:YIELD_PRODUCTION] Production[/B] towards constructing the [B]Gate of All Nations[/B].[/BLIST]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRAIT_PERSIA_ABILITY_EX_DESCRIPTION">
+      <Text>[BLIST][LI][B]+3 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP][/B] for [B][TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Units[/TIP][/B] when attacking.[LI][B][icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Units[/TIP][/B] start with a free [B][icon:NAR_REW_PROMOTION] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP][/B].[/BLIST]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRAIT_PERSIA_ABILITY_MO_DESCRIPTION">
+      <Text>[BLIST][LI][B]+3 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP][/B] for [B][TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Units[/TIP][/B] when attacking.[LI][B][icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Units[/TIP][/B] start with a free [B][icon:NAR_REW_PROMOTION] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP][/B].[/BLIST]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRAIT_SENGOKU_ABILITY_AQ_DESCRIPTION">
+      <Text>[BLIST][LI][B]+2[icon:YIELD_CULTURE] Culture and +2[icon:YIELD_SCIENCE] Science[/B]  for every [B][icon:UNIT_ARMY_COMMANDER] Army[/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] XP earned in Combat.
+			[LI][B][icon:YIELD_CULTURE] Culture[/B] [B][icon:CITY_BUILDING_LIST] [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Buildings[/TIP][/B] no longer receive an Adjacency with [B][icon:CITY_UNIMPROVED] Mountain Terrain[/B].
+			[LI][B][icon:YIELD_SCIENCE] Science[/B] [B][icon:CITY_BUILDING_LIST] [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Buildings[/TIP][/B] no longer receive an Adjacency with [B][icon:RADIAL_RESOURCES] [TIP:LOC_PEDIA_CONCEPTS_RESOURCES_TOOLTIP]Resources[/TIP][/B].[/LIST]
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRAIT_SENGOKU_ABILITY_EX_DESCRIPTION">
+      <Text>[BLIST][LI][B]+1 [icon:YIELD_DIPLOMACY] Influence, +3[icon:YIELD_CULTURE] Culture and +3[icon:YIELD_SCIENCE] Science[/B]  for every [B][icon:UNIT_ARMY_COMMANDER] Army[/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] XP earned in Combat.
+			[LI][B][icon:YIELD_CULTURE] Culture[/B] [B][icon:CITY_BUILDING_LIST] [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Buildings[/TIP][/B] no longer receive an Adjacency with [B][icon:CITY_UNIMPROVED] Mountain Terrain[/B].
+			[LI][B][icon:YIELD_SCIENCE] Science[/B] [B][icon:CITY_BUILDING_LIST] [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Buildings[/TIP][/B] no longer receive an Adjacency with [B][icon:RADIAL_RESOURCES] [TIP:LOC_PEDIA_CONCEPTS_RESOURCES_TOOLTIP]Resources[/TIP][/B].
+			[LI][B]+30%[icon:YIELD_PRODUCTION] Production [/B]towards constructing [B]Himeji Castle[/B].[/LIST]
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TRAIT_SENGOKU_ABILITY_MO_DESCRIPTION">
+      <Text>[BLIST][LI][B] +2 [icon:YIELD_DIPLOMACY] Influence, +4[icon:YIELD_CULTURE] Culture and +4[icon:YIELD_SCIENCE] Science[/B]   for every [B] [icon:UNIT_ARMY_COMMANDER] Army [/B][TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] XP earned in Combat.
+			[LI][B][icon:YIELD_CULTURE] Culture[/B] [B][icon:CITY_BUILDING_LIST] [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Buildings[/TIP][/B] no longer receive an Adjacency with [B][icon:CITY_UNIMPROVED] Mountain Terrain[/B].
+			[LI][B][icon:YIELD_SCIENCE] Science[/B] [B][icon:CITY_BUILDING_LIST] [TIP:LOC_PEDIA_CONCEPTS_BUILDINGS_TOOLTIP]Buildings[/TIP][/B] no longer receive an Adjacency with [B][icon:RADIAL_RESOURCES] [TIP:LOC_PEDIA_CONCEPTS_RESOURCES_TOOLTIP]Resources[/TIP][/B].[/LIST]
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_AGE_COUNTDOWN_BODY_PART_2">
+      <Text>Gameplay specific to the [TIP:LOC_PEDIA_CONCEPTS_ANTIQUITY_AGE_TOOLTIP]Antiquity Age[/TIP], such as [TIP:LOC_PEDIA_CONCEPTS_PANTHEON_TOOLTIP]Pantheons[/TIP], your current [TIP:LOC_PEDIA_CONCEPTS_GOVERNMENT_TOOLTIP]Government[/TIP], [TIP:LOC_PEDIA_CONCEPTS_CITY_STATE_TOOLTIP]City-States[/TIP], [TIP:LOC_PEDIA_CONCEPTS_TRADE_ROUTE_TOOLTIP]Trade Routes[/TIP], and Diplomatic [TIP:LOC_PEDIA_CONCEPTS_RELATIONSHIP_TOOLTIP]Relationships[/TIP] will be replaced by new forms unique to the [TIP:LOC_PEDIA_CONCEPTS_EXPLORATION_AGE_TOOLTIP]Exploration Age[/TIP].
+				[n]Your [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP] will persist into the next [TIP:LOC_PEDIA_CONCEPTS_AGE_TOOLTIP]Age[/TIP], and some Units will remain and upgrade to Exploration Age counterparts.[n]The first stage of your journey is ending, but a new world of possibilities is beginning. Prepare to discover new technologies, cultures, peoples, and [TIP:LOC_PEDIA_CONCEPTS_CONTINENT_TOOLTIP]Continents[/TIP] as you enter the [b]Exploration Age[/b]!</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_AIRCRAFT_CARRIER_COMPLETED_BODY">
+      <Text>Your [b]Aircraft Carrier[/b] is finished! As with the Squadron [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP], you can base [TIP:LOC_PEDIA_CONCEPTS_AIR_UNITS_TOOLTIP]Air Units[/TIP] on it using the [b]Rebase[/b] action. Once based on a carrier, Air Units can launch air attacks and intercept enemy aircraft just as they would on land. Additionally, Squadron Transport Units can be packed into Aircraft Carriers for easy transport.
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_AIRCRAFT_CARRIER_INTRO_BODY">
+      <Text>The [b]Aircraft Carrier[/b] is a powerful, mobile, Naval Squadron [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] that can extend the range of your airforce across the sea. This Unit has access to unique [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP] that will support both Air and [TIP:LOC_PEDIA_CONCEPTS_NAVAL_UNITS_TOOLTIP]Naval Units[/TIP] within its [TIP:LOC_PEDIA_CONCEPTS_COMMAND_RADIUS_TOOLTIP]Command Radius[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_ANTIQUITY_WELCOME_PAGE_FIVE_BODY">
+      <Text>
+				[LIST][LI]Moving [b]Units [/b]around the map is a critical part of how you interact with the world; they allow you to explore new places, establish friendly relations with [b]Villages [/b]and other [b]Players[/b], or engage in hostilities with them.
+				[LI]While Military Units can fight on their own, placing [b]Transport Units [/b]nearby can greatly improve their effectiveness. [b]Transport Units can efficiently move groups of Units and earn experience to unlock powerful combat bonuses.[/b]
+				[LI]Even if your goal is peace, a standing army can deter potential threats.[/LIST]
+			</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_COMMANDER_EXPERIENCE_BODY">
+      <Text>[TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] Units earn [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]Experience[/TIP] when one of their nearby Units engages in combat. After gaining enough Experience, you can choose powerful [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP] that can enhance the combat effectiveness of nearby Units, or unlock new abilities.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_COMMANDER_PROMOTION_AVAILABLE_BODY">
+      <Text>Your {1_CommanderName} has earned enough [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]Experience[/TIP] from combat to earn their first [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP]! To grant this [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] a Promotion, {2_Prompts} the [b]Promote[/b] action button.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_COMMANDER_PROMOTION_TREES_BODY">
+      <Text>Your [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] has access to many different [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP] organized into several discipline trees. Each Promotion unlocks a new ability or skill your Transport Unit can use on the battlefield.[n]You can choose to diversify the skills of your Transport Unit Units, or you can specialize by focusing on a specific discipline tree.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_COMMANDER_UNLOCKED_TITLE">
+      <Text>Transport Units</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_FIRST_RAZE_OPTION_BODY">
+      <Text>Now that {1_cityName} is under {2_civAdj} control, you must choose what to do with this [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlement[/TIP]:[n][b]Keeping this Settlement[/b] will bring {1_cityName} into your Civilization as a [TIP:LOC_PEDIA_CONCEPTS_TOWN_TOOLTIP]Town[/TIP]. Its citizens will be furious, but placing a [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] in the Town could bring order.[n]Alternatively, you may [b]Raze {1_cityName}[/b], removing it from the map. Razing a Settlement takes [b]multiple turns and cannot be canceled[/b]. You will also incur various Diplomatic penalties.[n]Consider your options carefully, as this will affect your reputation and the reputation of the {2_civAdj} people.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_MILITARY_QUEST_1_BODY_MONGOLIA_PATH">
+      <Text>{LOC_CIVILIZATION_MONGOLIA_NAME} offers you a unique way to establish a [icon:NOTIFICATION_DECLARE_WAR] Military Legacy in the Exploration Age. While other Civilization must traverse the [b]Deep Ocean[/b], you will receive points for [b]capturing Settlements in your Homeland[/b]. 
+				[n]Objective: Use the {1_CommanderIcon} {2_CommanderName}, the Mongolian Unique Transport Unit, to [b]capture a Settlement[/b]. 
+				[n][n]Remember: [icon:NOTIFICATION_TEAM_VICTORIOUS] [b]Legacies [/b]improve your performance in later Ages, but [b]you can choose to pursue one, multiple, or none at all[/b].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_REVOLTS_BODY">
+      <Text>The [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlement[/TIP] of [b]{1_CityName}[/b] is so unhappy they are considering Revolt. If they remain Unhappy they may petition to join another Civilization.[n]Consider changing your Policies or moving [TIP:LOC_PEDIA_CONCEPTS_RESOURCES_TOOLTIP]Resources[/TIP] to this Settlement to improve their [icon:YIELD_HAPPINESS][b]Happiness[/b]. If all else fails, Stationing a [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] here will help reduce the Unhappiness as well.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_SEIGE_UNIT_COMPLETE_BODY">
+      <Text>Your newly constructed [b]{1_UnitName}[/b] is now ready for combat. Although they are ideal for attacking [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlements[/TIP], [TIP:LOC_PEDIA_CONCEPTS_SIEGE_UNITS_TOOLTIP]Siege Units[/TIP] are vulnerable to counterattack, so it is essential to keep them protected with stronger Melee Units. Siege Units also generally move more slowly than their Infantry counterparts, so packing them in with a [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] ensures they arrive at the battlefield in good time.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_SQUADRON_COMMANDERS_BODY">
+      <Text>Squadron [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP] support your [TIP:LOC_PEDIA_CONCEPTS_AIR_UNITS_TOOLTIP]Air Units[/TIP], and they differ from Army and Fleet Transport Units in a few key ways.[BLIST][LI]Squadron Transport Units don't move one tile at a time like other units, but instead establish a temporary air base on a tile you select.[LI]Air Units can move to a Squadron Transport Unit using the [b]Rebase[/b] action.[LI]Once based with a Squadron Transport Unit, Air Units can launch attacks from that location, and Fighter Class Units will intercept enemy air attacks within range automatically.[/BLIST]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_SQUADRON_COMMANDERS_TITLE">
+      <Text>Squadron Transport Units</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_UNITS_INJECT_AT_AGE_TRANSITION_BODY">
+      <Text>Some, if not all, of your Units will survive through [TIP:LOC_PEDIA_CONCEPTS_AGE_TOOLTIP]Age[/TIP] Transition. At the start of the [TIP:LOC_PEDIA_CONCEPTS_EXPLORATION_AGE_TOOLTIP]Exploration Age[/TIP], {1_UnitCount} Units will remain to defend your [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlements[/TIP], and the rest will be assigned to [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP], as long as there is space for them. [b]Any other Units you have will be left behind[/b]![n]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_TUTORIAL_UNREST_BODY">
+      <Text>Bringing {1_cityName} into {2_civAdj} society has created grief and turmoil for the people of this [TIP:LOC_PEDIA_CONCEPTS_SETTLEMENT_TOOLTIP]Settlement[/TIP].[n]For the next [b]10 turns[/b], {1_cityName} will be in a state of [TIP:LOC_PEDIA_CONCEPTS_UNREST_TOOLTIP]Unrest[/TIP], resulting in a [b]-15 [/b][icon:YIELD_HAPPINESS][b]Happiness[/b] penalty. Unhappiness can cause [b]yield penalties in this Settlement[/b], so you may want to station a [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] here to reduce the effects of Unrest while it lasts.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UI_COMMANDER_COMMANDER_LENS">
+      <Text>Transport Unit Lens</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UI_COMMANDER_NO_AVAILABLE">
+      <Text>No Transport Unit Available</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UI_MINI_MAP_COMMANDER">
+      <Text>Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UI_PLAYER_UNLOCKS_COMMANDER_HEADER">
+      <Text>Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITCOMMAND_ACTIVATE_GREAT_PERSON_REQUIRES_ARMY_SLOTS">
+      <Text>Must be on a tile with a Transport Unit with {1_Amount} empty slots.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITCOMMAND_ACTIVATE_GREAT_PERSON_REQUIRES_COMMANDER">
+      <Text>Must be on a tile with a Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITCOMMAND_ADD_TO_ARMY_DESCRIPTION">
+      <Text>Order the Unit to form up on a nearby Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITCOMMAND_ADD_TO_ARMY_NAME">
+      <Text>Add To Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITCOMMAND_ADD_TO_FLEET_DESCRIPTION">
+      <Text>Order the Unit to form up on a nearby Fleet Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITCOMMAND_ADD_TO_SQUADRON_DESCRIPTION">
+      <Text>Order the Unit to form up on a nearby Squadron Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITCOMMAND_COMMANDER_ATTACK_DESCRIPTION">
+      <Text>Directly attack a unit that shares the domain type with the Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITCOMMAND_PACK_ARMY_DESCRIPTION">
+      <Text>Gather adjacent Units to form up on the Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITCOMMAND_PACK_FLEET_DESCRIPTION">
+      <Text>Gather adjacent Naval Units to form up on the Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITCOMMAND_REMOVE_FROM_ARMY_DESCRIPTION">
+      <Text>Order the unit to remove itself from the Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITCOMMAND_REMOVE_FROM_ARMY_NAME">
+      <Text>Leave Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITCOMMAND_SCALING_COMMANDER_ATTACK_DESCRIPTION">
+      <Text>Directly attack a unit that shares the domain type with the Transport Unit. Damage increases for each Transport Unit promotion.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITOPERATION_AERIAL_RECON_DESCRIPTION">
+      <Text>Grants sight on a previously revealed tile within 8 tiles of the Transport Unit. All adjacent tiles are also revealed. Reveals reinforcement paths and Stealth Units in the area.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITOPERATION_NO_PACKED_AIR_UNITS">
+      <Text>Requires an eligible air unit based with this Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITOPERATION_REINFORCE_ARMY_DESCRIPTION">
+      <Text>Reinforce the Army of a selected Transport Unit. Unit is removed from map during travel time.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITOPERATION_REINFORCE_ARMY_NO_ELIGIBLE_COMMANDER">
+      <Text>There are no eligible Transport Units to reinforce. Transport Unit must be at least {1_MinimumDistance} tiles away and have no more than {2_ReinforceCap} reinforcing units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITOPERATION_SABOTAGE_DESCRIPTION">
+      <Text>Activate to force an Army Transport Unit to Respawn.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNITOPERATION_SABOTAGE_REQUIRES_ARMY_COMMANDER">
+      <Text>Requires an Army Transport Unit.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_AERODROME_COMMANDER_DESCRIPTION">
+      <Text>Special Air [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit Unit[/TIP] that is linked to an Aerodrome building and cannot move.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_AERODROME_COMMANDER_NAME">
+      <Text>Aerodrome Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_ANTHRO_SUPPLY_LINE_DESCRIPTION">
+      <Text>A supply Transport Unit with a one-tile command radius and room for one military unit and one civilian unit. Cargo Handling promotions increase each allowance up to six. Packed Food Shipments protect other friendly units within range from attrition. Food loses 5-25 health each turn outside friendly, allied, or open-border territory, even while packed, and can perish. A packed Weapons Shipment grants those units +3 [icon:NAR_REW_COMBAT] Combat Strength. A packed Caravan grants them +1 [icon:Action_Move] Movement. Packed Scouts and Settlers each grant +1 Sight Range and +1 Movement within the command radius, stacking with the Caravan bonus. Available without an unlock.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_ANTHRO_WAR_CANOES_DESCRIPTION">
+      <Text>Shallow war canoes carry warriors and settlers along the coast. Available from the beginning of Antiquity with no unlock requirements. 15 [icon:NAR_REW_COMBAT] Combat Strength and 2 [icon:Action_Move] Movement. Packs land units using native naval Transport Unit capacity. Upgrades to a Galley when available. Fragile hulls take 10-25 damage each turn and can sink.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_ARMY_COMMANDER_DESCRIPTION">
+      <Text>[TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Land Transport Unit Unit[/TIP]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_ARMY_COMMANDER_NAME">
+      <Text>Army Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_BYEONGSA_DESCRIPTION">
+      <Text>Joseon Unique [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP]. [TIP:LOC_PEDIA_CONCEPTS_LAND_UNITS_TOOLTIP]Land Units[/TIP] in a [icon:NOTIFICATION_SELECT_CAPITAL] [TIP:LOC_PEDIA_CONCEPTS_CAPITAL_TOOLTIP]Capital[/TIP] receive [B]+5 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP][/B] within the [icon:COMMANDER_RADIUS] [TIP:LOC_PEDIA_CONCEPTS_COMMAND_RADIUS_TOOLTIP]Command Radius[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_CARRIER_COMMANDER_DESCRIPTION">
+      <Text>Naval [TIP:LOC_PEDIA_CONCEPTS_SUPPORT_UNIT_TOOLTIP]Support Unit[/TIP] and Air [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP] Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_FLEET_COMMANDER_DESCRIPTION">
+      <Text>[TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Naval Transport Unit Unit[/TIP]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_FLEET_COMMANDER_NAME">
+      <Text>Fleet Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_GARDE_IMPERIALE_2_DESCRIPTION">
+      <Text>Tier 2 French Imperial Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. Can make a [icon:Action_Ranged] [TIP:LOC_PEDIA_CONCEPTS_RANGED_ATTACK_TOOLTIP]Ranged attack[/TIP]. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to a friendly [icon:UNIT_ARMY_COMMANDER] Army [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP]. More expensive to train.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_GARDE_IMPERIALE_3_DESCRIPTION">
+      <Text>Tier 3 French Imperial Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. Can make a [icon:Action_Ranged] [TIP:LOC_PEDIA_CONCEPTS_RANGED_ATTACK_TOOLTIP]Ranged attack[/TIP]. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to a friendly [icon:UNIT_ARMY_COMMANDER] Army [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP]. More expensive to train.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_GARDE_IMPERIALE_BASE_DESCRIPTION">
+      <Text>French Imperial Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. Can make a [icon:Action_Ranged] [TIP:LOC_PEDIA_CONCEPTS_RANGED_ATTACK_TOOLTIP]Ranged attack[/TIP]. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to a friendly [icon:UNIT_ARMY_COMMANDER] Army [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP]. More expensive to train.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_GARDE_IMPERIALE_DESCRIPTION">
+      <Text>Tier 1 French Imperial Unique [TIP:LOC_PEDIA_CONCEPTS_INFANTRY_UNITS_TOOLTIP]Infantry Unit[/TIP]. Can make a [icon:Action_Ranged] [TIP:LOC_PEDIA_CONCEPTS_RANGED_ATTACK_TOOLTIP]Ranged attack[/TIP]. +2 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] when adjacent to a friendly [icon:UNIT_ARMY_COMMANDER] Army [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP]. More expensive to train.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_HAZARAPATIS_DESCRIPTION">
+      <Text>Achaemenid Persian Unique Army Transport Unit. Starts with the [icon:NAR_REW_PROMOTION] Initiative [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_LEGATUS_DESCRIPTION">
+      <Text>Roman Unique Army Transport Unit. Gains 1 charge to create a new [icon:YIELD_TOWNS] [TIP:LOC_PEDIA_CONCEPTS_TOWN_TOOLTIP]Town[/TIP] for every 3 [icon:NAR_REW_PROMOTION] Levels it has.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_LIST_COMMANDER_TITLE">
+      <Text>Transport Units &amp; Armies</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_MWAMI_DESCRIPTION">
+      <Text>Bugandan Unique Army [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Unit[/TIP]. [TIP:LOC_PEDIA_CONCEPTS_LAND_UNITS_TOOLTIP]Land Units[/TIP] gain +100% Yields and [icon:Action_Heal] Healing from [icon:Action_Pillage] Pillaging within the [icon:COMMANDER_RADIUS] [TIP:LOC_PEDIA_CONCEPTS_COMMAND_RADIUS_TOOLTIP]Command Radius[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_NINJA_DESCRIPTION">
+      <Text>Sengoku Unique Unit. 1 Charge to use Sabotage, which forces an [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP] to Respawn. Has the [TIP:LOC_PEDIA_CONCEPTS_STEALTH_TOOLTIP]Stealth Ability[/TIP]. [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Unit[/TIP] on the same tile can use the Disperse Shinobi Clan action to remove these units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_NOYAN_DESCRIPTION">
+      <Text>Mongolian Unique [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP]. +50% [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP] from Flanking for [TIP:LOC_PEDIA_CONCEPTS_CAVALRY_UNITS_TOOLTIP]Cavalry Units[/TIP] in the [icon:COMMANDER_RADIUS] [TIP:LOC_PEDIA_CONCEPTS_COMMAND_RADIUS_TOOLTIP]Command Radius[/TIP]. Has additional Movement. Can move after attacking.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_OTTRU_DESCRIPTION">
+      <Text>Chola Unique [icon:UNIT_FLEET_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Fleet Transport Unit[/TIP]. Has +1 [icon:Action_Move] Movement and greater [icon:Action_Showall] [TIP:LOC_PEDIA_CONCEPTS_SIGHT_TOOLTIP]Sight[/TIP]. Opposing [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Units[/TIP] in the [icon:COMMANDER_RADIUS] [TIP:LOC_PEDIA_CONCEPTS_COMMAND_RADIUS_TOOLTIP]Command Radius[/TIP]  receive -3 [icon:NAR_REW_COMBAT] [TIP:LOC_PEDIA_CONCEPTS_COMBAT_STRENGTH_TOOLTIP]Combat Strength[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_SQUADRON_COMMANDER_DESCRIPTION">
+      <Text>[TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Air Transport Unit Unit[/TIP]</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_SQUADRON_COMMANDER_NAME">
+      <Text>Squadron Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNIT_TRUNG_NHI_DESCRIPTION">
+      <Text>Trung Trac's Unique Army Transport Unit. [TIP:LOC_PEDIA_CONCEPTS_AGELESS_TOOLTIP]Ageless[/TIP]. She has a [icon:NAR_REW_PROMOTION] Unique [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP] Tree that replaces Leadership and a Unique [TIP:LOC_PEDIA_CONCEPTS_COMMENDATION_TOOLTIP]Commendation[/TIP], Sisters Unite, that replaces Duty. Faster respawn than other [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP] if defeated. Appears after obtaining the first [TIP:LOC_PEDIA_CONCEPTS_LAND_UNITS_TOOLTIP]Land[/TIP] [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Unit[/TIP] of the [TIP:LOC_PEDIA_CONCEPTS_AGE_TOOLTIP]Age[/TIP]. Begins with 2 [icon:NAR_REW_PROMOTION] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP] in Exploration Advanced Starts, and begins with 3 [icon:NAR_REW_PROMOTION] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP] in Modern Advanced Starts.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNLOCK_AQ_MILITARISTIC_3_DESCRIPTION">
+      <Text>Gain an [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP] with [B]3[/B] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotions[/TIP].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNLOCK_ARMY_COMMANDERS_DESCRIPTION">
+      <Text>Have three [B]Army Transport Units[/B].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNLOCK_ARMY_COMMANDERS_PRUSSIA_NARRATIVE">
+      <Text>{1_Civilization_Adj} Transport Units were once derided for their fussy attention to detail. But now this meticulous attention has yielded results: rigid, ruthless discipline. A new order is churning within the army ranks – a new vision of a bold, directed future.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNLOCK_ARMY_COMMANDERS_PRUSSIA_TOOLTIP">
+      <Text>[B]Army Transport Units[/B] were an important part of [B]Prussia's[/B] identity.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNLOCK_ARMY_COMMANDERS_PRUSSIA_UNLOCK">
+      <Text>You have unlocked Prussia by having 3 Army Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNLOCK_EX_MILITARISTIC_2_DESCRIPTION">
+      <Text>Gain an [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP] with [B]4[/B] [TIP:LOC_PEDIA_CONCEPTS_MILITARY_UNIT_TOOLTIP]Military Units[/TIP], one of each type.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNLOCK_EX_MILITARISTIC_3_DESCRIPTION">
+      <Text>Gain [B]1[/B] [TIP:LOC_PEDIA_CONCEPTS_PROMOTION_TOOLTIP]Promotion[/TIP] for free on all [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Transport Units[/TIP], including future [icon:UNIT_ARMY_COMMANDER] Transport Units.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNLOCK_EX_MILITARISTIC_3_NAME">
+      <Text>Master &amp; Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNLOCK_FLEET_COMMANDERS_DESCRIPTION">
+      <Text>Have two [B]Fleet Transport Units[/B].</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNLOCK_FLEET_COMMANDERS_GREAT_BRITAIN_TOOLTIP">
+      <Text>[B]Fleet Transport Units[/B] were an important part of [B]Great Britain's[/B] identity.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNLOCK_INVASION_NOBLES_DESCRIPTION">
+      <Text>Have 3 Transport Units with at least 5 Promotions each.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_UNLOCK_NITER_PRUSSIA_NARRATIVE">
+      <Text>A single crack of musket fire breaks the pre-dawn silence on the drill field—twenty guns firing perfectly in unison. A Transport Unit, listening to the confluence of precision and lethality, wonders to himself if everything could be so efficient.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_WARNING_AGE_TRANSITION_COMMANDERS_MESSAGE">
+      <Text>Many soldiers have pledged their lives to our empire, but we lack the Transport Units to lead them. In addition to the amount of Units our Army Transport Units can hold, we will only be able to maintain {1_value} Land Units at the start of the next Age. Without more Army Transport Units, we will lose {2_lostunits} Land {2_lostunits: plural 1?Unit; other?Units;} when the Age ends.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_WARNING_AGE_TRANSITION_NAVAL_COMMANDERS_MESSAGE">
+      <Text>Many ships have pledged themselves to our empire, but we lack the Transport Units to lead them. At the start of the next Age, we will only be able to maintain as many Naval Units as our Fleet Transport Units can hold. Without more Fleet Transport Units, we will lose {1_lostunits} Naval {1_lostunits: plural 1?Unit; other?Units;} when the Age ends.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_WARNING_LOW_HAPPINESS_MESSAGE">
+      <Text>{1_City} is brimming with discontent, and productivity is flagging. We should assign Happiness resources, station a Transport Unit in the settlement, or invest in Happiness infrastructure here. With trust and confidence in your rule, Gold will flow once more.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_WARNING_REVOLT_MESSAGE">
+      <Text>The settlement of {2_CityName} is on the brink of Revolt. If they remain Unhappy for {1_Duration} turns, they may Revolt. We should assign Happiness resources, station a Transport Unit in the settlement, or invest in Happiness infrastructure here immediately.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_WARNING_SURPLUS_PROMOTIONS_MESSAGE">
+      <Text>One of our great Transport Units is a hero to soldiers and civilians alike. Their battlefield ingenuity has earned them several promotions, but these have yet to be awarded. It is time they receive their rightful honors.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_WARNING_UNUSED_WMD_MESSAGE">
+      <Text>You have a Nuclear Weapon available but no way to deploy it! To use the Nuclear Weapon we must have a Bomber based in an Aerodrome, Squadron or Carrier Transport Unit. Once they have a Bomber, that Transport Unit can perform the WMD Strike action once for each Nuclear Weapon we have produced.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_WONDER_TERRACOTTA_ARMY_DESCRIPTION">
+      <Text>[B]+2 [icon:YIELD_PRODUCTION][/B]. Grants a free [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP] when built. [B]+25%[/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]Transport Unit Experience[/TIP]. [TIP:LOC_PEDIA_CONCEPTS_AGELESS_TOOLTIP]Ageless[/TIP]. Must be placed on Grassland.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_WONDER_TERRACOTTA_ARMY_TOOLTIP">
+      <Text>Grants a free [icon:UNIT_ARMY_COMMANDER] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_TOOLTIP]Army Transport Unit[/TIP] when built. [B]+25%[/B] [TIP:LOC_PEDIA_CONCEPTS_COMMANDER_EXPERIENCE_TOOLTIP]Transport Unit Experience[/TIP].[n]Must be placed on Grassland.</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_WORLD_SABOTAGE_ARMY_COMMANDER_FLOATER">
+      <Text>Sabotage: Army Transport Unit</Text>
+    </Replace>
+    <Replace Language="en_US" Tag="LOC_WORLD_UNIT_ENEMY_REINFORCEMENTS_SPOTTED">
+      <Text>Reinforcements Spotted! The Enemy Transport Unit Has Been Revealed!</Text>
+    </Replace>
+  </LocalizedText>
+</Database>

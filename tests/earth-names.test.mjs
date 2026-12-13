@@ -8,6 +8,7 @@ import { loadModule } from './load.mjs';
 import { reconcileEarthRegions, GIANT_EARTH_ATLAS, nearestEarthAtlasAnchor, applyEditorRegions, applyEditorSubregions, applyEditorFeatures } from '../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-geography.js';
 import { GetMap as colossalEarthBaseMap } from '../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-data.js';
 import { parseProjectModule, projectGeography, neighbor } from '../tools/map-editor/project.mjs';
+import { projectHierarchy } from '../anthroprocenia/maps/colossal-earth/anthro-colossal-earth-hierarchy.js';
 
 const source = await readFile(new URL('../anthroprocenia/ui/geography/anthroprocenia-geography.js', import.meta.url), 'utf8');
 const projectedEarth = await loadModule('../../maps/colossal-earth/anthro-colossal-earth-source.js');
@@ -21,7 +22,7 @@ function world(mapName = 'LOC_MAP_EARTH_NAME', options = {}) {
     colossalEarthSources: projectedEarth.sourceTiles,
     colossalEarthRegions: projectedEarth.gameplayRegionNames,
     reconcileEarthRegions, colossalEarthBaseMap, GIANT_EARTH_ATLAS, nearestEarthAtlasAnchor,
-    applyEditorRegions, applyEditorSubregions, applyEditorFeatures, colossalEarthEditorMap: options.editorMap || null,
+    applyEditorRegions, applyEditorSubregions, applyEditorFeatures, projectHierarchy, colossalEarthEditorMap: options.editorMap || null,
     earthPlotToGeographic: earthProjection.earthPlotToGeographic,
     LensManager: { registerLensLayer() {} }, GameEvents: { PlayerTurnStarted: { add() {} } },
     console: { error: message => errors.push(message), warn: message => errors.push(message) },
@@ -65,7 +66,7 @@ function giantContext(ctx) {
     liveWidth: 180, liveHeight: 94, livePlayableStartX: 0, livePlayableEndX: 179,
   }) };
 }
-function assertHierarchy(data, ctx) {
+function assertHierarchy(data, ctx, authored = false) {
   const parents = new Map(data.regions.map(row => [row.id, row])), regions = new Set(), children = new Set();
   const continents = new Map();
   for (const continent of data.continents) for (const index of continent.tiles) {
@@ -75,20 +76,27 @@ function assertHierarchy(data, ctx) {
 
   assert.equal(parents.size, data.regions.length);
   assert.equal(new Set(data.subregions.map(row => row.id)).size, data.subregions.length);
-  for (const parent of data.regions) for (const index of parent.tiles) {
+  for (const parent of data.regions) {
+    assert.equal(parent.water, parent.tiles.every(index => {
+      const plot = data.locations.get(index);
+      return !!(ctx.GameplayMap.isWater(plot.x, plot.y) || ctx.GameplayMap.isLake(plot.x, plot.y));
+    }));
+    for (const index of parent.tiles) {
     assert.ok(!regions.has(index), `region overlap at ${index}`); regions.add(index);
     assert.equal(data.regionForTile.get(index), parent.id);
     assert.equal(parent.continentId, continents.get(index) || null);
-    const plot = data.locations.get(index);
-    assert.equal(parent.water, !!(ctx.GameplayMap.isWater(plot.x, plot.y) || ctx.GameplayMap.isLake(plot.x, plot.y)));
+    }
   }
   for (const child of data.subregions) {
     const parent = parents.get(child.parentId);
     assert.ok(parent, `${child.id} has a parent`);
     assert.ok(child.tiles.length);
-    assert.equal(child.water, parent.water);
+    assert.equal(child.water, child.tiles.every(index => {
+      const plot = data.locations.get(index);
+      return !!(ctx.GameplayMap.isWater(plot.x, plot.y) || ctx.GameplayMap.isLake(plot.x, plot.y));
+    }));
     assert.equal(child.continentId, parent.continentId);
-    assert.equal(ctx.splitConnectedBy(child.tiles, data.locations, () => null).length, 1, `${child.id} is connected`);
+    if (!authored) assert.equal(ctx.splitConnectedBy(child.tiles, data.locations, () => null).length, 1, `${child.id} is connected`);
     for (const index of child.tiles) {
       assert.ok(!children.has(index), `subregion overlap at ${index}`); children.add(index);
       assert.equal(data.regionForTile.get(index), parent.id);
@@ -134,13 +142,14 @@ test('editor-assigned regions, connected subregions and every feature name reach
     };
     const { ctx, errors } = world('LOC_MAP_ANTHRO_COLOSSAL_EARTH_NAME', { width, height: project.height, editorMap: project, tile });
     const data = ctx.window.AnthroproceniaGeography.getMapData();
-    assertHierarchy(data, ctx);
+    assertHierarchy(data, ctx, true);
     const parent = data.regions.find(row => row.id === data.regionForTile.get(first));
     const child = data.subregions.find(row => row.id === data.subregionForTile.get(first));
     assert.equal(parent.name, 'Editor Region');
     assert.equal(child.name, 'Editor Subregion');
     assert.equal(child.parentId, parent.id);
     assert.deepEqual(new Set(child.tiles), new Set([first, next]));
+    assert.equal(ctx.splitConnectedBy(child.tiles, data.locations, () => null).length, 1);
     for (const [type, index, name] of [
       ['island', first, 'Editor Island'], ['archipelago', first, 'Editor Archipelago'],
       ['ocean', water, 'Editor oceanName'], ['sea', water, 'Editor seaName'],

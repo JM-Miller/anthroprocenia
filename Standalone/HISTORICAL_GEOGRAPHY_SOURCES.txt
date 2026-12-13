@@ -1,0 +1,466 @@
+HISTORICAL GEOGRAPHY: SCOPE, SOURCES AND INTERPRETATION
+====================================================
+
+Companion to src\Anthro.Core\HistoricalGeography.cs.
+
+Coverage
+--------
+252 explicitly curated catalog homelands, covering all nine eras and every
+CivilizationCatalog ID exactly once; 560 distinct auxiliary identities in 26
+small geographic/cultural families. Auxiliary rows remain available for
+legacy saves and source lookup, NOT for assigning new campaign peoples.
+
+Auxiliary counts by stable Region key:
+  amazon 16                 anatolia 19              andes 30
+  arabia 12                 arctic 8                 caribbean 8
+  caucasus 9                central-south-africa 20   east-asia 40
+  europe-atlantic 49        europe-central 29         europe-east 22
+  europe-north 17           iran-central-asia 18      levant-mesopotamia 18
+  mediterranean 32          mesoamerica 32            nile-horn 12
+  north-africa 9            north-america-east 32     north-america-west 34
+  oceania 17                south-asia 28             southeast-asia 21
+  steppe 12                 west-africa 16
+
+These are deliberately broad preference families, NOT ethnic taxonomies.
+For example central-south-africa includes eastern African lake kingdoms and
+Madagascar; amazon includes lowland Brazil; andes includes western/southern
+South America; europe-atlantic includes Iberia, Britain, Ireland and Gaul.
+Geographic distance should refine a shared-family preference. A family match
+alone does not make every member an equally plausible neighbor.
+
+Integration contract
+--------------------
+HistoricalHomeland(CivilizationId, Longitude, Latitude, Region)
+HistoricalPeople(Id, Name, Longitude, Latitude, Region, Settlements)
+HistoricalGeography.Civilizations: IReadOnlyDictionary<string,HistoricalHomeland>
+HistoricalGeography.RelatedPeoples: IReadOnlyList<HistoricalPeople>
+HistoricalGeography.ForCivilization(string civilizationId)
+HistoricalGeography.ForPeople(string peopleId)
+HistoricalGeography.PeopleName(string name)
+HistoricalPeople.DisplayName
+
+Use exact catalog IDs for base civilizations; auxiliary IDs are explicit,
+stable, lowercase ASCII "people-..." keys, not indices or localized names.
+Both lookup methods throw ArgumentException for null/unknown IDs. Exposed
+dictionaries, the auxiliary list and each exposed settlement list are private
+collections behind read-only wrappers. Record properties are init-only.
+
+Coordinates are approximate longitude EAST / latitude NORTH in degrees,
+equivalent to ordinary WGS84 geographic coordinates at this precision.
+West/south are negative. They are NOT projected pixels, roster positions,
+borders, maritime claims or centroids of modern national territories.
+Homeland coordinates generally choose a formative center, core homeland or
+well-attested seat. Mobility and changing capitals preclude one exact answer.
+Projection, finding nearby valid land and preventing tile/start overlap belong
+to the placement layer, not this table. Close/shared coordinates are honest:
+Israelis/Palestinians, Dadan/Lihyan and successive rulers of the same capital
+must not be separated using invented historical geography.
+
+An existing auxiliary identity changes the faction's displayed people/settlement names,
+not its parent kit, abilities, era or civilization ID. The caller must allocate
+identities/names without reuse and avoid selected base names. All 560 auxiliary
+names are distinct ignoring case (also punctuation/diacritics in the guard)
+and <=64 characters. They exclude every catalog display name across all eras
+and explicitly excluded common spelling corrections/synonyms: e.g. Harappans,
+Canaanites, Phoenicians, Achaemenids, Sasanians, Venetians, Navajo, Mohawk,
+Iroquois, Egyptians, Caral/Norte Chico and Dorset. Subordinate nations or
+historically distinct predecessor polities are not treated as spelling aliases.
+E.g. Oneida and Onondaga are different nations within the Haudenosaunee,
+not alternate names for the entire confederacy. Old Prussians means the Baltic
+people, not the later German-speaking Prussian state.
+
+New campaign identities come exclusively from the selected era's catalog kits.
+The 252-kit, nine-era user roster is authoritative for this eligibility rule,
+not an academic date reconstruction. Repeated kits retain that same cultural
+identity and rules, distinguished by geographic directional qualifiers derived
+from their actual placed founding locations. The first instance keeps the
+unqualified kit name. No undated auxiliary row is eligible for a new spawn.
+This supplies 300 distinct names without claiming 300 independently attested
+peoples in each era or mapping the 560 auxiliary rows to invented dates.
+
+Directional qualifiers describe nested branches of the same kit's placed
+cohort: for example "Northern Western" means the northern branch of its
+western group. East/west is measured around that kit's homeland, wrapping at
+the date line, and north/south follows map latitude. These are geographic
+gameplay labels, not asserted ancient self-names. Nation.HomelandPlot retains
+the actual founding plot so succession does not assign arbitrary new places.
+Historical starts still use kit homelands and legal minimum founding spacing;
+qualifying names does not move anyone or change New World progression scope.
+
+Chronology and identity rules
+-----------------------------
+The supplied roster's chronology is retained, including its anachronisms and
+spelling. A name in era 0 does not establish that people in 4199 BCE; Qin in
+era 6 does not make Qin an early-modern dynasty. Historical centers follow the
+referent of the name, not a fictional claim of continuous occupation/political
+identity at every start date. Auxiliary identities similarly range across
+prehistory, antiquity, medieval and later periods; they have no synthetic
+foundation date and therefore are no longer selected for new campaigns.
+
+Archaeological cultures, horizons and site-centered communities retain their
+original source labels in HistoricalPeople.Name where their ancient self-name
+or political unity is unknown. DisplayName and loaded nation names omit only
+the terminal category words culture, tradition, complex and horizon, ignoring
+case: Tichitt tradition displays as Tichitt, Yangshao culture as Yangshao.
+This is presentation, not evidence for a known ancient self-name. A named site
+does not prove a capital, a single polity, language, ancestry, territorial
+ownership or uninterrupted modern descent. Settlements can include excavated
+villages, palaces, ceremonial/burial complexes, camps, battlefield sites or
+later historically documented communities. No invented "Realm N", ethnonym,
+capital or numbered name has been generated to fill the auxiliary pool.
+Legacy saves keep their exact auxiliary IDs, settlement lists, kit IDs and
+traditions, even when their old naming assignment was out of era. Both the
+original source label and its immersive display label validate; unrelated or
+unknown auxiliary names still fail validation. Current state and Chronicle
+snapshots normalize on load, without rewriting the file. The optional
+HomelandPlot field defaults to -1 in older saves; on later succession naming
+uses an existing settlement/unit location, or the attested kit homeland for
+landless legacy peoples lacking a recorded origin.
+
+Source method and public reference guide
+---------------------------------------
+This is a bounded geographical/name table, not a new ethnographic encyclopedia.
+Sources below support the regional placements and attested people/site names;
+they are a verification guide, not a claim that each landing page individually
+enumerates all 560 rows. Public searches checked representative and ambiguous
+assignments. No repository code or private content was transmitted externally.
+Coordinates are editorial approximations, normally rounded to a known center,
+not copied survey-grade coordinates with spurious precision.
+
+Existing SETTLEMENT_NAME_SOURCES.txt supplies the detailed per-catalog identity
+and chronological discussion for the same 252 base referents. It is not
+duplicated here. That document's source and interpretation notes remain
+applicable; homelands are not necessarily the first settlement in those lists.
+
+General historical geography:
+  Pleiades, ancient-world place gazetteer, bibliography and location uncertainty:
+    https://pleiades.stoa.org/
+    https://pleiades.stoa.org/help/conceptual-overview
+  Harvard Digital Atlas of Roman and Medieval Civilizations:
+    https://darmc.harvard.edu/
+  Encyclopaedia Britannica, historical peoples, regions and political centers:
+    https://www.britannica.com/
+  World History Encyclopedia, historical cultures and site overviews:
+    https://www.worldhistory.org/
+  UNESCO World Heritage List and national site indexes (archaeological names,
+  location maps, comparative studies and nomination documentation):
+    https://whc.unesco.org/en/list/
+
+Andes, western South America and Amazon:
+  UNESCO Peru index, Caral-Supe, Chan Chan, Chavin, Chankillo and Nasca:
+    https://whc.unesco.org/en/statesparties/pe
+    https://whc.unesco.org/en/list/1269/
+    https://whc.unesco.org/en/list/366/
+  UNESCO Bolivia, Ecuador, Colombia and Brazil indexes:
+    https://whc.unesco.org/en/statesparties/bo
+    https://whc.unesco.org/en/statesparties/ec
+    https://whc.unesco.org/en/statesparties/co
+    https://whc.unesco.org/en/statesparties/br
+  The Metropolitan Museum, Heilbrunn Timeline, Andean and Amazonian art:
+    https://www.metmuseum.org/toah/
+  Smithsonian National Museum of the American Indian, regional collections:
+    https://americanindian.si.edu/
+  Instituto do Patrimonio Historico e Artistico Nacional (Brazil):
+    https://www.gov.br/iphan/
+
+Mesoamerica, Central America and Caribbean:
+  INAH, Mexico's archaeological-zone descriptions:
+    https://www.inah.gob.mx/zonas-arqueologicas
+  UNESCO country indexes for Mexico, Guatemala, Costa Rica, Panama,
+  Dominican Republic and Cuba:
+    https://whc.unesco.org/en/statesparties/mx
+    https://whc.unesco.org/en/statesparties/gt
+    https://whc.unesco.org/en/statesparties/cr
+    https://whc.unesco.org/en/statesparties/pa
+    https://whc.unesco.org/en/statesparties/do
+    https://whc.unesco.org/en/statesparties/cu
+  Smithsonian NMAI, Caribbean/Taino historical interpretation and collections:
+    https://americanindian.si.edu/
+
+North America and Arctic:
+  Smithsonian NMAI Native Knowledge 360, Haudenosaunee guide (six nations
+  explicitly distinguished; Mohawk is deliberately excluded as a catalog alias):
+    https://americanindian.si.edu/nk360/resources/Haudenosaunee-Guide-for-Educators
+    https://americanindian.si.edu/nk360/american-revolution-perseverance/students/chapter-1/
+  US National Park Service archaeology and park-specific site histories,
+  including Chaco, Casa Grande, Tonto, Knife River and Hopewell:
+    https://www.nps.gov/subjects/archeology/index.htm
+    https://www.nps.gov/chcu/
+    https://www.nps.gov/cagr/
+    https://www.nps.gov/tont/
+    https://www.nps.gov/knri/
+    https://www.nps.gov/hocu/
+  Parks Canada indigenous/archaeological site interpretation:
+    https://parks.canada.ca/
+  Canadian Museum of History, First Peoples and Arctic archaeology:
+    https://www.historymuseum.ca/
+  National Museum of Denmark, Greenland prehistoric cultures:
+    https://en.natmus.dk/
+
+Europe, Mediterranean and Anatolia:
+  Pleiades and DARMC above cover ancient cities, tribal territories and
+  medieval centers; Britannica supplies the recognizable people/polity labels.
+  Atlas of Hillforts of Britain and Ireland:
+    https://hillforts.arch.ox.ac.uk/
+  Historic Environment Scotland (Traprain, Burghead and related site records):
+    https://www.historicenvironment.scot/
+  National Museum of Ireland, prehistory and early medieval Ireland:
+    https://www.museum.ie/
+  UNESCO national indexes, archaeological/medieval centers:
+    https://whc.unesco.org/en/statesparties/it
+    https://whc.unesco.org/en/statesparties/gr
+    https://whc.unesco.org/en/statesparties/tr
+    https://whc.unesco.org/en/statesparties/de
+    https://whc.unesco.org/en/statesparties/pl
+  National Museum of Denmark, Ertebolle and northern European archaeology:
+    https://en.natmus.dk/
+
+Iran, Caucasus, Central Asia, steppe and Near East:
+  Encyclopaedia Iranica, especially Bactria, Sogdiana, Chorasmia, Dahistan,
+  Manna, Hasanlu, Saka, Scythians, Parthia and the Islamic dynasties:
+    https://www.iranicaonline.org/
+  Iranica's Asagarta article illustrates why Sagartians were omitted rather
+  than assigning a speculative ethnic capital:
+    https://iranicaonline.org/articles/asagarta/
+  Metropolitan Museum, ancient West Asian art and Heilbrunn Timeline:
+    https://www.metmuseum.org/departments/ancient-west-asian-art
+    https://www.metmuseum.org/toah/
+  UNESCO Silk Roads and regional archaeological properties:
+    https://en.unesco.org/silkroad/
+    https://whc.unesco.org/en/statesparties/uz
+    https://whc.unesco.org/en/statesparties/tj
+    https://whc.unesco.org/en/statesparties/tm
+    https://whc.unesco.org/en/statesparties/ir
+    https://whc.unesco.org/en/statesparties/am
+    https://whc.unesco.org/en/statesparties/ge
+  UNESCO Bahrain, Oman, Yemen and Saudi Arabia indexes, for Dilmun,
+  Bat/Hili, South Arabian centers, Dadan and Qaryat al-Faw:
+    https://whc.unesco.org/en/statesparties/bh
+    https://whc.unesco.org/en/statesparties/om
+    https://whc.unesco.org/en/statesparties/ye
+    https://whc.unesco.org/en/statesparties/sa
+
+South, East and Southeast Asia:
+  Archaeological Survey of India:
+    https://asi.nic.in/
+  Metropolitan Museum, art of Gandhara and regional timelines:
+    https://www.metmuseum.org/toah/
+  UNESCO national indexes and archaeological city nominations:
+    https://whc.unesco.org/en/statesparties/in
+    https://whc.unesco.org/en/statesparties/pk
+    https://whc.unesco.org/en/statesparties/bd
+    https://whc.unesco.org/en/statesparties/lk
+    https://whc.unesco.org/en/statesparties/np
+    https://whc.unesco.org/en/statesparties/cn
+    https://whc.unesco.org/en/statesparties/kr
+    https://whc.unesco.org/en/statesparties/jp
+  Liangzhu nomination (explicitly archaeological, c.3300-2300 BCE):
+    https://whc.unesco.org/en/list/1592/
+  National Ainu Museum (living Ainu identity, not a Jomon synonym):
+    https://nam.go.jp/en/
+  National Museum of Prehistory, Taiwan:
+    https://www.nmp.gov.tw/en/
+  Pyu cities and Ban Chiang (archaeological cultures, not invented ethnonyms):
+    https://whc.unesco.org/en/list/1444/
+    https://whc.unesco.org/en/list/575/
+  Additional regional centers:
+    https://whc.unesco.org/en/statesparties/kh
+    https://whc.unesco.org/en/statesparties/vn
+    https://whc.unesco.org/en/statesparties/id
+    https://whc.unesco.org/en/statesparties/ph
+    https://whc.unesco.org/en/statesparties/la
+
+Africa:
+  UNESCO General History of Africa (regional peoples and precolonial states):
+    https://www.unesco.org/en/general-history-africa
+  Metropolitan Museum, Nubia/Sudan and African regional timelines:
+    https://www.metmuseum.org/toah/
+  UNESCO country indexes: Aksum/Lalibela, Nubian Christian kingdoms,
+  Djenne, African royal centers, Khami and Madagascar:
+    https://whc.unesco.org/en/statesparties/et
+    https://whc.unesco.org/en/statesparties/sd
+    https://whc.unesco.org/en/statesparties/ml
+    https://whc.unesco.org/en/statesparties/zw
+    https://whc.unesco.org/en/statesparties/mg
+    https://whc.unesco.org/en/statesparties/ug
+  Mbanza Kongo provides context for the base Kongolese homeland:
+    https://whc.unesco.org/en/list/1511/
+  Ghirza, explicitly a site community, not a conjectured Psylli capital:
+    https://whc.unesco.org/en/tentativelists/6486/
+    https://archaeologydataservice.ac.uk/archives/collections/view/1008028/
+
+Oceania:
+  Australian Institute of Aboriginal and Torres Strait Islander Studies,
+  map and its caution that boundaries are approximate:
+    https://aiatsis.gov.au/explore/map-indigenous-australia
+  Budj Bim cultural landscape, Gunditjmara aquaculture:
+    https://whc.unesco.org/en/list/1577/
+  Te Ara Encyclopedia of New Zealand, Maori and Moriori histories:
+    https://teara.govt.nz/
+  Te Papa, Pacific peoples and settlement histories:
+    https://www.tepapa.govt.nz/
+  UNESCO Pacific country indexes, including Nan Madol, Leluh context and
+  Rapa Nui; these do not imply one common Polynesian political identity:
+    https://whc.unesco.org/en/statesparties/fm
+    https://whc.unesco.org/en/statesparties/pw
+    https://whc.unesco.org/en/statesparties/fj
+    https://whc.unesco.org/en/statesparties/cl
+
+Consequential ambiguities and site interpretations
+-------------------------------------------------
+* The spelling in catalog keys is deliberate. Examples include Harrapans,
+  Caananites, Myceneans, Phoenecians, Isrealites, Achaemanids, Sassainians,
+  Venitians, Hawaiins, Brazillians, Austrailians, Napalese, Kazakstanis and
+  Arab-Egpytians. Correcting a key would silently lose coverage.
+* Suebi is centered in its earlier central-European homeland, NOT its later
+  Galician kingdom; Vandals in central Europe, Goths in the Black Sea region,
+  Angles/Saxons/Jutes in their continental homelands. Their settlement-name
+  lists can include later migration destinations. Jutish origins are debated;
+  Jutland is a conventional approximation, not an asserted precise provenance.
+* Huns uses the attested Pannonian sphere, not an equation with Xiongnu.
+  Xiongnu is a separate auxiliary polity; its relation to European Huns is
+  debated. Gokturks uses Mongolia's Orkhon sphere. Khitans, Jurchens and
+  Tanguts are not synonyms for the modern Chinese state or Mongols.
+* Xia uses Erlitou as a conventional archaeological anchor, not proof that
+  Erlitou is the dynasty of later texts. Shang uses Yinxu, Zhou the Wei valley.
+  Gojoseon's early capital/localization is disputed; the Pyongyang reference
+  is approximate. Buyeo, Okjeo and Dongye placements/sites summarize later
+  attestation and are not demonstrated sites of their political foundations.
+* The early-era Scythians, Nok, Olmecs, Gaels, Tuniit, Tsonga and many others
+  substantially postdate those roster-era beginnings. Plano is a broad
+  archaeological complex, not one historically named state. Tuniit follows
+  the conventional Dorset association; it is not an alias for every Arctic
+  prehistoric culture. Saqqaq, Independence I, Pre-Dorset and Old Bering Sea
+  are distinct archaeological labels, not fabricated self-designations.
+* Urartian, Caucasian Iberian and Caucasian Albanian are historical regional
+  entities, not modern national aliases. Nor is Caucasian Iberia Spain.
+  Colchis/Laz/Abkhaz, Alans and Circassians share regional geography without
+  implying identical ancestry or boundaries.
+* Hattian/Palaians are linguistic-historical labels. Hattusa attests Palaic
+  texts, not a proven Palaian capital. Nerik was a contested Hittite/Kaskian
+  contact site. Leleges and the association of Pedasa are known through
+  ancient literary/archaeological interpretation, not a mapped modern nation.
+* Mittani's Washukanni is not securely identified, so Tell Brak/Taite anchor
+  its sphere instead. Akkad is not securely located either: Kish/Tell Brak
+  are attested Akkadian-period centers, not invented locations of Akkad.
+  Suteans/Mari is a contact/textual association for mobile groups, not a
+  claim that Mari was a settled Sutean national capital.
+* Characene's Charax, Dahistan's association with Dahae and the exact Maghas
+  site are approximate/disputed localizations. They are not precise surveyed
+  capitals. Hasanlu's ethnic/political attribution is disputed; Qalaichi
+  supplies firmer Mannaean context without proving a certain capital site.
+  Dilmun centers Bahrain; Magan approximately Oman. Umm an-Nar is
+  an archaeological culture in the wider overlapping Gulf network, not an
+  alternative spelling for Magan. Dadan and Lihyan are distinct successive
+  political labels at the same oasis. Distinct states can reuse a site.
+* Gandhara is a historical region/cultural tradition, not a Kushan synonym.
+  Mehrgarh does not imply an identified Harappan ethnicity. Brahui/Baluch
+  modern documented centers do not prove their prehistoric settlement dates.
+  Licchavi of Nepal is separated from the earlier Vajji confederation.
+  Malla republics means Kushinagar/Pava, not the later Nepalese Malla dynasty.
+* Yangshao, Longshan, Dawenkou, Hongshan, Liangzhu, Hemudu, Majiayao,
+  Shijiahe and Shimao are archaeological labels/centers, not ancient
+  self-attested ethnic names or a set of proven simultaneous kingdoms.
+  Satsumon/Okhotsk are likewise not simply renamed Ainu. Dapenkeng/Peinan
+  are archaeological cultures; modern Amis/Paiwan/Atayal are living peoples.
+* Funan's boundaries, center and relation to later Khmer societies remain
+  debated. Mon covers a cultural-linguistic sphere, not one continuous
+  state. Ban Chiang chronology has been revised since early publications;
+  no old claim for exceptionally early bronze dates is encoded.
+* Recuay, Paracas, Nazca, Cupisnique, Salinar, Gallinazo, Pukara, Casma-Sechin,
+  Lima culture and Valdivia are archaeological conventions; no unified
+  political state or particular ethnonym is reconstructed. Chincha/Chimu/
+  Chancay/Ychsma denote distinct regional traditions/polities, not Inca aliases.
+  Farfan has several occupations. La Centinela and Lauri are archaeological
+  centers, not assertions about exclusively occupied national capitals.
+* Lupaqa/Canas are particular Altiplano/Andean peoples or polities, not aliases
+  for all Aymara. Canari and Manteño placements are Ecuadorian; Muisca and
+  Tairona are Colombian. Calchaqui is a regional Diaguita grouping, not a
+  second spelling of Diaguita. Tastil's exact ethnic attribution is uncertain.
+  Cueva de las Manos is a rock-art/occupation site with a long prehistoric
+  sequence, NOT a proven capital or exclusively Tehuelche foundation.
+  Tres Arroyos is a Fuegian archaeological locality, not proof of continuous
+  named Selk'nam identity across its entire sequence.
+* Amazonian pottery/earthwork labels (Maraca, Koriabo, Upano, Tapajo, Moxo)
+  do not prove one ethnic origin. The Moxo raised-field/mound landscape is
+  multicultural. Modern named communities and post-contact missions are used
+  for living peoples where early settlement names cannot be recovered.
+  Kuikuro and Kalapalo are particular Upper Xingu peoples, not synonyms for
+  the entire Xingu regional system; shared sites do not confer sole ownership.
+* The Huastec/K'iche'/Kaqchikel/Mam/Tz'utujil are particular peoples in the
+  broad Maya linguistic/cultural world, not alternative spellings of Maya.
+  Tlaxcaltec, Acolhua, Chalca and Tepanec name distinct historical polities
+  within a wider Nahua sphere, not duplicate Mexica/Aztec names.
+  Yopitzinco and Tehuacalco's attribution is regional, not a recovered
+  political chronicle. Mezcala/Chupicuaro/Chalchihuites are archaeological
+  traditions. Gran Cocle/Diquis are archaeological regional labels.
+* Ciboney, Guanahatabey and Igneri are historical/archaeological terms with
+  debated referents. Ciboney is used narrowly for the western Cuban
+  archaeological association, NOT as an alternate generic Taino name.
+  Lucayan is the distinct Bahamian regional population. Saladoid/Ostionoid
+  are ceramic-cultural classifications, not recovered ethnonyms.
+* Haudenosaunee constituent nations are individually distinguished except
+  Mohawk (already a catalog civilization under Kainenkehaka). Wendat is
+  separate; Tionontati/Attawandaron/Susquehannock are not Haudenosaunee aliases.
+  Coast Salish is an attested cultural-linguistic grouping, not one state.
+  Mi'kmaq, Wolastoqiyik, Innu, Eyak and Gwich'in are not interchangeable.
+* Hohokam, Mogollon, Salado and Paquime are archaeological traditions, not
+  proven ancient ethnonyms. Hopi/Zuni/O'odham are distinct living peoples;
+  archaeological connections do not establish simple identity equivalence.
+  Biesterfeldt predates later Cheyenne mobility on the Plains.
+  Rainy Mountain is a Kiowa cultural/camping landscape, not an urban capital.
+  Sand Creek, Bear River and Kalkriese are attested historical sites that
+  include massacre/battlefield contexts; naming them does not celebrate
+  violence or assert they were permanent towns. Later reservation communities
+  (e.g. Fort Hall, Crow Agency) are explicitly later documented places.
+* Ancient European names have uncertain boundaries. Mattium's exact location
+  is unknown; Noreia's identification is disputed; Rethra remains unlocated.
+  These names are attested, not claimed securely excavated capitals.
+  Getae/Dacians and the broader Thracian sphere are historically related;
+  Bessi/Triballi are narrower named groups, not respellings of Thracians.
+  Armorican Veneti and Adriatic Veneti are distinct ancient peoples; neither
+  is simply an alternative name for the medieval Venetian republic.
+  Cenomani here means the northern Italian group, not its Gallic namesake.
+  Damnonii (Clyde) and Dumnonii (southwest Britain) are separate named groups.
+* Dal gCais, Ui Neill and Laigin are historically attested Irish groupings,
+  not an attempt to rename the base Irish faction repeatedly. Laigin and
+  Leinster have a connected history; no additional duplicate Leinster is used.
+  Funnel Beaker, Corded Ware, Unetice, Lusatian, Vendel, Cucuteni-Trypillia,
+  Nuragic and Torrean are archaeological labels rather than known self-names.
+* Nubian A-Group and C-Group are modern archaeological classifications.
+  Nobatia, Makuria and Alodia are distinct medieval kingdoms; Blemmyes is
+  an attested historical people, not a generic alias for Nubians/Beja.
+  Aksumites and Zagwe are distinct historical polities, not renamed copies
+  of modern Ethiopians. Adal is a multiethnic polity, not a Somali/Afar synonym.
+* Gaetuli and Nasamones are broad ancient ethnogeographic labels. Ghirza is
+  deliberately named as an archaeological community instead of assigning
+  its inhabitants to the Psylli without adequate evidence. Zenata, Sanhaja,
+  Kutama and Masmuda are historic confederations, not sharply bounded states.
+  Tinmel was an Almohad center in a Masmuda setting; Azougui anchors Sanhaja.
+* Djenné-Djenno and Tichitt are archaeological traditions. Soninke, Hausa,
+  Kanuri, Yoruba, Edo, Igbo, Akan, Mossi and others are distinct attested
+  peoples; they are not substitutes for modern national identities.
+  Bigo is part of the wider Great Lakes archaeological/political landscape,
+  not securely established as an early Bunyoro royal capital.
+  Luba/Lunda/Kuba and Ndongo/Matamba/Loango denote distinct polities.
+  Mutapa, Torwa and Rozvi are different historical formations in an
+  overlapping region, not spelling variants of Zimbabweans.
+  Mapungubwe's association with later Venda identity is not exclusive or
+  proof of an unchanged ethnicity across centuries.
+* Maori and Moriori are distinct peoples; Moriori is not a mainland Maori
+  archaeological era. The Rapanui name denotes a particular island people,
+  not generic Polynesians. Micronesian Chamorro, Yapese, Palauans, Pohnpeians,
+  Kosraeans and Carolinian are not interchangeable with Polynesians.
+  Gunditjmara, Wurundjeri and Noongar are particular Aboriginal identities,
+  not aliases for the modern Australian nationality. Walyunga is an
+  archaeological/cultural landscape, not an invented Noongar capital.
+
+Checks
+------
+The implementation guards exhaustive 252-ID coverage, duplicate keys,
+finite coordinate bounds, unique stable auxiliary IDs, unique names,
+name length, roster/known-alias exclusion, consistent family membership and
+nonempty distinct settlement/site lists. An isolated .NET compilation and
+exhaustive API/data/read-only/error checks are run without depending on the
+parent's placement, save or campaign changes. Projection/gameplay integration
+tests remain the responsibility of those layers.

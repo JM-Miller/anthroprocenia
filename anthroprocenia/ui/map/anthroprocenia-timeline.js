@@ -111,6 +111,17 @@ export class CivilizationTimeline {
     if (!initial && this.age !== frame[0]) add(`${all ? 'The world' : civ(this.owner)} entered a new Age.`,
       `${all ? 'The peoples of the world' : civ(this.owner)} left the former Age behind as a new chapter of history began.`, [], 'high');
     this.age = frame[0];
+    if (!initial) for (const [subject, identity] of this.identities) {
+      const before = beforeIdentities.get(subject);
+      if (!before || before[12] === identity[12]) continue;
+      const oldLord = Number.isInteger(before[12]) ? before[12] : null;
+      const lord = Number.isInteger(identity[12]) ? identity[12] : null;
+      if (!affects(subject) && !affects(lord) && !affects(oldLord)) continue;
+      if (lord !== null) add(`${civ(subject)} became a subject of ${civ(lord)}.`,
+        `${civ(subject)} swore an oath of submission to ${civ(lord)}, preserving its settlements under the protection and authority of its overlord.`, [], 'high');
+      else if (oldLord !== null) add(`${civ(subject)} regained independence.`,
+        `${civ(subject)} was released from its obligations to ${civ(oldLord)} and once again governed its own affairs.`, [], 'high');
+    }
     if (!initial) for (const [owner, identity] of this.identities) {
       if (!affects(owner)) continue;
       const beforeIdentity = beforeIdentities.get(owner);

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { loadModule } from './load.mjs';
-const { SkipAheadController, skipDuration, skipTargetTurn, createSkipAheadPanel, installSkipAheadDiplomacy } = await loadModule('anthroprocenia-skipahead.js');
+const { SkipAheadController, skipDuration, skipTargetTurn, createSkipAheadPanel, installSkipAheadDiplomacy, installSkipAheadRecovery } = await loadModule('anthroprocenia-skipahead.js');
 
 function harness(overrides = {}) {
   const handlers = new Map(), calls = [], changes = [];
@@ -129,6 +129,109 @@ test('native API failures stop owned autoplay, clean listeners, and surface erro
   assert.equal(h.controller.state.elapsed, 0); assert.equal(h.changes.filter(s => !s.active).length, 1);
   assert.ok([...h.handlers.values()].every(listeners => listeners.size === 0));
 });
+test('ownership is saved before autoplay starts and retained until native control returns', () => {
+  const h = harness(), values = [];
+  h.controller.sessionStore = { set: value => values.push([value, h.api.isActive]) };
+  h.controller.begin(50);
+  assert.deepEqual(values, [[JSON.stringify({ player: 3 }), false]]);
+  h.state.player = -1; h.controller.stop();
+  assert.equal(values.length, 1, 'AutoplayEnded can precede player restoration');
+  h.state.player = 3; h.controller.begin(50); h.controller.stop();
+  assert.deepEqual(values.at(-1), [null, false]);
+});
+function recoveryHarness({ saved = null, active = true, humans = [3], aiPlayers = [], nativeReturn,
+  multiplayer = false } = {}) {
+  const h = harness({ player: -1, observer: -1, multiplayer }), errors = [];
+  h.api.isActive = active;
+  h.api.returnAsPlayer = nativeReturn;
+  h.api.setAsHuman = player => { h.calls.push(['human',player]); aiPlayers = aiPlayers.filter(id => id !== player); };
+  h.api.setAsLocalPlayer = player => h.calls.push(['local',player]);
+  const sessionStore = { get: () => saved, set: value => { saved = value; } };
+  const recover = installSkipAheadRecovery({ engine: h.engine, getApi: () => h.api,
+    getSession: () => ({ ...h.state, humans, aiPlayers, alive: [3, 4] }), sessionStore, reportError: error => errors.push(error),
+    wait: async () => { h.state.player = 3; h.state.observer = 3; },
+  });
+  return { ...h, recover, sessionStore, errors };
+}
+test('a fresh controller restores an interrupted save without opening the panel, including older unmarked saves', async () => {
+  for (const saved of [null, JSON.stringify({ player: 3 })]) {
+    const h = recoveryHarness({ saved });
+    await h.recover();
+    assert.deepEqual(h.calls, [['return', 3], ['observe', 3], ['pause', false], ['active', false], ['human',3], ['local',3]]);
+    assert.equal(h.state.player, 3); assert.equal(h.state.observer, 3);
+    assert.equal(h.sessionStore.get(), null); assert.deepEqual(h.errors, []);
+    h.emit('LoadComplete'); await h.recover();
+    assert.equal(h.calls.length, 6, 'repeated load events do not restart or stop autoplay again');
+  }
+});
+test('recovery restores saved ownership even if autoplay already stopped; it leaves ordinary and network saves untouched', async () => {
+  const stopped = recoveryHarness({ saved: JSON.stringify({ player: 3 }), active: false, humans: [] });
+  await stopped.recover(); assert.equal(stopped.state.player, 3); assert.deepEqual(stopped.errors, []);
+  for (const options of [{ active: false }, { multiplayer: true, saved: JSON.stringify({ player: 3 }) }]) {
+    const h = recoveryHarness(options);
+    await h.recover(); assert.deepEqual(h.calls, []); assert.deepEqual(h.errors, []);
+  }
+});
+test('a load event arriving during the initial idle check still recovers the newly loaded autoplay', async () => {
+  const h = recoveryHarness({ active: false });
+  h.api.isActive = true;
+  await [...h.handlers.get('LoadComplete')][0]();
+  assert.equal(h.api.isActive, false); assert.equal(h.state.player, 3);
+  assert.deepEqual(h.errors, []);
+});
+test('delayed control restoration clears ownership and a stale record never reverses a completed civilization switch', async () => {
+  const h = recoveryHarness({ active: false });
+  await h.recover();
+  h.sessionStore.set(JSON.stringify({ player: 3 }));
+  h.state.player = 3; h.state.observer = 3; h.emit('LocalPlayerChanged');
+  assert.equal(h.sessionStore.get(), null); assert.deepEqual(h.calls, []);
+  const switched = recoveryHarness({ active: false, humans: [4] });
+  await switched.recover();
+  switched.sessionStore.set(JSON.stringify({ player: 3 }));
+  switched.state.player = 4; switched.state.observer = 4;
+  await switched.recover();
+  assert.equal(switched.sessionStore.get(), null); assert.deepEqual(switched.calls, []);
+  assert.equal(switched.state.player, 4);
+});
+test('ambiguous legacy ownership and native recovery failures are surfaced without clearing the recovery record', async () => {
+  const ambiguous = recoveryHarness({ humans: [3, 4] });
+  await ambiguous.recover(); assert.deepEqual(ambiguous.calls, []); assert.equal(ambiguous.errors.length, 1);
+  const h = recoveryHarness({ active: false });
+  await h.recover();
+  const saved = JSON.stringify({ player: 3 });
+  h.sessionStore.set(saved); h.api.isActive = true;
+  h.api.setActive = () => { throw new Error('native stop failed'); };
+  await h.recover();
+  assert.equal(h.sessionStore.get(), saved); assert.match(h.errors[0], /native stop failed/);
+});
+
+test('matching player IDs do not count as recovery while the configured human is still AI-controlled', async () => {
+  for (const saved of [null,JSON.stringify({player:3})]) {
+    const h = recoveryHarness({ saved,active:false,aiPlayers:[3] });
+    h.state.player = h.state.observer = 3;
+    await h.recover();
+    assert.deepEqual(h.calls.slice(-2),[['human',3],['local',3]]);
+    assert.equal(h.sessionStore.get(),null);
+    assert.deepEqual(h.errors,[]);
+  }
+});
+
+test('native return identity recovers unmarked autoplay even when no configured human slot remains', async () => {
+  const h = recoveryHarness({ humans:[],aiPlayers:[3,4],nativeReturn:3 });
+  await h.recover();
+  assert.equal(h.state.player,3);
+  assert.deepEqual(h.calls.slice(-2),[['human',3],['local',3]]);
+  assert.deepEqual(h.errors,[]);
+});
+test('failed human ownership restoration retains the interrupted-session marker despite matching IDs', async () => {
+  const saved = JSON.stringify({ player: 3 });
+  const h = recoveryHarness({ saved, active: false, aiPlayers: [3] });
+  h.state.player = h.state.observer = 3;
+  h.api.setAsHuman = player => h.calls.push(['human', player]);
+  await h.recover();
+  assert.equal(h.sessionStore.get(), saved);
+  assert.match(h.errors[0], /control was not restored/);
+});
 test('absolute target dates map exactly to BCE/CE years, seasons and months within the current Age', () => {
   for (const [age, year, part, turn] of [
     ['AGE_ANTIQUITY', '4000 BCE', 0, 1], ['AGE_ANTIQUITY', '-1', 0, 4000], ['AGE_ANTIQUITY', '1 CE', 0, 4001],
@@ -153,7 +256,7 @@ function panelHarness(overrides = {}) {
   const document = { body: element(), createElement: element, createElementNS: element,
     addEventListener(type, fn) { if (!listeners.has(type)) listeners.set(type, []); listeners.get(type).push(fn); } };
   const panel = createSkipAheadPanel({ document, scale: n => n, getBounds: () => ({ width: 1000, height: 800 }),
-    getState: () => h.state, engine: h.engine, getApi: () => h.api, getOverlayActive: () => false,
+    getState: () => h.state, engine: h.engine, getApi: () => h.api,
     reportError: message => errors.push(message), onFinished: state => finished.push(state) });
   const all = (root = document.body) => [root, ...root.children.flatMap(child => all(child))];
   const byId = id => all().find(el => el.id === id);
@@ -177,11 +280,13 @@ test('target-year input and season slider synchronize, begin exact native autopl
   assert.equal(h.panel.element.children[1].style.display, 'none');
   assert.equal(h.byLabel('Restore Skip Ahead').getAttribute('aria-expanded'), 'false');
   assert.equal(h.byLabel('Stop').style.display, 'block');
-  assert.equal(h.panel.pauseElement.style.display, 'flex'); assert.equal(input.disabled, true);
-  h.fire(h.panel.pauseElement, 'keydown', { key: 'Enter' }); assert.equal(h.panel.controller.state.paused, true);
+  assert.ok(h.panel.element.children[0].children.includes(h.byLabel('Pause')));
+  assert.deepEqual(h.document.body.children, [h.panel.element]);
+  assert.equal(input.disabled, true);
+  h.fire(h.byLabel('Pause'), 'keydown', { key: 'Enter' }); assert.equal(h.panel.controller.state.paused, true);
   h.fire(h.byLabel('Stop'), 'keydown', { key: 'Enter' });
   assert.equal(h.panel.controller.state.phase, 'stopped'); assert.equal(input.disabled, false);
-  assert.equal(h.panel.pauseElement.style.display, 'none'); assert.equal(h.finished.length, 1);
+  assert.equal(h.byLabel('Pause').style.display, 'none'); assert.equal(h.finished.length, 1);
   assert.deepEqual(h.errors, []);
 });
 test('month and year sliders support keyboard and dragging; invalid or past custom dates cannot start autoplay', () => {
@@ -242,7 +347,7 @@ test('native failures restore the minimized panel and show an explicit error ins
   h.fire(h.byLabel('Begin Autoplay'), 'keydown', { key: 'Enter' });
   assert.equal(h.panel.element.children[1].style.display, 'none');
   h.api.setPause = () => { throw new Error('pause failed'); };
-  h.fire(h.panel.pauseElement, 'keydown', { key: 'Enter' });
+  h.fire(h.byLabel('Pause'), 'keydown', { key: 'Enter' });
   assert.equal(h.panel.controller.state.phase, 'error');
   assert.equal(h.panel.element.children[1].style.display, 'block');
   assert.equal(h.byLabel('Minimize Skip Ahead').getAttribute('aria-expanded'), 'true');

@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import vm from 'node:vm';
+import { damageLoss } from '../anthroprocenia/ui/units/anthroprocenia-supply.js';
 const source = await readFile(new URL('../anthroprocenia/ui/units/anthroprocenia-unit-damage.js', import.meta.url), 'utf8');
 function fixture() {
   const handlers = new Map(), timers = new Map(), events = [], registered = [], removed = [];
@@ -18,6 +19,7 @@ function fixture() {
   const carrier = { id: { owner: 0, id: 2 }, isOnMap: true, location: { x: 6, y: 7 }, Health: { maxDamage: 100 } };
   const roster = [unit, carrier];
   const context = vm.createContext({
+    damageLoss,
     WorldAnchorTextManager: { instance: { Root: root } },
     engine: { on: (name, callback) => handlers.set(name, callback) },
     Units: { get: id => roster.find(unit => JSON.stringify(unit.id) === JSON.stringify(id)) },
@@ -33,7 +35,7 @@ function fixture() {
     Date: { now: () => time }, clearTimeout: id => timers.delete(id),
     setTimeout: (callback, delay) => { const id = ++nextTimer; timers.set(id, { callback, time: time + delay }); return id; }
   });
-  vm.runInContext(source.replace(/^import .*;\r?\n/gm, '').replace(/^export /gm, ''), context);
+  vm.runInContext(source.replace(/^import .*;\r?\n/gm, '').replace(/^export \{.*\};\r?\n/gm, '').replace(/^export /gm, ''), context);
   function advance(duration) {
     const end = time + duration;
     while (true) {

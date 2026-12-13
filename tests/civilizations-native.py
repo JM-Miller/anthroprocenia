@@ -261,7 +261,7 @@ for project in development_projects:
           target + ": text and project art registered")
 
 land_privateers = {
-    "antiquity": ("RAIDER", "NODE_TECH_AQ_BRONZE_WORKING"),
+    "antiquity": ("RAIDER", None),
     "exploration": ("HIGHWAYMEN", "NODE_TECH_EX_HERALDRY"),
     "modern": ("PARTISAN", "NODE_TECH_MO_INDUSTRIALIZATION"),
 }
@@ -280,10 +280,14 @@ for age, (key, node) in land_privateers.items():
         check(all(unit[field] == corsair[field] for field in ["CanTrain", "CanPurchase", "MustPurchase"]),
               target + ": same native purchase-only gates as Corsairs")
     check(unit["TraitType"] is None, target + ": all civilizations")
-    unlock = one(game, "SELECT * FROM ProgressionTreeNodeUnlocks WHERE TargetType=?", target)
-    check(unlock["ProgressionTreeNodeType"] == node and unlock["UnlockDepth"] == 1
-          and unlock["RequiredTraitType"] is None, target + ": correct common technology unlock")
-    one(game, "SELECT * FROM ProgressionTreeNodes WHERE ProgressionTreeNodeType=?", node)
+    if node is None:
+        check(not game.execute("SELECT 1 FROM ProgressionTreeNodeUnlocks WHERE TargetType=?", (target,)).fetchall(),
+              target + ": available from the beginning")
+    else:
+        unlock = one(game, "SELECT * FROM ProgressionTreeNodeUnlocks WHERE TargetType=?", target)
+        check(unlock["ProgressionTreeNodeType"] == node and unlock["UnlockDepth"] == 1
+              and unlock["RequiredTraitType"] is None, target + ": correct common technology unlock")
+        one(game, "SELECT * FROM ProgressionTreeNodes WHERE ProgressionTreeNodeType=?", node)
     one(game, "SELECT * FROM Unit_Abilities WHERE UnitType=? AND UnitAbilityType='ABILITY_ANTHRO_PIRATE'", target)
     one(game, """SELECT * FROM TypeTags t JOIN UnitClass_Abilities c ON t.Tag=c.UnitClassType
         WHERE t.Type=? AND c.UnitAbilityType='ABILITY_ANTHRO_PIRATE'""", target)

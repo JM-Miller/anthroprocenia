@@ -1,0 +1,15 @@
+StbImageSharp 2.30.16
+Source revision: 125af70cb557033f2c46aec8e82eaaf72ac49817
+https://github.com/StbSharp/StbImageSharp
+The source README declares "Public Domain or MIT"; this distribution uses the
+public-domain option.
+https://github.com/StbSharp/StbImageSharp/blob/125af70cb557033f2c46aec8e82eaaf72ac49817/README.md#license
+
+StbTrueTypeSharp 1.26.13
+Source revision: 5985efcf9ae295508cda180a15dfcf11ba18578d
+https://github.com/StbSharp/StbTrueTypeSharp
+The source README declares "Public Domain".
+https://github.com/StbSharp/StbTrueTypeSharp/blob/5985efcf9ae295508cda180a15dfcf11ba18578d/README.md#license
+
+Both projects are managed ports of public-domain stb libraries:
+https://github.com/nothings/stb

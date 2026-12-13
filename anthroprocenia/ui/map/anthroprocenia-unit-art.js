@@ -68,6 +68,9 @@ export const UNIT_ART_DONORS = {
   "UNIT_ANTHRO_INNU_1": "UNIT_ARCHER",
   "UNIT_ANTHRO_INNU_2": "UNIT_ARCHER",
   "UNIT_ANTHRO_INNU_3": "UNIT_SCOUT",
+  "UNIT_ANTHRO_OSHARA_1": "UNIT_SLINGER",
+  "UNIT_ANTHRO_OSHARA_2": "UNIT_ARCHER",
+  "UNIT_ANTHRO_OSHARA_3": "UNIT_SCOUT",
   "UNIT_ANTHRO_FLORENCE_1": "UNIT_SWORDSMAN",
   "UNIT_ANTHRO_FLORENCE_2": "UNIT_MAN_AT_ARMS",
   "UNIT_ANTHRO_FLORENCE_3": "UNIT_PIKEMAN",
@@ -251,7 +254,11 @@ export const UNIT_ART_DONORS = {
   "UNIT_ANTHRO_HAIDA_1": "UNIT_LINE_INFANTRY",
   "UNIT_ANTHRO_HAIDA_2": "UNIT_RIFLEMAN",
   "UNIT_ANTHRO_HAIDA_3": "UNIT_INFANTRY_COMPANY",
-  "UNIT_ANTHRO_HAIDA_4": "UNIT_EXPLORER"
+  "UNIT_ANTHRO_HAIDA_4": "UNIT_EXPLORER",
+  "UNIT_ANTHRO_APACHE_1": "UNIT_LINE_INFANTRY",
+  "UNIT_ANTHRO_APACHE_2": "UNIT_RIFLEMAN",
+  "UNIT_ANTHRO_APACHE_3": "UNIT_INFANTRY_COMPANY",
+  "UNIT_ANTHRO_APACHE_4": "UNIT_EXPLORER"
 };
 export const CIVILIZATION_BACKGROUNDS = {
   "anthro_britons": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_britons.png",
@@ -274,6 +281,7 @@ export const CIVILIZATION_BACKGROUNDS = {
   "anthro_nahuatl": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_nahuatl.png",
   "anthro_algonquin": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_algonquin.png",
   "anthro_innu": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_innu.png",
+  "anthro_oshara": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_oshara.png",
   "anthro_florence": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_florence.png",
   "anthro_pueblo": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_pueblo.png",
   "anthro_dutch": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_dutch.png",
@@ -319,7 +327,8 @@ export const CIVILIZATION_BACKGROUNDS = {
   "anthro_haiti": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_haiti.png",
   "anthro_brazil": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_brazil.png",
   "anthro_guatemala": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_guatemala.png",
-  "anthro_haida": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_haida.png"
+  "anthro_haida": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_haida.png",
+  "anthro_apache": "fs://game/anthroprocenia/art/civilizations/scenes/scene_anthro_apache.png"
 };
 export const CUSTOM_CIV_EMBLEM_CHOICES = {
   "ANTHRO_BRITONS": [
@@ -680,6 +689,24 @@ export const CUSTOM_CIV_EMBLEM_CHOICES = {
     {
       "name": "Seasonal Gathering",
       "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_innu.png"
+    }
+  ],
+  "ANTHRO_OSHARA": [
+    {
+      "name": "Oshara Storage Cist",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_oshara_1.png"
+    },
+    {
+      "name": "Oshara Basket Makers' Shelter",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_oshara_2.png"
+    },
+    {
+      "name": "Oshara Grinding Camp",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_oshara.png"
+    },
+    {
+      "name": "Oshara Canyon-Head Camp",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_oshara.png"
     }
   ],
   "ANTHRO_FLORENCE": [
@@ -1508,6 +1535,24 @@ export const CUSTOM_CIV_EMBLEM_CHOICES = {
     {
       "name": "Cedar Waterfront",
       "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_haida.png"
+    }
+  ],
+  "ANTHRO_APACHE": [
+    {
+      "name": "Gowa",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_apache_1.png"
+    },
+    {
+      "name": "Basket Weavers' Ramada",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/building_anthro_apache_2.png"
+    },
+    {
+      "name": "Mescal Roasting Pit",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/improvement_anthro_apache.png"
+    },
+    {
+      "name": "Gota",
+      "texture": "fs://game/anthroprocenia/art/civilizations/icons/quarter_anthro_apache.png"
     }
   ]
 };

@@ -100,7 +100,7 @@ test('military formations require battle this turn and dissolve immediately at t
 test('combat participation records both surviving units, roundtrips and does not spill into another turn or age', () => {
   const units = [{ owner: 0, location: { x: 0 } }, { owner: 1, location: { x: 1 } }, { owner: 1, location: { x: 2 } }];
   const saved = new Map(), ctx = context(['readUnits', 'recordUnitBattle'], {
-    Game: { age: 0, turn: 7 }, unitCombatTurns: new Map(), unitFormationOperations: new Map(), lastUnitPlot: new Map(),
+    Game: { age: 0, turn: 7 }, unitCombatTurns: new Map(), unitFormationOperations: new Map(), lastUnitPlot: new Map(), unitMovementPaths: new Map(),
     frameIndex: (age, turn) => age === 0 && turn === 7 ? 0 : -1,
     OBJ_UNITS: 'units', getCatalog: () => ({ getObject: () => ({ read: key => saved.get(key) }) }),
     MAX_PLAYER_ID: 1, Players: { get: owner => ({ Units: { getUnitIds: () => units.flatMap((unit, id) => unit.owner === owner ? [{ id }] : []) } }) },
@@ -235,7 +235,7 @@ test('recorded unit activity survives roundtrip and old unit records stay compat
   const units = [11, 12, 13, 14, 15, 16, 99].map((activityType, id) => ({ activityType, owner: 1, location: { x: id }, type: 0 }));
   const ctx = context(['unitFormationState', 'readUnits', 'recordUnitFormationActivity'], {
     UnitActivityTypes, UnitOperationTypes: { FORTIFY: 100 }, unitFormationOperations: new Map(), lastUnitPlot: new Map(),
-    Game: { age: 0, turn: 1 }, frameIndex: () => -1, unitCombatTurns: new Map(),
+    Game: { age: 0, turn: 1 }, frameIndex: () => -1, unitCombatTurns: new Map(), unitMovementPaths: new Map(),
     MAX_PLAYER_ID: 1, Players: { get: pid => pid === 1 ? { Units: { getUnitIds: () => units.map((_, id) => ({ id })) } } : null },
     Units: { get: id => units[id.id] }, GameplayMap: { getIndexFromLocation: loc => loc.x },
     unitStrengthBonusPercent: () => 0, unitTypeIndex: () => 0, unitHealthPercent: () => 100,

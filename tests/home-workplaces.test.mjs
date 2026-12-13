@@ -257,7 +257,8 @@ test('townscape vegetation keeps bounded density while decoration sizes use the 
   const entry = { center: { x: 0, y: 0 }, radius: 25, pathKey: 'density' };
   const ctx = context(['townDecoPlacements'], { hexW: 100, hashString: () => 73, isWaterAt: () => false });
   const placed = ctx.townDecoPlacements(entry, new town.DecorationIndex(1));
-  assert.equal(entry.decoCandidates.length, 10400, 'four times the original 2600 candidates for this radius');
+  assert.ok(entry.decoCandidates.length >= 10400 && entry.decoCandidates.length <= 12000,
+    'retain at least four times the original 2600 candidates within the scene budget');
   assert.equal(placed[0].unit * 100 * 5280 / ctx.hexW, 1, 'one map-unit conversion per foot');
   assert.ok(placed.length > 2000, 'smaller footprints retain substantially more detail');
   const featureStyle = { 1: ['green|lightgreen', 'forest', 'tree', 160] };

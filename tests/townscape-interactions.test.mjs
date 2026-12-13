@@ -38,6 +38,7 @@ test('the intact playback module initializes Map View and automatic opening with
       const context = vm.createContext({ document, window, setTimeout: () => 1, setInterval: () => 1,
         clearTimeout() {}, clearInterval() {}, engine: { on: name => hooks.push(name), off() {} },
         GameplayMap: {}, Players: {}, PlayerIds: { NO_PLAYER: -1 },
+        Configuration: { getGame: () => ({ getValue: () => '' }) },
         GameInfo: { Civilizations: [{ CivilizationType: 'CIVILIZATION_ROME', Name: 'Rome', Adjective: 'Roman',
           StartingCivilizationLevelType: 'CIVILIZATION_LEVEL_FULL_CIV' }] },
         UI: { isInGame: () => true },

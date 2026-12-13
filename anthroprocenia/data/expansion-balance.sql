@@ -1,8 +1,9 @@
 -- Native progression percentages are integers: 3% is the selected approximation to 20% / 8.
--- No minimum settlement population gates founder training: realistic-speed growth pacing
--- otherwise locks every civilization out of settlers for the first hundreds of turns.
+-- Founders need a home settlement of two population. Realistic growth pacing
+-- (realistic-growth.sql) adds a resident about every ten years, so the gate
+-- clears within the first decades instead of locking founders out for centuries.
 UPDATE Units
-SET PrereqPopulation = 0
+SET PrereqPopulation = 2
 WHERE EXISTS (SELECT 1 FROM TypeTags WHERE Type = Units.UnitType AND Tag = 'UNIT_CLASS_CREATE_TOWN');
 UPDATE Units
 SET CostProgressionParam1 = 3

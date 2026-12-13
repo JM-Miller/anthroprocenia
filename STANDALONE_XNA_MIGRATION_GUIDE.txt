@@ -1,0 +1,1867 @@
+ANTHROPROCENIA: A BEGINNER'S GUIDE TO A STANDALONE C# / XNA GAME
+=============================================================
+
+Guide baseline: 12 December 2026; Anthroprocenia source manifest v167.
+Document type: living migration specification with an early standalone prototype.
+Paths in this guide are relative to the repository root unless stated otherwise.
+
+THE GOAL, IN ONE SENTENCE
+-------------------------
+Build an original standalone historical strategy game that keeps Anthroprocenia's
+features and provides independently implemented equivalents of the Civilization
+VII gameplay features in an explicitly recorded reference version.
+
+This is a new game-engine project, not a way to make the current mod run by
+changing a few imports. XNA provides graphics, input, sound and a game loop.
+It does NOT provide cities, research, diplomacy, AI, saves or a strategy engine.
+Those systems must be written, tested and supplied with independently usable data.
+
+Standalone now contains a small working C#/MonoGame vertical slice. It is not
+full parity; see Standalone\README.txt and Standalone\FEATURE_PARITY.txt for the
+implemented subset and remaining gaps. The current mod remains a separate product.
+
+CONTENTS
+---------
+  0. Keep this guide current
+  1. Understand what can and cannot be carried across
+  2. Choose literal Microsoft XNA or an XNA-compatible modern framework
+  3. Establish the exact feature-parity target
+  4. Inventory the existing project and all its dependencies
+  5. Organize the new solution
+  6. Build a tiny working game before porting everything
+  7. Replace the native API and event services
+  8. Build the authoritative world and deterministic turn engine
+  9. Replace databases, generators, modifiers and localization
+ 10. Rebuild maps, geography, historical starts and the editor
+ 11. Rebuild settlements, economy and research
+ 12. Rebuild units, combat, transport and logistics
+ 13. Rebuild diplomacy, subject states and complete negotiations
+ 14. Rebuild the AI instead of copying its tuning numbers
+ 15. Preserve Anthroprocenia's history, names and living population
+ 16. Replace Gameface, SVG and the native world renderer
+ 17. Replace artwork, animation, audio and narration dependencies
+ 18. Build saves, replay, networking and player switching
+ 19. Cover the rest of Civilization VII's feature families
+ 20. Port safely: one complete feature at a time
+ 21. Test parity, correctness and performance
+ 22. Follow the staged development roadmap
+ 23. Package a genuinely independent game
+ 24. Maintain the feature/dependency register
+ 25. Troubleshooting and common mistakes
+ 26. First work sessions: a simple ordered checklist
+ 27. References and how to update them
+
+
+0. KEEP THIS GUIDE CURRENT
+==========================
+
+This is the canonical standalone-migration guide for this repository.
+Update it in the SAME change that adds or changes an Anthroprocenia feature,
+native dependency, important limitation, content pipeline or acceptance test.
+Do not wait for a future standalone implementation to update the plan.
+
+For each such change:
+1) Identify the affected section and feature ID in section 24.
+2) Describe the current behavior, including exceptions and multiplayer limits.
+3) Update its source paths, standalone replacement and acceptance check.
+4) Update its status: source-only, planned, prototype, verified, or blocked.
+5) Separate actual implementation from user-requested but unfinished behavior.
+6) Add new native APIs/assets/services to the dependency inventory.
+7) Update the baseline/date when the reference source or parity target changes.
+8) Keep README.md and MODDING_GUIDE.txt pointing to this file.
+
+The maintenance rule is a contributor workflow, not an installed background
+watcher. A file cannot update itself or observe future changes automatically.
+An automated coverage check can be added later; see section 24.
+
+Current status:
+- Standalone game: early independent MonoGame DesktopGL prototype implemented.
+  Windows self-contained publication: Standalone\publish.ps1.
+  Client: Standalone\src\Anthro.Client.Xna; core: Standalone\src\Anthro.Core.
+  New campaigns have 300 real peoples (one human, 299 AI), each with Founder and
+  Guard rather than a pre-founded settlement. Includes movement/combat,
+  founding/economy, branching research, simple AI, history and save/load.
+  Each turn now advances one month, including beyond 1975 in the final era.
+  Production is divided by 12 * round(sqrt(former years per turn)), a compromise
+  between annual output and unchanged historical build times. Integer fractional
+  work survives saves and succession; other yield pacing is unchanged.
+  The highlighted engraved council seal toggles AI command of the human people,
+  advancing one month per second. Menus/orders, history, help, lost focus,
+  succession, victory and errors stop autoplay; loading never resumes it.
+  Production/commissioning now costs 4x the prior work; Founders/Settlers start
+  at 8x with settlement-count escalation. Initial Founders remain free, and
+  monthly production scaling is not multiplied again.
+  StrategicSystems.cs persists flat overlord/subject oaths, real seeded
+  negotiations/concessions, release and independence-war handling, mutual access,
+  legal subject war obligations and once-per-round fractional 5% tribute.
+  The shared diplomatic scroll starts with no selected submission term and
+  enforces one direction; release/independence use explicit confirmation.
+  Food/Work tribute goes to the oldest hold; Influence/Happiness and native
+  endeavors remain absent. Naval hulls now carry separate military/civilian
+  cargo, including nested Supply Lines. Food-first finite attrition, nonstacking
+  packed support, actual weapons expenditure and save validation are implemented.
+  Empty lines and packed lines grant no attrition immunity or deployed aura.
+  Territory protection is nearest-hold/radius-two, not native plot ownership.
+  AI logistics remain bounded local loading/deployment/escort decisions.
+  It does NOT implement the full mod or Civ VII feature set.
+- The active UI uses rounded transparent glass, Kalam handwriting, Uncial
+  Antiqua headings and sixteen newly generated engraved icon masks. The fonts'
+  OFL notices and asset provenance are retained. Dark slate and pale shadowed
+  lettering dominate; terrain and faction colors retain their map meaning.
+  No Civ VII art is used.
+  The executable icon and SDL title-bar/taskbar icon use the same menu-compass
+  mask. prepare-art.py derives a multi-size ICO and an embedded Icon.bmp;
+  preserve both routes instead of changing only the executable icon.
+- StartupSplash.cs presents the placeholder studio seal and a separate
+  hand-lettered Anthroprocenia title with timed fade-in/hold/fade-out, once per
+  process before the menu. Input may shorten a hold but still fades the screen
+  out. Bounded smoke-render checks bypass the intro; normal-launch acceptance
+  must observe both screens and the eventual menu.
+- OptionalPresentation.cs contains disabled code for rigid 3D leaders/backgrounds.
+  OptionalAudio.cs contains disabled centralized main-menu/war/peace music and
+  UI interaction, modal/menu, scrolling/drag, text input and outcome effects.
+  Assets\AudioCatalog.json is the single
+  source of truth for cue-to-folder routing; publishing creates its Content
+  folders from that registry. Music uses SongProcessor plus streaming sidecars;
+  effects use SoundEffectProcessor. All caller hooks remain commented out.
+  State observers cover keyboard and map-selection popup changes; continuous
+  input sounds are rate-limited and animation frames never generate sounds.
+  These examples and their hooks can be compile-checked without
+  enabling them; actual models, music and pipeline-built content are not included.
+- The intended parity target is the combined Civ VII + Anthroprocenia experience,
+  with original replacement assets and the new glass interface.
+- A local main menu and setup now select Earthlike, Half-Scale (the renamed
+  128 x 128 Colossal Earth) or Full Scale (249 x 249). Fixed Earth masks are
+  independently rasterized from pinned Natural Earth land/lake polygons; shared
+  geographic coast/lake/river vectors decorate the tiles. They are not satellite
+  photographs or Civ VII art. All maps render in Gall-Peters, standard parallels
+  +/-45 degrees, physical full-world width/height pi/2. Hexes stretch accordingly.
+- Setup includes nine custom eras, starting civilizations and inspectable kits.
+  At boundaries the player chooses a successor while the AI selects one; cities,
+  built heritage buildings, recruited companies, history and inherited traditions
+  persist. The 252-entry roster retains the requested spellings and deduplicates
+  the repeated Early Medieval Lithuanians. CIVILIZATION_KITS.txt documents the
+  supported prototype adaptations, not a completed native modifier translation.
+- All 252 kits have curated historical settlement lists; capitals and major
+  centers lead where attested. SETTLEMENT_NAME_SOURCES.txt records the sources
+  and caveats for archaeological/nonurban cultures rather than inventing capitals.
+- Standalone content is imported from editable XML in the Data folder beside the
+  executable, copied to build/test/published output. Existing roster IDs, stats,
+  effects and historical/settlement datasets are preserved; changes reload after
+  restarting rather than requiring a C# rebuild. Missing/malformed XML, duplicate
+  IDs, invalid enums/references or prerequisite cycles fail with diagnostics,
+  never a hardcoded fallback. CONTENT_XML.txt documents the authoritative schemas.
+  XML content is independent of the native database schema; mechanics remain C#.
+- Construction.xml defines legacy project/research costs, Granary/Market bonuses
+  and new buildable Commons/Exchange districts and a Civic Quarter. Municipal
+  prerequisites are enforced; actual scaled monthly work or gold commissions
+  complete them. Built IDs/effects persist in saves and through conquest, enter
+  hold yields/tribute and render in street-level townscapes. Districts and quarters
+  are settlement improvements, not a separate hex placement/adjacency engine.
+  Acceptance must cover edited XML taking effect, preserved catalog snapshots,
+  missing/invalid data diagnostics, references/cycles, building cost/yield parity,
+  district/quarter prerequisites, completion, saves, costs and townscape rendering.
+- Five branching trees include technologies, civics, civilization successors,
+  typed units, retained Guard equipment and governments. Research spends actual science/
+  culture banks with era/AND prerequisites. Civic policies and governments enact
+  atomically within legal slots, once per turn; AI also researches and reforms.
+  See PROGRESSION.txt. These are bounded original effects, not native-effect
+  parity, typed policy slots, masteries or a complete native unit roster.
+- The expanded catalog contains 695 nodes:
+  121 technologies, 65 civics, 252 civilizations, 221 typed unit entries,
+  18 retained legacy equipment upgrades and 18 governments.
+  Requested ten-step chains map to eras 0-7 followed by two final-era steps;
+  cross-tree and AND/OR prerequisites are explicit, with geographically scoped
+  New World alternatives. New technologies grant actual supported bonuses,
+  and new civics participate in the existing government/policy rules.
+  CivilizationLineages.cs / CIVILIZATION_LINEAGES.txt replace arbitrary
+  index-derived ancestors with 222 curated cultural/political links, allowing
+  multiple/non-adjacent predecessors and documented uncertain regional ties.
+  LineageView.cs renders interactive scrollable predecessor/successor ranks.
+  No exclusive biological ancestry or unsupported direct descent is claimed.
+  Acceptance includes scoped alternatives, retained unlocks, cross-tree
+  prerequisites, real yields, all typed node references and lineage acyclicity.
+- UnitRoster.cs / UnitRules.cs implement the 219-choice nine-era roster as
+  original playable prototype statistics, roles, homeland variants and era
+  foundation-research gates. Typed recruitment/completion preserves IDs;
+  combat uses actual armor, anti-mounted/siege modifiers and range.
+  Land/coastal/ocean/air movement, water launches, capacity-checked loading,
+  troop/supply holds, recon sight, road repair, pillaging and consumable
+  production/tool/equipment shipments have real command effects.
+  Legacy empty TypeId behavior remains compatible; strict validation covers
+  typed identity, placement and cargo in both live state and history.
+  UnitRosterFrontend.cs exposes legal contextual orders and compact statistics.
+  UNIT_ROSTER.txt records exact balancing, APIs and unsupported native families.
+  The 219 era-roster types now include two additional logistics types.
+  UnitRosterFrontend.cs exposes shared military/civilian cargo classification,
+  actual scaled work prices, carriers and supply state. Supply Lines trace their
+  radius-one perimeter when selected; packed lines emit no perimeter/aura.
+  Full air missions/fuel, submarine stealth, complete commander promotions,
+  resource markets and full native logistical/effect parity remain open.
+- Icon-aware company/hold selection opens contextual legal-order scrolls, with
+  stacked selectors and pagination. Arrow keys pan, Home shows the full atlas,
+  and company focus returns to owned units. Territorial colors are cached;
+  coastline ink is dark and distant river linework is omitted to reduce noise.
+- Earthlike setup sizes are 128 x 128, 192 x 128 and 249 x 249 to accommodate
+  300 starts. Every AI actor receives a real turn; conquest requires defeating
+  all remaining opponents, not just the first defeated rival.
+- Working local menu services include resume/new/load, archives, preferences,
+  tutorial, credits and a local chronicle ledger. Additional Content is a catalog,
+  not a storefront; XML definitions load at startup, not through that panel.
+  Legends has no cross-campaign unlock/memento system.
+  Multiplayer UI and functionality are deliberately excluded by user request.
+- Large-world saves allow up to 192 MiB, retaining up to 40 snapshots; map kind,
+  dimensions, chronology, civilization identities and kit state are validated.
+- All kits now use 252 explicit homeland anchors. New-spawn identities come only
+  from the selected era's curated roster; geographic qualifiers derived from
+  placed homelands distinguish repeated kits among the 300 peoples.
+  Starts use nearest available Peters-projected land with three-hex spacing.
+  Undated auxiliary identities remain valid for legacy records, not new spawns.
+  Archaeological category suffixes are omitted from displayed names. Existing
+  identities/sites survive loading, while succession uses the new era's roster.
+  Chronology and archaeological interpretation caveats remain documented separately.
+- The atlas fills the viewport. Dark-backed overlays hold trees, government,
+  diplomacy, Chronicle, visibility and pause. Contextual orders use a small,
+  translucent vertical panel on the left. Shared draggable/clickable scrollbars
+  replace previous/next navigation in lists, branches and the Chronicle timeline.
+  Tracks span their content panels in the matching direction: vertical for
+  lists, horizontal for lineage branches and era/time selection. List content translates continuously with
+  matching clipped hit targets. Wheel/track input eases; dragging is continuous.
+  Era/time selectors keep discrete meanings with animated handles.
+- Hover tooltips explain each button's action, including unavailable choices,
+  with compact glass presentation and subtle fades.
+- UiMotion.cs / UiAnimations.cs apply quick subtle fades, seven-pixel entrance
+  slides and slight zoom to complete menu/HUD/popup surfaces; outgoing snapshots
+  fade separately without restarting at full opacity. Hover lighting and notices
+  ease as well. Inverse-transformed pointers keep animation and hit testing
+  synchronized; logical-size render targets preserve clipping.
+- Visible water has a uniform ocean tone, shared by the beyond-map background.
+  Horizontal panning wraps across rendered world copies. Zoom-out stops at the
+  complete viewport height; macro and street cameras clamp full polar view
+  extents. Strong faction-color washes replace weak tint. No black per-tile
+  footprint strokes or universal orange war-front edges. Political frontiers now
+  fade inward in darker shades of each realm's own territory color, with borders
+  enabled by default. Civilization seals are pure black/white chosen by sRGB
+  contrast. CountryLettering.cs / CountryNamesView.cs provide white, realm-aligned
+  one/two-line arches in bundled OFL-licensed Lato with a gradient black shadow.
+  Other interface fonts remain unchanged. Preferred large lettering
+  shrinks as a complete name until every glyph and shadow fits the civilization's
+  visible owned land, never extending over water or foreign territory.
+  Realms below four visible land plots or 160 square screen pixels, or with no
+  readable fit, omit names. Partially clipped lettering stays drawn; offscreen anchors move to
+  visible owned land. Fog and explicit layer settings remain authoritative.
+- All 43 native visibility categories now have original prototype backing:
+  human fog/exploration, approximate geographic partitions/names/rivers, passive
+  resource/wonder yields, relations/trade, movement trails, bounded disasters
+  and population-derived townscapes/crowds. WORLD_SYSTEMS.txt records caps and
+  limits; subject oaths and independence are implemented but native endeavor and
+  diplomatic-attitude simulation remain absent.
+- SubtileGeometry.cs / SubtileView.cs extend chart zoom through continuous hex
+  grids 10 miles, 1 mile, 500 feet, 50 feet and 5 feet across the flats.
+  The parent distance depends on chart width; sizes are nominal, not exact
+  local survey distances at all Gall-Peters latitudes. Whole finer hexes sample
+  parent ownership at their centers; ten-across exact regular-hex nesting is
+  geometrically impossible. Only visible cells are generated, with a 4096
+  candidate guard and double-precision camera-relative coordinates.
+  Readonly buildings/streets/walkers derive from actual settlement projects,
+  roads and population, not a second economy. Zoom alone gently approaches
+  visible settlements/hearths; manual panning overrides it. Townscape elements
+  are hidden until 50-foot/5-foot street-level detail. No editable microtile placement,
+  individual family simulation or five-foot strategic orders are claimed.
+  See SUBTILE_TOWNSCAPES.txt. Acceptance must exercise every scale, seam panning,
+  mouse-anchor zoom, project/population changes, layer switches and unchanged
+  authoritative state, plus compact panel and scrollbar pointer interactions.
+  Verify partially visible scrolled rows cannot receive out-of-window clicks,
+  continuous content/thumb coupling, glass contrast/corners/text shadows,
+  ocean/background agreement, the full-height zoom-out cap and polar pan bounds,
+  seamless horizontal wrap and white shadowed rotated/two-line labels contained
+  inside thin/concave realms, including their coasts and foreign borders,
+  low-zoom borders and street-only townscape visibility. Enabled audio callers
+  must compile, but playback acceptance still requires licensed compiled assets.
+  Exercise rapid menu changes, mid-transition reversal, elapsed-time independence
+  and matching pointer transforms; transitions must settle without overshoot.
+- Existing Anthroprocenia: the source product to inventory and preserve.
+- Selectable alliance/endeavor/research/unit-gift negotiation terms: unfinished
+  in the current mod. Preserve their requirements, not a false claim of delivery.
+- Custom PNG paintings in Classic Leader Screens' native 3D backgrounds:
+  unfinished in the current mod. Standalone artwork needs its own implementation.
+- Some existing native effects and multiplayer paths still await live acceptance.
+  Passing a mock/schema test does not upgrade their status to native-verified.
+
+
+1. UNDERSTAND WHAT CAN AND CANNOT BE CARRIED ACROSS
+================================================
+
+Think of the current mod as an extension attached to someone else's house.
+The standalone game needs its own foundations, plumbing and electricity.
+The mod's map panels and history are valuable, but are not those foundations.
+
+Four categories of existing material:
+
+A. Logic that can often be translated
+   Geography partitions, calendar calculations, country-name rules, deterministic
+   population helpers, history reconstruction, map geometry and many test cases.
+   Translate JavaScript to C# and retain input/output behavior where appropriate.
+
+B. Rules that need a new implementation
+   SQL/XML changes to city growth, movement, research, traits, AI and effects.
+   These describe what Civ VII should do; they do not contain its execution engine.
+
+C. Adapters that should be replaced, not copied literally
+   GameInfo, GameTutorial, PlayerOperations, UI controls, native selection,
+   native camera hooks, WorldUI assets and Civ VII save integration.
+
+D. Material needing a rights/provenance decision
+   Artwork, fonts, meshes, recordings, quotations, source geography, third-party
+   mod contributions, native icons, native text and imported data.
+
+Build original equivalents of general mechanics. Do not copy Civilization VII's
+engine, binaries, proprietary implementation, protected writing, character models,
+music, voice recordings, interface artwork or branding.
+Do not bypass DRM, encryption, access controls or account services.
+
+The repository's LICENSE is MIT for covered material. That does not establish
+ownership of every imported asset or grant rights to Firaxis/2K/Microsoft content.
+Keep required notices and audit individual assets and third-party contributions.
+Use original or separately licensed replacements where clearance is absent.
+Get appropriate licensing advice before distributing a commercial release.
+
+Use "feature-equivalent" to mean comparable player capabilities and rules.
+It does not mean a pixel-identical interface or reuse of the original game's art.
+Historical facts can inform original designs and text; do not copy a proprietary
+Civilopedia, complete expressive database or collection of descriptions wholesale.
+
+There are THREE independent completion questions:
+1) Can the game simulate the requested mechanics?
+2) Does it preserve Anthroprocenia's observable behavior and content coverage?
+3) Can it build and run without a Civilization VII installation or its assets?
+All three must pass.
+
+
+2. CHOOSE LITERAL MICROSOFT XNA OR A MODERN COMPATIBLE FRAMEWORK
+==============================================================
+
+The user-requested target is a custom Microsoft XNA C# game.
+There are two distinct ways to interpret that target. Do not silently substitute
+one for the other when implementation begins.
+
+ROUTE A: ACTUAL MICROSOFT XNA GAME STUDIO 4.0 REFRESH
+---------------------------------------------------
+Choose this if using Microsoft's original framework is a strict requirement.
+
+Microsoft's download instructions specify Visual Studio 2010 and list Windows
+XP/Windows 7. The download's recent publication date does not turn the old
+framework into a modern supported development stack.
+
+Beginner steps:
+1) Obtain the original tools and appropriate licenses from legitimate sources.
+2) Use a separate legacy development environment; do not downgrade this working
+   repository's tools or weaken the security of a main development machine.
+3) If using an old operating-system VM, isolate it and avoid untrusted downloads.
+   First verify that its graphics acceleration can actually run XNA.
+4) Install Visual Studio 2010, then XNA Game Studio 4.0 Refresh as documented.
+5) Create a Windows Game (4.0) C# project and run an empty window.
+6) Confirm the intended build architecture, graphics profile and redistributable.
+7) Make a reproducible build from a clean copy before porting any large feature.
+
+Important limitations:
+- Treat C# 4 / .NET Framework 4-era compatibility as the baseline unless a
+  specific newer compiler/runtime combination has been separately proven.
+- Modern records, file-scoped namespaces, System.Text.Json and recent .NET
+  project instructions are not drop-in features of this route.
+- Modern NuGet libraries may not support that framework. Check each dependency.
+- Validate address-space and GPU limits early, especially for large maps and
+  population history. Do not assume a modern 64-bit game's memory budget.
+- Build assets through XNA's own compatible content pipeline.
+- Do not assume old platform/account/network services remain available.
+- The game will still need the authorized XNA runtime; eliminating Civ VII does
+  not eliminate the chosen framework's own runtime dependencies.
+
+Acceptance gate:
+An empty original-XNA game builds and launches on the actual target Windows
+machines without Civilization VII installed. Record the exact working toolchain.
+If that fails, make an explicit framework decision before continuing.
+
+ROUTE B: MONOGAME, AN XNA-COMPATIBLE C# FRAMEWORK
+------------------------------------------------
+Recommended engineering alternative for a new large project, if approved.
+MonoGame retains XNA-style APIs and the Microsoft.Xna.Framework namespaces,
+but it is NOT Microsoft's original XNA runtime.
+
+Beginner steps:
+1) Follow the current official MonoGame OS/IDE/template installation instructions.
+2) Pin the selected SDK, framework, tools and package versions once they work.
+3) Create an empty game in a NEW project directory, not inside the mod's runtime.
+4) Select and test a desktop backend on the intended machines.
+5) Build the full generated solution and run its chosen desktop project.
+6) Confirm input, resizing, sound and content loading before adding gameplay.
+
+The official project tutorial checked for this guide currently shows:
+    dotnet new monogame -n AnthroStandalone --Platforms vk dx12
+
+That command is an EXAMPLE FOR ROUTE B, after installing the documented template.
+It is not a command for original XNA and has not been run as part of this guide.
+Use "dotnet new list" and the current official tutorial if templates change.
+Use the generated solution/project names rather than assuming old template names.
+Keep only backends you intend to support; supporting two doubles some testing.
+
+Do not assume MonoGame replaces the whole original XNA feature set:
+its migration documentation identifies removed Storage, GamerServices and Net
+APIs. Plan your own saves, accounts and networking.
+Its shader/content pipeline is not automatically interchangeable with XNA's.
+
+For BOTH routes:
+- Keep the simulation independent of GraphicsDevice, SpriteBatch and the window.
+- Use a small framework-facing client layer.
+- Choose libraries by need and license, not a long speculative dependency list.
+- If supporting both routes, compile a compatible shared source subset in
+  separate projects where necessary. A modern .NET assembly is not automatically
+  loadable by .NET Framework 4.
+- Do not claim cross-platform support just because a framework supports it.
+
+
+3. ESTABLISH THE EXACT FEATURE-PARITY TARGET
+===========================================
+
+"All of Civ VII" changes with patches, settings and DLC. A frozen checklist
+with only launch-era Ages and Legacy Paths cannot prove current full parity.
+
+Before coding the full replacement:
+1) Record the installed reference game version/build.
+2) Record each official expansion/DLC/module and whether it is enabled.
+3) Record which third-party mods are part of the desired reference experience.
+4) Record the Anthroprocenia source revision AND dirty working-tree contents.
+   A Git commit alone does not identify this repository's uncommitted content.
+5) Freeze the game settings, speed, ruleset, map sizes and player limits.
+6) Use current official guides and lawful observation to enumerate behaviors.
+7) Create one feature-register entry per independently testable capability.
+
+The 2026 official gameplay guide includes Test of Time material such as Triumphs,
+Time-Tested Civs and revised victories. Audit these against the chosen installed
+baseline rather than assuming the launch rules describe every current feature.
+Optional content needs an explicit target decision, not an accidental omission.
+
+Maintain two rule profiles where the mod intentionally changes the reference:
+    Reference profile: the documented Civilization VII-equivalent behavior.
+    Anthroprocenia profile: the mod's intended overrides and additional systems.
+
+Example:
+The reference profile can expose its own Age progression and research rules.
+The Anthroprocenia profile must preserve the realistic calendar and the mod's
+research-not-advancing-Ages behavior. Do not try to make one toggle-free formula
+silently satisfy contradictory rules.
+
+For every difference, state:
+- Intended equivalent behavior.
+- Intentional Anthroprocenia override.
+- Known uncertainty or missing native evidence.
+- Test proving the chosen standalone behavior.
+
+Full parity means every registered feature is implemented and verified, or a
+clearly approved scope change has been made. A prototype is not full parity.
+Removing a feature from the register is not a valid way to pass the gate.
+
+
+4. INVENTORY THE EXISTING PROJECT AND ITS DEPENDENCIES
+====================================================
+
+Read these first:
+    README.md
+    MODDING_GUIDE.txt
+    anthroprocenia\anthroprocenia.modinfo
+    docs\ai-logistics.md
+
+The manifest is especially important: it lists loaded files, scopes, conditions
+and load order. Files on disk are not necessarily active in every Age or setup.
+Read generated files AND the tools that generate them.
+
+Main source families:
+
+Source location                         What to preserve or replace
+--------------------------------------  ---------------------------------------
+anthroprocenia\config                    Setup, options, selection previews.
+anthroprocenia\data                      Rules, traits, effects, AI tuning.
+anthroprocenia\maps                      Randomized maps and shared algorithms.
+anthroprocenia\maps\colossal-earth        Earth data and native generation bridge.
+anthroprocenia\ui\history                 Recorder and calendar HUD.
+anthroprocenia\ui\geography               Partitions, names, projections.
+anthroprocenia\ui\map                     Map View, people, towns, commands.
+anthroprocenia\ui\diplomacy               Subjugation, peace and AI proposals.
+anthroprocenia\ui\units                   Supply, damage, transports, audits.
+anthroprocenia\ui\disasters               Southern storms and event integration.
+anthroprocenia\ui\progression             Research artwork bridge.
+anthroprocenia\ui\narration               Narration hooks and loading.
+anthroprocenia\ui\setup                   Player/setup controls.
+anthroprocenia\art                       Asset rights and replacement inventory.
+anthroprocenia\audio                     Audio rights and loading inventory.
+tools                                   Authored inputs and content generators.
+tests                                   Existing invariants and regression cases.
+
+Also inventory:
+- Native and DLC schemas/rows used as donors by generators.
+- JavaScript imports beginning with native game module paths.
+- Native collections, operations, events, enums and assumed object fields.
+- Native textures, models, animations, font icons and shader/material assets.
+- Game configuration, save properties, hashes and observer-local storage.
+- Launcher, Steam/Workshop, account and multiplayer services.
+- Optional map/leader-screen/narration integrations.
+- External geography datasets, fonts, Python packages and system tools.
+
+Useful READ-ONLY PowerShell inventory examples:
+    Get-ChildItem .\anthroprocenia -Recurse -File
+    Select-String -Path .\anthroprocenia\ui\*\*.js -Pattern 'GameInfo|GameTutorial|WorldUI|PlayerOperations'
+    Select-String -Path .\anthroprocenia\maps\*.js -Pattern '^import|TerrainBuilder|GameplayMap'
+
+These are starting searches, NOT a proof of independence. Include nested folders,
+generated configuration, tools, content files and runtime-loaded resources in the
+complete inventory. Find computed asset names and paths as well as literal ones.
+
+For each dependency record:
+    ID; source file; provider; purpose; standalone owner; replacement;
+    rights status; status; verification test; unresolved questions.
+
+Stop counting only imports. A SQL row that clones UNIT_WARRIOR still depends on
+the native Warrior definition, and a PNG remap to a native mesh still depends on
+that mesh. Both dependencies must be replaced.
+
+
+5. ORGANIZE THE NEW SOLUTION
+============================
+
+The following is the long-term PROPOSED layout. The current prototype implements
+Anthro.Core and Anthro.Client.Xna under Standalone\src, plus tests/tools/assets.
+Other projects below are proposed, not already completed:
+
+    Standalone\
+      src\
+        Anthro.Core\           State, rules, commands, turns, deterministic RNG.
+        Anthro.Content\        Definitions, validation and content loading.
+        Anthro.AI\             Planning using the same legal commands as players.
+        Anthro.Client.Xna\     XNA window, rendering, input, audio and UI.
+        Anthro.Persistence\    Saves, migration and replay serialization.
+      tools\
+        ContentBuilder\        Compile owned/authored definitions and assets.
+        MapEditor\             Standalone map editing application or game mode.
+      tests\
+        CoreTests\             No graphics window and no Civ VII installation.
+        ParityFixtures\        Independently authored inputs/expected results.
+        IntegrationTests\      Complete turns, saves, networking and scenarios.
+      content\
+        rules\                 Independent base catalog plus mod overrides.
+        localization\          Original/cleared localized writing.
+        art\                   Original/cleared asset sources.
+        audio\                 Original/cleared sounds and narration.
+      documentation\
+        FeatureRegister        Per-feature evidence and remaining work.
+
+Start with fewer projects if that is easier. The important boundary is:
+
+    INPUT -> COMMAND -> VALIDATION -> SIMULATION -> EVENTS -> UI / REPLAY
+
+Core must not reference Civ VII, a graphics device, UI widgets or Steam.
+The client reads state and requests commands. It does not own the truth.
+Content contains definitions; saves contain a particular game's state.
+
+Do not make one giant Game1.cs do everything.
+Do not build an elaborate plugin architecture before one settlement works.
+
+
+6. BUILD A TINY WORKING GAME BEFORE PORTING EVERYTHING
+=====================================================
+
+First playable target:
+- One original tile texture or a simple colored hexagon.
+- A small wrapping hex map with land, coast and ocean.
+- Two civilizations, one unit each, one settlement each.
+- A turn button, legal movement, one resource/yield and a production queue.
+- Save, quit, reopen, load and continue.
+- One history event and a basic replay slider.
+
+This intentionally small target is a MILESTONE, not permission to discard
+remaining features. Everything else stays in the feature register.
+
+Illustrative framework shell, using old-style C# syntax for Route A:
+
+    using Microsoft.Xna.Framework;
+    using Microsoft.Xna.Framework.Graphics;
+
+    public class AnthroGame : Game
+    {
+        private readonly GraphicsDeviceManager graphics;
+        private SpriteBatch sprites;
+
+        public AnthroGame()
+        {
+            graphics = new GraphicsDeviceManager(this);
+            Content.RootDirectory = "Content";
+            IsMouseVisible = true;
+        }
+
+        protected override void LoadContent()
+        {
+            sprites = new SpriteBatch(GraphicsDevice);
+        }
+
+        protected override void Update(GameTime gameTime)
+        {
+            // Read input and submit validated commands here.
+            base.Update(gameTime);
+        }
+
+        protected override void Draw(GameTime gameTime)
+        {
+            GraphicsDevice.Clear(Color.CornflowerBlue);
+            base.Draw(gameTime);
+        }
+    }
+
+This is a teaching fragment for a generated game project, not the complete
+program, a tested build, or an instruction to replace a template blindly.
+The empty window proves only the framework starts.
+
+Do not advance the historical turn inside every Update call. Update usually
+runs many times per second; a player turn advances only through a valid command.
+Animations may use elapsed time without changing authoritative turn results.
+
+
+7. REPLACE THE NATIVE API AND EVENT SERVICES
+===========================================
+
+Build explicit C# services instead of defining fake global Civ VII objects.
+An adapter can help during a port, but the final runtime must use your own state.
+
+Current dependency                  Standalone replacement
+----------------------------------  -------------------------------------------
+GameInfo / native database lookups   Immutable DefinitionCatalog with stable IDs.
+Players / Cities / Units / Armies    WorldState entity stores and typed IDs.
+Districts / Constructibles           Settlement plots and constructible entities.
+GameplayMap                         HexMap, adjacency, terrain and visibility.
+Game.PlayerOperations               CommandService with validation and results.
+Game.UnitCommands / native targets  Shared action legality and target queries.
+Game.ProgressionTrees               ResearchSystem and per-player node state.
+Game.Diplomacy / DiplomacyDeals      DiplomacySystem, Treaty and DealTransaction.
+GameTutorial save properties        Versioned campaign state/settings.
+Configuration game/editGame         Setup definition, campaign options, save store.
+Database.makeHash/native type hashes Stable authored IDs; explicit lookup mapping.
+engine.on/native notifications      Typed EventBus fed by committed simulation.
+Controls/fxs widgets/DOM/shadow DOM  Standalone UI controls and input routing.
+UI.getIconURL/Icon/native fonts      AssetCatalog and licensed font/icon service.
+WorldUI/native scene handles        XNA scene/render entities and owned materials.
+Native camera/lenses/selection       Camera, layers, selection and hit-testing.
+Autoplay/native player handoff      Simulation runner and controlled-player state.
+TerrainBuilder/native map helpers   Independent generation and placement systems.
+Native logs/crash services           Local diagnostics, metrics and crash reports.
+Steam/2K/Workshop helpers            Optional isolated distribution integrations.
+
+For each operation, define:
+    Inputs -> preconditions -> all state changes -> emitted events -> failure.
+
+Example: MoveUnit
+    Validate actor, unit ownership, turn, route, terrain, cargo and movement cost.
+    If invalid: return a visible, specific failure and change nothing.
+    If valid: update position/movement, then publish movement/visibility events.
+
+Every UI target highlight must call the SAME validator used by execution.
+Do not make a green tile legal only in the preview.
+Do not let AI bypass rules by writing directly into entity collections.
+
+Events need stable sequence numbers and identities.
+Changing a display layer must not accidentally trigger damage or tribute.
+Repeated loading/subscription must not apply a turn effect twice.
+
+
+8. BUILD THE AUTHORITATIVE WORLD AND DETERMINISTIC TURN ENGINE
+============================================================
+
+Start with plain state:
+    Campaign: rules version, content hash, seed, global turn, Age, player order.
+    Map: dimensions, topology, terrain, features, resources, routes, ownership.
+    Player: civilization, leader, government, diplomacy, research, treasuries.
+    Settlement: owner, original owner, population, yields, unrest, production.
+    Unit: stable ID, owner, type, location/carrier, HP, movement, promotions.
+    Army: commander, passengers, capacities, radius and formation orders.
+    Person: stable ID, relationships, occupation, location and life history.
+    Treaty: participants, terms, duration, obligations and enactment record.
+
+Use explicit IDs, not collection positions. Removing one unit must not rename
+every unit after it. Save IDs and references; reconstruct runtime indexes.
+
+Implement hex coordinates deliberately:
+1) Pick axial/cube coordinates for hex math or a documented offset convention.
+2) Provide one conversion to a flat plot index.
+3) Test all six neighbors at odd/even rows and map edges.
+4) Wrap east/west only where the map definition says to.
+5) Calculate seam-crossing distance/pathfinding consistently.
+6) Never confuse world-space coordinates, screen pixels and tile coordinates.
+
+Define a documented turn-resolution order. A starting design might be:
+1) Validate/end the current actor's commands.
+2) Resolve due orders and combat consequences.
+3) Recompute supply, conditional effects and visibility.
+4) Apply growth, production, research, maintenance and treasury changes.
+5) Apply tribute from the defined pre-tribute yield basis.
+6) Apply once-per-owner-turn attrition and other timed effects.
+7) Process diplomacy, disasters, population and Age/victory conditions.
+8) Commit events, replay checkpoint if due, and an autosave boundary.
+
+This order is a proposal, NOT a claim about Civ VII's hidden internal order.
+Calibrate it with reference fixtures and explicitly revise conflicting cases.
+Record every order-dependent decision in the rules profile.
+
+Determinism means:
+Same initial state + same commands + same rules = same resulting state.
+
+To achieve it:
+- Use a specified PRNG algorithm and save its state/counters.
+- Separate map, combat, AI and cosmetic randomness streams.
+- Do not use wall-clock time, process-specific string hashes or collection
+  iteration accidents to decide gameplay outcomes.
+- Prefer integers/fixed-point for authoritative yields and rule calculations.
+- Specify rounding and overflow behavior, including research cost allocation.
+- Sort otherwise ambiguous entity/event processing by stable IDs.
+- Keep background worker results ordered before committing them.
+- Hash a canonical state representation for replay/network diagnostics.
+
+Cosmetic walkers, particles and camera animation may use separate visual timing.
+Anything affecting HP, money, birth/death, commands or diplomacy is not cosmetic.
+
+
+9. REPLACE DATABASES, GENERATORS, MODIFIERS AND LOCALIZATION
+==========================================================
+
+The current mod mostly supplies CHANGES to another game's database.
+Executing its SQL against an empty database does not produce a complete game.
+
+For example:
+    UPDATE Units SET ... WHERE UnitType = 'UNIT_WARRIOR'
+does nothing unless your independent base catalog already defines that unit.
+Native mesh remaps and cloned native AI rows also need independent definitions.
+
+Practical steps:
+1) Define your own base types: units, terrain, features, resources, constructibles,
+   research nodes, policies, traits, leaders, civilizations, abilities and actions.
+2) Author original descriptions, histories, icons and independent asset mappings.
+3) Give each definition a stable textual ID. Keep old Anthro aliases where useful.
+4) Pick a simple authoring format: JSON/XML or an independently authored SQLite DB.
+5) Validate references, required fields, enums, placement and upgrade rules.
+6) Apply ordered Anthroprocenia overrides to that independent catalog.
+7) Generate compact runtime definitions with a deterministic content hash.
+8) Fail the build on missing definitions; do not return a silent default unit.
+
+Do not extract and ship the installed native database as your new base catalog.
+Local developer comparison is distinct from a distributable dependency.
+Audit any reused datasets and obey applicable licenses and access restrictions.
+
+Current generator families to replace or adapt:
+    tools\build-civilizations.py and tools\civilization-kits.json
+    tools\civilizations.json and the Age-specific additions
+    tools\build-civilization-transitions.py
+    tools\build-progression.py and tools\progression-content.py
+    tools\progression-inventory.json
+    tools\build-opening-politics.py and tools\opening-politics.json
+    tools\build-colossal-earth.mjs and its layout/calibration inputs
+    tools\build-geography.py
+    tools\build-narration.py
+    tools\build-official-icons.py
+
+Some currently read installed native schemas/content. Refactor their inputs to
+owned/authored definitions; preserving a command name alone is not independence.
+Preserve generated-file ownership: fix the generator/input, not just its output.
+
+BUILD A SMALL EFFECT ENGINE
+---------------------------
+Definitions need:
+    Effect: what changes.
+    Amount: how much.
+    Collection: which entities can receive it.
+    Requirements: when it applies.
+    Lifetime: permanent, slotted, timed, presence-based, or once-per-event.
+    Stack rule: additive, strongest only, presence once, cap, or replacement.
+    Provenance: which policy/trait/unit granted it.
+
+Implement only needed effect families first, but keep a coverage register for all.
+MODDING_GUIDE.txt section 27 catalogs 454 shipped effect identifiers and 11 trigger
+identifiers from its recorded native inventory. That is a versioned reference,
+not proof that every effect in every future DLC is listed or implemented.
+
+For EACH referenced effect:
+1) Document meaning and every argument.
+2) Specify player/city/plot/unit/commander ownership and scope.
+3) Specify add/remove behavior and invalidation events.
+4) Write a focused positive case and a removal/edge case.
+5) Register a C# handler or a deliberate equivalent rule.
+6) Reject unsupported effects during content validation.
+
+Avoid one hard-coded switch containing civilization names for every rule.
+Do not evaluate all effects over every tile/person every rendered frame.
+Use dependency-driven invalidation on relevant state changes.
+
+LOCALIZATION
+-------------
+Keep stable localization keys and independent original writing.
+Replace native [icon:...] markup with a documented rich-text/icon parser.
+Support plural/number/date formatting and text expansion.
+Never use translated display text as an entity or treaty identifier.
+Keep the mod's immersive wording and ornate icon-rich presentation.
+
+
+10. REBUILD MAPS, GEOGRAPHY, HISTORICAL STARTS AND THE EDITOR
+==========================================================
+
+Useful source families:
+    anthroprocenia\maps\earthlike-geometry.js
+    anthroprocenia\maps\earthlike-features.js
+    anthroprocenia\maps\earthlike-starts.js
+    anthroprocenia\maps\civilization-homelands.js
+    anthroprocenia\maps\anthro-earthlike-voronoi.js
+    anthroprocenia\maps\anthro-duplicate-starts.js
+    anthroprocenia\maps\colossal-earth
+    anthroprocenia\ui\geography
+    tools\colossal-earth-layout.mjs
+
+Translate geometry and authored information with cleared provenance.
+Replace native Voronoi/generation, terrain conversion, legal-placement,
+resource/wonder placement and start-position calls.
+
+A complete generation pipeline needs:
+1) A reproducible seed and map dimensions/topology.
+2) Landmass/ocean geometry and elevation.
+3) Climate, biomes and ordinary terrain.
+4) Rivers, navigable rivers, lakes and drainage.
+5) Features and legal habitat.
+6) Natural wonders and their placement restrictions.
+7) Resources and distribution rules.
+8) Regions, subregions, islands, water bodies and names.
+9) Fertility/start evaluation and historical/duplicate starts.
+10) Final connectivity, habitat and start validation.
+
+Preserve the Randomized map's deliberate continental layout and variations:
+- Six recognizable continental regions, wrapping oceans and appropriate straits.
+- Protected Atlantic/Pacific deep-ocean separation between Old and New Worlds.
+- At least one ocean tile along the protected separation; do not let later
+  coast/lake/island passes quietly reconnect an all-land/coast crossing.
+- Required ordinary feature types, using legal habitats; normal wonder counts.
+- Freshwater aquatic habitat and safe lake outlets.
+- Historical anchors scaled to map dimensions, nearest available habitable land,
+  human priority and deterministic fertility tie-breaking.
+- Explicit failure when a required habitat/start is genuinely impossible.
+
+The chosen content pack defines which ordinary feature types must exist.
+A tiny map cannot host an unlimited set of incompatible features; reject an
+impossible configuration visibly rather than pretending the guarantee passed.
+
+For Colossal Earth:
+- Preserve the authored projection, topology, geographic anchors and intended
+  start areas, not just a vaguely Earth-shaped image.
+- Replace native wonders, resources, discoveries and advanced-start services.
+- Retain duplicate-civilization placement without overwriting distinct starts.
+- Keep historical and generated geographic naming modes separate.
+- Preserve the standalone editor's terrain/features/rivers/start editing workflow.
+- Make the editor validate and save your own versioned map format.
+
+New generator algorithms need not reproduce hidden native random sequences.
+If seeds change meaning, version the generator and explain that compatibility.
+Test topology/behavior, not a false promise of identical native maps.
+
+
+11. REBUILD SETTLEMENTS, ECONOMY AND RESEARCH
+===========================================
+
+SETTLEMENTS AND ECONOMY
+-----------------------
+Implement:
+- Founding legality, spacing, population requirements and start units.
+- Town versus city state, conversion, specialization and connected settlement use.
+- Rural/urban plots, tile expansion, improvements, buildings, districts and quarters.
+- Specialists, adjacency, placement restrictions, overbuilding and persistent assets.
+- Food/growth, production queues, gold purchases, maintenance and stockpiles.
+- Settlement limits, positive cap bonuses, excess-settlement penalties and happiness.
+- Capture, original ownership, occupation/unrest, razing and peace transfers.
+- Roads/railways, trade routes, resources and Age-specific economic systems.
+
+Replace native yield previews with a dry run of the same calculation used by
+execution. Show gains, losses and maintenance consistently.
+
+Anthroprocenia-specific invariants include:
+- Unrest, not a permanent original-owner mismatch, controls captured-settlement
+  stripes and the corresponding purchase restriction.
+- Settler population eligibility and settlement-count cost progression remain
+  separate from a population deduction; do not invent one.
+- Realistic growth/production scaling and naval cost differences remain explicit.
+- Positive Settlement Limit bonuses are tripled according to the current rules;
+  negative penalties and unrelated city-only limits are not tripled.
+- Development projects and their repeat scaling must remain functional.
+
+Source families:
+    anthroprocenia\data\realistic-growth.sql
+    anthroprocenia\data\realistic-production.sql
+    anthroprocenia\data\settlement-cap.sql
+    anthroprocenia\data\settlement-distance.sql
+    anthroprocenia\data\city-development-projects.sql
+    anthroprocenia\ui\map\anthroprocenia-occupation.js
+
+RESEARCH, GOVERNMENTS AND CONTENT KITS
+--------------------------------------
+Implement research graphs, AND/OR prerequisites, mastery depths, boosts,
+repeatables, costs, refunds/carryover where applicable, unlocks and presentation.
+Include governments, slotted policies, traditions, obsolescence, attributes and
+leader/civilization traits. Account separately for optional reference-rule branches.
+
+Preserve the current research generator's invariants:
+- Two precursors lead to each original capstone while stable original IDs persist.
+- Original incoming/outgoing branch semantics remain meaningful.
+- Future research requires the appropriate ordinary main-tree work.
+- Graphs remain acyclic and layouts follow prerequisite order.
+- Integer base budgets and cost-weighted mastery budgets obey their allocation.
+- Attribute trees are not accidentally tripled with technology/civic trees.
+- Calendar scaling runs after content generation and before final cost scaling.
+- Generated policies, research units/buildings, histories, icons and narration
+  identifiers remain represented, not just the visible tree nodes.
+
+Do not hard-code today's node totals as the algorithm. Derive and validate them
+from the enabled independent content packs; update section 24 when content grows.
+
+Civilization kits include more than a name and a color:
+traits, civics, traditions, buildings, quarters, improvements, military units,
+scouts, starting rules, country/person names, transitions, symbols, scenes and text.
+Use tools\civilization-kits.json plus its Age additions as the current kit inventory.
+
+
+12. REBUILD UNITS, COMBAT, TRANSPORT AND LOGISTICS
+================================================
+
+Build basic unit rules before the logistics overlay:
+- Domain/terrain legality, movement cost, routes, zones of control and pathfinding.
+- Melee/ranged/siege/naval/air targeting, range, line of sight and retaliation.
+- HP, damage/healing, promotions, upgrades, experience and unit abilities.
+- Commanders, command radii, packing/unpacking, deployment and reinforcement.
+- Founders, scouts, traders, missionaries and other noncombat roles.
+- Ownership changes, capture, gifts, levies, temporary control and elimination.
+
+Make movement previews and actual movement use the same pathfinder/rule queries.
+Handle navigable rivers as rules-bearing map edges/tiles, not decorative blue art.
+
+Current Anthroprocenia logistics live in:
+    anthroprocenia\data\supply-logistics.sql
+    anthroprocenia\data\caravan-logistics.sql
+    anthroprocenia\data\field-logistics.sql
+    anthroprocenia\data\naval-transport.sql
+    anthroprocenia\data\unit-movement-logistics.sql
+    anthroprocenia\data\land-privateers-antiquity.xml
+    anthroprocenia\ui\units
+
+Port the rules, not native classification workarounds:
+- Supply Lines have separate military/civilian cargo allowances and command range.
+- Boarding is a real state change; nearby loose cargo is not packed cargo.
+- Naval transport and required water-crossing behavior must work for AI as well
+  as humans. No-path outcomes need recovery, not endless stuck operations.
+- Nested cargo has explicit outer-carrier location/territory semantics.
+- An off-map Supply Line does not project an independent on-map radius.
+- Food protection applies when Food is loose or packed.
+- Only packed Food provides the additional +2 combat-strength support.
+- Caravan, Scout and Settler support have distinct movement/sight effects.
+- Cargo capacity promotions, caps and shared ranks do not multiply grants.
+- Ammunition/Shock support use their stated thresholds and stacking limits.
+- Packed missionary discovery rewards exclude mere shared visibility.
+- Weapons expenditure follows actual attributed combat damage, not healing,
+  duplicate notifications, overkill or unrelated losses.
+- War Canoe/unsupplied attrition is deterministic and occurs once per owner turn.
+- Raiders start without research unlocks and use Warrior-like combat strength.
+- Clubmen remain retired; preserve an upgrade/import mapping if old IDs are read.
+- Fast research units such as Field Slingers have two base Movement.
+- Being on a Road grants +1 Movement through a conditional effect. Leaving it
+  removes the effect; it is not an unlimited movement-refill exploit.
+
+A standalone combat engine can emit an exact committed CombatResolved event.
+Use that to charge supply precisely instead of reproducing the current native
+notification-correlation limitations. Record this as a deliberate improvement.
+
+True unit gifting is possible in your own simulation:
+1) Select an owned, eligible unit through map targeting.
+2) Validate its identity, recipient, location, state and treaty permissions.
+3) Decide documented cargo/commander rules; reject ambiguous mixed ownership.
+4) Transfer the SAME entity ID with its HP, promotions and appropriate history.
+5) Recompute visibility, supply, commands, upkeep, armies and control.
+6) Clear or revalidate old orders; do not grant an unintended extra turn.
+7) Record the transfer atomically with the accepted deal.
+8) If it is a levy, also record the original owner, duration and return rules.
+
+Do not implement gifting by deleting the veteran and spawning a fresh copy.
+The current mod's missing verified native ownership-transfer API is not a
+limitation your independently implemented entity model must inherit.
+
+
+13. REBUILD DIPLOMACY, SUBJECT STATES AND COMPLETE NEGOTIATIONS
+=============================================================
+
+Build relationships, meeting/visibility, influence, support, alliances,
+endeavors, sanctions, espionage, war support, war types, peace and treaties.
+Add all baseline actions from the feature register, including target selection,
+costs, durations, cooldowns, cancellation and AI responses.
+
+Useful existing sources:
+    anthroprocenia\ui\diplomacy\subjugation-state.js
+    anthroprocenia\ui\diplomacy\subjugation-ai.js
+    anthroprocenia\ui\diplomacy\subjugation-peace-state.js
+    anthroprocenia\ui\diplomacy\subjugation-peace.js
+    anthroprocenia\ui\diplomacy\subjugation.js
+    anthroprocenia\ui\diplomacy\negotiation-debug.js
+
+Preserve:
+- Propose Deal opens general negotiations, with submission initially unselected.
+- Nonwar panels say Negotiate Terms; actual peace openings keep peace wording.
+- Subjugation is removable; independence has its required one-sided grant term.
+- Whole-number Gold/Influence amounts are editable and affordable in combination.
+- Negotiation valuation treats one Influence as three Gold.
+- Overlords receive five percent of each positive subject yield on the defined
+  once-per-turn basis; no accidental recursive tribute or duplicate payout.
+- Subject bonds, open borders, war obligations and release remain coherent.
+- Occupation/name/color displays follow current treaty and unrest state.
+- AI subjugation proposals roll at 25% per eligible opponent per turn.
+- Rejection produces a 50-turn proposer/target cooldown.
+- Equal-strength AI refusal starts at 50%, adjusted by relative military strength.
+- AI-to-human proposals open an actual negotiable offer; silence grants nothing.
+- Demand Independence releases on acceptance; refusal requests a legal formal war.
+- Trade Maps is generally available, with Ibn Battuta's targeted free-cost effect.
+- Save-local Debug forces AI acceptance of player proposals only where enabled,
+  without bypassing ownership, funds or other legality. Keep it off in multiplayer.
+
+Use deterministic pair/turn decision keys and an explicit cooldown time basis.
+Age-local turns reset; decide and test how global-turn cooldowns cross an Age.
+
+COMPLETE THE STILL-REQUESTED TERMS AS FIRST-CLASS DEAL ITEMS
+-----------------------------------------------------------
+The current mod does not yet deliver selectable alliance/endeavor/research/unit
+gifts as complete general treaty terms. The standalone design should.
+
+Represent each term explicitly:
+    GoldTransfer(amount)
+    InfluenceTransfer(amount)
+    SettlementTransfer(settlementId)
+    SubmitToOverlord(subjectId)
+    GrantIndependence(subjectId)
+    FormAlliance(participants)
+    StartOrSupportEndeavor(actionId, participants, targets)
+    JoinWar(joiningPlayer, opponent, warType)
+    GiftResearch(nodeId, unlockDepth)
+    GiftUnit(unitId, recipient)
+    LevyUnit(unitId, controller, duration)
+
+Define eligibility, valuation and rollback for every term.
+For research, distinguish base unlock from mastery and civilization restrictions.
+For endeavors, distinguish requesting, accepting, supporting and actual activation.
+For war entry, test existing alliances, truces, subjects and other war obligations.
+All previewed costs must include the complete set of simultaneously selected terms.
+
+Make acceptance ONE transaction:
+1) Freeze the proposal's terms, participants, revision and expiry.
+2) Revalidate every term against current authoritative state.
+3) Calculate combined spending and ownership effects, not isolated affordability.
+4) Prepare all consequences, including diplomacy and unit-control changes.
+5) If any term fails, apply nothing and report why.
+6) Otherwise commit the entire deal and its enactment record.
+7) Publish committed events and update UI/replay.
+8) Record the transaction ID so duplicate network messages cannot apply it twice.
+
+Inspection, proposal, cancel, rejection and counteroffer must not enact terms.
+Never mark an endeavor "active" just because a request was sent.
+This transaction design removes the need to infer delivery from native treasury
+notifications, but still requires tests for asynchronous UI and networking.
+
+
+14. REBUILD THE AI INSTEAD OF COPYING ITS TUNING NUMBERS
+======================================================
+
+The current mod adjusts native AI. The native planner is not contained in its SQL.
+A preference of 900 does not mean "90%" without the original selection system.
+
+Build a simple useful AI first:
+1) Evaluate legal nearby settlement sites and reachable routes.
+2) Reserve an expansion objective and budget.
+3) Train/buy a founder and needed escort/transport/supply.
+4) Move them with the same commands and movement rules as the player.
+5) Found the settlement; release reservations.
+6) If blocked, retry a bounded number of times, replan, or cancel visibly in logs.
+
+Then add:
+- Economic choices, maintenance, production and settlement specialization.
+- Research, governments, policies and civilization/leader preferences.
+- Exploration, discoveries, religion and trade.
+- Tactical combat, retreat, healing, siege, commander deployment and reinforcements.
+- Logistics recruitment, actual packing, naval transport and resupply.
+- Alliances, endeavors, espionage, war/peace and the subject-state rules above.
+- Age/Legacy Path/Triumph/victory objectives from the selected reference profile.
+
+Keep strategic, operational and tactical decisions separate.
+Share legal action queries with human input.
+An AI may use only knowledge allowed by its difficulty/rules profile.
+If a difficulty grants knowledge or bonuses, make that explicit and testable.
+
+Reference sources:
+    anthroprocenia\data\ai-settlement.sql
+    anthroprocenia\data\ai-logistics.sql
+    anthroprocenia\data\ai-city-projects.sql
+    anthroprocenia\data\caravan-ai.sql
+    docs\ai-logistics.md
+
+Test a useful measurable outcome, not only a score change:
+On a declared fixture with spare cap, population, money, safe land and reachable
+sites, the AI must actually create and found another settlement by a stated turn.
+Use a fixture-derived deadline, and include a water-crossing variant.
+Track no-path rates, canceled operations, recruitment deadlines, actual cargo,
+settler availability and turns spent idle.
+
+
+15. PRESERVE HISTORY, NAMES AND THE LIVING POPULATION
+====================================================
+
+HISTORY AND CHRONICLE
+---------------------
+Source:
+    anthroprocenia\ui\history\anthroprocenia-recorder.js
+    anthroprocenia\ui\map\anthroprocenia-playback.js
+    anthroprocenia\ui\map\anthroprocenia-timeline.js
+    anthroprocenia\ui\map\anthroprocenia-persist.js
+    anthroprocenia\ui\map\anthroprocenia-storage.js
+    anthroprocenia\ui\map\anthroprocenia-skipahead.js
+
+The recorder currently documents v14 snapshots/deltas, global frame indices,
+type dictionaries, observed movement, visibility, disasters and treaty records.
+Read its format comments before designing import/export.
+Do not assume the old recorder contains the complete playable campaign.
+
+Preserve:
+- History across Ages even when in-Age turn numbers reset.
+- Timeline seeking, play/pause/speed, latest-turn view and historical focus.
+- Snapshot/delta reconstruction, same-turn revisions and bounded caches.
+- Captured ownership, settlements, units, relationships, identities and disasters.
+- Actual observed movement paths; do not invent paths for missing legacy data.
+- Last-observed occupation and fog-safe history.
+- Chronicle grouping, war names, geographic names and notification significance.
+- Skip Ahead stopping rules, target dates and continued history capture.
+
+The new authoritative event stream can feed history directly.
+Keep full campaign saves separate from observer-filtered replay exports.
+Viewing the past must not mutate the live campaign or reveal hidden current data.
+
+CALENDAR AND COUNTRY NAMES
+--------------------------
+Source:
+    anthroprocenia\ui\map\anthroprocenia-calendar.js
+    anthroprocenia\ui\map\anthroprocenia-country-names.js
+    anthroprocenia\ui\map\anthroprocenia-polity-names.js
+    anthroprocenia\ui\map\anthroprocenia-territorial-identities.js
+    tools\civilization-predecessors.json
+
+Preserve annual/seasonal/monthly progression, selected realistic-speed multipliers,
+Age budgets, dated lives and civilization succession.
+Dates used by recorder, HUD, Skip Ahead and population must agree.
+
+Country naming must preserve current rules for:
+culture, governments, capitals, settlement thresholds, islands, shared roots,
+territory-majority/full-control cases, duplicate disambiguation and geography.
+Continents/subcontinents are not roots. Qualified region/subregion names are not
+roots. North/South American geographic labels are reserved for Modern names.
+Use the same dynamic country name in map labels, diplomacy and other applicable UI.
+Do not rename the special non-country/world entry as a civilization.
+
+PEOPLE AND TOWNSCAPES
+---------------------
+Source families:
+    anthroprocenia\ui\map\anthroprocenia-people.js
+    anthroprocenia\ui\map\anthroprocenia-demography.js
+    anthroprocenia\ui\map\anthroprocenia-units.js
+    anthroprocenia\ui\map\anthroprocenia-population-panel.js
+    anthroprocenia\ui\map\anthroprocenia-townscape.js
+    anthroprocenia\ui\map\anthroprocenia-townlinks.js
+    anthroprocenia\ui\map\anthroprocenia-commands.js
+    anthroprocenia\ui\map\anthroprocenia-crowds.js
+    anthroprocenia\ui\map\anthroprocenia-sites.js
+
+Preserve generated identities, occupations, homes/workplaces, families, births,
+deaths, aging, leaders, life records, selection, search, hierarchy, pins and panels.
+Preserve individual/crowd commands and their actual reward/health consequences.
+Keep camera focus, tooltips, paths, walking speeds, pause and historical view behavior.
+Town geometry includes roads, bridges, waterfronts, entrances, building placement,
+collision/navigation and names; a single settlement icon is not parity.
+
+Separate:
+    Persistent population state -> gameplay, families, lives and rewards.
+    Visual agents -> animation, density reduction and offscreen rendering.
+
+Culling a walker must not kill a person, lose a reward or reset a family.
+Pausing visual movement must not secretly complete a commanded walking job.
+Population-to-gameplay mutations currently gated out of multiplayer need a
+deliberate synchronized implementation before enabling them there.
+
+
+16. REPLACE GAMEFACE, SVG AND THE NATIVE WORLD RENDERER
+======================================================
+
+XNA does not natively run fxs controls, browser DOM, CSS or SVG paths.
+Do not attempt to turn every document.createElement call into a texture load.
+Rebuild the UI interaction model as controls with clear data bindings.
+
+Required layers:
+1) World/terrain renderer.
+2) Units, settlements, towns and visual agents.
+3) Borders, fog, occupation, diplomatic and movement/attack overlays.
+4) Geographic labels, icons, tooltips and minimap.
+5) HUD, modal dialogs, panels and screen navigation.
+6) Menus, setup, loading, accessibility and diagnostics.
+
+Begin with a 2D/2.5D XNA hex renderer and simple original assets.
+Use SpriteBatch for sprites/UI and suitable vertex buffers/effects for large
+terrain/border batches. A strategic 2D prototype is not equivalent to every
+reference 3D scene, animation and camera feature; track those as later work.
+
+Rendering steps:
+- Keep map/geometry generation separate from drawing.
+- Divide terrain into chunks and rebuild only dirty chunks.
+- Cull complete offscreen paths/objects before submitting graphics commands.
+- Split wrapping paths at the date line and preserve enclosing polygons/holes.
+- Batch by texture/material; use atlases for repeated compatible icons.
+- Use zoom-dependent levels of detail for trees, towns, labels and people.
+- Pool frequently reused UI/render objects.
+- Dispose GPU resources and handle resize/device reset where required.
+- Keep CPU caches and GPU budgets measurable and bounded.
+
+The recent retained-path renderer work in
+anthroprocenia\ui\map\anthroprocenia-map-paint.js is useful design evidence:
+lower visible command counts without deleting full source geometry.
+Do not port Civ VII's command/job limits as arbitrary XNA constants.
+Measure the new renderer on its own backend and hardware.
+
+INPUT AND INTERFACE
+--------------------
+- Mouse, keyboard and controller focus/navigation need explicit implementations.
+- Text entry requires editing, validation, focus, clipboard/IME considerations
+  appropriate to the target platforms. Polling key names is not full text input.
+- Tooltips, modal capture, Escape/back and click-through prevention are essential.
+- Hit-test using the same camera/map transform used to render.
+- Keep historical and live command modes distinct.
+- Preserve thin arrows, legal target highlights, command perimeters and previews.
+- Preserve collapsible visibility/history/population/leader/family panels.
+- Preserve ornate icon-filled controls and immersive language, not flat debug UI.
+- Provide UI scale, readable fonts, reduced motion and distinguishable map colors.
+- Keep debug/cheat controls clearly separated from ordinary gameplay.
+
+For existing SVG symbols choose:
+    Cleared source SVG -> your own build-time rasterization or tessellation.
+Do not assume SpriteBatch can display SVG or a native blp/fs URL directly.
+For fonts, account for glyph coverage, shaping, fallback and licensing rather
+than assuming one SpriteFont automatically supports every language.
+
+
+17. REPLACE ARTWORK, ANIMATION, AUDIO AND NARRATION DEPENDENCIES
+=============================================================
+
+Make an asset register with:
+    Stable ID; file; creator/source; license; attribution; runtime format;
+    replacement status; target use; build recipe.
+
+Audit:
+- Civilization emblems and painted scenes.
+- Official-icon overrides and their source imagery.
+- Native unit/building/wonder/leader models and animation references.
+- UI frames, cursors, glyphs, fonts and texture atlases.
+- Terrain, water, weather, lighting, particles, sky and materials.
+- Music, sound effects, spoken quotes and narration recordings.
+- Earth/geography datasets and any third-party mod-derived material.
+
+Use detailed white engraved symbols, transparent recolorable masks and painted
+historical scenes consistent with the mod's established style, where cleared.
+Keep asset basenames unique; stable asset IDs remain distinct from filenames.
+Do not mistake a native model remap for ownership of that model.
+
+Pipeline:
+1) Author or license source assets.
+2) Store originals and provenance.
+3) Export to documented intermediate formats.
+4) Build them with the chosen XNA/MonoGame pipeline.
+5) Validate every content reference and include only intended output.
+6) Test release loading on a machine without native game assets.
+
+XNA/MonoGame may produce .xnb assets from your own pipeline.
+Civ VII meshes, material packages and native texture containers do not become
+compatible just by changing their file extensions.
+
+LEADER SCENES
+--------------
+Start with a cleared 2D painted background and your own diplomacy UI.
+Later add original leader portraits/models, expressions, lighting and animation
+if those are part of the parity target.
+Preserve the presentation feature without depending on Classic Leader Screens
+or its compiled native painting meshes. Do not promise its runtime materials
+can be driven by the mod's current PNG/CSS overrides.
+
+NARRATION AND AUDIO
+-------------------
+Source:
+    anthroprocenia\ui\narration
+    tools\build-narration.py
+    tools\narration-companion.py
+
+Replace native quote/completion hooks with committed research/UI events.
+Preserve queueing, deduplication, interruption, volume and fallback behavior.
+Use existing recordings only with adequate rights; regenerate or record others.
+An optional local companion must be your own documented protocol/process, not
+a dependency on the Civilization VII executable or UI loader.
+Missing optional narration may be reported and skipped; missing required game
+content must fail visibly rather than silently loading native files.
+
+
+18. BUILD SAVES, REPLAY, NETWORKING AND PLAYER SWITCHING
+=======================================================
+
+SAVES
+------
+Create your own format; do not promise to load Civ VII's binary campaign saves.
+The old mod's replay is a partial observation, not enough to reconstruct all
+hidden AI, research, production, RNG, diplomacy and unit-order state.
+An optional replay viewer/importer must describe missing fields explicitly.
+
+Save:
+- Schema/rules/content versions, seed and all gameplay RNG states.
+- Global/in-Age turns, Age and current actor.
+- All authoritative entities, relationships and stable references.
+- Production/research queues, effects, timers, cooldowns and obligations.
+- Cargo ownership, supply state, HP, promotions and persistent orders.
+- Population/families/life history and reward transaction IDs.
+- Fog/exploration per player and any retained last-observed history.
+- Settings, selected rule profile and pending committed transactions.
+
+Write to a temporary file, validate it, then replace the intended save using
+an appropriate platform-safe atomic operation. Keep previous valid autosaves.
+Use checksums and explicit size/count limits. Never deserialize untrusted code.
+Test interrupted writes, missing content, corrupted files and schema migration.
+Do not write a new game into the Civilization VII Saves tree.
+
+NETWORKING
+-----------
+Choose an authoritative host/server command model first.
+All clients may animate freely, but only committed authoritative commands change
+HP, resources, diplomacy, population or ownership.
+
+Implement:
+- Lobby/settings, identity/permissions and content/rules hash checks.
+- Turn/order sequencing and whatever simultaneous modes the baseline requires.
+- Command validation, deduplication and deterministic resolution.
+- Disconnect/reconnect, save/resume and synchronization diagnostics.
+- Fog-safe state delivery; hidden data is not merely hidden by a checkbox.
+- Hotseat observer separation and private UI/storage.
+- Latency/error handling and explicit support limits.
+
+XNA's historic networking/account APIs and MonoGame namespaces do not supply a
+modern matchmaking service automatically. Use an independently licensed stack
+and original protocol. Steam integration, if desired, should remain optional
+and isolated from a genuinely offline-capable base game.
+
+PLAYER SWITCHING AND AUTOPLAY
+-----------------------------
+Replace Autoplay.setAsLocalPlayer with your own controlled-player assignment.
+Validate single-player permissions, surviving target and current ownership.
+Update UI, input, private knowledge and AI control together and persist it.
+Do not accidentally advance a turn or leave both players human-controlled.
+Keep observer/replay mode distinct from permanent civilization takeover.
+
+Before any comparison tests that launch/load the original game, follow
+MODDING_GUIDE.txt's full Saves backup and verification procedure.
+Never test migration by overwriting the user's only campaign.
+
+
+19. COVER THE REST OF CIVILIZATION VII'S FEATURE FAMILIES
+========================================================
+
+This is the STARTING parity checklist. Expand it with the frozen reference's
+actual options, units, actions, content packs and supported modes.
+Do not treat the list as proof that an undocumented native feature was examined.
+
+FAMILY                         INCLUDE IN THE INDEPENDENT SPECIFICATION
+-----------------------------  -------------------------------------------------
+Setup and rulesets             Seeds, maps, speeds, difficulties, teams, options,
+                               starting Ages, advanced starts and enabled packs.
+Leaders and civilizations      Unique abilities, agendas/behavior, selection,
+                               historical choices, unlocks and transition rules.
+World and exploration          Terrain, climate, elevation, rivers, seas, ice,
+                               wonders, discoveries, resources, fog and vision.
+Settlements                    Cities/towns, growth, expansion, specialization,
+                               urban/rural placement, districts and quarters.
+Economy                        All yields, maintenance, trade, resources,
+                               purchases, routes/railways and production.
+Research and culture           Technologies/civics, mastery, policies, traditions,
+                               governments, attributes and related unlocks.
+Religion                       Founding, beliefs, missionaries, spread,
+                               conversion, holy places, relic-related systems.
+Military                       All domains, commanders, promotions, packing,
+                               combat, siege, healing, reinforcement and supply.
+Diplomacy                      Meeting, relationships, influence, support,
+                               alliances, treaties, endeavors, sanctions,
+                               espionage, war support, wars and peace.
+Independent powers             Camps/settlements, relations, influence/actions,
+                               city-state development, suzerainty and bonuses.
+Age progression                Crises, transitions, retained/replaced state,
+                               succession and any baseline stay-as-civ options.
+Achievements inside a campaign Legacy objectives, milestones, rewards and
+                               equivalent progress displays where applicable.
+Victory                        Every enabled win/loss condition, progress,
+                               tie-break, elimination, defeat and postgame.
+Age-specific systems           Distant lands, treasure fleets, religion/artifacts,
+                               specialists, factories and resource uses as
+                               actually present in the selected baseline.
+Later rule revisions/DLC       Test of Time, Triumphs, Time-Tested Civs, new
+                               victory/settlement/naval rules where selected.
+Narrative                      Events, choices, discoveries, chronicles,
+                               advisor information and consequences.
+Disasters and environment      Enabled event types, damage, recovery, climate/
+                               regional restrictions and map representation.
+Presentation                   Terrain/units, animations, leaders, audio, HUD,
+                               tooltips, selection, overlays and accessibility.
+Tutorial and encyclopedia      Original teaching scenarios, original reference
+                               writing, discoverable rules and control help.
+Session and platform           Saves, loading, menus, pause, autosave, input,
+                               settings, crash reporting and performance.
+Multiplayer                    Each baseline session type, limits, reconnect,
+                               teams, host behavior and privacy.
+Progression outside campaigns  Any required unlocks, challenges, profiles,
+                               mementos or comparable offline systems.
+Modding and tools              Documented content packs, dependencies, validation,
+                               editor support, versions and diagnostics.
+
+Platform accounts, proprietary servers, DRM, trademarks, paid entitlement systems
+and official achievements are NOT services to impersonate.
+Provide your own lawful accounts/progression/achievement equivalents where wanted.
+If platform certification or commercial-service access is required, obtain it
+through the provider; do not label it complete because a menu exists.
+
+For independent-power and suzerain rule changes previously requested but not
+implemented in the mod, retain a separate planned entry. Do not silently claim
+the current predicates already implement pairwise settlement/alliance comparisons.
+
+
+20. PORT SAFELY: ONE COMPLETE FEATURE AT A TIME
+==============================================
+
+Use this repeatable recipe:
+
+1) PICK ONE OBSERVABLE BEHAVIOR
+   Example: loose Food prevents attrition; packed Food also grants +2 strength.
+
+2) READ ITS COMPLETE CURRENT PATH
+   Definition -> requirements -> execution/events -> recording -> UI -> tests.
+   Read the generator if files are generated.
+
+3) WRITE A SMALL BEHAVIOR SPEC
+   Inputs, ownership, range, timing, stacking, visibility, save state and failures.
+
+4) CAPTURE A CLEARED, INDEPENDENT TEST FIXTURE
+   Tiny authored map and state. No copied proprietary campaign or asset bundle.
+
+5) IMPLEMENT THE CORE RULE WITHOUT GRAPHICS
+   C# unit test first; no window or original game required.
+
+6) CONNECT COMMANDS, EVENTS, SAVES AND REPLAY
+   Check duplicates, cancellation, reload and observer filtering.
+
+7) ADD THE USER INTERFACE AND ART
+   The interface queries real legality/results, not a success-shaped placeholder.
+
+8) RUN THE FEATURE'S EDGE CASES
+   Loose/packed, dead/unloaded, range boundary, nested cargo, owner turn, overlap.
+
+9) CHECK COMPLETE INTERACTIONS
+   Supply + naval cargo + war + movement + save/load, not only an isolated aura.
+
+10) UPDATE THIS GUIDE AND THE REGISTER
+    Include exact evidence, known deviations and any new dependency.
+
+11) MARK DONE ONLY AFTER THE ACCEPTANCE CHECK PASSES
+    "Compiles", "shows a row" and "sent a request" are not sufficient.
+
+Keep the mod functional during the migration. New runtime code belongs in its
+own target. Do not remove mod adapters until the standalone replacement is real.
+
+
+21. TEST PARITY, CORRECTNESS AND PERFORMANCE
+============================================
+
+Reuse TEST IDEAS, not the assumption that the existing test runner can test C#.
+
+Existing focused families to translate:
+    tests\realistic-calendar.test.mjs
+    tests\country-names.test.mjs
+    tests\geography-compiler.test.py
+    tests\earthlike.test.mjs
+    tests\colossal-earth-generation.test.mjs
+    tests\demography.test.mjs
+    tests\people.test.mjs
+    tests\subjugation.test.mjs
+    tests\supply.test.mjs
+    tests\caravan-logistics.test.mjs
+    tests\unit-damage.test.mjs
+    tests\map-paint.test.mjs
+    tests\multiplayer-storage.test.mjs
+    tests\progression-native.py
+    tests\research-costs.test.mjs
+
+Native-schema tests can explain current definitions but are not standalone tests.
+Replace their installed-game inputs with independent catalog fixtures.
+Keep optional reference comparison tooling outside the standalone build/runtime.
+
+TEST LEVELS
+------------
+Unit: a formula, requirement, path query or naming decision.
+Integration: several rules across a turn, treaty, save or Age transition.
+Scenario: a complete tiny campaign with AI and a declared outcome.
+Presentation: controls, target selection, animation, resizing and accessibility.
+Performance: measured CPU/GPU/memory, not only object counts.
+Independence: clean machine/build agent with no Civilization VII installed.
+
+Important invariants:
+- Invalid commands mutate nothing.
+- Funds cannot become negative through combined deal terms.
+- Units retain identity and valid ownership across cargo/gifts/levies.
+- Every tile has valid geography membership and connectivity where required.
+- Research prerequisites remain acyclic and budget rounding is specified.
+- Unrest stripes and purchases agree.
+- Once-per-turn attrition/tribute cannot execute twice on reload or duplicate input.
+- Historical/fogged views never leak live hidden state.
+- Unloading/death/moving off a road removes conditional bonuses correctly.
+- Turn results are independent of frame rate and UI visibility.
+- Save/reload/replay and reconnect preserve canonical state hashes.
+
+Benchmark the intended scale:
+- A small tutorial map.
+- A representative normal campaign.
+- The current 128 x 128 / 63-player source scenario.
+- Supported larger/custom configurations and dense late-game populations.
+- Long history, repeated seeking, many towns/walkers, storms and wars.
+
+Choose and record test hardware, backend, resolution, settings and scenario.
+Suggested initial TARGET, not a measured promise:
+    Typical interactive camera/UI p95 frame time <= 33.3 ms on declared hardware.
+    No unbounded growth after a repeated pan/zoom/seek/scene-switch stress loop.
+    Turn-time and memory budgets set from the first honest scale benchmark.
+Use frame-time percentiles and capture worst spikes; average FPS is not enough.
+If the legacy XNA route cannot meet the target scale, report the measured
+constraint and revisit architecture/framework with an explicit decision.
+
+Do not claim full parity until the register has no unapproved gaps.
+
+
+22. FOLLOW THE STAGED DEVELOPMENT ROADMAP
+=========================================
+
+Each milestone ends in a runnable build and a short acceptance record.
+Do not begin with all civilizations or photorealistic leaders.
+Do not ship the first stage as "all features preserved."
+
+M0 - SCOPE AND RIGHTS
+Deliver: frozen baseline, feature/dependency/asset registers, framework decision.
+Pass: every known native dependency has an owner and replacement plan.
+
+M1 - BOOT AND CONTENT
+Deliver: clean game window, independent catalog, input, original hex rendering.
+Pass: build and run with no Civ VII installation or native path access.
+
+M2 - VERTICAL SLICE
+Deliver: two civilizations, movement, founding, yields, production, turns, save/load.
+Pass: a small campaign can be played, quit and resumed correctly.
+
+M3 - RULE ENGINE AND ECONOMY
+Deliver: modifiers, settlements, research, governments, policies and content tools.
+Pass: representative cross-system rule fixtures and generated-content validation.
+
+M4 - COMBAT AND LOGISTICS
+Deliver: military domains, commanders, cargo, supply, attrition and naval travel.
+Pass: land/water wars and supplied AI expansion actually complete.
+
+M5 - DIPLOMACY AND COMPLETE DEALS
+Deliver: reference actions, subject states, atomic deals, gifts and independence.
+Pass: accept/reject/cancel/counteroffer/reload all preserve exact intended state.
+
+M6 - ANTHROPROCENIA IDENTITY
+Deliver: realistic calendar, geography/names, Chronicle, replay, people and towns.
+Pass: feature fixtures match the intended source behavior and privacy constraints.
+
+M7 - FULL CAMPAIGN AND CONTENT
+Deliver: Ages, crises, victories, religion, trade, independent powers, full kits,
+later reference-rule systems and all registered content families.
+Pass: complete human/AI campaigns, transitions and win/loss states.
+
+M8 - PRESENTATION AND TOOLS
+Deliver: full menus/panels, leader scenes, audio/narration, editor and accessibility.
+Pass: user-facing feature register is complete; no required native asset fallback.
+
+M9 - MULTIPLAYER
+Deliver: chosen session modes, authoritative commands, privacy and reconnect.
+Pass: deterministic multi-client campaign/save/resume tests.
+Design its command boundaries from M1; do not wait until M9 to remove UI mutations.
+
+M10 - RELEASE AND INDEPENDENCE
+Deliver: packaged game, original/cleared content, notices, tutorials and diagnostics.
+Pass: clean-machine installation, full parity audit, licensing and long-run tests.
+
+A small prototype may be achievable quickly; a polished equivalent of a large
+commercial strategy game is a substantial multi-discipline undertaking.
+Do not promise a full rewrite in a few days or infer the schedule from mod size.
+Estimate after milestones reveal real simulation, content and art costs.
+
+
+23. PACKAGE A GENUINELY INDEPENDENT GAME
+=======================================
+
+The existing install-publish.ps1 installs a MOD into Civilization VII.
+It is not the standalone game's installer. Keep the two workflows separate.
+
+Your release must include:
+- Your executable and authorized framework/runtime dependencies.
+- Your independent rule catalog and required content.
+- Your original/cleared textures, fonts, models, audio and localized text.
+- Save/config/log directories belonging to the new game.
+- Required license/attribution notices and an asset-provenance record.
+- Controls, tutorial, supported modes, requirements and known limitations.
+
+Release validation:
+[ ] Builds with no Civ VII directories, DLLs, shaders, data or tools.
+[ ] Launches with Civ VII absent and without a Steam/2K session unless an explicit
+    OPTIONAL distribution feature is selected.
+[ ] Starts every supported map/ruleset/content combination.
+[ ] Plays a complete campaign and survives save/load and Age transitions.
+[ ] Loads all required assets without native fallback paths.
+[ ] Does not read/write the original game's saves or settings.
+[ ] Handles offline use, missing optional content and failures honestly.
+[ ] Meets the declared performance and multiplayer acceptance gates.
+[ ] All registered feature requirements have evidence, not just check marks.
+[ ] Legal/provenance review is complete for all shipped material.
+
+Do not equate "an executable exists" with "the dependency has been removed."
+Test with the original game absent or inaccessible, and trace unexpected file
+access when needed. A developer machine with native assets installed can hide
+missing-packaging defects.
+
+
+24. MAINTAIN THE FEATURE / DEPENDENCY REGISTER
+=============================================
+
+The rows below are an initial migration map. All standalone statuses start as
+PLANNED or BLOCKED; none is marked verified by writing this guide.
+Split each family into individual testable features as implementation begins.
+
+ID        FAMILY                         MAIN GUIDE SECTION   STANDALONE STATUS
+--------- ------------------------------ -------------------- ------------------
+ANT-001   Recorder, replay and Chronicle  15, 18               PLANNED
+ANT-002   Realistic dates and speeds      8, 11, 15            PLANNED
+ANT-003   Geography and dynamic names     10, 15               PLANNED
+ANT-004   Earth/Randomized maps, starts   10                   PLANNED
+ANT-005   Map layers, fog and occupation  11, 15, 16           PLANNED
+ANT-006   Townscapes, links and walking   15, 16               PLANNED
+ANT-007   People, families, lives, panels 15                   PLANNED
+ANT-008   Population commands/rewards     8, 15, 18            PLANNED
+ANT-009   Civilization kits/succession    9, 11, 15            PLANNED
+ANT-010   Research/policies/masteries     9, 11                PLANNED
+ANT-011   Economy/growth/caps/projects    11                   PLANNED
+ANT-012   Units, transports and supply    12                   PLANNED
+ANT-013   Tribute and subject diplomacy   13                   PLANNED
+ANT-014   Extended deals/unit gifts       12, 13               PLANNED; MOD GAP
+ANT-015   AI expansion/logistics/diplomacy 14                   PLANNED
+ANT-016   Disasters and Chronicle events  10, 15, 19           PLANNED
+ANT-017   Original leader/art/narration   16, 17               PLANNED; RIGHTS AUDIT
+ANT-018   Setup, pause, switch, autoplay  7, 16, 18            PLANNED
+ANT-019   Standalone Earth editor         10                   PLANNED
+ANT-020   Debug/diagnostics/privacy       13, 18, 21           PLANNED
+REF-001   Reference base-game families    3, 19                INVENTORY REQUIRED
+REF-002   Selected DLC/revised rules      3, 19                INVENTORY REQUIRED
+DEP-001   Native runtime/global APIs      4, 7                 REPLACEMENT REQUIRED
+DEP-002   Native catalog/generator input  4, 9                 REPLACEMENT REQUIRED
+DEP-003   Native renderer/assets/UI       16, 17               REPLACEMENT REQUIRED
+DEP-004   Native saves/accounts/network   18, 23               REPLACEMENT REQUIRED
+
+"MOD GAP" means requested behavior is unfinished in the current mod. It is not
+a reason to omit the desired behavior from the standalone target.
+
+Each detailed entry should contain:
+    ID:
+    Player-visible capability:
+    Current source paths / generator inputs:
+    Current mod status and native evidence:
+    Native API/data/asset dependencies:
+    Independent implementation owner:
+    Reference profile / Anthroprocenia override:
+    Acceptance scenarios and exact expected outcomes:
+    Save/replay/network consequences:
+    Asset/license status:
+    Standalone status and evidence:
+    Last reviewed source baseline:
+
+Recommended later automation:
+1) Parse the mod manifest and collect every loaded file/action by scope/criteria.
+2) Require every active gameplay/UI/map/generator family to map to register IDs.
+3) Detect newly referenced native APIs, assets and unsupported effect identifiers.
+4) Fail documentation coverage checks when a new dependency has no entry.
+5) Require passing tests and evidence before allowing a VERIFIED status.
+6) Also review behavior manually: a file inventory cannot detect every rule change.
+
+No such automated register checker is introduced by this documentation change.
+Until one exists, section 0 and the contributor workflow are the maintenance gate.
+
+CHANGE RECORD
+--------------
+2026-12-12:
+  Created this guide from the v167 source feature/dependency inventory.
+  Recorded the original-XNA versus MonoGame distinction, native replacement
+  boundaries, current unfinished mod features, parity gates and maintenance rule.
+  No standalone engine, assets or compatibility layer was implemented in the
+  initial documentation-only change.
+2026-12-12, implementation follow-up:
+  Added the independent C#/MonoGame prototype, original engraving atlas/masks,
+  papyrus/handwritten UI, core acceptance harness and Windows publish script.
+  Added disabled commented 3D/background and context-music code with an isolated
+  enable-and-compile check. No models or music recordings are supplied.
+  Standalone\FEATURE_PARITY.txt distinguishes prototypes from full family parity.
+  Added the local frontend, Half-Scale/249 x 249 Full Scale/Earthlike choices,
+  pinned public-domain linework and genuine Gall-Peters display geometry.
+  Added nine-era chronology, the requested civilization roster, supported kit
+  bonuses, heritage buildings, retained traditions and successor selection.
+  The user's deliberate standalone design replaces reference Ages and excludes
+  multiplayer; record these as intentional differences, not native parity.
+  Replaced the earlier music example with a single audio catalog and disabled
+  menu/war/peace music plus click/highlight/shimmer/reveal sound-effect routing.
+  No audio files are bundled; runtime playback acceptance awaits licensed assets.
+
+
+25. TROUBLESHOOTING AND COMMON MISTAKES
+======================================
+
+"The UI runs, but there is no game."
+    A renderer is not a simulation. Implement validated commands and turn state.
+
+"I copied the SQL, but every unit lookup fails."
+    You copied deltas without the native base catalog. Author the independent
+    definitions and validate all references.
+
+"The new build still needs the installed game's folder."
+    A generator, asset remap, library or fallback still depends on native content.
+    Search build inputs and runtime file access, not only C# project references.
+
+"The map is correct, but city founding/transport is broken."
+    Terrain rendering is not movement legality. Check rivers, coast/ocean rules,
+    cargo capacities, deployment targets and actual AI paths.
+
+"A treaty spends money but does not transfer the gift."
+    The implementation is not atomic. Validate/commit the complete deal as one
+    authoritative transaction; request submission is not verified enactment.
+
+"A bonus stays after unloading, leaving a Road or removing a policy."
+    Requirement invalidation/removal is missing. Track effect provenance and
+    recompute on relevant state changes.
+
+"Replays reveal secret actions."
+    You saved or delivered global truth instead of the observer's knowledge.
+    Separate campaign state, filtered replay and rendering visibility.
+
+"The AI used to work when it was just tuning XML."
+    The native planner did the work. Build independent objectives, recruitment,
+    pathfinding, transport, recovery and legal command execution.
+
+"My modern library or C# example will not build in XNA."
+    Original XNA and modern MonoGame are different toolchain targets.
+    Check language/framework compatibility; do not silently change the target.
+
+"Performance collapses on the large map."
+    Measure simulation, geometry, draw submission, UI layout and memory separately.
+    Cull/batch/pool and schedule expensive work; do not drop actual game state.
+
+"I can read an old replay, so I can resume the old campaign."
+    The replay lacks hidden/full simulation state. A history viewer is not a
+    binary-save converter or a playable-campaign reconstruction.
+
+"The guide says PLANNED, but the feature is now implemented."
+    Update the register, source paths, acceptance evidence and baseline in the
+    same source change. Do not merely remove the warning.
+
+
+26. FIRST WORK SESSIONS: A SIMPLE ORDERED CHECKLIST
+=================================================
+
+SESSION ONE - MAKE THE BOUNDARIES CLEAR
+[ ] Read sections 1-4.
+[ ] Record the reference version, enabled packs and current source baseline.
+[ ] Choose Route A literally, or explicitly approve Route B.
+[ ] Create the first feature/dependency/asset entries.
+[ ] Keep the existing mod and saves untouched.
+
+SESSION TWO - OPEN YOUR OWN WINDOW
+[ ] Install the chosen framework/toolchain in its appropriate environment.
+[ ] Create a separate empty C# game project.
+[ ] Run it on a target machine.
+[ ] Draw one original/cleared hex and accept a mouse click.
+[ ] Record exact build/run steps; do not claim gameplay parity.
+
+SESSION THREE - CREATE A TINY WORLD
+[ ] Define a map, player, settlement and stable-ID unit.
+[ ] Implement validated movement and an explicit End Turn command.
+[ ] Add one yield and one production queue.
+[ ] Write a save, quit and load it.
+[ ] Verify identical state after load.
+
+SESSION FOUR - PORT ONE RECOGNIZABLE ANTHROPROCENIA FEATURE
+[ ] Port a pure calendar or naming rule with its edge-case tests.
+[ ] Display the result in your own UI.
+[ ] Add a committed history event and replay it.
+[ ] Update this guide and the register with actual evidence.
+
+AFTER THAT
+Follow M3-M10. Keep each milestone playable and all remaining features visible.
+Build a complete thin slice before increasing content volume or visual fidelity.
+
+
+27. REFERENCES AND HOW TO UPDATE THEM
+======================================
+
+Repository references:
+    README.md
+    MODDING_GUIDE.txt
+    LICENSE
+    anthroprocenia\anthroprocenia.modinfo
+    docs\ai-logistics.md
+    Source/test/generator paths in the relevant sections above.
+
+Official external references checked while writing this guide:
+
+Microsoft XNA Game Studio 4.0 Refresh:
+https://www.microsoft.com/en-us/download/details.aspx?id=27599
+    Legacy prerequisites, listed operating systems and installation instructions.
+
+Microsoft XNA Framework Redistributable 4.0 Refresh:
+https://www.microsoft.com/en-ph/download/details.aspx?id=27598
+    Original framework runtime distribution information; check applicable terms.
+
+MonoGame getting started:
+https://docs.monogame.net/articles/getting_started/
+    Follow its current OS, IDE, project, content and packaging instructions.
+
+MonoGame project creation:
+https://docs.monogame.net/articles/tutorials/getting_started/03_creating_a_project/index.html
+    Source of the Route B template example. Commands/templates may change.
+
+MonoGame migration from XNA:
+https://docs.monogame.net/articles/migration/migrate_xna.html
+    API compatibility, removed services, shader and rendering differences.
+
+Civilization VII official game guide:
+https://civilization.2k.com/civ-vii/game-guide/
+
+Civilization VII official gameplay index:
+https://civilization.2k.com/civ-vii/game-guide/gameplay/
+    Use as a feature-discovery index, not permission to copy writing or assets.
+    Its own warning notes that older diaries may not describe current behavior.
+
+When a reference changes:
+1) Verify it against the chosen version, not just the current website.
+2) Update affected instructions and the feature register.
+3) Keep the distinction between an external design reference and a runtime/build
+   dependency. The finished independent game should not need these websites.
+4) Record uncertainty rather than inventing a native API or completion claim.
+
+END OF GUIDE

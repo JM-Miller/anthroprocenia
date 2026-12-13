@@ -39,6 +39,9 @@ INSERT OR IGNORE INTO TypeTags (Type, Tag)
 SELECT UnitType, 'UNIT_CLASS_FLEET_COMMANDER' FROM AnthroNavalTransportRoster;
 INSERT OR IGNORE INTO TypeTags (Type, Tag)
 SELECT UnitType, 'UNIT_CLASS_ANTHRO_NAVAL_TRANSPORT' FROM AnthroNavalTransportRoster;
+INSERT OR IGNORE INTO TypeTags (Type, Tag)
+SELECT UnitType, Tag FROM AnthroNavalTransportRoster CROSS JOIN Tags
+WHERE Tag = 'UNIT_CLASS_ANTHRO_AI_CARRIER';
 
 INSERT OR REPLACE INTO AnthroCargoDefaults (UnitType, Capacity)
 SELECT unit.UnitType, CASE
@@ -68,20 +71,8 @@ DROP TABLE AnthroNavalTransportRoster;
 
 -- This native whitelist includes navigable-river tiles, not ordinary river edges.
 -- Keep UnitEmbarkationTypes and their unlocks; naval movement uses separate data.
+-- No land unit, settlement founders included, enters water on its own: every
+-- crossing depends on a naval transport.
 DELETE FROM EmbarkationValidTerrains;
 
--- Settlement founders are the one exception: native operations cannot plan fleet
--- packing on their own, so without direct water entry settlers stall against
--- navigable rivers and island shores (observed as permanent no-path founding
--- operations). Founders and their unique replacements receive a dedicated
--- embarkation type with the full native water whitelist; every other land unit
--- still depends on naval transports.
-INSERT OR IGNORE INTO Types (Type, Kind)
-VALUES ('UNIT_EMBARKATION_ANTHRO_FOUNDER', 'KIND_EMBARKATION');
-INSERT OR IGNORE INTO UnitEmbarkationTypes (EmbarkationType, Name)
-VALUES ('UNIT_EMBARKATION_ANTHRO_FOUNDER', 'LOC_UNIT_EMBARKATION_ANTHRO_FOUNDER_NAME');
-INSERT OR IGNORE INTO EmbarkationValidTerrains (EmbarkationType, TerrainType) VALUES
-('UNIT_EMBARKATION_ANTHRO_FOUNDER', 'TERRAIN_NAVIGABLE_RIVER'),
-('UNIT_EMBARKATION_ANTHRO_FOUNDER', 'TERRAIN_COAST'),
-('UNIT_EMBARKATION_ANTHRO_FOUNDER', 'TERRAIN_OCEAN');
 INSERT OR IGNORE INTO GameModifiers (ModifierId) VALUES ('MOD_ANTHRO_FOUNDER_PLAYERS');

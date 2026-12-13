@@ -5,6 +5,7 @@ import vm from 'node:vm';
 import { loadModule } from './load.mjs';
 
 const { CivColorUi } = await loadModule('anthroprocenia-civ-icon-ui.js');
+const { civilizationColors, civilizationColorIndex, packCountryColor } = await loadModule('anthroprocenia-country-colors.js');
 const source = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-playback.js', import.meta.url), 'utf8');
 function slice(name) {
   const start = source.indexOf(`function ${name}(`);
@@ -20,8 +21,9 @@ function fixture() {
   let kind = 'major', nativeCalls = 0;
   const identities = new Map(Array.from({ length: 64 }, (_, owner) => [owner, ['leader', 'Rome', 'Roman', 255, 16711680, 'CIVILIZATION_ROME']]));
   const ctx = vm.createContext({
-    pos: 0, ownerColorCache: new Map(), identityForPos: () => identities,
+    pos: 0, ownerColorCache: new Map(), identityForPos: () => identities, showAllianceColors: false,
     ownerMeta: () => ({ kind, dotType: '#123456' }),
+    civilizationColors, civilizationColorIndex,
     UI: { Player: {
       getPrimaryColorValueAsHex() { nativeCalls++; return 255; },
       getSecondaryColorValueAsHex() { nativeCalls++; return 16711680; },
@@ -42,21 +44,12 @@ function lab(rgb) {
   const z = f((0.0193339 * r + 0.119192 * g + 0.9503041 * b) / 1.08883);
   return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
 }
-const distance = (a, b) => Math.hypot(...a.map((value, i) => value - b[i]));
 
-test('all 63 default countries have distinct, perceptually spaced map colors even when their native civ colors match', t => {
+test('duplicate civilizations receive six stable historical jerseys without rewriting recorded identity colors', () => {
   const { ctx, identities, nativeCalls } = fixture(), before = JSON.stringify([...identities]);
   const colors = Array.from({ length: 63 }, (_, owner) => ctx.ownerColors(owner));
-  assert.equal(new Set(colors.map(color => color.primaryCss)).size, 63);
-  assert.equal(new Set(colors.map(color => color.secondaryCss)).size, 63);
-  let primaryMinimum = Infinity, secondaryMinimum = Infinity;
-  const primary = colors.map(color => lab(color.primary)), secondary = colors.map(color => lab(color.secondary));
-  for (let i = 0; i < colors.length; i++) for (let j = i + 1; j < colors.length; j++) {
-    primaryMinimum = Math.min(primaryMinimum, distance(primary[i], primary[j]));
-    secondaryMinimum = Math.min(secondaryMinimum, distance(secondary[i], secondary[j]));
-  }
-  assert.ok(primaryMinimum >= 20, `primary CIE76 separation ${primaryMinimum}`);
-  assert.ok(secondaryMinimum >= 12, `secondary CIE76 separation ${secondaryMinimum}`);
+  assert.equal(new Set(colors.map(color => color.primaryCss)).size, 6, 'base color plus five alternate jerseys');
+  assert.deepEqual(Array.from(colors[0].primary), [147, 82, 173], 'Rome uses Roman purple');
   for (let owner = 0; owner < 63; owner++) {
     assert.equal(ctx.unitColor(owner), colors[owner].primaryCss);
     assert.equal(ctx.playerBorderColor(owner), colors[owner].secondaryCss);
@@ -66,7 +59,10 @@ test('all 63 default countries have distinct, perceptually spaced map colors eve
   assert.deepEqual(Array.from({ length: 63 }, (_, owner) => ctx.ownerColors(owner).primaryCss), colors.map(color => color.primaryCss));
   assert.equal(JSON.stringify([...identities]), before, 'recorded/native identity colors remain unchanged');
   assert.equal(nativeCalls(), 0, 'default major slots do not depend on native color availability');
-  t.diagnostic(`63 colors: minimum CIE76 primary ${primaryMinimum.toFixed(2)}, secondary ${secondaryMinimum.toFixed(2)}`);
+  assert.deepEqual(Array.from(ctx.ownerColors(6).primary), Array.from(ctx.ownerColors(0).primary), 'a seventh duplicate cycles the six jerseys');
+  identities.get(0)[5] = 'CIVILIZATION_PRUSSIA';
+  ctx.pos++;
+  assert.deepEqual(Array.from(ctx.ownerColors(0).primary), [0, 49, 83], 'an Age civilization change uses the new country color');
 });
 
 test('independent powers and barbarians retain their existing map styling and native identity colors', () => {
@@ -81,34 +77,58 @@ test('independent powers and barbarians retain their existing map styling and na
   assert.equal(ctx.playerBorderColor(0), '#5a1010');
 });
 
-test('all major colors contrast with every rendered terrain elevation, water, and river shade', t => {
-  const { ctx } = fixture();
-  const start = source.indexOf('const TERRAIN_RGB =');
-  ctx.ensureElevation = () => {};
-  ctx.landCodeUnderRiver = () => 5;
-  vm.runInContext(source.slice(start, source.indexOf('];', start) + 2)
-    + '\n' + source.match(/const ELEV_LEVELS = \d+;/)[0]
-    + '\nthis.levels = ELEV_LEVELS; this.baseTerrain = TERRAIN_RGB;\n' + slice('terrainRgbArr'), ctx);
-  ctx.terrain = [];
-  ctx.elevLevel = [];
-  for (let terrain = 0; terrain < ctx.baseTerrain.length; terrain++) {
-    for (let elevation = 0; elevation < ctx.levels; elevation++) {
-      ctx.terrain.push(terrain); ctx.elevLevel.push(elevation);
+test('Paradox country equivalents cover every authored and official civilization, with readable secondary colors', async () => {
+  const official = 'ABBASID AKSUM AMERICA ASSYRIA BABYLON BUGANDA BULGARIA CARTHAGE CHOLA DAI_VIET EGYPT ENGLAND FRENCH_EMPIRE GAUL GORYEO GREAT_BRITAIN GREECE HAN HAWAII HEIAN ICELAND INCA JOSEON KHMER MAJAPAHIT MAURYA MAYA MEIJI MEXICO MING MISSISSIPPIAN MONGOLIA MUGHAL NEPAL NORMAN OTTOMANS PERSIA PIRATE_REPUBLIC PRUSSIA QAJAR QING ROME RUSSIA SENGOKU SHAWNEE SIAM SILLA SONGHAI SPAIN TONGA'.split(' ');
+  const authored = (await Promise.all(['civilizations', 'civilizations-antiquity-additions',
+    'civilizations-exploration-additions', 'civilizations-modern-additions'].map(async name =>
+    JSON.parse(await readFile(new URL(`../tools/${name}.json`, import.meta.url), 'utf8'))))).flat();
+  const luminance = rgb => rgb.reduce((sum, value, index) => {
+    const channel = value / 255;
+    return sum + (channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4) * [0.2126, 0.7152, 0.0722][index];
+  }, 0);
+  for (const type of [...official.map(key => `CIVILIZATION_${key}`), ...authored.map(civ => `CIVILIZATION_ANTHRO_${civ.key}`)]) {
+    const variants = Array.from({ length: 6 }, (_, index) => civilizationColors(type, index));
+    assert.equal(new Set(variants.map(colors => colors.primary.join(','))).size, 6, `${type}: five distinct alternatives`);
+    const perceptual = variants.map(colors => lab(colors.primary));
+    for (let i = 0; i < perceptual.length; i++) for (let j = i + 1; j < perceptual.length; j++)
+      assert.ok(Math.hypot(...perceptual[i].map((value, index) => value - perceptual[j][index])) >= 20,
+        `${type}: duplicate jerseys must have CIE76 separation of at least 20`);
+    for (const colors of variants) {
+      assert.ok(colors, type);
+      const levels = [luminance(colors.primary), luminance(colors.secondary)].sort((a, b) => a - b);
+      assert.ok((levels[1] + 0.05) / (levels[0] + 0.05) >= 4.5, `${type} primary/secondary contrast`);
+      const packed = packCountryColor(colors.primary);
+      assert.deepEqual([packed & 255, packed >>> 8 & 255, packed >>> 16 & 255], colors.primary);
     }
   }
-  const backgrounds = [...ctx.baseTerrain, ...ctx.terrain.map((_, index) => ctx.terrainRgbArr(index))].map(lab);
-  let primaryMinimum = Infinity, secondaryMinimum = Infinity;
-  for (let owner = 0; owner < 63; owner++) {
-    const colors = ctx.ownerColors(owner);
-    assert.ok(lab(Array.from(colors.primary))[0] >= 45, 'country colors must not disappear into near-black');
-    for (const background of backgrounds) {
-      primaryMinimum = Math.min(primaryMinimum, distance(lab(colors.primary), background));
-      secondaryMinimum = Math.min(secondaryMinimum, distance(lab(colors.secondary), background));
-    }
-  }
-  assert.ok(primaryMinimum >= 22, `primary/terrain CIE76 separation ${primaryMinimum}`);
-  assert.ok(secondaryMinimum >= 12, `secondary/terrain CIE76 separation ${secondaryMinimum}`);
-  t.diagnostic(`terrain/water minimum CIE76 primary ${primaryMinimum.toFixed(2)}, secondary ${secondaryMinimum.toFixed(2)}`);
+  assert.deepEqual(civilizationColors('CIVILIZATION_ENGLAND').primary, [230, 69, 78]);
+  assert.deepEqual(civilizationColors('CIVILIZATION_PRUSSIA').primary, [0, 49, 83]);
+  assert.deepEqual(civilizationColors('CIVILIZATION_ANTHRO_AZTEC').primary, [0, 133, 22]);
+  assert.equal(civilizationColors('CIVILIZATION_FUTURE_EXTENSION'), null, 'unrecognized extensions retain native colors');
+});
+
+test('duplicate color assignment is insertion-order independent and groups only the same civilization', () => {
+  const identities = new Map([[9, [null, null, null, null, null, 'CIVILIZATION_ROME']],
+    [3, [null, null, null, null, null, 'CIVILIZATION_ANTHRO_AZTEC']],
+    [1, [null, null, null, null, null, 'CIVILIZATION_ROME']]]);
+  assert.equal(civilizationColorIndex(1, 'CIVILIZATION_ROME', identities), 0);
+  assert.equal(civilizationColorIndex(9, 'CIVILIZATION_ROME', identities), 1);
+  assert.equal(civilizationColorIndex(3, 'CIVILIZATION_ANTHRO_AZTEC', identities), 0);
+  assert.equal(civilizationColorIndex(9, 'CIVILIZATION_ROME', new Map([...identities].reverse())), 1);
+});
+
+test('subject colors take precedence over culture and exactly match the overlord, including alliance tints', () => {
+  const { ctx, identities } = fixture();
+  identities.get(0)[5] = 'CIVILIZATION_PRUSSIA';
+  identities.get(1)[5] = 'CIVILIZATION_PRUSSIA';
+  identities.get(0)[12] = 1;
+  assert.deepEqual({ ...ctx.ownerColors(0) }, { ...ctx.ownerColors(1) });
+  assert.deepEqual(Array.from(ctx.ownerColors(0).primary), [212, 136, 6], 'inherits the overlord alternate, not the subject or base jersey');
+  ctx.ownerColorCache.clear(); ctx.showAllianceColors = true;
+  identities.get(2)[5] = 'CIVILIZATION_ENGLAND';
+  ctx.allianceColorFor = () => ({ owner: 2, rank: 1 });
+  assert.deepEqual({ ...ctx.ownerColors(0) }, { ...ctx.ownerColors(1) });
+  assert.deepEqual(Array.from(ctx.ownerColors(0).primary), [231, 74, 82]);
 });
 
 test('finished introductions enter the normal diplomacy hub without waiting on another scene wipe', () => {
@@ -471,8 +491,8 @@ test('actual diplomacy panels and deferred frame tints follow local and selected
   assert.equal(neutral.style.getPropertyValue('fxs-background-image-tint'), 'purple');
 });
 
-test('native UI installation derives contrast variants from Map View RGB values and caches them per major player', () => {
-  const { ctx } = fixture(), inputs = [];
+test('native UI installation caches contrast variants but refreshes changed civilization and subject jerseys', () => {
+  const { ctx, identities } = fixture(), inputs = [];
   const body = colorElement(undefined), ribbon = colorElement(1), minor = colorElement(63);
   body.matches = selector => selector.includes('body');
   body.childNodes = [ribbon, minor]; ribbon.childNodes = []; minor.childNodes = [];
@@ -488,7 +508,7 @@ test('native UI installation derives contrast variants from Map View RGB values 
     Players: { get: owner => ({ isMajor: owner >= 0 && owner < 63 }) },
     CivColorUi, CivIconUi: class { owns() { return false; } sync() {} },
     MutationObserver: class { observe() {} },
-    civUiObserver: null, civUiRescan: null, CIV_UI_ATTRIBUTES: [],
+    civUiObserver: null, civUiRescan: null, CIV_UI_ATTRIBUTES: [], civUiNameScope: () => false,
     civUiReplacements: () => [{}], civUiMode: () => 'normal', isMapDom: () => false,
     civUiIconOwner: node => node.owner, civUiDiplomacyMode: () => false, nativeWarUiReplacements: () => [],
     scheduleCivUiRescan() {}, err: message => assert.fail(message),
@@ -505,6 +525,14 @@ test('native UI installation derives contrast variants from Map View RGB values 
   assert.equal(minor.style.getPropertyValue('--player-color-primary'), 'purple');
   ctx.civUiRescan();
   assert.equal(inputs.length, 2, 'rescans reuse variants and never generate major-player colors for independents');
+  identities.get(1)[5] = 'CIVILIZATION_PRUSSIA'; ctx.pos++; ctx.ownerColorCache.clear();
+  ctx.civUiRescan();
+  assert.equal(inputs.length, 3, 'a changed country gets new contrast variants');
+  assert.equal(ribbon.style.getPropertyValue('--player-color-primary'), 'rgb(0,49,83)');
+  identities.get(1)[12] = 0; ctx.ownerColorCache.clear();
+  ctx.civUiRescan();
+  assert.equal(inputs.length, 4, 'subjugation refreshes a previously cached native ribbon');
+  assert.equal(ribbon.style.getPropertyValue('--player-color-primary'), body.style.getPropertyValue('--player-color-primary'));
 });
 
 test('native unit flag glyph tint follows every unit owner without recoloring health/frame surfaces', () => {

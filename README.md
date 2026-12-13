@@ -8,6 +8,78 @@ For step-by-step source edits, worked JavaScript/XML/SQL/content examples,
 recording formats, testing, verified backups, rollback, and troubleshooting,
 see [MODDING_GUIDE.txt](MODDING_GUIDE.txt).
 
+For the standalone C#/Microsoft XNA migration roadmap, native-dependency
+replacement plan, feature-parity checklists and ongoing maintenance requirements,
+see [STANDALONE_XNA_MIGRATION_GUIDE.txt](STANDALONE_XNA_MIGRATION_GUIDE.txt).
+
+## Standalone MonoGame prototype
+
+The independent C# game is in [Standalone/](Standalone/README.txt). Publish its
+Windows x64 executable with:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File .\Standalone\publish.ps1
+```
+
+Run `Standalone\dist\win-x64\Anthroprocenia.exe`, keeping its complete output
+folder together. New campaigns have 300 active peoples (one human and 299 AI),
+each starting with a Founder and Guard, without pre-founded settlements. It has movement,
+combat, founding, production, growth, research, simple AI, history and save/load.
+Turns advance exactly one month. Production retains fractional work with balanced
+era-based pacing; the highlighted council seal toggles AI autoplay for your people.
+Autoplay stops for menus, history, lost focus and succession choices.
+Normal construction and commissioning costs are raised fourfold; Founders and
+Settlers begin at eightfold work costs and become dearer as their realm expands.
+Initial founding companies remain free.
+Foreign councils now negotiate either direction of submission with real
+acceptance/refusal, optional paid concessions, release and independence demands.
+Subjects share safe passage, owe legal wars and grant non-deducted 5% tribute.
+Naval hulls carry separate military/civilian cargo, including nested Supply Lines.
+Finite Food, packed support, weapons expenditure and saved monthly attrition
+receipts replace decorative logistics. See [WORLD_SYSTEMS.txt](Standalone/WORLD_SYSTEMS.txt)
+for the bounded AI, coarse territory and unsupported native diplomacy/effect limits.
+The rounded glass main menu includes local setup/load/options/tutorial/content/credits
+and a chronicle ledger; multiplayer is deliberately excluded. New Game offers
+seeded Earthlike, Half-Scale (128 x 128) and Full Scale (249 x 249). Both Earth
+atlases use independently rasterized public-domain geography and coastline/river
+decorations. All charts use the Gall-Peters projection. Nine custom eras and
+252 civilization-kit entries support starting choices and successive
+civilizations that retain settlements, buildings, companies and traditions.
+All kits have curated historical settlement names; source caveats distinguish
+archaeological centers from attested capitals. Five branching unlock trees and
+government/policy enactment are described in [PROGRESSION.txt](Standalone/PROGRESSION.txt).
+All kits start near historical homelands; new peoples use the selected era's roster,
+with placement-based qualifiers distinguishing repeated kits. Archaeological
+category suffixes are omitted from displayed identities. The fullscreen atlas uses dark-backed overlay menus and
+compact translucent left-side order panels. Direction-correct full-span clickable, draggable scrollbars
+move clipped content continuously rather than turning pages. Arrow keys pan; deeper zoom reveals 10-mile, 1-mile,
+500-foot, 50-foot and 5-foot hex detail, with actual townscapes appearing only at
+street level through zoom alone. Uniform ocean blue also fills beyond the chart;
+horizontal panning wraps, and zoom-out stops at the full viewport height with
+polar camera bounds. Substantially stronger faction-color washes replace weak
+territory tint; dark interior footprint hexes and orange war-front strokes are
+removed. Large, rotating, one/two-line arched country names remain visible over
+thin and concave realms rather than requiring every glyph to fit owned land.
+Only territories below four visible land plots or 160 square screen pixels omit
+their names. Frontiers fade inward from a darker shade of each realm's territory
+color; civilization seals choose pure black or white by sRGB contrast.
+Button hover tooltips explain their actions.
+See [SUBTILE_TOWNSCAPES.txt](Standalone/SUBTILE_TOWNSCAPES.txt) and
+[WORLD_SYSTEMS.txt](Standalone/WORLD_SYSTEMS.txt) for exact prototype limits.
+The interface contrasts dark transparent glass with light shadowed text, handwritten fonts and sixteen original
+engraved icons; no Civilization VII artwork or installation is required.
+See [the parity register](Standalone/FEATURE_PARITY.txt) for the substantial
+remaining work. This is **not full Civ VII/Anthroprocenia parity**.
+The adapted working kits are listed in
+[CIVILIZATION_KITS.txt](Standalone/CIVILIZATION_KITS.txt); they are not complete
+translations of all native modifier effects.
+Disabled 3D-leader/background examples are in
+[OptionalPresentation.cs](Standalone/src/Anthro.Client.Xna/OptionalPresentation.cs).
+[OptionalAudio.cs](Standalone/src/Anthro.Client.Xna/OptionalAudio.cs) provides
+commented menu/war/peace music and cues for UI interactions and menu transitions, with
+[AudioCatalog.json](Standalone/src/Anthro.Client.Xna/Assets/AudioCatalog.json)
+as the single folder registry. No models or audio recordings are included.
+
 ## Installation
 
 Prepared release files are in `Publish/SteamWorkshop/anthroprocenia/` and
@@ -36,6 +108,11 @@ inflections appear only once, including Java/Javanese. An island name is eligibl
 only when that island accounts for more than half of the civilization's recorded
 territory at that turn; fully controlled geographic roots still require every
 detached piece to be owned.
+
+North and South American geographic region, subregion and subcontinent names
+are reserved for Modern country names. Continents and subcontinents never supply
+country roots. Qualified region/subregion names (including directional and
+inner/outer forms) may qualify a cultural root but cannot replace it.
 
 Country names retain government words once their combined **city and town**
 count reaches the Age's threshold. Despotisms and monarchies use **Empire**
@@ -76,8 +153,16 @@ Nearshore island chains follow coastlines, with mostly single-tile islands and
 some pairs; sparse offshore chains are linked by coastal water. Inland seas
 stay shallow and connect to the ocean through open-water straits. All geographic
 layers use procedural names rather than Earth's names, including legacy Earthlike
-save identities. Normal setup options and adjacent duplicate-civilization starts remain available.
-Native lakes are retained only when their ocean outlets leave each mainland connected.
+save identities. Protected Atlantic and wrapped Pacific channels require at least one
+deep-ocean tile on any land/coast crossing between the Old and New Worlds.
+Every installed ordinary feature is completed using native legal placement before
+resources; the normal natural-wonder count is unchanged. A protected freshwater
+lake provides aquatic habitat; other native lakes retain safe marine outlets.
+Historical Homelands defaults on: shared geographic anchors scale to the map,
+then each civilization takes its closest available habitable land tile (humans first,
+fertility breaks equal-distance ties). Duplicate civilizations use the next closest
+unoccupied tile. Disable it to retain native randomized starts and duplicate clustering.
+Unknown civilization homelands or impossible feature habitats fail explicitly.
 Multi-seed geometry and native-script simulation tests pass, including 63-player
 regions and YnAMP compatibility; live rendering and final engine resource/wonder
 placement still require in-game acceptance.
@@ -95,16 +180,18 @@ for approximately **30 turns** for no-research-unlock Antiquity starter units
 native palace-only
 capital's **5 production per turn**, before worked-tile, civilization, leader,
 policy, difficulty and city modifiers. Starters are equalized, not globally
-forced to take a fixed number of turns regardless of city output. A first settler's native
-one-settlement surcharge is included; later settlement/copy escalation remains.
+forced to take a fixed number of turns regardless of city output.
 Naval prices are multiplied by four before all buildable prices are halved:
 naval units now cost **twice their previous discounted price**, while other
 units, constructibles and projects cost **half their previous price**.
 Naval production is `2 * MAX(1, ScaledCost / 4)` and separately priced purchases
 are `2 * MAX(1, OriginalCost / 4)`, preserving the prior discount's rounding.
 Settlers, Food Shipments and Weapons Shipments use
-`10 * MAX(1, ScaledCost / 40)` for production and
-`10 * MAX(1, OriginalCost / 4)` for separately priced purchases. Shipments use the Settler's settlement-count
+ten Realistic x1 turns of reference production (11, 30 and 60 per turn by Age),
+divided by the selected speed factor and rounded to native production increments.
+The Antiquity reference comes from 860 single-city AI observations averaging 11.05
+production per turn; the later Ages use balance targets, not measured averages.
+Separately priced purchases use `10 * MAX(1, OriginalCost / 4)`. Shipments use the Settler's settlement-count
 escalation. Native purchases derived from production follow that production cost;
 Age-specific ledgers prevent repeated scaling. Population requirements remain unchanged.
 Other positive unit, constructible and project costs use the same calibration
@@ -124,15 +211,12 @@ start a new game to select a different speed.
 Naval transport replaces land embarkation, including navigable-river
 embarkation, with native fleet-commander packing in every Age. Buildable and
 player-controlled ships (including generated treasure fleets) gain native
-packing commands; automated trade-route ships are excluded. Settlement founders
-are the one exception: settlers and their unique replacements (the
-UNIT_CLASS_CREATE_TOWN class) keep a dedicated embarkation whitelist covering
-navigable rivers, coast and ocean, because native founding operations cannot
-plan fleet packing and otherwise stall with no path against rivers and island
-shores (observed live as 63% failed AI path queries and permanently stuck
-City Founding operations). Founders also recover 50 damage per turn in any
+packing commands; automated trade-route ships are excluded. Settlers and their
+unique replacements also require naval transport; there is no founder
+embarkation exception. Native commander-formation operations recruit and pack
+founding parties. Founders also recover 50 damage per turn in any
 territory so battered settlement parties resume instead of idling at low
-health. All other land units still depend on naval transports. Military hulls keep
+health. All land units depend on naval transports. Military hulls keep
 their military CoreClass, combat statistics, movement and costs; existing
 commanders retain their promotion specializations. Use the native packing and
 unpacking commands and native legal deployment locations. Capacity follows native
@@ -187,6 +271,37 @@ an off-map Supply Line does not project its own supply radius. Food and Weapons 
 inherit Settler classes to board civilian slots; the native `isCombat`
 flag does not identify military cargo. Military cargo is now allowed.
 
+Packed Missionaries enable a native repeatable +1 Culture award for each newly
+revealed tile, excluding shared visibility. This uses the native discovery
+requirement rather than UI-only visibility bookkeeping. Two Ammunition Shipments
+in the same Supply Line grant one additional attack, and two Shock Troops grant
+one additional attack range, to ranged weapons in its command radius. Siege
+and ranged naval weapons are included. Overlapping Supply Lines cannot multiply
+the same cargo bonus; Volley Drills and Forward Observers provide separately
+slottable, immediately unlocked policies. Native acceptance must still verify
+discovery activation/reloading, unloading, deaths, and overlapping commanders.
+Controlled Antiquity save-load probes confirmed native shipment packing through
+both off-map passenger state and the commander's cargo roster. Cargo Handling
+also raised the reported military/civilian allowances from 4/1 to 5/2; this
+confirms the promotion increment, not the intended starting allowances.
+Ammunition and Shock bonus checks remained inconclusive: native creation placed
+the ranged weapon two tiles from its Supply Line, and legal movement requests
+did not bring it inside the one-tile radius. Missionary discovery has not yet
+received controlled native acceptance.
+Packed Weapons Shipments expend one HP per HP of confirmed unit-combat damage
+reported after its Combat notification, including correlated retaliation, for
+friendly units within their Supply Line's radius. Overlapping shipments
+share the expense in unit-ID order, capped by their remaining HP. Native Combat
+participants are correlated with subsequent UnitDamageChanged deltas; lethal
+overkill, healing, duplicate deltas and unrelated damage do not increase expense.
+Correlation ends at operation/playback or turn boundaries. City damage,
+unidentified splash victims and damage delivered before its Combat notification
+are deliberately excluded from this safe accounting; they cannot currently be
+attributed without risking charges for unrelated damage.
+Both native event orders were observed. Shipment depletion still requires a
+controlled in-range acceptance check; the latest native attack trace dealt
+20 HP after Combat, but its ranged weapon was outside the supply radius.
+
 Naval and Supply Line commanders receive a hidden Cargo Manifest promotion.
 Cargo Handling expands their separate military and civilian allowances up to
 six each. War Canoes start at one each; Galleys and Quadriremes at two; Cogs and
@@ -209,8 +324,10 @@ acceptance; effect-graph tests are not a substitute for observing actual slots.
 Ordinary mobile units have one base Movement. Unique replacements retain any
 positive movement difference from their original base unit: a 3-Movement unique
 replacing a 2-Movement unit now starts with 2 Movement. Static units remain
-immobile. Native roads, earned movement bonuses, and movement restoration are
-unchanged; only the unit's base allowance is reduced. A Caravan packed in a
+immobile. Fast research units such as Field Slingers instead have two base
+Movement. Standing on a Road grants +1 Movement through a conditional native
+unit modifier; leaving the Road removes that allowance. Earned movement bonuses,
+route movement costs, and movement restoration are unchanged. A Caravan packed in a
 Supply Line is intended to grant friendly units in its radius +1 Movement.
 Packed Scouts and Settlers each add +1 Movement and +1 Sight to friendly units
 in that Supply Line's native command radius. The three cargo categories have
@@ -234,8 +351,22 @@ or territory belonging to an ally or a civilization with an active Open Borders
 treaty with that owner. War overrides treaty protection. Packed cargo uses its
 carrier's location; loose cargo and unrelated armies do not create supply auras.
 Diplomatic protection is evaluated for the unit owner, not the local human player.
+Settlement tiles with destroyed district defenses instead count as neutral
+territory for attrition. On tiles without defenses, a pillaged improvement or
+building (including either building of a quarter) removes territory protection.
+Intact defenses retain protection even when a building is pillaged. Repairs
+restore the normal protection on subsequent turns; Food absorption and packed
+cargo continue to follow the usual neutral-territory rules.
+Settlement defenses mean the city-center district's health or actual
+`DistrictDefense` constructibles such as walls. Unit-built field fortifications
+are plot effects and never supply settlement-defense protection: a pillaged
+unwalled improvement or quarter still counts as neutral even under a field fort.
 
-Packed Food protects other friendly units and cargo within one tile.
+Food protects other friendly units and cargo within one tile, whether marching
+freely or packed into a commander. Packed provisions use their outer on-map
+carrier's position. Food packed into a Supply Line also enables a commander-owned
++2 Combat Strength aura within its command radius; loose Food grants no strength.
+This new strength effect is data-validated but still needs native combat acceptance.
 Outside protected territory, Food Shipments lose 5-25 health on every owner turn,
 including the first turn, even while packed or supplied. This can kill them; depleted
 provisions no longer protect their convoy. Other unsupplied units retain their
@@ -281,10 +412,15 @@ hidden plots and past Chronicle turns do not display a live command radius.
 Reinforce Army and Add to Army target selection highlight the native legal
 commander tiles in green. Attack pickers highlight legal targets in red.
 Move To shows the same hovered path and turn badges as right-dragging, without
-holding a mouse button. Attack arrows fade over 350ms after combat playback
-finishes and do not reappear just because the old target remains hovered.
-Hover/path work is coalesced to one update per animation frame, attack lookups
-reuse a per-record tile index, movement badges reuse DOM nodes, and packed cargo
+holding a mouse button. The red attack arrow appears only while holding the
+right mouse button over a visible, native legal target. Releasing, canceling,
+or losing focus clears it immediately. Movement, attack, command, treaty and
+trade arrows use slim shafts with a faint directional flow; reduced-motion
+settings keep them static. Movement and attack shafts stay at most 1 and 1.2
+screen pixels wide, with arrowheads capped at 6 and 7 pixels as zoom increases.
+Hover/path work is coalesced to one update per
+animation frame, attack lookups reuse the native target set during the gesture,
+movement badges reuse DOM nodes, and packed cargo
 share territory/radius queries. These optimizations retain simulation and legal
 target sets; focused tests verify query reductions, not a native FPS claim.
 Coastlines and mountain cliffs have a thin, outward dark-grey fade following
@@ -294,7 +430,9 @@ color-batched, excludes hidden boundaries, and is omitted from the minimap.
 Visibility includes Alliance colors (related shades for mutually allied
 civilizations) and Diplomatic treaties (three parallel translucent arrows
 across each shared treaty border). Disabling alliance colors restores the
-ordinary civilization palette. New recordings store active treaty pairs and
+ordinary civilization palette. With Borders off, a thin contrasting line
+still separates neighboring allies that share an alliance color. New recordings
+store active treaty pairs and
 every observed movement tile; previous movement arrows follow those tiles
 rather than drawing a straight chord. Legacy multi-tile moves without a recorded
 route cannot be reconstructed faithfully and are not drawn as invented paths.
@@ -308,6 +446,9 @@ tile's owner: a newer unit on the tile replaces or clears the mark, the mark
 persists after the intruder leaves or dies, and every mark reverts when that
 war ends or the tile changes hands. Legacy recordings keep rendering their
 stored stripes; contrasting display bases never change actual ownership.
+Captured-settlement stripes clear on the next visible observation when native
+`Happiness.hasUnrest` ends, matching the native purchase restriction rather than
+permanently treating a different original owner as unrest.
 Occupation takes precedence over troop trails. These records persist through
 save/reload and remain gated by local visibility even with Fog of War disabled.
 Hidden changes remain last-observed, and unseen movement never creates traces.
@@ -354,13 +495,18 @@ Environmental disasters target **5x their native frequency** on every disaster
 intensity setting. Unit HP damage and constructible pillage chances are doubled
 (chances cap at 100%; unit damage can be lethal). Plague frequency, positive
 disaster yields and native immunities are unchanged.
-The southernmost **ceil(5% of map height)** rows (`y = 0` upward; seven rows on
-128-high Colossal Earth) receive extra native storms targeting another **9x**
-their already-scaled local storm rate, or **50x vanilla** in total. This uses
-matching-biome origins, the selected disaster intensity and the active native
-Age timer. It assumes uniform eligible origins; observed counts vary with
-terrain, occupied origins and native processing. Floods/volcanoes keep the global
-5x rate. Storm footprints may extend beyond the southern band. Seeded scheduling
+The middle **ten rows** target **6x** the already-scaled local disaster rate;
+the **five rows immediately above and below** target **3x**. The bottom
+**ten rows** (`y = 0` upward) and the Arctic's top **ten rows** target **8x**.
+On 128-high Colossal Earth these are rows 59-68, 54-58/69-73, and 0-9/118-127
+respectively: **30x, 15x, and 40x vanilla** including the global adjustment.
+Polar bands take precedence where bands overlap on small maps; multipliers
+do not stack. Storms use matching-biome origins, floods use named floodable
+rivers, and eruptions use eligible active volcanoes. A river crossing several
+bands uses their average multiplier. Native intensity and the active Age timer
+remain authoritative. Scheduling assumes uniform eligible native origins;
+observed counts vary with terrain, occupied hazards and native processing.
+Disaster footprints may extend beyond their origin's band. Seeded scheduling
 is saved once per turn to prevent reload duplication; only the network host
 dispatches events. Live multiplayer replication remains unverified.
 
@@ -603,6 +749,11 @@ Version 139 replaces the repeatedly painted terrain, territory, and fog canvases
 with retained, bounded SVG path batches, addressing the observed 49,152-item
 native renderer exhaustion. Natural-wonder holes remain intact across batch
 boundaries, and retained map viewports reset when returning to the minimap.
+Terrain, territory and fog also cull complete subpaths against the current
+viewport before native SVG submission. Panning restores retained geometry without
+creating more path objects; enclosing fills, holes and edge strokes stay intact.
+This reduces zoomed-in whole-map tessellation following the observed command-set
+overflow. The matching native zoom/pan crash still requires an in-game retest.
 The small, layout-dependent natural-wonder canvas remains; a long native
 session is still required to accept the renderer change.
 
@@ -688,11 +839,11 @@ cuts through foreground artwork rather than silently clipping symbols.
 For another atlas, pass `--keys CALEDONIA IRELAND_MODERN` and one
 `--scene-cuts` row between the two painted scenes.
 
-Settlers and every unique founder replacement have no minimum settlement
-population requirement, and Settlers retain their native settlement-count cost
-model with 3% escalation per settlement instead of 20%. The requested one-eighth
-rate would be 2.5%; the native integer field uses the explicitly selected 3%
-approximation. The earlier population-3 gate combined with realistic-speed
+Settlers and unique founders require a settlement of at least two population.
+This is a training prerequisite, not a two-resident deduction. At reference
+food output, growth is calibrated to roughly one new resident per decade;
+food yields and whole-turn rounding still matter. Settlers retain 3%
+settlement-count escalation. The earlier population-3 gate combined with realistic-speed
 growth pacing to lock all civilizations out of settler training for the first
 ~250 turns of an x10 game (observed live: one settler queued worldwide by turn
 236, at the exact moment the first capital reached three population).
@@ -743,10 +894,27 @@ showed settlers WERE built but founding parties could not reach their targets:
 deleting every embarkation terrain left 63% of AI path queries without a path,
 settlers permanently blocked two tiles from their goals by navigable rivers,
 island civilizations unable to leave home, and stuck operations pinning their
-settlers and operation slots. The founder embarkation exemption, the founding
+settlers and operation slots. The earlier founder embarkation exemption has
+since been removed in favor of mandatory naval transport. Commander formation, the founding
 priority raise to 4, founder battlefield recovery, and the softened border
 friction above respond to that evidence. Live acceptance of renewed AI
 expansion after these changes is still outstanding.
+
+In the archived 63-player run, Aksum was the only civilization to start
+a City Founding operation by turn 15 and the only one to select a settler
+production offer. The logs do not establish which individual site scores
+were rejected. Common land, water and resource scores now favor nearby sites,
+and native site validation may select a backup if its target becomes invalid.
+The final site check uses the decoded settlement location rather than the
+literal `false`. Neither these changes nor production biases bypass native
+founding legality or demonstrate that every AI has founded a second city.
+
+The subsequent turn-40--129 log shows a second bottleneck: four players put
+settlers into production, but only Tyre and Aksum ran founding operations.
+Both repeatedly reported “No recruits to match strength” while moving
+existing settlers. Founding parties no longer request ongoing strength
+parity with an enemy. The settler remains mandatory and escorts optional;
+other operations and their recruitment rules are unchanged.
 
 Version 167 strongly deprioritizes city-queue projects with a native
 `ProjectBiases` value of -95 and neutralizes positive city-project strategy
@@ -755,8 +923,10 @@ specialization projects and human build options remain unchanged. Actual AI
 queue frequency still requires live-game acceptance.
 
 Major-civilization AI now receives additional native expansion-budget and
-new-city-value biases of 900, plus a production bias of 1800 for trainable
-settlement-founding units, including unique Settlers. Trainable
+new-city-value biases of 1800, plus a production bias of 3600 for trainable
+settlement-founding units, including unique Settlers. Major AI rulers below
+four settlements also receive +100% founder production, ending when they reach
+four settlements; human production and base unit prices are unchanged. Trainable
 or purchase-only naval units receive a production bias of 400, with naval-unit
 and naval-combat-value biases of 300. City Founding can self-start and run up to
 twelve concurrent operations instead of one. Existing Naval Superiority operations
@@ -1129,10 +1299,170 @@ Either side can propose peace on the turn war begins; the other leader must
 still accept the negotiated agreement. The normal post-peace restriction on
 declaring another war is unchanged.
 
-Major-civilization vassalage is not implemented in this release. Negotiated
-submission, enforced war restrictions and major-civilization troop levies
-still need verified native gameplay support. City-state effects and their
-text have not been relabeled as vassal effects without working replacements.
+**Propose Deal** is available for another living major ruler in
+single-player diplomacy while at peace. Wartime submission is negotiated in the
+ordinary peace deal. The peacetime action opens a fresh treaty negotiation
+using the shared screen headed **Negotiate Terms**, with **Subjugate Civilization**
+initially unselected. Either ruler's submission can be added and removed;
+redrawing does not restore a removed term. The native diplomacy selection method
+opens the intended ruler without assigning its read-only selected-player property.
+War-resolution openings retain their native peace wording.
+Only one direction of submission can be selected. Neither ruler may already
+have an overlord, the submitting ruler may not have subjects, and both realms
+must retain settlements after concessions; size and damaged defenses do not
+restrict eligibility.
+
+The diplomacy header identifies a subject's overlord. For your own subject,
+**Release Subject** replaces the proposal and asks for confirmation; **Form
+Alliance** is hidden. Release restores the independent name and colors without
+canceling existing alliances or endeavors.
+
+When viewing your overlord, **Demand Independence** instead opens a treaty
+with a single locked **Grant Independence** term on your receiving side.
+Independence uses the departing realm's submission value, with concessions paid
+to the overlord. Acceptance releases the subject only after the native deal and
+its concessions are verified. Refusal requests a formal war; if native alliance
+or other restrictions block that operation, an explicit warning is shown and the
+oath remains in force. Canceling an unsubmitted demand never declares war.
+
+At the start of the overlord's turn, each subject supplies a bonus equal to 5%
+of its positive net Gold, Science, Culture, Influence, Happiness, Food and
+Production yields. This does not deduct from the subject. Per-yield receipts
+prevent repeated turn callbacks or reloads from paying the same tribute twice.
+
+Accepted submission deals include a native mutual open-borders agreement at the
+standard game-speed-adjusted duration, independently of alliance formation.
+For wartime submission, access is established by reconciliation after peace takes
+effect rather than inserting a border agreement while the rulers are still at war.
+Overlords renew expired access on treaty reconciliation, at most once per pair
+per turn; an existing working negotiation is never discarded for renewal.
+The native alliance supplies its ordinary war/call-to-arms rules.
+On a local subject's turn the mod requests legal wars still owed to its
+overlord and accepts eligible ongoing endeavors. The local overlord automatically
+proposes available bilateral endeavors at normal Influence costs; instant gifts
+and projects requiring extra targets are excluded. AI subjects also join owed
+wars on their native turn activation and when their overlord enters a war,
+using the native diplomatic war-declaration API rather than changing player
+control. AI overlords and subjects also reconcile positive endeavors on their
+own active turns, using actor-specific native legality checks and requests. Newly established
+subjects immediately reconcile these obligations rather than waiting for another
+turn. Where an alliance is absent, the treaty raises bilateral relations to a
+Helpful score above 60 points, requests an alliance from the overlord, and accepts its
+response for an AI subject. Treaty reconciliation can request legal responses for
+an inactive AI without changing player control. Influence costs and other native
+project restrictions still apply. Relationship-table category bounds are not
+used as point-score thresholds.
+The subject's diplomacy panel
+allows positive endeavors with the overlord and excludes sanctions and espionage
+between the two rulers. It disallows unrelated endeavors or wars. These are local-panel restrictions
+and alliance obligations, not a global native diplomacy veto. Reconciliation never
+bypasses game restrictions and does not block independent AI declarations or
+guarantee that every endeavor stays active.
+**Treaty valuation is explicitly scripted**, not native AI valuation. Each settlement
+is worth 100 Gold per population (at least one population). Submission costs half
+the combined worth of the subject's settlements, including half the worth of a
+single settlement. Influence is worth 3 Gold per point, including AI mixed-currency
+offers. Concessions to the
+subject count toward this price; reverse concessions subtract from it. An
+insufficient offer disables **Propose Deal** and explains the required and offered
+values in its hover tooltip, without opening a requirements dialog. A sufficient
+offer to an AI is assessed with a deterministic rejection roll: equally strong
+armies reject 50% of the time. Rejection probability is the responder's share of
+the two realms' combined military strength, bounded between 5% and 95%;
+unarmed realms use 50%. The same assessment applies to independence demands.
+Accepted scripted offers return to the world rather than leaving native event
+playback paused in the diplomacy hub, so treasury and settlement changes become
+visible immediately.
+
+AI rulers consider met, eligible opponents once per turn, with a deterministic
+25% proposal chance per qualifying opponent. Decisions persist across loading, so reopening cannot reroll
+them. Offers pay the scripted submission price using available Gold and Influence;
+they never give away settlements or spend unavailable funds. Wartime offers also
+require native permission to make peace. Human rulers receive the actual
+diplomacy negotiation screen with the offered concessions and locked submission;
+silence and rejection transfer nothing. AI-to-AI offers use the same
+strength-adjusted rejection rule as player proposals. A rejection prevents that
+proposer from approaching the same ruler again for 50 turns. AI-to-AI acceptance
+uses ordinary native concessions and actor-specific enactment receipts, not an
+automatic subject-status assignment. Proposals are serialized while awaiting
+native delivery so asynchronous treasury updates cannot overspend shared funds.
+
+Gold and Influence can also be entered as exact whole-number offers in the shared
+peace/submission/independence screen using the native text box and **Confirm**
+button (or a confirmed keyboard edit). Treasury limits and the amount actually
+retained by the native working deal are checked before submission. A failed
+currency edit restores the preceding terms, including when native insertion
+throws after modifying the deal; restoration failures are reported explicitly.
+Trade Maps is available to every civilization at its normal Influence costs;
+Ibn Battuta's former exclusive unlock instead gives him a 100% discount on
+initiating that specific endeavor.
+Subject obligations include the instantaneous Trade Maps endeavor, requesting it
+at most once per direction per Age rather than repeatedly charging for it.
+
+The pause menu has a floating **Enable Debug** button. Its hidden, save-local
+toggle makes AI rulers accept player-proposed negotiations and peace terms,
+including submission and independence. It does not bypass treasury balances,
+settlement survival or other eligibility checks, and is disabled in multiplayer.
+Treaties still wait for verified native enactment.
+
+Selectable alliance/endeavor/research/unit-gift terms are not yet implemented.
+The installed Classic Leader Screens mod uses native 3D painting assets; the
+existing PNG background overrides do not replace those assets.
+
+Selection, inspection, submission, rejection, and counteroffers alone do not grant
+subject status. A matching enacted native deal with the same participants and
+ordinary terms is required. Previously inspected but unenacted deal IDs remain
+eligible, and activation does not depend on receiving a separate acceptance
+statement. Native instant terms can expire immediately and their deal IDs can be
+reused. In that case, activation uses the engine's enactment event for the correct
+pair together with verified Gold, Influence, and settlement deliveries, not the
+continued presence of those expired terms. Pending negotiations and observed
+enactment receipts survive loading. A subject does not require an
+alliance; obligations last for the Age
+and end permanently on war between the two rulers. Native voluntary acceptance has verified Gold and
+Influence transfers, immediate country renaming, Subject Of status, Release
+Subject, and ongoing Cultural Exchange and Open Markets. Wartime acceptance
+and the corrected alliance-score floor have regression coverage but still need
+native revalidation.
+
+Subjects use their overlord's territory colors in both the native borders and Map
+View, independently of Alliance Colors. Their current country name receives the
+overlord's adjective (for example, **Roman Eastern Celtica**); Aztecs under Spain
+become **New Spain**. New identity snapshots record these changes without changing
+historical snapshots. Live identity changes do not depend on opening Map View or
+waiting for its next recorded frame. Country-name substitutions apply only to country labels,
+never settlement names or descriptive prose. Native country labels use the exact
+current Map View name for their owning player, including duplicate civilizations;
+changing the selected diplomacy ruler refreshes those labels without sharing one
+country name across every player of that civilization.
+
+Packed units use labeled, scrollable rows while preserving native selection,
+portraits, health and capacity locks. English player-facing Commander terminology
+is replaced with Transport Unit terminology, without renaming gameplay identifiers.
+Available military and civilian berths have distinct highlights, insignia, and
+hover labels; civilian cargo consumes civilian capacity rather than military space.
+Diplomacy action buttons wrap within an expanding footer instead of overflowing.
+Subject establishment and independence are major-significance World Chronicle
+events, visible in the world history and either affected ruler's history.
+Regenerate localization after changing related text with
+`python -B tools/build-transport-wording.py`; verify it with `--check`.
+
+Damaged unit icon circles have small health bars beneath them and show their
+recorded health out of 100 in their hover tooltip. Native combat estimates are
+raised above the cursor tooltip while visible; their previous stacking order is
+restored when the estimate closes.
+
+There is no network enforcement or major-civ troop levy. Research-level gifts,
+negotiated endeavor initiation/responses, joining third-party wars as a deal
+term, and permanent map-targeted unit transfers are not yet implemented.
+City-state effects have not been relabeled as major-civilization transfers.
+The updated diplomacy has regression/database coverage. A backed-up four-player
+Tiny-map test successfully loaded the diplomacy modules and advanced a turn.
+Runtime inspection exposed TECHNOLOGY and UNITS deal categories, but neither
+produced candidate items in that test, and the inspected unit APIs exposed no
+ownership-transfer method. These enum names alone do not establish working
+research or permanent-unit trading. Full live validation of the new treaty
+behavior is still outstanding; the larger backed-up save stalled during loading.
 
 ## Starter content and land raiders (version 110)
 
@@ -1164,14 +1494,16 @@ Every civilization also gains a **gold-purchase-only land unit** in each Age:
 
 | Unit | Age | Technology | Combat | Movement |
 | --- | --- | --- | --- | --- |
-| Raider | Antiquity | Bronze Working | 22 | 3 |
-| Highwaymen | Exploration | Heraldry | 35 | 3 |
-| Partisan | Modern | Industrialization | 50 | 3 |
+| Raider | Antiquity | None (available immediately) | Same as Warrior | 1 |
+| Highwaymen | Exploration | Heraldry | 35 | 1 |
+| Partisan | Modern | Industrialization | 50 | 1 |
 
 Their **Pirate** ability applies the native Privateer engine effect and foreign
 territory permission on land: they can enter neutral territory and pillage
 without declaring war. They cannot be produced, and gold prices use native
 purchase/game-speed scaling. The existing naval Privateer is unchanged.
+Clubmen are unavailable for training or purchase and have no research unlock.
+Their database identifier and Warrior upgrade remain for existing-save compatibility.
 These additions reuse the mod's white icons and compatible native 3D models;
 they do not introduce new 3D artwork. Start a new game to use the added rules.
 
@@ -1282,6 +1614,30 @@ histories. Attested local names and supported translations replace generic
 English labels where possible; descriptive English remains when a reliable
 historical lexicon does not support a translation. Functional translations
 are not presented as otherwise unattested historical institutions.
+
+The Southwest paths include Oshara (Antiquity), Pueblo (Exploration) and
+Apache (Modern). These are regional gameplay transitions, not a claim that one
+nation became another. The Oshara Trail Forager sees through vegetation, the
+Mesa Wayfinder sees through terrain, and Apache rifle units ignore enemy Zones
+of Control. A completed Pueblo Plaza Neighborhood refunds 25% of the Food
+spent when that city grows by adding a Specialist. No knowledge of an Oshara
+language is claimed. Pueblo and Apache
+names do not imply a single language or government. The Florentine *Ordinanza*
+and *Ambasciatore*, Dutch *Landmeter*, Irish *Óglaigh na hÉireann* and Swedish
+*Landtmätare* have historical references in the corresponding kit catalogs.
+
+Recorded country names use the frame's year rather than today's turn. Their
+regional timelines cover all 68 authored and 50 named official civilizations
+in the catalogs. Archaeological cultures, towns and historical regions stand in
+where a ruling polity is unknown; dates are approximate, not proof of ancestry
+or exclusive sovereignty.
+
+**Artwork status:** Pueblo has its emblem, scene and eight element icons. Oshara
+and Apache lack their emblems, scenes and element icons. The Britons emblem is
+the engraved reference, not a donor to be recolored. Existing emblems vary in
+legibility and detail at map size, particularly the fine lines on Belgae and
+Athabaskans versus the simple Timurid rings. Matching the set still needs art
+work; matching dimensions or transparent backgrounds alone is not sufficient.
 
 All 45 appear among relevant existing leaders' recommended choices. Direct
 historical pairings are highlighted; geographic and strategic recommendations
@@ -1864,16 +2220,28 @@ small-roster compositions. It does not import native stock textures. The
 Lakhota/Navajo original-art importer accepts a new two-column, seven-row atlas:
 `python -B .\tools\build-plains-southwest-art.py --art-atlas <original-atlas.png>`.
 
-The 63 default major-player slots have distinct, stable Map View colors,
-including duplicate civilizations. Both territory fills and secondary
-icon/border colors are tested for perceptual spacing. All 63 primaries have
-CIE76 separation of at least 20 from each other and 22 from every rendered
-terrain/elevation/water shade; secondary colors meet 12 against both sets.
-Primary lightness is at least L*=45, avoiding near-black identity colors.
-Native leader/civ UI now
-shares that palette; engine world-map colors and independent-power/barbarian
-styling are unchanged. With 63 colors, icons and
-labels remain important identification cues, particularly for color-blind users.
+Major civilizations use Paradox-style country colors rather than player-slot
+colors in Map View, native civilization UI, and territory borders. The factual
+RGB values come from Victoria 3's country definitions; earlier cultures use
+related historical or geographical equivalents. Rome uses Byzantine Roman
+purple, England British red, Prussia Prussian navy, and Aztecs Nahua dark green.
+These are equivalent-country choices, not a claim that every ancient culture
+has an exact playable Paradox tag. Every civilization also has five distinct
+strategy-map-inspired alternate jerseys. Duplicates receive the base and five
+alternates in ascending player-ID order, independently of map iteration order;
+a seventh duplicate cycles those six choices. The six jerseys have pairwise
+CIE76 separation of at least 20, avoiding near-identical duplicate-country shades.
+Defeated civilizations retain their reserved slot rather than reshuffling survivors.
+England includes a white jersey,
+Rome red alternatives, Prussia a gold alternative, and Aztecs other deep-green
+and contrasting historical-map hues. Alternate jerseys are inspired choices,
+not claims of exact per-civilization RGB ports from five different games.
+Secondary borders and icons use black or white with at least 4.5:1 contrast
+against the primary, rather than altering canonical dark primaries for spacing.
+Subjects inherit their overlord's exact pair. Recorded identities are unchanged,
+Age civilization changes select the new palette, and independent-power/barbarian
+styling and unknown extension civilizations retain their native behavior.
+Icons and labels remain important where historical country colors overlap.
 
 Fixed stock Earth (106 x 66), YnAMP GiantEarth (180 x 94), GreatestEarthMap
 (104 x 64), and validated crops of those YnAMP sources use projection-specific
@@ -1893,8 +2261,12 @@ civilian population in parentheses without changing gameplay citizens.
 Civilian occupation shares follow recorded settlement yields, and yield-change
 chronicles report workers gained or lost rather than yield-point differences.
 
-Recorded city defenses have linear bars, unit circles have health rings, and
-fortified units have map fortifications. Older recordings without defense
+Recorded city defenses have linear bars and unit circles have health rings.
+The Unit dots layer shows field fortifications until the native plot effect
+expires, even after the unit leaves; older recordings fall back to fortified
+unit activity. Building dots show a battlement on walled tiles and an orange
+flame on pillaged tiles until repair. Occupation stripes skip water tiles.
+Older recordings without defense
 health do not invent a health value. Movement captures are coalesced immediately,
 and disabled movement arrows explicitly hide retained SVG geometry.
 Camera movement is available during settlement growth/plot selection.
@@ -2082,6 +2454,12 @@ are not chosen at random. Outside the Roman-capital override, despotisms and
 monarchies use Empire titles at 7/11/15 cities and towns in
 Antiquity/Exploration/Modern, respectively.
 
+Regional, subregional and island-derived roots that overlap later-Age civilization
+names or their alternate country roots use era-appropriate forms. In Antiquity,
+Scotland becomes **Scotii** and Northern Ireland becomes **Northern Eire**.
+Directional qualifiers and Modern names are preserved; city names and descriptive
+text are not rewritten.
+
 Fully restart Civ VII after updating.
 
 ## Restored geographic names and curved labels (version 69)
@@ -2219,8 +2597,15 @@ Skip Ahead now selects an absolute target date rather than a duration:
 - Exploration adds a Spring/Summer/Autumn/Winter slider; Modern adds a
   January-December slider. Antiquity needs only the target year.
 - **Begin Autoplay** runs to the chosen date and minimizes the panel. Its header
-  retains progress, restore, close and a **Stop** control while running; the
-  center pause/resume circle remains available.
+  retains progress, restore, close, **Pause/Resume** and **Stop** while running.
+  The map stays unobstructed. The eye button above the bottom-center loading
+  indicator hides the HUD without changing which map layers are visible.
+  Press it again to restore the HUD.
+
+  Construction and settlement expansion shade the actual map hexes and label
+  their projected yields. Unpacking an army, disembarking a passenger, cargo
+  drops and air drops show the native legal destinations and their current
+  tile yields; those are not yields awarded for moving there.
 - Targets must be later than the current date and within the current Age's
   Realistic calendar. Early Age endings, defeats, victories and session changes
   still stop the run. Errors restore the panel and are shown explicitly.
@@ -2346,14 +2731,29 @@ not rewritten on every overlay poll.
 
 ## Skip Ahead and focused map history (version 56)
 
+Loading a save interrupted during Skip Ahead now stops native autoplay, clears
+its paused state and explicitly restores human and local-player ownership, as
+well as the saved civilization and observer, without opening
+the panel. The return-player identity is recorded before autoplay starts and is
+retained until native control is confirmed. Older interrupted saves use their
+native return-player identity or configured human slot when identified
+unambiguously. Matching player IDs alone do not clear the recovery record while
+that player remains AI-controlled. Multiplayer and
+hotseat sessions are not modified; failed recovery reports an explicit error.
+This is covered by reload and ownership regressions. An older installed version
+continued advancing the loaded Britons campaign automatically. After installing
+explicit ownership restoration and restarting, that campaign remained on turn 37
+awaiting the player's civic choice across observations five minutes apart.
+This verifies that loaded campaign's return to player decisions, not every
+possible interrupted-save state.
+
 The globe-turning circle opens **Skip Ahead**. Choose real turns or calendar
 years plus Exploration seasons / Modern months, then Submit. **Save first**:
 native AI autoplay controls your civilization, including research, construction,
 settlements, territory, yields, diplomacy and wars. This is real turn processing,
 not instant random placement or fabricated yield grants. It is single-player
 only and stops for Age choices, victory, defeat, or a changed game session.
-A centered pause/resume circle remains available during the skip even if its
-panel or Map View closes; Cancel returns control. Calendar input requires
+Pause and Resume are available in the Skip Ahead header; Stop returns control. Calendar input requires
 Realistic speed. Native autoplay timing still needs live-game verification.
 
 Visibility fits its six columns when space permits and scrolls horizontally
@@ -2381,7 +2781,8 @@ first contact, suzerainty, celebrations, crises, governments and Ages.
 New high-importance player-civilization events produce fading upper-center notices, without
 replaying a historical backlog.
 
-Natural features include grey-brown rocky fringes along recorded cliff edges
+Natural features include grey-brown rocky fringes that trace the decorated tile
+outline at recorded cliff crossings, rather than the straight hex edge,
 and nine smaller hill glyphs per sampled hill tile; both follow the Natural
 features checkbox. With fog off, **Revealed terrain** displays soft dark-gray
 gradients along unexplored boundaries and light-gray gradients along current

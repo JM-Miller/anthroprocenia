@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameEffects xmlns="GameEffects">
+  <Modifier id="ANTHRO_IBN_BATTUTA_FREE_MAPS" collection="COLLECTION_OWNER" effect="EFFECT_DIPLOMACY_ADJUST_DIPLOMATIC_ACTION_TYPE_EFFICIENCY">
+    <Argument name="ActionType">DIPLOMACY_ACTION_TRADE_MAP</Argument>
+    <Argument name="Percent">100</Argument>
+  </Modifier>
+</GameEffects>

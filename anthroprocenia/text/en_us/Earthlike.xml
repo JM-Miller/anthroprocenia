@@ -2,6 +2,8 @@
 <Database>
   <LocalizedText>
     <Row Tag="LOC_ANTHRO_EARTHLIKE_NAME" Language="en_US"><Text>Randomized</Text></Row>
-    <Row Tag="LOC_ANTHRO_EARTHLIKE_HELP" Language="en_US"><Text>A familiar arrangement of six great continental regions: North and South America in the west, Europe joined to northern Asia, Africa beneath Europe, and an isolated Australia in the southeast. Narrow Panama and Sinai isthmuses connect the great landmasses. Coastlines, coastal islands and oceanic chains vary with each new world. Inland seas open to the wider oceans. Defaults to Colossal (128 x 128); other sizes remain available. Geographic names and starting homelands are randomized.</Text></Row>
+    <Row Tag="LOC_ANTHRO_EARTHLIKE_HELP" Language="en_US"><Text>A familiar arrangement of six great continental regions: North and South America in the west, Europe joined to northern Asia, Africa beneath Europe, and an isolated Australia in the southeast. Narrow Panama and Sinai isthmuses connect the great landmasses. Deep oceans separate the Old and New Worlds. Coastlines, islands and oceanic chains vary; inland seas open to the wider oceans, while freshwater lakes shelter aquatic life. Every ordinary landscape feature is represented. Defaults to Colossal (128 x 128); other sizes remain available. Historical Homelands places civilizations on the nearest available land to their ancestral origins.</Text></Row>
+    <Row Tag="LOC_ANTHRO_EARTHLIKE_TSL" Language="en_US"><Text>Historical Homelands</Text></Row>
+    <Row Tag="LOC_ANTHRO_EARTHLIKE_TSL_HELP" Language="en_US"><Text>Begin on the nearest available habitable land to each civilization's ancestral homeland, adjusted to the world's dimensions. Disable for varied starting locations.</Text></Row>
   </LocalizedText>
 </Database>

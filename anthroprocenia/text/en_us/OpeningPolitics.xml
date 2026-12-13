@@ -532,6 +532,42 @@
     <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ORINOCO_6_DESCRIPTION" Language="en_US">
       <Text>+1 [icon:YIELD_FOOD] Food to Toolmaker's Hut.</Text>
     </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_OSHARA_1_NAME" Language="en_US">
+      <Text>Oshara Seasonal Rounds</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_OSHARA_1_DESCRIPTION" Language="en_US">
+      <Text>+1 [icon:YIELD_CULTURE] Culture to Toolmaker's Hut.</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_OSHARA_2_NAME" Language="en_US">
+      <Text>Oshara Twined Baskets and Sandals</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_OSHARA_2_DESCRIPTION" Language="en_US">
+      <Text>+1 [icon:YIELD_SCIENCE] Science to Barter Post.</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_OSHARA_3_NAME" Language="en_US">
+      <Text>Oshara Seed Grinding</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_OSHARA_3_DESCRIPTION" Language="en_US">
+      <Text>+1 [icon:YIELD_GOLD] Gold to Story Circle.</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_OSHARA_4_NAME" Language="en_US">
+      <Text>Oshara Atlatl and Dart</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_OSHARA_4_DESCRIPTION" Language="en_US">
+      <Text>+1 [icon:YIELD_HAPPINESS] Happiness to Pastural Enclosure.</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_OSHARA_5_NAME" Language="en_US">
+      <Text>Oshara First Maize Gardens</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_OSHARA_5_DESCRIPTION" Language="en_US">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production to Fire Pit.</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_OSHARA_6_NAME" Language="en_US">
+      <Text>Oshara Winter Gatherings</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_OSHARA_6_DESCRIPTION" Language="en_US">
+      <Text>+1 [icon:YIELD_FOOD] Food to Toolmaker's Hut.</Text>
+    </Replace>
     <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_PICTISH_1_NAME" Language="en_US">
       <Text>Pictish Fort Communities</Text>
     </Replace>
@@ -3110,6 +3146,42 @@
       <Text>Afghan Independent Diplomacy</Text>
     </Replace>
     <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_AFGHANISTAN_6_DESCRIPTION" Language="en_US">
+      <Text>+1 [icon:YIELD_FOOD] Food to City Park.</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_1_NAME" Language="en_US">
+      <Text>Apache Mountain Homelands</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_1_DESCRIPTION" Language="en_US">
+      <Text>+1 [icon:YIELD_CULTURE] Culture to Grocer.</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_2_NAME" Language="en_US">
+      <Text>Apache Coiled Basketry</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_2_DESCRIPTION" Language="en_US">
+      <Text>+1 [icon:YIELD_SCIENCE] Science to City Park.</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_3_NAME" Language="en_US">
+      <Text>Apache Mescal Harvest</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_3_DESCRIPTION" Language="en_US">
+      <Text>+1 [icon:YIELD_GOLD] Gold to Grocer.</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_4_NAME" Language="en_US">
+      <Text>Apache Nant'an Leadership</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_4_DESCRIPTION" Language="en_US">
+      <Text>+1 [icon:YIELD_HAPPINESS] Happiness to Grocer.</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_5_NAME" Language="en_US">
+      <Text>Apache Stock Associations</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_5_DESCRIPTION" Language="en_US">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production to City Park.</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_6_NAME" Language="en_US">
+      <Text>Apache Enduring Nations</Text>
+    </Replace>
+    <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_6_DESCRIPTION" Language="en_US">
       <Text>+1 [icon:YIELD_FOOD] Food to City Park.</Text>
     </Replace>
     <Replace Tag="LOC_TRADITION_ANTHRO_OPENING_ANTHRO_ASHANTI_1_NAME" Language="en_US">

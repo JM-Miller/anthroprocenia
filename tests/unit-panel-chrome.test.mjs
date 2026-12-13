@@ -79,15 +79,17 @@ test('cargo commanders lock empty slots past their combined military and civilia
   const panel = element('army-panel'); panel.appendChild(top); panel.appendChild(bottom);
   // The native panel locked everything past the MILITARY capacity before our pass.
   for (const button of buttons.slice(2)) button.classList.add('locked');
-  const definition = { UnitType: 'UNIT_GALLEY', Domain: 'DOMAIN_SEA' };
+  const definition = { UnitType: 'UNIT_GALLEY', Domain: 'DOMAIN_SEA', CoreClass: 'CORE_CLASS_MILITARY' };
   const army = { combatUnitCapacity: 2 };
   const ctx = vm.createContext({
-    document: { querySelector: selector => selector === 'army-panel' ? panel : null },
+    document: { querySelector: selector => selector === 'army-panel' ? panel : null, createElement: element },
+    Locale: { compose: (key, index) => `${key}:${index}` },
     UI: { Player: { getHeadSelectedUnit: () => 7 } },
     ComponentID: { isValid: () => true },
     Units: { get: () => ({ isCommanderUnit: true, type: 1, armyId: 3 }) },
     GameInfo: { Units: { lookup: () => definition } },
     Armies: { get: () => army },
+    uiGlyph: (kind, slashed) => `<svg>${kind}:${slashed}</svg>`,
     Number,
   });
   vm.runInContext(functionSource('syncArmyPanelCargoSlots'), ctx);
@@ -95,10 +97,28 @@ test('cargo commanders lock empty slots past their combined military and civilia
   assert.deepEqual(buttons.map(button => button.classList.contains('locked')),
     [false, false, false, false, true, true],
     'two military and two civilian spaces leave four usable slots; the rest carry the native lock');
+  assert.match(top.style.cssText, /flex-direction:column/);
+  assert.ok(buttons.every(button => button.querySelector('.anthro-transport-row-label')));
+  assert.deepEqual(buttons.map(button => button.attrs['data-anthro-cargo-type']),
+    ['occupied', 'military', 'civilian', 'civilian', 'locked', 'locked']);
+  assert.notEqual(buttons[1].style.cssText, buttons[2].style.cssText, 'military and civilian vacancies have distinct highlight colors');
+  assert.match(buttons[1].querySelector('.anthro-transport-row-label').textContent, /MILITARY_SPACE/);
+  assert.match(buttons[2].querySelector('.anthro-transport-row-label').textContent, /CIVILIAN_SPACE/);
+  assert.match(buttons[4].querySelector('.anthro-transport-row-type').innerHTML, /true/, 'unavailable spaces have a slashed insignia');
+  assert.equal(buttons[0].querySelector('.army-panel__unit-portrait-image').style.backgroundImage, 'url("live:/UNIT_GALLEY")',
+    'row layout preserves the native portrait');
   army.civilianUnitCapacity = 1;
   ctx.syncArmyPanelCargoSlots();
   assert.deepEqual(buttons.map(button => button.classList.contains('locked')),
     [false, false, false, true, true, true], 'a native civilian capacity reading is preferred when exposed');
+  const civilianDefinition = { UnitType: 'UNIT_SETTLER', CoreClass: 'CORE_CLASS_CIVILIAN' };
+  buttons[0].querySelector('.army-panel__unit-portrait-image').style.backgroundImage = 'url("live:/UNIT_SETTLER")';
+  ctx.GameInfo.Units.lookup = type => type === 'UNIT_SETTLER' ? civilianDefinition : definition;
+  ctx.syncArmyPanelCargoSlots();
+  assert.deepEqual(buttons.map(button => button.attrs['data-anthro-cargo-type']),
+    ['occupied', 'military', 'military', 'locked', 'locked', 'locked'],
+    'a packed civilian exhausts the civilian allowance without using military berths');
+  buttons[0].querySelector('.army-panel__unit-portrait-image').style.backgroundImage = 'url("live:/UNIT_GALLEY")';
   definition.Domain = 'DOMAIN_LAND';
   for (const button of buttons) button.classList.toggle('locked', false);
   buttons[5].classList.add('locked');

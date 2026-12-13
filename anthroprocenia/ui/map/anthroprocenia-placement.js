@@ -1,4 +1,13 @@
+export function isLandingMode(mode) {
+  return ['INTERFACEMODE_REMOVE_FROM_ARMY', 'INTERFACEMODE_UNPACK_ARMY', 'INTERFACEMODE_CARGO_DROP', 'INTERFACEMODE_UNIT_AIR_DROP'].includes(mode);
+}
+
 export function getPlacementGroups(mode, handler, building, workers, cities, population) {
+  if (isLandingMode(mode)) {
+    if (!handler?.validPlots) throw new Error('Landing destinations are unavailable.');
+    const plots = Array.from(handler.validPlots);
+    return { groups: [[], plots, [], []], yieldPlots: plots, mode: 'landing' };
+  }
   if (mode === 'INTERFACEMODE_ACQUIRE_TILE') {
     if (!handler || !Array.isArray(handler.validPlots) || !Array.isArray(handler.validNeighborPlots)) {
       throw new Error('settlement expansion plot data is unavailable');
@@ -35,7 +44,7 @@ export function placementYields(state, plot, building, workers, gameplayMap, gam
       .filter(change => Number.isFinite(change.yieldChange) && change.yieldChange !== 0)
       .map(change => ({ type: change.yieldType, amount: change.yieldChange, delta: true }));
   }
-  const specialist = workers.workablePlots.find(info => info.PlotIndex === plot);
+  const specialist = state.mode === 'growth' && workers.workablePlots.find(info => info.PlotIndex === plot);
   if (specialist) {
     const yields = specialist.NextYields.map((value, i) => ({
       type: gameInfo.Yields[i]?.YieldType,
@@ -52,7 +61,7 @@ export function placementYields(state, plot, building, workers, gameplayMap, gam
     return yields.filter(value => value.type && Number.isFinite(value.amount) && value.amount !== 0);
   }
 
-  const improvement = state.improvements.find(data => data.plotIndex === plot);
+  const improvement = state.mode === 'growth' && state.improvements.find(data => data.plotIndex === plot);
   if (improvement) {
     const definition = gameInfo.Constructibles.lookup(improvement.constructibleType);
     if (!definition) throw new Error(`Settlement improvement definition is unavailable for plot ${plot}.`);

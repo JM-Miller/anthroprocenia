@@ -58,6 +58,20 @@ test('observed movement and treaty arrows cross the map seam without a world-spa
   }
 });
 
+test('movement arrowheads stay delicate at high zoom without dropping any recorded path segment', () => {
+  const unit = [2,0,0,100,0]; unit[9] = [0,1,2];
+  for (const zoom of [1,10,50]) {
+    const paths = movementArrowPaths([unit],[[1],[0,2],[1]],[{x:0,y:0},{x:30,y:0},{x:60,y:0}],
+      [2,2,2],30,26,300,zoom);
+    assert.equal((paths.shafts.match(/M/g)||[]).length,2);
+    assert.equal((paths.heads.match(/Z/g)||[]).length,2);
+    for (const triangle of paths.heads.split('Z').filter(Boolean)) {
+      const p = [...triangle.matchAll(/[-\d.]+/g)].map(m => Number(m[0]));
+      assert.ok(Math.hypot(p[0]-p[2],p[1]-p[3])*zoom <= 7 + zoom*.15);
+    }
+  }
+});
+
 const recorder = await readFile(new URL('../anthroprocenia/ui/history/anthroprocenia-recorder.js', import.meta.url), 'utf8');
 const playback = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-playback.js', import.meta.url), 'utf8');
 function functionSource(name, source = recorder) {
@@ -69,6 +83,24 @@ function functionSource(name, source = recorder) {
   }
   return source.slice(start, end + 1);
 }
+
+test('fortification capture loads existing effects then rechecks only changed plots, including decay', () => {
+  const effects = new Map([[0, [{ effectType: 1 }]], [1, [{ effectType: 2 }]]]);
+  const reads = [];
+  const ctx = vm.createContext({
+    fortificationPlots: null, fortificationAge: null, changedFortPlots: new Set(), scheduleMidTurnRecord() {},
+    GameplayMap: { getGridWidth: () => 3, getGridHeight: () => 1, getIndexFromLocation: i => i },
+    MapPlotEffects: { getPlotEffects: i => { reads.push(i); return effects.get(i); } },
+    GameInfo: { PlotEffects: { lookup: type => ({ PlotEffectType: type === 1 ? 'PLOTEFFECT_UNIT_FORTIFICATIONS' : 'SNOW' }) } },
+  });
+  vm.runInContext(functionSource('readFortifications') + '\n' + functionSource('recordFortificationChange'), ctx);
+  assert.deepEqual([...ctx.readFortifications(1)], [0]);
+  reads.length = 0;
+  assert.deepEqual([...ctx.readFortifications(1)], [0]); assert.deepEqual(reads, []);
+  effects.delete(0); effects.set(2, [{ effectType: 1 }]);
+  for (const [location, effectType] of [[0, 1], [1, 2], [2, 1]]) ctx.recordFortificationChange({ location, effectType });
+  assert.deepEqual([...ctx.readFortifications(1)], [2]); assert.deepEqual(reads, [0, 2]);
+});
 
 test('movement events retain intermediate tiles and readUnits preserves the same-turn saved trail', () => {
   const id = { id: 12 }, unit = { owner: 0, type: 100, location: { plot: 1 } };
@@ -87,12 +119,17 @@ test('movement events retain intermediate tiles and readUnits preserves the same
     unitFormationState: () => 0, unitTypeIndex: () => 0, packUnit: plot => plot, unitHealthPercent: () => 100, readRoutes: () => [],
   });
   vm.runInContext(functionSource('recordUnitMovement') + '\n' + functionSource('readUnits'), ctx);
-  unit.location.plot = 2; ctx.recordUnitMovement({ unit: id });
-  unit.location.plot = 3; ctx.recordUnitMovement({ unit: id });
+  unit.location.plot = 3;
+  ctx.recordUnitMovement({ unit: id, location: { plot: 2 } });
+  ctx.recordUnitMovement({ unit: id, location: { plot: 3 } });
+  ctx.recordUnitMovement({ unit: id, path: { plots: [1, 2, 3] } });
   assert.deepEqual(Array.from(ctx.unitMovementPaths.get('0:12')), [1, 2, 3]);
   assert.deepEqual(Array.from(ctx.readUnits(4).p[0]), [0, 1, 2, 3]);
   saved = ctx.readUnits(4); ctx.unitMovementPaths.clear();
   assert.deepEqual(Array.from(ctx.readUnits(4).p[0]), [0, 1, 2, 3], 'reload/re-record does not erase earlier steps');
+  unit.location.plot = 1;
+  ctx.recordUnitMovement({ unit: id, path: { plots: [3, 2, 3, 2, 1] } });
+  assert.deepEqual(Array.from(ctx.readUnits(4).p[0]), [0, 1, 2, 3, 2, 3, 2, 1], 'batched steps retain actual reversals and loops');
 });
 
 test('traversal capture records every observed step with event-time hostility toward the tile holder', () => {
@@ -150,12 +187,15 @@ test('territory renderer uses original-owner base without altering real ownershi
   const ctx = vm.createContext({
     showTerritory: true, showOccupationStripes: true, ownerMeta: () => ({ kind: 'major' }),
     ownerColors: owner => ({ primaryCss: owner === 0 ? '#112244' : '#991122' }),
-    isUntintedWater: () => false, terrainCss: () => '#abcdef', occupationLocal: 0,
+    isUntintedWater: () => false, isWaterTile: () => false, terrainCss: () => '#abcdef', occupationLocal: 0,
     occupationForPos: () => ({ index }), occupationTileStyle,
   });
   vm.runInContext(functionSource('cellKeyFill', playback), ctx);
   const frame = new Map([[0, 8]]);
   assert.equal(ctx.cellKeyFill(0, frame).fill, '#112244');
+  ctx.isWaterTile = () => true;
+  assert.equal(ctx.cellKeyFill(0, frame).fill, '#991122', 'occupation leaves the ordinary water fill alone');
+  ctx.isWaterTile = () => false;
   assert.equal(frame.get(0), 8, 'occupier retains actual ownership');
   ctx.showOccupationStripes = false;
   assert.equal(ctx.cellKeyFill(0, frame).fill, '#991122', 'hiding the stripes restores the occupier\'s ordinary fill');
@@ -172,14 +212,14 @@ test('native stripe painting retains every polygon while bounding each path to 8
   const ctx = vm.createContext({
     showTerritory: true, showOccupationStripes: true, hexW: 30, basePos: polygons.map(() => ({})),
     occupationForPos: () => ({ index }), ownerColors: () => ({ primaryCss: '#991122' }),
-    dimCss: color => color, hexVert() {},
-    occupationStripeGroups: selected => selected.size ? new Map([['#991122', polygons]]) : new Map(),
+    dimCss: color => color, hexVert() {}, isWaterTile: i => i === 1,
+    occupationStripeGroups: selected => selected.size ? new Map([['#991122', [...selected.keys()].map(i => polygons[i])]]) : new Map(),
     mapCtx: { beginPath() { vertices = closed = 0; }, moveTo() { vertices++; },
       lineTo() { vertices++; }, closePath() { closed++; }, fill() { counts.push(vertices); shapes.push(closed); } },
   });
   vm.runInContext(functionSource('paintOccupationStripes', playback), ctx);
   ctx.paintOccupationStripes(null);
-  assert.equal(shapes.reduce((sum, count) => sum + count, 0), polygons.length);
+  assert.equal(shapes.reduce((sum, count) => sum + count, 0), polygons.length - 1);
   assert.ok(counts.length > 1);
   assert.ok(counts.every(count => count > 0 && count <= 8192));
   const painted = shapes.length;

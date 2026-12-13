@@ -7,11 +7,12 @@ import { SUPPLY_LINE, FOOD_SHIPMENT, WEAPONS_SHIPMENT, supplyUnitKey } from '../
 const source = await readFile(new URL('../anthroprocenia/ui/units/anthroprocenia-ai-logistics.js', import.meta.url), 'utf8');
 function runtime({ network = false, host = 0 } = {}) {
   const definitions = new Map([
-    [SUPPLY_LINE, 'CORE_CLASS_SUPPORT'], [FOOD_SHIPMENT, 'CORE_CLASS_CIVILIAN'],
-    [WEAPONS_SHIPMENT, 'CORE_CLASS_CIVILIAN'], ['UNIT_SETTLER', 'CORE_CLASS_CIVILIAN'],
+    [SUPPLY_LINE, 'CORE_CLASS_SUPPORT'], [FOOD_SHIPMENT, 'CORE_CLASS_SUPPORT'],
+    [WEAPONS_SHIPMENT, 'CORE_CLASS_SUPPORT'], ['UNIT_SETTLER', 'CORE_CLASS_SUPPORT'],
     ['UNIT_WARRIOR', 'CORE_CLASS_MILITARY'], ['UNIT_ARMY_COMMANDER', 'CORE_CLASS_SUPPORT'],
     ['UNIT_CARRIER_COMMANDER', 'CORE_CLASS_SUPPORT'], ['UNIT_GALLEY', 'CORE_CLASS_MILITARY'],
-  ].map(([UnitType, CoreClass]) => [UnitType, { UnitType, CoreClass }]));
+  ].map(([UnitType, CoreClass]) => [UnitType, { UnitType, CoreClass, FormationClass:
+    [FOOD_SHIPMENT, WEAPONS_SHIPMENT, 'UNIT_SETTLER'].includes(UnitType) ? 'FORMATION_CLASS_CIVILIAN' : null }]));
   const unit = (id, type, x = 0, onMap = true, owner = 1) =>
     ({ id: { id, owner }, type, isOnMap: onMap, location: { x, y: 0 }, Health: { isDead: false } });
   const supply = unit(1, SUPPLY_LINE), food = unit(2, FOOD_SHIPMENT, 1);
@@ -103,4 +104,15 @@ test('native adjacency and roster ownership exclude distant and hostile loose ca
   const snapshot = state.snapshot();
   assert.equal(snapshot.looseFood, 0);
   assert.equal(snapshot.adjacentUnpackedShipments, 0);
+});
+
+test('support-class unique founders count as civilian cargo rather than disappearing from diagnostics', () => {
+  const state = runtime(), founder = { id:{owner:1,id:9},type:'UNIT_ZAMINDAR',isOnMap:false,Health:{isDead:false} };
+  state.units.push(founder);
+  state.armies.get(5).push(founder.id);
+  const lookup = state.context.GameInfo.Units.lookup;
+  state.context.GameInfo.Units.lookup = type => type === 'UNIT_ZAMINDAR' ?
+    { UnitType:type,CoreClass:'CORE_CLASS_SUPPORT',FormationClass:'FORMATION_CLASS_SUPPORT',FoundCity:1 } : lookup(type);
+  assert.equal(state.snapshot().packedCivilian,3);
+  assert.equal(state.snapshot().packedMilitary,1);
 });

@@ -59,6 +59,7 @@ test('ornate loading status reports real jobs without intercepting input and dis
     measureArea: () => ({ x: 0, y: 0, w: 1000, h: 800 }), arrowControlRects: () => [
       { left: 200, right: 800, top: 700, bottom: 800 }, { left: 400, right: 600, top: 650, bottom: 690 }],
   });
+  ctx.els.hideUiButton = element();
   ctx.syncMapLoadingStatus();
   const slot = ctx.els.mapLoadingStatus;
   assert.match(slot.text.textContent, /building footprints.*Decorations.*Walking network.*Unit destinations/);
@@ -68,6 +69,8 @@ test('ornate loading status reports real jobs without intercepting input and dis
   assert.equal(slot.el.classList.contains('anthro-history-ui'), true);
   assert.equal(slot.el.style.left, '500px');
   assert.equal(slot.el.style.top, '608px', 'bottom-centered text clears stacked overlapping controls');
+  assert.equal(ctx.els.hideUiButton.style.left, '482px');
+  assert.equal(ctx.els.hideUiButton.style.top, '566px', '36px eye sits six pixels above the status');
   ctx.syncMapLoadingStatus();
   assert.equal(ctx.document.body.children.length, 1, 'status reuses its retained DOM');
   ctx.gameOverlayActive = () => true; ctx.syncMapLoadingStatus();
@@ -488,6 +491,14 @@ test('history focus is closed with its clock circle, restores UI without overwri
     assert.equal(hud.classList.contains('anthro-history-hidden'), false); assert.equal(notice.classList.contains('anthro-history-hidden'), false);
     assert.equal(hud.style.visibility, 'visible', 'native inline styles remain intact');
     assert.ok(!clock.innerHTML.includes('M3 3L17 17')); assert.equal(clock.attrs['aria-label'], 'Open the World Chronicle Panel');
+    const restore = element(); restore.id = 'anthroprocenia-hide-ui'; body.appendChild(restore);
+    body.classList.add('anthro-map-only'); ctx.syncHistoryFocus();
+    assert.equal(panel.classList.contains('anthro-history-hidden'), true);
+    assert.equal(hud.classList.contains('anthro-history-hidden'), true);
+    assert.equal(map.classList.contains('anthro-history-hidden'), false);
+    assert.equal(restore.classList.contains('anthro-history-hidden'), false);
+    body.classList.toggle('anthro-map-only', false); ctx.syncHistoryFocus();
+    assert.equal(hud.classList.contains('anthro-history-hidden'), false);
   });
 
   test('navigation hides townscape labels immediately and restores cached labels only after the pan settles', () => {
@@ -876,7 +887,7 @@ test('geographic labels remain visible at townscape zoom while country and settl
 test('unit health rings reuse geometry, reflect damage and disappear when an icon slot changes kind', () => {
   let created = 0;
   const ctx = context(['syncUnitIconHealth'], {
-    document: { createElementNS: () => { created++; return element(); } },
+    document: { createElement: element, createElementNS: () => { created++; return element(); } },
     err: message => assert.fail(message),
   });
 
@@ -915,12 +926,17 @@ test('unit health rings reuse geometry, reflect damage and disappear when an ico
   assert.equal(created, 0, 'a healthy unit needs no ring');
   ctx.syncUnitIconHealth(slot, { kind: 'unit', health: 75 });
   assert.equal(created, 3); assert.match(slot.healthSvg.attrs['aria-label'], /75%/);
+  assert.equal(slot.healthFill.style.width, '75%');
+  assert.equal(slot.healthBar.attrs['aria-label'], 'Health: 75/100');
   ctx.syncUnitIconHealth(slot, { kind: 'unit', health: 20 });
   assert.equal(created, 3); assert.equal(slot.healthCircle.attrs.stroke, '#df5757');
+  assert.equal(slot.healthFill.style.width, '20%');
+  assert.equal(slot.healthFill.style.backgroundColor, '#df5757');
   const [length] = slot.healthCircle.attrs['stroke-dasharray'].split(' ').map(Number);
   assert.ok(Math.abs(length / (2 * Math.PI * 46) - 0.2) < 1e-9);
   ctx.syncUnitIconHealth(slot, { kind: 'unit', health: 100 });
   assert.equal(slot.healthSvg.style.display, 'none');
+  assert.equal(slot.healthBar.style.display, 'none');
   ctx.syncUnitIconHealth(slot, { kind: 'unit', health: 20 });
   assert.equal(slot.healthSvg.style.display, '', 'the cached damaged ring reappears after healing and renewed damage');
   assert.equal(created, 3);
@@ -928,9 +944,63 @@ test('unit health rings reuse geometry, reflect damage and disappear when an ico
   assert.equal(slot.healthSvg.style.display, 'none');
 });
 
+test('combat preview rises above the cursor tooltip through nested stacking contexts and restores their original layout', () => {
+  const body = element(), outer = element(), layout = element(), preview = element(), tooltip = element();
+  outer.parentElement = body; layout.parentElement = outer; preview.parentElement = layout; tooltip.parentElement = body;
+  outer.style.zIndex = '2'; outer.style.position = 'absolute';
+  tooltip.style.zIndex = '4000000';
+  const document = { body, getElementById: () => tooltip };
+  preview.ownerDocument = document;
+  const computed = node => ({ position: node === layout ? 'static' : 'absolute',
+    zIndex: node.style.zIndex || 'auto', transform: 'none', opacity: '1' });
+  ui.syncCombatPreviewStack(preview, true, computed);
+  assert.equal(preview.style.zIndex, '4000001');
+  assert.equal(outer.style.zIndex, '4000001', 'raising only the preview would leave it trapped beneath the tooltip');
+  assert.equal(layout.style.position, undefined, 'nonstacking layout ancestors keep their containing blocks');
+  assert.equal(tooltip.style.zIndex, '4000000');
+  ui.syncCombatPreviewStack(preview, true, computed);
+  ui.syncCombatPreviewStack(preview, false, computed);
+  assert.equal(preview.style.zIndex, '');
+  assert.equal(outer.style.zIndex, '2');
+  assert.equal(outer.style.position, 'absolute');
+});
+test('combat-preview hooks install outside the cargo renderer and preserve native lifecycle results', () => {
+  const changes = [];
+  class Preview {
+    constructor() { this.Root = element(); }
+    onSimulateCombatResult(result) { this.Root.classList.add('visible'); return result; }
+    removeCombatPreview() { this.Root.classList.toggle('visible', false); return 'closed'; }
+    onDetach() { throw new Error('native detach failure'); }
+  }
+  const ctx = vm.createContext({
+    Controls: { getDefinition: () => ({ createInstance: Preview }) },
+    window: { getComputedStyle() {} },
+    syncCombatPreviewStack: (root, visible) => changes.push([root, visible]),
+  });
+  const start = source.indexOf('function syncArmyPanelCargoSlots(');
+  const end = source.indexOf('\nlet armyPanelCargoTimer', start);
+  assert.ok(start >= 0 && end > start);
+  vm.runInContext(`${source.slice(start, end)}\ninstallCombatPreviewStack();`, ctx);
+  const preview = new Preview();
+  assert.equal(preview.onSimulateCombatResult(42), 42);
+  assert.deepEqual(changes.pop(), [preview.Root, true]);
+  assert.equal(preview.removeCombatPreview(), 'closed');
+  assert.deepEqual(changes.pop(), [preview.Root, false]);
+  preview.onSimulateCombatResult();
+  assert.throws(() => preview.onDetach(), /native detach failure/);
+  assert.deepEqual(changes.pop(), [preview.Root, false]);
+});
+test('unit icon tooltips include recorded health numbers beside the unit’s name and manpower', () => {
+  const ctx = context(['itemTipText'], {
+    unitNameForItem: () => 'First Scouts', unitTypeName: () => 'Scout', RAW_MARK: '\x01',
+    escHtml: value => value, formatCount: value => String(value), populationForItem: () => 750,
+    playerName: () => 'Rome',
+  });
+  assert.match(ctx.itemTipText({ kind: 'unit', owner: 0, health: 37 }), /Health: 37\/100/);
+});
 test('movement checkbox explicitly hides retained arrow geometry and fortification and defense paths follow their layers', () => {
   const paths = Object.fromEntries(['road', 'rail', 'ties', 'roadDim', 'railDim', 'tiesDim', 'move', 'moveUnder', 'moveHead',
-    'fort', 'defense', 'defenseUnder', 'treaty', 'treatyHead'].map(key => [key, element()]));
+    'fort', 'walls', 'pillaged', 'defense', 'defenseUnder', 'treaty', 'treatyHead'].map(key => [key, element()]));
   const ctx = context(['drawRouteLayer', 'syncRouteStatus'], {
     routePaths: paths, routeDom: { el: element() }, syncRouteWidths() {}, basePos: [{ x: 0, y: 0 }, { x: 20, y: 0 }],
     terrain: [5, 5], neighborsByIndex: [[1], [0]], ensureRoutePaths() {}, readRoutesTurn: () => new Map(), routeKey: '', roadLines: new Map(),
@@ -940,12 +1010,24 @@ test('movement checkbox explicitly hides retained arrow geometry and fortificati
     movementArrowPaths: diplomaticMap.movementArrowPaths, treatyArrowPaths: diplomaticMap.treatyArrowPaths,
     showUnits: true, showUnitDots: true, showPreviousMovement: true, showNaturalFeatures: false, showSettlements: true, mapVisible: true,
     readUnitsTurn: () => [[1, 0, 0, 50, 0, 0, 3]],
+    readTurnCached: () => ({}), walledPlotsForPos: () => new Set([0]), damagedForPos: () => new Map([[0, [1]]]),
     settlementsForPos: () => new Map([[0, ['Roma', 5, 'City', [], [25, 100]]]]),
     mapToScreen: (x, y) => ({ x, y }), window: { innerWidth: 500, innerHeight: 500 },
   });
   ctx.drawRouteLayer(null);
   assert.ok(paths.move.attrs.d); assert.equal(paths.move.style.display, '');
   assert.ok(paths.fort.attrs.d); assert.match(paths.defense.attrs.d, /h5.5$/);
+  assert.ok(paths.walls.attrs.d && paths.pillaged.attrs.d);
+  const units = ctx.readUnitsTurn;
+  ctx.readTurnCached = () => ({ forts: [1] }); ctx.readUnitsTurn = () => [];
+  ctx.syncRouteStatus([0, 2]);
+  assert.ok(paths.fort.attrs.d, 'actual plot effect persists after the unit leaves');
+  assert.equal(paths.pillaged.attrs.d, ''); assert.equal(paths.walls.attrs.d, '');
+  ctx.readTurnCached = () => ({ forts: [] }); ctx.damagedForPos = () => new Map();
+  ctx.syncRouteStatus(null);
+  assert.equal(paths.fort.attrs.d, ''); assert.equal(paths.pillaged.attrs.d, '');
+  assert.ok(paths.walls.attrs.d, 'repair clears the pillaged mark, not the wall');
+  ctx.readUnitsTurn = units;
   ctx.showPreviousMovement = false;
   ctx.drawRouteLayer(null);
   for (const name of ['move', 'moveUnder', 'moveHead']) assert.equal(paths[name].style.display, 'none');

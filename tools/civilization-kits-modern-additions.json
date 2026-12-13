@@ -66,7 +66,7 @@
       "building2": "Cooperative creameries linked farmers to shared processing and marketing from the late nineteenth century.",
       "quarter": "Places of learning and exchange bring civic life into a shared public setting. Local institutions connect practical education with household and commercial needs.",
       "improvement": "Family farms sustain households through cultivation and exchange. Cooperative relationships help smallholders bring their produce to wider markets.",
-      "military": "The Irish Volunteers were founded in 1913 amid struggles over Home Rule and independence. Their service belongs to that early twentieth-century political setting.",
+      "military": "Óglaigh na hÉireann was the Irish name of the Irish Volunteers, founded in 1913. The label names the organization, not a nineteenth-century regiment or the rank of an individual volunteer.",
       "scout": "Coastal Surveyor represents mapping, observation, and local navigation. The functional label is not a named Irish military corps."
     },
     "civicHistory": [
@@ -77,7 +77,7 @@
       "Shared processing and marketing connected small producers with larger markets.",
       "Independent institutions emerged through conflict and partition, not a peaceful or universally agreed transition."
     ],
-    "sources": ["https://www.museum.ie/", "https://www.nli.ie/"]
+    "sources": ["https://www.museum.ie/", "https://www.nli.ie/", "https://www.militaryarchives.ie/en/online-collections/military-service-pensions-collection/about/history-of-organisations"]
   },
   "ASHANTI": {
     "ability": [["connected", "GOLD", 2], ["plot", "CULTURE", 1, "vegetated"], ["resource", 1]],
@@ -540,7 +540,7 @@
       "quarter": "Bruk is a Swedish term associated with industrial works and the communities around them. Works sometimes supported schools, linking education to employers and production amid paternalism, child labor, and unequal power.",
       "improvement": "Statens skogsförsöksanstalt was the Swedish state forestry research institution's name from 1905 to 1937, following its establishment in 1902 under another title. Scientific management strengthened commercial and state oversight but did not necessarily respect Sámi rights or local knowledge.",
       "military": "Indelt soldat denotes a soldier within Sweden's allotment system, whose service was connected to a local support arrangement and soldier's croft. The system formally ended in 1901 as military institutions changed.",
-      "scout": "Surveyors and forest workers mapped resources and routes as industrial demand expanded. Their knowledge supported infrastructure while participating in contested uses of northern land."
+      "scout": "Landtmätare is an older Swedish spelling for a land surveyor. Surveyors mapped property boundaries and resources. Their work supported infrastructure while participating in contested uses of northern land."
     },
     "civicHistory": [
       "Mining and forest resources supported long-term economic specialization. Falun's landscape records both technical achievement and the human and environmental demands of extractive production.",
@@ -550,7 +550,7 @@
       "The two-chamber reform of 1865–1866 ended the old estate structure. Property qualifications meant that it was not yet universal political equality.",
       "Research-intensive industry developed alongside reform movements and labor struggles. This civic joins expertise to public institutions without projecting the later welfare state backward unchanged."
     ],
-    "sources": ["https://whc.unesco.org/en/list/1027/", "https://www.britannica.com/place/Sweden/Parliamentary-reform", "https://uddautflykter.se/guide/ostergotland/motala/motala-industrimuseum/", "https://utbildningsguiden.skolverket.se/utbildning-for-vuxna/om-utbildningar-for-vuxna/om-folkhogskola", "https://www.diva-portal.org/smash/get/diva2:1532173/FULLTEXT01.pdf", "https://limhamnsmuseum.se/soldattorpet/", "https://www.skogen.se/glossary/statens-skogsforskningsinstitut-statens-skogsforsoksanstalt/"]
+    "sources": ["https://whc.unesco.org/en/list/1027/", "https://www.britannica.com/place/Sweden/Parliamentary-reform", "https://uddautflykter.se/guide/ostergotland/motala/motala-industrimuseum/", "https://utbildningsguiden.skolverket.se/utbildning-for-vuxna/om-utbildningar-for-vuxna/om-folkhogskola", "https://www.diva-portal.org/smash/get/diva2:1532173/FULLTEXT01.pdf", "https://limhamnsmuseum.se/soldattorpet/", "https://www.skogen.se/glossary/statens-skogsforskningsinstitut-statens-skogsforsoksanstalt/", "https://svenska.se/saob/?sok=lantm%C3%A4teri-arbete"]
   },
   "AFGHANISTAN": {
     "ability": [["connected", "GOLD", 2], ["plot", "FOOD", 1, "river"], ["resource", 1]],
@@ -873,5 +873,45 @@
       "scout": "Coastal navigation joins practical skill with knowledge of routes and conditions. Experienced travelers read the waters and maintain connections between communities."
     },
     "civicHistory": ["Cedar construction depended on detailed material knowledge.", "Ocean-going canoes connected communities over substantial distances.", "Carving traditions developed through skilled practice and specific social relationships.", "Maritime exchange linked goods, people, and obligations.", "Households sustained responsibilities as well as privileges.", "Haida sovereignty and cultural life continue rather than belong only to the past."]
+  },
+  "APACHE": {
+    "ability": [["plot", "CULTURE", 1, "vegetated"], ["plot", "FOOD", 1, "pasture"], ["production", "LAND", 15]],
+    "buildings": [[["growth", 15], ["yield", "FOOD", 2]], [["worker", "CULTURE", 2], ["yield", "GOLD", 3]]],
+    "quarter": [["connected", "HAPPINESS", 2], ["production", "LAND", 15]],
+    "military": [["combat", 5, "defend"], ["ignoreControl"]],
+    "scout": [["move", 1], ["sight", 2], ["ignore", "SAGEBRUSH_STEPPE"]],
+    "improvement": ["Mescal Roasting Pit", "CAMP", "FOOD", 3, ["plot", "FOOD", 1, "vegetated"]],
+    "civics": [
+      ["Mountain Homelands", [], [["plot", "CULTURE", 1, "vegetated"]]],
+      ["Coiled Basketry", [1], [["worker", "CULTURE", 1]]],
+      ["Mescal Harvest", [1], [["growth", 15]]],
+      ["Nant'an Leadership", [2], [["production", "LAND", 15]]],
+      ["Stock Associations", [3], [["plot", "GOLD", 1, "pasture"]]],
+      ["Enduring Nations", [4, 5], [["settlements", 1], ["connected", "PRODUCTION", 1]]]
+    ],
+    "traditions": [
+      ["Basket Makers", 2, [["worker", "CULTURE", 2]]],
+      ["Gathered Provisions", 3, [["yield", "FOOD", 2], ["growth", 10]]],
+      ["Mountain Strongholds", 4, [["production", "LAND", 25]]],
+      ["Cattle Herds", 5, [["plot", "FOOD", 1, "pasture"]]]
+    ],
+    "history": "Apache is the name outsiders gave to several related peoples of the Southwest and southern Plains who call themselves Ndé or a kindred word meaning the people, among them the Chiricahua, Mescalero, Jicarilla, Lipan, and Western Apache. Their Southern Athabaskan languages are close relatives of Navajo. Families lived in local groups joined by kinship, moving between mountain and desert to gather mescal and other wild foods, hunt, plant small fields, trade, and raid. Leaders held authority through respect and persuasion rather than inherited office. Through the nineteenth century, Mexican and United States expansion brought scalp bounties, broken agreements, and decades of war in which leaders such as Mangas Coloradas, Cochise, Victorio, Nana, Lozen, and Geronimo defended their homelands with great skill. Defeat brought removal, confinement on reservations, and for the Chiricahua twenty-seven years as prisoners of war. Apache communities endured, building cattle herds, tribal governments, and enterprises in the twentieth century while keeping their languages, basketry, and knowledge of place. Today the Apache nations are living, self-governing peoples in Arizona, New Mexico, Oklahoma, and Texas.",
+    "elementHistory": {
+      "building1": "Gowa is a Western Apache word for the home and its household, commonly a dome of bent poles covered with brush or grass. Raised by the women of a family, it could be built quickly wherever the seasons led.",
+      "building2": "Under brush-roofed shades, weavers coil and twine willow, cottonwood, and devil's claw into trays, storage jars, burden baskets, and pitch-sealed water jars. Apache basketry served every household and became prized far beyond it.",
+      "quarter": "Gota is one ethnographic transcription for a Western Apache extended family cluster. Relatives shared food, work, and care for children. Several clusters might come together as a local group.",
+      "improvement": "Each spring, families gathered the hearts of the agave and baked them for days in large stone-lined pits. The sweet, lasting food that resulted was dried and stored, and it gave the Mescalero their Spanish name.",
+      "military": "Ndé fighters were renowned for endurance, knowledge of the land, and the ability to travel great distances unseen. Small parties defending their mountains held off far larger armies for decades.",
+      "scout": "Travel between mountain ranges depended on practical knowledge of routes and water. Tracker describes this role in English; it is not presented as a title shared by all Apache nations."
+    },
+    "civicHistory": [
+      "Named places across mountain and desert carry stories that teach how to live well. Knowledge of the land is passed on through those names and the journeys between them.",
+      "Weavers gather and prepare their materials through the year, and fine work takes many weeks. Designs and techniques differ among Western Apache, Jicarilla, and Mescalero makers.",
+      "Gathering and roasting agave brought relatives together for days of shared labor. Stores of dried mescal supported travel and lean seasons alike.",
+      "A nant'an led a local group by example, generosity, and good counsel rather than command. Families were free to follow another leader, so authority had to be earned and kept.",
+      "In the twentieth century, Apache stockmen organized cattle associations that built some of the finest herds in the Southwest. Ranching on their own land gave communities income and a measure of independence.",
+      "Through war, removal, and confinement, Apache peoples kept their communities and identities. Their governments today exercise sovereignty over homelands they never ceased to know."
+    ],
+    "sources": ["https://mescaleroapachetribe.com/our-culture/", "https://www.nps.gov/chir/learn/historyculture/index.htm", "https://www.wmat.us/fortapachepark.htm", "https://www.jstor.org/stable/3773069"]
   }
 }

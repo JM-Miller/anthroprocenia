@@ -1,9 +1,12 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { existsSync } from 'node:fs';
 import vm from 'node:vm';
 import { assertTopology, flood } from './earthlike-assertions.mjs';
 import { coastalMountainPlots } from '../anthroprocenia/maps/coastal-mountain-buffer.js';
+import { planEarthlikeStarts, earthlikeHomeland, assignEarthlikeHomelands } from '../anthroprocenia/maps/earthlike-starts.js';
+import { ensureEarthlikeFeatures } from '../anthroprocenia/maps/earthlike-features.js';
 
 const root = new URL('../anthroprocenia/', import.meta.url);
 const source = await readFile(new URL('maps/earthlike-geometry.js', root), 'utf8');
@@ -114,6 +117,7 @@ test('entry point preserves upstream completion order and awaits feature generat
   const calls = [], handlers = new Map(), hex = {};
   let coastalMountain = true;
   class MapStub {
+    earthlikeTopology = { oceanSeparators: new Set([0, 128]) };
     init() { calls.push('init'); }
     setSelectedVariantKey(...args) { calls.push(args.join(':')); }
     setPrimaryMapSetting() { calls.push('players'); }
@@ -129,15 +133,25 @@ test('entry point preserves upstream completion order and awaits feature generat
     engine: { on: (name, callback) => handlers.set(name, callback) },
     GameplayMap: { getGridWidth: () => 128, getGridHeight: () => 128, getMapSize: () => 7,
       isMountain: (x, y) => coastalMountain && x === 5 && y === 5,
-      isWater: (x, y) => x === 6 && y === 5, isNavigableRiver: () => false },
-    coastalMountainPlots, g_HillTerrain: 4,
+      isWater: (x, y) => x === 6 && y === 5, isNavigableRiver: () => false, getTerrainType: () => 1 },
+    coastalMountainPlots, g_HillTerrain: 4, g_OceanTerrain: 1,
     TerrainBuilder: { setTerrainType: (x, y, terrain) => {
       assert.deepEqual([x, y, terrain], [5, 5, 4]);
       coastalMountain = false; calls.push('coastal-hill');
     } },
     GameInfo: { Maps: { lookup: () => ({}) } }, Configuration: { getMapValue: () => 'SEA_LEVEL_HIGH' },
+    GenerationContext: class { phases = 4294967295; }, GenerationPhases: { Resources: 2048, Snow: 1024 },
+    generateSnow: () => calls.push('snow'),
+    finalizeEarthlikeFeatures: () => calls.push('feature-coverage'),
+    generateResources: () => calls.push('resources'),
+    assignEarthlikeHomelands: (width, height, starts) => {
+      assert.deepEqual([width, height], [128, 128]); calls.push('homelands'); return starts;
+    },
     Players: { getAliveMajorIds: () => [0, 1] }, StartPositioner: { getPlotFertilityForCoord: (x, y) => x + y + 3 },
-    generateMapFeatures: async value => { assert.equal(value, hex); await Promise.resolve(); calls.push('features'); },
+    generateMapFeatures: async (value, context) => {
+      assert.equal(value, hex); assert.equal(context.phases & (2048 | 1024), 0);
+      await Promise.resolve(); calls.push('features');
+    },
     assignStartPositionsFromHexMap: value => { assert.equal(value, hex); calls.push('starts'); return [11, 12]; },
     generateDiscoveries: () => calls.push('discoveries'), g_PolarWaterRows: 2,
     FertilityBuilder: { recalculate: () => calls.push('fertility/duplicate-cluster') },
@@ -148,9 +162,146 @@ test('entry point preserves upstream completion order and awaits feature generat
   await handlers.get('GenerateMap')();
   assert.equal(coastalMountain, false, 'native finalization must not leave a mountain on the shore');
   assert.deepEqual(calls, ['Sea Level:High', 'init', 'players', 'simulate', 'features', 'coastal-hill',
-    'fertility/duplicate-cluster', 'areas', 'starts', 'discoveries', 'fertility/duplicate-cluster', 'advanced']);
+    'feature-coverage', 'snow', 'resources', 'fertility/duplicate-cluster', 'areas', 'starts', 'homelands',
+    'discoveries', 'fertility/duplicate-cluster', 'advanced']);
   const manifest = await readFile(new URL('anthroprocenia.modinfo', root), 'utf8');
   assert.match(manifest, /<MapGenScripts>\s*<Item>maps\/anthro-duplicate-starts.js<\/Item>/);
   assert.doesNotMatch(source, /import .*anthro-duplicate-starts/);
   assert.doesNotMatch(source, /MapName|generateYnAMP|colossal-earth/);
+});
+
+test('historical homelands choose the closest scaled, wrapped, unoccupied legal land', () => {
+  for (const [width, height] of [[60, 38], [128, 128]]) {
+    const homelands = { TEST: [-179, 20], OTHER: [15, 40] };
+    const players = [{ id: 2, civilization: 'CIVILIZATION_TEST' },
+      { id: 1, civilization: 'CIVILIZATION_TEST', human: true },
+      { id: 3, civilization: 'CIVILIZATION_OTHER' }];
+    const valid = plot => plot % 7 === 0;
+    const starts = planEarthlikeStarts(players, width, height, valid, plot => plot % 11, homelands);
+    const occupied = new Set();
+    for (const id of [1, 2, 3]) {
+      const player = players.find(player => player.id === id);
+      const target = earthlikeHomeland(...homelands[player.civilization.replace('CIVILIZATION_', '')], width, height);
+      const distance = plot => {
+        const dx = Math.abs(plot % width - target.x);
+        return Math.hypot(Math.min(dx, width - dx), Math.floor(plot / width) - target.y);
+      };
+      const plot = starts.get(id);
+      assert.ok(valid(plot) && !occupied.has(plot));
+      for (let candidate = 0; candidate < width * height; candidate++) {
+        if (valid(candidate) && !occupied.has(candidate)) assert.ok(distance(plot) <= distance(candidate));
+      }
+      occupied.add(plot);
+    }
+    assert.deepEqual(starts, planEarthlikeStarts(players.reverse(), width, height, valid, plot => plot % 11, homelands));
+  }
+  assert.throws(() => planEarthlikeStarts([{ id: 0, civilization: 'UNKNOWN' }], 60, 38, () => true, () => 0), /no historical homeland/);
+  assert.throws(() => planEarthlikeStarts([{ id: 0, civilization: 'CIVILIZATION_ROME' }], 60, 38, () => false, () => 0), /no unoccupied legal homeland/);
+});
+
+test('disabling historical homelands preserves the native start assignments', () => {
+  const previous = globalThis.Configuration;
+  try {
+    for (const disabled of [false, 0, '0']) {
+      globalThis.Configuration = { getMapValue: () => disabled };
+      const starts = [23, 27];
+      assert.equal(assignEarthlikeHomelands(60, 38, starts), starts);
+    }
+  } finally { globalThis.Configuration = previous; }
+});
+
+test('feature completion preserves existing features and wonders, adapts legal habitats, and refuses impossible grants', () => {
+  const features = [
+    { FeatureType: 'FOREST', $index: 1, PlacementClass: 'SCATTER' },
+    { FeatureType: 'LOTUS', $index: 2, PlacementClass: 'IN_LAKE' },
+    { FeatureType: 'FLOODPLAIN', $index: 3, PlacementClass: 'RIVERMOUTH' },
+    { FeatureType: 'WONDER', $index: 4 },
+    { FeatureType: 'REEF', $index: 5, NoLake: true, MinLatitude: 55, MaxLatitude: 90 },
+  ];
+  const tiles = [
+    { feature: 1, terrain: 'TERRAIN_FLAT', biome: 'GRASS', latitude: 20 },
+    { feature: 4, terrain: 'TERRAIN_FLAT', biome: 'GRASS', latitude: 20 },
+    { feature: -1, terrain: 'TERRAIN_COAST', biome: 'MARINE', lake: true, latitude: 60 },
+    { feature: -1, terrain: 'TERRAIN_NAVIGABLE_RIVER', biome: 'PLAINS', latitude: 20 },
+    { feature: -1, terrain: 'TERRAIN_COAST', biome: 'MARINE', latitude: 60 },
+  ];
+  const terrains = [{ FeatureType: 'LOTUS', TerrainType: 'TERRAIN_COAST' },
+    { FeatureType: 'FLOODPLAIN', TerrainType: 'TERRAIN_NAVIGABLE_RIVER' },
+    { FeatureType: 'REEF', TerrainType: 'TERRAIN_COAST' }];
+  const biomes = [{ FeatureType: 'FLOODPLAIN', BiomeType: 'DESERT' }];
+  const api = {
+    noFeature: -1, feature: plot => tiles[plot].feature, wonder: plot => tiles[plot].feature === 4,
+    resource: () => false, isWonder: type => type === 'WONDER', mountain: () => false,
+    water: plot => tiles[plot].terrain === 'TERRAIN_COAST', lake: plot => !!tiles[plot].lake,
+    latitude: plot => tiles[plot].latitude,
+    river: () => true, nearRiver: () => true, coastal: () => true,
+    terrain: plot => tiles[plot].terrain, biome: plot => tiles[plot].biome,
+    setTerrain: (plot, value) => { tiles[plot].terrain = value; },
+    setBiome: (plot, value) => { tiles[plot].biome = value; },
+    canHave: (plot, feature) => feature !== 3 || tiles[plot].biome === 'DESERT',
+    setFeature: (plot, value) => { tiles[plot].feature = value; },
+  };
+  assert.equal(ensureEarthlikeFeatures(5, 1, features, terrains, biomes, api), 3);
+  assert.deepEqual(tiles.map(tile => tile.feature), [1, 4, 2, 3, 5]);
+  assert.equal(tiles[3].terrain, 'TERRAIN_NAVIGABLE_RIVER', 'river terrain is preserved');
+  assert.equal(ensureEarthlikeFeatures(5, 1, features, terrains, biomes, api), 0);
+  tiles[3].feature = -1; tiles[3].biome = 'PLAINS'; api.canHave = () => false;
+  assert.throws(() => ensureEarthlikeFeatures(5, 1, features, terrains, biomes, api), /no legal habitat.*FLOODPLAIN/);
+  assert.equal(tiles[3].biome, 'PLAINS', 'failed adaptations are restored');
+  api.canHave = () => true; api.setFeature = () => {};
+  assert.throws(() => ensureEarthlikeFeatures(5, 1, features, terrains, biomes, api), /native feature grant failed/);
+});
+
+const nativeTerrain = String.raw`C:\Program Files (x86)\Steam\steamapps\common\Sid Meier's Civilization VII\Base\modules\base-standard\data\terrain.xml`;
+test('every native ordinary feature is represented, including all ten floodplains and freshwater lotus', {
+  skip: !existsSync(nativeTerrain),
+}, async () => {
+  const xml = await readFile(nativeTerrain, 'utf8');
+  const rows = table => Array.from(xml.match(new RegExp(`<${table}>([\\s\\S]*?)<\\/${table}>`))[1].matchAll(/<Row\b([^>]+)\/>/g),
+    match => Object.fromEntries(Array.from(match[1].matchAll(/(\w+)="([^"]*)"/g), value =>
+      [value[1], value[2] === 'true' ? true : value[2] === 'false' ? false : value[2]])));
+  const features = rows('Features').map((row, $index) => ({ ...row, $index }));
+  const terrains = rows('Feature_ValidTerrains'), biomes = rows('Feature_ValidBiomes');
+  const wonders = new Set(rows('Feature_NaturalWonders').map(row => row.FeatureType));
+  const featureIndex = type => features.find(row => row.FeatureType === type).$index;
+  const tiles = Array.from({ length: 160 }, (_, plot) => ({
+    feature: plot === 0 ? featureIndex('FEATURE_ULURU') :
+      plot >= 100 && plot < 110 ? featureIndex('FEATURE_PLAINS_FLOODPLAIN_NAVIGABLE') : -1,
+    terrain: plot < 100 ? 'TERRAIN_FLAT' : plot < 110 ? 'TERRAIN_NAVIGABLE_RIVER' :
+      plot < 130 ? 'TERRAIN_COAST' : plot < 150 ? 'TERRAIN_OCEAN' : 'TERRAIN_MOUNTAIN',
+    biome: plot < 110 || plot >= 150 ? 'BIOME_PLAINS' : 'BIOME_MARINE',
+  }));
+  const api = {
+    noFeature: -1, feature: plot => tiles[plot].feature,
+    wonder: plot => plot === 0, resource: () => false, isWonder: type => wonders.has(type),
+    mountain: plot => tiles[plot].terrain === 'TERRAIN_MOUNTAIN',
+    water: plot => ['TERRAIN_COAST', 'TERRAIN_OCEAN'].includes(tiles[plot].terrain),
+    lake: plot => plot === 110, latitude: plot => plot % 2 ? 70 : 20,
+    coastal: () => true, river: plot => plot < 110, nearRiver: plot => plot < 100,
+    terrain: plot => tiles[plot].terrain, biome: plot => tiles[plot].biome,
+    setTerrain: (plot, value) => { tiles[plot].terrain = value; },
+    setBiome: (plot, value) => { tiles[plot].biome = value; },
+    setFeature: (plot, value) => { tiles[plot].feature = value; },
+    canHave: (plot, feature) => {
+      const type = features[feature].FeatureType, tile = tiles[plot];
+      const allowedTerrain = terrains.filter(row => row.FeatureType === type);
+      const allowedBiome = biomes.filter(row => row.FeatureType === type);
+      return tile.feature === -1 &&
+        (!allowedTerrain.length || allowedTerrain.some(row => row.TerrainType === tile.terrain)) &&
+        (!allowedBiome.length || allowedBiome.some(row => row.BiomeType === tile.biome));
+    },
+  };
+  ensureEarthlikeFeatures(160, 1, features, terrains, biomes, api);
+  const placed = new Set(tiles.map(tile => tile.feature));
+  const ordinary = features.filter(row => !wonders.has(row.FeatureType));
+  assert.equal(ordinary.filter(row => row.FeatureType.includes('FLOODPLAIN')).length, 10);
+  assert.ok(ordinary.every(row => placed.has(row.$index)), 'exact native ordinary feature coverage');
+  assert.equal(tiles[110].feature, featureIndex('FEATURE_LOTUS'));
+  assert.equal(tiles.filter(tile => tile.feature >= 0 && wonders.has(features[tile.feature].FeatureType)).length, 1);
+  for (const tile of tiles) if (tile.feature >= 0 && !wonders.has(features[tile.feature].FeatureType)) {
+    const type = features[tile.feature].FeatureType;
+    const terrain = terrains.filter(row => row.FeatureType === type), biome = biomes.filter(row => row.FeatureType === type);
+    assert.ok(!terrain.length || terrain.some(row => row.TerrainType === tile.terrain));
+    assert.ok(!biome.length || biome.some(row => row.BiomeType === tile.biome));
+  }
 });

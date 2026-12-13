@@ -27,7 +27,7 @@ export function aiCargoSnapshot(player, units, armyFor, definitionFor, distance)
       const passengerDef = definitionFor(passenger.type);
       if (!passengerDef) throw new Error(`Anthro AI logistics: missing cargo definition ${passenger.type}.`);
       if (passengerDef.CoreClass === 'CORE_CLASS_MILITARY') snapshot.packedMilitary++;
-      if (passengerDef.CoreClass === 'CORE_CLASS_CIVILIAN') snapshot.packedCivilian++;
+      if (passengerDef.FormationClass === 'FORMATION_CLASS_CIVILIAN' || passengerDef.FoundCity) snapshot.packedCivilian++;
     }
     if (definition.UnitType !== SUPPLY_LINE) continue;
     snapshot.supplyLines++;

@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Database>
+  <EnglishText>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION"><Text>Propose Deal</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_AI_OFFER"><Text>The ruler of {1_Civilization} offers {2_Gold} [icon:YIELD_GOLD] Gold and {3_Influence} [icon:YIELD_DIPLOMACY] Influence in exchange for an oath of fealty. Your realm would become their subject, open its borders, join their wars, and undertake bilateral endeavors. Accept this treaty?</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_AI_EXPIRED"><Text>That offer can no longer be fulfilled. No treaty has been sworn.</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_RELEASE"><Text>Release Subject</Text></Row>
+    <Row Tag="LOC_ANTHRO_INDEPENDENCE_DEMAND"><Text>Demand Independence</Text></Row>
+    <Row Tag="LOC_ANTHRO_INDEPENDENCE_GRANT"><Text>Grant Independence</Text></Row>
+    <Row Tag="LOC_ANTHRO_INDEPENDENCE_TERMS"><Text>Renounce the oath of fealty when these terms are accepted. Refusal will be answered with a formal declaration of war. Independence is worth half the departing realm's combined settlement value.</Text></Row>
+    <Row Tag="LOC_ANTHRO_INDEPENDENCE_REJECTED"><Text>Your demand for independence has been refused. The dispute will be settled by formal war.</Text></Row>
+    <Row Tag="LOC_ANTHRO_INDEPENDENCE_WAR_BLOCKED"><Text>Your demand has been refused, but existing diplomatic obligations prevent a formal declaration of war. The oath remains binding until those obligations are resolved.</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_REJECTED"><Text>The other ruler refuses these terms. No concessions have changed hands.</Text></Row>
+    <Row Tag="LOC_ANTHRO_TREATY_EXACT_AMOUNT"><Text>Exact Treasury Offer</Text></Row>
+    <Row Tag="LOC_ANTHRO_TREATY_AMOUNT_INVALID"><Text>The treasury cannot honor that amount. Enter a whole number within the available balance.</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_RELEASE_CONFIRM"><Text>Release {1_civilization} from their oath of submission? They will regain their independent name and colors. Existing alliances and endeavors will remain in place.</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_SUBJECT_OF"><Text>Subject of {1_civilization}</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_TERMS"><Text>Swear fealty to an overlord. Open both realms' borders, join the overlord's wars, and undertake eligible ongoing bilateral endeavors at their normal Influence costs. The overlord receives tribute equal to 5% of the subject realm's positive yields each turn.</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_REQUEST"><Text>{1_leaderName} asks you to become their subject. Accept to undertake the obligations of subjugation.</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_CONFIRM"><Text>Ask this ally to become your subject for the remainder of this alliance and age? Your civilization will automatically propose eligible ongoing endeavors to them at normal Influence costs.</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_REJECT"><Text>Remain an independent ally.</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_INELIGIBLE"><Text>Requires a smaller allied major civilization without an existing overlord or subjects, and an available native proposal on your turn.</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_WAR"><Text>A subject may only join its overlord's wars.</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_PEACE"><Text>Subjugate Civilization</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_PEACE_TERMS"><Text>Become the other ruler's subject when these terms are accepted. Open both realms' borders, join their wars, and undertake eligible bilateral endeavors for the remainder of this Age, unless war breaks out between you. The overlord receives tribute equal to 5% of your realm's positive yields each turn. Select again to withdraw this term.</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_PEACE_INELIGIBLE"><Text>Choose which ruler will submit. Only one realm may become the other's subject. Neither ruler may already have an overlord, the submitting ruler may not have subjects, and both realms must retain settlements after all concessions.</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_NEGOTIATION"><Text>Negotiate Terms</Text></Row>
+    <Row Tag="LOC_ANTHRO_TREATY_SELECT_TERMS"><Text>Choose the terms to offer.</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_VALUE"><Text>The envoys require concessions worth {1_num} Gold for this submission. The current offer is worth {2_num} Gold. Each settlement is valued at 100 Gold per population; submission is worth half the combined settlement value. Each point of Influence is worth 3 Gold.</Text></Row>
+    <Row Tag="LOC_ANTHRO_INDEPENDENCE_VALUE"><Text>The overlord requires concessions worth {1_num} Gold to release this realm. The current offer is worth {2_num} Gold. Independence is worth half the departing realm's combined settlement value. Each point of Influence is worth 3 Gold. Even generous terms may be refused.</Text></Row>
+    <Row Tag="LOC_ANTHRO_TRANSPORT_SPACE"><Text>Available transport space {1_num}</Text></Row>
+    <Row Tag="LOC_ANTHRO_TRANSPORT_MILITARY_SPACE"><Text>Available military berth {1_num}</Text></Row>
+    <Row Tag="LOC_ANTHRO_TRANSPORT_CIVILIAN_SPACE"><Text>Available civilian berth {1_num}</Text></Row>
+    <Row Tag="LOC_ANTHRO_TRANSPORT_LOCKED"><Text>Unavailable transport space {1_num}</Text></Row>
+    <Row Tag="LOC_ANTHRO_SUBJUGATION_PEACE_WAIT"><Text>Await the other ruler's assessment before submitting these terms.</Text></Row>
+  </EnglishText>
+  <LocalizedText>
+    <Replace Tag="LOC_ANTHRO_DEBUG_ENABLE" Language="en_US"><Text>Enable Debug</Text></Replace>
+    <Replace Tag="LOC_ANTHRO_DEBUG_DISABLE" Language="en_US"><Text>Disable Debug</Text></Replace>
+    <Replace Tag="LOC_ANTHRO_DEBUG_HELP" Language="en_US"><Text>AI rulers accept your proposed negotiations and peace terms. Treasury balances and other legal requirements still apply.</Text></Replace>
+    <Replace Tag="LOC_LEADER_IBN_BATTUTA_DESCRIPTION" Language="en_US"><Text>The first Civic completed in each Age awards 2 [icon:ATTRIBUTE_WILDCARD] Wildcard Attribute Points. All Units gain +1 Sight. Initiate the [icon:ENDEAVOR] Trade Maps endeavor without spending [icon:YIELD_DIPLOMACY] Influence to reveal the other realm's territory over time.</Text></Replace>
+    <Replace Tag="LOC_TRAIT_LEADER_IBN_BATTUTA_ABILITY_DESCRIPTION" Language="en_US"><Text>[BLIST][LI]Earn 2 [icon:ATTRIBUTE_WILDCARD] Wildcard Attribute Points upon completing the first Civic of each Age.[LI]All Units have +1 Sight.[LI]Initiate [icon:ENDEAVOR] Trade Maps for no [icon:YIELD_DIPLOMACY] Influence, gradually revealing the other realm's territory.[/BLIST]</Text></Replace>
+  </LocalizedText>
+</Database>

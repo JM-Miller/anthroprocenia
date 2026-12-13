@@ -10,6 +10,7 @@ const GLYPHS = {
   pin: 'M7 2H13L12 8L16 12H4L8 8ZM10 12V19',
   move: 'M10 2V18M2 10H18M7 5L10 2L13 5M15 7L18 10L15 13M13 15L10 18L7 15M5 13L2 10L5 7',
   history: 'M3 7A7 7 0 1 1 3 13M3 3V7H7M10 6V10L13 12',
+  eye: 'M1 10Q10 -2 19 10Q10 22 1 10ZM13 10A3 3 0 1 1 7 10A3 3 0 1 1 13 10',
   regions: 'M2 5L7 2L13 5L18 2V16L13 19L7 16L2 19ZM7 2V16M13 5V19M2 10L7 13L13 10L18 13',
   island: 'M2 16Q6 12 10 14Q14 12 18 16M2 19Q6 16 10 18Q14 16 18 19M10 14V5M5 6Q7 2 10 5Q13 2 16 6M10 5L6 10M10 5L14 10',
   water: 'M2 5Q6 1 10 5Q14 9 18 5M2 11Q6 7 10 11Q14 15 18 11M2 17Q6 13 10 17Q14 21 18 17',
@@ -78,6 +79,35 @@ export function enhanceModButton(button, compose) {
   if ((symbol && symbol[0] === 'close') || button.querySelector('svg[data-anthro-glyph="close"]')) {
     if (button.getAttribute('data-anthro-close') !== 'true') button.setAttribute('data-anthro-close', 'true');
   }
+}
+export function syncCombatPreviewStack(root, visible, computedStyle) {
+  if (!visible) {
+    for (const entry of root.anthroPreviewStack || []) {
+      entry.element.style.zIndex = entry.zIndex;
+      entry.element.style.position = entry.position;
+    }
+    root.anthroPreviewStack = null;
+    return;
+  }
+  if (root.anthroPreviewStack) return;
+  const saved = [];
+  let depth = 2000010;
+  for (const id of ['tooltip-container', 'tooltip-root']) {
+    for (let element = root.ownerDocument.getElementById(id); element && element !== root.ownerDocument.body; element = element.parentElement) {
+      const z = Number(computedStyle(element).zIndex);
+      if (Number.isFinite(z)) depth = Math.max(depth, z + 1);
+    }
+  }
+  for (let element = root; element && element !== root.ownerDocument.body; element = element.parentElement) {
+    const style = computedStyle(element);
+    const stacking = element === root || style.position === 'fixed' || style.position === 'sticky' ||
+      style.zIndex !== 'auto' || style.transform && style.transform !== 'none' || Number(style.opacity) < 1;
+    if (!stacking) continue;
+    saved.push({ element, zIndex: element.style.zIndex || '', position: element.style.position || '' });
+    if (style.position === 'static') element.style.position = 'relative';
+    element.style.zIndex = String(depth);
+  }
+  root.anthroPreviewStack = saved;
 }
 export function installModUi(document, rootClass, compose, closeSize = 32) {
   if (document.getElementById('anthroprocenia-native-controls-style')) return;

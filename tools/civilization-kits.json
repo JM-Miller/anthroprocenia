@@ -23,8 +23,8 @@
       ["Chariot Retinues", 4, [["production", "LAND", 20]]],
       ["Sacred Groves", 5, [["plot", "CULTURE", 1, "vegetated"]]]
     ],
-    "history": "Roundhouse farming communities, elite chariot display, oral learning and enclosed hillfort landscapes. Druids and their institutions are known largely through outside writers; no reconstructed sacred building is claimed as an attested plan.",
-    "sources": ["https://artsandculture.google.com/story/0032/_AWRz1O9u3piJg"]
+    "history": "Roundhouse farming communities, elite chariot display, oral learning and enclosed hillfort landscapes characterized parts of pre-Roman Britain. Caesar's account links druidic learning in Gaul and Britain, but it is an outsider's account in Latin. Druidic Envoy describes the scout's function in English, not a documented ancient Brittonic title.",
+    "sources": ["https://artsandculture.google.com/story/0032/_AWRz1O9u3piJg", "https://dcc.dickinson.edu/caesar/book-6/chapter-6-13"]
   },
   "SUEBI": {
     "ability": [["plot", "PRODUCTION", 1, "vegetated"], ["growth", 10]],

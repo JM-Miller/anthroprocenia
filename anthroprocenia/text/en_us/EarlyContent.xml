@@ -22,7 +22,7 @@
     <Row Tag="LOC_ABILITY_ANTHRO_PIRATE_NAME"><Text>Pirate</Text></Row>
     <Row Tag="LOC_ABILITY_ANTHRO_PIRATE_DESCRIPTION"><Text>Uses the Privateer's Pirate rules on land: may enter neutral foreign territory without Open Borders and pillage foreign tiles without declaring war.</Text></Row>
     <Row Tag="LOC_UNIT_ANTHRO_RAIDER_NAME"><Text>Raider</Text></Row>
-    <Row Tag="LOC_UNIT_ANTHRO_RAIDER_DESCRIPTION"><Text>Beyond the border stones, swift bands seek the wealth that settled hands have gathered. Antiquity land unit with 22 [icon:NAR_REW_COMBAT] Combat Strength and 3 [icon:Action_Move] Movement. Pirate: enters neutral territory and pillages without declaring war. Gold purchase only; unlocked by Bronze Working.</Text></Row>
+    <Row Tag="LOC_UNIT_ANTHRO_RAIDER_DESCRIPTION"><Text>Beyond the border stones, raiding bands seek the wealth that settled hands have gathered. Available from the first settlements, with the [icon:NAR_REW_COMBAT] fighting strength of Warriors. Pirate: enters neutral territory and pillages without declaring war. [icon:YIELD_GOLD] Gold purchase only.</Text></Row>
     <Row Tag="LOC_UNIT_ANTHRO_HIGHWAYMEN_NAME"><Text>Highwaymen</Text></Row>
     <Row Tag="LOC_UNIT_ANTHRO_HIGHWAYMEN_DESCRIPTION"><Text>Along the roads between prosperous towns, watchful companies make uncertain work of another realm's peace. Exploration land unit with 35 [icon:NAR_REW_COMBAT] Combat Strength and 3 [icon:Action_Move] Movement. Pirate: enters neutral territory and pillages without declaring war. Gold purchase only; unlocked by Heraldry.</Text></Row>
     <Row Tag="LOC_UNIT_ANTHRO_PARTISAN_NAME"><Text>Partisan</Text></Row>

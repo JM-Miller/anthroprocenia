@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameEffects xmlns="GameEffects">
+  <Modifier id="MOD_ANTHRO_AI_EARLY_SETTLERS" collection="COLLECTION_PLAYER_CITIES" effect="EFFECT_CITY_ADJUST_UNIT_PRODUCTION">
+    <OwnerRequirements>
+      <Requirement type="REQUIREMENT_PLAYER_IS_HUMAN" inverse="true"/>
+      <Requirement type="REQUIREMENT_PLAYER_HAS_X_SETTLEMENTS" inverse="true">
+        <Argument name="OnlyCities">false</Argument>
+        <Argument name="OnlyTowns">false</Argument>
+        <Argument name="OnlyHomelands">false</Argument>
+        <Argument name="RequiredCount">4</Argument>
+      </Requirement>
+    </OwnerRequirements>
+    <Argument name="UnitClass">UNIT_CLASS_CREATE_TOWN</Argument>
+    <Argument name="Percent">100</Argument>
+  </Modifier>
+</GameEffects>

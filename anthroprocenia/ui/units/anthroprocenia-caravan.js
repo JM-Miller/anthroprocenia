@@ -27,7 +27,7 @@ export function requestedCaravanMovement(playerId, roster, distance) {
     }).length
   }));
   return new Map(owned.filter(unit => unit.onMap).map(unit => [
-    supplyUnitKey(unit.id), 1 + sources.reduce((bonus, source) =>
+    supplyUnitKey(unit.id), (unit.baseMoves ?? 1) + (unit.onRoad ? 1 : 0) + sources.reduce((bonus, source) =>
       bonus + (source.count && distance(source.commander.location, unit.location) <= SUPPLY_RANGE ? source.count : 0), 0)
   ]));
 }
@@ -43,7 +43,8 @@ function auditCaravans() {
       unit && unit.id.owner === playerId).map(unit => ({
       id: unit.id, type: GameInfo.Units.lookup(unit.type)?.UnitType,
       onMap: unit.isOnMap, dead: !!unit.Health?.isDead, location: unit.location,
-      maxMoves: unit.Movement?.maxMoves,
+      maxMoves: unit.Movement?.maxMoves, baseMoves: GameInfo.Units.lookup(unit.type)?.BaseMoves,
+      onRoad: unit.isOnMap && GameInfo.Routes.lookup(GameplayMap.getRouteType(unit.location.x, unit.location.y))?.RouteType === 'ROUTE_ROAD',
       cargo: unit.isCommanderUnit ? Armies.get(unit.armyId)?.getUnitIds() : []
     }));
     const expected = requestedCaravanMovement(playerId, roster,

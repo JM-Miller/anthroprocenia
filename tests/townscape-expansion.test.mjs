@@ -105,10 +105,10 @@ test('camp tents are detailed building polygons at exactly one fortieth of their
 });
 
 test('denser decorations include lamps, benches, barrels and crates using the same placement pipeline', () => {
-  const decorations = town.townDecorations(73, 4000), kinds = new Set(decorations.map(d => d.kind));
+  const decorations = [0, 1, 2].flatMap(age => town.townDecorations(73, 4000, age)), kinds = new Set(decorations.map(d => d.kind));
   for (const kind of ['rock', 'pebbles', 'plant', 'bush', 'lamp', 'bench', 'barrel', 'crate']) assert.ok(kinds.has(kind), kind);
   assert.equal(kinds.has('flower'), false, 'pink flower circles removed');
-  const context = runFunctions(['townDecoPlacements', 'townDecoPaths'], {
+  const context = runFunctions(['townDecoPlacements', 'townDecoPaths', 'townDecoPathSteps'], {
     ...town, hexW: 100, hashString: demo.seedNumber, isWaterAt: () => false,
   });
   const placed = context.townDecoPlacements({
@@ -215,6 +215,7 @@ test('command gestures consume DOM click tails and engine mouse input before cit
   let time = 1000, citySelects = 0;
   const fakeDate = { now: () => time };
   const context = runFunctions(['cmdConsumeInput', 'cmdInputActive', 'onCmdConsumedClick', 'mapGamepadAction', 'onMapDragEnd'], {
+    releaseRightPreview() {},
     gameOverlayActive: () => false, mapUiInput: () => false,
     Date: fakeDate, cmdState: { inputUntil: 0, rightDown: false, menu: null }, mapDrag: { citySelected: false },
     mapVisible: true, LeaderModelManager: { isLeaderShowing: false }, popPanelContains: () => false, commandPanelContains: () => false, els: {},

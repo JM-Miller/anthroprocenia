@@ -19,6 +19,61 @@ export function allianceGroups(relationships) {
   return groups;
 }
 
+export function allianceColors(relationships, identities) {
+  const colors = new Map();
+  for (const group of allianceGroups(relationships)) group.forEach((id, rank) => colors.set(id, { owner: group[0], rank }));
+  for (const [subject, identity] of identities) {
+    const lord = identity[12];
+    const pair = `${Math.min(subject, lord)},${Math.max(subject, lord)}`;
+    if (!Number.isInteger(lord) || !relationships.has(pair) || relationships.get(pair) === 4) continue;
+    const color = colors.get(lord) || { owner: lord, rank: 0 };
+    colors.set(lord, color);
+    colors.set(subject, color);
+  }
+  return colors;
+}
+
+// Shared edges between tiles of different owners painted in one alliance colour, where the frontier would otherwise vanish.
+// `colorOwner(tile)` is the player whose colour fills the tile (negative when it has none); `colorGroup(owner)` is that
+// player's shared-colour group. Neighbours farther apart than `reach` meet across the map seam.
+export function allianceDividerEdges(tiles, neighbors, positions, visible, colorOwner, colorGroup, reach) {
+  const edges = [], seen = new Set(), groups = new Map();
+  const groupOf = owner => {
+    if (!groups.has(owner)) groups.set(owner, colorGroup(owner));
+    return groups.get(owner);
+  };
+  const shown = index => positions[index] && (!visible || visible[index] > 0);
+  for (const index of tiles) {
+    if (!shown(index)) continue;
+    const owner = colorOwner(index);
+    if (!(owner >= 0)) continue;
+    const group = groupOf(owner);
+    if (group === undefined) continue;
+    const near = neighbors[index] || [];
+    for (let d = 0; d < near.length; d++) {
+      const other = near[d];
+      if (!(other >= 0) || other === index || !shown(other)) continue;
+      const lo = Math.min(index, other), hi = Math.max(index, other), key = lo * 1048576 + hi;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const otherOwner = colorOwner(other);
+      if (!(otherOwner >= 0) || otherOwner === owner || groupOf(otherOwner) !== group) continue;
+      const direction = lo === index ? d : (neighbors[lo] || []).indexOf(hi);
+      const back = hi === index ? d : (neighbors[hi] || []).indexOf(lo);
+      if (direction < 0) continue;
+      edges.push({ lo, hi, direction, back, group, seam: reach > 0 && Math.abs(positions[hi].x - positions[lo].x) > reach });
+    }
+  }
+  return edges;
+}
+
+// A seam shade that stays legible on its own territory colour: darker on bright colours, lighter on deep ones.
+export function allianceDividerColor(rgb) {
+  const bright = rgb[0] * 0.299 + rgb[1] * 0.587 + rgb[2] * 0.114 >= 110;
+  const toward = bright ? [12, 14, 18] : [255, 255, 255], amount = bright ? 0.42 : 0.5;
+  return rgb.map((value, k) => Math.round(value * (1 - amount) + toward[k] * amount));
+}
+
 export function treatyPairs(events, treatyGroup, relationships, localPlayer) {
   const pairs = new Set();
   for (const [pair, code] of relationships) if (code === 3) pairs.add(pair);
@@ -32,9 +87,9 @@ export function treatyPairs(events, treatyGroup, relationships, localPlayer) {
   return [...pairs].sort().map(pair => pair.split(',').map(Number));
 }
 
-export function treatyArrowPaths(frame, neighbors, positions, visible, pairs, width, height, mapWidth) {
+export function treatyArrowPaths(frame, neighbors, positions, visible, pairs, width, height, mapWidth, zoom = 1) {
   const treaties = new Set(pairs.map(([a, b]) => `${Math.min(a, b)},${Math.max(a, b)}`));
-  const shafts = [], heads = [], head = width * 0.07;
+  const shafts = [], heads = [], head = Math.min(width * 0.07, 5 / zoom);
   for (const [index, value] of frame) {
     if (!positions[index] || visible && !(visible[index] > 0)) continue;
     const owner = (value >> 3) & 63;
@@ -91,8 +146,8 @@ export function wrappedSegments(from, to, mapWidth) {
   return [[from, [boundary, y]], [[boundary === 0 ? mapWidth : 0, y], to]];
 }
 
-export function movementArrowPaths(units, neighbors, positions, visible, width, height, mapWidth) {
-  const shafts = [], heads = [], seen = new Set(), head = Math.max(3, width * 0.13);
+export function movementArrowPaths(units, neighbors, positions, visible, width, height, mapWidth, zoom = 1) {
+  const shafts = [], heads = [], seen = new Set(), head = Math.min(width * 0.08, 6 / zoom);
   for (const unit of units) {
     const plots = Array.isArray(unit[9]) ? unit[9] : unit[4] >= 0 ? [unit[4], unit[0]] : [];
     for (const [from, to] of movementSegments(plots, neighbors, visible)) {

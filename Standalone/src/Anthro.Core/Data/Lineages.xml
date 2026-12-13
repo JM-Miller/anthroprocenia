@@ -1,0 +1,225 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Lineages>
+  <Link PredecessorId="e0-caralans" SuccessorId="e1-moche" Kind="RegionalOrInfluence" Note="Separate coastal Andean societies; Caral predates Moche by millennia; no direct polity descent established." />
+  <Link PredecessorId="e0-caralans" SuccessorId="e2-chavin" Kind="RegionalOrInfluence" Note="Earlier Andean monumental tradition; regional comparison, not a proven Caral-to-Chavin dynasty." />
+  <Link PredecessorId="e0-olmecs" SuccessorId="e1-maya" Kind="RegionalOrInfluence" Note="Formative Mesoamerican exchange and iconographic influence; not an exclusive origin of Maya peoples." />
+  <Link PredecessorId="e0-olmecs" SuccessorId="e2-mixtec" Kind="RegionalOrInfluence" Note="Shared Formative-era Mesoamerican networks; direct descent is not demonstrated." />
+  <Link PredecessorId="e0-jomon" SuccessorId="e2-yayoi" Kind="RegionalOrInfluence" Note="Jomon communities contributed to later society alongside migration; archaeological labels are not a single people or polity." />
+  <Link PredecessorId="e0-xia" SuccessorId="e1-shang" Kind="RegionalOrInfluence" Note="Traditional dynastic succession; identification of Xia with Erlitou remains disputed and roster era dates are schematic." />
+  <Link PredecessorId="e1-shang" SuccessorId="e2-zhou" Kind="CulturalOrPolityContinuity" Note="Zhou conquest retained and transformed Shang institutions and ritual traditions." />
+  <Link PredecessorId="e2-zhou" SuccessorId="e3-han" Kind="CulturalOrPolityContinuity" Note="Han inherited Zhou cultural traditions through intervening states and the historical Qin empire." />
+  <Link PredecessorId="e3-han" SuccessorId="e4-tang" Kind="CulturalOrPolityContinuity" Note="Imperial institutions and literary culture mediated by intervening dynasties, not direct dynastic succession." />
+  <Link PredecessorId="e4-tang" SuccessorId="e5-ming" Kind="CulturalOrPolityContinuity" Note="Inherited imperial and literary traditions through Song and Yuan; not a direct dynasty change." />
+  <Link PredecessorId="e5-ming" SuccessorId="e6-qin" Kind="RegionalOrInfluence" Note="Roster Qin occupies the Qing-period slot; historical Qin predates Han. Edge records requested Qing-period succession only, not ancient Qin chronology." />
+  <Link PredecessorId="e6-qin" SuccessorId="e8-chinese" Kind="RegionalOrInfluence" Note="Qing-period interpretation of the roster Qin label; modern China is not the ancient Qin polity." />
+  <Link PredecessorId="e5-ming" SuccessorId="e8-taiwanese" Kind="RegionalOrInfluence" Note="Ming loyalist migration is one influence among Indigenous, Qing, Japanese and later histories." />
+  <Link PredecessorId="e2-yayoi" SuccessorId="e3-kofun" Kind="CulturalOrPolityContinuity" Note="Transformation of agrarian communities into Kofun-period regional polities; not uniform biological descent." />
+  <Link PredecessorId="e3-kofun" SuccessorId="e4-kamakura" Kind="CulturalOrPolityContinuity" Note="Japanese court and political traditions through Asuka, Nara and Heian." />
+  <Link PredecessorId="e4-kamakura" SuccessorId="e6-yedo" Kind="CulturalOrPolityContinuity" Note="Japanese shogunal institutions through intervening Muromachi and unification periods." />
+  <Link PredecessorId="e6-yedo" SuccessorId="e7-meiji" Kind="CulturalOrPolityContinuity" Note="Meiji state transformation of Tokugawa Japan." />
+  <Link PredecessorId="e7-meiji" SuccessorId="e8-japanese" Kind="CulturalOrPolityContinuity" Note="Continuing Japanese society and state institutions, substantially changed after 1945." />
+  <Link PredecessorId="e1-gojoseon" SuccessorId="e3-goguryeo" Kind="RegionalOrInfluence" Note="Northern peninsular historical traditions; not an uncontested direct dynastic succession." />
+  <Link PredecessorId="e3-goguryeo" SuccessorId="e5-silla" Kind="RegionalOrInfluence" Note="Silla incorporated former Goguryeo territories and communities; the roster places overlapping kingdoms in different eras." />
+  <Link PredecessorId="e3-goguryeo" SuccessorId="e5-baekje" Kind="RegionalOrInfluence" Note="Related founding traditions and cultural exchange; kingdoms overlap historically rather than follow roster order." />
+  <Link PredecessorId="e5-silla" SuccessorId="e6-joseon" Kind="CulturalOrPolityContinuity" Note="Korean institutional and cultural continuity through Goryeo." />
+  <Link PredecessorId="e5-baekje" SuccessorId="e6-joseon" Kind="RegionalOrInfluence" Note="Earlier peninsular cultural contributions through intervening kingdoms." />
+  <Link PredecessorId="e6-joseon" SuccessorId="e7-koreans" Kind="CulturalOrPolityContinuity" Note="Late Joseon and Korean Empire transformations." />
+  <Link PredecessorId="e0-harrapans" SuccessorId="e1-vedic" Kind="RegionalOrInfluence" Note="Post-Harappan regional interactions; debated language and population histories preclude a simple single-origin claim." />
+  <Link PredecessorId="e1-vedic" SuccessorId="e2-mauryans" Kind="CulturalOrPolityContinuity" Note="North Indian social and intellectual traditions; Mauryan society also included many non-Vedic traditions." />
+  <Link PredecessorId="e2-mauryans" SuccessorId="e3-kushans" Kind="RegionalOrInfluence" Note="Buddhist patronage and exchange across northern India; not a Mauryan successor dynasty." />
+  <Link PredecessorId="e2-mauryans" SuccessorId="e4-gupta" Kind="RegionalOrInfluence" Note="Later imperial and religious models in northern India across a large chronological gap." />
+  <Link PredecessorId="e4-gupta" SuccessorId="e5-mughals" Kind="RegionalOrInfluence" Note="Inherited South Asian cultural landscapes; not Gupta dynastic descent." />
+  <Link PredecessorId="e5-mughals" SuccessorId="e6-maratha" Kind="CulturalOrPolityContinuity" Note="Maratha state formation within and against Mughal political and revenue institutions." />
+  <Link PredecessorId="e5-mughals" SuccessorId="e7-pakistanis" Kind="RegionalOrInfluence" Note="One major regional cultural and institutional inheritance, not an exclusive national origin." />
+  <Link PredecessorId="e5-mughals" SuccessorId="e8-bangladesh" Kind="RegionalOrInfluence" Note="Mughal Bengal contributes to a distinct later Bengali history." />
+  <Link PredecessorId="e6-maratha" SuccessorId="e8-indians" Kind="CulturalOrPolityContinuity" Note="One of many political and cultural inheritances of modern India." />
+  <Link PredecessorId="e5-mughals" SuccessorId="e8-indians" Kind="CulturalOrPolityContinuity" Note="Mughal institutions and cultures among the modern state's many inheritances." />
+  <Link PredecessorId="e0-scythians" SuccessorId="e1-cimmerians" Kind="RegionalOrInfluence" Note="Overlapping steppe interactions and displacement; not direct chronological or biological descent." />
+  <Link PredecessorId="e0-scythians" SuccessorId="e2-huns" Kind="RegionalOrInfluence" Note="Comparative steppe political traditions; Scythian-to-Hun descent is not established." />
+  <Link PredecessorId="e2-huns" SuccessorId="e3-gokturks" Kind="RegionalOrInfluence" Note="Earlier Inner Asian imperial precedents; no simple genealogical succession." />
+  <Link PredecessorId="e3-gokturks" SuccessorId="e4-mongols" Kind="RegionalOrInfluence" Note="Steppe imperial traditions across different languages and populations." />
+  <Link PredecessorId="e4-mongols" SuccessorId="e5-timurids" Kind="CulturalOrPolityContinuity" Note="Turco-Mongol political legitimacy and Chagatai institutions." />
+  <Link PredecessorId="e4-mongols" SuccessorId="e8-mongolians" Kind="CulturalOrPolityContinuity" Note="Mongolian cultural and political traditions across intervening regimes." />
+  <Link PredecessorId="e4-mongols" SuccessorId="e8-kazakstanis" Kind="RegionalOrInfluence" Note="Ulus and steppe institutional legacies among multiple Kazakh origins." />
+  <Link PredecessorId="e5-timurids" SuccessorId="e8-afghanistanis" Kind="RegionalOrInfluence" Note="Herat and regional cultural legacies; not an exclusive origin of Afghanistan's peoples." />
+  <Link PredecessorId="e0-elamites" SuccessorId="e2-achaemanids" Kind="CulturalOrPolityContinuity" Note="Achaemenid administration used Elamite language and institutions; empire was multiethnic." />
+  <Link PredecessorId="e1-medes" SuccessorId="e2-achaemanids" Kind="CulturalOrPolityContinuity" Note="Persian conquest and incorporation of Median elites and territories." />
+  <Link PredecessorId="e2-achaemanids" SuccessorId="e3-parthians" Kind="CulturalOrPolityContinuity" Note="Iranian imperial traditions through intervening Hellenistic states." />
+  <Link PredecessorId="e2-achaemanids" SuccessorId="e3-sassainians" Kind="CulturalOrPolityContinuity" Note="Later Iranian imperial traditions, not direct dynastic succession." />
+  <Link PredecessorId="e3-sassainians" SuccessorId="e6-safavids" Kind="RegionalOrInfluence" Note="Reinterpreted Iranian kingship and cultural memory across a long Islamic-era gap." />
+  <Link PredecessorId="e6-safavids" SuccessorId="e7-afsharids" Kind="CulturalOrPolityContinuity" Note="Nader Shah's state emerged from Safavid service and government." />
+  <Link PredecessorId="e0-sumerians" SuccessorId="e1-babylonians" Kind="CulturalOrPolityContinuity" Note="Sumerian scribal, religious and urban traditions continued in Babylonia." />
+  <Link PredecessorId="e0-sumerians" SuccessorId="e1-assyrians" Kind="CulturalOrPolityContinuity" Note="Shared Mesopotamian scribal and religious traditions, not exclusive descent." />
+  <Link PredecessorId="e0-caananites" SuccessorId="e1-phoenecians" Kind="CulturalOrPolityContinuity" Note="Phoenician cities continued Canaanite languages and coastal traditions." />
+  <Link PredecessorId="e0-caananites" SuccessorId="e2-judahites" Kind="CulturalOrPolityContinuity" Note="Israelite and Judahite societies emerged within the southern Levant's wider cultural setting." />
+  <Link PredecessorId="e0-caananites" SuccessorId="e2-isrealites" Kind="CulturalOrPolityContinuity" Note="Iron Age Israelite cultural formation within the wider southern Levant." />
+  <Link PredecessorId="e1-phoenecians" SuccessorId="e2-numidians" Kind="RegionalOrInfluence" Note="Punic contact and exchange influenced Numidian states without making them Phoenician descendants." />
+  <Link PredecessorId="e2-judahites" SuccessorId="e8-israelis" Kind="CulturalOrPolityContinuity" Note="Jewish religious and cultural continuity through diaspora; modern society has additional diverse histories." />
+  <Link PredecessorId="e2-isrealites" SuccessorId="e8-israelis" Kind="CulturalOrPolityContinuity" Note="Israelite traditions are one historical inheritance, not a universal biological claim." />
+  <Link PredecessorId="e0-caananites" SuccessorId="e8-palestinians" Kind="RegionalOrInfluence" Note="Long regional cultural history across many transformations; no single ancient-to-modern identity equation." />
+  <Link PredecessorId="e4-bedouins" SuccessorId="e6-hejaz" Kind="CulturalOrPolityContinuity" Note="Arabian communities and political traditions within the Hejaz's wider urban and religious history." />
+  <Link PredecessorId="e6-hejaz" SuccessorId="e8-saudis" Kind="CulturalOrPolityContinuity" Note="Incorporation of Hejaz into the Saudi state alongside Najdi and other traditions." />
+  <Link PredecessorId="e7-bani-khalid" SuccessorId="e8-saudis" Kind="RegionalOrInfluence" Note="Eastern Arabian political context and incorporation, not a single dynastic descent." />
+  <Link PredecessorId="e1-assyrians" SuccessorId="e8-iraqis" Kind="RegionalOrInfluence" Note="Ancient Mesopotamian heritage among modern Iraq's many communities; not an exclusive identity." />
+  <Link PredecessorId="e1-babylonians" SuccessorId="e8-iraqis" Kind="RegionalOrInfluence" Note="Regional cultural memory across major historical changes." />
+  <Link PredecessorId="e1-medes" SuccessorId="e8-kurds" Kind="RegionalOrInfluence" Note="Frequently proposed ancient connection remains disputed; not established exclusive descent." />
+  <Link PredecessorId="e0-malay" SuccessorId="e4-javanese" Kind="RegionalOrInfluence" Note="Austronesian maritime networks; distinct identities rather than a Malay-to-Javanese dynasty." />
+  <Link PredecessorId="e4-javanese" SuccessorId="e5-majapahit" Kind="CulturalOrPolityContinuity" Note="Javanese court and agrarian traditions informed Majapahit." />
+  <Link PredecessorId="e5-majapahit" SuccessorId="e8-indonesians" Kind="CulturalOrPolityContinuity" Note="One major archipelagic cultural and political inheritance, not all Indonesians' ancestry." />
+  <Link PredecessorId="e0-minoans" SuccessorId="e1-myceneans" Kind="RegionalOrInfluence" Note="Mycenaean adaptation of Minoan palace culture and writing; distinct overlapping societies." />
+  <Link PredecessorId="e1-myceneans" SuccessorId="e2-delians" Kind="CulturalOrPolityContinuity" Note="Greek language and religious traditions through the post-palatial period." />
+  <Link PredecessorId="e1-myceneans" SuccessorId="e2-peloponnesians" Kind="CulturalOrPolityContinuity" Note="Greek cultural continuities with substantial regional change." />
+  <Link PredecessorId="e2-delians" SuccessorId="e3-seleucids" Kind="RegionalOrInfluence" Note="Hellenistic cultural institutions followed Macedonian conquest." />
+  <Link PredecessorId="e2-macedonians" SuccessorId="e3-seleucids" Kind="CulturalOrPolityContinuity" Note="Successor kingdom formed from Alexander's empire." />
+  <Link PredecessorId="e2-macedonians" SuccessorId="e3-ptolemaics" Kind="CulturalOrPolityContinuity" Note="Successor kingdom formed from Alexander's empire." />
+  <Link PredecessorId="e0-aegyptians" SuccessorId="e3-ptolemaics" Kind="CulturalOrPolityContinuity" Note="Egyptian priesthood, institutions and communities continued under a Macedonian dynasty." />
+  <Link PredecessorId="e0-aegyptians" SuccessorId="e1-kushites" Kind="RegionalOrInfluence" Note="Nile cultural exchange and state models; Kush was a distinct society with its own traditions." />
+  <Link PredecessorId="e0-germanic" SuccessorId="e2-suebi" Kind="CulturalOrPolityContinuity" Note="Suebi are a historically named grouping within wider Germanic-speaking societies." />
+  <Link PredecessorId="e2-suebi" SuccessorId="e3-saxons" Kind="RegionalOrInfluence" Note="Different Germanic groupings and shifting confederations; not a proven exclusive Suebi-to-Saxon pedigree." />
+  <Link PredecessorId="e2-suebi" SuccessorId="e4-franks" Kind="RegionalOrInfluence" Note="Broader Germanic cultural connections; a direct Suebi-to-Frank polity succession is not established." />
+  <Link PredecessorId="e0-germanic" SuccessorId="e3-angles" Kind="CulturalOrPolityContinuity" Note="Named Germanic-speaking groups within the broader linguistic-cultural category." />
+  <Link PredecessorId="e0-germanic" SuccessorId="e3-jutes" Kind="CulturalOrPolityContinuity" Note="Named Germanic-speaking groups; not a unified ancestral nation." />
+  <Link PredecessorId="e0-germanic" SuccessorId="e3-goths" Kind="CulturalOrPolityContinuity" Note="Germanic linguistic and cultural connections, not an exclusive population pedigree." />
+  <Link PredecessorId="e1-nordic" SuccessorId="e4-norse" Kind="CulturalOrPolityContinuity" Note="Scandinavian cultural transformations through the Iron Age." />
+  <Link PredecessorId="e3-saxons" SuccessorId="e4-franks" Kind="CulturalOrPolityContinuity" Note="Carolingian conquest incorporated Saxon communities; not ethnic identity or exclusive origin." />
+  <Link PredecessorId="e4-franks" SuccessorId="e5-holy-romans" Kind="CulturalOrPolityContinuity" Note="Carolingian imperial and East Frankish political inheritance." />
+  <Link PredecessorId="e3-saxons" SuccessorId="e5-holy-romans" Kind="CulturalOrPolityContinuity" Note="Saxon duchy and Ottonian imperial state formation." />
+  <Link PredecessorId="e2-romans" SuccessorId="e4-franks" Kind="CulturalOrPolityContinuity" Note="Post-Roman administration, Christianity and Gallo-Roman communities." />
+  <Link PredecessorId="e4-franks" SuccessorId="e5-french" Kind="CulturalOrPolityContinuity" Note="West Frankish political and cultural transformations." />
+  <Link PredecessorId="e4-franks" SuccessorId="e6-dutch" Kind="CulturalOrPolityContinuity" Note="Frankish institutions and Low Countries communities among several inheritances." />
+  <Link PredecessorId="e5-holy-romans" SuccessorId="e6-brandenburg-prussians" Kind="CulturalOrPolityContinuity" Note="Brandenburg's imperial electorate and Hohenzollern state formation." />
+  <Link PredecessorId="e6-brandenburg-prussians" SuccessorId="e7-prussians" Kind="CulturalOrPolityContinuity" Note="Expansion and transformation of the Prussian state." />
+  <Link PredecessorId="e7-prussians" SuccessorId="e8-germans" Kind="CulturalOrPolityContinuity" Note="Prussia led unification; German society also includes many non-Prussian traditions." />
+  <Link PredecessorId="e5-holy-romans" SuccessorId="e8-germans" Kind="CulturalOrPolityContinuity" Note="Multiple imperial territories contributed to modern Germany beyond Prussia." />
+  <Link PredecessorId="e5-holy-romans" SuccessorId="e6-habsburgs" Kind="CulturalOrPolityContinuity" Note="Habsburg imperial rule among the empire's many political traditions." />
+  <Link PredecessorId="e5-austrians" SuccessorId="e6-habsburgs" Kind="CulturalOrPolityContinuity" Note="Austrian Habsburg territorial and dynastic institutions." />
+  <Link PredecessorId="e6-habsburgs" SuccessorId="e7-austrians" Kind="CulturalOrPolityContinuity" Note="Austrian state and society under transformed imperial institutions." />
+  <Link PredecessorId="e6-austro-hungarians" SuccessorId="e7-austrians" Kind="RegionalOrInfluence" Note="Roster chronology is schematic: Dual Monarchy begins in 1867, inside the later roster era." />
+  <Link PredecessorId="e0-italics" SuccessorId="e1-latins" Kind="CulturalOrPolityContinuity" Note="Latin-speaking communities within the broader Italic linguistic-cultural setting." />
+  <Link PredecessorId="e1-latins" SuccessorId="e2-romans" Kind="CulturalOrPolityContinuity" Note="Roman society formed within Latium and expanded to incorporate many peoples." />
+  <Link PredecessorId="e1-etruscans" SuccessorId="e2-romans" Kind="CulturalOrPolityContinuity" Note="Etruscan institutions, ritual and communities contributed to Rome." />
+  <Link PredecessorId="e2-romans" SuccessorId="e4-byzantines" Kind="CulturalOrPolityContinuity" Note="Eastern Roman state continuity; Byzantine is a later scholarly label." />
+  <Link PredecessorId="e2-delians" SuccessorId="e4-byzantines" Kind="CulturalOrPolityContinuity" Note="Greek language and cultural traditions continued within the Eastern Roman empire." />
+  <Link PredecessorId="e2-romans" SuccessorId="e4-papacy" Kind="CulturalOrPolityContinuity" Note="Roman Christian institutions developed into the medieval papacy." />
+  <Link PredecessorId="e2-romans" SuccessorId="e5-genoans" Kind="CulturalOrPolityContinuity" Note="Roman urban and legal traditions through intervening Italian polities." />
+  <Link PredecessorId="e2-romans" SuccessorId="e5-venitians" Kind="CulturalOrPolityContinuity" Note="Late Roman and lagoon communities among Venice's origins." />
+  <Link PredecessorId="e4-byzantines" SuccessorId="e5-venitians" Kind="RegionalOrInfluence" Note="Byzantine governance, trade and artistic influence on Venice." />
+  <Link PredecessorId="e2-romans" SuccessorId="e5-sicilians" Kind="CulturalOrPolityContinuity" Note="Roman provincial heritage alongside Greek, Arab and Norman traditions." />
+  <Link PredecessorId="e2-syracusians" SuccessorId="e5-sicilians" Kind="CulturalOrPolityContinuity" Note="Sicilian Greek cultural inheritance through many later regimes." />
+  <Link PredecessorId="e5-genoans" SuccessorId="e7-italians" Kind="CulturalOrPolityContinuity" Note="Genoa and Liguria contributed to Italian unification." />
+  <Link PredecessorId="e5-venitians" SuccessorId="e7-italians" Kind="CulturalOrPolityContinuity" Note="Venetian territories and culture within modern Italy." />
+  <Link PredecessorId="e6-tuscans" SuccessorId="e7-italians" Kind="CulturalOrPolityContinuity" Note="Tuscan political and literary traditions in the unified state." />
+  <Link PredecessorId="e6-sardinians" SuccessorId="e7-italians" Kind="CulturalOrPolityContinuity" Note="Kingdom of Sardinia-Piedmont led political unification." />
+  <Link PredecessorId="e2-romans" SuccessorId="e8-san-marino" Kind="RegionalOrInfluence" Note="Roman cultural setting and later foundation traditions; not an unbroken Roman state." />
+  <Link PredecessorId="e0-celts" SuccessorId="e1-gaels" Kind="RegionalOrInfluence" Note="Celtic linguistic affiliation; the roster's early Gael chronology is schematic." />
+  <Link PredecessorId="e1-gaels" SuccessorId="e2-scotii" Kind="CulturalOrPolityContinuity" Note="Gaelic communities in Ireland and migration to northern Britain." />
+  <Link PredecessorId="e1-gaels" SuccessorId="e2-eire" Kind="CulturalOrPolityContinuity" Note="Irish Gaelic cultural and linguistic traditions." />
+  <Link PredecessorId="e2-eire" SuccessorId="e5-irish" Kind="CulturalOrPolityContinuity" Note="Irish cultural continuity across changing medieval polities." />
+  <Link PredecessorId="e2-scotii" SuccessorId="e5-scottish" Kind="CulturalOrPolityContinuity" Note="Gaelic political and cultural contribution to Scotland." />
+  <Link PredecessorId="e3-picts" SuccessorId="e5-scottish" Kind="CulturalOrPolityContinuity" Note="Pictish communities and Alba among Scotland's multiple origins." />
+  <Link PredecessorId="e3-britons" SuccessorId="e5-scottish" Kind="CulturalOrPolityContinuity" Note="Brittonic communities of northern Britain among Scotland's inheritances." />
+  <Link PredecessorId="e3-angles" SuccessorId="e5-english" Kind="CulturalOrPolityContinuity" Note="Anglian kingdoms and Old English language traditions." />
+  <Link PredecessorId="e3-saxons" SuccessorId="e5-english" Kind="CulturalOrPolityContinuity" Note="Saxon kingdoms contributed to England; not the sole origin of its people." />
+  <Link PredecessorId="e3-jutes" SuccessorId="e5-english" Kind="CulturalOrPolityContinuity" Note="Jutish traditions in early medieval Kent and southern England." />
+  <Link PredecessorId="e3-britons" SuccessorId="e5-english" Kind="CulturalOrPolityContinuity" Note="Brittonic communities persisted and contributed within later England." />
+  <Link PredecessorId="e4-norse" SuccessorId="e5-english" Kind="CulturalOrPolityContinuity" Note="Scandinavian settlement and Danelaw institutions." />
+  <Link PredecessorId="e5-english" SuccessorId="e7-british" Kind="CulturalOrPolityContinuity" Note="English state and society within a union including other nations." />
+  <Link PredecessorId="e5-scottish" SuccessorId="e7-british" Kind="CulturalOrPolityContinuity" Note="Scottish state and society within the British union." />
+  <Link PredecessorId="e7-british" SuccessorId="e8-united-kingdom" Kind="CulturalOrPolityContinuity" Note="Continuing state institutions with changed territory and imperial relationships." />
+  <Link PredecessorId="e5-irish" SuccessorId="e8-united-kingdom" Kind="RegionalOrInfluence" Note="Northern Irish and Irish contributions; Ireland must not be reduced to British identity." />
+  <Link PredecessorId="e6-dutch" SuccessorId="e7-belgians" Kind="CulturalOrPolityContinuity" Note="Shared Low Countries institutions alongside distinct southern histories." />
+  <Link PredecessorId="e6-dutch" SuccessorId="e8-netherlanders" Kind="CulturalOrPolityContinuity" Note="Dutch Republic and Netherlands political and cultural continuity." />
+  <Link PredecessorId="e1-iberians" SuccessorId="e5-spanish" Kind="RegionalOrInfluence" Note="Ancient Iberian heritage among Roman, Visigothic, Islamic and later influences." />
+  <Link PredecessorId="e2-romans" SuccessorId="e5-spanish" Kind="CulturalOrPolityContinuity" Note="Hispano-Roman language, law and institutions through intervening polities." />
+  <Link PredecessorId="e4-aragonese" SuccessorId="e5-spanish" Kind="CulturalOrPolityContinuity" Note="Crown of Aragon joined the composite Spanish monarchy." />
+  <Link PredecessorId="e4-catalans" SuccessorId="e5-spanish" Kind="CulturalOrPolityContinuity" Note="Catalan institutions and communities within a composite monarchy, not erased identities." />
+  <Link PredecessorId="e2-romans" SuccessorId="e6-portuguese" Kind="CulturalOrPolityContinuity" Note="Lusitanian provincial and Romance linguistic heritage through intervening states." />
+  <Link PredecessorId="e4-umayyads" SuccessorId="e6-portuguese" Kind="RegionalOrInfluence" Note="Andalusi cultural and regional influences; Portugal is not an Umayyad successor dynasty." />
+  <Link PredecessorId="e2-aquitanians" SuccessorId="e5-french" Kind="CulturalOrPolityContinuity" Note="Aquitanian communities and institutions contributed to later France." />
+  <Link PredecessorId="e3-gauls" SuccessorId="e5-french" Kind="CulturalOrPolityContinuity" Note="Gallo-Roman cultural and linguistic transformations, not an unchanged ancient people." />
+  <Link PredecessorId="e4-rus" SuccessorId="e6-russians" Kind="CulturalOrPolityContinuity" Note="One branch of Rus institutional and cultural inheritance; not exclusive to Russia." />
+  <Link PredecessorId="e4-polish" SuccessorId="e5-poles" Kind="CulturalOrPolityContinuity" Note="Continuing Polish political and cultural institutions." />
+  <Link PredecessorId="e4-polish" SuccessorId="e5-polish-lithuanians" Kind="CulturalOrPolityContinuity" Note="Polish component of the Commonwealth's political union." />
+  <Link PredecessorId="e4-lithuanians" SuccessorId="e5-polish-lithuanians" Kind="CulturalOrPolityContinuity" Note="Lithuanian component retained distinctive institutions in the Commonwealth." />
+  <Link PredecessorId="e6-russians" SuccessorId="e8-soviets" Kind="CulturalOrPolityContinuity" Note="Revolution transformed the Russian Empire; Soviet society comprised many additional peoples." />
+  <Link PredecessorId="e3-gokturks" SuccessorId="e5-ottomans" Kind="RegionalOrInfluence" Note="Broad Turkic linguistic and political traditions through intervening migrations and states." />
+  <Link PredecessorId="e4-byzantines" SuccessorId="e5-ottomans" Kind="CulturalOrPolityContinuity" Note="Conquest incorporated Byzantine communities and administrative practices; no exclusive ethnic descent." />
+  <Link PredecessorId="e5-ottomans" SuccessorId="e7-turks" Kind="CulturalOrPolityContinuity" Note="Republican transformation of Ottoman institutions and society." />
+  <Link PredecessorId="e4-umayyads" SuccessorId="e5-abbasids" Kind="CulturalOrPolityContinuity" Note="Abbasid revolution replaced the dynasty while retaining and transforming caliphal institutions." />
+  <Link PredecessorId="e5-abbasids" SuccessorId="e6-ayubids" Kind="RegionalOrInfluence" Note="Islamic learned and political traditions; Ayubid spelling and roster chronology are schematic." />
+  <Link PredecessorId="e5-mamluks" SuccessorId="e8-arab-egpytians" Kind="CulturalOrPolityContinuity" Note="Egyptian institutions and communities continued through Ottoman and modern transformations." />
+  <Link PredecessorId="e3-ptolemaics" SuccessorId="e8-arab-egpytians" Kind="RegionalOrInfluence" Note="Ancient Egyptian regional heritage through major linguistic and religious changes." />
+  <Link PredecessorId="e4-umayyads" SuccessorId="e6-morrocans" Kind="RegionalOrInfluence" Note="Maghrebi Islamic cultural networks; Moroccan state origins also include distinct Amazigh traditions." />
+  <Link PredecessorId="e4-mali" SuccessorId="e5-songhai" Kind="CulturalOrPolityContinuity" Note="Songhai expansion incorporated Mali's trading cities and scholarly networks." />
+  <Link PredecessorId="e4-zimbabweans" SuccessorId="e5-rozvi" Kind="CulturalOrPolityContinuity" Note="Regional Shona state traditions through Great Zimbabwe and successor formations." />
+  <Link PredecessorId="e1-tsonga" SuccessorId="e7-zulu" Kind="RegionalOrInfluence" Note="Southern African linguistic and regional interactions; no direct Tsonga-to-Zulu dynasty." />
+  <Link PredecessorId="e7-zulu" SuccessorId="e8-south-africans" Kind="CulturalOrPolityContinuity" Note="Zulu communities and institutions are one of many South African inheritances." />
+  <Link PredecessorId="e6-dutch" SuccessorId="e8-south-africans" Kind="CulturalOrPolityContinuity" Note="Cape colonial institutions and Afrikaans linguistic heritage among many African and immigrant histories." />
+  <Link PredecessorId="e7-british" SuccessorId="e8-south-africans" Kind="CulturalOrPolityContinuity" Note="British colonial rule contributed institutions within a society also shaped by conquest, resistance and many African peoples." />
+  <Link PredecessorId="e1-lapita" SuccessorId="e2-tongans" Kind="CulturalOrPolityContinuity" Note="Tongan society developed from Lapita settlement with major later transformations." />
+  <Link PredecessorId="e1-lapita" SuccessorId="e3-polynesians" Kind="CulturalOrPolityContinuity" Note="Lapita-associated settlement contributed to later Polynesian societies; not a single enduring polity." />
+  <Link PredecessorId="e3-polynesians" SuccessorId="e6-hawaiins" Kind="CulturalOrPolityContinuity" Note="Polynesian voyaging and settlement traditions; Hawaiian identity developed locally." />
+  <Link PredecessorId="e3-polynesians" SuccessorId="e8-new-zealanders" Kind="CulturalOrPolityContinuity" Note="Maori Polynesian heritage alongside later immigrant and other histories." />
+  <Link PredecessorId="e7-british" SuccessorId="e8-new-zealanders" Kind="CulturalOrPolityContinuity" Note="Colonial institutions and migration alongside Maori histories." />
+  <Link PredecessorId="e5-english" SuccessorId="e7-austrailians" Kind="CulturalOrPolityContinuity" Note="British colonization and migration are one component; Aboriginal histories do not originate in England." />
+  <Link PredecessorId="e2-chavin" SuccessorId="e3-tiwanaku" Kind="RegionalOrInfluence" Note="Andean religious and exchange traditions; no demonstrated direct polity descent." />
+  <Link PredecessorId="e3-tiwanaku" SuccessorId="e4-aymara" Kind="RegionalOrInfluence" Note="Altiplano cultural connections; the relation to later Aymara language and identities is debated." />
+  <Link PredecessorId="e4-aymara" SuccessorId="e5-inca" Kind="CulturalOrPolityContinuity" Note="Inca rule incorporated Aymara-speaking polities and institutions." />
+  <Link PredecessorId="e1-moche" SuccessorId="e5-inca" Kind="RegionalOrInfluence" Note="North-coast traditions mediated by later societies including Chimu; no direct Moche-to-Inca dynasty." />
+  <Link PredecessorId="e5-inca" SuccessorId="e8-peruvians" Kind="CulturalOrPolityContinuity" Note="Andean institutions and communities among Peru's multiple inheritances." />
+  <Link PredecessorId="e5-inca" SuccessorId="e8-chileans" Kind="CulturalOrPolityContinuity" Note="Inca incorporation of northern territories is one regional contribution, not all Chilean origins." />
+  <Link PredecessorId="e4-marajoara" SuccessorId="e5-xingu" Kind="RegionalOrInfluence" Note="Distinct Amazonian complex societies; a regional comparison rather than proven direct descent." />
+  <Link PredecessorId="e5-xingu" SuccessorId="e7-brazillians" Kind="RegionalOrInfluence" Note="Indigenous Amazonian contributions amid many other histories; not an exclusive national ancestry." />
+  <Link PredecessorId="e6-bahians" SuccessorId="e7-brazillians" Kind="CulturalOrPolityContinuity" Note="Bahian society contributed within Brazil's diverse regional histories." />
+  <Link PredecessorId="e6-portuguese" SuccessorId="e7-brazillians" Kind="CulturalOrPolityContinuity" Note="Colonial institutions and migration alongside Indigenous and African contributions." />
+  <Link PredecessorId="e1-nahuas" SuccessorId="e3-toltecs" Kind="CulturalOrPolityContinuity" Note="Nahua-language traditions and later Tollan memories; Toltec identity is not a single universal origin." />
+  <Link PredecessorId="e3-toltecs" SuccessorId="e4-mexica" Kind="RegionalOrInfluence" Note="Mexica claims to Toltec legitimacy; historical and legendary elements must be distinguished." />
+  <Link PredecessorId="e4-mexica" SuccessorId="e5-aztecs" Kind="CulturalOrPolityContinuity" Note="Overlapping labels: Mexica are central to the Aztec alliance; roster positions do not imply two successive peoples." />
+  <Link PredecessorId="e5-aztecs" SuccessorId="e6-new-spanish" Kind="CulturalOrPolityContinuity" Note="Colonial conquest incorporated Indigenous communities; not a voluntary or exclusive descent." />
+  <Link PredecessorId="e1-maya" SuccessorId="e6-new-spanish" Kind="CulturalOrPolityContinuity" Note="Continuing Maya communities within colonial territories and beyond; conquest did not erase distinct identity." />
+  <Link PredecessorId="e5-spanish" SuccessorId="e6-new-spanish" Kind="CulturalOrPolityContinuity" Note="Colonial state formation alongside Indigenous and African histories." />
+  <Link PredecessorId="e6-new-spanish" SuccessorId="e7-mexicans" Kind="CulturalOrPolityContinuity" Note="Independence transformed New Spain's political institutions and diverse societies." />
+  <Link PredecessorId="e6-new-spanish" SuccessorId="e7-texans" Kind="CulturalOrPolityContinuity" Note="Texas histories include Spanish and Mexican institutions as well as many Indigenous and settler communities." />
+  <Link PredecessorId="e5-spanish" SuccessorId="e7-gran-columbians" Kind="CulturalOrPolityContinuity" Note="Colonial institutions and independence across multiple Indigenous, African and European histories." />
+  <Link PredecessorId="e7-gran-columbians" SuccessorId="e8-panamanians" Kind="CulturalOrPolityContinuity" Note="Isthmian membership in Gran Colombia and later Colombia before independence." />
+  <Link PredecessorId="e4-taino" SuccessorId="e8-dominicans" Kind="CulturalOrPolityContinuity" Note="Taino cultural survivals alongside African and European histories; not an unchanged ancient people." />
+  <Link PredecessorId="e5-spanish" SuccessorId="e8-dominicans" Kind="CulturalOrPolityContinuity" Note="Colonial institutions and migration alongside Indigenous and African histories." />
+  <Link PredecessorId="e4-taino" SuccessorId="e8-cubans" Kind="CulturalOrPolityContinuity" Note="Indigenous cultural contributions alongside African and European histories." />
+  <Link PredecessorId="e5-spanish" SuccessorId="e8-cubans" Kind="CulturalOrPolityContinuity" Note="Colonial institutions and migration among multiple Cuban inheritances." />
+  <Link PredecessorId="e4-taino" SuccessorId="e8-haitians" Kind="RegionalOrInfluence" Note="Island Indigenous heritage; modern Haitian society also emerged from African diaspora and French colonial histories." />
+  <Link PredecessorId="e5-french" SuccessorId="e8-haitians" Kind="CulturalOrPolityContinuity" Note="Revolution transformed French colonial institutions; African cultural contributions are central, not secondary descent." />
+  <Link PredecessorId="e1-ancestral-pueblo" SuccessorId="e5-pueblo" Kind="CulturalOrPolityContinuity" Note="Multiple Pueblo communities maintain distinct cultural continuities; not a single ancient polity." />
+  <Link PredecessorId="e1-na-dene" SuccessorId="e2-athabaskans" Kind="CulturalOrPolityContinuity" Note="Linguistic-cultural relationship; broad catalog labels overlap and are not separate exclusive populations." />
+  <Link PredecessorId="e2-athabaskans" SuccessorId="e4-dine" Kind="CulturalOrPolityContinuity" Note="Southern Athabaskan language and migration histories alongside local cultural exchange." />
+  <Link PredecessorId="e2-athabaskans" SuccessorId="e6-apache" Kind="CulturalOrPolityContinuity" Note="Southern Athabaskan cultural and linguistic relationships; Apache peoples are diverse." />
+  <Link PredecessorId="e0-tuniit" SuccessorId="e4-thule" Kind="RegionalOrInfluence" Note="Arctic contact and replacement; Thule must not be presented as a proven Tuniit descendant population." />
+  <Link PredecessorId="e4-thule" SuccessorId="e6-inuit" Kind="CulturalOrPolityContinuity" Note="Thule-associated traditions contributed to Inuit societies, with regional variation." />
+  <Link PredecessorId="e2-adena" SuccessorId="e3-hopewell" Kind="RegionalOrInfluence" Note="Eastern Woodlands archaeological traditions overlap and transform; not named biological nations." />
+  <Link PredecessorId="e3-hopewell" SuccessorId="e4-mississippians" Kind="RegionalOrInfluence" Note="Later eastern North American networks; no universal direct descent across archaeological labels." />
+  <Link PredecessorId="e4-mississippians" SuccessorId="e5-muscogee" Kind="CulturalOrPolityContinuity" Note="Southeastern town and cultural traditions contributed to Muscogee confederacies." />
+  <Link PredecessorId="e4-mississippians" SuccessorId="e5-cherokee" Kind="RegionalOrInfluence" Note="Regional interactions and material traditions; a single Mississippian-to-Cherokee origin is not established." />
+  <Link PredecessorId="e4-lakota" SuccessorId="e7-oceti-sakowin" Kind="CulturalOrPolityContinuity" Note="Lakota are one component of the wider Seven Council Fires, not its sole source." />
+  <Link PredecessorId="e5-kainenkehaka" SuccessorId="e6-haudenosaunee" Kind="CulturalOrPolityContinuity" Note="Kanienkehaka are one constituent nation of the confederacy, not its sole ancestor." />
+  <Link PredecessorId="e5-english" SuccessorId="e6-colonial-americans" Kind="CulturalOrPolityContinuity" Note="English colonial institutions and migration among many colonial American origins." />
+  <Link PredecessorId="e5-french" SuccessorId="e6-louisianans" Kind="CulturalOrPolityContinuity" Note="French colonial institutions and language alongside Indigenous, African and other histories." />
+  <Link PredecessorId="e6-colonial-americans" SuccessorId="e7-american-unionists" Kind="CulturalOrPolityContinuity" Note="Union institutions continued from the United States formed by the colonies." />
+  <Link PredecessorId="e6-colonial-americans" SuccessorId="e7-american-southerners" Kind="CulturalOrPolityContinuity" Note="Southern communities developed within colonial and United States histories; not a separate biological lineage." />
+  <Link PredecessorId="e7-american-unionists" SuccessorId="e8-united-states" Kind="CulturalOrPolityContinuity" Note="United States polity continuity through civil war and Reconstruction." />
+  <Link PredecessorId="e7-american-southerners" SuccessorId="e8-united-states" Kind="CulturalOrPolityContinuity" Note="Southern societies remained and were reintegrated into the United States; not exclusive ancestry." />
+  <Link PredecessorId="e6-haudenosaunee" SuccessorId="e8-united-states" Kind="RegionalOrInfluence" Note="Diplomacy, conflict and enduring Indigenous communities; inclusion is not consent to conquest or erased sovereignty." />
+  <Link PredecessorId="e6-new-spanish" SuccessorId="e8-united-states" Kind="RegionalOrInfluence" Note="Southwestern institutions and communities incorporated through expansion; not a single-origin national claim." />
+  <Link PredecessorId="e7-british" SuccessorId="e8-canadians" Kind="CulturalOrPolityContinuity" Note="British colonial institutions among French, Indigenous and many other Canadian histories." />
+  <Link PredecessorId="e5-french" SuccessorId="e8-canadians" Kind="CulturalOrPolityContinuity" Note="French colonial language and institutions among Canada's multiple inheritances." />
+  <Link PredecessorId="e5-spanish" SuccessorId="e8-peruvians" Kind="CulturalOrPolityContinuity" Note="Colonial institutions and migration alongside continuing Indigenous and African histories." />
+  <Link PredecessorId="e5-spanish" SuccessorId="e8-chileans" Kind="CulturalOrPolityContinuity" Note="Colonial institutions and migration alongside continuing Indigenous communities, including independent Mapuche histories." />
+  <Link PredecessorId="e5-spanish" SuccessorId="e8-argentinians" Kind="CulturalOrPolityContinuity" Note="Colonial institutions and independence in the Rio de la Plata; not an exclusive origin of the population." />
+  <Link PredecessorId="e5-spanish" SuccessorId="e8-panamanians" Kind="CulturalOrPolityContinuity" Note="Colonial institutions and migration among many isthmian inheritances." />
+  <Link PredecessorId="e5-ming" SuccessorId="e8-chinese" Kind="CulturalOrPolityContinuity" Note="Imperial institutions and literary culture are one inheritance of modern China, not a single biological pedigree." />
+  <Link PredecessorId="e4-javanese" SuccessorId="e8-indonesians" Kind="CulturalOrPolityContinuity" Note="Javanese cultures and institutions are one component of a diverse archipelagic nation." />
+  <Link PredecessorId="e0-malay" SuccessorId="e8-filipinos" Kind="RegionalOrInfluence" Note="Maritime trade and cultural exchange with Malay-speaking societies; Filipino peoples are not descendants of a single Malay polity." />
+  <Link PredecessorId="e3-han" SuccessorId="e8-vietnamese" Kind="RegionalOrInfluence" Note="Periods of imperial administration and lasting literary-cultural exchange; Vietnamese identity also has distinct local roots." />
+  <Link PredecessorId="e5-ayutthaya" SuccessorId="e8-thai" Kind="CulturalOrPolityContinuity" Note="Siamese institutions and court traditions through Thonburi and Bangkok." />
+  <Link PredecessorId="e5-mughals" SuccessorId="e8-afghanistanis" Kind="RegionalOrInfluence" Note="Kabul's Mughal connections are one regional cultural inheritance, not all Afghan identities." />
+  <Link PredecessorId="e5-abbasids" SuccessorId="e8-iraqis" Kind="CulturalOrPolityContinuity" Note="Baghdad's urban and scholarly traditions among modern Iraq's many inheritances." />
+  <Link PredecessorId="e4-umayyads" SuccessorId="e8-palestinians" Kind="CulturalOrPolityContinuity" Note="Arabic language and Islamic-era institutions among the region's diverse continuing communities." />
+</Lineages>

@@ -1,0 +1,6 @@
+UPDATE DiplomacyActions SET RequiresUnlock = 0
+WHERE DiplomacyActionType = 'DIPLOMACY_ACTION_TRADE_MAP';
+
+DELETE FROM TraitModifiers
+WHERE TraitType = 'TRAIT_LEADER_IBN_BATTUTA_ABILITY'
+  AND ModifierId = 'IBN_BATTUTA_MOD_TRADE_MAP';

@@ -136,7 +136,8 @@ test('only the selected roof receives the selected-building title, including ind
 
 test('tile-edge walls follow recorded fortifications on urban tiles, suppress shared edges and update on turn changes', () => {
   let buildings = new Map([[0, [0]], [1, [0]]]);
-  const ctx = context(['townTileWalls'], {
+  const ctx = context(['townTileWalls', 'walledPlotsForPos'], {
+    wallPlotCache: {},
     manifest: { buildingTypes: [[10, 'Walls'], [20, 'Farm']] }, townWallTypesKey: '', townWallTypes: new Set(),
     GameInfo: { TypeTags: [{ Type: 'BUILDING_FORTIFICATION', Tag: 'DISTRICT_WALL' }],
       Constructibles: { lookup: hash => ({ ConstructibleType: hash === 10 ? 'BUILDING_FORTIFICATION' : 'IMPROVEMENT_FARM' }) } },

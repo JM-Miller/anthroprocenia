@@ -208,6 +208,66 @@
   <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_AFGHANISTAN_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
     <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_AFGHANISTAN_6</Argument>
   </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_GROCER</Argument>
+    <Argument name="YieldType">YIELD_CULTURE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_1_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_1_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_1_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_1</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_2_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_CITY_PARK</Argument>
+    <Argument name="YieldType">YIELD_SCIENCE</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_2_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_2_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_2_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_2</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_3_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_GROCER</Argument>
+    <Argument name="YieldType">YIELD_GOLD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_3_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_3_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_3_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_3</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_4_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_GROCER</Argument>
+    <Argument name="YieldType">YIELD_HAPPINESS</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_4_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_4_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_4_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_4</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_5_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_CITY_PARK</Argument>
+    <Argument name="YieldType">YIELD_PRODUCTION</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_5_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_5_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_5_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_5</Argument>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_6_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
+    <Argument name="ConstructibleType">BUILDING_CITY_PARK</Argument>
+    <Argument name="YieldType">YIELD_FOOD</Argument>
+    <Argument name="Amount">1</Argument>
+    <Argument name="Tooltip">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_6_NAME</Argument>
+    <String context="Description">LOC_TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_6_DESCRIPTION</String>
+  </Modifier>
+  <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_6_UNLOCK" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_UNLOCK_TRADITION" permanent="true" run-once="true">
+    <Argument name="Tradition">TRADITION_ANTHRO_OPENING_ANTHRO_APACHE_6</Argument>
+  </Modifier>
   <Modifier id="TRADITION_ANTHRO_OPENING_ANTHRO_ASHANTI_1_YIELD" collection="COLLECTION_OWNER" effect="EFFECT_PLAYER_ADJUST_CONSTRUCTIBLE_YIELD">
     <Argument name="ConstructibleType">BUILDING_GROCER</Argument>
     <Argument name="YieldType">YIELD_CULTURE</Argument>

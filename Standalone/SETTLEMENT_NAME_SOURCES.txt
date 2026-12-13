@@ -1,0 +1,1637 @@
+SETTLEMENT NAMES: SCOPE, INTERPRETATION AND SOURCES
+================================================
+
+Companion to src\Anthro.Core\SettlementNames.cs. Keys below are the unchanged
+zero-based catalog era and EXACT catalog display name; the implementation
+resolves these to the catalog's actual IDs, rather than maintaining a second
+slug algorithm. A startup coverage guard rejects missing, extra or repeated
+keys. Each returned list and the lookup dictionary are read-only wrappers over
+privately owned collections. Unknown IDs, including null, throw ArgumentException.
+
+Coverage: 252 civilizations across all 9 catalog eras; 1,593 ordered name
+entries (names shared between related lists count once per list). Every list
+has at least 3 entries; 232 lists have at least 6. All 252 have source/caveat
+entries below. Compilation and exhaustive ID/immutability/error checks were
+performed with only CivilizationCatalog.cs and SettlementNames.cs linked into
+an isolated validation executable, without building the parent core project.
+
+Editorial rules
+---------------
+These are attested toponyms, not procedurally generated personal/city names.
+For states, known seats and major political centers precede other important
+towns, then smaller settlements. Several successive seats can appear first;
+this is not a claim that every one was simultaneously a capital. For cultures
+without an identifiable state, first means an important or well-documented
+site, NOT a capital. Ordering is qualitative, not a population ranking.
+
+Archaeological names are modern site labels when ancient names are unknown.
+Some lists necessarily include camps, defensive refuges, ceremonial/burial
+sites or excavated urban neighborhoods. These exceptions are identified below;
+they are not passed off as named ancient cities. A site and its encompassing
+complex can both occur only where explicitly explained (Marajoara).
+
+The supplied roster is not a reliable historical chronology. In particular,
+many names placed in eras 0-3 belong to much later historical societies, and
+Silla, Qin, Gupta, Teotihuacan, Afsharids and Ayubids are conspicuous examples
+in later slots of earlier societies. The implementation NEVER moves or renames
+a catalog civilization to "correct" it. Lists follow the historical referent
+of each label, not a fictitious civilization projected into the era's dates.
+The notes explain consequential mismatches and uncertain ethnic attributions.
+Later-attested places are used openly where earlier toponyms cannot be supplied,
+not asserted to have borne those names in the catalog's nominal year range.
+
+Spelling policy: retain the user's civilization names, including Harrapans,
+Caananites, Isrealites, Achaemanids, Sassainians, Venitians, Hawaiins,
+Brazillians, Austrailians, Napalese, Kazakstanis and Arab-Egpytians.
+Place names use recognizable historical/English or local scholarly spellings.
+An archaeological modern name is not a reconstruction of its ancient name.
+Period forms include Edo, Hanseong, Bombay, Calcutta, Madras, Alma-Ata,
+Kzyl-Orda, Leningrad and Kiev. Transliterations are not globally standardized.
+Political control, language, ancestry, modern nationality and archaeological
+culture must not be conflated. Naming a place establishes neither a modern
+territorial claim nor an exclusive ethnic ownership.
+
+Source method
+-------------
+Every catalog entry is indexed below with a public reference URL, or several
+where interpretation needs more than a general survey. These are historical/
+geographical source guides, not claims that one web page contains every
+alternative spelling. General encyclopedic articles' bibliographies provide
+further documentation; excavation/heritage publications are preferred for
+unusual archaeological assignments. Public searches were used to check
+especially ambiguous groups. No private source code was sent to a website.
+The smaller lists deliberately avoid padding with legendary capitals,
+unrelated famous cities, synonyms for the same town, or uncertain inventions.
+
+ERA 0 -- Early Ancient Era (catalog placement retained)
+------------------------------------------------------
+0|Caralans
+  Interpretation: Caral-Supe / Norte Chico regional archaeological tradition.
+  Caral is a major center, not a demonstrated capital of a unified state.
+  Bandurria belongs to the wider contemporary north-central coastal network;
+  shared regional context does not establish Caral's political control.
+  https://whc.unesco.org/en/list/1269/
+  https://en.wikipedia.org/wiki/Norte_Chico_civilization
+  https://en.wikipedia.org/wiki/Bandurria,_Peru
+0|Olmecs
+  Successive Formative centers; El Manati is a ritual-deposition site, not a town
+  with a demonstrated capital status. Most of this sequence postdates era 0.
+  https://en.wikipedia.org/wiki/Olmecs
+  https://en.wikipedia.org/wiki/El_Manat%C3%AD
+0|Xinca
+  Historical Xinkan-speaking communities in southeastern Guatemala, NOT
+  reconstructed fourth-millennium capitals. No early urban polity is assumed.
+  https://en.wal.unesco.org/index.php/en/countries/guatemala/languages/xincan
+  https://en.wikipedia.org/wiki/Xincan_languages
+0|Plano
+  North American Paleoindian archaeological complexes, not an urban people.
+  These are camps, kill/butchery sites and assemblage type sites, mostly much
+  older than era 0. No capitals or original Indigenous toponyms are known.
+  https://en.wikipedia.org/wiki/Plano_cultures
+  https://coloradoencyclopedia.org/article/jones-miller-bison-kill-site
+  https://www.uwyo.edu/anthropology/paleoindian-research-lab/hellgapinfo.html
+0|Tuniit
+  Interpreted as Dorset-associated Paleo-Inuit of Inuit oral history, NOT
+  contemporary Inuit and not a known fourth-millennium state. Dorset mainly
+  dates c. 800 BCE-1300/1400 CE. All entries are Dorset occupation/site labels;
+  Igloolik denotes archaeological occupation in that locality, not the modern
+  municipality's founding. Brooman Point also has later Thule occupation.
+  https://thecanadianencyclopedia.ca/en/article/dorset-culture
+  https://parks.canada.ca/lhn-nhs/nl/portauchoix/culture/dorset
+  https://d.lib.msu.edu/etd/47666
+  https://www.jstor.org/stable/40508939
+  https://en.wikipedia.org/wiki/Brooman_Point_Village
+  https://en.wikipedia.org/wiki/Avayalik
+0|Malay
+  Malay Peninsula archaeological/trading sites, NOT proof of a homogeneous
+  prehistoric Malay state or of the inhabitants' language. Bujang Valley
+  entrepots are much later than era 0; Guar Kepah is a shell-midden/burial site.
+  No common capital is inferred.
+  https://en.wikipedia.org/wiki/Bujang_Valley
+  https://en.wikipedia.org/wiki/Sungai_Batu
+  https://jurnal.dbp.my/index.php/Melayu/en/article/view/3752
+  https://ejournal.ukm.my/jatma/article/view/74065/0
+  Z. Ramli et al., "Petempatan Masyarakat Zaman Logam di Selangor Berdasarkan
+  Data Arkeologi", for Kampung Sungai Lang and Jenderam Hilir:
+  https://www.researchgate.net/publication/305206416
+0|Xia
+  Erlitou, Wangchenggang and Xinzhai are real archaeological sites associated
+  in scholarship with the Xia question. Their identification with the Xia
+  dynasty and with named royal capitals is disputed. None is claimed here
+  to be a securely identified Xia capital; sites are later than era 0.
+  https://en.wikipedia.org/wiki/Erlitou_culture
+  https://en.wikipedia.org/wiki/Xia_dynasty
+  https://en.wikipedia.org/wiki/Xinzhai
+0|Jomon
+  Jomon settlements, with modern excavation labels; no state capital.
+  Their occupation dates vary across the long Jomon sequence.
+  https://whc.unesco.org/en/list/1632/
+  https://en.wikipedia.org/wiki/Uenohara_site
+  https://en.wikipedia.org/wiki/Torihama_shell_mound
+0|Harrapans
+  Interpreted as the Harappan/Indus civilization. Major urban centers first;
+  neither Mohenjo-daro nor Harappa is established as an imperial capital.
+  Most urban phases fall later than the nominal era 0 endpoint.
+  https://whc.unesco.org/en/list/138/
+  https://whc.unesco.org/en/list/1645/
+  https://en.wikipedia.org/wiki/List_of_Indus_Valley_Civilisation_sites
+0|Scythians
+  Pontic Scythian settlements, including late Crimean Scythian centers and
+  Greek-founded towns later controlled by Scythians. Kamenskoye and Bilsk
+  are major centers, not uncontroversially identified royal capitals.
+  The historical Scythians are first-millennium BCE, not era 0.
+  https://en.wikipedia.org/wiki/Kamianka-Dniprovska
+  https://en.wikipedia.org/wiki/Bilsk_hillfort
+  https://en.wikipedia.org/wiki/Scythian_Neapolis
+  https://en.wikipedia.org/wiki/Scythians
+0|Minoans
+  Palace/town centers; political unity and a single capital are not assumed.
+  Named palatial phases mostly postdate era 0.
+  https://en.wikipedia.org/wiki/Minoan_civilization
+0|Celts
+  Interpreted as later central/western European Hallstatt-La Tene settlement
+  traditions. Oppida are Iron Age, not fourth-millennium "Celtic capitals".
+  Archaeological culture does not by itself establish the site's language.
+  https://en.wikipedia.org/wiki/Oppidum
+  https://en.wikipedia.org/wiki/Heuneburg
+0|Germanic
+  Northern European Iron Age settlement sites often discussed in Germanic
+  archaeology, not a unified nation or a fourth-millennium state. Gudme is
+  a major elite/ritual center; the others are excavated settlement localities.
+  Assigning a language to every prehistoric inhabitant is not possible.
+  https://en.wikipedia.org/wiki/Gudme
+  https://en.wikipedia.org/wiki/Vorbasse
+  https://en.wikipedia.org/wiki/Feddersen_Wierde
+  https://en.wikipedia.org/wiki/Fl%C3%B6geln
+  https://en.wikipedia.org/wiki/Wijster
+  https://en.wikipedia.org/wiki/N%C3%B8rre_Snede
+0|Italics
+  Interpreted as early Latin/Italic communities of Latium. Actual settlement
+  names are first-millennium attestations, not known era 0 city names.
+  Legendary Alba Longa is deliberately not used as a securely located town.
+  https://en.wikipedia.org/wiki/Latins_(Italic_tribe)
+  https://en.wikipedia.org/wiki/Ficana
+  https://en.wikipedia.org/wiki/Satricum
+0|Millarense
+  Explicit interpretation: the Los Millares Copper Age culture of southeastern
+  Iberia (Spanish cultura millarense), not an otherwise unattested kingdom.
+  All six are archaeological settlements. Los Millares is a major fortified
+  center, not a proven capital. Several phases extend beyond era 0.
+  https://es.wikipedia.org/wiki/Cultura_arqueol%C3%B3gica_de_Los_Millares
+  https://www.urbipedia.org/hoja/Los_Millares
+0|Artenacians
+  Explicit interpretation: Artenacien Late Neolithic culture in west-central/
+  southwestern France, not a documented ethnic nation. Diconche and
+  Ponthezieres are habitation/enclosure sites; Artenac is the eponymous
+  funerary cave, NOT a capital. Mainly third millennium BCE.
+  https://books.openedition.org/editionsmsh/38480
+  https://journals.openedition.org/adlfi/196071
+  https://www.universalis.fr/encyclopedie/artenac-site-prehistorique/
+0|Caananites
+  Interpreted as Canaanite/Levantine city societies. Separate city-states,
+  not a Canaanite empire with one capital. Ugarit is included in the wider
+  north-Levantine cultural/trading sphere, not equated linguistically with
+  Canaanite proper. Many urban phases are later than era 0.
+  https://en.wikipedia.org/wiki/Canaan
+  https://whc.unesco.org/en/list/1108/
+  https://en.wikipedia.org/wiki/Ugarit
+0|Elamites
+  Lowland/highland Elamite political and ceremonial centers, across several
+  periods. Awan's location is uncertain, but the historical toponym is
+  attested; Chogha Zanbil is a later sacred royal foundation.
+  https://www.iranicaonline.org/articles/elam-i/
+  https://whc.unesco.org/en/list/113/
+0|Sumerians
+  Independent and successive Sumerian city-states, not one permanent capital.
+  https://en.wikipedia.org/wiki/Sumer
+0|Aegyptians
+  Interpreted as Predynastic/Early Dynastic Egyptians. Memphis and Abydos are
+  royal/administrative centers; Hierakonpolis is an important earlier center.
+  No single capital is projected back through the entire era.
+  https://en.wikipedia.org/wiki/Early_Dynastic_Period_(Egypt)
+  https://en.wikipedia.org/wiki/Predynastic_Egypt
+0|Nok
+  Nigerian archaeological culture, not a historically named state. Modern
+  labels of occupation/production/find sites; no capital. Mainly first
+  millennium BCE, not fourth millennium. Taruga is especially important for
+  excavated iron-smelting evidence.
+  https://link.springer.com/article/10.1007/s10437-017-9262-2
+  https://en.wikipedia.org/wiki/Nok_culture
+  https://en.wikipedia.org/wiki/Samun_Dukiya
+  https://brill.com/view/journals/jaa/14/3/article-p313_4.xml
+  Janruwa here includes the Middle Nok A/B sites, not just post-Nok Janruwa C:
+  https://brill.com/view/journals/jaa/14/3/article-p331_5.xml
+
+ERA 1 -- Late Ancient Era
+-------------------------
+1|Moche
+  Regional Mochica centers in Peru, predominantly first millennium CE,
+  NOT second-millennium BCE. No uncontested unified imperial capital.
+  https://en.wikipedia.org/wiki/Moche_culture
+1|Nahuas
+  Historical Nahuatl-speaking central Mexican communities. This is a
+  linguistic/cultural grouping, not a single ancient state. No Nahua
+  attribution is projected into the catalog's second millennium BCE.
+  https://en.wikipedia.org/wiki/Nahua_peoples
+  https://en.wikipedia.org/wiki/Culhuacan
+  https://en.wikipedia.org/wiki/Altepetl
+1|Maya
+  Mainly Preclassic lowland/highland centers. Independent political centers,
+  not the capital sequence of a single Maya empire. Some mature urban phases
+  are later than era 1; ancient names of several sites remain unknown.
+  https://en.wikipedia.org/wiki/Preclassic_Maya
+1|Ouachita
+  Explicit conservative interpretation: prehistoric archaeological sites of
+  the broader Ouachita drainage region, NOT securely identified settlements
+  of the historic Ouachita/Cahinnio people. Watson Brake and Hedgepeth are
+  mound sites; Poverty Point is a major settlement/earthwork complex in the
+  connected lower Mississippi/Ouachita drainage landscape. Ethnic continuity
+  is unproved; no named Ouachita capital can honestly be supplied for era 1.
+  Watson Brake is older than that era. This is a geographical proxy.
+  https://www.crt.state.la.us/dataprojects/archaeology/moundsguide/
+  https://en.wikipedia.org/wiki/Watson_Brake
+  https://whc.unesco.org/en/list/1435/
+  https://archeology.uark.edu/indiansofarkansas/index.html?pageName=The%20Caddo%20Indians
+1|Ancestral Pueblo
+  Chacoan and later Ancestral Pueblo habitation sites, mainly c. 850-1300 CE.
+  No second-millennium BCE cities and no pan-Pueblo capital are asserted.
+  https://www.nps.gov/chcu/learn/historyculture/index.htm
+  https://www.nps.gov/meve/learn/historyculture/index.htm
+  https://www.nps.gov/azru/learn/historyculture/index.htm
+1|Na-Dene
+  Northern archaeological sites discussed in Proto-Athapaskan research.
+  Na-Dene is a language-family label, not one polity; assignment of specific
+  early assemblages to languages is inferential. These are archaeological
+  occupation localities, not ancestral cities with known capitals.
+  https://ehrafarchaeology.yale.edu/traditions/nd50/summary
+1|Lapita
+  Pacific archaeological settlement tradition, not a state. Teouma includes
+  an important cemetery. Several sites/phases postdate era 1.
+  https://en.wikipedia.org/wiki/Lapita_culture
+  https://en.wikipedia.org/wiki/Teouma
+  https://www.usp.ac.fj/lapitaconference/about/videos-images-credits/
+1|Shang
+  Royal and major archaeological centers. Zhengzhou/Yanshi are conventionally
+  associated with early Shang; identifications with textual capital names
+  are debated, so modern site labels are used.
+  https://whc.unesco.org/en/list/1114/
+  https://en.wikipedia.org/wiki/Shang_dynasty
+1|Gojoseon
+  Wanggeom-seong is the historically recorded later capital (location debated,
+  commonly associated with Pyongyang); Wangheom is NOT a second town.
+  Zhengjiawazi is an elite burial locality and Misong-ri an archaeological
+  cave/type site in the broader Bronze Age region associated with Gojoseon
+  studies. Neither is asserted to be a proven Gojoseon town or capital.
+  This sparse record cannot support six securely named Gojoseon settlements.
+  https://en.wikipedia.org/wiki/Gojoseon
+  https://en.wikipedia.org/wiki/Wanggeom-seong
+  https://portal.nrich.go.kr/kor/archeologyUsrView.do?menuIdx=567&idx=11572
+  https://www.museum.go.kr/ENG/contents/E0201030400.do?schM=view&showHallId=760&relicId=29973
+1|Vedic
+  Textually/archaeologically attested north Indian centers associated with the
+  later Vedic cultural region. Textual and excavated levels cannot always be
+  equated. This is not a single Vedic state; urban phases mostly postdate era 1.
+  https://en.wikipedia.org/wiki/Vedic_period
+  https://en.wikipedia.org/wiki/Painted_Grey_Ware_culture
+1|Cimmerians
+  Chernogorovka and Novocherkassk are archaeological type/find localities;
+  Vysoka Mohyla is a multi-period barrow with early Iron Age Cimmerian burials.
+  The complex's equation with historical Cimmerians is debated. These are NOT
+  cities or capitals, and date mainly to the early first millennium BCE.
+  A speculative "Cimmerian capital" in Anatolia is deliberately not invented.
+  https://en.wikipedia.org/wiki/Chernogorovka-Novocherkassk_complex
+  https://esu.com.ua/article-34154
+1|Myceneans
+  Interpreted as Mycenaean palace centers and settlements; independent courts.
+  Several palatial phases extend later than era 1.
+  https://whc.unesco.org/en/list/941/
+  https://en.wikipedia.org/wiki/Mycenaean_Greece
+1|Thracians
+  Later Iron Age Thracian centers, not second-millennium BCE city names.
+  Helis is the proposed identification of the Sboryanovo fortified center,
+  not an unquestioned textual/archaeological equation. Pistiros was a
+  Greek-Thracian emporium; Philippopolis a royal/conquered center.
+  https://en.wikipedia.org/wiki/Thrace
+  https://en.wikipedia.org/wiki/Seuthopolis
+  https://en.wikipedia.org/wiki/Helis
+  https://en.wikipedia.org/wiki/Pistiros
+1|Gaels
+  Irish royal/ceremonial landscapes, not one Gaelic state's capital sequence.
+  Their language/ethnic label and recorded names cannot be dated to era 1.
+  Archaeological features often span several periods.
+  https://en.wikipedia.org/wiki/Royal_sites_of_Ireland
+1|Nordic
+  Explicit interpretation: Nordic Bronze Age archaeological settlements,
+  not medieval Scandinavia and not a unified "Nordic kingdom". Modern
+  excavation/locality names, with no capital ranking.
+  https://en.wikipedia.org/wiki/Nordic_Bronze_Age
+  https://en.wikipedia.org/wiki/Hallunda
+  Kristian Kristiansen, Europe Before History (Cambridge, 1998), settlement
+  and regional-center discussion, including Bjerre, Fosie and Pryssgarden:
+  https://books.google.com/books/about/Europe_Before_History.html?id=zAY4we4LKQMC
+  https://searchworks.stanford.edu/view/3971504
+1|Latins
+  Latin League/Latium settlements; no archaeological certainty is claimed
+  for legendary Alba Longa. Most named urban phases belong to the Iron Age.
+  https://en.wikipedia.org/wiki/Latin_League
+1|Etruscans
+  Independent Etruscan cities, primarily first millennium BCE.
+  https://en.wikipedia.org/wiki/Etruscan_cities
+1|Iberians
+  Pre-Roman eastern/southern Iberian oppida, NOT the Caucasian kingdom of
+  Iberia and not all peoples of Spain. Sites mainly first millennium BCE.
+  https://en.wikipedia.org/wiki/Iberians
+  https://en.wikipedia.org/wiki/La_Bastida_de_les_Alcusses
+1|Occitanians
+  Explicit geographical proxy: protohistoric oppida of what is now southern
+  France/Occitania. Occitan language and identity are medieval; these sites
+  are NOT claimed to be an ancient Occitan nation. The region was culturally
+  diverse, including Ligurian, Iberian, Celtic and Greek interactions.
+  https://en.wikipedia.org/wiki/Ens%C3%A9rune
+  https://en.wikipedia.org/wiki/Pech_Maho
+  https://en.wikipedia.org/wiki/Entremont_(oppidum)
+  https://en.wikipedia.org/wiki/Oppidum_de_Nages
+  https://en.wikipedia.org/wiki/Lattara
+  https://en.wikipedia.org/wiki/Mailhac
+1|Phoenecians
+  Interpreted as Phoenician cities and colonies; separate city-states.
+  Gadir's foundation and some Phoenician phases are later than era 1.
+  https://en.wikipedia.org/wiki/Phoenicia
+1|Assyrians
+  Successive Assyrian seats plus major provincial centers; several belong
+  to the Middle/Neo-Assyrian periods after the catalog date interval.
+  https://en.wikipedia.org/wiki/Assyria
+1|Hittites
+  Royal, administrative and cult centers. Kussara is textually attested but
+  unlocated; no archaeological capital identification is invented.
+  https://en.wikipedia.org/wiki/Hittites
+  https://whc.unesco.org/en/list/377/
+  https://en.wikipedia.org/wiki/Sapinuwa
+1|Kassites
+  Interpreted as Kassite Babylonia, not an unattested homeland city-state.
+  Babylon and Dur-Kurigalzu are royal seats; other cities were administered
+  within Babylonia, not founded by an exclusively Kassite population.
+  https://en.wikipedia.org/wiki/Kassites
+  https://en.wikipedia.org/wiki/Kassite_dynasty
+1|Babylonians
+  Babylonian heartland cities, not six alternative capitals.
+  https://en.wikipedia.org/wiki/Babylonia
+1|Medes
+  Ecbatana is the historical royal center; Tepe Nush-i Jan and Godin Tepe
+  are fortified/administrative archaeological centers conventionally
+  associated with Median-period western Iran, not proven royal capitals.
+  Historical Medes belong mainly to the first millennium BCE.
+  https://www.iranicaonline.org/articles/media/
+  https://en.wikipedia.org/wiki/Tepe_Nush-i_Jan
+  https://en.wikipedia.org/wiki/Godin_Tepe
+1|Kushites
+  Nubian royal/ritual centers across Kerma, Napatan and Meroitic periods,
+  not all contemporary or all capital cities.
+  https://whc.unesco.org/en/list/1073/
+  https://whc.unesco.org/en/list/1336/
+1|Tsonga
+  Historical Tsonga/Shangaan-associated towns in Mozambique and South Africa,
+  mainly nineteenth century and later, NOT Bronze Age towns. Manjacaze and
+  Chaimite are Gaza political centers; Gaza's Nguni ruling dynasty must not
+  be equated with all Tsonga peoples. Mission/local communities follow.
+  There was no unified ancient Tsonga capital.
+  https://en.wikipedia.org/wiki/Tsonga_people
+  https://en.wikipedia.org/wiki/Gaza_Empire
+  https://en.wikipedia.org/wiki/Valdezia
+  https://en.wikipedia.org/wiki/Shiluvane
+  https://digitallibrary.usc.edu/archive/African-village--Mhinga--South-Africa--ca--1892-1901-2A3BF1CEVS_3.html
+
+ERA 2 -- Early Classical Era
+----------------------------
+2|Chavin
+  Chavin and related Peruvian Initial/Early Horizon ceremonial settlements;
+  a shared religious/artistic sphere, not a demonstrated centralized empire.
+  Kotosh, Garagay and Caballo Muerto also have earlier independent histories.
+  https://whc.unesco.org/en/list/330/
+  https://en.wikipedia.org/wiki/Chav%C3%ADn_culture
+2|Mixtec
+  Successive Mixtec regional/royal centers, mostly much later than era 2;
+  not six capitals of one state.
+  https://en.wikipedia.org/wiki/Mixtec
+  https://en.wikipedia.org/wiki/Tilantongo
+2|Lenca
+  Archaeological centers of the later Lenca cultural region in Honduras/
+  eastern El Salvador. Specific prehistoric language/ethnicity, especially
+  at Los Naranjos, is uncertain; no pan-Lenca capital is known.
+  https://en.wikipedia.org/wiki/Lenca
+  https://en.wikipedia.org/wiki/Yarumela
+  https://en.wikipedia.org/wiki/Tenampua
+  https://en.wikipedia.org/wiki/Los_Naranjos
+  https://en.wikipedia.org/wiki/Quelepa
+2|Adena
+  Mound/ceremonial sites, not known cities or capitals. Adena is an
+  archaeological grouping. Serpent Mound's dating and Adena vs. Fort Ancient
+  attribution are contested; inclusion signals a relevant multi-period
+  earthwork landscape, not settled authorship by the Adena.
+  https://en.wikipedia.org/wiki/Adena_culture
+  https://www.nps.gov/places/serpent-mound.htm
+  https://en.wikipedia.org/wiki/Serpent_Mound
+2|Caddo
+  Later Caddoan archaeological mound-town centers (mainly c. 800 CE onward),
+  not evidence of named Caddo states in era 2. Spiro is part of the wider
+  Caddoan/Mississippian interaction sphere, not a pan-Caddo capital.
+  https://www.texasbeyondhistory.net/tejas/
+  https://en.wikipedia.org/wiki/Caddoan_Mississippian_culture
+2|Athabaskans
+  Northern Athabaskan/Proto-Athapaskan archaeological occupation sites.
+  A language-family grouping, not a single kingdom; linguistic attribution
+  of early assemblages is inferential. No capital implied.
+  https://ehrafarchaeology.yale.edu/traditions/nd50/summary
+2|Tongans
+  Tongan political/archaeological settlements over a long sequence. Lapaha
+  and Heketa are Tu'i Tonga centers much later than era 2; Nukuleka has
+  much earlier Lapita occupation. Lapaha is in Mu'a, so Mu'a is not repeated
+  as though it were another independent city.
+  https://en.wikipedia.org/wiki/Tu%CA%BBi_Tonga_Empire
+  https://en.wikipedia.org/wiki/Lapaha
+  https://en.wikipedia.org/wiki/Tu%CA%BBit%C4%81tui
+  https://en.wikipedia.org/wiki/Nukuleka
+  https://en.wikipedia.org/wiki/Ha%CA%BBateiho
+  https://en.wikipedia.org/wiki/Neiafu
+  https://en.wikipedia.org/wiki/%CA%BBOhonua
+2|Zhou
+  Royal Zhou centers followed by major cities of constituent states.
+  Fenghao is the traditional paired royal urban complex; Chengzhou the
+  eastern royal center. Not all city phases are contemporary.
+  https://en.wikipedia.org/wiki/Zhou_dynasty
+2|Yayoi
+  Excavated agrarian/fortified settlements, not proven capitals of Yamatai.
+  https://en.wikipedia.org/wiki/Yayoi_period
+  https://en.wikipedia.org/wiki/Yoshinogari_site
+  https://en.wikipedia.org/wiki/Harunotsuji_Site
+2|Mauryans
+  Mauryan capital and provincial/religious centers. Suvarnagiri is a recorded
+  provincial seat whose precise site is debated; not a fabricated city.
+  The empire c. 322-185 BCE postdates the nominal era 2 endpoint.
+  https://en.wikipedia.org/wiki/Maurya_Empire
+2|Huns
+  Interpreted as European Huns, NOT automatically Xiongnu. Attila's court
+  location is not securely identified. Names are three attested Hunnic-period
+  elite funerary/hoard find localities, NOT cities or capitals. Fifth century
+  CE, rather than the catalog's early classical dates.
+  A. Giumlia-Mair, "Metallurgy and Technology of the Hunnic Gold Hoard from
+  Nagyszeksos", The Silk Road 11 (2013), pp. 12-35:
+  http://www.silkroadfoundation.org/newsletter/vol11/SilkRoad_11_2013_giumliamair.pdf
+  P. Tomka, "Der hunnische Furstenfund von Pannonhalma" (also discusses
+  Pecsuszog and related Pannonian finds):
+  https://www.academia.edu/33842897/DER_HUNNISCHE_F%C3%9CRSTENFUND_VON_PANNONHALMA
+2|Delians
+  Explicit interpretation: Delian League, not just inhabitants of Delos.
+  Athens was the dominant political center; Delos the initial treasury/
+  meeting sanctuary. Other names are league members, not Athenian-founded
+  cities. League founded 478 BCE, mostly later than this catalog slot.
+  https://en.wikipedia.org/wiki/Delian_League
+2|Peloponnesians
+  Explicit interpretation: Spartan-led Peloponnesian League, not every
+  Peloponnesian city. Member alignments varied; Mantinea changed sides.
+  https://en.wikipedia.org/wiki/Peloponnesian_League
+2|Macedonians
+  Argead Macedonian seats and major towns, with Greek transliterations.
+  Some later development falls after era 2.
+  https://en.wikipedia.org/wiki/Macedonia_(ancient_kingdom)
+2|Scotii
+  Explicit interpretation: Scoti/Scotii and Dal Riata's Irish-Scottish
+  cultural/political sphere, principally early medieval. Strongholds and
+  Iona's monastic settlement, not known first-millennium BCE capitals.
+  The Ulster and Scottish sites do not prove one continuous unified realm.
+  https://en.wikipedia.org/wiki/Scoti
+  https://en.wikipedia.org/wiki/D%C3%A1l_Riata
+  https://en.wikipedia.org/wiki/Dunseverick_Castle
+  https://en.wikipedia.org/wiki/Dunluce_Castle
+2|Eire
+  Explicit interpretation: early historic Gaelic Ireland, royal and monastic
+  centers. Eire is the modern Irish country name, not an ancient dynasty;
+  most listed institutions postdate era 2. No single national capital.
+  https://en.wikipedia.org/wiki/History_of_Ireland_(400%E2%80%93800)
+  https://en.wikipedia.org/wiki/Royal_sites_of_Ireland
+2|Suebi
+  Explicit interpretation: the historical Suebic kingdom in Gallaecia,
+  409-585 CE, rather than invented names for early continental camps.
+  Bracara Augusta is the principal royal/ecclesiastical center. Roman
+  founded cities were inherited, not originally Suebic foundations.
+  https://en.wikipedia.org/wiki/Kingdom_of_the_Suebi
+2|Romans
+  Rome and Italian Roman civic/colonial centers. Some colonial foundations
+  belong after era 2; not all are capitals.
+  https://en.wikipedia.org/wiki/Roman_Italy
+2|Syracusians
+  Syracuse, its colonies/dependencies, and Leontinoi (whose autonomy and
+  relations with Syracuse varied). Akrai and Kasmenai are real foundations.
+  https://en.wikipedia.org/wiki/Syracuse,_Sicily
+  https://en.wikipedia.org/wiki/Akrai
+  https://en.wikipedia.org/wiki/Kasmenai
+2|Aquitanians
+  Explicit interpretation: Aquitanian/Novempopulanian territory of southwest
+  Gaul. Names are historically attested Roman-era town names, not invented
+  pre-Roman capitals or proof of a unified Aquitanian state.
+  https://en.wikipedia.org/wiki/Novempopulania
+2|Belgae
+  Belgic civitas centers in Roman spelling. The urban/Latin names generally
+  postdate era 2; not projected backwards as pre-Roman names or one capital.
+  https://en.wikipedia.org/wiki/Gallia_Belgica
+2|Judahites
+  Jerusalem and attested towns of Judah, with variant periods of control.
+  https://en.wikipedia.org/wiki/Kingdom_of_Judah
+2|Isrealites
+  Explicit interpretation: northern Kingdom of Israel/Samaria, distinct
+  from Judah in the preceding list. Successive seats precede other towns.
+  https://en.wikipedia.org/wiki/Kingdom_of_Israel_(Samaria)
+2|Lydians
+  Sardis is the royal capital; Daskyleion a major Lydian/Persian center,
+  Hypaepa a Lydian regional town known under its later Greek name.
+  Hellenistic foundations such as Philadelphia are deliberately omitted.
+  https://en.wikipedia.org/wiki/Lydia
+  https://en.wikipedia.org/wiki/Daskyleion
+  https://en.wikipedia.org/wiki/Hypaepa
+2|Achaemanids
+  Interpreted as Achaemenid Persia. Royal seats precede major satrapal towns.
+  https://www.iranicaonline.org/articles/achaemenid-dynasty/
+2|Numidians
+  Numidian royal centers and towns, including communities later extensively
+  rebuilt under Rome. Much named urban development postdates era 2.
+  https://en.wikipedia.org/wiki/Numidia
+2|Nabateans
+  Interpreted as Nabataeans; royal, caravan and agricultural centers.
+  Most monumental phases and the kingdom postdate the era 2 endpoint.
+  https://whc.unesco.org/en/list/326/
+  https://whc.unesco.org/en/list/1293/
+  https://whc.unesco.org/en/list/1107/
+
+ERA 3 -- Late Classical Era
+---------------------------
+3|Tiwanaku
+  Titicaca/Moquegua archaeological centers and colonies. Their political
+  relationships are debated; Tiwanaku is a major center, not proof every
+  listed site was directly ruled from it. Florescence extends beyond era 3.
+  https://whc.unesco.org/en/list/567/
+  https://en.wikipedia.org/wiki/Tiwanaku_Empire
+  https://en.wikipedia.org/wiki/Khonkho_Wankane
+3|Toltecs
+  Tula's archaeology, Huapalcalco's historical/traditional connection, and
+  Chingu's earlier regional settlement. A vast Toltec empire is NOT assumed;
+  Huapalcalco's builder/ethnicity is uncertain and Chingu is a Teotihuacan-era
+  predecessor, not a securely demonstrated Toltec capital. Tula flourished
+  mainly after era 3. Sparse list avoids legendary Tollans as distinct towns.
+  https://en.wikipedia.org/wiki/Tula_(Mesoamerican_site)
+  https://lugares.inah.gob.mx/en/node/4414
+  https://www.inah.gob.mx/zonas/zona-arqueologica-y-museo-de-sitio-de-tula
+3|Hopewell
+  Ohio Hopewell earthwork/occupation complexes, not a single nation or state.
+  Modern names of ceremonial sites; no capital or original town names known.
+  https://whc.unesco.org/en/list/1689/
+3|Algonquians
+  Explicit regional selection: contact-period Virginia/Carolina Algonquian
+  towns, not all Algonquian-speaking peoples and not "Algonquin" alone.
+  Werowocomoco was a Powhatan political center. Names are chiefly recorded
+  in the sixteenth/seventeenth centuries, not asserted for era 3.
+  https://www.nps.gov/cajo/learn/historyculture/werowocomoco.htm
+  https://en.wikipedia.org/wiki/Secotan
+  https://www.ncpedia.org/media/native-american-village
+  https://en.wikipedia.org/wiki/Paspahegh
+3|Polynesians
+  Explicit broad interpretation: Polynesian archaeological settlements/
+  occupation sites in Wallis, Marquesas, Cook Islands and Society Islands,
+  NOT a unified empire. Talietumu is a later fortified center; Tangatatau
+  and Anapua are rockshelter occupation sites. Several sites postdate era 3.
+  https://en.wikipedia.org/wiki/Talietumu
+  https://en.wikipedia.org/wiki/Hane
+  M. S. Allen and D. W. Steadman, "Excavations at the Ureia Site, Aitutaki,
+  Cook Islands: Preliminary Results" (1990):
+  https://www.jstor.org/stable/40386838
+  A. Anderson et al., "New Excavations at Faahia (Huahine, Society Islands)
+  and Chronologies of Colonization in Central East Polynesia":
+  https://openresearch-repository.anu.edu.au/items/838ac7cc-6b88-4ff0-876b-6a1d89b2b6bb
+  B. F. Leach et al., "The Fishermen of Anapua Rock Shelter, Ua Pou,
+  Marquesas Islands":
+  https://www.jstor.org/stable/42928394
+  P. V. Kirch (ed.), Tangatatau Rockshelter:
+  https://escholarship.org/uc/item/12h3c3g3
+3|Han
+  Western/Eastern Han capitals and other major cities; Xuchang was the
+  late-Han court's seat. Chang'an is not modern Xi'an's exact footprint.
+  https://en.wikipedia.org/wiki/Han_dynasty
+3|Goguryeo
+  Successive royal centers and frontier cities/fortresses; Jolbon's exact
+  identification is debated. Hwando and Gungnae are distinct mountain/plain
+  fortified centers of the same capital region, not spelling variants.
+  https://whc.unesco.org/en/list/1135/
+  https://en.wikipedia.org/wiki/Goguryeo
+3|Kofun
+  Japanese archaeological period, not a dynasty. Early Yamato court and
+  settlement/palatial sites; Makimuku is a major center, NOT a securely
+  demonstrated capital of Queen Himiko. No single permanent capital.
+  https://en.wikipedia.org/wiki/Kofun_period
+  https://en.wikipedia.org/wiki/Makimuku_ruins
+  Mitsudera I is the elite residence reconstructed in the Gunma museum:
+  https://hosp.jp/japan-archaeological-sites/en/s/29.html
+  Nara Prefectural Archaeological Institute museum, Nango site group:
+  https://www.kashikoken.jp/museum/assets/img/gaikokugo/pdf/en/kofun_nango.pdf
+3|Kushans
+  Kushan royal and regional centers. Royal use of Begram and particular
+  capital assignments are debated; Surkh Kotal is a royal sanctuary/site,
+  not a guessed urban capital.
+  https://en.wikipedia.org/wiki/Kushan_Empire
+  https://en.wikipedia.org/wiki/Surkh_Kotal
+3|Gokturks
+  Interpreted primarily as Western Turkic/Sogdian urban networks associated
+  with the khaganate. Suyab was an important western court/urban center;
+  the eastern court was mobile. Taraz, Navekat, Kulan, Otrar and Samarkand
+  are urban subjects/partners, not six ethnically Turkic-founded capitals.
+  Some floruits extend into the next era. Otuken is not invented as a city.
+  https://en.wikipedia.org/wiki/Western_Turkic_Khaganate
+  https://whc.unesco.org/en/list/1442/
+  https://en.wikipedia.org/wiki/Suyab
+3|Seleucids
+  Royal foundations and provincial seats; Seleucia/Antioch were leading
+  royal centers. Not every "Laodicea" or "Apamea" is interchangeable:
+  the intended cities are Laodicea on the Lycus and Apamea on the Orontes.
+  https://en.wikipedia.org/wiki/Seleucid_Empire
+3|Angles
+  Anglo-Saxon Anglian royal/market settlements. Lundenwic has a changing
+  Mercian/Essex political context; it is not an exclusively Anglian colony.
+  Several market phases postdate era 3. Ipswich/Gipeswic are one place and
+  are not duplicated.
+  https://en.wikipedia.org/wiki/Anglian_Collection
+  https://en.wikipedia.org/wiki/Yeavering
+  https://en.wikipedia.org/wiki/Rendlesham
+  https://en.wikipedia.org/wiki/Anglo-Saxon_London
+  https://en.wikipedia.org/wiki/Kingdom_of_East_Anglia
+3|Britons
+  Southern/northern British Iron Age centers and hillforts. Camulodunum and
+  Verlamion are important royal/civic centers, not a united British capital.
+  Calleva is listed once; the forts retain their modern archaeological names.
+  https://en.wikipedia.org/wiki/Celtic_Britons
+  https://en.wikipedia.org/wiki/Danebury
+  https://en.wikipedia.org/wiki/Hod_Hill
+  https://en.wikipedia.org/wiki/Stanwick_Iron_Age_Fortifications
+3|Picts
+  Early medieval Pictish royal/elite, fortified and ecclesiastical centers.
+  Capital assignments are uncertain; sites are not labelled as capitals.
+  Portmahomack and some other phases extend beyond era 3.
+  https://en.wikipedia.org/wiki/Picts
+  https://en.wikipedia.org/wiki/Rhynie
+  https://en.wikipedia.org/wiki/Burghead_Fort
+3|Saxons
+  Explicit interpretation: English Saxon/Wessex and related early Anglo-Saxon
+  settlements, not Frisian Dorestad and not medieval Saxony. West Stow and
+  Mucking cannot be assigned an exclusive "Saxon" ethnic identity.
+  Hamwic and Winchester's Wessex roles are mostly later than era 3.
+  https://en.wikipedia.org/wiki/Wessex
+  https://en.wikipedia.org/wiki/West_Stow_Anglo-Saxon_Village
+  https://en.wikipedia.org/wiki/Mucking_(archaeological_site)
+  https://en.wikipedia.org/wiki/Hamwic
+3|Jutes
+  Explicit interpretation: early medieval Kent's traditionally Jutish
+  settlement region. Canterbury/Rochester were royal/ecclesiastical centers.
+  Archaeology cannot prove every inhabitant or settlement was ethnically
+  Jutish; some ecclesiastical/urban phases postdate era 3.
+  https://en.wikipedia.org/wiki/Kingdom_of_Kent
+  https://en.wikipedia.org/wiki/Jutes
+3|Vandals
+  North African Vandal kingdom's inherited Roman cities, Carthage first.
+  https://en.wikipedia.org/wiki/Vandal_Kingdom
+3|Goths
+  Ostrogothic and Visigothic royal centers and towns across Italy, Gaul and
+  Hispania. Not one simultaneous kingdom; Reccopolis founded in 578.
+  https://en.wikipedia.org/wiki/Ostrogothic_Kingdom
+  https://en.wikipedia.org/wiki/Visigothic_Kingdom
+3|Gauls
+  Independent Gallic oppida and civic centers, not one Gaulish capital.
+  https://en.wikipedia.org/wiki/Gaul
+  https://en.wikipedia.org/wiki/Oppidum
+3|Palmyrene
+  Explicit interpretation: Palmyra's third-century Syrian political/trading
+  sphere and short-lived empire. Dura-Europos is an earlier caravan/frontier
+  partner with Palmyrene presence, destroyed before Zenobia's expansion,
+  not asserted to have been a city of her empire.
+  https://en.wikipedia.org/wiki/Palmyrene_Empire
+  https://en.wikipedia.org/wiki/Palmyra
+  https://en.wikipedia.org/wiki/Dura-Europos
+3|Pontus
+  Kingdom of Pontus; Amaseia and Sinope royal seats, then Pontic towns.
+  https://en.wikipedia.org/wiki/Kingdom_of_Pontus
+3|Parthians
+  Arsacid royal/residential centers and major cities. Hecatompylos'
+  identification is debated; no modern site is confidently equated here.
+  https://www.iranicaonline.org/articles/arsacids-index/
+  https://en.wikipedia.org/wiki/Parthian_Empire
+3|Sassainians
+  Interpreted as Sasanian Persia. Royal seats and major urban foundations.
+  https://en.wikipedia.org/wiki/Sasanian_Empire
+3|Ptolemaics
+  Interpreted as Ptolemaic Egypt; Alexandria and royal/regional centers.
+  https://en.wikipedia.org/wiki/Ptolemaic_Kingdom
+3|Garamantes
+  Garamantian Fezzan archaeological settlement/fortified production centers.
+  Garama is Germa; Zinchecra is an earlier major settlement, not a proven
+  first capital. Their modern archaeological labels are retained.
+  https://en.wikipedia.org/wiki/Garamantes
+  https://en.wikipedia.org/wiki/Germa
+  https://en.wikipedia.org/wiki/Aghram_Nadharif
+  D. Mattingly (ed.), The Archaeology of Fazzan, volumes 1-4:
+  https://searchworks.stanford.edu/view/10347810
+
+ERA 4 -- Early Medieval Era
+---------------------------
+4|Aymara
+  Late pre-Inca Aymara-speaking lake/altiplano communities and lordships.
+  Chucuito and Hatunqulla are major Lupaqa/Qulla centers; not one Aymara
+  national capital. Occupation and early-colonial attestations vary.
+  https://en.wikipedia.org/wiki/Aymara_kingdoms
+4|Marajoara
+  Marajo Island archaeological mound complexes, not a documented state.
+  Camutins is a complex and Teso dos Bichos one of its named mound sites:
+  these are site/complex labels, NOT two independent cities. Pacoval is
+  another archaeological locality, with important funerary evidence.
+  No capital or ancient city-name reconstruction is offered.
+  https://en.wikipedia.org/wiki/Marajoara_culture
+  https://en.wikipedia.org/wiki/Teso_dos_Bichos_(archeological_site)
+  https://run.unl.pt/handle/10362/5570
+  A. C. Roosevelt, Moundbuilders of the Amazon (1991):
+  https://books.google.com/books/about/Moundbuilders_of_the_Amazon.html?id=oBcsAAAAYAAJ
+4|Mexica
+  Mexica/Aztec Basin of Mexico political sphere. Tenochtitlan and Tlatelolco
+  were distinct towns; Texcoco and Tlacopan were allied Acolhua/Tepanec
+  capitals, NOT originally Mexica foundations. Empire mainly later than era 4.
+  https://en.wikipedia.org/wiki/Aztec_Empire
+4|Teotihuacan
+  The city plus named excavated neighborhood/compound sites WITHIN its urban
+  landscape. These are not four separate imperial capitals or four separate
+  independent cities. Broader empire/ethnic identifications are disputed.
+  Its principal florescence predates the catalog's medieval placement.
+  https://whc.unesco.org/en/list/414/
+  https://editorialiia.unam.mx/omp/index.php/publicaciones/catalog/book/114
+  https://shesc.asu.edu/content/tlajinga-project
+  https://lugares.inah.gob.mx/en/node/5854
+4|Taino
+  Yaguana was a recorded Xaragua political center. Other names are Caribbean
+  archaeological habitation/ceremonial sites associated with Taino or their
+  regional predecessors. Tibes includes pre-Taino occupation. No pan-Taino
+  capital or exact equivalence between chiefdom name and town is assumed.
+  https://en.wikipedia.org/wiki/L%C3%A9og%C3%A2ne
+  https://en.wikipedia.org/wiki/La_Caleta_Underwater_National_Park
+  https://npgallery.nps.gov/AssetDetail/NRIS/92001671
+  https://en.wikipedia.org/wiki/Tibes_Indigenous_Ceremonial_Center
+  https://es.wikipedia.org/wiki/Chorro_de_Ma%C3%ADta
+  https://es.wikipedia.org/wiki/Sitio_Arqueol%C3%B3gico_Los_Buchillones
+4|Mississippians
+  Independent regional mound-town centers within the Mississippian
+  archaeological tradition, not a unified state with Cahokia as capital.
+  https://en.wikipedia.org/wiki/Mississippian_culture
+  https://whc.unesco.org/en/list/198/
+4|Thule
+  Ancestral Inuit archaeological winter/seasonal settlements. No kingdom
+  or capital. Modern site labels, some also containing earlier Dorset
+  occupation (especially Nunguvik and Brooman Point).
+  https://en.wikipedia.org/wiki/Thule_people
+  https://www.academia.edu/25453955/Social_and_ritual_determinants_of_whale_bone_transport_at_a_classic_Thule_winter_site_in_the_Canadian_Arctic
+  https://press.uottawa.ca/en/9781772820683/thule-eskimo-prehistory-along-northwestern-hudson-bay/
+  https://en.wikipedia.org/wiki/Naujan
+  https://en.wikipedia.org/wiki/Brooman_Point_Village
+  https://www.jstor.org/stable/40508939
+  Kukulik is a multi-period Siberian Yupik locality with a debated early
+  Thule component, not an exclusively Inuit ethnic identification:
+  https://www.alaskaanthropology.org/wp-content/uploads/2017/08/akanth-articles_299_v7_n2_Houlette.pdf
+4|Diné
+  Dinetah defensive pueblito/occupation sites, chiefly late seventeenth and
+  eighteenth centuries, not medieval Navajo cities or pre-existing Chacoan
+  pueblos reassigned to Navajo builders. Crow Canyon includes habitation
+  and rock-art contexts. These are site labels; no Navajo capital.
+  https://www.recreation.gov/gateways/14574
+  https://edit.blm.gov/visit/defensive-sites-of-dinetah
+4|Lakota
+  Attested nineteenth-century Lakota camp/battle/occupation localities:
+  Little Bighorn (multi-nation village), Slim Buttes and Wounded Knee.
+  These are NOT urban settlements, capitals or evidence of medieval plains
+  horse culture. The catalog placement cannot supply named medieval Lakota
+  cities. Modern site labels are retained rather than invented translations.
+  https://www.nps.gov/libi/learn/historyculture/index.htm
+  https://en.wikipedia.org/wiki/Battle_of_Slim_Buttes
+  https://en.wikipedia.org/wiki/Wounded_Knee_Massacre
+4|Javanese
+  Historical Medang/Kediri/Singhasari courts and east Javanese ports. The
+  inscriptions attest Mamratipura, Poh Pitu and Watugaluh, but their exact
+  modern sites are uncertain. Mythical "Medang Kamulan" is not substituted.
+  No one permanent capital for all Javanese people is implied.
+  https://id.wikipedia.org/wiki/Medang
+  https://en.wikipedia.org/wiki/Kediri_Kingdom
+  https://en.wikipedia.org/wiki/Singhasari
+4|Tang
+  Tang capitals and important provincial/trading centers.
+  https://en.wikipedia.org/wiki/Tang_dynasty
+4|Kamakura
+  Interpreted as Japan during the Kamakura shogunate, not only the city.
+  Kamakura was the military seat, Kyoto the imperial court. Other entries
+  include major ports, provincial and excavated medieval settlements.
+  https://en.wikipedia.org/wiki/Kamakura_period
+  https://en.wikipedia.org/wiki/Musashi_Kokufu
+  https://en.wikipedia.org/wiki/Kusado_Sengen
+4|Gupta
+  Gupta-period north Indian royal, religious and scholarly centers,
+  principally fourth-sixth centuries CE, earlier than the medieval slot.
+  Pataliputra/Ujjain capital use and chronology are not equally secure;
+  the ordering signals major centers, not a settled capital succession.
+  https://en.wikipedia.org/wiki/Gupta_Empire
+4|Mongols
+  Imperial Mongol/Yuan/Chagatai/Golden Horde seats and important towns,
+  across successor branches, not exclusively Mongol-founded cities.
+  https://en.wikipedia.org/wiki/Mongol_Empire
+4|Rus
+  Interpreted as Kievan Rus and related early Rus principalities.
+  Kyiv is the historical center; Novgorod and Ladoga have earlier/special
+  roles. Modern Ukrainian/Belarusian/Russian identities are not conflated.
+  https://en.wikipedia.org/wiki/Kievan_Rus%27
+4|Norse
+  Scandinavian and Norse diaspora royal/trading settlements. Uppsala is a
+  major religious/political center, not a pan-Norse capital. Jorvik is York.
+  https://en.wikipedia.org/wiki/Norsemen
+  https://en.wikipedia.org/wiki/Viking_Age
+4|Franks
+  Merovingian/Carolingian royal seats. Itinerant courts and divided kingdoms
+  mean there was no permanent capital common to all the listed periods.
+  https://en.wikipedia.org/wiki/Francia
+4|Lombards
+  Pavia and major royal/ducal centers in Italy; Benevento and Spoleto had
+  distinct and often autonomous political histories.
+  https://en.wikipedia.org/wiki/Kingdom_of_the_Lombards
+4|Lithuanians
+  Grand Ducal strongholds/towns. Kernave and Trakai were major centers;
+  claims that each was once the sole capital are not required here.
+  https://en.wikipedia.org/wiki/Grand_Duchy_of_Lithuania
+  https://whc.unesco.org/en/list/1137/
+4|Polish
+  Piast Polish political/stronghold centers, distinct era list from Poles.
+  https://en.wikipedia.org/wiki/Poland_in_the_Early_Middle_Ages
+4|Papacy
+  Rome and documented alternative papal residences/election centers.
+  Avignon represents the Avignon Papacy, not an Italian foundation.
+  https://en.wikipedia.org/wiki/History_of_the_papacy
+  https://en.wikipedia.org/wiki/Avignon_Papacy
+4|Byzantines
+  Eastern Roman and successor political centers, including Nicaea and
+  Trebizond after 1204. Not every town was an imperial capital.
+  https://en.wikipedia.org/wiki/Byzantine_Empire
+4|Catalans
+  Medieval Catalan county/principality towns; Barcelona foremost political
+  center. Not conflated with a separate kingdom of Catalonia.
+  https://en.wikipedia.org/wiki/Principality_of_Catalonia
+4|Aragonese
+  Kingdom of Aragon's successive royal and important regional towns,
+  kept distinct from Catalan towns despite their shared Crown of Aragon.
+  https://en.wikipedia.org/wiki/Kingdom_of_Aragon
+4|Umayyads
+  Damascus/Harran caliphate and Cordoban Umayyad successor, plus major
+  provincial centers. These represent different branches and periods,
+  not simultaneous capitals of one undivided empire.
+  https://en.wikipedia.org/wiki/Umayyad_Caliphate
+  https://en.wikipedia.org/wiki/Emirate_of_C%C3%B3rdoba
+4|Aq Qoyunlu
+  Aq Qoyunlu royal/regional centers; principal political history is
+  fourteenth-fifteenth century, partly later than era 4.
+  https://en.wikipedia.org/wiki/Aq_Qoyunlu
+4|Bedouins
+  Explicit interpretation: Arabian pastoral/oasis interaction communities,
+  not one Bedouin state. Oasis towns were used by mixed settled/mobile
+  populations and are not exclusively Bedouin foundations. No capital.
+  https://en.wikipedia.org/wiki/Bedouin
+  https://en.wikipedia.org/wiki/Dumat_al-Jandal
+  https://en.wikipedia.org/wiki/Tayma
+  https://en.wikipedia.org/wiki/Khaybar
+  https://en.wikipedia.org/wiki/Al-%27Ula
+  https://en.wikipedia.org/wiki/Turbah
+  https://en.wikipedia.org/wiki/Al_Khurmah_Governorate
+4|Mali
+  Mali imperial/Manding political and trading centers. Niani's identification
+  as the principal medieval capital is disputed; it is a major archaeological/
+  historical center here, NOT an unqualified capital claim. Kangaba likewise
+  is a historical Manding center. Control of Gao/Walata varied.
+  https://en.wikipedia.org/wiki/Mali_Empire
+  https://en.wikipedia.org/wiki/Niani,_Guinea
+  https://en.wikipedia.org/wiki/Kangaba
+4|Zimbabweans
+  Explicit interpretation: medieval Zimbabwe cultural tradition and related
+  southern African stone-town polities, not the modern republic projected
+  backwards. Includes Mapungubwe's predecessor and later Torwa/Mutapa/Rozvi
+  centers; Great Zimbabwe is not asserted to rule every site in the list.
+  https://whc.unesco.org/en/list/364/
+  https://whc.unesco.org/en/list/1099/
+  https://whc.unesco.org/en/list/365/
+  https://en.wikipedia.org/wiki/Kingdom_of_Zimbabwe
+  https://en.wikipedia.org/wiki/Kingdom_of_Mutapa
+
+ERA 5 -- Late Medieval Era
+--------------------------
+5|Inca
+  Cusco, major provincial/royal centers and Machu Picchu's royal estate.
+  https://en.wikipedia.org/wiki/Inca_Empire
+5|Xingu
+  Explicit interpretation: Upper Xingu/Xinguano-Kuikuro settlement networks,
+  not every Indigenous people along the river and not one Xingu empire.
+  Kuhikugu, Nokugu, Hialugihiti and Ipatse are named settlement/cluster
+  localities in archaeological/ethnographic work. No single capital.
+  M. Heckenberger et al., "Amazonia 1492: Pristine Forest or Cultural Parkland?",
+  Science 301 (2003), 1710-1714:
+  https://doi.org/10.1126/science.1086112
+  https://www.academia.edu/4360313/Amazonia_1492_Pristine_Forest_or_Cultural_Parkland
+  M. Heckenberger et al., "Pre-Columbian Urbanism, Anthropogenic Landscapes,
+  and the Future of the Amazon", Science 321 (2008), 1214-1217:
+  https://doi.org/10.1126/science.1159769
+5|Aztecs
+  Triple Alliance capitals first, followed by major Basin of Mexico towns.
+  Overlap with Mexica is historically intentional, not a uniqueness error.
+  https://en.wikipedia.org/wiki/Aztec_Empire
+5|Pueblo
+  Historic Pueblo towns, not one state; Zuni denotes the historic settlement
+  community distinct from nearby Hawikuh. No pan-Pueblo capital.
+  https://en.wikipedia.org/wiki/Puebloans
+  https://www.nps.gov/peco/learn/historyculture/index.htm
+  https://en.wikipedia.org/wiki/Hawikuh_Ruins
+5|Seminole
+  Historical Florida/Georgia Seminole towns, mainly eighteenth/early
+  nineteenth centuries, later than era 5. Seminole ethnogenesis itself is
+  later than most of this slot; no medieval Seminole city-state is invented.
+  Tallahassee includes the historic Native town, not just the modern capital.
+  https://en.wikipedia.org/wiki/Seminole
+  https://en.wikipedia.org/wiki/Micanopy,_Florida
+  https://en.wikipedia.org/wiki/Miccosukee,_Florida
+  https://en.wikipedia.org/wiki/Fowltown
+  https://en.wikipedia.org/wiki/Paynes_Prairie_Preserve_State_Park
+  https://en.wikipedia.org/wiki/Old_Town,_Florida
+5|Cherokee
+  Cherokee council/mother towns, particularly historic Overhill and Lower
+  towns; Chota's national council prominence is chiefly eighteenth century.
+  Chota/Echota are not repeated as separate towns. No timeless sole capital.
+  https://en.wikipedia.org/wiki/Overhill_Cherokee
+  https://en.wikipedia.org/wiki/Kituwah
+5|Muscogee
+  Creek/Muscogee constituent towns and major council centers; town autonomy
+  matters. Confederacy-era documentation is mostly later than era 5.
+  https://en.wikipedia.org/wiki/Muscogee
+  https://en.wikipedia.org/wiki/Upper_Creeks
+  https://en.wikipedia.org/wiki/Lower_Creeks
+5|Kainenkehaka
+  Interpreted as Kanien'keha:ka (Mohawk). Historical Mohawk towns, not all
+  Haudenosaunee nations. Spellings vary and towns relocated. Caughnawaga here
+  is the Mohawk Valley/Fonda settlement; Kahnawake is the distinct St Lawrence
+  mission community (late seventeenth century). Canajoharie has successive
+  sites. No invented fixed national capital.
+  https://en.wikipedia.org/wiki/Mohawk_people
+  https://en.wikipedia.org/wiki/Tionondogen
+  https://en.wikipedia.org/wiki/Ossernenon
+  https://en.wikipedia.org/wiki/Canajoharie
+  https://en.wikipedia.org/wiki/Caughnawaga_Indian_Village_Site
+  https://en.wikipedia.org/wiki/Kahnawake
+5|Innu
+  Nitassinan gathering/trading and later community settlements, NOT Inuit.
+  Names do not assert that later reserves/mission towns existed as permanent
+  medieval villages; several were seasonal gathering localities first.
+  No Innu national capital.
+  https://en.wikipedia.org/wiki/Innu
+  https://en.wikipedia.org/wiki/Tadoussac
+  https://en.wikipedia.org/wiki/Sheshatshiu
+  https://en.wikipedia.org/wiki/Pessamit
+  https://en.wikipedia.org/wiki/Uashat
+  https://en.wikipedia.org/wiki/Mingan,_Quebec
+  https://en.wikipedia.org/wiki/Mashteuiatsh
+5|Majapahit
+  Trowulan is the main archaeological royal-center identification; exact
+  court footprint is debated. Canggu is the inland river port, not the
+  modern Balinese resort. Daha is the historical Kediri center.
+  https://en.wikipedia.org/wiki/Majapahit
+  https://en.wikipedia.org/wiki/Trowulan
+  https://id.wikipedia.org/wiki/Prasasti_Canggu
+5|Ming
+  Successive Ming capitals, then major regional/production centers.
+  https://en.wikipedia.org/wiki/Ming_dynasty
+5|Ayutthaya
+  Kingdom's capital plus royal/regional towns.
+  https://whc.unesco.org/en/list/576/
+  https://en.wikipedia.org/wiki/Ayutthaya_Kingdom
+5|Silla
+  Silla/unified-Silla political and secondary administrative centers,
+  historically 57 BCE-935 CE, NOT a late-medieval kingdom. Gyeongju,
+  Geumseong and Seorabeol are not counted as three different cities.
+  Gimhae is the incorporated former Gaya center; the others use recognizable
+  modern place names for historical Silla-era towns.
+  https://en.wikipedia.org/wiki/Silla
+5|Baekje
+  Successive Baekje royal centers followed by associated settlements/
+  archaeological localities, principally before 660 CE. Wiryeseong's exact
+  identification is disputed; Ungjin and Sabi are Gongju and Buyeo.
+  Iksan's royal role is debated. Buan denotes the associated ancient
+  settlement/production region, not a claimed capital.
+  https://whc.unesco.org/en/list/1477/
+  https://en.wikipedia.org/wiki/Baekje
+5|Mughals
+  Royal seats and major imperial towns. Shahjahanabad is the specifically
+  founded walled royal city, distinct from earlier Delhi urban nuclei
+  (including the Humayun/Sher Shah city), though now within modern Delhi.
+  https://en.wikipedia.org/wiki/Mughal_Empire
+  https://en.wikipedia.org/wiki/Shahjahanabad
+5|Timurids
+  Timurid royal/regional centers across different rulers and successor courts.
+  https://en.wikipedia.org/wiki/Timurid_Empire
+5|Poles
+  Late-medieval/early-modern Polish royal and commercial centers. Historic
+  Lwow is modern Lviv; naming does not make a modern territorial claim.
+  https://en.wikipedia.org/wiki/Kingdom_of_Poland_(1385%E2%80%931569)
+5|English
+  English royal and commercial towns. Westminster was a distinct royal/
+  administrative town beside the City of London, not a second spelling.
+  https://en.wikipedia.org/wiki/Kingdom_of_England
+  https://en.wikipedia.org/wiki/Westminster
+5|Irish
+  Late-medieval/early-modern Irish administrative, parliamentary and trading
+  towns, including Hiberno-Norse/Anglo-Norman foundations. Their inclusion
+  does not imply rule by a single independent Gaelic kingdom.
+  https://en.wikipedia.org/wiki/History_of_Ireland_(1169%E2%80%931536)
+  https://en.wikipedia.org/wiki/Confederate_Ireland
+5|Scottish
+  Scottish royal/parliamentary and major burgh centers; Scone ceremonial.
+  https://en.wikipedia.org/wiki/Kingdom_of_Scotland
+5|Holy Romans
+  Imperial coronation/election/diet cities and major centers. No permanent
+  national capital; itinerant imperial court and autonomous imperial cities.
+  https://en.wikipedia.org/wiki/Holy_Roman_Empire
+5|Austrians
+  Habsburg Austrian royal/ducal and major regional towns, distinct from the
+  nineteenth-century Austrian list. Not all were sovereign capitals.
+  https://en.wikipedia.org/wiki/Archduchy_of_Austria
+  https://en.wikipedia.org/wiki/Inner_Austria
+5|Polish-Lithuanians
+  Commonwealth royal/parliamentary and major commercial centers; Grodno's
+  principal Sejm role became later than this slot. Shared Polish/Lithuanian
+  names are intentional historical overlap, not a forced fallback.
+  https://en.wikipedia.org/wiki/Polish%E2%80%93Lithuanian_Commonwealth
+5|Genoans
+  Genoa and major Genoese/Ligurian or overseas settlements. Caffa is Feodosia,
+  Pera the historic Genoese colony at Galata. Not modern national claims.
+  https://en.wikipedia.org/wiki/Republic_of_Genoa
+  https://en.wikipedia.org/wiki/Genoese_colonies
+5|Venitians
+  Interpreted as Venetian Republic. Lagoon settlements and mainland/Adriatic
+  possessions; Zara is the historical Venetian name of Zadar.
+  https://en.wikipedia.org/wiki/Republic_of_Venice
+5|Sicilians
+  Sicily's royal, port and inland towns. The island and mainland kingdom's
+  changing dynastic titles are not used to invent a distinct "Sicilian race".
+  https://en.wikipedia.org/wiki/Kingdom_of_Sicily
+5|Spanish
+  Royal court seats and major cities; the court moved before settling in
+  Madrid in 1561. Cities predate the unified Spanish monarchy.
+  https://en.wikipedia.org/wiki/Habsburg_Spain
+  https://en.wikipedia.org/wiki/History_of_Madrid
+5|French
+  French royal and major commercial cities; Tours had important court roles
+  during periods when Paris was not held by the king.
+  https://en.wikipedia.org/wiki/Kingdom_of_France
+5|Mamluks
+  Cairo and Syrian/Egyptian provincial centers of the Mamluk sultanate;
+  Tripoli here is Lebanon, not Libya.
+  https://en.wikipedia.org/wiki/Mamluk_Sultanate
+5|Ottomans
+  Successive royal seats and major Ottoman towns. Istanbul is the familiar
+  name of the city also widely called Constantinople during this period.
+  https://en.wikipedia.org/wiki/Ottoman_Empire
+5|Medri Bahri
+  Eritrean highland/coastal political/trading settlements. Debarwa was the
+  Bahr Negash's main seat. Massawa/Hirgigo changed Ottoman/local control;
+  Tsazega's strongest documented political prominence is later than era 5.
+  https://en.wikipedia.org/wiki/Medri_Bahri
+  https://en.wikipedia.org/wiki/Debarwa
+  https://en.wikipedia.org/wiki/Hirgigo
+  https://en.wikipedia.org/wiki/Tsazega
+5|Abbasids
+  Baghdad, Samarra, Raqqa and major Iraqi urban centers; chiefly eighth-
+  thirteenth-century caliphal history, earlier than much of this slot.
+  https://en.wikipedia.org/wiki/Abbasid_Caliphate
+5|Songhai
+  Imperial Songhai political and Niger/Saharan trading centers. Kukiya is a
+  historically recorded earlier center; its exact site/equation is uncertain.
+  Control of Walata and Agadez varied.
+  https://en.wikipedia.org/wiki/Songhai_Empire
+  https://en.wikipedia.org/wiki/Kukiya
+5|Rozvi
+  Rozvi-associated stone-town centers, mainly seventeenth-eighteenth
+  centuries, later than much of era 5. Khami is an inherited Torwa center;
+  not every stone ruin was built by a Rozvi ruler. Manyanga is the
+  Zimbabwean site associated with the Mambo, not the Congolese place.
+  https://en.wikipedia.org/wiki/Rozvi_Empire
+  https://en.wikipedia.org/wiki/Danangombe
+  https://en.wikipedia.org/wiki/Naletale
+  https://link.springer.com/article/10.1007/s41636-020-00259-z
+  https://en.wikipedia.org/wiki/Manyanga
+
+ERA 6 -- Early Modern Era
+-------------------------
+6|Bahians
+  Explicit interpretation: colonial Bahia in Brazil, not an independent
+  Bahian ancient civilization. Salvador was the colonial capital; other
+  towns are actual Bahian settlements. Does not celebrate plantation slavery.
+  https://en.wikipedia.org/wiki/History_of_Bahia
+  https://en.wikipedia.org/wiki/Salvador,_Bahia
+  https://en.wikipedia.org/wiki/Cachoeira
+6|New Spanish
+  Viceroyalty of New Spain's Mexican urban heartland. Valladolid here is
+  present-day Morelia, not Valladolid in Spain.
+  https://en.wikipedia.org/wiki/New_Spain
+6|Louisianans
+  French/Spanish colonial Louisiana political/river towns. Mobile and
+  Biloxi served as early administrative seats; not all are in today's
+  US state of Louisiana.
+  https://en.wikipedia.org/wiki/Louisiana_(New_France)
+6|Comanche
+  Named Comanche camp/canyon localities documented in nineteenth-century
+  campaigns, NOT cities, permanent royal seats or translations invented
+  from English words. Nomadic Comanche bands had no single urban capital.
+  The specific recorded camps are later than this catalog slot.
+  https://www.tshaonline.org/handbook/entries/palo-duro-canyon-battle-of
+  https://www.tshaonline.org/handbook/entries/blanco-canyon-battle-of
+  https://en.wikipedia.org/wiki/Battle_of_Palo_Duro_Canyon
+6|Apache
+  Explicit broad Apache selection: Western Apache, Mescalero and Jicarilla
+  historical communities/agency settlements. Cibecue is a Native settlement;
+  the permanent agency/town forms of several others date to the later
+  nineteenth century, after era 6. Fort Apache is a colonial military/agency
+  settlement in Apache country, NOT an Apache-founded capital. No common
+  Apache capital or medieval state is implied.
+  https://en.wikipedia.org/wiki/Apache
+  https://en.wikipedia.org/wiki/Cibecue,_Arizona
+  https://en.wikipedia.org/wiki/Fort_Apache,_Arizona
+  https://en.wikipedia.org/wiki/Whiteriver,_Arizona
+  https://en.wikipedia.org/wiki/San_Carlos,_Arizona
+  https://en.wikipedia.org/wiki/Mescalero,_New_Mexico
+  https://en.wikipedia.org/wiki/Dulce,_New_Mexico
+6|Colonial Americans
+  British mainland colonial towns and revolutionary administrative centers.
+  Not a claim that the colonies shared one capital before independence.
+  https://en.wikipedia.org/wiki/Thirteen_Colonies
+  https://en.wikipedia.org/wiki/List_of_capitals_in_the_United_States
+6|Northwest Tribes
+  Explicit narrow interpretation: Haida historic villages on Haida Gwaii,
+  consistent with the catalog's HAIDA provenance. This is NOT a substitute
+  list for every Pacific Northwest people. Ninstints is SGang Gwaay Llnagaay;
+  Skedans is K'uuna; Tanu is T'aanuu. No Haida-wide capital.
+  https://whc.unesco.org/en/list/157/
+  https://en.wikipedia.org/wiki/List_of_Haida_villages
+6|Haudenosaunee
+  Confederacy council and constituent-nation towns, plus distinct St Lawrence
+  communities. Onondaga represents the central council fire, not a European-
+  style national capital. Ganondagan/Gannagaro are one town, listed once.
+  https://en.wikipedia.org/wiki/Iroquois
+  https://ganondagan.org/
+  https://en.wikipedia.org/wiki/Kanesatake
+6|Inuit
+  Explicit regional selection: Greenland/Labrador Inuit communities, many
+  with eighteenth-century colonial/mission town establishments on older
+  occupation landscapes. NOT all Inuit regions and no pan-Inuit capital.
+  Modern Indigenous toponyms are preferred for Greenland communities.
+  https://en.wikipedia.org/wiki/Qeqertarsuaq
+  https://en.wikipedia.org/wiki/Ilulissat
+  https://en.wikipedia.org/wiki/Sisimiut
+  https://en.wikipedia.org/wiki/Nain,_Newfoundland_and_Labrador
+  https://en.wikipedia.org/wiki/Okak,_Newfoundland_and_Labrador
+  https://en.wikipedia.org/wiki/Hopedale,_Newfoundland_and_Labrador
+6|Hawaiins
+  Interpreted as the Hawaiian kingdom/chiefdoms. Lahaina/Honolulu were royal
+  seats; Kailua-Kona is on Hawaii Island, Kailua on Oahu. Waimea here is
+  Kauai's historic settlement, not the identically named Hawaii Island town.
+  https://en.wikipedia.org/wiki/Hawaiian_Kingdom
+  https://en.wikipedia.org/wiki/History_of_Hawaii
+  https://en.wikipedia.org/wiki/Waimea,_Kauai_County,_Hawaii
+6|Qin
+  Qin state/empire royal centers and conquered Warring States capitals.
+  Third-century BCE, not an early-modern dynasty; inherited catalog slot
+  retained. Yong, Yueyang and Liyang are distinct sites, not invented aliases.
+  https://en.wikipedia.org/wiki/Qin_(state)
+  https://en.wikipedia.org/wiki/Qin_dynasty
+6|Joseon
+  Joseon royal and major provincial/fortified towns. Hanseong is Seoul.
+  https://en.wikipedia.org/wiki/Joseon
+6|Yedo
+  Explicit interpretation: Edo/Tokugawa Japan. Yedo is a historical spelling
+  of Edo, not a separate civilization; Edo is the shogunal seat and Kyoto
+  the imperial court. Other major castle/port towns follow.
+  https://en.wikipedia.org/wiki/Edo_period
+6|Maratha
+  Maratha royal/Peshwa and major branch-state centers. Jinji was a temporary
+  royal refuge/seat; Thanjavur and Nagpur represent distinct Maratha branches.
+  https://en.wikipedia.org/wiki/Maratha_Empire
+6|Georgians
+  Eastern/western Georgian kingdom and regional centers. Not every town was
+  under one Georgian state throughout Ottoman/Persian/Russian interventions.
+  https://en.wikipedia.org/wiki/Kingdom_of_Kartli-Kakheti
+  https://en.wikipedia.org/wiki/Kingdom_of_Imereti
+6|Russians
+  Tsardom/imperial capitals and major frontier, port and regional towns.
+  https://en.wikipedia.org/wiki/Tsardom_of_Russia
+  https://en.wikipedia.org/wiki/Russian_Empire
+6|Dutch
+  Dutch Republic. The Hague governmental seat, Amsterdam commercial center;
+  not six former national capitals.
+  https://en.wikipedia.org/wiki/Dutch_Republic
+6|Habsburgs
+  Explicit interpretation: Austrian Habsburg hereditary lands/monarchy,
+  not the entire Spanish branch. Bratislava represents historical Pressburg/
+  Pozsony, Hungarian royal/diet center within the composite monarchy.
+  https://en.wikipedia.org/wiki/Habsburg_monarchy
+6|Brandenburg-Prussians
+  Brandenburg-Prussia and the early Kingdom of Prussia. Berlin and Konigsberg
+  principal seats; Stettin/Breslau historical period names for Szczecin/
+  Wroclaw, with no implication about modern sovereignty.
+  https://en.wikipedia.org/wiki/Brandenburg-Prussia
+  https://en.wikipedia.org/wiki/Kingdom_of_Prussia
+6|Austro-Hungarians
+  Explicit interpretation: dual monarchy's Austrian/Hungarian urban network.
+  Austria-Hungary dates 1867-1918, later than this catalog slot. No fictional
+  seventeenth-century dual monarchy is asserted.
+  https://en.wikipedia.org/wiki/Austria-Hungary
+6|Tuscans
+  Grand Duchy of Tuscany political, port and regional towns.
+  https://en.wikipedia.org/wiki/Grand_Duchy_of_Tuscany
+6|Sardinians
+  Explicit interpretation: Kingdom of Sardinia/Savoy composite realm, not
+  only ethnic Sardinians. Cagliari was the island seat; Turin the mainland
+  royal capital after the Savoy acquisition. Chambery is Savoy's older
+  dynastic center. Does not make Turin a city on the island of Sardinia.
+  https://en.wikipedia.org/wiki/Kingdom_of_Sardinia_(1720%E2%80%931861)
+6|Portuguese
+  Lisbon and Rio de Janeiro were successive royal court seats (Rio 1808-21);
+  remaining entries are major Portuguese towns.
+  https://en.wikipedia.org/wiki/Kingdom_of_Portugal
+  https://en.wikipedia.org/wiki/Transfer_of_the_Portuguese_court_to_Brazil
+6|Safavids
+  Successive Safavid capitals and important Iranian urban centers.
+  https://en.wikipedia.org/wiki/Safavid_Iran
+6|Hejaz
+  Explicit regional interpretation: western Arabian pilgrimage/oasis/port
+  network, not one dynasty. Mecca is the principal religious/sharifian
+  center; other towns have independent local histories.
+  https://en.wikipedia.org/wiki/Hejaz
+6|Ayubids
+  Interpreted as Ayyubid family states, c. 1171-1260 with longer survival of
+  some branches, NOT an early-modern empire. Cairo/Damascus/Aleppo are
+  principal courts; Mayyafariqin a distinct branch seat.
+  https://en.wikipedia.org/wiki/Ayyubid_dynasty
+6|Morrocans
+  Interpreted as Morocco. Royal seats and major trading towns across
+  changing dynasties; not all were simultaneous capitals.
+  https://en.wikipedia.org/wiki/History_of_Morocco
+6|Algerians
+  Regency of Algiers' capital, beylik and commercial centers. Oran changed
+  Spanish/Algerian control; no uninterrupted possession is implied.
+  https://en.wikipedia.org/wiki/Regency_of_Algiers
+6|Tripoli
+  Explicit interpretation: Regency of Tripoli/Tripolitania and its Libyan
+  hinterland, NOT Tripoli in Lebanon. Murzuq/Ghadames are caravan centers
+  with changing degrees of Ottoman/Tripolitanian control.
+  https://en.wikipedia.org/wiki/Ottoman_Tripolitania
+  https://en.wikipedia.org/wiki/Karamanli_dynasty
+6|Swahili
+  Distinct Swahili coast city-states and later Zanzibar-linked centers,
+  NOT one Swahili empire. Kilwa Kisiwani is the historic island city.
+  https://en.wikipedia.org/wiki/Swahili_coast
+  https://whc.unesco.org/en/list/144/
+6|Kongolese
+  Explicit interpretation: Kingdom of Kongo, not all modern Congo Basin
+  peoples or today's two Congo republics. Mbanza Kongo and documented
+  provincial mbanza centers; Soyo had an increasingly independent history.
+  Ngongo Mbata is distinct from Mbanza Mbata; Mpinda was Soyo's port.
+  "Mbanza" is part of attested town names, not a generated prefix rule.
+  https://en.wikipedia.org/wiki/Kingdom_of_Kongo
+  https://en.wikipedia.org/wiki/Nsundi
+  https://www.antiquity.ac.uk/projgall/clist347
+  https://fr.wikipedia.org/wiki/Site_arch%C3%A9ologique_de_Ngongo_Mbata
+  https://en.wikipedia.org/wiki/Soyo
+  https://whc.unesco.org/en/list/1511/
+
+ERA 7 -- Late Modern Era
+------------------------
+7|Gran Columbians
+  Interpreted as Gran Colombia, 1819-1831. Bogota the capital; Angostura the
+  earlier congressional/republican center; major constituent-region cities.
+  https://en.wikipedia.org/wiki/Gran_Colombia
+7|Brazillians
+  Interpreted as imperial/early republican Brazil, not an invented spelling
+  of another people. Rio was national capital; Salvador a former colonial
+  capital and major center. Brasilia (1960) deliberately absent here.
+  https://en.wikipedia.org/wiki/Empire_of_Brazil
+7|Mexicans
+  Nineteenth/early twentieth-century Mexico. Queretaro/Veracruz had temporary
+  governmental roles at different times; not all entries were capitals.
+  https://en.wikipedia.org/wiki/History_of_Mexico
+7|Texans
+  Explicit interpretation: Republic of Texas (1836-1845). Recorded
+  convention, provisional and permanent government seats, not an invented
+  ethnic civilization. Harrisburg here is the historic Texas settlement.
+  https://www.tshaonline.org/handbook/entries/capitals
+  https://en.wikipedia.org/wiki/Republic_of_Texas
+7|American Unionists
+  Explicit interpretation: US federal/Union side during the Civil War.
+  Washington federal capital, then major Union cities/industrial centers;
+  not Unionist communities outside the US or a separate ancient nation.
+  https://en.wikipedia.org/wiki/Union_(American_Civil_War)
+7|American Southerners
+  Explicit interpretation: US South with Civil War-era Confederate political
+  centers, consistent with the paired Unionist roster entry. Richmond,
+  Montgomery and Danville were government seats; other names are regional
+  cities. Not every Southerner supported secession; the label includes
+  enslaved and free Black residents and Southern Unionists. This list
+  documents places, not approval of slavery or the Confederacy.
+  https://en.wikipedia.org/wiki/Confederate_States_of_America
+  https://en.wikipedia.org/wiki/Southern_United_States
+7|Oceti Sakowin
+  Seven Council Fires/Dakota-Lakota confederacy. Named nineteenth-century
+  reservation/agency communities across constituent peoples, not cities of
+  a unified state. No sole national capital. Fort Yates is the Standing Rock
+  agency town; colonial agency names are not represented as ancient names.
+  https://en.wikipedia.org/wiki/Sioux
+  https://en.wikipedia.org/wiki/Fort_Yates,_North_Dakota
+  https://en.wikipedia.org/wiki/Pine_Ridge,_South_Dakota
+  https://en.wikipedia.org/wiki/Rosebud,_South_Dakota
+  https://en.wikipedia.org/wiki/Lower_Brule,_South_Dakota
+  https://en.wikipedia.org/wiki/Fort_Thompson,_South_Dakota
+  https://en.wikipedia.org/wiki/Santee,_Nebraska
+7|Austrailians
+  Interpreted as colonial/federated Australia. Melbourne was the federal
+  parliamentary seat through 1927. Canberra was named and founded in 1913
+  but parliament moved there only AFTER the era's 1925 endpoint.
+  https://en.wikipedia.org/wiki/History_of_Australia_(1788%E2%80%931850)
+  https://en.wikipedia.org/wiki/History_of_Canberra
+7|Khmer
+  Explicit era-sensitive interpretation: nineteenth/early twentieth-century
+  Cambodian kingdom/protectorate, not Angkor retroactively used as the
+  functioning capital. Phnom Penh and Oudong were successive royal seats.
+  https://en.wikipedia.org/wiki/French_protectorate_of_Cambodia
+7|Koreans
+  Late Joseon/Korean Empire and early twentieth-century major Korean towns.
+  Seoul is the court/administrative center; not one city list per modern
+  partition. Busan, Incheon and Wonsan were important treaty ports.
+  https://en.wikipedia.org/wiki/Korean_Empire
+7|Meiji
+  Explicit interpretation: Japan during the Meiji period. Tokyo the new
+  imperial seat; Kyoto the former court. Not an ethnonym or separate people.
+  https://en.wikipedia.org/wiki/Meiji_era
+7|Napalese
+  Interpreted as Nepal. Kathmandu national seat, other former valley/royal
+  centers and important nineteenth-century towns. No invented Himalayan names.
+  https://en.wikipedia.org/wiki/Kingdom_of_Nepal
+7|Turks
+  Late Ottoman/early republican Turkey. Istanbul imperial and Ankara
+  republican seats. Does not imply all Ottoman inhabitants were ethnic Turks.
+  https://en.wikipedia.org/wiki/History_of_the_Ottoman_Empire
+  https://en.wikipedia.org/wiki/History_of_the_Republic_of_Turkey
+7|Austrians
+  Nineteenth/early twentieth-century Austrian urban network. Vienna first;
+  Salzburg was incorporated in 1816. Distinct from the era 5 Austrian list.
+  https://en.wikipedia.org/wiki/Austrian_Empire
+  https://en.wikipedia.org/wiki/First_Austrian_Republic
+7|British
+  United Kingdom's nineteenth/early twentieth-century political/industrial
+  centers, including Dublin during the pre-1922 union, not a modern claim.
+  https://en.wikipedia.org/wiki/United_Kingdom_of_Great_Britain_and_Ireland
+7|Prussians
+  Kingdom/Free State of Prussia's major cities, using period names.
+  Not ancient Baltic Prussian settlements or contemporary border claims.
+  https://en.wikipedia.org/wiki/Kingdom_of_Prussia
+7|Swiss
+  Confederation's federal/cantonal and major commercial centers. Bern is
+  officially the federal city, not a constitutional "capital of Switzerland".
+  https://en.wikipedia.org/wiki/Switzerland
+7|Italians
+  Unified Italy's successive capitals and major cities. Rome, Turin and
+  Florence were successive national seats, not simultaneous capitals.
+  https://en.wikipedia.org/wiki/Kingdom_of_Italy
+7|Belgians
+  Independent Belgium's capital and major provincial/industrial towns.
+  https://en.wikipedia.org/wiki/History_of_Belgium
+7|Afsharids
+  Nader Shah/Afsharid Iran's royal, military and provincial centers,
+  principally 1736-1796, earlier than this catalog slot. Mashhad royal seat,
+  Kalat fortified treasury/residence; not a nineteenth-century Afsharid state.
+  https://en.wikipedia.org/wiki/Afsharid_Iran
+  https://en.wikipedia.org/wiki/Kalat-e_Naderi
+7|Pakistanis
+  Explicit geographical/cultural interpretation: major urban centers of the
+  region that became Pakistan in 1947. No nineteenth-century Pakistani state
+  or Islamabad (founded 1960) is invented. Lahore first as a major historical
+  regional capital, not a claimed capital of pre-1947 Pakistan.
+  https://en.wikipedia.org/wiki/History_of_Pakistan
+  https://en.wikipedia.org/wiki/British_Raj
+7|Bani Khalid
+  Eastern Arabian Bani Khalid emirate's oasis/coastal network. Al-Mubarraz
+  and Hofuf are closely linked but distinct settlements of al-Ahsa.
+  Sources differ on seat terminology, so both are major political centers,
+  not a confidently reconstructed succession. Qatif/Tarut/Jubail are
+  regional settlements with changing control, not tribal-founded capitals.
+  Principal emirate mainly seventeenth/eighteenth century, with later revival.
+  https://en.wikipedia.org/wiki/Bani_Khalid_Emirate
+  https://en.wikipedia.org/wiki/Bani_Khalid
+  https://en.wikipedia.org/wiki/Al-Mubarraz
+  https://en.wikipedia.org/wiki/Hofuf
+  https://en.wikipedia.org/wiki/Qatif
+  https://en.wikipedia.org/wiki/Tarout_Island
+  https://en.wikipedia.org/wiki/Jubail
+7|Ethiopians
+  Imperial royal seats and major regional centers, across nineteenth-century
+  political changes. Addis Ababa was founded in 1886; older seats follow.
+  https://en.wikipedia.org/wiki/Ethiopian_Empire
+7|Zulu
+  Successive named royal homesteads/izigodlo settlements, not six large cities.
+  Bulawayo here is Shaka's royal homestead in KwaZulu-Natal, NOT the later
+  Ndebele city in Zimbabwe. Gibixhegu belongs to Shaka's early royal sequence.
+  https://en.wikipedia.org/wiki/Zulu_Kingdom
+  https://en.wikipedia.org/wiki/Shaka
+  https://en.wikipedia.org/wiki/KwaBulawayo
+  https://en.wikipedia.org/wiki/KwaDukuza
+  https://en.wikipedia.org/wiki/UMgungundlovu
+  https://en.wikipedia.org/wiki/Mpande
+  https://www.battlefieldsroute.co.za/place/mpandes-grave-nodwengu-museum/
+
+ERA 8 -- Early Contemporary Era
+--------------------------------
+The following are historical twentieth-century political/urban networks.
+Unless a note says otherwise, the first entry is the national administrative
+seat, followed by former/alternative seats where appropriate and then major
+cities. Inclusion documents the period's settlements, not endorsement of
+political regimes, colonial borders, annexations or modern sovereignty claims.
+
+8|Chileans
+  Santiago capital; Valparaiso major port (not claimed as the 1925-75 seat
+  of Congress, whose later move was in 1990).
+  https://en.wikipedia.org/wiki/Chile
+8|Argentinians
+  Buenos Aires capital; major regional/industrial cities.
+  https://en.wikipedia.org/wiki/Argentina
+8|Peruvians
+  Lima capital; Cusco historical Inca center and major regional city.
+  https://en.wikipedia.org/wiki/Peru
+8|Panamanians
+  Panama City capital; Santiago is Santiago de Veraguas, not Chile.
+  https://en.wikipedia.org/wiki/Panama
+8|Haitians
+  Port-au-Prince capital; Cap-Haitien former northern royal/colonial center.
+  https://en.wikipedia.org/wiki/Haiti
+8|Dominicans
+  Dominican Republic, NOT Dominica. Santo Domingo was officially named
+  Ciudad Trujillo in 1936-1961; the enduring city name is used, not two towns.
+  https://en.wikipedia.org/wiki/Dominican_Republic
+8|Cubans
+  Havana capital; Santiago former colonial seat and major regional center.
+  https://en.wikipedia.org/wiki/Cuba
+8|United States
+  Washington federal capital; "Washington" means Washington, DC, not the state.
+  https://en.wikipedia.org/wiki/United_States
+8|Canadians
+  Ottawa federal capital; Quebec City is not the province as a settlement.
+  https://en.wikipedia.org/wiki/Canada
+8|Indonesians
+  Jakarta capital; Yogyakarta served as revolutionary capital (1946-49).
+  Makassar uses its long-standing name, not a separate Ujung Pandang entry.
+  https://en.wikipedia.org/wiki/Indonesia
+  https://en.wikipedia.org/wiki/Yogyakarta
+8|Filipinos
+  Manila and Quezon City were successive/alternative official national seats;
+  the latter was capital 1948-1976. Other entries are major regional towns.
+  https://en.wikipedia.org/wiki/Philippines
+  https://en.wikipedia.org/wiki/Capital_of_the_Philippines
+8|New Zealanders
+  Wellington capital; Auckland former capital and largest urban center.
+  https://en.wikipedia.org/wiki/New_Zealand
+8|Chinese
+  PRC/Republican mainland Chinese political and urban centers. Beijing,
+  Nanjing and wartime Chongqing had different governments/periods as seats.
+  Beijing was also called Beiping in part of this period, not a second town.
+  https://en.wikipedia.org/wiki/History_of_the_Republic_of_China
+  https://en.wikipedia.org/wiki/History_of_the_People%27s_Republic_of_China
+8|Taiwanese
+  Taiwan's actual urban network, across Japanese and post-1945 ROC rule.
+  Taipei administrative seat; Tainan former regional/imperial-era center.
+  This is not an assertion about Taiwan's disputed international status.
+  https://en.wikipedia.org/wiki/History_of_Taiwan_(1945%E2%80%93present)
+  https://en.wikipedia.org/wiki/List_of_cities_in_Taiwan
+8|Vietnamese
+  Hanoi and Saigon were seats of different twentieth-century governments;
+  Hue the former imperial court. Saigon is the period name (renamed 1976).
+  https://en.wikipedia.org/wiki/History_of_Vietnam
+8|Japanese
+  Tokyo administrative/imperial seat; Kyoto former imperial capital.
+  Hiroshima documents a real city, not only the 1945 bombing.
+  https://en.wikipedia.org/wiki/Japan
+8|Thai
+  Bangkok capital; Ayutthaya former royal center and an inhabited modern town.
+  https://en.wikipedia.org/wiki/Thailand
+8|Indians
+  New Delhi the administrative capital from 1931; the older Delhi urban
+  nucleus is distinct though now part of the same metropolis. Bombay,
+  Calcutta, Madras and Bangalore use common period English names.
+  Hyderabad here is India, not the Pakistani city in the Pakistanis list.
+  https://en.wikipedia.org/wiki/India
+  https://en.wikipedia.org/wiki/New_Delhi
+8|Bangladesh
+  Dhaka capital after independence; Mujibnagar provisional government
+  swearing-in center in 1971 (not an invented permanent capital).
+  Chittagong/Comilla retain common period English spellings.
+  https://en.wikipedia.org/wiki/History_of_Bangladesh
+  https://en.wikipedia.org/wiki/Mujibnagar
+8|Mongolians
+  Ulaanbaatar capital; Karakorum historical/archaeological royal center
+  rather than a twentieth-century capital. Darkhan founded 1961.
+  https://en.wikipedia.org/wiki/Mongolia
+  https://en.wikipedia.org/wiki/Darkhan_(city)
+8|Kazakstanis
+  Interpreted as Kazakhstan/Kazakh SSR. Alma-Ata and Kzyl-Orda were successive
+  republican capitals; other entries use Soviet-period names. Akmolinsk was
+  renamed Tselinograd in 1961 and became national capital only in 1997;
+  it is NOT promoted to a capital in this list's 1925-75 context.
+  https://en.wikipedia.org/wiki/Kazakh_Soviet_Socialist_Republic
+  https://en.wikipedia.org/wiki/History_of_Astana
+8|Soviets
+  Explicit interpretation: USSR's multi-republic urban network, NOT merely
+  Russia or ethnically Russian cities. Moscow federal capital; other entries
+  major republican/regional centers. Period English forms retained.
+  https://en.wikipedia.org/wiki/Soviet_Union
+8|United Kingdom
+  London UK seat and major constituent-country/regional cities. Belfast
+  represents Northern Ireland; Dublin is intentionally absent after 1922.
+  https://en.wikipedia.org/wiki/United_Kingdom
+8|Germans
+  German lands across Weimar, Nazi and postwar divided Germany. Berlin,
+  Bonn and Weimar had different capital/constitutional roles; Weimar hosted
+  the 1919 assembly, not the routine national government in 1925-75.
+  No duplicate "Berlin"/"East Berlin" city entries or modern annexation claims.
+  https://en.wikipedia.org/wiki/History_of_Germany
+8|San Marino
+  City of San Marino and attested castelli settlements, NOT invented
+  microstate metropolises. The English capital name is used for clarity.
+  https://en.wikipedia.org/wiki/Castelli_of_San_Marino
+8|Netherlanders
+  Interpreted as Netherlands. Amsterdam constitutional capital; The Hague
+  seat of government. Does not treat them as one city's alternative names.
+  https://en.wikipedia.org/wiki/Netherlands
+8|Israelis
+  Jerusalem governmental seat from 1949-50 and Tel Aviv early/interim
+  governmental center; international recognition and city boundaries are
+  disputed. List includes real towns, not claims of exclusive ethnic
+  ownership or a judgment on sovereignty.
+  https://en.wikipedia.org/wiki/Israel
+  https://en.wikipedia.org/wiki/Status_of_Jerusalem
+8|Palestinians
+  Palestinian historical urban communities, NOT a claim that all cities
+  belonged to one independent twentieth-century state. Jerusalem a major
+  political/religious center; Gaza the 1948 All-Palestine Government location.
+  Ramallah was an important town but its PA administrative-seat role is
+  AFTER this era (1990s); not claimed as a 1925-75 sovereign capital.
+  Jaffa is a historically important Palestinian Arab city.
+  https://en.wikipedia.org/wiki/Palestinians
+  https://en.wikipedia.org/wiki/All-Palestine_Government
+  https://en.wikipedia.org/wiki/History_of_Palestine
+8|Saudis
+  Saudi kingdom's capital, holy cities and major port/industrial towns.
+  https://en.wikipedia.org/wiki/Saudi_Arabia
+8|Afghanistanis
+  Interpreted as Afghanistan's multiethnic urban network, not one ethnicity.
+  Kabul capital; Kandahar former dynastic center and major southern city.
+  https://en.wikipedia.org/wiki/Kingdom_of_Afghanistan
+8|Iraqis
+  Iraq's multiethnic national and religious/regional urban centers.
+  https://en.wikipedia.org/wiki/Iraq
+8|Kurds
+  Historical Kurdish political/cultural centers across several states,
+  not a claim of a unified independent Kurdistan. Mahabad was the seat of
+  the short-lived 1946 republic. Sulaymaniyah/Erbil major Kurdish centers;
+  Erbil's contemporary autonomous-government role is later than this era.
+  All towns have mixed and changing populations; no exclusive ownership.
+  https://en.wikipedia.org/wiki/Republic_of_Mahabad
+  https://en.wikipedia.org/wiki/Kurdistan
+8|Arab-Egpytians
+  Interpreted as twentieth-century Egypt (catalog Wafdist provenance),
+  not ancient Egypt or an exclusive ethnic classification of its citizens.
+  Cairo national capital; major port, delta and upper Egyptian towns follow.
+  https://en.wikipedia.org/wiki/Kingdom_of_Egypt
+  https://en.wikipedia.org/wiki/History_of_republican_Egypt
+8|South Africans
+  Pretoria executive, Cape Town legislative and Bloemfontein judicial
+  centers, followed by major cities. Historical period spelling Port
+  Elizabeth (now Gqeberha). Naming does not endorse apartheid.
+  https://en.wikipedia.org/wiki/South_Africa
+  https://en.wikipedia.org/wiki/Union_of_South_Africa
+
+LIMITS
+------
+The source record cannot yield six securely identified cities for every
+prehistoric, mobile or ambiguously labelled roster entry. Short lists are
+intentional. Proxy archaeology is explicitly identified for Ouachita,
+Gojoseon, Na-Dene/Athabaskans and other nonstandard labels. Burial/ceremonial
+sites are not reclassified as capitals. Where an ancient name is attested
+but its location remains unknown (e.g. Awan, Kussara, Suvarnagiri), retaining
+the recorded toponym is different from fabricating a modern identification.
+These lists cannot repair the roster's chronology without changing user data.
+They provide authentic names for that roster while making the mismatches
+visible. Related successor lists intentionally share historically legitimate
+cities; no global uniqueness or universal fallback is applied.

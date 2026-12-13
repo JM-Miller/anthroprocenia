@@ -1,0 +1,572 @@
+ANTHROPROCENIA STANDALONE CIVILIZATION KITS
+=========================================
+
+Scope and historical caveats
+----------------------------
+252 separately selectable civilizations in nine eras (IDs 0 through 8).
+Counts: 21, 27, 27, 25, 29, 34, 31, 24, 34.
+49 entries adapt named mod content; 203 have newly authored kit names/themes.
+Every slash-separated roster name is a separate choice. Only the repeated
+Lithuanians entry inside Early Medieval was deduplicated. Austrians in two
+different eras remain different choices with different kits and IDs.
+
+These are original/adapted prototype kits, NOT copies of native game rules and
+NOT claims of Civilization VII effect parity. No native game files or art were
+copied. Numerical values here are newly authored for the standalone economy.
+Historical labels, archaeology, languages and political institutions cannot be
+reduced to these bonuses; numbers are gameplay choices, not historical rankings.
+Warfare-themed entries are not endorsements of governments or conquest.
+
+The requested chronology is intentionally retained even where names or themes
+are anachronistic (for example Scythians, Moche, Mauryans, Gupta, Silla, Qin,
+Ayubids, Pakistanis). Archaeological assemblages, broad regional umbrellas,
+living peoples, cities and modern states are all selectable because the
+requested roster mixes these categories. This does not claim statehood,
+continuous national descent, a documented ancient army, or a historical
+transition from one selectable civilization to another. Xia is a traditional
+dynastic label; its relationship to Erlitou is not established by this kit.
+Plano, Jomon, Nok and similar archaeological labels do not denote known unified
+states. Caralan defenders are an explicit gameplay abstraction.
+
+All requested display spellings are preserved, including Harrapans,
+Caananites, Phoenecians, Isrealites, Achaemanids, Sassainians, Venitians,
+Hawaiins, Morrocans, Brazillians, Austrailians, Napalese, Kazakstanis and
+Arab-Egpytians. "Northwest Tribes" and other broad umbrellas do not collapse
+distinct living nations into a historical single polity. Its cedar themes are
+adapted specifically from the mod's Haida entry, not asserted for every people
+of that region. Likewise Phoenecians draws on the particular Tyre kit, Eire on
+the mod's later Eire kit, and Kainenkehaka on its Mohawk kit. Reuse across
+requested periods is adaptation, not a claim that equipment belongs to that
+period. Perahu and Galea Sottile naval concepts become land Guard replacements;
+no naval movement, ocean access, transport or ship simulation is implied.
+
+API, identifiers and dates
+-------------------------
+Namespace: Anthro.Core
+public sealed record KitBonus(
+    int Gold=0, int Food=0, int Science=0, int Production=0,
+    int Attack=0, int Healing=0, int FounderDiscount=0,
+    int GuardDiscount=0, int RoadDiscount=0);
+public sealed record CivilizationDefinition(
+    string Id, string Name, int EraId, string AbilityName,
+    string UniqueUnitName, string UniqueBuildingName, string TraditionName,
+    KitBonus Ability, KitBonus Unit, KitBonus Building, KitBonus Tradition,
+    string Provenance);
+public sealed record EraDefinition(
+    int Id, string Name, int StartYear, int EndYear,
+    IReadOnlyList<CivilizationDefinition> Civilizations);
+public static class CivilizationCatalog {
+    public static IReadOnlyList<EraDefinition> Eras {get;}
+    public static CivilizationDefinition Get(string id);
+    public static int EraForYear(int year);
+}
+
+Lists are read-only and records immutable. Get uses exact, case-sensitive ASCII
+IDs and throws an informative ArgumentException with parameter "id" for any
+unknown ID, including null/empty input.
+An ID is "e" + era ID + "-" + the lowercase, de-accented, hyphenated display
+name: e0-caralans, e4-dine, e5-austrians, e7-austrians,
+e8-united-states, e8-arab-egpytians. IDs do not depend on roster positions.
+All four component labels are civilization-qualified:
+Name + ": " + the component label listed below. Thus every ability, Guard
+replacement, building and tradition has a distinct catalog label even if a
+historical concept recurs. For example "Caralans: Cotton and Anchovies".
+
+Era ID | Name                     | Display dates            | Internal years | Count
+0      | Early Ancient Era        | 4200 BC to 2800 BC        | -4199,-2799    | 21
+1      | Late Ancient Era         | 2800 BC to 1600 BC        | -2799,-1599    | 27
+2      | Early Classical Era      | 1600 BC to 450 BC         | -1599,-449     | 27
+3      | Late Classical Era       | 450 BC to AD 650          | -449,650       | 25
+4      | Early Medieval Era       | AD 650 to AD 1350         | 650,1350       | 29
+5      | Late Medieval Era        | AD 1350 to AD 1650        | 1350,1650      | 34
+6      | Early Modern Era         | AD 1650 to AD 1825        | 1650,1825      | 31
+7      | Late Modern Era          | AD 1825 to AD 1925        | 1825,1925      | 24
+8      | Early Contemporary Era   | AD 1925 to AD 1975        | 1925,1975      | 34
+
+Start inclusive, end exclusive, except the final AD 1975 is included.
+EraForYear selects the successor at every boundary, and clamps earlier/later
+years to eras 0/8. Internal astronomical years include 0, meaning 1 BC:
+there is no historical display year zero. The catalog does not format dates.
+
+Working bonuses and inheritance
+-------------------------------
+All numbers are flat additions or absolute price reductions, NOT percentages.
+Positive food/gold/science/production are economy additions; Attack and Healing
+are combat/healing additions; FounderDiscount, GuardDiscount and RoadDiscount
+reduce the corresponding standalone work/road prices. Existing parent
+integration determines placement, collection and clamping of costs.
+No hidden terrain condition, culture, happiness, movement, defense-only attack,
+trade slot, range, conversion, resource creation or historical special rule is
+promised. A label mentioning canals or cavalry does not add an extra effect.
+
+Ability is the selected civilization's active bonus. A unique building costs
+14 work in the parent and applies its Building bonus, not its Ability bonus.
+Recruitment produces the civilization's named Guard replacement, retaining its
+civilization identity and Unit bonus. Unit bonuses contain only Attack,
+Healing and/or GuardDiscount. Buildings contain only economy yields.
+Existing buildings and recruited unique units keep their original kits after
+selection of a successor.
+
+The parent automatically retains the outgoing civilization's Tradition at
+successor selection; it is not a timed effect, a manually slotted card, or the
+entire outgoing ability/building bonus. Traditions from successive selections
+are inherited by the campaign. The catalog supplies their numerical values;
+it does not itself mutate campaign state or implement inheritance.
+
+Individual yield fields are 0..3, Attack 0..12, Healing 0..5 and discounts 0..4.
+Every component has a positive effect. The ordered combination
+(Ability, Unit, Building, Tradition) is numerically different for every one of
+the 252 civilizations, not merely differently named. Individual components may
+share a profile. No hash, random number or name-derived balancing is used.
+The economic, military and legacy profiles below are intentional templates.
+Their exact values are normative; omitted fields are ZERO. Each roster row
+specifies all three profile keys, so every entry's exact four working bonuses
+can be read directly without consulting code.
+
+ECONOMIC PROFILES: key | Ability bonus | unique Building bonus
+river      | Food+2 RoadDiscount+1          | Food+1 Production+1
+coast      | Food+1 Gold+1                  | Gold+2
+terrace    | Food+2 Production+1            | Food+2
+forest     | Food+1 FounderDiscount+1       | Production+2
+pasture    | Food+2 GuardDiscount+1         | Food+1 Gold+1
+steppe     | Attack+2 FounderDiscount+1     | Food+2
+craft      | Production+2 Gold+1            | Production+2
+monument   | Production+2 Science+1         | Science+1 Production+1
+scholar    | Science+2 Food+1               | Science+2
+scribe     | Science+1 Gold+1               | Science+1 Production+1
+trade      | Gold+2 RoadDiscount+1          | Gold+2
+caravan    | Gold+2 Healing+1               | Gold+1 Food+1
+naval      | Gold+1 Production+1            | Production+1 Gold+1
+island     | Food+1 FounderDiscount+2       | Food+1 Gold+1
+garden     | Food+2 Healing+1               | Food+2 Science+1
+council    | Food+1 GuardDiscount+2         | Food+1 Production+1
+law        | Gold+1 GuardDiscount+1         | Science+1 Gold+1
+forge      | Production+2 GuardDiscount+1   | Production+2 Gold+1
+cavalry    | Attack+3 RoadDiscount+1        | Food+1 Production+1
+fort       | Production+1 Healing+1        | Production+2 Food+1
+estate     | Food+1 Production+1            | Food+2 Gold+1
+urban      | Gold+1 Science+1               | Production+1 Science+1
+industry   | Production+3                   | Production+2 Science+1
+research   | Science+3                      | Science+2 Production+1
+republic   | Gold+1 FounderDiscount+1       | Science+1 Gold+2
+irrigation | Food+3                         | Food+1 Production+2
+archive    | Science+2 RoadDiscount+1       | Science+2 Gold+1
+commons    | Food+1 Healing+2               | Food+1 Production+2
+plains     | Food+1 RoadDiscount+2          | Gold+1 Production+1
+mining     | Gold+2 Production+1            | Production+2
+
+Regional/thematic intent: irrigated river communities emphasize food and
+shared construction; highland terraces emphasize food storage and labor;
+woodland households emphasize founding and timber production; pastoral
+communities emphasize food and affordable guards; steppe camps emphasize
+retinues and founding; coastal/island networks emphasize exchange and
+provisioning. Crafts, metallurgy and later industry emphasize production;
+scribal/scholarly/technical institutions emphasize science. Caravan hospitality
+and gardens use the supported healing abstraction, not terrain-specific
+bonuses. Prices and unit stats are deliberately modest across eras: a later era
+is not an automatic numerical superiority over an earlier civilization.
+
+MILITARY PROFILES: key | unique Guard replacement bonus
+watch      | Attack+2 Healing+1
+spear      | Attack+4 GuardDiscount+1
+bow        | Attack+5
+sling      | Attack+3 GuardDiscount+2
+retinue    | Attack+6
+rider      | Attack+7 Healing+1
+horsebow   | Attack+8
+shield     | Attack+3 Healing+3
+militia    | Attack+2 GuardDiscount+3
+veteran    | Attack+6 Healing+2
+rifle      | Attack+9
+regular    | Attack+8 GuardDiscount+1
+mountain   | Attack+5 Healing+3
+levy       | Attack+1 GuardDiscount+4
+marine     | Attack+7 Healing+2
+lancer     | Attack+8 Healing+1
+guard      | Attack+4 Healing+2
+volunteer  | Attack+5 GuardDiscount+2
+scout      | Attack+3 Healing+2
+hearth     | Attack+1 Healing+4
+arquebus   | Attack+7 GuardDiscount+1
+phalanx    | Attack+6 GuardDiscount+1
+pike       | Attack+5 Healing+1
+armor      | Attack+10 GuardDiscount+1
+
+The military keys describe balancing archetypes, not additional unit classes.
+For example a marine profile has no embarkation effect, mountain has no
+terrain access rule, horsebow has no movement/range effect, and armor grants no
+damage reduction. Healing means the implemented healing addition only.
+
+LEGACY PROFILES: key | automatically inherited Tradition bonus
+harvest    | Food+1
+stores     | Food+1 Production+1
+craft      | Production+1
+learning   | Science+1
+exchange   | Gold+1
+roads      | RoadDiscount+1 Gold+1
+settlers   | FounderDiscount+1 Food+1
+service    | GuardDiscount+1 Production+1
+remount    | GuardDiscount+2 Food+1
+care       | Healing+1 Food+1
+council    | Science+1 FounderDiscount+1
+records    | Science+1 Gold+1
+labor      | Production+1 RoadDiscount+1
+gardens    | Food+1 Science+1
+commons    | Food+2
+guild      | Production+1 Gold+1
+law        | Science+1 GuardDiscount+1
+veterans   | Attack+1 Healing+1
+credit     | Gold+2
+networks   | Science+1 RoadDiscount+1
+repair     | Healing+2
+supply     | GuardDiscount+1 Healing+1
+navigation | FounderDiscount+1 RoadDiscount+1
+assembly   | FounderDiscount+1 Gold+1
+logistics  | GuardDiscount+1 RoadDiscount+1
+metallurgy | Production+2
+medicine   | Science+1 Healing+1
+cavalry    | Attack+2 Food+1
+schools    | Science+2
+reciprocity| Gold+1 Healing+1
+
+Provenance key
+--------------
+NEW = newly authored names and historical-theme prototype. No native effects.
+A source key in the last column = adapted named original mod content, with
+fresh standalone numerical effects. Component names may be qualified,
+translated, made into a land Guard, or narrowed to fit this prototype.
+All rows, including adapted ones, use the exact profiles above, NOT the
+mod's native conditional rules. This document's new narratives and arithmetic
+do not make a claim about accuracy or effect parity of the original mod.
+
+Source keys resolve to these ACTUAL mod source files (both files per group):
+BASE:
+  tools\civilizations.json
+  tools\civilization-kits.json
+  CARALANS, JAVANESE, BRITONS, SUEBI, XIONGNU
+ANTIQUITY:
+  tools\civilizations-antiquity-additions.json
+  tools\civilization-kits-antiquity-additions.json
+  SCYTHIA, THRACE, GAELS, NORDIC, IBERIA, TYRE, NAHUATL,
+  ATHABASKANS, BELGAE, ALGONQUIN, PICTISH, INNU
+EXPLORATION:
+  tools\civilizations-exploration-additions.json
+  tools\civilization-kits-exploration-additions.json
+  IRELAND, TAINO, NAVAJO, LAKHOTA, FRANKS, LOMBARDS, RUS,
+  PAPAL_STATES, BYZANTIUM, ZIMBABWE, AZTEC, PUEBLO, MOHAWK,
+  AYUTTHAYA, TIMURIDS, CALEDONIA, VENICE, INUIT, DUTCH, FLORENCE
+MODERN:
+  tools\civilizations-modern-additions.json
+  tools\civilization-kits-modern-additions.json
+  APACHE, HAIDA, PORTUGAL, GRAN_COLOMBIA, BRAZIL, BELGIUM,
+  HAITI, DOMINICAN, INDONESIA, KAZAKH, AFGHANISTAN, WAFDIST_EGYPT
+
+Implementation context inspected:
+  tools\build-civilizations.py (loads the source name/theme and kit JSON)
+  anthroprocenia\data\civilizations-antiquity.sql (generated native replacements)
+  anthroprocenia\text\en_us\Civilizations.xml (generated localized native effects)
+The generated SQL/XML informed the adaptation boundary only: e.g. native
+defense-only strength, terrain yields and movement are not silently advertised
+as supported standalone effects.
+XIONGNU is the mod's compatibility key for its GoTurks/Gokturk kit, NOT an
+assertion that Xiongnu and Gokturks are the same people.
+Named broad or modern adapted entries preserve the user's requested display
+name, rather than silently replacing it with the source mod's different label.
+
+How to read the detailed roster
+-------------------------------
+Every line has nine pipe-separated columns:
+Civilization | Ability label | Guard replacement label | Building label |
+Tradition label | Economic profile | Military profile | Legacy profile | Source
+The final three profiles give the EXACT numerical bonuses for all four named
+components using the tables above. No unspecified bonuses exist.
+Example, Caralans:
+  Ability "Caralans: Cotton and Anchovies": Food+1, Gold+1.
+  Unit "Caralans: Coastal Slinger": Attack+3, GuardDiscount+2.
+  Building "Caralans: Platform Temple": Gold+2.
+  Tradition "Caralans: Cotton Cordage": Production+1, automatically inherited.
+  Source CARALANS means the BASE pair of source paths above; numerical
+  adaptation is newly authored, not the native Platform Temple's rules.
+
+ERA 0: EARLY ANCIENT ERA -- 4200 BC to 2800 BC -- 21 choices
+Caralans|Cotton and Anchovies|Coastal Slinger|Platform Temple|Cotton Cordage|coast|sling|craft|CARALANS
+Olmecs|Gulf Lowland Exchange|Basalt Court Guard|Basalt Workshop|River Portage|river|spear|roads|NEW
+Xinca|Pacific Foothill Gardens|Foothill Bow Guard|Seed Storehouse|Seasonal Reciprocity|garden|bow|reciprocity|NEW
+Plano|Bison Trail Knowledge|Plainview Spear Guard|Hideworking Lodge|Shared Hunts|plains|scout|commons|NEW
+Tuniit|Arctic Coastal Provision|Paleo-Arctic Watch|Stone Provision House|Cold Season Stores|commons|hearth|stores|NEW
+Malay|Straits of Exchange|Estuary Spear Guard|Mangrove Landing|Coastal Navigation|island|spear|navigation|NEW
+Xia|Bronze and River Memory|Erlitou Retainer|Bronze Casting Court|Channel Labor|forge|retinue|labor|NEW
+Jomon|Cord-Marked Communities|Forest Bow Watch|Pit-House Workshop|Woodland Foodways|forest|bow|gardens|NEW
+Harrapans|Measured Cities|Citadel Watch|Standard Weight House|Brick Standards|urban|watch|metallurgy|NEW
+Scythians|Herds Beyond the Horizon|Scythian Rider|Pastoral Encampment|Remount Herds|pasture|rider|remount|SCYTHIA
+Minoans|Courts Across the Sea|Palace Spear Guard|Pithos Magazine|Maritime Measures|naval|spear|records|NEW
+Celts|Fields of the Torc|Torc Spearband|Hilltop Smithy|Skilled Ironwork|craft|spear|metallurgy|NEW
+Germanic|Clearings and Kindreds|Clearing Spearband|Timber Homestead|Household Obligations|forest|spear|service|NEW
+Italics|Village and Hearth|Hill Village Levy|Hearth Granary|Communal Fields|estate|levy|harvest|NEW
+Millarense|Copper of the Southeast|Los Millares Sentinel|Copper Foundry|Shared Smelting|mining|shield|craft|NEW
+Artenacians|Flint Along the Rivers|Flint Bow Guard|Flint Knapping Hall|River Exchange|river|bow|exchange|NEW
+Caananites|Cedar and Coastal Markets|City Gate Spearman|Cedar Warehouse|Merchant Measures|trade|spear|records|NEW
+Elamites|Highlands and Lowlands|Susa Bow Guard|Administrative Storehouse|Plateau Correspondence|scribe|bow|networks|NEW
+Sumerians|Cities Between Rivers|City Spear Levy|Tablet House|Irrigation Accounts|irrigation|levy|records|NEW
+Aegyptians|Gift of the Flood|Riverbank Spear Guard|Flood Granary|Surveyors of the Fields|river|spear|learning|NEW
+Nok|Terracotta and Furnaces|Plateau Spear Watch|Terracotta Workshop|Furnace Knowledge|forge|watch|learning|NEW
+
+ERA 1: LATE ANCIENT ERA -- 2800 BC to 1600 BC -- 27 choices
+Moche|Canals of the North Coast|Moche Mace Guard|Adobe Canal House|Irrigator Cooperatives|irrigation|retinue|labor|NEW
+Nahuas|Fields and Painted Memory|Dart Defender|Painted Book House|Maize Stewardship|scribe|sling|harvest|NAHUATL
+Maya|Calendars of the Lowlands|Obsidian Spear Guard|Stela Workshop|Observing the Seasons|scholar|spear|gardens|NEW
+Ouachita|River Bend Communities|Ouachita Bow Guard|River Bend Granary|Shared Bottomlands|river|guard|commons|NEW
+Ancestral Pueblo|Mesa Storage Networks|Mesa Atlatl Guard|Masonry Storehouse|Runoff Knowledge|garden|sling|gardens|NEW
+Na-Dene|Northern Watersheds|Watershed Bow Guard|Winter Provision Lodge|Trail Partnerships|forest|scout|navigation|NEW
+Lapita|Voyages of Dentate Pottery|Lagoon Spear Guard|Pottery Landing House|Island Provisioning|island|watch|stores|NEW
+Shang|Bronze and Divination|Bronze Chariot Retainer|Foundry Compound|Workshop Lineages|forge|retinue|metallurgy|NEW
+Gojoseon|Peninsular Bronze Routes|Bronze Dagger Guard|Dolmen Stoneworks|Northern Exchange|craft|spear|roads|NEW
+Vedic|Cattle and Recitation|Ratha Retainer|Recitation Hall|Remembered Verses|pasture|retinue|schools|NEW
+Cimmerians|Across the Northern Passes|Cimmerian Mounted Guard|Remount Enclosure|Seasonal Herding|steppe|rider|harvest|NEW
+Myceneans|Palatial Stores|Mycenean Spear Retainer|Megaron Storehouse|Linear Accounts|estate|phalanx|records|NEW
+Thracians|Courts of the Hebros|Peltast|Royal Banquet Hall|Royal Hospitality|mining|bow|reciprocity|THRACE
+Gaels|Kinship and Cattle|Gaelic Spear Retinue|Timber Hall|Cattle Wealth|pasture|spear|exchange|GAELS
+Nordic|Bronze Across the Water|Northern Spear Retinue|Aisled Longhouse|Shared Roof|naval|spear|care|NORDIC
+Latins|Fields of Latium|Latin Spear Levy|Village Forum|Common Pastures|estate|spear|commons|NEW
+Etruscans|Metal and Maritime Cities|Etruscan Spear Guard|Bronze Atelier|Artisan Exchange|mining|phalanx|guild|NEW
+Iberians|Between Inland and Sea|Caetrati|Oppidum Storehouse|Communal Stores|trade|sling|harvest|IBERIA
+Occitanians|Hill Towns of the South|Southern Hill Guard|Hill Market Hall|Valley Pathways|trade|shield|roads|NEW
+Phoenecians|Harbors of Purple and Cedar|Tyrian Spear Guard|Dye Workshop|Coastal Provision|naval|marine|harvest|TYRE
+Assyrians|Accounts of the Realm|Assyrian Spear Guard|Provincial Depot|Courier Stages|law|retinue|logistics|NEW
+Hittites|Highland Metal and Treaties|Hittite Chariot Retainer|Tablet Archive|Written Compacts|forge|rider|law|NEW
+Kassites|Horse Breeders of the Plain|Kassite Chariot Guard|Horse Breeding Yard|Remount Provision|pasture|rider|supply|NEW
+Babylonians|Measures of the City|Gate Spear Guard|Astronomer's Court|Recorded Observations|scholar|shield|records|NEW
+Medes|Highland Confederates|Median Mounted Guard|Highland Gathering Hall|Retainer Agreements|cavalry|rider|assembly|NEW
+Kushites|Nile and Desert Gold|Kushite Bow Guard|Goldworking Court|River Caravan Exchange|mining|bow|roads|NEW
+Tsonga|Lowveld Exchange Paths|Lowveld Spear Guard|Grain and Bead House|Household Provision|estate|spear|care|NEW
+
+ERA 2: EARLY CLASSICAL ERA -- 1600 BC to 450 BC -- 27 choices
+Chavin|Highland Meeting Places|Chavin Sling Guard|Carved Stone Court|Mountain Exchange|monument|sling|roads|NEW
+Mixtec|Painted Genealogies|Mixtec Dart Guard|Codex Workshop|Scribes of the Valley|scribe|bow|learning|NEW
+Lenca|Highland Fields and Markets|Lenca Hill Guard|Terrace Storehouse|Seed Partnerships|terrace|shield|gardens|NEW
+Adena|Earthworks and Exchange|Adena Bow Watch|Earthwork Council House|Distant Materials|monument|watch|exchange|NEW
+Caddo|Fields of the River Towns|Caddo Bow Guard|Town Granary|Harvest Reciprocity|river|bow|care|NEW
+Athabaskans|Routes of the Northern Waters|Northern Bow Defender|Seasonal Lodge|Stored Provisions|forest|bow|stores|ATHABASKANS
+Tongans|Island Connections|Tongan Spear Guard|Community Landing House|Voyaging Cooperation|island|marine|navigation|NEW
+Zhou|Fields and Ritual Bronzes|Zhou Chariot Retainer|Bronze Inscription Hall|Written Appointments|estate|rider|law|NEW
+Yayoi|Wet Rice Communities|Yayoi Spear Guard|Raised Rice Granary|Water Agreements|irrigation|spear|council|NEW
+Mauryans|Roads of Administration|Mauryan Spear Guard|Provincial Granary|Public Provision|law|phalanx|roads|NEW
+Huns|Confederation on Horseback|Hun Mounted Archer|Remount Camp|Mobile Households|steppe|horsebow|remount|NEW
+Delians|Contributions of the League|Delian Shield Guard|League Treasury|Maritime Contributions|naval|phalanx|credit|NEW
+Peloponnesians|Valley Leagues|Peloponnesian Hoplite|Common Mess Hall|Shared Service|council|phalanx|service|NEW
+Macedonians|Court and Companion|Companion Retainer|Royal Training Yard|Combined Service|cavalry|lancer|veterans|NEW
+Scotii|Across the Western Sea|Scotii Spear Retainer|Coastal Cattle Hall|Sea Road Kinship|pasture|pike|navigation|NEW
+Eire|Schools Across the Sea|Galloglass|Scriptorium|Manuscript Craft|scholar|retinue|learning|IRELAND
+Suebi|Woodland Homesteads|Framea Warband|Clan Hall|Guest Right|forest|spear|care|SUEBI
+Romans|Roads and Public Works|Legionary Guard|Public Works Depot|Service and Surveying|law|veteran|labor|NEW
+Syracusians|Harbors and Mechanics|Syracusian Hoplite|Mechanics Workshop|Practical Geometry|naval|phalanx|schools|NEW
+Aquitanians|Atlantic Foothill Routes|Aquitanian Dart Guard|Foothill Market|Valley Hospitality|trade|scout|reciprocity|NEW
+Belgae|Fields and Fortified Communities|Belgic Spearband|Raised Granary|Stored Harvests|fort|spear|stores|BELGAE
+Judahites|Hill Country Administration|Judean Sling Guard|Seal Archive|Household Records|scribe|sling|records|NEW
+Isrealites|Highland Agricultural Towns|Highland Spear Guard|Terraced Granary|Shared Olive Harvests|terrace|spear|commons|NEW
+Lydians|Coin and Royal Roads|Lydian Lancer|Mint Workshop|Assayed Measures|trade|lancer|guild|NEW
+Achaemanids|Satrapies and Royal Roads|Royal Spear Bearer|Road Station|Administrative Languages|law|guard|networks|NEW
+Numidians|Herds and Market Towns|Numidian Rider|Horse Market|Pastoral Partnerships|pasture|rider|reciprocity|NEW
+Nabateans|Water Along the Caravans|Nabatean Mounted Guard|Cistern Market|Cistern Maintenance|caravan|rider|repair|NEW
+
+ERA 3: LATE CLASSICAL ERA -- 450 BC to AD 650 -- 25 choices
+Tiwanaku|Raised Fields of the Basin|Tiwanaku Sling Guard|Raised Field Depot|Collective Fieldwork|terrace|sling|labor|NEW
+Toltecs|Crafts of Tollan|Tollan Dart Guard|Obsidian Workshop|Workshop Teaching|craft|bow|learning|NEW
+Hopewell|Earthworks Across Watersheds|Hopewell Bow Watch|Exchange Enclosure|Distant Partnerships|monument|watch|navigation|NEW
+Algonquians|River Relationships|Woodland Bow Defender|Council Dwelling|Shared River Knowledge|forest|bow|networks|ALGONQUIN
+Polynesians|Stars Over Sea Roads|Oceanic Spear Guard|Voyaging Storehouse|Wayfinding Instruction|island|marine|schools|NEW
+Han|Granaries and Examinations|Han Crossbow Guard|Commandery Granary|Administrative Learning|archive|bow|stores|NEW
+Goguryeo|Mountain Fortress Networks|Goguryeo Mounted Guard|Mountain Storehouse|Fortress Provision|fort|rider|supply|NEW
+Kofun|Mounds and Household Crafts|Kofun Shield Guard|Haniwa Workshop|Artisan Households|monument|shield|guild|NEW
+Kushans|Crossroads of the Valleys|Kushan Mounted Guard|Caravan Mint|Multilingual Accounts|caravan|lancer|records|NEW
+Gokturks|Under the Eternal Sky|Turkic Mounted Retinue|Pastoral Encampment|Herd Stewardship|steppe|horsebow|harvest|XIONGNU
+Seleucids|Cities of the Successors|Seleucid Phalangite|Royal Colony Depot|Urban Foundations|urban|phalanx|settlers|NEW
+Angles|Settlements of the Estuaries|Angle Spearband|Estuary Hall|Household Shares|estate|spear|assembly|NEW
+Britons|Bardic Courts|Essedum|Roundhouse|Bardic Memory|forest|rider|learning|BRITONS
+Picts|Stones and Strongholds|Pictish Spearband|Fort Hall|Household Retinues|fort|spear|service|PICTISH
+Saxons|Coastal Homesteads|Saxon Shieldband|Coastal Longhouse|Common Fieldwork|estate|shield|labor|NEW
+Jutes|Sounds and Market Landings|Jutish Spearband|Soundside Trading Hall|Landing Hospitality|naval|spear|reciprocity|NEW
+Vandals|African Grain and Sea Lanes|Vandal Mounted Guard|Grain Export Warehouse|Port Provision|coast|rider|stores|NEW
+Goths|Retinues Across Frontiers|Gothic Spear Retainer|Frontier Hall|Retinue Provisioning|fort|retinue|supply|NEW
+Gauls|Towns and Artisan Networks|Gallic Spearband|Oppidum Smithy|Metalworking Networks|craft|spear|guild|NEW
+Palmyrene|Caravan City Brokers|Palmyrene Mounted Guard|Caravan Court|Broker Partnerships|caravan|lancer|credit|NEW
+Pontus|Black Sea Hinterlands|Pontic Shield Guard|Coastal Grain Depot|Grain Contracts|coast|phalanx|exchange|NEW
+Parthians|Noble Mounted Houses|Parthian Horse Archer|Remount Estate|Mounted Households|cavalry|horsebow|remount|NEW
+Sassainians|Canals and Court Accounts|Aswaran Guard|Canal Administration House|Estate Accounts|irrigation|lancer|records|NEW
+Ptolemaics|Grain and Scholarly Courts|Royal Phalanx Guard|Scholarly Repository|Measured Observations|scholar|phalanx|schools|NEW
+Garamantes|Oasis Waterworks|Fezzan Chariot Guard|Underground Water Depot|Channel Custodians|garden|rider|repair|NEW
+
+ERA 4: EARLY MEDIEVAL ERA -- AD 650 to AD 1350 -- 29 choices
+Aymara|Altiplano Household Networks|Altiplano Sling Guard|Highland Storage Court|Vertical Exchange|terrace|mountain|exchange|NEW
+Marajoara|River Island Earthworks|Marajoara Bow Guard|Raised Island Storehouse|Flood Season Cooperation|river|bow|labor|NEW
+Mexica|Lake Basin Tribute|Lake Basin Eagle Guard|Lake Market Hall|Chinampa Cooperation|irrigation|bow|guild|NEW
+Teotihuacan|Avenues of Obsidian|Teotihuacan Dart Guard|Obsidian Apartment Workshop|Workshop Communities|urban|sling|craft|NEW
+Taino|Sea Roads of Reciprocity|Macana Bearer|Bohio|Cassava Knowledge|island|spear|harvest|TAINO
+Mississippians|Mounds and Maize Fields|Town Plaza Bow Guard|Mound Granary|River Town Exchange|river|guard|roads|NEW
+Thule|Seasonal Sea Ice Knowledge|Thule Bow Watch|Whalebone Provision House|Shared Winter Stores|commons|hearth|care|NEW
+Diné|Households of Dinetah|Dine Bow Defender|Hogan|Dryland Knowledge|garden|bow|gardens|NAVAJO
+Lakota|Kinship Across the Plains|Plains Rider|Camp Council|Shared Provisions|plains|rider|commons|LAKHOTA
+Javanese|Rice and Sea Lanes|Perahu Shore Guard|Rice Granary|Rice Cooperation|irrigation|marine|harvest|JAVANESE
+Tang|Canals and Cosmopolitan Courts|Tang Mounted Guard|Canal Warehouse|Scholarly Recruitment|archive|rider|schools|NEW
+Kamakura|Stewardships and Service|Kamakura Mounted Archer|Estate Steward's Hall|Retainer Obligations|estate|horsebow|service|NEW
+Gupta|Scholarly and Artisan Courts|Gupta Bow Guard|Scholarly Workshop|Mathematical Learning|scholar|bow|schools|NEW
+Mongols|Relay Stations of the Steppe|Mongol Mounted Archer|Relay Provision Station|Remount Coordination|cavalry|horsebow|logistics|NEW
+Rus|River Roads|Druzhina Retainer|Sofiia Kyivska|Portage Cooperation|river|retinue|roads|RUS
+Norse|Farms and Sea Assemblies|Norse Shield Retainer|Boatbuilding Hall|Thing Agreements|naval|shield|council|NEW
+Franks|Courts on the Move|Frankish Mounted Retainer|Pfalzkapelle|Estate Provisioning|estate|rider|stores|FRANKS
+Lombards|Law and Ducal Lands|Lombard Arimannus|Curtis Ducalis|Public Obligations|law|spear|service|LOMBARDS
+Lithuanians|Baltic Woodlands and Forts|Baltic Mounted Retainer|Hillfort Storehouse|Forest Routes|forest|rider|roads|NEW
+Polish|Strongholds of the River Plain|Piast Spear Guard|Stronghold Granary|Ducal Service|fort|spear|logistics|NEW
+Papacy|Patronage and Temporal Rule|Condottiere|Cancelleria Apostolica|Notarial Practice|archive|retinue|records|PAPAL_STATES
+Byzantines|Roman Continuities|Kataphraktos|Hagia Sophia|Legal Compilations|law|lancer|law|BYZANTIUM
+Catalans|Market Charters and Sea Roads|Catalan Crossbow Guard|Consular Exchange|Merchant Arbitration|trade|bow|law|NEW
+Aragonese|Valley Charters|Aragonese Spear Guard|Irrigation Tribunal Hall|Water Agreements|garden|pike|council|NEW
+Umayyads|Roads of Provincial Exchange|Umayyad Cavalry Guard|Provincial Mint|Administrative Coinage|trade|rider|records|NEW
+Aq Qoyunlu|Pastures and Town Markets|White Sheep Retainer|Pasture Market Court|Pasture Compacts|pasture|lancer|assembly|NEW
+Bedouins|Oasis Hospitality Networks|Desert Mounted Guard|Oasis Guest House|Caravan Hospitality|caravan|scout|reciprocity|NEW
+Mali|Gold and Scholarly Towns|Malian Spear Guard|Manuscript Market|Scholarly Correspondence|mining|spear|schools|NEW
+Zimbabweans|Stone, Cattle, and Gold|Plateau Spearman|Dry-Stone Court|Cattle Wealth|pasture|spear|credit|ZIMBABWE
+
+ERA 5: LATE MEDIEVAL ERA -- AD 1350 to AD 1650 -- 34 choices
+Inca|Storehouses of the Heights|Highland Sling Retainer|Qullqa Storehouse|Road Labor|terrace|mountain|labor|NEW
+Xingu|Garden Town Networks|Xingu Bow Guard|Garden Storehouse|Connected Gardens|garden|bow|networks|NEW
+Aztecs|Tribute Across the Lakes|Cuauhpilli|Calmecac|Chinampa Husbandry|irrigation|bow|gardens|AZTEC
+Pueblo|Fields Beneath the Mesas|Pueblo Bow Defender|Terraced House|Water Stewardship|garden|shield|harvest|PUEBLO
+Seminole|Wetland Community Networks|Hammock Bow Guard|Hammock Provision House|Wetland Foodways|commons|scout|gardens|NEW
+Cherokee|Valley Town Councils|Cherokee Bow Guard|Town Council House|Town Deliberation|council|bow|council|NEW
+Muscogee|Town Alliances and Fields|Muscogee Bow Guard|Town Granary Hall|Shared Town Stores|council|guard|stores|NEW
+Kainenkehaka|Eastern Door Communities|Mohawk Bow Warrior|Kanonhsésne|Shared Hearths|council|bow|commons|MOHAWK
+Innu|Knowledge of Nitassinan|Boreal Bow Defender|Seasonal Lodge|Caribou Provisioning|forest|mountain|care|INNU
+Majapahit|Rice Surpluses and Ports|Majapahit Spear Guard|Port Rice Warehouse|Harbor Accounts|naval|pike|records|NEW
+Ming|Granaries and Ceramic Kilns|Ming Garrison Guard|Porcelain Workshop|Artisan Registers|craft|arquebus|records|NEW
+Ayutthaya|Confluence of Kingdoms|Royal Spear Guard|Prang|Canal Stewardship|river|pike|labor|AYUTTHAYA
+Silla|Workshops and Scholarly Courts|Silla Retainer|Metalwork Academy|Craft Instruction|forge|retinue|schools|NEW
+Baekje|Crafts Across the Sea|Baekje Spear Guard|Tile Makers' Hall|Artisan Envoys|naval|spear|learning|NEW
+Mughals|Gardens and Revenue Surveys|Mughal Matchlock Guard|Revenue Survey House|Measured Fields|garden|arquebus|records|NEW
+Timurids|Courts of the Constellations|Timurid Cavalry|Ulugh Beg Madrasa|Mounted Households|scholar|lancer|remount|TIMURIDS
+Poles|Grain and Crown Service|Polish Lancer|Grain Exchange Hall|Noble Service|estate|lancer|service|NEW
+English|Wool and Chartered Towns|English Longbow Guard|Wool Staple Hall|Craft Apprenticeship|craft|bow|guild|NEW
+Irish|Households and Learned Families|Irish Kern Guard|Learned Household Hall|Manuscript Teaching|scholar|pike|learning|NEW
+Scottish|Lochs and Lordships|Highland Retainer|Tower House|Summer Grazing|pasture|mountain|harvest|CALEDONIA
+Holy Romans|Cities of the Estates|Imperial Pike Guard|Chartered Guildhall|Town Privileges|law|pike|guild|NEW
+Austrians|Alpine Passes and Mines|Alpine Pike Guard|Alpine Mint House|Pass Maintenance|mining|pike|labor|NEW
+Polish-Lithuanians|Commonwealth of Estates|Commonwealth Lancer|Diet Treasury Hall|Negotiated Service|law|lancer|assembly|NEW
+Genoans|Credit Across the Sea|Genoese Crossbow Guard|Merchant Bank|Maritime Credit|trade|bow|credit|NEW
+Venitians|Lagoon and Levant|Arsenale Shore Guard|Arsenale|Lagoon Stewardship|naval|marine|repair|VENICE
+Sicilians|Grain and Island Markets|Sicilian Pike Guard|Island Grain Exchange|Island Supply|coast|pike|supply|NEW
+Spanish|Municipalities and Workshops|Spanish Pike Guard|Municipal Workshop|Town Charters|law|phalanx|assembly|NEW
+French|Fields and Royal Workshops|French Royal Guard|Royal Workshop|Road Corvees|estate|regular|labor|NEW
+Mamluks|Cavalry and Caravan Endowments|Mamluk Lancer|Endowed Caravanserai|Mounted Training|caravan|lancer|cavalry|NEW
+Ottomans|Registers and Imperial Workshops|Janissary Guard|Imperial Foundry|Service Registers|forge|arquebus|law|NEW
+Medri Bahri|Highlands to the Red Sea|Highland Spear Retainer|Highland Market House|Pass Hospitality|caravan|mountain|reciprocity|NEW
+Abbasids|Books and Market Streets|Abbasid Spear Guard|Translation House|Scholarly Exchange|archive|spear|schools|NEW
+Songhai|River Trade Administration|Songhai Mounted Guard|River Customs House|River Convoys|river|lancer|logistics|NEW
+Rozvi|Stone Enclosures and Herds|Rozvi Spear Guard|Stone Cattle Court|Household Herds|pasture|shield|stores|NEW
+
+ERA 6: EARLY MODERN ERA -- AD 1650 to AD 1825 -- 31 choices
+Bahians|Sugar Ports and Workshops|Bahian Militia Guard|Port Sugar Warehouse|Harbor Crafts|coast|militia|guild|NEW
+New Spanish|Mints and Inland Roads|New Spanish Dragoon|Inland Mint|Surveyed Roads|mining|rider|networks|NEW
+Louisianans|River Landings and Farms|Louisiana River Militia|River Landing Warehouse|Levee Cooperation|river|militia|labor|NEW
+Comanche|Horse Herds of the Plains|Comanche Mounted Guard|Horse Trading Lodge|Remount Exchanges|plains|horsebow|remount|NEW
+Apache|Homelands of the Ndé|Ndé Mountain Rifleman|Gowa|Gathered Provisions|forest|mountain|stores|APACHE
+Colonial Americans|Town Meetings and Mills|Colonial Militia|Town Gristmill|Meetinghouse Networks|republic|militia|assembly|NEW
+Northwest Tribes|Cedar and Coastal Exchange|Coastal Defender|Cedar Plank House|Carving Knowledge|coast|guard|craft|HAIDA
+Haudenosaunee|Council Paths of the Confederacy|Confederacy Bow Guard|Longhouse Council Hall|Council Deliberation|council|volunteer|council|NEW
+Inuit|Sea Routes of the North|Arctic Bow Guard|Provision House|Shared Provisions|commons|scout|stores|INUIT
+Hawaiins|Fishponds and Island Fields|Hawaiian Spear Guard|Fishpond Storehouse|Irrigation Cooperation|island|pike|gardens|NEW
+Qin|Standards of Administration|Qin Crossbow Guard|Weights and Measures Office|Standardized Workshops|law|bow|metallurgy|NEW
+Joseon|Books and Agricultural Manuals|Joseon Arquebus Guard|Printing Bureau|Practical Agronomy|archive|arquebus|gardens|NEW
+Yedo|Castle Town Workshops|Yedo Matchlock Guard|Castle Town Guildhall|Urban Apprenticeship|urban|arquebus|guild|NEW
+Maratha|Fortresses of the Ghats|Maratha Light Cavalry|Hill Fort Depot|Pass Supply|fort|rider|logistics|NEW
+Georgians|Vineyards and Mountain Passes|Georgian Mountain Guard|Wine Trading Hall|Valley Gardens|garden|mountain|roads|NEW
+Russians|River Frontiers and Foundries|Russian Streltsy Guard|Frontier Foundry|Service Settlements|forge|regular|settlers|NEW
+Dutch|Waterways and World Trade|States Army Infantry|Exchange House|Collective Drainage|trade|regular|labor|DUTCH
+Habsburgs|Dynastic Chanceries|Habsburg Pike Guard|Court Chancery|Written Administration|archive|pike|law|NEW
+Brandenburg-Prussians|Canton Service and Manufactures|Canton Grenadier|Canton Depot|Registered Service|forge|regular|service|NEW
+Austro-Hungarians|Danube Workshops and Estates|Danube Line Guard|Danube Workshop|Provincial Engineering|industry|regular|networks|NEW
+Tuscans|Workshops of the Arno|Ordinanza|Guildhall|Guild Craft|craft|militia|craft|FLORENCE
+Sardinians|Island Estates and Harbors|Sardinian Coastal Guard|Island Exchange House|Island Roadwork|coast|regular|labor|NEW
+Portuguese|Atlantic Workshops|Caçador|Associação Comercial do Porto|Commercial Associations|naval|rifle|exchange|PORTUGAL
+Safavids|Silk Roads and Royal Crafts|Qizilbash Retainer|Silk Workshop|Artisan Patronage|craft|lancer|guild|NEW
+Hejaz|Pilgrim Routes and Wells|Hejaz Caravan Guard|Pilgrim Provision House|Well Custodianship|caravan|guard|care|NEW
+Ayubids|Market Endowments and Citadels|Ayubid Mounted Guard|Endowed Market Hall|Road Provision|fort|lancer|roads|NEW
+Morrocans|Ports and Inland Crafts|Moroccan Matchlock Guard|Port Artisan Funduq|Craft Associations|trade|arquebus|guild|NEW
+Algerians|Coastal Cities and Hinterlands|Algerian Coastal Guard|Coastal Customs House|Harbor Provision|coast|marine|stores|NEW
+Tripoli|Caravans to the Coast|Tripoli Caravan Guard|Caravan Customs Court|Desert Supply|caravan|arquebus|supply|NEW
+Swahili|Coral Towns and Ocean Trade|Swahili Town Guard|Coral Warehouse|Monsoon Accounts|naval|arquebus|records|NEW
+Kongolese|Markets and Provincial Ties|Kongo Shield Guard|Provincial Market Hall|Regional Reciprocity|trade|shield|reciprocity|NEW
+
+ERA 7: LATE MODERN ERA -- AD 1825 to AD 1925 -- 24 choices
+Gran Columbians|Roads of the Republic|Llanero|Colegio de Boyacá|Provincial Correspondence|republic|lancer|networks|GRAN_COLOMBIA
+Brazillians|Collections and Connections|Voluntário da Pátria|Armazém de Café|Railway Connections|industry|volunteer|roads|BRAZIL
+Mexicans|Mines and Civic Workshops|Mexican Civic Guard|Mining School|Technical Apprenticeship|mining|rifle|schools|NEW
+Texans|Ranches and Frontier Towns|Texan Mounted Volunteer|Cattle Exchange|Ranch Supply|plains|rider|supply|NEW
+American Unionists|Union Workshops and Supply|Union Volunteer Guard|Union Rail Depot|Quartermaster Networks|industry|rifle|logistics|NEW
+American Southerners|Southern Fields and Rail Junctions|Southern Infantry Guard|Regional Rail Warehouse|Local Provision|estate|rifle|stores|NEW
+Oceti Sakowin|Council Fires of the Plains|Council Fire Rider|Council Provision Lodge|Shared Buffalo Provision|plains|rider|care|NEW
+Austrailians|Ports and Inland Telegraphs|Australian Mounted Guard|Telegraph Exchange|Distance Engineering|trade|rifle|networks|NEW
+Khmer|Waterworks and Rice Landscapes|Khmer Rice Plain Guard|Water Management Hall|Canal Repair|irrigation|regular|repair|NEW
+Koreans|Printing and Practical Schools|Korean Line Guard|Modern Printing School|Practical Instruction|archive|rifle|schools|NEW
+Meiji|Factories and Public Learning|Meiji Infantry Guard|Technical College|Engineering Apprenticeship|industry|regular|schools|NEW
+Napalese|Highland Terraces and Service|Nepalese Mountain Guard|Highland Supply Depot|Mountain Provision|terrace|mountain|supply|NEW
+Turks|Reform and Workshops|Reform Infantry Guard|Technical Arsenal|Engineering Service|forge|rifle|networks|NEW
+Austrians|Danube Modernity|Danube Infantry Guard|Polytechnic Institute|Public Engineering|industry|regular|labor|NEW
+British|Steam and Learned Societies|British Line Guard|Mechanics Hall|Practical Experiment|industry|rifle|learning|NEW
+Prussians|Technical Schools and Staff Work|Prussian Line Guard|Technical Institute|Staff Logistics|research|regular|logistics|NEW
+Swiss|Cantonal Workshops|Cantonal Rifle Guard|Precision Workshop|Technical Cooperation|craft|rifle|council|NEW
+Italians|Municipal Industry and Science|Italian Bersagliere Guard|Municipal Technical School|Civic Engineering|industry|rifle|schools|NEW
+Belgians|Workshops and Railways|Belgian Carabinier|Engineering Institute|Technical Education|industry|regular|learning|BELGIUM
+Afsharids|Camps and Royal Workshops|Afsharid Mounted Guard|Campaign Supply Workshop|Mounted Provision|cavalry|lancer|supply|NEW
+Pakistanis|River Plain Learning|Indus Line Guard|River Agricultural College|Canal Instruction|irrigation|regular|schools|NEW
+Bani Khalid|Oasis and Eastern Caravan Routes|Bani Khalid Rider|Oasis Trading Court|Caravan Agreements|caravan|rider|assembly|NEW
+Ethiopians|Highland Markets and Workshops|Ethiopian Rifle Guard|Highland Arsenal|Plateau Supply|terrace|rifle|logistics|NEW
+Zulu|Homesteads and Regimental Provision|Zulu Shield Guard|Homestead Provision Court|Collective Service|pasture|veteran|service|NEW
+
+ERA 8: EARLY CONTEMPORARY ERA -- AD 1925 to AD 1975 inclusive -- 34 choices
+Chileans|Ports and Mineral Schools|Chilean Mountain Guard|Mineral Institute|Metallurgical Instruction|mining|mountain|schools|NEW
+Argentinians|Pampas and Urban Workshops|Argentine Mounted Guard|Agricultural Exchange|Agricultural Research|estate|regular|schools|NEW
+Peruvians|Highland Infrastructure|Peruvian Mountain Guard|Highland Works Office|Terrace Research|terrace|mountain|gardens|NEW
+Panamanians|Isthmus Transit|Isthmus Infantry Guard|Transit Workshop|Logistics Training|trade|regular|logistics|NEW
+Haitians|Liberty and the Lakou|Lame Endijèn|Citadelle La Ferrière|Shared Gardens|commons|volunteer|gardens|HAITI
+Dominicans|Cibao and Caribbean|Restaurador|Lonja|Tobacco Growers|estate|volunteer|harvest|DOMINICAN
+Cubans|Island Schools and Workshops|Cuban Infantry Guard|Island Technical School|Medical Instruction|scholar|regular|medicine|NEW
+United States|Research and Mass Production|Federal Infantry Guard|Research Manufacturing Lab|Public Research|research|armor|schools|NEW
+Canadians|Provincial Rail and Research|Canadian Infantry Guard|Provincial Research Station|Cooperative Provision|research|regular|care|NEW
+Indonesians|An Archipelago in Conversation|Infanteri|Tanjung Priok|Harbor Brokers|naval|regular|exchange|INDONESIA
+Filipinos|Island Municipal Networks|Philippine Scout Guard|Municipal School|Community Instruction|island|regular|schools|NEW
+New Zealanders|Cooperative Farms and Research|New Zealand Infantry Guard|Dairy Research Station|Cooperative Husbandry|estate|veteran|gardens|NEW
+Chinese|Public Works and Technical Learning|Chinese Infantry Guard|Public Works Institute|Mass Technical Training|industry|regular|metallurgy|NEW
+Taiwanese|Irrigation and Electronics|Taiwanese Infantry Guard|Electronics Workshop|Applied Research|research|regular|guild|NEW
+Vietnamese|Delta Fields and Repair Networks|Vietnamese Infantry Guard|Delta Repair Workshop|Local Supply|irrigation|veteran|supply|NEW
+Japanese|Precision and Industrial Research|Japanese Infantry Guard|Precision Research Works|Production Engineering|research|regular|metallurgy|NEW
+Thai|Rice Cooperatives and Roads|Thai Infantry Guard|Rice Research Center|Agricultural Extension|irrigation|regular|networks|NEW
+Indians|Institutes and Cooperative Industry|Indian Infantry Guard|Technical Institute Campus|Scientific Instruction|research|regular|schools|NEW
+Bangladesh|Delta Communities and Textiles|Delta Infantry Guard|Textile Cooperative|Flood Season Provision|river|volunteer|stores|NEW
+Mongolians|Pastoral Cooperatives|Mongolian Mounted Guard|Veterinary Station|Veterinary Learning|pasture|regular|medicine|NEW
+Kazakstanis|Seasonal Horizons|Sarbaz|Qoyandy|Pasture Knowledge|plains|regular|gardens|KAZAKH
+Soviets|Planning and Polytechnic Training|Soviet Infantry Guard|Polytechnic Works|Technical Mobilization|industry|armor|service|NEW
+United Kingdom|Laboratories and Public Services|British Commonwealth Guard|Public Research Laboratory|Medical Research|research|veteran|medicine|NEW
+Germans|Engineering and Reconstruction|German Infantry Guard|Reconstruction Workshop|Engineering Apprenticeships|industry|regular|repair|NEW
+San Marino|Civic Archives and Workshops|Sammarinese Civic Guard|Civic Archive|Republican Records|archive|militia|records|NEW
+Netherlanders|Water Engineering and Research|Netherlands Infantry Guard|Water Engineering Institute|Collective Waterworks|research|regular|labor|NEW
+Israelis|Agricultural and Technical Institutes|Israeli Infantry Guard|Agricultural Research Institute|Irrigation Science|research|regular|gardens|NEW
+Palestinians|Olive Terraces and Teaching|Palestinian Civic Guard|Community Teaching Workshop|Terrace Stewardship|terrace|volunteer|gardens|NEW
+Saudis|Energy Towns and Technical Schools|Saudi Infantry Guard|Energy Technical College|Infrastructure Training|mining|regular|networks|NEW
+Afghanistanis|Gardens and Caravan Gates|Piyāda-nizām|Kārwānsarā|Garden Husbandry|garden|mountain|harvest|AFGHANISTAN
+Iraqis|River Works and Public Learning|Iraqi Infantry Guard|River Engineering College|Canal Engineering|irrigation|regular|labor|NEW
+Kurds|Mountain Towns and Workshops|Kurdish Mountain Guard|Mountain Cooperative Hall|Highland Mutual Aid|fort|mountain|care|NEW
+Arab-Egpytians|Constitution and Delegation|Al-Mushāh|Al-Balagh|Provincial Committees|river|regular|council|WAFDIST_EGYPT
+South Africans|Minerals and Industrial Learning|South African Infantry Guard|Metallurgical College|Industrial Instruction|mining|regular|schools|NEW
+
+Validation
+----------
+Compiled in an isolated minimal net10.0 project with warnings treated as errors;
+the parent core was not built. Executed checks for all 252 exact roster entries,
+all nine era IDs, every boundary and clamp, the final included year, informative
+invalid lookup exceptions, immutable lists, stable ASCII IDs, unique component
+labels, unique four-component numerical combinations, supported field bounds,
+unit/building field restrictions and the single Lithuanian deduplication.
+An independent source/document check verified all 252 detailed rows, every
+profile's documented numbers and all 49 adapted entries' actual source keys.
+The isolated validation project was removed; only the catalog and this
+documentation are deliverables.

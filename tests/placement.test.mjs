@@ -60,6 +60,15 @@ test('building and wonder placement uses native placement results', () => {
   assert.equal(getPlacementGroups('INTERFACEMODE_DEFAULT', null, building, workers, cities), null);
 });
 
+test('disembarking uses only legal destinations and shows tile yields, not city placement deltas', () => {
+  for (const mode of ['REMOVE_FROM_ARMY', 'UNPACK_ARMY', 'CARGO_DROP', 'UNIT_AIR_DROP']) {
+    const state = getPlacementGroups('INTERFACEMODE_' + mode, { validPlots: new Set([3, 5]) });
+    assert.deepEqual(state.groups, [[], [3, 5], [], []]);
+    assert.deepEqual(state.yieldPlots, [3, 5]);
+    assert.deepEqual(placementYields(state, 3, null, null, map, info, 0), [{ type: 'YIELD_FOOD', amount: 2, delta: false }]);
+  }
+});
+
 test('city selection targets only local city centers at the clicked tile', () => {
   const cityID = { owner: 0, id: 9 };
   const gameplayMap = { getLocationFromIndex: (i) => ({ x: i, y: 1 }) };
@@ -206,4 +215,34 @@ test('city placement previews keep updating behind native placement panels and c
   assert.equal(context.expansionSvg.style.display, 'none');
   assert.equal(context.expansionYields.style.display, 'none');
   assert.equal(context.placementYieldToken, 1);
+});
+
+test('panned and zoomed landing hexes and HTML labels agree with the rendered tile center', async () => {
+  const playback = await readFile(new URL('../anthroprocenia/ui/map/anthroprocenia-playback.js', import.meta.url), 'utf8');
+  const functions = ['syncExpansionOverlay', 'syncMapSvgViewport', 'hexVert'].map(name => {
+    const start = playback.indexOf(`function ${name}(`);
+    return playback.slice(start, playback.indexOf('\n}', start) + 2);
+  }).join('\n');
+  const node = () => ({ attrs: {}, style: {}, setAttribute(k, v) { this.attrs[k] = v; } });
+  const svg = node(), labels = node(), data = {
+    mapVisible: true, LeaderModelManager: {}, InterfaceMode: { getCurrent: () => 'INTERFACEMODE_UNPACK_ARMY',
+      getInterfaceModeHandler: () => ({ validPlots: new Set([0]) }) },
+    isLandingMode: () => true, getPlacementGroups, BuildingPlacementManager: {}, PlotWorkersManager: {}, Cities: {}, PlacePopulation: {},
+    Game: { turn: 8 }, nowMs: () => 0, colShift: 0, viewZoom: 3, viewAspectY: 0.5,
+    mapX: 10, mapY: 20, mapPxW: 600, mapPxH: 400, mapPanX: -20, mapPanY: 15,
+    measureArea: () => ({ x: 0, y: 0, w: 800, h: 500 }), basePos: [{ x: 300, y: 200 }], hexW: 40, hexH: 30,
+    bgLayer: { el: { style: { transform: 'none', width: '800px' } } },
+    unitDom: { el: { style: { width: '600px', height: '400px', transformOrigin: '300px 200px', transform: 'translate(-20px,15px) scale(3,1.5)' } } },
+    expansionSvg: svg, expansionYields: labels, expansionPaths: Array.from({ length: 4 }, node),
+    expansionKey: '', expansionErrorLogged: false, buildPlacementYields() {}, updatePlacementYieldScale() {},
+    err: message => assert.fail(message),
+  };
+  runInNewContext(functions, data);
+  data.syncExpansionOverlay();
+  const [x, y, w, h] = svg.attrs.viewBox.split(' ').map(Number);
+  assert.ok(Math.abs((320 - x) / w * 800 - 350) < 1e-8);
+  assert.ok(Math.abs((215 - y) / h * 500 - 257.5) < 1e-8);
+  assert.equal(labels.style.transform, data.unitDom.el.style.transform);
+  assert.equal(labels.style.width, '600px');
+  assert.match(data.expansionPaths[1].attrs.d, /^M320,200L340,207.5/);
 });

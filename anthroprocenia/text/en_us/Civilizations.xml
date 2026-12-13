@@ -145,6 +145,60 @@
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ALMOHADS_4_MOD_2_PREVIEW">
       <Text>Ignore Sagebrush Steppe movement penalties.</Text>
     </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_1_MOD_1_DESCRIPTION">
+      <Text>+5 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_1_MOD_1_PREVIEW">
+      <Text>+5 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_1_MOD_2_DESCRIPTION">
+      <Text>Ignore enemy Zones of Control.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_1_MOD_2_PREVIEW">
+      <Text>Ignore enemy Zones of Control.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_2_MOD_1_DESCRIPTION">
+      <Text>+5 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_2_MOD_1_PREVIEW">
+      <Text>+5 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_2_MOD_2_DESCRIPTION">
+      <Text>Ignore enemy Zones of Control.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_2_MOD_2_PREVIEW">
+      <Text>Ignore enemy Zones of Control.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_3_MOD_1_DESCRIPTION">
+      <Text>+5 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_3_MOD_1_PREVIEW">
+      <Text>+5 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_3_MOD_2_DESCRIPTION">
+      <Text>Ignore enemy Zones of Control.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_3_MOD_2_PREVIEW">
+      <Text>Ignore enemy Zones of Control.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_4_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:Action_Move] Movement.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_4_MOD_1_PREVIEW">
+      <Text>+1 [icon:Action_Move] Movement.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_4_MOD_2_DESCRIPTION">
+      <Text>+2 [icon:Action_Showall] Sight.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_4_MOD_2_PREVIEW">
+      <Text>+2 [icon:Action_Showall] Sight.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_4_MOD_3_DESCRIPTION">
+      <Text>Ignore Sagebrush Steppe movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_APACHE_4_MOD_3_PREVIEW">
+      <Text>Ignore Sagebrush Steppe movement penalties.</Text>
+    </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ASHANTI_1_MOD_1_DESCRIPTION">
       <Text>+5 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
     </Row>
@@ -2095,6 +2149,48 @@
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_ORINOCO_4_MOD_2_PREVIEW">
       <Text>Ignore Rainforest movement penalties.</Text>
     </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_OSHARA_1_MOD_1_DESCRIPTION">
+      <Text>+4 [icon:NAR_REW_COMBAT] Combat Strength when attacking.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_OSHARA_1_MOD_1_PREVIEW">
+      <Text>+4 [icon:NAR_REW_COMBAT] Combat Strength when attacking.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_OSHARA_1_MOD_2_DESCRIPTION">
+      <Text>Ignore Sagebrush Steppe movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_OSHARA_1_MOD_2_PREVIEW">
+      <Text>Ignore Sagebrush Steppe movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_OSHARA_2_MOD_1_DESCRIPTION">
+      <Text>+4 [icon:NAR_REW_COMBAT] Combat Strength when attacking.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_OSHARA_2_MOD_1_PREVIEW">
+      <Text>+4 [icon:NAR_REW_COMBAT] Combat Strength when attacking.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_OSHARA_2_MOD_2_DESCRIPTION">
+      <Text>Ignore Sagebrush Steppe movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_OSHARA_2_MOD_2_PREVIEW">
+      <Text>Ignore Sagebrush Steppe movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_OSHARA_3_MOD_1_DESCRIPTION">
+      <Text>[icon:Action_Showall] Sight is not blocked by vegetation.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_OSHARA_3_MOD_1_PREVIEW">
+      <Text>[icon:Action_Showall] Sight is not blocked by vegetation.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_OSHARA_3_MOD_2_DESCRIPTION">
+      <Text>Ignore Sagebrush Steppe movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_OSHARA_3_MOD_2_PREVIEW">
+      <Text>Ignore Sagebrush Steppe movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_OSHARA_3_MOD_3_DESCRIPTION">
+      <Text>+1 [icon:Action_Move] Movement.</Text>
+    </Row>
+    <Row Tag="LOC_ABILITY_UNIT_ANTHRO_OSHARA_3_MOD_3_PREVIEW">
+      <Text>+1 [icon:Action_Move] Movement.</Text>
+    </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_PAPAL_STATES_1_MOD_1_DESCRIPTION">
       <Text>+5 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
     </Row>
@@ -2306,10 +2402,10 @@
       <Text>+1 [icon:Action_Move] Movement.</Text>
     </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_PUEBLO_4_MOD_2_DESCRIPTION">
-      <Text>+2 [icon:Action_Showall] Sight.</Text>
+      <Text>[icon:Action_Showall] Sight is not blocked by terrain.</Text>
     </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_PUEBLO_4_MOD_2_PREVIEW">
-      <Text>+2 [icon:Action_Showall] Sight.</Text>
+      <Text>[icon:Action_Showall] Sight is not blocked by terrain.</Text>
     </Row>
     <Row Tag="LOC_ABILITY_UNIT_ANTHRO_PURUPECHA_1_MOD_1_DESCRIPTION">
       <Text>+5 [icon:NAR_REW_COMBAT] Combat Strength when defending.</Text>
@@ -3367,6 +3463,12 @@
     <Row Tag="LOC_ANTHRO_ALMOHADS_IBN_BATTUTA_RECOMMENDATION">
       <Text>Almohads: a regional connection, not a claim that this leader ruled this civilization.</Text>
     </Row>
+    <Row Tag="LOC_ANTHRO_APACHE_HARRIET_TUBMAN_RECOMMENDATION">
+      <Text>Apache: a regional connection, not a claim that this leader ruled this civilization.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_APACHE_TRUNG_TRAC_RECOMMENDATION">
+      <Text>Apache: a complementary militaristic playstyle.</Text>
+    </Row>
     <Row Tag="LOC_ANTHRO_ASHANTI_AMINA_RECOMMENDATION">
       <Text>Ashanti: a complementary economic playstyle.</Text>
     </Row>
@@ -3600,6 +3702,12 @@
     </Row>
     <Row Tag="LOC_ANTHRO_ORINOCO_PACHACUTI_RECOMMENDATION">
       <Text>Orinoco: a regional connection, not a claim that this leader ruled this civilization.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_OSHARA_HARRIET_TUBMAN_RECOMMENDATION">
+      <Text>Oshara: a regional connection, not a claim that this leader ruled this civilization.</Text>
+    </Row>
+    <Row Tag="LOC_ANTHRO_OSHARA_PACHACUTI_RECOMMENDATION">
+      <Text>Oshara: a complementary cultural playstyle.</Text>
     </Row>
     <Row Tag="LOC_ANTHRO_PAPAL_STATES_CHARLEMAGNE_RECOMMENDATION">
       <Text>Papacy: a complementary diplomatic playstyle.</Text>
@@ -3852,6 +3960,42 @@
     </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_ALMOHADS_2_NAME">
       <Text>Agdal</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_APACHE_1_DESCRIPTION">
+      <Text>Ageless unique building. +3 [icon:YIELD_HAPPINESS] Happiness. +15% [icon:GROWTH_RATE] growth; +2 [icon:YIELD_FOOD] Food per settlement. Applies in this settlement. Combine with the other unique building to form Gota.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_APACHE_1_MOD_1_DESCRIPTION">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_APACHE_1_MOD_1_PREVIEW">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_APACHE_1_MOD_2_DESCRIPTION">
+      <Text>+2 [icon:YIELD_FOOD] Food per settlement.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_APACHE_1_MOD_2_PREVIEW">
+      <Text>+2 [icon:YIELD_FOOD] Food per settlement.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_APACHE_1_NAME">
+      <Text>Gowa</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_APACHE_2_DESCRIPTION">
+      <Text>Ageless unique building. +3 [icon:YIELD_CULTURE] Culture. +2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist; +3 [icon:YIELD_GOLD] Gold per settlement. Applies in this settlement. Combine with the other unique building to form Gota.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_APACHE_2_MOD_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_APACHE_2_MOD_1_PREVIEW">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_APACHE_2_MOD_2_DESCRIPTION">
+      <Text>+3 [icon:YIELD_GOLD] Gold per settlement.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_APACHE_2_MOD_2_PREVIEW">
+      <Text>+3 [icon:YIELD_GOLD] Gold per settlement.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_APACHE_2_NAME">
+      <Text>Basket Weavers' Ramada</Text>
     </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_ASHANTI_1_DESCRIPTION">
       <Text>Ageless unique building. +3 [icon:YIELD_GOLD] Gold. +2 [icon:RADIAL_RESOURCES] Resource slots; +2 [icon:YIELD_GOLD] Gold per connected settlement. Applies in this settlement. Combine with the other unique building to form Dwabrem.</Text>
@@ -5257,6 +5401,42 @@
     <Row Tag="LOC_BUILDING_ANTHRO_ORINOCO_2_NAME">
       <Text>Modeled-Ceramic Atelier</Text>
     </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_OSHARA_1_DESCRIPTION">
+      <Text>Ageless unique building. +3 [icon:YIELD_FOOD] Food. +15% [icon:GROWTH_RATE] growth; +1 [icon:RADIAL_RESOURCES] Resource slots. Applies in this settlement. Combine with the other unique building to form Oshara Canyon-Head Camp.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_OSHARA_1_MOD_1_DESCRIPTION">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_OSHARA_1_MOD_1_PREVIEW">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_OSHARA_1_MOD_2_DESCRIPTION">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_OSHARA_1_MOD_2_PREVIEW">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_OSHARA_1_NAME">
+      <Text>Oshara Storage Cist</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_OSHARA_2_DESCRIPTION">
+      <Text>Ageless unique building. +3 [icon:YIELD_CULTURE] Culture. +1 [icon:YIELD_CULTURE] Culture on vegetated tiles; +2 [icon:YIELD_HAPPINESS] Happiness per settlement. Applies in this settlement. Combine with the other unique building to form Oshara Canyon-Head Camp.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_OSHARA_2_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_CULTURE] Culture on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_OSHARA_2_MOD_1_PREVIEW">
+      <Text>+1 [icon:YIELD_CULTURE] Culture on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_OSHARA_2_MOD_2_DESCRIPTION">
+      <Text>+2 [icon:YIELD_HAPPINESS] Happiness per settlement.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_OSHARA_2_MOD_2_PREVIEW">
+      <Text>+2 [icon:YIELD_HAPPINESS] Happiness per settlement.</Text>
+    </Row>
+    <Row Tag="LOC_BUILDING_ANTHRO_OSHARA_2_NAME">
+      <Text>Oshara Basket Makers' Shelter</Text>
+    </Row>
     <Row Tag="LOC_BUILDING_ANTHRO_PAPAL_STATES_1_DESCRIPTION">
       <Text>Ageless unique building. +3 [icon:YIELD_GOLD] Gold. +2 [icon:YIELD_GOLD] Gold per [icon:SPECIALIST] Specialist; +1 [icon:YIELD_SCIENCE] Science per [icon:SPECIALIST] Specialist. Applies in this settlement. Combine with the other unique building to form Curia Romana.</Text>
     </Row>
@@ -6228,6 +6408,42 @@
     </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_ALMOHADS_NAME">
       <Text>Almohads</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_APACHE_ADJECTIVE">
+      <Text>Apache</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_APACHE_CITY_1">
+      <Text>Whiteriver</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_APACHE_CITY_2">
+      <Text>Mescalero</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_APACHE_CITY_3">
+      <Text>Dulce</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_APACHE_CITY_4">
+      <Text>San Carlos</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_APACHE_CITY_5">
+      <Text>Cibecue</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_APACHE_CITY_6">
+      <Text>Ojo Caliente</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_APACHE_CITY_7">
+      <Text>Bylas</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_APACHE_CITY_8">
+      <Text>Camp Verde</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_APACHE_DESCRIPTION">
+      <Text>The Ndé peoples, among them Chiricahua, Mescalero, Jicarilla, Lipan, and Western Apache, sustain family camps across mountain and desert homelands. Wooded and brush country deepens cultural strength, herds and gathered mescal feed households, and skilled riflemen move quickly to defend high ground. Basketry, kinship, and knowledge of place carry distinct living nations through an age of upheaval and renewal.</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_APACHE_INTRO">
+      <Text>From pine-dark mountains to the desert floor, every spring, ridge, and canyon has a name, and every name holds a story worth remembering. Households gather in family camps, roast the mescal harvest, and weave baskets that hold water as surely as memory. Move lightly, guard the high places, and keep your people together on the land that made them, whatever the age demands.</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_APACHE_NAME">
+      <Text>Apache</Text>
     </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_ASHANTI_ADJECTIVE">
       <Text>Asante</Text>
@@ -7633,6 +7849,42 @@
     <Row Tag="LOC_CIVILIZATION_ANTHRO_ORINOCO_NAME">
       <Text>Orinoco</Text>
     </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_OSHARA_ADJECTIVE">
+      <Text>Oshara</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_OSHARA_CITY_1">
+      <Text>Arroyo Cuervo</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_OSHARA_CITY_2">
+      <Text>Rio Puerco</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_OSHARA_CITY_3">
+      <Text>Chaco Wash</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_OSHARA_CITY_4">
+      <Text>San Juan Basin</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_OSHARA_CITY_5">
+      <Text>Armijo Rockshelter</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_OSHARA_CITY_6">
+      <Text>En Medio Shelter</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_OSHARA_CITY_7">
+      <Text>La Bajada</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_OSHARA_CITY_8">
+      <Text>Gallegos Mesa</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_OSHARA_DESCRIPTION">
+      <Text>Oshara bands follow the seasonal round of the northern Southwest, gathering seeds, nuts, and game across mesa, canyon, and basin. Wooded and brush country feeds widely scattered camps, storage cists carry households through lean months, and fiber crafts furnish both daily work and winter gathering places. Atlatl hunters and trail foragers cross sagebrush country with ease, and small gardens of maize arrive late in a long history of foraging.</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_OSHARA_INTRO">
+      <Text>Beneath the mesas, families follow a round as old as memory: spring greens along the washes, summer seeds on the open flats, autumn nuts in the uplands, and winter beside a sheltered spring. The atlatl sends a dart farther than any arm alone, and tightly twined baskets carry the harvest home. Read the seasons well, store what the land offers, and let each returning camp grow a little surer than the last.</Text>
+    </Row>
+    <Row Tag="LOC_CIVILIZATION_ANTHRO_OSHARA_NAME">
+      <Text>Oshara</Text>
+    </Row>
     <Row Tag="LOC_CIVILIZATION_ANTHRO_PAPAL_STATES_ADJECTIVE">
       <Text>Papal</Text>
     </Row>
@@ -8545,6 +8797,18 @@
     <Row Tag="LOC_IMPROVEMENT_ANTHRO_ALMOHADS_NAME">
       <Text>Reservoir Orchard</Text>
     </Row>
+    <Row Tag="LOC_IMPROVEMENT_ANTHRO_APACHE_DESCRIPTION">
+      <Text>Ageless unique rural improvement. One per settlement. +3 [icon:YIELD_FOOD] Food. +1 [icon:YIELD_FOOD] Food on vegetated tiles. Applies in this settlement.</Text>
+    </Row>
+    <Row Tag="LOC_IMPROVEMENT_ANTHRO_APACHE_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_IMPROVEMENT_ANTHRO_APACHE_MOD_1_PREVIEW">
+      <Text>+1 [icon:YIELD_FOOD] Food on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_IMPROVEMENT_ANTHRO_APACHE_NAME">
+      <Text>Mescal Roasting Pit</Text>
+    </Row>
     <Row Tag="LOC_IMPROVEMENT_ANTHRO_ASHANTI_DESCRIPTION">
       <Text>Ageless unique rural improvement. One per settlement. +3 [icon:YIELD_FOOD] Food. +1 [icon:YIELD_CULTURE] Culture on vegetated tiles. Applies in this settlement.</Text>
     </Row>
@@ -9012,6 +9276,18 @@
     </Row>
     <Row Tag="LOC_IMPROVEMENT_ANTHRO_ORINOCO_NAME">
       <Text>Flood-Recession Plot</Text>
+    </Row>
+    <Row Tag="LOC_IMPROVEMENT_ANTHRO_OSHARA_DESCRIPTION">
+      <Text>Ageless unique rural improvement. One per settlement. +3 [icon:YIELD_FOOD] Food. +1 [icon:YIELD_PRODUCTION] Production on vegetated tiles. Applies in this settlement.</Text>
+    </Row>
+    <Row Tag="LOC_IMPROVEMENT_ANTHRO_OSHARA_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_IMPROVEMENT_ANTHRO_OSHARA_MOD_1_PREVIEW">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_IMPROVEMENT_ANTHRO_OSHARA_NAME">
+      <Text>Oshara Grinding Camp</Text>
     </Row>
     <Row Tag="LOC_IMPROVEMENT_ANTHRO_PAPAL_STATES_DESCRIPTION">
       <Text>Ageless unique rural improvement. One per settlement. +4 [icon:YIELD_HAPPINESS] Happiness. +1 [icon:YIELD_GOLD] Gold per connected settlement. Applies in this settlement.</Text>
@@ -9491,6 +9767,66 @@
       <Text>+1 [icon:SETTLEMENT_LIMIT] Settlement Limit.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_ALMOHADS_6_2_1_PREVIEW">
+      <Text>+1 [icon:SETTLEMENT_LIMIT] Settlement Limit.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_1_1_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_CULTURE] Culture on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_1_1_1_PREVIEW">
+      <Text>+1 [icon:YIELD_CULTURE] Culture on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_2_1_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_2_1_1_PREVIEW">
+      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_2_2_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_2_2_1_PREVIEW">
+      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_3_1_1_DESCRIPTION">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_3_1_1_PREVIEW">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_3_2_1_DESCRIPTION">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_3_2_1_PREVIEW">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_4_1_1_DESCRIPTION">
+      <Text>+15% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_4_1_1_PREVIEW">
+      <Text>+15% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_5_1_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_GOLD] Gold on Pastures.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_5_1_1_PREVIEW">
+      <Text>+1 [icon:YIELD_GOLD] Gold on Pastures.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_6_1_1_DESCRIPTION">
+      <Text>+1 [icon:SETTLEMENT_LIMIT] Settlement Limit.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_6_1_1_PREVIEW">
+      <Text>+1 [icon:SETTLEMENT_LIMIT] Settlement Limit.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_6_1_2_DESCRIPTION">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_6_1_2_PREVIEW">
+      <Text>+1 [icon:YIELD_PRODUCTION] Production per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_6_2_1_DESCRIPTION">
+      <Text>+1 [icon:SETTLEMENT_LIMIT] Settlement Limit.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_APACHE_6_2_1_PREVIEW">
       <Text>+1 [icon:SETTLEMENT_LIMIT] Settlement Limit.</Text>
     </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_ASHANTI_1_1_1_DESCRIPTION">
@@ -12061,6 +12397,66 @@
     <Row Tag="LOC_MOD_NODE_ANTHRO_ORINOCO_6_2_1_PREVIEW">
       <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
     </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_1_1_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_1_1_1_PREVIEW">
+      <Text>+1 [icon:YIELD_FOOD] Food on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_2_1_1_DESCRIPTION">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_2_1_1_PREVIEW">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_2_2_1_DESCRIPTION">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_2_2_1_PREVIEW">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_3_1_1_DESCRIPTION">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_3_1_1_PREVIEW">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_3_2_1_DESCRIPTION">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_3_2_1_PREVIEW">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_4_1_1_DESCRIPTION">
+      <Text>+15% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_4_1_1_PREVIEW">
+      <Text>+15% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_5_1_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_5_1_1_PREVIEW">
+      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_6_1_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_6_1_1_PREVIEW">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_6_1_2_DESCRIPTION">
+      <Text>+10% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_6_1_2_PREVIEW">
+      <Text>+10% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_6_2_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_MOD_NODE_ANTHRO_OSHARA_6_2_1_PREVIEW">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
+    </Row>
     <Row Tag="LOC_MOD_NODE_ANTHRO_PAPAL_STATES_1_1_1_DESCRIPTION">
       <Text>+3 [icon:YIELD_HAPPINESS] Happiness per settlement.</Text>
     </Row>
@@ -13753,6 +14149,42 @@
     <Row Tag="LOC_NODE_ANTHRO_ALMOHADS_6_NAME">
       <Text>Western Caliphal Networks</Text>
     </Row>
+    <Row Tag="LOC_NODE_ANTHRO_APACHE_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_CULTURE] Culture on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_APACHE_1_NAME">
+      <Text>Mountain Homelands</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_APACHE_2_DESCRIPTION">
+      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_APACHE_2_NAME">
+      <Text>Coiled Basketry</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_APACHE_3_DESCRIPTION">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_APACHE_3_NAME">
+      <Text>Mescal Harvest</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_APACHE_4_DESCRIPTION">
+      <Text>+15% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_APACHE_4_NAME">
+      <Text>Nant'an Leadership</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_APACHE_5_DESCRIPTION">
+      <Text>+1 [icon:YIELD_GOLD] Gold on Pastures.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_APACHE_5_NAME">
+      <Text>Stock Associations</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_APACHE_6_DESCRIPTION">
+      <Text>+1 [icon:SETTLEMENT_LIMIT] Settlement Limit; +1 [icon:YIELD_PRODUCTION] Production per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_APACHE_6_NAME">
+      <Text>Enduring Nations</Text>
+    </Row>
     <Row Tag="LOC_NODE_ANTHRO_ASHANTI_1_DESCRIPTION">
       <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
     </Row>
@@ -15157,6 +15589,42 @@
     <Row Tag="LOC_NODE_ANTHRO_ORINOCO_6_NAME">
       <Text>Connected Riverbanks</Text>
     </Row>
+    <Row Tag="LOC_NODE_ANTHRO_OSHARA_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_OSHARA_1_NAME">
+      <Text>Seasonal Rounds</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_OSHARA_2_DESCRIPTION">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_OSHARA_2_NAME">
+      <Text>Twined Baskets and Sandals</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_OSHARA_3_DESCRIPTION">
+      <Text>+15% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_OSHARA_3_NAME">
+      <Text>Seed Grinding</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_OSHARA_4_DESCRIPTION">
+      <Text>+15% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_OSHARA_4_NAME">
+      <Text>Atlatl and Dart</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_OSHARA_5_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_OSHARA_5_NAME">
+      <Text>First Maize Gardens</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_OSHARA_6_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per connected settlement; +10% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_NODE_ANTHRO_OSHARA_6_NAME">
+      <Text>Winter Gatherings</Text>
+    </Row>
     <Row Tag="LOC_NODE_ANTHRO_PAPAL_STATES_1_DESCRIPTION">
       <Text>+3 [icon:YIELD_HAPPINESS] Happiness per settlement.</Text>
     </Row>
@@ -16039,6 +16507,12 @@
     <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_ALMOHADS_2_HISTORY">
       <Text>Agdal names Marrakesh's extensive enclosed garden landscape, whose reservoirs and cultivated plots served production and elite use. Almohad foundations were altered by later patrons across centuries of cultivation.</Text>
     </Row>
+    <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_APACHE_1_HISTORY">
+      <Text>Gowa is a Western Apache word for the home and its household, commonly a dome of bent poles covered with brush or grass. Raised by the women of a family, it could be built quickly wherever the seasons led.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_APACHE_2_HISTORY">
+      <Text>Under brush-roofed shades, weavers coil and twine willow, cottonwood, and devil's claw into trays, storage jars, burden baskets, and pitch-sealed water jars. Apache basketry served every household and became prized far beyond it.</Text>
+    </Row>
     <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_ASHANTI_1_HISTORY">
       <Text>Abramo are Akan brass goldweights used to measure gold dust in exchange. Their geometric and figurative forms could carry proverbial associations. Naming a market building after these objects is an explicit metonym, not a claim that abramo was the historical word for a market.</Text>
     </Row>
@@ -16255,6 +16729,12 @@
     <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_ORINOCO_2_HISTORY">
       <Text>Modeled and incised ceramics preserve changing lower Orinoco traditions. Vessel shapes and residues illuminate skilled making and daily use, while their similarities point to contacts between communities.</Text>
     </Row>
+    <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_OSHARA_1_HISTORY">
+      <Text>Pits and slab-lined cists dug into dry shelter floors kept seeds, nuts, and later maize safe between seasons. Stored food let Oshara households return to a favored camp and remain there through the lean months.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_OSHARA_2_HISTORY">
+      <Text>Yucca and other gathered fibers were twined and coiled into baskets, bags, nets, cordage, and sandals. This work became so characteristic that the closing Oshara phases are known as Basketmaker.</Text>
+    </Row>
     <Row Tag="LOC_PEDIA_BUILDING_ANTHRO_PAPAL_STATES_1_HISTORY">
       <Text>Cancelleria Apostolica is the Italian name of the apostolic chancery, which produced and authenticated papal documents. Its functions served wider ecclesiastical responsibilities as well as territorial affairs. The name does not imply that every document concerned the Papal States or that its Renaissance palace housed the institution throughout the Middle Ages.</Text>
     </Row>
@@ -16384,6 +16864,9 @@
     <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_ALMOHADS_HISTORY">
       <Text>The Almohad movement began among Atlas communities under Ibn Tumart and developed into a caliphate under Abd al-Mumin and his successors. From the twelfth century it displaced Almoravid power and ruled extensive territories in North Africa and al-Andalus. Marrakesh remained a major center, while projects at Rabat and Seville expressed caliphal ambitions through fortifications, mosques, and urban works. Agriculture and water management supported court cities and cultivated estates, often building on older infrastructure. Reforming claims accompanied coercive religious policies. Relations among rulers, tribal constituencies, urban populations, and provincial elites changed over time. Almohad institutions followed their own course between Almoravid predecessors and later successor dynasties.</Text>
     </Row>
+    <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_APACHE_HISTORY">
+      <Text>Apache is the name outsiders gave to several related peoples of the Southwest and southern Plains who call themselves Ndé or a kindred word meaning the people, among them the Chiricahua, Mescalero, Jicarilla, Lipan, and Western Apache. Their Southern Athabaskan languages are close relatives of Navajo. Families lived in local groups joined by kinship, moving between mountain and desert to gather mescal and other wild foods, hunt, plant small fields, trade, and raid. Leaders held authority through respect and persuasion rather than inherited office. Through the nineteenth century, Mexican and United States expansion brought scalp bounties, broken agreements, and decades of war in which leaders such as Mangas Coloradas, Cochise, Victorio, Nana, Lozen, and Geronimo defended their homelands with great skill. Defeat brought removal, confinement on reservations, and for the Chiricahua twenty-seven years as prisoners of war. Apache communities endured, building cattle herds, tribal governments, and enterprises in the twentieth century while keeping their languages, basketry, and knowledge of place. Today the Apache nations are living, self-governing peoples in Arizona, New Mexico, Oklahoma, and Texas.</Text>
+    </Row>
     <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_ASHANTI_HISTORY">
       <Text>The Asante state emerged around Kumasi through alliances associated with Osei Tutu and the Golden Stool around the turn of the eighteenth century. Constituent stools retained important institutions within a wider political order led by the Asantehene. Gold production, forest farming, markets, and skilled metalworking sustained courtly power. Brass weights and royal regalia linked exchange to proverbial knowledge and public authority. Prosperity also involved conquest, tribute, and enslavement. Nineteenth-century wars with Britain culminated in occupation, the exile of Prempeh I, and the 1900 resistance associated with Yaa Asantewaa. Colonial rule constrained sovereignty without erasing Asante institutions or artistic life.</Text>
     </Row>
@@ -16409,7 +16892,7 @@
       <Text>Brazil became an independent empire in 1822, retaining a monarchy and a plantation economy dependent on enslaved labor. Pedro II's reign saw expanding coffee exports, railways, scientific institutions, and public debate alongside regional revolts and unequal political participation. Rio de Janeiro's Valongo Wharf preserves evidence of the mass arrival of enslaved Africans whose labor and cultural contributions were foundational. Abolition in 1888 followed sustained resistance and abolitionist mobilization but did not provide land or equal citizenship in practice. A military coup replaced the monarchy with a republic in 1889. Coffee oligarchies and regional power shaped the early republic as cities, industries, and institutions of learning expanded.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_BRITONS_HISTORY">
-      <Text>Roundhouse farming communities, elite chariot display, oral learning and enclosed hillfort landscapes. Druids and their institutions are known largely through outside writers; no reconstructed sacred building is claimed as an attested plan.</Text>
+      <Text>Roundhouse farming communities, elite chariot display, oral learning and enclosed hillfort landscapes characterized parts of pre-Roman Britain. Caesar's account links druidic learning in Gaul and Britain, but it is an outsider's account in Latin. Druidic Envoy describes the scout's function in English, not a documented ancient Brittonic title.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_BYZANTIUM_HISTORY">
       <Text>The people conventionally called Byzantines understood their empire as Roman. Centered on Constantinople, it preserved and transformed Roman government through territorial, linguistic, and religious changes from late antiquity to 1453. Cities, fiscal institutions, armies, monasteries, and the imperial court sustained influence far beyond changing frontiers. Justinian's Hagia Sophia exemplifies ambitious architectural patronage, while silk production reveals the relationship between skilled labor, regulation, and prestige. Manuscript copying preserved learning and fostered new scholarship. Political and religious conflict, including iconoclasm, repeatedly reshaped institutions and images. Cavalry formations and state control over crafts varied across this long history.</Text>
@@ -16501,6 +16984,9 @@
     <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_ORINOCO_HISTORY">
       <Text>Orinoco-basin archaeology documents changing communities, ceramic traditions, and foodways rather than one ancient state. Excavations around Parmana informed influential arguments about the relative importance of maize and manioc, population growth, and river floodplains. Lower Orinoco sites such as Saladero and Barrancas preserve ceramic sequences whose chronology and interpretation continue to be reassessed. Fishing, cultivated foods, and regional exchange supported settlements with different relationships to seasonal water and surrounding landscapes. Ceramic similarities illuminate contacts without establishing a uniform language or political federation. Mainland communities had their own histories, distinct from Caribbean Taíno societies.</Text>
     </Row>
+    <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_OSHARA_HISTORY">
+      <Text>The Oshara tradition is the name archaeologists give to the long Archaic sequence of the northern Southwest, traced across the San Juan Basin, the Rio Puerco, and the upper Rio Grande from roughly 5500 BCE to the first centuries CE. Small, mobile bands moved through a seasonal round of mesas, canyons, and basins, hunting with the atlatl and dart and gathering seeds, nuts, and roots that were ground on stone slabs and roasted in earth ovens. Over many generations camps grew larger and were revisited more often, especially at sheltered canyon heads near dependable springs. Maize reached these communities late in the sequence and was at first one food among many, tended in small plots between gathering journeys. Storage pits, twined baskets, fiber sandals, and shallow shelters mark the closing phases, when the tradition shades into what is called Basketmaker. Later Ancestral Puebloan communities grew from these foundations, and their descendants are the living Pueblo peoples of today. Because no Oshara language survives, the names used here are descriptive rather than recovered, and the phases are scholarly conveniences, not the boundaries of a nation.</Text>
+    </Row>
     <Row Tag="LOC_PEDIA_CIVILIZATION_ANTHRO_PAPAL_STATES_HISTORY">
       <Text>The Papal States were territories under papal sovereignty, principally in central Italy, conventionally dated from the eighth century to 1870. Their origins involved church patrimonies, weakening Byzantine power, and Frankish intervention associated with the Donation of Pepin. Control varied as communes, noble families, imperial claimants, and neighboring rulers contested authority. Government required finance, law, officials, diplomacy, and armed force as well as religious legitimacy. Rome and other centers received major artistic commissions, while pilgrimage supported hospitality and exchange. Avignon held a changing place as a non-Italian possession and court setting. This territorial polity was distinct from both the worldwide Catholic Church and modern Vatican City.</Text>
     </Row>
@@ -16581,6 +17067,9 @@
     </Row>
     <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_ALMOHADS_HISTORY">
       <Text>Reservoirs and orchards formed productive and prestigious landscapes around western Islamic cities. Almohad patrons enlarged or reorganized some such settings while inheriting established hydraulic knowledge. Reservoir Orchard represents that combination without assuming that every surviving garden layout or irrigation channel dates to the twelfth century.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_APACHE_HISTORY">
+      <Text>Each spring, families gathered the hearts of the agave and baked them for days in large stone-lined pits. The sweet, lasting food that resulted was dried and stored, and it gave the Mescalero their Spanish name.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_ASHANTI_HISTORY">
       <Text>Nnoboa describes reciprocal collective labor in Ghanaian farming. Cooperation among cultivators, forest-zone food production, and women's labor sustained households and markets alongside gold exchange.</Text>
@@ -16689,6 +17178,9 @@
     </Row>
     <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_ORINOCO_HISTORY">
       <Text>Seasonally exposed ground offered opportunities for cultivation, though techniques varied across the basin. Flood-Recession Plot represents practical adaptation, not proof that every site used identical fields. No contemporary local term is securely documented, and this label does not equate floodplain farming with Caribbean conucos.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_OSHARA_HISTORY">
+      <Text>Grinding slabs and handstones worn smooth by use mark the places where seeds and nuts were processed, often beside cobble-filled roasting pits. Oshara households set such camps where a season's harvest ripened and used them again when it returned.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_IMPROVEMENT_ANTHRO_PAPAL_STATES_HISTORY">
       <Text>Ospizio is an attested Italian term for an institution offering hospitality or assistance, including medieval foundations serving pilgrims. Patrons and arrangements varied considerably. This use emphasizes shelter along routes to Rome without claiming direct papal ownership of every hospice or equating medieval hospitality with a modern specialized hospital.</Text>
@@ -16803,6 +17295,24 @@
     </Row>
     <Row Tag="LOC_PEDIA_NODE_ANTHRO_ALMOHADS_6_HISTORY">
       <Text>The caliphate integrated territories across the strait unevenly. Succession problems, local resistance, and military reverses exposed the limits of that integration.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_APACHE_1_HISTORY">
+      <Text>Named places across mountain and desert carry stories that teach how to live well. Knowledge of the land is passed on through those names and the journeys between them.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_APACHE_2_HISTORY">
+      <Text>Weavers gather and prepare their materials through the year, and fine work takes many weeks. Designs and techniques differ among Western Apache, Jicarilla, and Mescalero makers.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_APACHE_3_HISTORY">
+      <Text>Gathering and roasting agave brought relatives together for days of shared labor. Stores of dried mescal supported travel and lean seasons alike.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_APACHE_4_HISTORY">
+      <Text>A nant'an led a local group by example, generosity, and good counsel rather than command. Families were free to follow another leader, so authority had to be earned and kept.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_APACHE_5_HISTORY">
+      <Text>In the twentieth century, Apache stockmen organized cattle associations that built some of the finest herds in the Southwest. Ranching on their own land gave communities income and a measure of independence.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_APACHE_6_HISTORY">
+      <Text>Through war, removal, and confinement, Apache peoples kept their communities and identities. Their governments today exercise sovereignty over homelands they never ceased to know.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_NODE_ANTHRO_ASHANTI_1_HISTORY">
       <Text>Forest agriculture sustained growing towns and specialist crafts. Household provisioning remained essential even where historical accounts foreground gold, diplomacy, and the activities of kings.</Text>
@@ -17452,6 +17962,24 @@
     <Row Tag="LOC_PEDIA_NODE_ANTHRO_ORINOCO_6_HISTORY">
       <Text>Settlement and subsistence changed across the basin over long periods. Modern site labels are retained where original names and political affiliations cannot be recovered.</Text>
     </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_OSHARA_1_HISTORY">
+      <Text>Oshara bands moved between basin floors, mesa tops, and upland woodlands as foods came into season. Familiar camps and cached supplies made each return easier.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_OSHARA_2_HISTORY">
+      <Text>Yucca and other fibers were twined into baskets, bags, nets, and sandals. These light, strong containers suited an Oshara way of life in which most belongings were carried.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_OSHARA_3_HISTORY">
+      <Text>Grinding slabs and handstones grow more common through the Oshara sequence as seeds became a larger share of the diet. Roasting in earth ovens made other gathered plants edible and storable.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_OSHARA_4_HISTORY">
+      <Text>Oshara hunters made dart points, foreshafts, and throwing boards with care, repairing them at camp between hunts. Changing point styles help archaeologists tell the phases of the tradition apart.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_OSHARA_5_HISTORY">
+      <Text>Maize arrived from the south late in the Oshara sequence and was planted in small plots near seasonal camps. For many generations it supplemented gathering and hunting rather than replacing them.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_NODE_ANTHRO_OSHARA_6_HISTORY">
+      <Text>Cold-season gatherings at canyon-head camps brought dispersed Oshara bands together to share stores, work, and news. From these larger, longer-lived camps the settled communities of later centuries would grow.</Text>
+    </Row>
     <Row Tag="LOC_PEDIA_NODE_ANTHRO_PAPAL_STATES_1_HISTORY">
       <Text>Church property and Frankish intervention contributed to territorial sovereignty. Later papal claims did not translate into equally effective government everywhere.</Text>
     </Row>
@@ -17821,6 +18349,9 @@
     <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_ALMOHADS_HISTORY">
       <Text>A kasbah could concentrate political residence, military security, and administrative functions within a city. Almohad projects at Marrakesh provide an important setting for this idea. Caliphal Kasbah does not imply that all western Islamic citadels were Almohad inventions or followed one identical internal plan.</Text>
     </Row>
+    <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_APACHE_HISTORY">
+      <Text>Gota is one ethnographic transcription for a Western Apache extended family cluster. Relatives shared food, work, and care for children. Several clusters might come together as a local group.</Text>
+    </Row>
     <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_ASHANTI_HISTORY">
       <Text>Dwabrem names a gathering space associated with Asante royal ceremony, attested in current Manhyia Palace usage. The quarter extends that ceremonial association to Kumasi's earlier courtly networks. It is not a claim that the present palace, built in 1925, existed throughout the eighteenth century.</Text>
     </Row>
@@ -17929,6 +18460,9 @@
     <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_ORINOCO_HISTORY">
       <Text>Settlement traces along the river reveal food preparation, pottery, and changing patterns of occupation. Households draw on the waters and surrounding land while maintaining varied local relationships.</Text>
     </Row>
+    <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_OSHARA_HISTORY">
+      <Text>In the cold months, Oshara bands gathered at sheltered canyon heads close to springs, storing food and renewing ties. These larger seasonal camps were revisited across generations without becoming year-round towns.</Text>
+    </Row>
     <Row Tag="LOC_PEDIA_QUARTER_ANTHRO_PAPAL_STATES_HISTORY">
       <Text>Curia Romana is the Latin name for the institutions assisting papal government. Their organization developed over time, carrying responsibilities beyond territorial rule amid contested authority over provincial communes.</Text>
     </Row>
@@ -18021,6 +18555,18 @@
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_ALMOHADS_4_HISTORY">
       <Text>Dalil is an attested Classical Arabic word for a guide or one who directs another. Here it describes local knowledge of Atlas routes, water, and neighboring communities. It is a lexical translation, not a claimed uniform Almohad rank or an exclusively Arabic identity for the region's diverse guides.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_APACHE_1_HISTORY">
+      <Text>Ndé fighters were renowned for endurance, knowledge of the land, and the ability to travel great distances unseen. Small parties defending their mountains held off far larger armies for decades.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_APACHE_2_HISTORY">
+      <Text>Ndé fighters were renowned for endurance, knowledge of the land, and the ability to travel great distances unseen. Small parties defending their mountains held off far larger armies for decades.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_APACHE_3_HISTORY">
+      <Text>Ndé fighters were renowned for endurance, knowledge of the land, and the ability to travel great distances unseen. Small parties defending their mountains held off far larger armies for decades.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_APACHE_4_HISTORY">
+      <Text>Travel between mountain ranges depended on practical knowledge of routes and water. Tracker describes this role in English; it is not presented as a title shared by all Apache nations.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_ASHANTI_1_HISTORY">
       <Text>Ɔsraani is the Twi word for a soldier. Asante forces obtained firearms through trade and organized service through political divisions. Provision and local knowledge sustained campaigning through forest country.</Text>
@@ -18161,7 +18707,7 @@
       <Text>The States Army served the Republic amid war, reform, and provincial rivalries. Gather infantry to defend its cities and approaches.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_DUTCH_4_HISTORY">
-      <Text>Survey waterways and managed landscapes to learn their routes and conditions. Practical knowledge helps connect communities across land shaped by water.</Text>
+      <Text>A landmeter surveyed land. In seventeenth-century Haarlem, Andries van der Wal and other surveyors laid out fortifications, streets, and canals.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_FLORENCE_1_HISTORY">
       <Text>Civic forces and later militia experiments coexisted with mercenary service. Muster defenders to protect the city and its Tuscan approaches.</Text>
@@ -18173,7 +18719,7 @@
       <Text>Civic forces and later militia experiments coexisted with mercenary service. Muster defenders to protect the city and its Tuscan approaches.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_FLORENCE_4_HISTORY">
-      <Text>Civic Envoy represents diplomacy and communication between cities and courts. It is not an invented Italian office title.</Text>
+      <Text>Ambasciatore is the Italian term for an ambassador. A Florentine register from 1455–1470 preserves instructions and letters to ambassadors. The scout represents their journeys between courts.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_FRANKS_1_HISTORY">
       <Text>Mounted followers became important within Frankish warfare, especially in the Carolingian period, though armies also relied heavily on infantry. Their service preceded the institutions of later medieval chivalry.</Text>
@@ -18317,13 +18863,13 @@
       <Text>Knowledge of ports, sea routes, and regional patrons guides travel along the coast. Carry messages and maintain the relationships between distant households.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_IRELAND_MODERN_1_HISTORY">
-      <Text>The Irish Volunteers were founded in 1913 amid struggles over Home Rule and independence. Their service belongs to that early twentieth-century political setting.</Text>
+      <Text>Óglaigh na hÉireann was the Irish name of the Irish Volunteers, founded in 1913. The label names the organization, not a nineteenth-century regiment or the rank of an individual volunteer.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_IRELAND_MODERN_2_HISTORY">
-      <Text>The Irish Volunteers were founded in 1913 amid struggles over Home Rule and independence. Their service belongs to that early twentieth-century political setting.</Text>
+      <Text>Óglaigh na hÉireann was the Irish name of the Irish Volunteers, founded in 1913. The label names the organization, not a nineteenth-century regiment or the rank of an individual volunteer.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_IRELAND_MODERN_3_HISTORY">
-      <Text>The Irish Volunteers were founded in 1913 amid struggles over Home Rule and independence. Their service belongs to that early twentieth-century political setting.</Text>
+      <Text>Óglaigh na hÉireann was the Irish name of the Irish Volunteers, founded in 1913. The label names the organization, not a nineteenth-century regiment or the rank of an individual volunteer.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_IRELAND_MODERN_4_HISTORY">
       <Text>Coastal Surveyor represents mapping, observation, and local navigation. The functional label is not a named Irish military corps.</Text>
@@ -18444,6 +18990,15 @@
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_ORINOCO_4_HISTORY">
       <Text>Travel along riverbanks and through adjoining vegetation required knowledge of seasonal conditions and access to neighboring settlements. Local expertise guides the way between communities.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_OSHARA_1_HISTORY">
+      <Text>The atlatl, a wooden spear-thrower, lengthens the arm and sends a stone-tipped dart with great force. Oshara hunters relied on it for game large and small long before the bow reached the Southwest.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_OSHARA_2_HISTORY">
+      <Text>The atlatl, a wooden spear-thrower, lengthens the arm and sends a stone-tipped dart with great force. Oshara hunters relied on it for game large and small long before the bow reached the Southwest.</Text>
+    </Row>
+    <Row Tag="LOC_PEDIA_UNIT_ANTHRO_OSHARA_3_HISTORY">
+      <Text>Knowing where water lingers and when each plant ripens guided every journey of the seasonal round. Oshara Trail Forager is a descriptive label for that practical knowledge, not a recorded title.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_PAPAL_STATES_1_HISTORY">
       <Text>Condottiere is the attested Italian term for a military contractor or captain, associated with negotiated service in medieval and Renaissance warfare. Papal rulers employed such commanders. The mounted unit is not the Swiss Guard and does not imply that every papal soldier served under the same contractual arrangement.</Text>
@@ -18572,7 +19127,7 @@
       <Text>Indelt soldat denotes a soldier within Sweden's allotment system, whose service was connected to a local support arrangement and soldier's croft. The system formally ended in 1901 as military institutions changed.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_SWEDEN_4_HISTORY">
-      <Text>Surveyors and forest workers mapped resources and routes as industrial demand expanded. Their knowledge supported infrastructure while participating in contested uses of northern land.</Text>
+      <Text>Landtmätare is an older Swedish spelling for a land surveyor. Surveyors mapped property boundaries and resources. Their work supported infrastructure while participating in contested uses of northern land.</Text>
     </Row>
     <Row Tag="LOC_PEDIA_UNIT_ANTHRO_TAHITI_1_HISTORY">
       <Text>ʻAito is a Tahitian word for a warrior or champion. Armed followers served chiefs and monarchs with changing weapons amid foreign intervention.</Text>
@@ -18732,6 +19287,24 @@
     </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_ALMOHADS_NAME">
       <Text>Caliphal Kasbah</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_APACHE_DESCRIPTION">
+      <Text>Place both unique buildings in one district. +2 [icon:YIELD_HAPPINESS] Happiness per connected settlement; +15% land unit [icon:YIELD_PRODUCTION] Production. Applies only in settlements containing your quarter.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_APACHE_MOD_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_APACHE_MOD_1_PREVIEW">
+      <Text>+2 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_APACHE_MOD_2_DESCRIPTION">
+      <Text>+15% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_APACHE_MOD_2_PREVIEW">
+      <Text>+15% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_APACHE_NAME">
+      <Text>Gota</Text>
     </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_ASHANTI_DESCRIPTION">
       <Text>Place both unique buildings in one district. +2 [icon:YIELD_CULTURE] Culture per connected settlement; +20% Wonder [icon:YIELD_PRODUCTION] Production. Applies only in settlements containing your quarter.</Text>
@@ -19435,6 +20008,24 @@
     <Row Tag="LOC_QUARTER_ANTHRO_ORINOCO_NAME">
       <Text>Riverbank Settlement</Text>
     </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_OSHARA_DESCRIPTION">
+      <Text>Place both unique buildings in one district. +1 [icon:YIELD_FOOD] Food per connected settlement; +1 [icon:YIELD_CULTURE] Culture per connected settlement. Applies only in settlements containing your quarter.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_OSHARA_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_OSHARA_MOD_1_PREVIEW">
+      <Text>+1 [icon:YIELD_FOOD] Food per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_OSHARA_MOD_2_DESCRIPTION">
+      <Text>+1 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_OSHARA_MOD_2_PREVIEW">
+      <Text>+1 [icon:YIELD_CULTURE] Culture per connected settlement.</Text>
+    </Row>
+    <Row Tag="LOC_QUARTER_ANTHRO_OSHARA_NAME">
+      <Text>Oshara Canyon-Head Camp</Text>
+    </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_PAPAL_STATES_DESCRIPTION">
       <Text>Place both unique buildings in one district. +2 [icon:YIELD_CULTURE] Culture per connected settlement; +2 [icon:RADIAL_RESOURCES] Resource slots. Applies only in settlements containing your quarter.</Text>
     </Row>
@@ -19490,7 +20081,7 @@
       <Text>Ribeira</Text>
     </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_PUEBLO_DESCRIPTION">
-      <Text>Place both unique buildings in one district. +2 [icon:YIELD_HAPPINESS] Happiness per connected settlement; +1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist. Applies only in settlements containing your quarter.</Text>
+      <Text>Place both unique buildings in one district. +2 [icon:YIELD_HAPPINESS] Happiness per connected settlement; Refund 25% of [icon:YIELD_FOOD] Food when a city grows by adding a [icon:SPECIALIST] Specialist. Applies only in settlements containing your quarter.</Text>
     </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_PUEBLO_MOD_1_DESCRIPTION">
       <Text>+2 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
@@ -19499,10 +20090,10 @@
       <Text>+2 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
     </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_PUEBLO_MOD_2_DESCRIPTION">
-      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+      <Text>Refund 25% of [icon:YIELD_FOOD] Food when a city grows by adding a [icon:SPECIALIST] Specialist.</Text>
     </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_PUEBLO_MOD_2_PREVIEW">
-      <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+      <Text>Refund 25% of [icon:YIELD_FOOD] Food when a city grows by adding a [icon:SPECIALIST] Specialist.</Text>
     </Row>
     <Row Tag="LOC_QUARTER_ANTHRO_PUEBLO_NAME">
       <Text>Plaza Neighborhood</Text>
@@ -20028,6 +20619,60 @@
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_ALMOHADS_4_NAME">
       <Text>Garden Revenues</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist. While this Tradition is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_1_MOD_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_1_MOD_1_PREVIEW">
+      <Text>+2 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_1_NAME">
+      <Text>Basket Makers</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_2_DESCRIPTION">
+      <Text>+2 [icon:YIELD_FOOD] Food per settlement; +10% [icon:GROWTH_RATE] growth. While this Tradition is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_2_MOD_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_FOOD] Food per settlement.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_2_MOD_1_PREVIEW">
+      <Text>+2 [icon:YIELD_FOOD] Food per settlement.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_2_MOD_2_DESCRIPTION">
+      <Text>+10% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_2_MOD_2_PREVIEW">
+      <Text>+10% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_2_NAME">
+      <Text>Gathered Provisions</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_3_DESCRIPTION">
+      <Text>+25% land unit [icon:YIELD_PRODUCTION] Production. While this Tradition is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_3_MOD_1_DESCRIPTION">
+      <Text>+25% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_3_MOD_1_PREVIEW">
+      <Text>+25% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_3_NAME">
+      <Text>Mountain Strongholds</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_4_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on Pastures. While this Tradition is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_4_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on Pastures.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_4_MOD_1_PREVIEW">
+      <Text>+1 [icon:YIELD_FOOD] Food on Pastures.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_APACHE_4_NAME">
+      <Text>Cattle Herds</Text>
     </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_ASHANTI_1_DESCRIPTION">
       <Text>+1 [icon:RADIAL_RESOURCES] Resource slots; +3 [icon:YIELD_GOLD] Gold per settlement. While this Tradition is slotted.</Text>
@@ -22159,6 +22804,60 @@
     <Row Tag="LOC_TRADITION_ANTHRO_ORINOCO_4_NAME">
       <Text>Diverse Harvests</Text>
     </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_1_DESCRIPTION">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots. While this Tradition is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_1_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_1_MOD_1_PREVIEW">
+      <Text>+1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_1_NAME">
+      <Text>Woven Carrying</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_2_DESCRIPTION">
+      <Text>+2 [icon:YIELD_FOOD] Food per settlement. While this Tradition is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_2_MOD_1_DESCRIPTION">
+      <Text>+2 [icon:YIELD_FOOD] Food per settlement.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_2_MOD_1_PREVIEW">
+      <Text>+2 [icon:YIELD_FOOD] Food per settlement.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_2_NAME">
+      <Text>Stored Seeds</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_3_DESCRIPTION">
+      <Text>+20% land unit [icon:YIELD_PRODUCTION] Production. While this Tradition is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_3_MOD_1_DESCRIPTION">
+      <Text>+20% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_3_MOD_1_PREVIEW">
+      <Text>+20% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_3_NAME">
+      <Text>Dart Makers</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_4_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on Farms; +10% [icon:GROWTH_RATE] growth. While this Tradition is slotted.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_4_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_4_MOD_1_PREVIEW">
+      <Text>+1 [icon:YIELD_FOOD] Food on Farms.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_4_MOD_2_DESCRIPTION">
+      <Text>+10% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_4_MOD_2_PREVIEW">
+      <Text>+10% [icon:GROWTH_RATE] growth.</Text>
+    </Row>
+    <Row Tag="LOC_TRADITION_ANTHRO_OSHARA_4_NAME">
+      <Text>Garden Plots</Text>
+    </Row>
     <Row Tag="LOC_TRADITION_ANTHRO_PAPAL_STATES_1_DESCRIPTION">
       <Text>+1 [icon:YIELD_SCIENCE] Science per [icon:SPECIALIST] Specialist; +1 [icon:YIELD_GOLD] Gold per [icon:SPECIALIST] Specialist. While this Tradition is slotted.</Text>
     </Row>
@@ -23533,6 +24232,30 @@
     <Row Tag="LOC_TRAIT_ANTHRO_ALMOHADS_ABILITY_NAME">
       <Text>Gardens of the Western Caliphate</Text>
     </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_APACHE_ABILITY_DESCRIPTION">
+      <Text>+1 [icon:YIELD_CULTURE] Culture on vegetated tiles; +1 [icon:YIELD_FOOD] Food on Pastures; +15% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_APACHE_ABILITY_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_CULTURE] Culture on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_APACHE_ABILITY_MOD_1_PREVIEW">
+      <Text>+1 [icon:YIELD_CULTURE] Culture on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_APACHE_ABILITY_MOD_2_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on Pastures.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_APACHE_ABILITY_MOD_2_PREVIEW">
+      <Text>+1 [icon:YIELD_FOOD] Food on Pastures.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_APACHE_ABILITY_MOD_3_DESCRIPTION">
+      <Text>+15% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_APACHE_ABILITY_MOD_3_PREVIEW">
+      <Text>+15% land unit [icon:YIELD_PRODUCTION] Production.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_APACHE_ABILITY_NAME">
+      <Text>Homelands of the Ndé</Text>
+    </Row>
     <Row Tag="LOC_TRAIT_ANTHRO_ASHANTI_ABILITY_DESCRIPTION">
       <Text>+2 [icon:YIELD_GOLD] Gold per connected settlement; +1 [icon:YIELD_CULTURE] Culture on vegetated tiles; +1 [icon:RADIAL_RESOURCES] Resource slots.</Text>
     </Row>
@@ -24289,6 +25012,24 @@
     <Row Tag="LOC_TRAIT_ANTHRO_ORINOCO_ABILITY_NAME">
       <Text>Riverbank Exchanges</Text>
     </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_OSHARA_ABILITY_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on vegetated tiles; +1 [icon:SETTLEMENT_LIMIT] Settlement Limit.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_OSHARA_ABILITY_MOD_1_DESCRIPTION">
+      <Text>+1 [icon:YIELD_FOOD] Food on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_OSHARA_ABILITY_MOD_1_PREVIEW">
+      <Text>+1 [icon:YIELD_FOOD] Food on vegetated tiles.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_OSHARA_ABILITY_MOD_2_DESCRIPTION">
+      <Text>+1 [icon:SETTLEMENT_LIMIT] Settlement Limit.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_OSHARA_ABILITY_MOD_2_PREVIEW">
+      <Text>+1 [icon:SETTLEMENT_LIMIT] Settlement Limit.</Text>
+    </Row>
+    <Row Tag="LOC_TRAIT_ANTHRO_OSHARA_ABILITY_NAME">
+      <Text>Seasonal Rounds of the Mesa Country</Text>
+    </Row>
     <Row Tag="LOC_TRAIT_ANTHRO_PAPAL_STATES_ABILITY_DESCRIPTION">
       <Text>+1 [icon:YIELD_CULTURE] Culture per [icon:SPECIALIST] Specialist; +20% Wonder [icon:YIELD_PRODUCTION] Production; +1 [icon:YIELD_HAPPINESS] Happiness per connected settlement.</Text>
     </Row>
@@ -24778,6 +25519,9 @@
     <Row Tag="LOC_TREE_ANTHRO_ALMOHADS_NAME">
       <Text>Almohads Civics</Text>
     </Row>
+    <Row Tag="LOC_TREE_ANTHRO_APACHE_NAME">
+      <Text>Apache Civics</Text>
+    </Row>
     <Row Tag="LOC_TREE_ANTHRO_ASHANTI_NAME">
       <Text>Ashanti Civics</Text>
     </Row>
@@ -24894,6 +25638,9 @@
     </Row>
     <Row Tag="LOC_TREE_ANTHRO_ORINOCO_NAME">
       <Text>Orinoco Civics</Text>
+    </Row>
+    <Row Tag="LOC_TREE_ANTHRO_OSHARA_NAME">
+      <Text>Oshara Civics</Text>
     </Row>
     <Row Tag="LOC_TREE_ANTHRO_PAPAL_STATES_NAME">
       <Text>Papacy Civics</Text>
@@ -25032,6 +25779,30 @@
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_ALMOHADS_4_NAME">
       <Text>Dalil</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_APACHE_1_DESCRIPTION">
+      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +5 [icon:NAR_REW_COMBAT] Combat Strength when defending; Ignore enemy Zones of Control.</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_APACHE_1_NAME">
+      <Text>Ndé Mountain Rifleman</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_APACHE_2_DESCRIPTION">
+      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +5 [icon:NAR_REW_COMBAT] Combat Strength when defending; Ignore enemy Zones of Control.</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_APACHE_2_NAME">
+      <Text>Ndé Mountain Rifleman</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_APACHE_3_DESCRIPTION">
+      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +5 [icon:NAR_REW_COMBAT] Combat Strength when defending; Ignore enemy Zones of Control.</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_APACHE_3_NAME">
+      <Text>Ndé Mountain Rifleman</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_APACHE_4_DESCRIPTION">
+      <Text>Unique Explorer with +1 base [icon:Action_Move] Movement. +1 [icon:Action_Move] Movement; +2 [icon:Action_Showall] Sight; Ignore Sagebrush Steppe movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_APACHE_4_NAME">
+      <Text>Ndé Tracker</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_ASHANTI_1_DESCRIPTION">
       <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +5 [icon:NAR_REW_COMBAT] Combat Strength when defending; Ignore Forest movement penalties.</Text>
@@ -25349,31 +26120,31 @@
       <Text>Unique Scout with +1 base [icon:Action_Move] Movement. +1 [icon:Action_Move] Movement; +2 [icon:Action_Showall] Sight.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_DUTCH_4_NAME">
-      <Text>Waterway Surveyor</Text>
+      <Text>Landmeter</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_FLORENCE_1_DESCRIPTION">
       <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +5 [icon:NAR_REW_COMBAT] Combat Strength when defending; +10 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_FLORENCE_1_NAME">
-      <Text>Florentine Militia</Text>
+      <Text>Ordinanza</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_FLORENCE_2_DESCRIPTION">
       <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +5 [icon:NAR_REW_COMBAT] Combat Strength when defending; +10 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_FLORENCE_2_NAME">
-      <Text>Florentine Militia</Text>
+      <Text>Ordinanza</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_FLORENCE_3_DESCRIPTION">
       <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +5 [icon:NAR_REW_COMBAT] Combat Strength when defending; +10 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_FLORENCE_3_NAME">
-      <Text>Florentine Militia</Text>
+      <Text>Ordinanza</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_FLORENCE_4_DESCRIPTION">
       <Text>Unique Scout with +1 base [icon:Action_Move] Movement. +1 [icon:Action_Move] Movement; +2 [icon:Action_Showall] Sight.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_FLORENCE_4_NAME">
-      <Text>Civic Envoy</Text>
+      <Text>Ambasciatore</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_FRANKS_1_DESCRIPTION">
       <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +5 [icon:NAR_REW_COMBAT] Combat Strength when attacking; +10 [icon:Action_Heal] healing per turn.</Text>
@@ -25661,19 +26432,19 @@
       <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +5 [icon:NAR_REW_COMBAT] Combat Strength when defending; +10 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_IRELAND_MODERN_1_NAME">
-      <Text>Irish Volunteer</Text>
+      <Text>Óglaigh na hÉireann</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_IRELAND_MODERN_2_DESCRIPTION">
       <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +5 [icon:NAR_REW_COMBAT] Combat Strength when defending; +10 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_IRELAND_MODERN_2_NAME">
-      <Text>Irish Volunteer</Text>
+      <Text>Óglaigh na hÉireann</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_IRELAND_MODERN_3_DESCRIPTION">
       <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +5 [icon:NAR_REW_COMBAT] Combat Strength when defending; +10 [icon:Action_Heal] healing per turn.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_IRELAND_MODERN_3_NAME">
-      <Text>Irish Volunteer</Text>
+      <Text>Óglaigh na hÉireann</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_IRELAND_MODERN_4_DESCRIPTION">
       <Text>Unique Explorer with +1 base [icon:Action_Move] Movement. +2 [icon:Action_Showall] Sight; +1 [icon:Action_Move] Movement.</Text>
@@ -25933,6 +26704,24 @@
     <Row Tag="LOC_UNIT_ANTHRO_ORINOCO_4_NAME">
       <Text>Orinoco Wayfinder</Text>
     </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_OSHARA_1_DESCRIPTION">
+      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +4 [icon:NAR_REW_COMBAT] Combat Strength when attacking; Ignore Sagebrush Steppe movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_OSHARA_1_NAME">
+      <Text>Oshara Atlatl Hunter</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_OSHARA_2_DESCRIPTION">
+      <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +4 [icon:NAR_REW_COMBAT] Combat Strength when attacking; Ignore Sagebrush Steppe movement penalties.</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_OSHARA_2_NAME">
+      <Text>Oshara Atlatl Hunter</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_OSHARA_3_DESCRIPTION">
+      <Text>Unique Scout with +1 base [icon:Action_Move] Movement. [icon:Action_Showall] Sight is not blocked by vegetation; Ignore Sagebrush Steppe movement penalties; +1 [icon:Action_Move] Movement.</Text>
+    </Row>
+    <Row Tag="LOC_UNIT_ANTHRO_OSHARA_3_NAME">
+      <Text>Oshara Trail Forager</Text>
+    </Row>
     <Row Tag="LOC_UNIT_ANTHRO_PAPAL_STATES_1_DESCRIPTION">
       <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +5 [icon:NAR_REW_COMBAT] Combat Strength when defending; +10 [icon:Action_Heal] healing per turn.</Text>
     </Row>
@@ -26024,7 +26813,7 @@
       <Text>Pueblo Bow Defender</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_PUEBLO_4_DESCRIPTION">
-      <Text>Unique Scout with +1 base [icon:Action_Move] Movement. +1 [icon:Action_Move] Movement; +2 [icon:Action_Showall] Sight.</Text>
+      <Text>Unique Scout with +1 base [icon:Action_Move] Movement. +1 [icon:Action_Move] Movement; [icon:Action_Showall] Sight is not blocked by terrain.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_PUEBLO_4_NAME">
       <Text>Mesa Wayfinder</Text>
@@ -26237,7 +27026,7 @@
       <Text>Unique Explorer with +1 base [icon:Action_Move] Movement. +2 [icon:Action_Showall] Sight; Ignore Forest movement penalties; Ignore Taiga movement penalties.</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_SWEDEN_4_NAME">
-      <Text>Surveyor</Text>
+      <Text>Landtmätare</Text>
     </Row>
     <Row Tag="LOC_UNIT_ANTHRO_TAHITI_1_DESCRIPTION">
       <Text>Unique military unit with +1 base [icon:NAR_REW_COMBAT] Combat Strength. +5 [icon:NAR_REW_COMBAT] Combat Strength when defending; +3 [icon:NAR_REW_COMBAT] Combat Strength on Coast tiles.</Text>

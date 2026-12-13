@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Construction Version="1">
+  <LegacyProjects>
+    <Project Id="Guard" WorkCost="8" />
+    <Project Id="Founder" WorkCost="14" />
+    <Project Id="CivilizationBuilding" WorkCost="14" />
+  </LegacyProjects>
+  <LegacyResearch>
+    <Research Name="SEED KEEPING" Cost="14" />
+    <Research Name="STONEWORK" Cost="22" />
+    <Research Name="WRITING" Cost="32" />
+  </LegacyResearch>
+  <Structures>
+    <Structure Id="granary" Name="Granary" Kind="Building" Era="0" WorkCost="10" Icon="seeds" Description="Store grain to improve this hold's food gathering." LegacyProject="Granary">
+      <Bonus Gold="0" Food="2" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Structure>
+    <Structure Id="market" Name="Market" Kind="Building" Era="0" WorkCost="12" Icon="gold" Description="Gather merchants to improve this hold's gold gathering." LegacyProject="Market">
+      <Bonus Gold="3" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Structure>
+    <Structure Id="commons-district" Name="Commons District" Kind="District" Era="0" WorkCost="24" Icon="seeds" Description="Provision shared yards for food gathering and communal workshops.">
+      <Bonus Gold="0" Food="1" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+      <Requires Structure="granary" />
+    </Structure>
+    <Structure Id="exchange-district" Name="Exchange District" Kind="District" Era="0" WorkCost="28" Icon="gold" Description="Bring market halls and scribes together to foster exchange and learning.">
+      <Bonus Gold="1" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+      <Requires Structure="market" />
+    </Structure>
+    <Structure Id="civic-quarter" Name="Civic Quarter" Kind="Quarter" Era="0" WorkCost="40" Icon="stonework" Description="Unite the commons and exchange districts in a thriving municipal quarter.">
+      <Bonus Gold="1" Food="1" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+      <Requires Structure="commons-district" />
+      <Requires Structure="exchange-district" />
+    </Structure>
+  </Structures>
+</Construction>

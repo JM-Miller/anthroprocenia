@@ -1,0 +1,654 @@
+E ADD_BELIEF [expl] cols=OWNER args=Amount
+E ADD_COMMANDER_WITH_UNITS [mode] cols=PLAYER_CAPITAL_CITY args=CommanderType,UnitTags
+E ADD_EVENT_FREQUENCY_OVERRIDE [anti,expl] cols=OWNER args=Frequency,RandomEventTypes,RealismSettingTypes
+E ADD_RELIGIOUS_BELIEF_YIELD [expl,mode] cols=OWNER args=Amount,BeliefYieldType,BiomeType,TerrainType,YieldType
+E ADJUST_BUILDING_PRODUCTION_EFFICIENCY_PER_NUM_ACTIVE_DIPLOMATIC_ACTIONS [base] cols=PLAYER_CITIES args=ConstructibleClass,CountOnlyStartedOrSupportedActions,DiplomaticActionGroup,Percent
+E ADJUST_BUILDING_PRODUCTION_EFFICIENCY_PER_RESOURCE_TYPE [mode] cols=ALL_CITIES args=BuildingType,Percent,ResourceType
+E ADJUST_CITY_AUTO_TREASURE_FLEET [expl] cols=PLAYER_CITIES args=VP
+E ADJUST_CITY_BUILDING_PURCHASE_EFFICIENCY_WITH_DISCOUNTS [base] cols=PLAYER_CITIES args=Percent,PurchaseDiscountReason,Tooltip
+E ADJUST_CITY_COMMANDER_UNHAPPINESS_REDUCTION [base] cols=PLAYER_CITIES args=Percent,Tooltip
+E ADJUST_CITY_IGNORE_UNHAPPINESS_EFFECT [base] cols=PLAYER_CITIES args=UnhappinessEffect
+E ADJUST_CITY_TREASURE_FLEET_MOD [base] cols=PLAYER_CITIES args=Percent,Tooltip
+E ADJUST_PLAYER_FREE_POLPULATION_CAPITAL_ON_CITY_STATE [expl,mode] cols=OWNER args=Amount,CityStateType
+E ADJUST_PLAYER_INVENTORY_ITEM_COUNT [mode] cols=OWNER args=Amount,Type
+E ADJUST_PLAYER_OR_CITY_BUILDING_PURCHASE_EFFICIENCY [anti,base,expl,mode] cols=OWNER,PLAYER_CITIES args=BuildingTag,BuildingType,ConstructibleClass,Percent,Tooltip
+E ADJUST_PLAYER_OR_CITY_UNIT_PURCHASE_EFFICIENCY [anti,base,expl,mode] cols=OWNER,PLAYER_CITIES args=Percent,Tooltip,UnitTag
+E ADJUST_PLAYER_RELIC_CONVERTING_CAPITAL [expl] cols=OWNER args=Amount
+E ADJUST_PLAYER_RELIC_CONVERTING_CITY_STATE [expl] cols=OWNER args=Amount
+E ADJUST_PLAYER_RELIC_CONVERTING_CITY_WITH_NATURAL_WONDER [expl] cols=OWNER args=Amount
+E ADJUST_PLAYER_RELIC_CONVERTING_CITY_WITH_X_SPECIALISTS [expl] cols=OWNER args=Amount
+E ADJUST_PLAYER_RELIC_CONVERTING_HOLY_CITY [expl] cols=OWNER args=Amount
+E ADJUST_PLAYER_RELIC_CONVERTING_OWNED_CITY_FIRST_TIME [expl] cols=OWNER args=Amount
+E ADJUST_PLAYER_RELIC_CONVERTING_RELIGIOUS_BUILDING [expl] cols=OWNER args=Amount
+E ADJUST_PLAYER_RELIC_CONVERTING_RURAL_POP [expl] cols=OWNER args=Amount,Population
+E ADJUST_PLAYER_RELIC_CONVERTING_TREASURE_FLEETS [expl] cols=OWNER args=Amount
+E ADJUST_PLAYER_RELIC_CONVERTING_URBAN_POP [expl] cols=OWNER args=Amount,Population
+E ADJUST_PLAYER_RELIC_CONVERTING_WONDER [expl] cols=OWNER args=Amount
+E ADJUST_PLAYER_RELIC_NEW_WORLD [expl] cols=OWNER args=Amount
+E ADJUST_PLAYER_TRADE_DURING_WAR [mode] cols=OWNER args=TradeDuringWar
+E ADJUST_PLAYER_TRADE_UNITS_SAFE_DEEP_WATER [expl,mode] cols=OWNER args=Safe
+E ADJUST_PLAYER_UNITS_PILLAGE_BUILDING_MODIFIER [expl] cols=PLAYER_UNITS args=Percent
+E ADJUST_PLAYER_UNITS_PILLAGE_IMPROVEMENT_MODIFIER [expl] cols=PLAYER_UNITS args=Percent
+E ADJUST_PLAYER_UNLIMITED_RANGE_TRADE_ROUTES [anti] cols=OWNER args=UnlimitedRange
+E ADJUST_PLAYER_VALID_UNIT_BUILD [anti,expl,mode] cols=OWNER args=UnitType
+E ADJUST_PLAYER_YIELD_FOR_RESOURCE [mode] cols=OWNER args=Amount,YieldType
+E ADJUST_PLAYER_YIELD_PER_SLOTTED_RESOURCE [mode] cols=ALL_PLAYERS args=Amount,PercentMultiplier,ResourceType,YieldType
+E ADJUST_TOWN_CAN_PURCHASE_TAGGED_CONSTRUCTIBLES [anti,base,expl,mode] cols=OWNER,PLAYER_CITIES args=ConstructibleTag,Tooltip
+E ADJUST_UNIT_ADVANCED_PILLAGING [anti,expl] cols=OWNER args=Range,UseAdvancedPillaging
+E ADJUST_UNIT_ATTACK_CREATES_PLOT_EFFECT [anti] cols=OWNER,PLAYER_UNITS args=PlotEffect,Tooltip
+E ADJUST_UNIT_ATTACK_RANGE [base,mode] cols=OWNER args=Amount
+E ADJUST_UNIT_BASE_COMBAT_STRENGTH [expl,mode] cols=ALL_UNITS,PLAYER_UNITS args=Amount,Type
+E ADJUST_UNIT_BUILDING_PILLAGE_YIELD_MODIFIER [mode] cols=OWNER args=Amount,PlunderTypes
+E ADJUST_UNIT_CIV_UNIQUE_TRADITION_COMBAT_MODIFIER [anti,base,expl,mode] cols=OWNER,PLAYER_UNITS args=Amount
+E ADJUST_UNIT_COMBAT_CAPTURE [expl] cols=OWNER args=AlwaysCaptured,CanCapture
+E ADJUST_UNIT_COMBAT_STRENGTH_MULTIPLE_ADJACENT_ENEMIES_MODIFIER [base,mode] cols=OWNER,PLAYER_UNITS args=Amount
+E ADJUST_UNIT_COMBAT_STRENGTH_PREVIOUS_ENGAGEMENT_KILL_BONUS [base] cols=PLAYER_UNITS args=Amount
+E ADJUST_UNIT_EMBARKED_MOVEMENT [expl,mode] cols=ALL_UNITS,PLAYER_UNITS args=Amount
+E ADJUST_UNIT_EMBARKED_STRENGTH_MODIFIER [base,expl] cols=PLAYER_COMBAT,UNIT_COMBAT args=Amount
+E ADJUST_UNIT_ENTER_FOREIGN_LANDS [base] cols=OWNER args=Enter
+E ADJUST_UNIT_FOCUSED_ATTACK_DAMAGE [base] cols=OWNER,PLAYER_UNITS args=AirAttack,Amount,CombatType,IsAllTypes
+E ADJUST_UNIT_HIDDEN_VISIBILITY [base] cols=OWNER args=Hidden
+E ADJUST_UNIT_IGNORE_ZOC [base,mode] cols=OWNER,PLAYER_UNITS args=Ignore
+E ADJUST_UNIT_IMPROVEMENT_PILLAGE_YIELD_MODIFIER [mode] cols=OWNER args=Amount,PlunderTypes
+E ADJUST_UNIT_INITIATION_YIELD [expl] cols=OWNER args=Amount,YieldType
+E ADJUST_UNIT_NEIGHBOR_COMBAT_MODIFIER [anti] cols=OWNER args=Amount
+E ADJUST_UNIT_NUM_ATTACKS [expl] cols=OWNER args=Amount
+E ADJUST_UNIT_PERCENT_PILLAGE_BUILDING_MODIFIER [anti,base,mode] cols=OWNER,PLAYER_UNITS args=Percent
+E ADJUST_UNIT_PERCENT_PILLAGE_IMPROVEMENT_MODIFIER [anti,base,mode] cols=OWNER,PLAYER_UNITS args=Percent
+E ADJUST_UNIT_PLUNDER_YIELDS [expl] cols=OWNER args=Amount
+E ADJUST_UNIT_POST_COMBAT_HEAL [anti,base,expl] cols=OWNER,PLAYER_UNITS args=AttackAmount,DefendAmount,RequiresKill,Tooltip
+E ADJUST_UNIT_POST_COMBAT_YIELD [expl,mode] cols=PLAYER_COMBAT,UNIT_COMBAT args=PercentDefeatedStrength,YieldType
+E ADJUST_UNIT_RELATIONSHIP_COMBAT_STRENGTH [mode] cols=PLAYER_UNITS args=Amount,RelationshipTypes
+E ADJUST_UNIT_SEE_HIDDEN [base] cols=OWNER args=SeeHidden
+E ADJUST_UNIT_SEE_THROUGH_FEATURES [anti] cols=OWNER args=CanSee
+E ADJUST_UNIT_SEE_THROUGH_TERRAIN [expl] cols=OWNER args=CanSee
+E ADJUST_UNIT_SIGHT [anti,base,expl,mode] cols=OWNER,PLAYER_UNITS args=Amount
+E ADJUST_UNIT_SPLASH_DAMAGE [base,mode] cols=OWNER,PLAYER_UNITS args=Percent
+E ADJUST_UNIT_SPREAD_CHARGES [expl] cols=PLAYER_UNITS args=Amount
+E ADJUST_UNIT_STRENGTH_MODIFIER [anti,base,expl,mode] cols=PLAYER_COMBAT,UNIT_COMBAT args=Amount,Tooltip
+E ADJUST_UNIT_SUZERAIN_OF_COMBAT_MODIFIER [anti,expl,mode] cols=OWNER,PLAYER_UNITS args=Amount,CityStateType
+E ADJUST_UNIT_TRADE_ROUTE_COMBAT_MODIFIER [expl,mode] cols=OWNER,PLAYER_UNITS args=Amount
+E ADJUST_UNIT_VALID_TERRAIN [expl,mode] cols=PLAYER_UNITS args=TerrainType,Valid
+E ADJUST_UNIT_WATER_DAMAGE_PROTECTION [expl] cols=PLAYER_UNITS args=WaterDamage
+E ADJUST_UNIT_WMD_BLAST_RADIUS [mode] cols=PLAYER_UNITS args=BlastRadius
+E ADJUST_WAR_SUPPORT_BONUS [anti,base,expl,mode] cols=OWNER args=Amount,IsAggressor,RequireReligion
+E ADJUST_YIELD_FOR_ALLIES [base] cols=OWNER args=Amount,YieldType
+E ADVANCED_START_ADD_ARMY [expl,mode] cols=PLAYER_CAPITAL_CITY args=ArmyID
+E ADVANCED_START_MEET_PLAYERS [expl,mode] cols=OWNER args=HomelandsOnly
+E ARMY_ADJUST_AIR_INTERCEPTION_RANGE [base,mode] cols=ALL_UNITS,OWNER args=Amount
+E ARMY_ADJUST_COMMANDER_ATTACK_DAMAGE [base] cols=OWNER args=Amount
+E ARMY_ADJUST_COMMAND_RADIUS [base] cols=OWNER args=Amount
+E ARMY_ADJUST_EXPERIENCE_RATE [anti,base,expl,mode] cols=PLAYER_UNITS args=Percent
+E ARMY_ADJUST_MOVEMENT_RATE [base,expl,mode] cols=OWNER,PLAYER_UNITS args=Amount
+E ARMY_ADJUST_NAME [mode] cols=OWNER args=Name
+E ARMY_ADJUST_RESPAWN_SPEED [base] cols=OWNER,PLAYER_UNITS args=Percent
+E ARMY_ADJUST_UNIT_CAPACITY [base] cols=OWNER args=Amount
+E ARMY_ADJUST_UNIT_REINFORCE_SPEED [base] cols=OWNER args=Amount
+E ARMY_GRANT_UNIT [expl] cols=OWNER args=Amount,DomainType,UnitTag
+E ATTACH_MODIFIERS [anti,base,expl,mode] cols=ALL_CITIES,ALL_UNITS,MAJOR_PLAYERS,OWNER,PLAYER_CAPITAL_CITY,PLAYER_CITIES,PLAYER_TRADE_ROUTES,PLAYER_UNITS args=ModifierId
+E BASIC_DIPLOMACY_MODS [base] cols=OWNER args=ModName,Modifier1Type,Modifier1Value,NotifyMessage,NotifySummary,Tooltip
+E BLOCK_DIPLOMAITC_ACTION_GROUP_FOR_X_TURNS [base] cols=OWNER args=BlockActions,BlockGroupType,NumTurns,TargetType
+E CHANGE_INDEPENDENT_AT_LOCATION_INVESTMENT [anti,expl] cols=HOMELANDS_INDEPENDENT_NEAREST_STORY,INDEPENDENT_NEAREST_STORY args=Amount,Reveal,Set
+E CITY_ACTIVATE_CONSTRUCTIBLE_ADJACENCY [anti,base,expl,mode] cols=ALL_CITIES,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=ConstructibleAdjacency,Tooltip
+E CITY_ACTIVATE_CONSTRUCTIBLE_WAREHOUSE_YIELD [anti] cols=PLAYER_CITIES args=ConstructibleWarehouseYield
+E CITY_ADD_FOOD_AFTER_GROWTH_EVENT [base] cols=PLAYER_CITIES args=Percent,Worker
+E CITY_ADD_RESOURCE_TO_PLOT [anti,expl,mode] cols=PLAYER_CAPITAL_CITY args=ResourceType
+E CITY_ADJUST_ADJACENCY_FLAT_AMOUNT [base] cols=PLAYER_CITIES args=Adjacency_YieldChange,Amount,Divisor,Tooltip
+E CITY_ADJUST_AVOID_RANDOM_EVENT [anti,expl,mode] cols=PLAYER_CITIES,UNIT_OCCUPIED_CITY args=RandomEventClass
+E CITY_ADJUST_BIOME_WONDER_PRODUCTION_PER_RESOURCE [anti,expl,mode] cols=ALL_CITIES args=Amount,BiomeType,Empire,ResourceType
+E CITY_ADJUST_BUILDING_MAINTENANCE_EFFICIENCY [base,mode] cols=PLAYER_CITIES args=Amount,Gold,Happiness,Tooltip
+E CITY_ADJUST_BUILDING_PRODUCTION_PRODUCTION_PER_LEGACY_POINT [base] cols=PLAYER_CITIES args=ConstructibleType,LegacyPathType,Percent
+E CITY_ADJUST_CONSTRUCTIBLE_PRODUCTION [anti,base,expl,mode] cols=PLAYER_CAPITAL_CITY,PLAYER_CITIES args=ConstructibleClass,ConstructibleType,Percent,Tag,Tooltip
+E CITY_ADJUST_CONSTRUCTIBLE_PRODUCTION_PER_MASTERY [anti] cols=PLAYER_CITIES args=Amount,ConstructibleClass,SystemType
+E CITY_ADJUST_CONSTRUCTIBLE_PRODUCTION_PER_RESOURCE [anti,expl,mode] cols=ALL_CITIES args=Amount,ConstructibleClass,ConstructibleType,Empire,ResourceType
+E CITY_ADJUST_CONSTRUCTIBLE_PRODUCTION_PER_SLOTTED_RESOURCE [mode] cols=ALL_CITIES args=Amount,ConstructibleClass,ResourceType
+E CITY_ADJUST_CONSTRUCTIBLE_PRODUCTION_PER_SUZERAIN_OF [anti,expl,mode] cols=PLAYER_CITIES args=CityStateType,ConstructibleClass,Percent
+E CITY_ADJUST_CONSTRUCTIBLE_YIELD [anti,base,expl,mode] cols=CITIES_FOLLOWING_OWNER_RELIGION,OWNER,OWNER_CITY,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Amount,ConstructibleClass,ConstructibleType,Description,Percent,Tag,Tooltip,YieldType
+E CITY_ADJUST_CONSTRUCTIBLE_YIELD_PER_PLAYER_ALLIANCE [expl,mode] cols=PLAYER_CITIES args=Amount,ConstructibleType,YieldType
+E CITY_ADJUST_CONSTRUCTIBLE_YIELD_PER_RESOURCE [anti,expl,mode] cols=ALL_CITIES args=Amount,ConstructibleType,ResourceType,Tag,YieldType
+E CITY_ADJUST_CONSTRUCTIBLE_YIELD_PER_SUZERAINED_CITY_STATE_TYPE [expl,mode] cols=PLAYER_CITIES args=Amount,CityStateType,ConstructibleType,YieldType
+E CITY_ADJUST_FAVORED_WONDER_PRODUCTION [anti,base,expl,mode] cols=PLAYER_CITIES args=Percent
+E CITY_ADJUST_GREAT_WORK_SLOTS [anti,expl,mode] cols=ALL_CITIES,OWNER,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Amount,ConstructibleType,SlotType,Tag
+E CITY_ADJUST_GROWTH [anti,base,expl,mode] cols=OWNER,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Percent,Tooltip
+E CITY_ADJUST_GROWTH_PER_RESOURCE [mode] cols=ALL_CITIES args=GlobalSlots,Percent,ResourceType
+E CITY_ADJUST_GROWTH_PER_WORKER [base] cols=PLAYER_CITIES args=Max,Percent
+E CITY_ADJUST_OVERBUILD_PRODUCTION_MOD [expl,mode] cols=PLAYER_CITIES args=Percent,Tooltip
+E CITY_ADJUST_POPULATION [anti,base,expl,mode] cols=OWNER_CITY_NEAREST_STORY,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Amount
+E CITY_ADJUST_PROJECT_PRODUCTION [anti,expl,mode] cols=PLAYER_CITIES args=Percent,ProjectType,Tooltip
+E CITY_ADJUST_PROJECT_PRODUCTION_PER_COMPLETED_MASTERY [mode] cols=PLAYER_CITIES args=Percent,SystemType
+E CITY_ADJUST_PROJECT_PRODUCTION_PER_LEGACY_POINT [base] cols=PLAYER_CITIES args=LegacyPathType,Percent,ProjectType
+E CITY_ADJUST_RESOURCE_CAP [anti,base,expl,mode] cols=ALL_CITIES,OWNER,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Amount
+E CITY_ADJUST_SPECIFIC_CONSTRUCTIBLE_MAINTENANCE [anti] cols=PLAYER_CITIES args=Percent,Tag,Tooltip,YieldType
+E CITY_ADJUST_SUZERAIN_OF_CONSTRUCTIBLE_YIELD [anti,mode] cols=ALL_CITIES,PLAYER_CITIES args=Amount,ConstructibleType,Tooltip,YieldType
+E CITY_ADJUST_TOTAL_DISTRICT_HEALTH [base] cols=UNIT_OCCUPIED_CITY args=Amount
+E CITY_ADJUST_TOWN_UPGRADE_DISCOUNT [base,expl] cols=PLAYER_CITIES args=Percent,RemoveCapturePenalty
+E CITY_ADJUST_TRADE_ROUTE_RANGE [anti,base,expl,mode] cols=ALL_CITIES,PLAYER_CITIES args=Amount,DomainType
+E CITY_ADJUST_TRADE_ROUTE_RANGE_PER_SUZERAIN_OF [anti,expl] cols=PLAYER_CITIES args=Amount,CityStateType,DomainType
+E CITY_ADJUST_TRADE_YIELD [anti,base,expl] cols=PLAYER_CITIES args=Percent,Tooltip
+E CITY_ADJUST_UNHAPPINESS_EFFECT [anti,expl] cols=PLAYER_CITIES args=UnhappinessEffect
+E CITY_ADJUST_UNIT_DOMAIN_PRODUCTION [base] cols=UNIT_OCCUPIED_CITY args=DomainType,Percent
+E CITY_ADJUST_UNIT_PRODUCTION [anti,base,expl,mode] cols=OWNER,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=AllowUniqueOverride,Amount,Description,Domain,Percent,Tooltip,UnitClass,UnitCoreClass,UnitType
+E CITY_ADJUST_UNIT_PRODUCTION_MOD_PER_SETTLEMENT [anti] cols=PLAYER_CAPITAL_CITY args=Percent,Towns,UnitClass
+E CITY_ADJUST_UNIT_PRODUCTION_PER_RESOURCE [anti,expl] cols=ALL_CITIES args=Percent,ResourceType,UnitTag
+E CITY_ADJUST_UNIT_PRODUCTION_PER_SLOTTED_RESOURCE [mode] cols=ALL_CITIES args=Domain,Percent,ResourceType
+E CITY_ADJUST_WONDER_PRODUCTION [anti,base,expl,mode] cols=OWNER,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Percent,Tooltip
+E CITY_ADJUST_WORKER_CAP [anti,base,expl,mode] cols=OWNER,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Amount,Tooltip
+E CITY_ADJUST_WORKER_MAINTENANCE_EFFICIENCY [anti,base,expl,mode] cols=PLAYER_CITIES args=Amount,Percent,Tooltip,YieldType
+E CITY_ADJUST_WORKER_YIELD [anti,base,expl,mode] cols=ALL_CITIES,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Amount,Description,Tooltip,YieldType
+E CITY_ADJUST_YIELD [anti,base,expl,mode] cols=ALL_CITIES,OWNER,OWNER_CITY,PLAYER_CAPITAL_CITY,PLAYER_CITIES,UNIT_OCCUPIED_CITY args=Amount,Percent,Tooltip,YieldType
+E CITY_ADJUST_YIELDS_PER_SETTLEMENT_OVER_CAP [base] cols=PLAYER_CITIES args=Amount,MaxReduction,YieldTypes
+E CITY_ADJUST_YIELD_CONVERSION [anti,base] cols=OWNER,PLAYER_CITIES args=FromYieldType,Percent,ToYieldType,Tooltip
+E CITY_ADJUST_YIELD_PER_ACTIVE_TRADITION [anti,base,expl,mode] cols=ALL_CITIES,OWNER,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Amount,CivUnique,Invert,Tooltip,YieldType
+E CITY_ADJUST_YIELD_PER_ATTRIBUTE [mode] cols=PLAYER_CITIES args=Amount,AttributeType,YieldType
+E CITY_ADJUST_YIELD_PER_AVAILABLE_RESOURCE_TYPE [anti,expl,mode] cols=ALL_CAPITAL_CITIES,ALL_CITIES args=Amount,PercentMultiplier,ResourceType,YieldType
+E CITY_ADJUST_YIELD_PER_COMMANDER_LEVEL [anti,expl,mode] cols=PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Amount,YieldType
+E CITY_ADJUST_YIELD_PER_CONNECTED_CITY [anti,expl,mode] cols=OWNER,PLAYER_CITIES args=Amount,YieldType
+E CITY_ADJUST_YIELD_PER_GREAT_WORK [anti,base,expl,mode] cols=OWNER,PLAYER_CITIES args=Amount,MaxPercent,Percent,Tooltip,YieldType
+E CITY_ADJUST_YIELD_PER_NUM_CITIES [anti,base,expl] cols=ALL_CITIES,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Amount,Cities,DistantLands,Tooltip,Towns,YieldType
+E CITY_ADJUST_YIELD_PER_POPULATION [expl] cols=PLAYER_CITIES args=Amount,Divisor,Rural,Tooltip,Urban,YieldType
+E CITY_ADJUST_YIELD_PER_RESOURCE [anti,base,expl,mode] cols=ALL_CAPITAL_CITIES,ALL_CITIES,OWNER,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Amount,Divisor,PercentMultiplier,ResourceType,Tooltip,YieldType
+E CITY_ADJUST_YIELD_PER_RESOURCE_CLASS [mode] cols=PLAYER_CITIES args=Amount,ResourceClassType,YieldType
+E CITY_ADJUST_YIELD_PER_SURPLUS_HAPPINESS [anti,base,expl] cols=OWNER,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Amount,Divisor,Tooltip,YieldType
+E CITY_ADJUST_YIELD_PER_SUZERAIN [anti,expl,mode] cols=OWNER,PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Amount,Tooltip,YieldType
+E CITY_ADJUST_YIELD_PER_SUZERAINED_CITY_STATE_TYPE [anti,expl,mode] cols=PLAYER_CITIES args=Amount,CityStateType,YieldType
+E CITY_ADJUST_YIELD_PER_TOTAL_NUM_TRADE_ROUTES [anti,expl] cols=PLAYER_CAPITAL_CITY,PLAYER_CITIES args=Amount,Tooltip,YieldType
+E CITY_ADJUST_YIELD_WITH_DECAY [expl] cols=PLAYER_CITIES args=Percent,Scale,TurnDecayPercent,YieldType
+E CITY_DAMAGE_CONSTRUCTIBLES [base,expl] cols=ANY_CITY_AT_STORY,CITIES_FOLLOWING_OWNER_RELIGION,PLAYER_CITIES args=Amount,DamageType
+E CITY_GRANT_FREE_PURCHASE_CHARGE [anti,expl] cols=PLAYER_CITIES args=Amount,BuildingType,Tag
+E CITY_GRANT_GREAT_WORK [base,expl,mode] cols=ALL_CITIES,OWNER,PLAYER_CAPITAL_CITY args=Amount,ObjectType
+E CITY_GRANT_NATURAL_YIELDS [anti] cols=PLAYER_CITIES args=MinorRivers,TerrainTypes,Tooltip
+E CITY_GRANT_UNIT [anti,base,expl,mode] cols=ALL_CITIES,CITIES_FOLLOWING_OWNER_RELIGION,CITY_PLOT_YIELDS,OWNER,OWNER_CITY_NEAREST_STORY,PLAYER_CAPITAL_CITY,PLAYER_CITIES,PLAYER_INFECTED_CITIES args=AllowUniqueOverride,Amount,AttemptToForceSea,DistrictType,DomainType,TreasureAmount,UnitTag,UnitType
+E CITY_GRANT_WAREHOUSE_YIELD [anti,base,expl,mode] cols=OWNER,PLAYER_CITIES args=Tooltip,WarehouseYieldChange
+E CITY_GRANT_YIELD [base,expl] cols=PLAYER_CAPITAL_CITY,PLAYER_CITIES,TRADE_ROUTE_TARGET_CITY args=Amount,YieldType
+E CITY_GRANT_YIELD_DISCOVERY [anti,expl] cols=OWNER_CITY_NEAREST_STORY,PLAYER_CAPITAL_CITY args=MultiplierType,YieldType
+E CITY_TRANSFER_OWNER [base] cols=ANY_CITY_AT_STORY args=TransferType
+E CITY_UNLOCK_PROJECT [base,expl,mode] cols=PLAYER_CITIES args=ProjectType
+E CONSTRUCTIBLE_ADJUST_GREAT_WORK_SLOTS [base] cols=PLAYER_CONSTRUCTIBLES args=Amount,SlotType
+E CONSTRUCTIBLE_ADJUST_YIELD [anti] cols=PLAYER_CONSTRUCTIBLES args=Amount,Tooltip,YieldType
+E DAE_ADJUST_SETTLEMENT_YIELD [base] cols=OWNER args=Percent,YieldType
+E DAE_APPLY_NON_AGGRESSION_PACT [base] cols=OWNER args=
+E DAE_BUY_LOYALTY [expl] cols=OWNER args=
+E DAE_BUY_LOYALTY_COST [expl] cols=OWNER args=
+E DAE_COMPLETE_APPLY_BEHAVIOR [base] cols=OWNER args=
+E DAE_COMPLETE_FREE_CAPTURED_COMMANDER [base] cols=OWNER args=
+E DAE_COMPLETE_GRANT_FAVORS_GRIEVANCES [base] cols=OWNER args=EventType,GrievancesAmount
+E DAE_COMPLETE_IMPROVE_TRADE_RELATIONS [base] cols=OWNER args=Amount
+E DAE_COOPERATIVE_ATTACH_MODIFIER [anti,base,mode] cols=OWNER args=InitialPlayerAccept,InitialPlayerSupport,TargetPlayerAccept,TargetPlayerSupport
+E DAE_DESCRIBE_GRANT_COOPERATIVE_YIELD [base] cols=OWNER args=Amount,EnvoyMultAmount,TargetAmount,TargetEnvoyMultAmount,YieldType
+E DAE_DESCRIBE_GRANT_FAVORS_GRIEVANCES [base] cols=OWNER args=GrievancesAmount
+E DAE_DESCRIBE_IMPROVE_TRADE_RELATIONS [base] cols=OWNER args=Amount
+E DAE_DESCRIBE_INDEPENDENT_AND_TARGET [base] cols=OWNER args=
+E DAE_ESPIONAGE_ADJUST_CITY_CONSTRUCTIBLE_PRODUCTION [mode] cols=OWNER args=ConstructibleType,Percent
+E DAE_ESPIONAGE_ADJUST_CITY_PROJECT_PRODUCTION [mode] cols=OWNER args=Percent,ProjectType
+E DAE_ESPIONAGE_ATTACH_MODIFIER [base,mode] cols=OWNER args=TargetEspionageActionModifierName
+E DAE_ESPIONAGE_BLOCK_CITY_GREAT_WORKS [mode] cols=OWNER args=
+E DAE_ESPIONAGE_CONVERT_SETTLEMENT [expl] cols=OWNER args=
+E DAE_ESPIONAGE_DESTROY_TARGET_INFRASTRUCTURE [expl,mode] cols=OWNER args=Amount,BuildingType,DestroyAll,MostExpensive
+E DAE_ESPIONAGE_DESTROY_TARGET_INFRASTRUCTURE_WITH_RESOURCE_TYPE [expl] cols=OWNER args=DestroyAll,ResourceClassType
+E DAE_ESPIONAGE_DISABLE_SETTLEMENT_WORKERS [expl] cols=OWNER args=
+E DAE_ESPIONAGE_GRANT_TARGET_COMMANDER_VISION [base] cols=OWNER args=
+E DAE_ESPIONAGE_SPAWN_TREASURE_FLEET [expl] cols=OWNER args=Amount
+E DAE_ESPIONAGE_STEAL_TREE_NODE [base] cols=OWNER args=SystemType
+E DAE_FREE_CAPTURED_COMMANDER_CHANGE_INITIATOR_GOLD [base] cols=OWNER args=RemoveGold
+E DAE_GRANT_CAPITAL_DISTRICT_VISION [anti] cols=OWNER args=
+E DAE_GRANT_COOPERATIVE_YIELD_SUPPORT_BASE_PER_TURN [anti,base,expl,mode] cols=OWNER args=Amount,AyalyzeNumTurns,BoostedSupportAmount,Percent,SupportAmount,TargetPercent,Tooltip,YieldType
+E DAE_INCORPORATE_CITY_STATE [base] cols=OWNER args=
+E DAE_LEVY_UNIT [base] cols=OWNER args=
+E DAE_SEND_GOLD [base] cols=OWNER args=
+E DAE_TARGET_ATTACH_MODIFIER [base,expl] cols=OWNER args=TargetPlayerAccept
+E DAE_TRADE_MAP [base] cols=OWNER args=CapitalRadius,CityRadius,TownRadius
+E DIPLOMACY_ADJUST_CITY_YIELD_PER_PLAYER_RELATIONSHIP [mode] cols=PLAYER_CITIES args=Amount,Percent,RelationshipType,Tooltip,UseAlliances,YieldType
+E DIPLOMACY_ADJUST_DIPLOMATIC_ACTION_TOKEN_BONUS [anti,base,expl,mode] cols=OWNER args=ActionType,Amount,OnlyWhenInitiator,OnlyWhenTarget
+E DIPLOMACY_ADJUST_DIPLOMATIC_ACTION_TYPE_EFFICIENCY [anti,base,expl,mode] cols=OWNER args=ActionGroupType,ActionType,Percent,Tooltip
+E DIPLOMACY_ADJUST_DIPLOMATIC_ACTION_TYPE_EFFICIENCY_PER_GREAT_WORK [mode] cols=OWNER args=ActionGroupType,GreatWorkObjectType,Percent
+E DIPLOMACY_ADJUST_DIPLOMATIC_ACTION_TYPE_EFFICIENCY_PER_SUZERAINED_CITY_STATE_TYPE [anti,expl,mode] cols=OWNER args=ActionGroupType,CityStateType,Percent
+E DIPLOMACY_ADJUST_DIPLOMATIC_RESPONSE_EFFICIENCY [anti,base] cols=OWNER args=ApplyToTarget,Percent,ResponseType,Reverse
+E DIPLOMACY_ADJUST_RELATIONSHIP_GAIN_FROM_EVENT [anti,base,mode] cols=OWNER args=EventType,Percent,Tooltip
+E DIPLOMACY_ADJUST_UNIT_MAINTENANCE_PER_PLAYER_RELATIONSHIP [mode] cols=PLAYER_COMBAT args=Amount,UnitTag,UseAlliances
+E DIPLOMACY_ADJUST_YIELD_PER_PLAYER_INVOLVED_ACTION [anti,base,expl,mode] cols=OWNER args=ActionGroupType,Amount,Tooltip,YieldType
+E DIPLOMACY_ADJUST_YIELD_PER_PLAYER_RELATIONSHIP [base,expl,mode] cols=OWNER args=Amount,RelationshipType,Tooltip,UseAlliances,YieldType
+E DIPLOMACY_AGENDA_ON_WAR_START [base] cols=OWNER args=AwardAmtTypeFormal,AwardAmtTypeSurprise,ModName,NotifyMessage,NotifySummary,Tooltip
+E DIPLOMACY_AGENDA_TIMED_UPDATE [base,mode] cols=OWNER args=ApplyToPlayers,Arg1,Arg2,Arg3,Arg4,AwardAmt1,AwardAmt2,AwardAmtType1,AwardAmtType2,AwardTo1,AwardTo2,FirstMeetDelay,ModName,NotifyMessage,NotifySummary,ShowNotification,Tooltip,UpdateFreq,UpdateFreqVariance,WeightType
+E DIPLOMACY_GRANT_DIPLOMATIC_ACTION [anti,base,expl,mode] cols=OWNER args=ActionType
+E DISTRICT_ADJUST_FORTIFIED_COMBAT_STRENGTH [base,expl] cols=PLAYER_DISTRICTS,UNIT_OCCUPIED_DISTRICT args=Amount,Tooltip
+E DISTRICT_ADJUST_HEAL_PER_TURN [expl] cols=PLAYER_DISTRICTS args=Amount
+E DISTRICT_ADJUST_TOTAL_HEALTH [anti,base,expl,mode] cols=CITY_DISTRICTS,PLAYER_CAPITAL_CITY_DISTRICTS,PLAYER_DISTRICTS args=Amount,Tooltip
+E DISTRICT_ADJUST_WORKER_CAP [expl] cols=PLAYER_DISTRICTS args=Amount
+E DO_NOTHING [anti,base,expl,mode] cols=OWNER,PLAYER_CITIES args=
+E ELEVATE_INDEPENDENT [mode] cols=OWNER args=
+E ENABLE_RELIGION_AUTO_SPREAD_CONQUERED [expl] cols=OWNER args=Enable
+E ENABLE_RELIGION_AUTO_SPREAD_FOREIGN_HEMISPHERE [expl] cols=OWNER args=Enable
+E ENABLE_RELIGION_AUTO_SPREAD_TRADE_ROUTE [expl] cols=OWNER args=Enable
+E GRANT_CITY_FROM_CITY_STATE_PLOT [mode] cols=OWNER args=
+E GRANT_COMBAT_ADJACENCY [anti,base] cols=OWNER args=Enable
+E GRANT_DIPLOMATIC_ENVOYS [expl,mode] cols=OWNER args=Amount,Tooltip
+E GRANT_EXHIBIT_GREAT_WORK [mode] cols=OWNER args=ArchaeologyAge,MatchProvenance,ObjectType,Provenance
+E GRANT_GREAT_WORK [anti,expl,mode] cols=OWNER args=Amount,ArchaeologyAge,DetermineAge,GreatWork,ObjectType,Provenance
+E GRANT_PRODUCTION_IN_CITY [anti] cols=OWNER args=Amount,KeepOverflow
+E GRANT_RETURNED_CITIES_BONUS [base] cols=OWNER args=Amount,YieldType
+E GRANT_REVEAL_TYPE [expl,mode] cols=OWNER args=RevealType
+E GRANT_SUZERAIN_UNIT_PLOT [expl,mode] cols=OWNER args=
+E GRANT_UNIT_ABILITY_CHARGE [anti,base,expl,mode] cols=OWNER args=Amount,ChargedAbilityType
+E GRANT_UNIT_EXPERIENCE [anti,expl] cols=PLAYER_UNITS args=Amount
+E GRANT_UNIT_OF_CLASS_AND_APPLY_ABILITY [anti,mode] cols=OWNER,UNIT_NEAREST_OWNER_CITY args=Amount,UnitAbilityType,UnitTag,UnitType
+E GRANT_UNIT_ON_SUCCESSFUL_UNDETECTED_ESPIONAGE_ACTION [base] cols=OWNER args=UnitType
+E GRANT_UNIT_PROMOTION [anti,base,expl,mode] cols=ALL_UNITS,CITY_TRAINED_UNITS,OWNER,OWNER_COMMANDER_HIGHEST_LEVEL,OWNER_COMMANDER_NEAREST_STORY,PLAYER_UNITS args=Amount,UnitPromotionDisciplineType,UnitPromotionType
+E GRANT_UNIT_RESPAWN_CHARGE [base,mode] cols=OWNER,PLAYER_UNITS args=Amount,Health,TurnTimer
+E GRANT_UNIT_YIELD_ADJACENT_NATURAL_WONDERS [expl] cols=OWNER args=Amount,YieldType
+E GRANT_UNIT_YIELD_PER_RESOURCES_IN_CITY [expl] cols=OWNER args=Amount,YieldType
+E GRANT_UNIT_YIELD_PROMOTION [mode] cols=OWNER args=Amount,YieldType
+E GRANT_UNIT_YIELD_RIVER_LENGTH [expl] cols=OWNER args=Amount,YieldType
+E GRANT_WALLS [expl,mode] cols=PLAYER_CITIES args=Amount,BuildingType
+E GRANT_YIELD_PER_XP_EARNED [base] cols=PLAYER_UNITS args=Amount,YieldType
+E METAPROGRESSION_COMPLETE_CHALLENGE [anti,base,expl,mode] cols=CITY_PLOT_YIELDS,OWNER,PLAYER_CITIES,PLAYER_UNITS args=Challenge
+E METAPROGRESSION_SEND_EVENT [base] cols=OWNER,PLAYER_UNITS args=Event,Parameters
+E MODIFY_CITY_YIELD_FOR_X_TURNS [anti,expl,mode] cols=OWNER_CITY_NEAREST_STORY,PLAYER_CAPITAL_CITY args=Amount,ReductionPercent,Turns,YieldType
+E MODIFY_PLAYER_TRADE_YIELD_CONVERSION [anti] cols=OWNER args=FromYieldType,Percent,ToYieldType,Tooltip
+E MODIFY_PLAYER_YIELD_FOR_X_TURNS [anti,expl,mode] cols=OWNER args=ReductionPercent,Turns,YieldType
+E PLAYER_ACTIVATE_VICTORY_POINT_TRACKER [anti,expl,mode] cols=,OWNER,PLAYER_CITIES args=Description,TrackerName
+E PLAYER_ADD_GOLDEN_AGE_CHOICE [mode] cols=OWNER args=GoldenAgeType
+E PLAYER_ADD_LEGACY [anti,expl] cols=OWNER args=LegacyType
+E PLAYER_ADD_YIELD_DEBT_NARRATIVE [anti,expl,mode] cols=OWNER args=MultiplierType,YieldType
+E PLAYER_ADJUST_AGE_PROGRESS [anti,expl,mode] cols=OWNER args=HumanOnly,eventType
+E PLAYER_ADJUST_ARTIFACT_EXTRACTION_SPEED [mode] cols=OWNER args=Percent
+E PLAYER_ADJUST_CONSTRUCTIBLE_YIELD [anti,base,expl,mode] cols=OWNER args=Amount,ConstructibleClass,ConstructibleType,Tag,Tooltip,YieldType
+E PLAYER_ADJUST_CONSTRUCTIBLE_YIELD_BY_ATTRIBUTE [mode] cols=OWNER args=Amount,AttributeType,ConstructibleType,Tooltip,YieldType
+E PLAYER_ADJUST_GOLDEN_AGE_DURATION [base,mode] cols=OWNER args=Percent,Tooltip
+E PLAYER_ADJUST_PROGRESSION_TREE_EFFICIENCY [mode] cols=OWNER args=Percent,ProgressionTreeNodeType,SystemType
+E PLAYER_ADJUST_PROGRESSION_TREE_MASTERY_EFFICIENCY [base] cols=OWNER args=Percent,SystemType
+E PLAYER_ADJUST_PURCHASE_EFFICIENCY_PER_RESOURCE [anti,mode] cols=ALL_PLAYERS args=AffectBuildings,AffectUnits,Percent,ResourceType
+E PLAYER_ADJUST_RESOURCE_COUNT_PER_INSTANCE [expl] cols=OWNER args=Amount,ResourceType
+E PLAYER_ADJUST_SETTLEMENT_CAP [anti,base,expl,mode] cols=OWNER args=Ageless,Amount,Minimum,Tooltip
+E PLAYER_ADJUST_TRADE_CAPACITY [anti,base,expl,mode] cols=OWNER args=Amount,MajorsOnly,RoutesToPlayer
+E PLAYER_ADJUST_UNIT_MAINTENANCE_EFFICIENCY [anti,base,expl,mode] cols=OWNER args=Amount,Domain,Percent,Tooltip,UnitTag
+E PLAYER_ADJUST_UNIT_PRODUCTION_PER_GREAT_WORK [expl] cols=OWNER args=GreatWorkObjectType,Percent,UnitTag
+E PLAYER_ADJUST_UNIT_PRODUCTION_PER_RESOURCE [anti,expl,mode] cols=ALL_PLAYERS args=Domain,Percent,ResourceType,UnitClass
+E PLAYER_ADJUST_YIELD [anti,base,expl,mode] cols=OWNER args=Amount,Percent,Tooltip,YieldType
+E PLAYER_ADJUST_YIELDS_PENALTY_PER_HAPPINESS_DEFICIT [anti,mode] cols=OWNER args=Amount
+E PLAYER_ADJUST_YIELD_CONVERSION [base] cols=OWNER args=FromYieldType,Percent,ToYieldType
+E PLAYER_ADJUST_YIELD_FOR_BECOMING_SUZERAIN [base] cols=OWNER args=Amount,YieldType
+E PLAYER_ADJUST_YIELD_FOR_COMPLETING_NARRATIVE_EVENTS [anti,base,expl] cols=OWNER args=Amount,Tooltip,YieldType
+E PLAYER_ADJUST_YIELD_PER_ACTIVE_TRADITION [anti,base,expl,mode] cols=OWNER args=Amount,CivUnique,Invert,Tooltip,YieldType
+E PLAYER_ADJUST_YIELD_PER_ATTRIBUTE_AND_ALLIANCES [mode] cols=OWNER args=Amount,AttributeType,Divisor,Tooltip,YieldType
+E PLAYER_ADJUST_YIELD_PER_COMPLETED_MASTERY [base] cols=OWNER args=Amount,SystemType,Tooltip,YieldType
+E PLAYER_ADJUST_YIELD_PER_COMPLETED_TRIUMPH [base] cols=OWNER args=Amount,MajorOnly,YieldTypes
+E PLAYER_ADJUST_YIELD_PER_CONQUERED_CITY [base] cols=OWNER args=Amount,Tooltip,YieldType
+E PLAYER_ADJUST_YIELD_PER_CONQUERED_SETTLEMENT [anti,base] cols=OWNER args=Amount,Tooltip,YieldType
+E PLAYER_ADJUST_YIELD_PER_NUM_CIVS_TRADING_WITH [mode] cols=OWNER args=Percent,Tooltip,YieldType
+E PLAYER_ADJUST_YIELD_PER_NUM_TRADE_ROUTES [anti,base,expl,mode] cols=OWNER args=Amount,Tooltip,YieldType
+E PLAYER_ADJUST_YIELD_PER_NUM_TRADE_ROUTES_AND_SUZERAINED_TYPE [anti,expl,mode] cols=OWNER args=Amount,CityStateType,Tooltip,YieldType
+E PLAYER_ADJUST_YIELD_PER_PROMOTION_LEVEL [base] cols=OWNER args=Amount,CommendationsOnly,YieldType
+E PLAYER_ADJUST_YIELD_PER_PROPERTY_VALUE [expl] cols=OWNER args=Multiplier,PropertyName,YieldType
+E PLAYER_ADJUST_YIELD_PER_RAZED_SETTLEMENT [base] cols=OWNER args=Amount,Tooltip,YieldType
+E PLAYER_ADJUST_YIELD_PER_RESOURCE [anti,base,expl,mode] cols=OWNER args=Amount,Imported,Tooltip,Unassigned,YieldType
+E PLAYER_ADJUST_YIELD_PER_RESOURCE_CLASS [anti,expl,mode] cols=OWNER args=Amount,PercentMultiplier,ResourceClassType,Tooltip,YieldType
+E PLAYER_ADJUST_YIELD_PER_RESOURCE_TYPE [anti,expl] cols=ALL_PLAYERS args=Amount,PercentMultiplier,ResourceType,YieldType
+E PLAYER_ADJUST_YIELD_PER_SUZERAIN [anti,base,expl,mode] cols=OWNER args=Amount,Tooltip,YieldType
+E PLAYER_ADJUST_YIELD_PER_UNIQUE_CIV_CONQUERED_CITY [anti] cols=OWNER args=Amount,Tooltip,YieldType
+E PLAYER_ADJUST_YIELD_PER_UNIQUE_RESOURCE [base,mode] cols=OWNER args=Amount,YieldType
+E PLAYER_ADJUST_YIELD_PER_UNIT_LEVEL [base] cols=PLAYER_UNITS args=Amount,YieldType
+E PLAYER_ATTRIBUTE [anti,base,expl,mode] cols=OWNER args=Amount,AttributeType,PropertyName
+E PLAYER_BLOCK_GOVERNMENT_SELECTION [anti] cols=OWNER args=
+E PLAYER_BYPASS_NARRATIVE_SUPPRESSION [base] cols=OWNER args=
+E PLAYER_DEDUCT_TREASURY [anti] cols=OWNER args=Amount,Scale
+E PLAYER_DEDUCT_TREASURY_DISCOVERY [anti,expl] cols=OWNER,PLAYER_CAPITAL_CITY args=MultiplierType
+E PLAYER_DEDUCT_TREASURY_NARRATIVE [anti,expl,mode] cols=OWNER args=MultiplierType
+E PLAYER_DIPLOMACY_ACTION_BASIC_DIPLOMACY_MODS [base] cols=OWNER args=ActionGroup,ApplyToTarget,IsCounterSpy,Modifier1Type,Modifier1Value,Modifier2Type,Modifier2Value,Modifier3Type,Modifier3Value
+E PLAYER_DIPLOMACY_ACTION_DESCRIBE_PROGRESS_ENVOY_MOD [base] cols=OWNER args=ActionType,ApplyToOtherPlayers,FactorEnvoys,Percent,Range
+E PLAYER_DIPLOMACY_ACTION_GROUP_MOD [anti,expl,mode] cols=OWNER args=ActionGroup,Percent
+E PLAYER_DIPLOMACY_ACTION_PROGRESS_ENVOY_MOD [base] cols=OWNER args=ActionType,ApplyToOtherPlayers,FactorEnvoys,Percent,Range
+E PLAYER_DIPLOMACY_ADJUST_HAS_BOOSTED_SUPPORT_EFFECTS [mode] cols=OWNER args=IsBoosted,Tooltip
+E PLAYER_DIPLOMACY_ALLOW_LEVY_FROM_ALL_CITY_STATES [base] cols=OWNER args=AllowLevy
+E PLAYER_DIPLOMACY_CHANGE_TRADE_ROUTE_CAPACITY [expl] cols=OWNER args=Amount
+E PLAYER_DIPLOMACY_FAVOR_ACCRUE_MOD [base] cols=OWNER args=Percent
+E PLAYER_DIPLOMACY_IGNORE_WAR_REQUIREMENTS [base] cols=OWNER args=WarType
+E PLAYER_DIPLOMACY_INCITE_RAID [base] cols=OWNER args=OperationName
+E PLAYER_DISABLE_BUILD_UNIT [expl] cols=OWNER args=UnitType
+E PLAYER_FORCE_MILITARY_OPERATION [anti] cols=HOMELANDS_INDEPENDENT_NEAREST_STORY args=OperationName
+E PLAYER_GRANT_BONUS_STORIES [base] cols=OWNER args=Amount
+E PLAYER_GRANT_CONSTRUCTIBLE_UNLOCK [anti,expl,mode] cols=OWNER args=ConstructibleType
+E PLAYER_GRANT_FAVORS_GRIEVANCES [expl] cols=OWNER args=Amount,TargetCivilization
+E PLAYER_GRANT_FREE_PURCHASE_CHARGE [anti,expl,mode] cols=OWNER args=Amount,BuildingType,UnitType
+E PLAYER_GRANT_GOLDEN_AGE [anti,expl,mode] cols=OWNER args=
+E PLAYER_GRANT_LEGACY_POINTS [base] cols=OWNER args=Amount,Type
+E PLAYER_GRANT_NARRATIVE_TAG [anti,expl,mode] cols=OWNER,PLAYER_CITIES args=Amount,NarrativeTagType
+E PLAYER_GRANT_NAVAL_UNIT_WITH_OCEAN_ACCESS [expl,mode] cols=OWNER args=AllowUniqueOverride,Amount,UnitType
+E PLAYER_GRANT_PROGRESSION [anti,base,expl,mode] cols=OWNER args=Amount,BoostPercentage,FreeProgressionType,NodeType,SystemType
+E PLAYER_GRANT_SYNCRETIC_CHOICE [base] cols=OWNER args=
+E PLAYER_GRANT_TRADITION_SLOTS [anti,base,expl,mode] cols=OWNER args=Amount,SlotType
+E PLAYER_GRANT_UNIT_AT_PLOT [anti,expl,mode] cols=ALL_DISTRICTS,NARRATIVE_STORY,OWNER,PLAYER_CAPITAL_CITY,TRADE_ROUTE_TARGET_CITY args=AllowUniqueOverride,Amount,GrantToOwnerPlayer,Levels,TreasureAmount,UnitTag,UnitType
+E PLAYER_GRANT_UNIT_ON_CAPTURE_CITY [expl] cols=OWNER args=UnitTag
+E PLAYER_GRANT_UNLOCK [anti,expl] cols=OWNER,PLAYER_CAPITAL_CITY args=Unlock
+E PLAYER_GRANT_VICTORY_POINT [mode] cols=OWNER args=Amount,LegacyPathType
+E PLAYER_GRANT_VICTORY_POINT_TRACKER_BONUS [mode] cols=OWNER args=Percent,TrackerType
+E PLAYER_GRANT_VICTORY_TRACKER_POINTS [anti,expl,mode] cols=OWNER args=Description,ItemName,Points,ReplacePoints,TypeData,VictoryType
+E PLAYER_GRANT_YIELD [anti,base,expl,mode] cols=OWNER args=Amount,Scale,YieldType
+E PLAYER_GRANT_YIELD_ASSIGNED_WORKERS [expl] cols=OWNER args=Amount,Tooltip,YieldType
+E PLAYER_GRANT_YIELD_DISCOVERY [anti,expl] cols=OWNER,PLAYER_CAPITAL_CITY args=MultiplierType,YieldType
+E PLAYER_GRANT_YIELD_NARRATIVE [anti,base,expl,mode] cols=OWNER args=MultiplierType,YieldType
+E PLAYER_GRANT_YIELD_PER_RURAL_POPULATION_ON_GROWTH_EVENT [expl] cols=OWNER args=Amount,Rural,Tooltip,Worker,YieldType
+E PLAYER_OPEN_ARCHAEOLOGY [mode] cols=OWNER args=AllowNaturalWonders,ArchaeologyAge
+E PLAYER_PROPERTY [anti,expl] cols=OWNER args=Key,Operation,Value
+E PLAYER_RESET_RELATIONSHIP_ON_PEACE [anti] cols=PLAYER_CAPITAL_CITY args=
+E PLAYER_REVEAL_CULTURE_TREE [anti,expl,mode] cols=OWNER args=ProgressionTreeType
+E PLAYER_SET_GOVERNMENT [anti,expl,mode] cols=OWNER args=GovernmentType
+E PLAYER_SPAWN_TRIBE_ARMY [anti] cols=INDEPENDENT_PLAYERS args=
+E PLAYER_SPAWN_TRIBE_NEAR [anti] cols=OWNER args=NumCities,TribeType
+E PLAYER_UNLOCK_PANTHEON [anti] cols=OWNER args=
+E PLAYER_UNLOCK_TRADITION [anti,expl,mode] cols=OWNER args=Lock,Tradition
+E PLAYER_WAR_DIPLOMATIC_RELATIONSHIP_CHANGE [base] cols=OWNER args=Amount,OnlyWarChangedTurn
+E PLOT_ADJUST_WORKER_MAINTENANCE [base] cols=PLAYER_PLOT_YIELDS args=Amount,Tooltip,YieldType
+E PLOT_ADJUST_WORKER_YIELD [base,expl] cols=PLAYER_PLOT_YIELDS args=Amount,Tooltip,YieldType
+E PLOT_ADJUST_YIELD [anti,base,expl,mode] cols=CITY_PLOT_YIELDS,PLAYER_PLOT_YIELDS,SINGLE_PLOT_YIELDS args=Amount,Description,Percent,Tooltip,YieldType
+E PLOT_ADJUST_YIELD_PER_PLAYER_NATURAL_WONDER [base] cols=PLAYER_PLOT_YIELDS args=Percent,Tooltip,YieldType
+E PLOT_DESTROY_DISCOVERY [base] cols=OWNER args=
+E PLOT_PLACE_RESOURCE [anti,expl] cols=NARRATIVE_STORY args=ResourceType
+E PROMOTE_TOWN_TO_CITY [expl] cols=PLAYER_CITIES args=
+E RESTORE_UNIT_MOVEMENT [base] cols=PLAYER_UNITS args=MovementOnly,RestoreAfterMoving
+E REVEAL_PLOTS [base] cols=ALL_PLOT_YIELDS args=SharesContinentFeature
+E REVEAL_UNIT_PLOT_FOR_PLAYER [base] cols=ALL_UNITS args=
+E TELEPORT_UNIT [base] cols=ALL_UNITS args=TerrainType
+E TRADE_ROUTE_SET_TRADE_ROUTE_PROTECTED [anti,expl] cols=PLAYER_TRADE_ROUTES args=
+E UNITS_EXTRA_RANDOM_EVENT_DAMAGE [mode] cols=OWNER args=Amount,RandomEventClass
+E UNITS_IMMUNE_TO_RANDOM_EVENTS [anti,mode] cols=OWNER,PLAYER_UNITS args=RandomEventClass
+E UNIT_ADJUST_ABILITY [anti,base,expl,mode] cols=ALL_UNITS,OWNER,PLAYER_UNITS args=AbilityType,Tooltip
+E UNIT_ADJUST_COMBAT_STRENGTH_PER_RESOURCE [anti,expl,mode] cols=ALL_UNITS args=Amount,ResourceType
+E UNIT_ADJUST_COMMAND_AWARD [anti,expl,mode] cols=OWNER,PLAYER_UNITS args=Amount,CommandType,DomainType,IncludesNavigableRiver,PerResource,YieldType
+E UNIT_ADJUST_DAMAGE [anti,base,expl,mode] cols=OWNER_COMMANDER_HIGHEST_LEVEL,OWNER_UNIT_NEAREST_STORY,PLAYER_UNITS args=Amount,ApplyToArmy,Destroy
+E UNIT_ADJUST_EMBARKATION_TYPE [anti,expl,mode] cols=PLAYER_UNITS args=EmbarkationType
+E UNIT_ADJUST_FLANKING_ATTACK_MODIFIER [base,expl] cols=OWNER,PLAYER_UNITS args=Amount,Percent
+E UNIT_ADJUST_FLANK_DEFENSE_MODIFIER [base] cols=OWNER args=Amount
+E UNIT_ADJUST_FORTIFICATION_CONSTRUCTION_TIME [base] cols=OWNER args=Amount
+E UNIT_ADJUST_HEAL_PER_RESOURCE [mode] cols=ALL_UNITS args=Amount,ResourceType
+E UNIT_ADJUST_HEAL_PER_TURN [anti,base,expl,mode] cols=OWNER,PLAYER_UNITS args=Amount,TerritoryTypes
+E UNIT_ADJUST_IGNORE_MOVEMENT_OBSTACLE [anti,base,expl] cols=OWNER,PLAYER_UNITS args=FeatureClassTypes,IgnoreAll,Obstacle
+E UNIT_ADJUST_MOVEMENT [anti,base,expl,mode] cols=ALL_UNITS,OWNER,PLAYER_UNITS,UNIT_COMBAT args=Amount
+E UNIT_ADJUST_MOVE_AFTER_ATTACK [mode] cols=OWNER args=Amount
+E UNIT_ADJUST_PLAYER_YIELD [anti,base] cols=PLAYER_UNITS args=Amount,YieldType
+E UNIT_GRANT_UNASSIGNED_WORKERS [expl] cols=OWNER args=Amount
+E UNIT_PROPERTY [anti,base] cols=PLAYER_UNITS args=Key,Operation,Value
+E UNIT_SET_CAN_PLUNDER_TRADE_ROUTES_BETWEEN_OTHER_CIVS [expl] cols=OWNER args=CanPlunder
+E UNIT_SET_PRIVATEER [expl] cols=OWNER args=Privateer
+E UNIT_SET_TRADE_ROUTE_PROTECTED [base] cols=PLAYER_UNITS args=
+E TRIGGER_CITY_ADJUST_POPULATION_ON_GOLDEN_AGE [mode] cols=OWNER_CITY args=Amount
+E TRIGGER_CITY_GRANT_YIELD_ON_CONSTRUCTIBLE_CREATED [anti,expl,mode] cols=ALL_CITIES,PLAYER_CITIES args=Amount,ConstructibleClass,Overbuilt,PercentCost,YieldType
+E TRIGGER_CITY_GRANT_YIELD_ON_PROGRESSION_TREE_NODE_DEPTH_UNLOCKED [anti] cols=ALL_CITIES args=PercentCost,SystemType,YieldType
+E TRIGGER_PLAYER_ADJUST_POPULATION_ON_CELEBRATION_STARTED [base] cols=OWNER args=Amount
+E TRIGGER_PLAYER_ADJUST_YIELD_PER_ATTRIBUTE_TREE_UNLOCKED [base] cols=OWNER args=Amount,ProgressionTreeType,YieldType
+E TRIGGER_PLAYER_GRANT_HEALING_ON_GOLDEN_AGE [anti] cols=OWNER args=Amount,DomainType
+E TRIGGER_PLAYER_GRANT_UNIT_ON_GOLDEN_AGE [base] cols=OWNER args=AllowUniqueOverride,Amount,UnitTag
+E TRIGGER_PLAYER_GRANT_UNIT_ON_PROGRESSION_TREE_NODE_DEPTH_UNLOCKED [base] cols=OWNER args=AllowUniqueOverride,Amount,Depth,SystemType,UnitTag
+E TRIGGER_PLAYER_GRANT_YIELD_ON_FIND_WONDER [base] cols=OWNER args=Amount,DistantLandBonus,Tooltip,YieldType
+E TRIGGER_PLAYER_GRANT_YIELD_ON_PROGRESSION_TREE_NODE_DEPTH_UNLOCKED [anti,base] cols=OWNER args=Amount,PercentCost,SystemType,Tooltip,YieldType
+E TRIGGER_PLAYER_GRANT_YIELD_ON_UNIT_CREATED [anti,expl,mode] cols=OWNER args=AcquisitionType,Civilian,Combat,PercentCost,UnitTags,YieldType
+R AGE_CRISIS_STAGE_IS_X [anti,expl] args=AgeCrisisType,Amount
+R ALWAYS_MET [base] args=
+R ATTACKER_PLOT_BIOME_MATCHES [base] args=BiomeType
+R BUILDING_IS_ADJACENT_TO_X [anti,expl,mode] args=AdjacentBiomeTypes,AdjacentBuildingTypes,AdjacentFeatureTypes,AdjacentResourceTypes,AdjacentTerrainTypes,AnyBuilding,BuildingCount,BuildingTags,BuildingType,DuplicateCount,ListCount
+R CITY_BUILT_CONSTRUCTIBLE_TYPE [expl] args=ConstructibleType
+R CITY_BUILT_TAGGED_CONSTRUCTIBLE [anti,base] args=Tags
+R CITY_BUILT_UNIQUE_QUARTER [expl] args=UniqueQuarterType
+R CITY_CONNECTED_BY_RAIL [mode] args=
+R CITY_CONQUERED_ANY_AGE [anti,base,expl,mode] args=
+R CITY_FOLLOWS_RELIGION [expl,mode] args=cityReligion,hasReligion
+R CITY_FOUNDED_BY_UNIT_TYPE [expl,mode] args=UnitType
+R CITY_HAPPINESS [anti,expl,mode] args=MinSurplusHappiness,Unhappy
+R CITY_HAS_ANY_BUILDING [anti,expl,mode] args=Amount,BuildingType
+R CITY_HAS_ANY_WONDER [anti,base] args=Repeatable
+R CITY_HAS_BUILDING [anti,expl,mode] args=Amount,BuildingType,Tag
+R CITY_HAS_BUILD_QUEUE [anti,base,expl,mode] args=
+R CITY_HAS_FEATURE [base] args=FeatureType
+R CITY_HAS_GARRISON_UNIT [expl] args=
+R CITY_HAS_GREAT_WORK [mode] args=
+R CITY_HAS_ONLY_BUILDINGS_FROM_THIS_AGE [expl] args=
+R CITY_HAS_PROJECT [anti,base,expl,mode] args=HasAnyProject,ProjectType
+R CITY_HAS_RESOURCE [expl,mode] args=All,Produced,ResourceClassType,ResourceType
+R CITY_HAS_TERRAIN [expl] args=Amount,TerrainType
+R CITY_HAS_TRANSFER_UNREST_STAGE [base] args=CityTransferUnrestStageType
+R CITY_HAS_UNIQUE_QUARTER [anti,expl,mode] args=ConqueredValid,UniqueQuarterType
+R CITY_HAS_X_OPEN_RESOURCE_SLOTS [anti] args=Amount
+R CITY_HAS_X_RESOURCES_ASSIGNED [anti,expl,mode] args=Amount
+R CITY_HAS_X_WORKERS [expl] args=WorkerAmount
+R CITY_IS_CAPITAL [anti,base,expl,mode] args=
+R CITY_IS_CITY [anti,base,expl,mode] args=
+R CITY_IS_DISTANT_LANDS [anti,base,expl,mode] args=IgnoreCapital
+R CITY_IS_HOLY_CITY [expl] args=
+R CITY_IS_INFECTED [anti,expl] args=
+R CITY_IS_ORIGINAL_CAPITAL [anti] args=
+R CITY_IS_ORIGINAL_OWNER [anti,base,expl,mode] args=
+R CITY_IS_TOWN [anti,base,expl,mode] args=
+R CITY_POPULATION [base,expl] args=MaxRuralPopulation,MaxUrbanPopulation,MinTotalPopulation,MinUrbanPopulation,MinWorkerPopulation
+R CITY_TRANSFER_TYPE_MATCHES [expl] args=TransferType
+R COLLECTION_ANY_MET [anti,expl,mode] args=CollectionType,RequirementSetId
+R COLLECTION_COUNT_ATLEAST [base] args=CollectionType,Count,RequirementSetId
+R COMBAT_TYPE_MATCHES [base,mode] args=CombatType
+R COMMANDER_EARNED_PROMOTION [base] args=SkipAdvancedStartProgress
+R COMMANDER_HAS_MAXED_DISCIPLINE [base] args=Amount,Discipline,SkipAdvancedStartProgress
+R COMMANDER_HAS_X_PROMOTIONS [anti,expl,mode] args=Amount,CommendationsOnly,OnPromotionInterval,PromotionsOnly
+R COMMANDER_IN_COMMAND_RADIUS [base] args=IsHigherLevelCommander
+R CONSTRUCTIBLE_HAS_GREAT_WORK_SLOT [base] args=
+R CONSTRUCTIBLE_TAG_MATCHES [anti] args=Tag
+R DEFENDER_IS_PLAYER_OWNED_DISTRICT [anti,base,expl,mode] args=
+R GAME_AGE_TYPE_MATCH [anti,base,expl,mode] args=AgeType
+R GAME_IS_STARTED [anti,base,expl,mode] args=
+R GAME_TURN_ATLEAST [anti,base,expl,mode] args=MinGameTurn
+R GAME_TURN_ENDED [base] args=
+R GAME_TURN_IS_LESS_THAN_X [expl] args=MaxGameTurn,Scale
+R GAME_TURN_IS_X_NARRATIVE [anti,expl,mode] args=AfterTurn,MinimumTurn,Scale,Turn
+R IS_AGE_COUNT [base,expl,mode] args=AgeCount
+R LEGACY_PATH_COMPLETED [base] args=
+R LEGACY_PATH_ENABLED [mode] args=LegacyPathType
+R MAP_HAS_FEATURE [base] args=FeatureType
+R METAPROGRESSION_COMPLETED_CHALLENGES [anti,base,expl,mode] args=ChallengeTags,CompleteAll,Threshold
+R METAPROGRESSION_LEGEND_PATH_LEVEL [base] args=Amount,LegendPathTags,LevelThreshold,SpecificPath
+R NEAR_RELIGIOUS_CITY [expl] args=FriendlyCity
+R OPPONENT_IS_DISTRICT [anti,base,mode] args=
+R OPPONENT_IS_INDEPENDENT [base] args=
+R OPPONENT_IS_MINOR_CIV [anti,base,expl] args=
+R OPPONENT_IS_OTHER_IDEOLOGY [mode] args=
+R OPPONENT_IS_SLOWER [expl] args=
+R OPPONENT_UNIT_DOMAIN_MATCHES [anti,base,mode] args=UnitDomain
+R OPPONENT_UNIT_TAG_MATCHES [anti,base,expl,mode] args=Tag
+R PLAYERS_MEET_IMMEDIATE [anti,expl] args=
+R PLAYERS_TRADE_IMMEDIATE [mode] args=
+R PLAYER_BUILT_CONSTRUCTIBLE_TYPE [anti,expl,mode] args=ConstructibleType
+R PLAYER_CARD_EFFECTS_COMPLETE [expl,mode] args=
+R PLAYER_CIVILIZATION_TYPE_MATCHES [anti,base,expl,mode] args=CivilizationType,IsPastCivilization,OnlyPastCivilization
+R PLAYER_COMPLETED_SUZERAIN [anti,mode] args=Repeatable
+R PLAYER_CONQUERED_RELIGIOUS_CITY [expl] args=DifferentThanFounded,HasReligion
+R PLAYER_CONQUERED_SETTLEMENT_WITH_BUILDING [anti,mode] args=Amount,ConstructibleType
+R PLAYER_CONQUERED_WONDER [base,mode] args=IsAssociatedWonder,Wonder
+R PLAYER_CONQUERED_X_CITIES [anti,expl,mode] args=CitiesConquered,HomeLandsOnly,MajorOwnedSettlementsOnly,MustBeCoastal,OnlyCapital
+R PLAYER_CONVERTS_OPPONENTS_TO_FOUNDED_RELIGION [expl] args=AllPlayers,Amount,MajorityOnly,OnlyDistantLandsPlayers,PlayerFounded,PlayerMajority
+R PLAYER_DECLARED_WAR [base,expl] args=DeclaredByOpponent,DeclaredByOwner,WarType,WhileMet
+R PLAYER_DIPLOMACY_ENGAGED_WITH_X_CIVS [base,expl] args=WithAll
+R PLAYER_DIPLOMACY_INDEPENDENT_UPDATE_TYPE_MATCHES [base] args=DiplomacyIndependentUpdateType
+R PLAYER_DIPLOMACY_IS_INVOLVED_WITH_X_ACTIONS [expl] args=Amount
+R PLAYER_DISBANDED_UNIT_WORTH_X_AMOUNT [expl] args=Amount
+R PLAYER_DISCOVERED_NATURAL_WONDER [base] args=FeatureType,SkipAdvancedStartProgress
+R PLAYER_DISCOVERED_X_NATURAL_WONDERS [expl] args=PercentageThreshold
+R PLAYER_ELIGIBLE_CS_BONUS [anti,expl,mode] args=CityStateBonus
+R PLAYER_ESTABLISHED_SETTLEMENT [base] args=
+R PLAYER_EXTRACTS_ARTIFACT [mode] args=
+R PLAYER_FIRST_TIME_SETTLEMENT_OCCUPATION [anti,base,expl] args=OwnerSettled
+R PLAYER_FOUNDED_RELIGION [expl] args=
+R PLAYER_HANDICAP_AT [base] args=Handicap
+R PLAYER_HAS_ACTIVE_TRADITION [anti,base,expl,mode] args=ActiveAtGoldenAge,MinAmount,TraditionType
+R PLAYER_HAS_ARCHIVED_GREAT_WORK [base] args=
+R PLAYER_HAS_AT_LEAST_INDEPENDENT_RELATIONSHIP [base] args=Amount
+R PLAYER_HAS_AT_LEAST_NUM_BUILDINGS [anti,base,expl,mode] args=Amount,BuildingTag,BuildingType,CityOnly,CurrentAge,DistantLands
+R PLAYER_HAS_AT_LEAST_NUM_GOSSIPS [anti,base,expl,mode] args=AfterInit,AfterTurn,Amount,Distance,DuplicateCount,GOSSIP_ACTIVATE_GREAT_PERSON01,GOSSIP_ALLIED01,GOSSIP_ARMY_FILLED01,GOSSIP_ARTIFACT_EXTRACTED01,GOSSIP_BECOME_SUZERAIN01,GOSSIP_BECOME_SUZERAIN02,GOSSIP_BELIEF_ADDED01,GOSSIP_BELIEF_ADDED02,GOSSIP_CHANGE_GOVERNMENT01,GOSSIP_CHANGE_GOVERNMENT02,GOSSIP_CITY_LIBERATED01,GOSSIP_CITY_POPULATION_HEIGHT_CHANGED01,GOSSIP_CITY_POPULATION_HEIGHT_CHANGED02,GOSSIP_CITY_RAZED01,GOSSIP_COMPLETED_PROGRESSION_TREE_NODE01,GOSSIP_COMPLETED_PROGRESSION_TREE_NODE02,GOSSIP_COMPLETED_PROGRESSION_TREE_NODE03,GOSSIP_CONQUER_CITY01,GOSSIP_CONQUER_CITY02,GOSSIP_CONQUER_CITY03,GOSSIP_CONSTRUCTIBLE_DAMAGED01,GOSSIP_CONSTRUCTIBLE_DAMAGED02,GOSSIP_CONSTRUCTIBLE_REPAIRED01,GOSSIP_CONSTRUCT_BUILDING01,GOSSIP_CONSTRUCT_BUILDING02,GOSSIP_CONSTRUCT_BUILDING03,GOSSIP_CREATE_GREAT_PERSON01,GOSSIP_CREATE_PANTHEON01,GOSSIP_CREATE_PANTHEON02,GOSSIP_DIPLOMACY_ACTION_STARTED01,GOSSIP_DIPLOMACY_RESPONSE01,GOSSIP_FIND_CONTINENT01,GOSSIP_FOUND_CITY01,GOSSIP_FOUND_CITY02,GOSSIP_FOUND_RELIGION01,GOSSIP_GATHER_RESOURCE01,GOSSIP_GATHER_RESOURCE02,GOSSIP_GATHER_RESOURCE03,GOSSIP_GATHER_RESOURCE04,GOSSIP_INDEPENDENT_DISPERSE01,GOSSIP_INDEPENDENT_DISPERSE02,GOSSIP_LOST_WONDER_RACE01,GOSSIP_MAKE_DOW01,GOSSIP_MEET_INDEPENDENT01,GOSSIP_MEET_INDEPENDENT02,GOSSIP_PILLAGE01,GOSSIP_PILLAGE02,GOSSIP_PLACED_WORKER01,GOSSIP_PLACED_WORKER02,GOSSIP_PLAYERS_MEET01,GOSSIP_PLUNDER_TRADE_ROUTE01,GOSSIP_PLUNDER_TRADE_ROUTE02,GOSSIP_RANDOM_EVENT_DAMAGE01,GOSSIP_RANDOM_EVENT_DAMAGE02,GOSSIP_RANDOM_EVENT_DAMAGED_CONSTRUCTIBLE01,GOSSIP_RANDOM_EVENT_DAMAGED_CONSTRUCTIBLE02,GOSSIP_RANDOM_EVENT_UNIT_KILLED01,GOSSIP_RELATIONSHIP_CHANGED01,GOSSIP_RELATIONSHIP_CHANGED02,GOSSIP_SCORE_DISBAND_UNIT01,GOSSIP_TRADE_ROUTE_STARTED01,GOSSIP_TRADITION_ACTIVATED01,GOSSIP_TRADITION_ACTIVATED02,GOSSIP_TRADITION_DEACTIVATED01,GOSSIP_TRAIN_UNIT01,GOSSIP_TRAIN_UNIT02,GOSSIP_TRAIN_UNIT03,GOSSIP_TRAIN_UNIT04,GOSSIP_TRAIN_UNIT05,GOSSIP_UNIT_COMBAT_DEATH01,GOSSIP_UNIT_COMBAT_DEATH02,GOSSIP_UNIT_COMBAT_DEATH03,GOSSIP_UNIT_DESTROYED01,GOSSIP_URBAN_CONTROL_CHANGED01,GOSSIP_WONDER_STARTED01,GossipTypes,OrderedTurnWindow,TurnWindow
+R PLAYER_HAS_AT_LEAST_NUM_MILITARY_UNITS [anti,base,expl,mode] args=Amount,DomainType,UnitTag
+R PLAYER_HAS_AT_LEAST_NUM_NARRATIVE_TAGS [anti,expl,mode] args=Amount,NarrativeTagType
+R PLAYER_HAS_AT_LEAST_NUM_TRIBUTARIES [anti,base,expl,mode] args=Amount
+R PLAYER_HAS_AT_LEAST_NUM_TRIBUTARY_TYPES [base] args=UseMaxAmount
+R PLAYER_HAS_AT_LEAST_NUM_UNIT_TYPE [anti,expl,mode] args=Amount,CountReplacements,UnitTag,UnitType
+R PLAYER_HAS_CAPTURED_X_TREASURE_CONVOYS [expl] args=Amount
+R PLAYER_HAS_CIRCUMNAVIGATED [anti,expl] args=ReachPoles
+R PLAYER_HAS_CITY_REVOLT [base] args=IsOwner
+R PLAYER_HAS_CIVILIZATION_OR_LEADER_TRAIT [anti,base,expl,mode] args=TraitType
+R PLAYER_HAS_COMMANDERS_WITH_X_LEVELS [anti,expl,mode] args=CommanderCount,DomainType,LevelCount,OnlyCommendations,Tag
+R PLAYER_HAS_COMPLETED_ATTRIBUTE_TREE [base] args=CompletedProgressionTreeType,TreesCompleted,TreesInProgress
+R PLAYER_HAS_COMPLETED_NARRATIVE_STORY [base] args=StoryType
+R PLAYER_HAS_COMPLETED_PROGRESSION_TREE_NODE [anti,expl,mode] args=MinDepth,ProgressionTreeNodeType
+R PLAYER_HAS_COMPLETED_PROJECT [anti,expl,mode] args=ProjectType
+R PLAYER_HAS_COMPLETED_X_DIPLOMACY_ACTIONS [anti,expl] args=ActionType,Amount
+R PLAYER_HAS_COMPLETED_X_ESPIONAGE_ACTIONS [anti,expl,mode] args=Amount,Undetected
+R PLAYER_HAS_COMPLETED_X_PROGRESSION_TREE_NODES [anti,base,expl,mode] args=AllNodes,Amount,CountRepeatableNodes,CultureOnly,MainTreeOnly,MasteredOnly,TechOnly
+R PLAYER_HAS_COMPLETED_X_STORIES [anti] args=Amount
+R PLAYER_HAS_CONSTRUCTIBLE [anti,base,expl,mode] args=ConstructibleType,IsCurrentAge,OriginalOwner,Undamaged
+R PLAYER_HAS_CONSTRUCTIBLE_FILLED_WITH_GREATWORKS [expl,mode] args=Amount,ConstructibleType
+R PLAYER_HAS_CONVERTED_X_SETTLEMENTS [expl] args=Amount,DistantLands
+R PLAYER_HAS_DISPERSED_X_INDEPENDENTS [anti] args=Count
+R PLAYER_HAS_ENGAGED_DIPLOMACY_ACTIONS [base] args=
+R PLAYER_HAS_FOUNDED_X_CITIES [anti,base] args=Amount,OnlyTowns
+R PLAYER_HAS_GAINED_YIELD [base] args=DynamicProgressEventName,MinGameTurn,YieldType
+R PLAYER_HAS_GOVERNMENT [anti,expl,mode] args=GovernmentType
+R PLAYER_HAS_HIGHER_PROGRESSION [base] args=CultureOnly,PlayerPercentile,ProgressionTreeType,TechOnly
+R PLAYER_HAS_IDEOLOGY [mode] args=HasAnyIdeology
+R PLAYER_HAS_IMPROVEMENT_HIT_WITH_FERTILITY [anti] args=EventOperator,ImprovementType
+R PLAYER_HAS_NUM_RESOURCES_ASSIGNED [anti,expl,mode] args=Amount,ResourceClassType
+R PLAYER_HAS_PANTHEON [anti] args=
+R PLAYER_HAS_RESOURCE [expl,mode] args=All,Produced,ResourceType
+R PLAYER_HAS_SLOTTED_A_DEDICATION [base] args=AgeTransitionOnly
+R PLAYER_HAS_SPENT_AN_ATTRIBUTE_POINT [base] args=
+R PLAYER_HAS_SPENT_ATTRIBUTE_POINT [base] args=AttributeType
+R PLAYER_HAS_UNHAPPY_CITIES [anti,expl] args=Count,OnlyCities,OnlyConquered,OnlyDistantLands,OnlyFounded
+R PLAYER_HAS_VICTORY_POINTS_FOR_TYPE [mode] args=GreatPersonIndividual,OtherAliveMajors,Points,VictoryType
+R PLAYER_HAS_WON_COUNTDOWN_VICTORY [base] args=VictoryType
+R PLAYER_HAS_X_ALLIANCES [anti,base,expl,mode] args=Amount,AmountAsPercent,IsExactAmount,IsRepeatable,OnlyLiving
+R PLAYER_HAS_X_CITIES_WITH_BUILDING_SET [anti,expl,mode] args=ConstructibleType,Count
+R PLAYER_HAS_X_CITIES_WITH_MIN_YIELD [anti,expl] args=Amount,Conquered,HolySite,MinWonders,RequiredYield,YieldType
+R PLAYER_HAS_X_DISTINCTIVE_BUILDINGS_FROM_CURRENT_AGE [expl] args=Count
+R PLAYER_HAS_X_DISTRICTS_WITH_YIELD [expl,mode] args=Count,DistrictTypes,YieldAmount
+R PLAYER_HAS_X_GREAT_WORKS [anti,expl,mode] args=Count,CountEqualToNaturalWondersOnMap,IncludeArchived,NaturalWonderWorksOnly,ObjectType
+R PLAYER_HAS_X_IDEOLOGICAL_CONQUESTS [mode] args=Count,CountPerOtherIdeology,CountPerRivalIdeology,CountPerSameIdeology
+R PLAYER_HAS_X_IMPORTED_RESOURCES [mode] args=Count
+R PLAYER_HAS_X_MASTERIES [base] args=Amount
+R PLAYER_HAS_X_RELATIONSHIPS [expl,mode] args=Amount,DiplomacyPlayerRelationships
+R PLAYER_HAS_X_RELIGIONS [expl] args=Amount,OnlyFounded
+R PLAYER_HAS_X_RESOURCES [anti,expl,mode] args=Amount,CountAllCopies,ResourceClass,ResourceType
+R PLAYER_HAS_X_RESOURCE_TYPE [anti,base,expl] args=Amount,ResourceType
+R PLAYER_HAS_X_SETTLEMENTS [anti,base,expl,mode] args=CountPerConqueredSettlement,CountPerOwnSettlement,Inverse,OnlyCities,OnlyDistantlands,OnlyHomelands,OnlyTowns,RequiredCount,RequiresExactCount
+R PLAYER_HAS_X_SETTLEMENTS_FOREIGN_HEMISPHERE [expl,mode] args=Count,OnlyConquered
+R PLAYER_HAS_X_SETTLEMENTS_IN_BIOME [mode] args=BiomeType,Count,OnlyDistantLands
+R PLAYER_HAS_X_STARTING_YIELD [expl] args=Amount,YieldType
+R PLAYER_HAS_X_TOWNS_PRODUCING_PROJECT [expl,mode] args=Count,DistantLandsOnly,ProjectType
+R PLAYER_HAS_X_TRADE_ROUTES_WITH_PLAYER [anti,expl,mode] args=AllPlayers,Amount,DistantLands,DomainType
+R PLAYER_HAS_X_TRIBUTARIES_OF_TYPE [anti,expl,mode] args=Amount,CityStateType
+R PLAYER_HAS_X_URBAN_DISTRICTS_WITH_YIELD [anti,expl] args=Count,YieldAmount
+R PLAYER_HAS_X_VICTORY_POINTS_FROM_TRACKER [expl,mode] args=ScoringID,VPNeeded,VictoryTrackerType
+R PLAYER_HAS_X_WARS [anti,base,mode] args=AllMajors,Amount,HomeHemisphere,OnlyLiving,WarType
+R PLAYER_HAS_X_WAR_SUPPORT [anti,expl,mode] args=Amount,LessThanOpponent,MoreThanOpponent
+R PLAYER_HAS_X_WONDERS [anti,expl,mode] args=Count,OriginalConstructor,RequiresCurrentAge
+R PLAYER_HAS_X_WORKERS [anti,expl,mode] args=Amount
+R PLAYER_IMPROVED_X_NATURAL_WONDERS [anti,mode] args=ExcludeOcean,Filter,PercentageThreshold
+R PLAYER_INITIATED_DIPLOMACY_ACTION_RESPONSE_TYPE_MATCHES [base] args=ResponseType
+R PLAYER_IS_ATTACKING [anti,base,expl,mode] args=Inverse
+R PLAYER_IS_AT_PEACE_WITH_ALL_MAJORS [anti,expl,mode] args=
+R PLAYER_IS_AT_WAR_WITH_OPPOSING_IDEOLOGY [mode] args=IdeologyType
+R PLAYER_IS_HUMAN [expl] args=
+R PLAYER_IS_IN_GOLDEN_AGE [anti,base,expl,mode] args=Repeatable
+R PLAYER_IS_MAJOR [anti,expl,mode] args=
+R PLAYER_IS_RELIGION_FOUNDER [expl] args=
+R PLAYER_LEADER_TYPE_MATCHES [anti,base] args=AcceptVariation,LeaderType
+R PLAYER_LEGACY_PATH_MILESTONE_ACHIEVED [anti,expl] args=AgeProgressionMilestoneType
+R PLAYER_MAKES_PEACE_IMMEDIATE [anti] args=
+R PLAYER_MET_IMMEDIATE_GOSSIP [anti,expl] args=GOSSIP_CONSTRUCT_BUILDING,GOSSIP_DIPLOMACY_ACTION_STARTED,GOSSIP_PILLAGE,GossipTypes
+R PLAYER_MET_NUM_CIVS [anti,expl] args=ForeignHemisphere,HomeHemisphere
+R PLAYER_OVERBUILDS [expl,mode] args=AnyOverbuild,BiomeType,NewConstructibleType,OldConstructibleType
+R PLAYER_OVER_SETTLEMENT_CAP [anti,base] args=
+R PLAYER_OWNS_OBJECT [expl] args=
+R PLAYER_PLAYER_IS_TEST_OF_TIME [anti,expl,mode] args=
+R PLAYER_PLOTS_REVEALED_ARE_X [anti,base,mode] args=ExcludeSharedVis,PlotsRevealed,PlotsRevealedIsPercentage,Repeatable
+R PLAYER_PRODUCES_AT_LEAST_X_RESOURCE [anti,expl,mode] args=Amount,DistantLandsOnly,ResourceType
+R PLAYER_SEEN_STORYLET [base] args=
+R PLAYER_SPECIFIC_WONDER_BUILT [anti,base,expl,mode] args=AnyWonder,ConstructibleType
+R PLAYER_SPENT_X_GOLD [anti,expl] args=GoldSpentThreshold
+R PLAYER_TOTAL_DISTRICTS [base] args=Amount,DistrictClass,SkipAdvancedStartProgress
+R PLAYER_TOTAL_IMPROVED_RESOURCES [expl] args=Amount,ResourceType
+R PLAYER_TOTAL_POPULATION [anti,base,expl,mode] args=Amount,SkipAdvancedStartProgress
+R PLAYER_TRADES_FOR_X_RESOURCES [anti,expl] args=ResourceType
+R PLAYER_TRADES_WITH_X_PLAYERS [expl,mode] args=Amount,Percent
+R PLAYER_TRADES_X_RESOURCES [mode] args=ResourceType
+R PLAYER_TRADE_ROUTE_HAS_X_RESOURCES [base] args=Amount
+R PLAYER_TRADITION_SLOTS [anti,mode] args=MinFilled,MinUnlocked,SlotTypes
+R PLAYER_TRIGGERED_DISCOVERY [base] args=Any
+R PLAYER_UNLOCKED_CIVIC [base] args=SkipAdvancedStartProgress
+R PLAYER_UNLOCKED_TECHNOLOGY [base] args=SkipAdvancedStartProgress
+R PLAYER_VICTORY_PLACED [base,expl] args=AnyVictory,Place,Specific,Victory
+R PLAYER_YIELD_PER_TURN_LEAD [mode] args=YieldType
+R PLAYER_YIELD_PER_TURN_LEAD_RATIO [mode] args=PlayerRatio,YieldType
+R PLOT_ADJACENT_CONSTRUCTIBLE_TYPE_MATCHES [anti,expl] args=ConstructibleType,MaxRange
+R PLOT_ADJACENT_FEATURE_TYPE_MATCHES [base,expl] args=FeatureType
+R PLOT_ADJACENT_FRIENDLY_UNIT_TAG_MATCHES [anti,base,mode] args=IncludeCenter,Tag
+R PLOT_ADJACENT_TERRAIN_TYPE_MATCHES [base,expl] args=TerrainType
+R PLOT_ADJACENT_TO_COAST [anti,expl,mode] args=
+R PLOT_ADJACENT_TO_LAKE [mode] args=
+R PLOT_ADJACENT_TO_OWNER [anti,base,expl,mode] args=MaxDistance,MinDistance
+R PLOT_ADJACENT_TO_OWNER_AT_WAR [base] args=
+R PLOT_ADJACENT_TO_RIVER [base,expl,mode] args=Navigable
+R PLOT_ADJACENT_UNIT_TAG_MATCHES [expl] args=IncludeCenter,Tag
+R PLOT_BIOME_TYPE_MATCHES [anti,base,expl,mode] args=BiomeType
+R PLOT_DISTRICT_CLASS [anti,base,expl,mode] args=DistrictClass
+R PLOT_FEATURE_TYPE_MATCHES [anti,base,expl,mode] args=FeatureClassType,FeatureType
+R PLOT_HAS_ANY_FEATURE [expl] args=
+R PLOT_HAS_APPEAL [anti,base,expl,mode] args=UseAppealDoubleHappinessThreshold,UseAppealHappinessThreshold
+R PLOT_HAS_CONSTRUCTIBLE [anti,base,expl,mode] args=Age,ConstructibleType,CurrentAgeOnly,Tag
+R PLOT_HAS_ROUTE_TYPE [mode] args=RouteType
+R PLOT_HAS_X_WORKER_POPULATION [expl] args=MinWorkerPopulation,Repeatable
+R PLOT_IN_COMMAND_RADIUS [base,expl,mode] args=
+R PLOT_IS_COAST [expl] args=
+R PLOT_IS_COASTAL_LAND [base,expl] args=
+R PLOT_IS_HOMELANDS [expl,mode] args=
+R PLOT_IS_LAKE [mode] args=
+R PLOT_IS_NATURAL_WONDER [base] args=
+R PLOT_IS_OWNER [anti,base,expl,mode] args=
+R PLOT_IS_QUARTER [anti,base,expl,mode] args=
+R PLOT_IS_RIVER [anti,expl,mode] args=Minor,Navigable
+R PLOT_IS_SUZERAIN_BY_OWNER [anti,mode] args=
+R PLOT_RESOURCE_CLASS_TYPE_MATCHES [expl] args=ResourceClass
+R PLOT_RESOURCE_TAG_MATCHES [expl,mode] args=
+R PLOT_RESOURCE_TYPE_MATCHES [anti,expl,mode] args=ResourceType
+R PLOT_RESOURCE_VISIBLE [anti,expl,mode] args=
+R PLOT_TERRAIN_TYPE_MATCHES [anti,base,expl,mode] args=TerrainType
+R PLOT_UNIQUE_QUARTER [base,expl] args=ConqueredValid,UniqueQuarterType
+R PLOT_WAS_ASSIGNED_A_SPECIALIST [base] args=
+R REQUIREMENTSET_IS_MET [anti,base,expl,mode] args=RequirementSetId
+R SETTLEMENT_HAPPINESS_STAGE_MATCHES [anti,base,expl,mode] args=HappinessStage,IsExact,IsGreaterThanOrEquals
+R TARGET_IS_ADJACENT_TO_FRIENDLY_UNIT [base,mode] args=FriendlyAdjacentDomain,IncludeAlliedUnits
+R TOWN_WAS_UPGRADED_TO_CITY [base] args=
+R TRADE_ROUTE_IS_DISTANT_LANDS [expl] args=
+R TRADE_ROUTE_IS_DOMAIN [expl] args=DomainType
+R TRIUMPHS_COMPLETED [anti,base,expl,mode] args=CheckPreviousAge,MajorOnly,MinCount,MinorOnly,TriumphClassTags,TriumphTypes
+R UNIT_ARMY_HAS_UNITS [base] args=
+R UNIT_ARMY_REINFORCEMENT_STARTED [base] args=SingleWarCount
+R UNIT_CLASS_MATCHES [anti,expl,mode] args=UnitClass
+R UNIT_CORE_CLASS_MATCHES [expl,mode] args=UnitCoreClass
+R UNIT_DAMAGE_MINIMUM [base] args=MinimumAmount
+R UNIT_DOMAIN_MATCHES [anti,base,expl,mode] args=UnitDomain
+R UNIT_FOCUSED_ATTACK [base] args=Amount,CommandType
+R UNIT_FORMATION_CLASS_MATCHES [expl] args=UnitFormationClass
+R UNIT_HAS_BEEN_CREATED_BY_PLAYER [base] args=
+R UNIT_HAS_BEEN_KILLED_BY_PLAYER [base] args=
+R UNIT_HAS_PACKED_UNITS [base] args=Amount,CountCombatUnits,CountNonCombatUnits
+R UNIT_HAS_PACKED_UNITS_AFTER_TURN [base] args=MinGameTurn,UnitAmount
+R UNIT_HAS_PACKED_UNITS_BY_TAGS_OR_CORE_CLASSES [base] args=Tags
+R UNIT_HAS_XP [base] args=Amount
+R UNIT_HEALTH_THRESHOLD [base] args=Amount,BelowAmount
+R UNIT_IN_ENEMY_TERRITORY [base] args=
+R UNIT_IN_OWNER_ARMY [anti,base] args=
+R UNIT_IN_OWNER_TERRITORY [base,expl] args=friendlyOnly
+R UNIT_IS_ENEMY_OF_OWNER [base,expl] args=
+R UNIT_IS_FORTIFIED [base,mode] args=
+R UNIT_IS_INDEPENDENT [anti] args=
+R UNIT_IS_IN_HOMELANDS [expl] args=
+R UNIT_IS_STATIONED_ON_DISTRICT [anti,base,expl,mode] args=DistrictType,Owned
+R UNIT_IS_WOUNDED [base] args=
+R UNIT_NEAR_CITY_WITH_CONSTRUCTIBLE [anti] args=BuildingType
+R UNIT_NEAR_CITY_WITH_PROJECT [base] args=FriendlyCity,ProjectType
+R UNIT_ON_FEATURE [base] args=FeatureType
+R UNIT_TAG_MATCHES [anti,base,expl,mode] args=Tag
+R UNIT_TRADE_ROUTE_ESTABLISHED [base] args=
+R UNIT_TYPE_MATCHES [anti,base,expl,mode] args=UnitType
+R WONDER_IS_ACTIVE [anti,expl,mode] args=ConstructibleType

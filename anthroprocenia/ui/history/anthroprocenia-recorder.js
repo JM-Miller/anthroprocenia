@@ -59,6 +59,7 @@
 
 import { PEOPLE_PROGRESSION_NODES } from '../map/anthroprocenia-people.js';
 import { treatyPairs } from '../map/anthroprocenia-diplomatic-map.js';
+import { overlordOf } from '../diplomacy/subjugation-state.js';
 import { collectOccupationCities, updateOccupationState } from '../map/anthroprocenia-occupation.js';
 import { currentRealisticDate, REALISTIC_AGES, realisticSpeedMultiplier } from '../map/anthroprocenia-calendar.js';
 import { captureMapDetails } from '../map/anthroprocenia-map-details.js';
@@ -779,7 +780,10 @@ function playerIdentity(pid) {
       }
     }
   } catch (e) {}
-  return [leader, civ, adj, pc, sc, civType, csType, government, ideology, religion, pantheons, people];
+  const identity = [leader, civ, adj, pc, sc, civType, csType, government, ideology, religion, pantheons, people];
+  const lord = p.isMajor ? overlordOf(pid) : null;
+  if (lord !== null) identity.push(lord);
+  return identity;
 }
 function readIdentity() {
   const m = new Map();   // pid -> [leader, civ, adj, primaryInt, secondaryInt, civType]
@@ -905,23 +909,35 @@ function recordUnitMovement(data) {
   try {
     const id = data.unit, unit = Units.get(id);
     if (!unit?.location) throw new Error('Moved unit has no location');
-    const plot = GameplayMap.getIndexFromLocation(unit.location);
-    if (!(plot >= 0)) throw new Error('Moved unit has an invalid tile');
+    // Playback can deliver several tile events after the live unit already stands at its destination.
+    // Prefer the event's ordered path or event-time location; never reconstruct it with a new path search.
+    const asPlot = value => Number.isInteger(value) ? value : value ? GameplayMap.getIndexFromLocation(value) : -1;
+    const reported = data.path?.plots ?? data.path;
+    const steps = reported && typeof reported[Symbol.iterator] === 'function' ?
+      Array.from(reported, asPlot).filter(plot => Number.isInteger(plot) && plot >= 0) : [];
+    const destination = asPlot(data.location ?? (steps.length ? steps[steps.length - 1] : unit.location));
+    if (!(destination >= 0)) throw new Error('Moved unit has an invalid tile');
+    if (steps[steps.length - 1] !== destination) steps.push(destination);
     const key = unit.owner + ':' + (id.id !== undefined ? id.id : JSON.stringify(id));
     let path = unitMovementPaths.get(key);
     if (!path) {
-      const previous = lastUnitPlot.get(key);
+      const previous = data.fromLocation != null ? asPlot(data.fromLocation) : lastUnitPlot.get(key);
       path = previous >= 0 ? [previous] : [];
       unitMovementPaths.set(key, path);
     }
-    const previous = path[path.length - 1];
-    if (path[path.length - 1] !== plot) path.push(plot);
+    // Some completion events restate the path already delivered by individual move events.
+    let overlap = Math.min(path.length, steps.length);
+    while (overlap && !steps.slice(0, overlap).every((p, i) => p === path[path.length - overlap + i])) overlap--;
+    const traversed = path.length ? [path[path.length - 1]] : [];
+    for (let i = overlap; i < steps.length; i++) if (path[path.length - 1] !== steps[i]) {
+      path.push(steps[i]); traversed.push(steps[i]);
+    }
     const localPlayerID = GameContext.localPlayerID;
     if (localPlayerID >= 0) {
       // Every observed traversal updates each tile's latest occupant; event-time hostility is
       // judged against the tile's holder so a later declaration cannot rewrite peaceful steps.
       const diplomacy = Players.get(unit.owner)?.Diplomacy;
-      for (const index of previous >= 0 && previous !== plot ? [previous, plot] : [plot]) {
+      for (const index of traversed) {
         const location = GameplayMap.getLocationFromIndex(index);
         const revealed = GameplayMap.getRevealedState(localPlayerID, location.x, location.y);
         const state = revealed === RevealedStates.VISIBLE ? 2 : revealed === RevealedStates.HIDDEN ? 0 : 1;
@@ -936,6 +952,28 @@ function recordUnitMovement(data) {
 }
 let baseUnitPlot = new Map();     // lastUnitPlot as it stood before the current frame's first record (re-records restore it)
 let routeTypeLevels = null;
+let fortificationPlots = null, fortificationAge = null;
+const changedFortPlots = new Set();
+function recordFortificationChange(event) {
+  if (GameInfo.PlotEffects.lookup(event.effectType)?.PlotEffectType !== 'PLOTEFFECT_UNIT_FORTIFICATIONS') return;
+  const index = GameplayMap.getIndexFromLocation(event.location);
+  if (index >= 0) { changedFortPlots.add(index); scheduleMidTurnRecord(); }
+}
+function readFortifications(age) {
+  if (typeof MapPlotEffects === 'undefined' || !MapPlotEffects.getPlotEffects) return undefined;
+  const hasFort = i => (MapPlotEffects.getPlotEffects(i) || []).some(effect =>
+    (!effect.onlyVisibleToOwner || effect.owner === GameContext.localPlayerID) &&
+    GameInfo.PlotEffects.lookup(effect.effectType)?.PlotEffectType === 'PLOTEFFECT_UNIT_FORTIFICATIONS');
+  if (!fortificationPlots || fortificationAge !== age) {
+    const plots = new Set(), count = GameplayMap.getGridWidth() * GameplayMap.getGridHeight();
+    for (let i = 0; i < count; i++) if (hasFort(i)) plots.add(i);
+    fortificationPlots = plots; fortificationAge = age;
+  } else {
+    for (const i of changedFortPlots) { if (hasFort(i)) fortificationPlots.add(i); else fortificationPlots.delete(i); }
+  }
+  changedFortPlots.clear();
+  return [...fortificationPlots].sort((a, b) => a - b);
+}
 // Road (1) / railroad (2) plots as a flat [plot, level, ...] list.
 function readRoutes() {
   const out = [];
@@ -1429,7 +1467,9 @@ function record(turn, forceSnap) {
   const vis = visibilityDelta(snapshot, readVisibility());   // local-observer visibility (packed), delta-coded onto the frame record
   const won = wondersDelta(snapshot, reads);     // man-made wonders (delta + type index), folded onto the frame record
   const dis = captureDisasters(ageId, turn, gi);
-  const turnsJson = JSON.stringify({ t: turn, s: snapshot ? 1 : 0, terr, bld, dmg, set, vis, won, dis });
+  let forts;
+  try { forts = readFortifications(ageId); } catch (e) { err(`fortification capture: ${e}`); }
+  const turnsJson = JSON.stringify({ t: turn, s: snapshot ? 1 : 0, terr, bld, dmg, set, vis, won, dis, forts });
   getCatalog().getObject(OBJ_TURNS).write('t' + gi, turnsJson);
 
   resolveUnitProductions();
@@ -1617,6 +1657,7 @@ function resetRecordingSession() {
   pendingTraversals.length = 0; occupationState = null;
   lastPayloadGi = -1; lastCapturePayloads = [];
   unitFormationOperations.clear(); unitCombatTurns.clear();
+  fortificationPlots = null; changedFortPlots.clear();
   pendingRecruitments.length = 0;
   disasterOccurrences.clear(); disasterTurnKey = ''; disasterReadErrorLogged = false;
   window.AnthroproceniaNames.reset();
@@ -1638,7 +1679,10 @@ engine.on('AutoplayEnded', onTurnBegin);
 engine.on('UnitMoved', recordUnitMovement);
 engine.on('UnitMoveComplete', recordUnitMovement);
 engine.on('UnitDamageChanged', scheduleMidTurnRecord);
+engine.on('PlotEffectAddedToMap', recordFortificationChange);
+engine.on('PlotEffectRemovedFromMap', recordFortificationChange);
 engine.on('DiplomacySessionClosed', scheduleMidTurnRecord);
+window.addEventListener('anthroprocenia-subjugation-changed', scheduleMidTurnRecord);
 engine.on('Combat', recordUnitBattle);
 engine.on('DistrictDamageChanged', scheduleMidTurnRecord);
 engine.on('RandomEventOccurred', recordDisasterEvent);

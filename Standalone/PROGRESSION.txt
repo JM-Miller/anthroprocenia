@@ -1,0 +1,234 @@
+STANDALONE PROGRESSION PROTOTYPE
+
+Inventory: 693 nodes across nine eras: the original 36 technologies and
+36 civics/policies plus 114 expanded arts (85 technologies, 29 civics),
+252 civilization successions, 18 legacy equipment unlocks, 219 typed roster
+unlock nodes and 18 governments.
+These are original historical themes and small standalone numerical effects.
+There is no claim of Civilization VII/native-effect or complete gameplay parity.
+
+CONTROLS
+Open Trees or Government/Policies from the council menu.
+Trees: click a category tab; < ERA / ERA > browse the nine era columns.
+Civilization pages use < BRANCHES / BRANCHES > to display eight choices at a time.
+Click a node to inspect it. DONE means completed, STUDY means selected research,
+OPEN means available, LOCK means requirements/era/succession are not satisfied.
+Original fork connections show AND prerequisites. Expanded row connections use
+AND across prerequisite groups and OR within a group for regional alternatives.
+Civilization connections are informational historical relationships, not locks.
+Click PURSUE THIS RESEARCH to choose an available technology or civic.
+Click CHOOSE THIS SUCCESSOR during a pending succession to adopt that people.
+The existing era-choice screen remains equally valid.
+Select your settlement on the map before opening Trees / Unit; inspect unlocked
+equipment and click QUEUE AT SELECTED HOLD. Commissioning still spends real gold.
+Normal Guard production uses empty equipment and retains the legacy cost.
+Government tree nodes open the policy screen, not an instant free reform.
+
+Policies: page through FORMS and POLICIES separately. Click a government and
+toggle civic policy checkboxes to build a draft. The draft's slot count,
+government bonus and aggregate policy bonuses are displayed. Current government
+and occupied/total slots are shown separately. APPLY GOVERNMENT + POLICIES
+commits the complete legal selection atomically, at most once per turn.
+RESET DRAFT restores the enacted selection. Over-capacity drafts cannot apply.
+The global Back control returns to the council; uncommitted drafts have no effect.
+All controls use the existing papyrus panels, handwritten font and ink buttons.
+
+RULES
+Each original technology/civic era contains a foundation, two independent fork nodes,
+and a confluence requiring BOTH fork nodes. The next foundation requires that
+confluence. Future-era research cannot be started early. Each track spends only
+its own currency, at most one completion per track per yield resolution.
+Knowledge and culture are banked until the selected node is affordable; its
+full cost is deducted once. Switching projects preserves the common bank,
+does not grant completion and does not provide free currency or repeated bonuses.
+In addition to settlement culture, a people receives 2 + era/3 culture each
+yield resolution, including while its first Founders are still seeking a site.
+Science still comes from the actual economy; idle landless nations can plan
+research but do not receive invented science or free repeated completions.
+Initial early-ancient people know Seed Keeping and Oral Traditions. Later-era
+starts know prior-era arts in their geographic scope. Neither step in the final
+era is auto-granted by an era-eight start. These foundations do not replenish banks.
+Two-player training/legacy fixtures are not initialized into these rules.
+
+Original technologies grant permanent economic bonuses, capped at +3 per kind.
+Expanded technologies each add their stated +1 food, work, knowledge, gold or
+Guard attack through NationalBonus, separately from the original capped pool.
+There are finitely many arts and each is learned once; no repeatable free research
+or unbounded cost discount is introduced. Existing minimum project costs remain.
+Researched civics also serve as named policies: their bonuses apply ONLY when
+equipped. Each era's civic forks unlock its two governments, with 1 + era/3
+slots for the central form and one extra slot for the deliberative form.
+Governments supply real yield/Guard-cost bonuses through NationalBonus.
+Technology forks unlock two Guard equipment types per era. Equipment adds
+1..10 attack (bounded by 12) and 2..12 production work, and is retained on
+recruitment. No additional unit kinds, movement models or auto-upgrade exists.
+The original Guard base cost and existing discount floors remain authoritative.
+
+All 252 catalog civilizations are succession choices in their own era.
+Their displayed branches are curated many-to-many cultural/polity relationships,
+including explicitly qualified regional/influence links; see CIVILIZATION_LINEAGES.txt.
+They do not follow roster indices, nearest neighbors or the player's arbitrary
+previous choice. Root civilizations are allowed when no supported roster link exists.
+Mandatory succession NEVER waits for technology/civic research. Only the chosen
+civilization is registered as completed. The selected ability and inherited
+traditions continue to use existing civilization rules rather than double buffs.
+AI chooses available research, unlocked governments and legal named policies.
+Catalog scans are bounded by the finite catalog; progression never compares nation pairs.
+
+EXPANDED ARTS
+Eleven supplied rows are independent left-to-right chains of ten steps.
+Step indices 0..9 map to eras [0,1,2,3,4,5,6,7,8,8]. Costs are
+12 + 8*era, with a further 4 for step 9, so the tenth step costs 80 vs 76.
+IDs are art-{rowIndex}-{stepIndex}; all indices start at zero. The four New World
+alternatives append -nw. Existing IDs and existing saves retain their meaning.
+Classification follows subject, not a row's position: research may cross between
+knowledge-funded Technology and culture-funded Civic steps. All prerequisites
+are honored across those tracks; selecting a blocked art never spends or mutates.
+Each track still completes at most one selected art per yield resolution.
+New civic bonuses apply only in the existing government policy slots.
+
+Regional replacements (baseline / New World):
+  art-2-1: Charcoal Furnaces / Natural Glues
+  art-2-4: Iron Molds / Glass Carving
+  art-5-1: Spoked Wheels / Sled Tracks
+  art-8-5: Sextants and Astrolabes / Tomes and Tablets
+New World peoples see only the replacement; all other regions see only baseline.
+The next step accepts EITHER predecessor, never both. Completed unlocks and their
+bonuses survive all successions, even if the new homeland is outside their scope.
+An unfinished order that becomes out of scope is cleared on adoption; its common
+knowledge/culture bank is retained without spending or refund duplication.
+Scope is the actual nation's HistoricalPeopleId homeland if present; otherwise
+the current CivilizationId's HistoricalGeography anchor. Map position is irrelevant.
+Exact New World region keys: andes, amazon, mesoamerica, north-america-east,
+north-america-west, caribbean, arctic. East Asia and Oceania are NOT included.
+Unknown geographic identities, region keys, node IDs and scope values throw
+explicit errors rather than silently granting eligibility. Actor indices are checked.
+Save validation allows historically retained out-of-scope unlocks, but never a
+new out-of-scope research order. All prerequisites use the same grouped rules.
+
+All civic expanded steps (all other expanded steps are Technology):
+Apprenticeship; Organized Burial; Codification; Philosophical Schools;
+Guilds and Societies; Assessment Examinations; Theological Institutions;
+Research Grants; Academic Committees; Scientific Peer Review; Art and Literature;
+Instructional Manuals; Postal Systems; Travel Itineraries; Courier Networks;
+Coordinated Movements; Tomes and Tablets; Radio Broadcasting;
+Contractual Obligations; Ownership Associations; Power Projection;
+Private Banking; Wealth Insurance; Strategic Military-Economic Projection;
+Fiat Currencies; Feasts and Celebrations; Games and Festivals; Military Training;
+War Summons.
+
+Display spelling aliases from the supplied table (not alternate persistent IDs):
+Wellwater -> Well Water; Pasturization -> Pasteurization;
+Amonia Production -> Ammonia Production; Charcoal Furances -> Charcoal Furnaces;
+Crop Cyling -> Crop Cycling; Aprenticeship -> Apprenticeship;
+Latches and Yolks -> Latches and Yokes; Academic Comittees -> Academic Committees;
+Shepparding -> Shepherding; Mathmatical Zero -> Mathematical Zero;
+Strategic Millitary-Economic Projection -> Strategic Military-Economic Projection;
+Millitary Training -> Military Training. NW labels are regional variants, not names.
+
+INTEGRATION CONTRACT
+Core private hooks: InitializeProgression(), ResolveProgression(int actor),
+PlanProgression(int actor), ProgressionBonus(int actor), EquipmentAttack(Unit),
+ProgressionUnitCost(Settlement).
+Call InitializeProgression after civilizations have been assigned. Resolve after
+economy yields. Plan during each AI actor's turn. Include the bonus hooks in
+NationalBonus, AttackBonus and the Guard ProjectCost expression respectively.
+Disable the old automatic three-research spending when Unlocks is nonempty.
+RegisterCivilizationUnlock(int actor, string id) is public and should be called
+by AdoptCivilization, including AI transitions. Initialization registers current
+civilizations itself, because their first adoption precedes initialization.
+Recruitment must copy ProjectEquipmentId to a Guard's EquipmentId before
+clearing it; legacy Queue, project completion and capture must clear stale
+ProjectEquipmentId. These are parent-owned integration edits.
+
+Core public commands:
+SelectResearch(int actor, string id)
+ReformGovernment(int actor, string governmentId, IEnumerable<string> policies)
+QueueUnit(int actor, int cityId, string equipmentId) -- empty id means normal Guard
+AvailableRecruitment(int actor) returns IReadOnlyList<ProgressionNode>, containing
+only unlocked equipment choices for contextual settlement recruitment buttons.
+Read API: HasProgression, ProgressionCompleted, ProgressionAvailable,
+ProgressionStatus, ProgressionPrerequisites (actor, id except HasProgression).
+ProgressionInScope(int actor, string nodeId): geographic eligibility only, not
+era/requirements/completion/turn. Use for client filtering, including future cards.
+IsNewWorldCivilization(int actor): shared geography predicate for research and
+typed unit regional eligibility; uses exactly the same identity/region rules.
+ProgressionNode.Scope: Global, OldWorld or NewWorld.
+ProgressionNode.PrerequisiteGroups and
+Campaign.ProgressionPrerequisiteGroups(int actor, string id):
+IReadOnlyList<IReadOnlyList<string>>, AND across groups, OR within a group.
+Empty outer list means no requirements. Original forks remain singleton groups.
+ProgressionPrerequisites returns the flattened IDs for labels/backward compatibility;
+NEVER evaluate that list with All() for the new OR nodes. Civilization nodes expose
+all curated predecessor IDs there, but have EMPTY requirement groups (informational).
+For historical branch styles and caveats use CivilizationLineages.Predecessors/
+Successors(civilizationId), returning every CivilizationLineage, not only the first.
+ProgressionCatalog.Nodes / Get(id); ProgressionCatalog.PolicyCapacity(governmentId).
+Catalog Get throws an explicit ArgumentException for unknown identifiers.
+Civilization node IDs are "civ:" followed by the existing civilization ID.
+Other IDs are tech-{era}-{0..3}, civic-{era}-{0..3}, unit-{era}-{0..1},
+government-{era}-{0..1}. Unlocks also contains a progression-enabled marker.
+
+Client private hooks: OpenProgression(bool policies), BuildProgressionButtons(bool
+policies), DrawProgression(bool policies). Parent supplies Screen.Trees and
+Screen.Policies, council entry buttons and the common Back button at y748.
+Build appends to the existing buttons list; Draw runs inside the existing panel.
+Open sets frontendReturn to Pause. The content stays inside x70..1200/y225..730.
+Node inspection and draft toggles are nonmutating; commands enforce active turn,
+requirements, currency completion costs, legal policies and reform limits.
+
+LIMITATIONS
+Bank-based research has no per-project fractional progress or research queue.
+One era is visible per page rather than an unbounded draggable canvas. Earlier
+requirements and chosen forebears are named when outside the displayed page.
+Succession uses intentionally permissive ancestry rather than native unlock
+quests. Policies have generic slots, not military/economic/diplomatic slot types.
+Equipment is a retained Guard modifier, not distinct native units or 3D assets.
+This statement applies to the eighteen legacy gear nodes; typed roster units
+have their own domain, combat, movement, supply and recruitment rules.
+There are no native wonders, religions, espionage, diplomacy trees or copied
+native government effects. Existing legacy help text may describe older rules.
+
+VALIDATION
+AdditionalProgressionChecks.Run(Action<bool,string>) tests every expanded card's
+name/era together with prerequisite, era and scope behavior; cross-tree atomicity,
+OR alternatives vs existing AND forks, civic enactment, actual settlement yields,
+final-era bootstrap, succession retention, save validation, expanded AI planning
+and curated lineage correctness. The parent test entrypoint invokes this suite.
+No live rendering or native-effect parity is claimed.
+
+TYPED UNIT TREE INTEGRATION
+All UnitRoster.Types appear as Unit-tree nodes with stable IDs
+"unit-type:" + UnitDefinition.Id. The original unit-{era}-{0|1} gear IDs remain.
+Names, Era, WorkCost and Region are derived directly from UnitRoster.Types;
+UnitDefinition.Cohort identifies the original row (0..19) independently of Role,
+which can differ for regional replacements.
+Each typed node has one required-technology singleton prerequisite group AND,
+after era zero, one OR group containing ALL previous-era same-cohort choices.
+This includes multiple ordinary choices and New World replacements without
+accidentally requiring both. Prerequisites is their flattened labeling list;
+ProgressionPrerequisiteGroups supplies the actual grouped branch contract.
+
+ProgressionCompleted(actor, "unit-type:" + typeId) delegates to
+Campaign.UnitTypeUnlocked(actor,typeId): current era, required technology and
+matching homeland. It means available manufacturing knowledge, not that a unit
+was recruited, and is derived rather than stored in Nation.Unlocks. The research
+foundation chain already establishes earlier cohort technologies. These nodes
+spend no banked science/culture; Cost displays the actual unit's production work.
+ProgressionStatus uses COMPLETED for unlocked typed nodes, just like auto-unlocked
+legacy gear. ProgressionAvailable is false for such completed unlocks. Actual
+recruitment still additionally requires an appropriate city, population, launch
+hex and available company capacity, checked by CanQueueUnitType/QueueUnitType.
+The tree must not render PURSUE RESEARCH for a typed unit.
+
+Client queue contract:
+  if node.Id starts with ProgressionCatalog.UnitTypePrefix ("unit-type:"),
+  call QueueUnitType(actor, cityId, node.Id[UnitTypePrefix.Length..]).
+The existing QueueUnit command also routes these IDs safely to QueueUnitType.
+AvailableRecruitment remains the legacy equipment list; contextual typed menus
+continue using AvailableUnitTypes(actor,cityId). Switching back to a normal Guard
+clears ProjectUnitTypeId. Typed IDs must not be written into EquipmentId or
+ProjectEquipmentId, or persisted as fictitious progression unlocks; save validation
+rejects those shapes. Learned technology/civic arts still survive succession.
+UnitRoster's definition factory must remain independent of ProgressionCatalog;
+ProgressionCatalog may read UnitRoster.Types, never the reverse during static init.

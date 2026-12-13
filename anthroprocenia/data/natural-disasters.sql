@@ -26,5 +26,5 @@ AND RandomEventType IN (
     )
 );
 
--- Southern storm origins are supplemented by ui/disasters/anthroprocenia-southern-storms.js
+-- Regional disaster origins are supplemented by ui/disasters/anthroprocenia-southern-storms.js
 -- through the native Game.RandomEvents.applyEvent entry point used by FireTuner.

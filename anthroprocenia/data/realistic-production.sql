@@ -46,15 +46,19 @@ SELECT original.*,
         THEN ((60 + CAST(factor.Value AS INTEGER) - 1) / CAST(factor.Value AS INTEGER))
             * 5.0 * 100 / speed.CostMultiplier / original.StarterMultiplier
         ELSE original.Cost * (60.0 * 5 * 100 / speed.CostMultiplier / 30) / factor.Value END AS INTEGER)) AS ScaledCost,
-    MAX(0, CAST(original.Increment * (60.0 * 5 * 100 / speed.CostMultiplier / 30) / factor.Value AS INTEGER)) AS ScaledIncrement
+    MAX(0, CAST(original.Increment * (60.0 * 5 * 100 / speed.CostMultiplier / 30) / factor.Value AS INTEGER)) AS ScaledIncrement,
+    -- Founders: ten Realistic x1 turns of an average settlement's output for the Age.
+    MAX(1, CAST(ROUND(10.0 / factor.Value * 100 / speed.CostMultiplier
+        * CASE original.Age WHEN 'AGE_ANTIQUITY' THEN 11 WHEN 'AGE_EXPLORATION' THEN 30 ELSE 60 END) AS INTEGER)) AS FounderCost
 FROM AnthroProductionBaseCosts AS original JOIN AnthroCalendar AS calendar ON calendar.Age = original.Age
 CROSS JOIN GlobalParameters AS factor JOIN GameSpeeds AS speed
     ON speed.GameSpeedType = CASE WHEN CAST(factor.Value AS INTEGER) = 1 THEN 'GAMESPEED_STANDARD'
         ELSE 'GAMESPEED_ANTHRO_REALISTIC_X' || factor.Value END
 WHERE factor.Name = 'ANTHRO_REALISTIC_SPEED_FACTOR';
 UPDATE Unit_Costs SET Cost = (
-    SELECT CASE WHEN Type IN ('UNIT_SETTLER', 'UNIT_ANTHRO_FOOD_SHIPMENT', 'UNIT_ANTHRO_WEAPONS_SHIPMENT')
-        THEN 10 * MAX(1, ScaledCost / 40)
+    SELECT CASE WHEN Type IN ('UNIT_ANTHRO_FOOD_SHIPMENT', 'UNIT_ANTHRO_WEAPONS_SHIPMENT')
+            OR EXISTS (SELECT 1 FROM TypeTags WHERE Type = Unit_Costs.UnitType AND Tag = 'UNIT_CLASS_CREATE_TOWN')
+        THEN FounderCost
         WHEN EXISTS (SELECT 1 FROM Units WHERE UnitType = Type AND Domain = 'DOMAIN_SEA')
         THEN 2 * MAX(1, ScaledCost / 4) ELSE MAX(1, ScaledCost / 2) END
     FROM AnthroProductionCosts WHERE Kind = 'UNIT' AND Type = Unit_Costs.UnitType)

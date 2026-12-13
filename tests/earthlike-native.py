@@ -90,7 +90,11 @@ class EarthlikeSetup(unittest.TestCase):
             self.assertEqual([tuple(row) for row in db.execute(
                 "SELECT * FROM Parameters WHERE ParameterID='Map'")], defaults)
             self.assertEqual([tuple(row)[2:] for row in db.execute(
-                "SELECT * FROM Parameters WHERE Key1='Map' AND Key2=? AND ParameterID<>'MapSize'", (MAP,))], base_parameters)
+                "SELECT * FROM Parameters WHERE Key1='Map' AND Key2=? AND ParameterID NOT IN ('MapSize','CivilizationTSL')", (MAP,))], base_parameters)
+            homeland = db.execute(
+                "SELECT DefaultValue,ConfigurationKey FROM Parameters WHERE Key1='Map' AND Key2=? AND ParameterID='CivilizationTSL'",
+                (MAP,)).fetchone()
+            self.assertEqual(tuple(homeland), (1, "CivilizationTSL"))
             size = db.execute("SELECT * FROM Parameters WHERE Key1='Map' AND Key2=? AND ParameterID='MapSize'", (MAP,)).fetchone()
             self.assertEqual(size["DefaultValue"], "MAPSIZE_ANTHRO_COLOSSAL")
             self.assertFalse(size["ReadOnly"])

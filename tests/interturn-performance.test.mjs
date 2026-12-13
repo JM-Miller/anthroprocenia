@@ -165,18 +165,40 @@ test('expensive captures back off by four times scan duration, bounded at five s
     t.diagnostic('100 pointer events -> 1 hover and 1 path query (99% fewer burst updates)');
   });
 
-  test('hovered attack targets reuse a per-record tile index instead of scanning every unit each time', t => {
-    let visits = 0;
-    const rows = Array.from({ length: 50000 }, (_, i) => [i % 1000, i % 2]);
-    rows[Symbol.iterator] = function* () { for (let i = 0; i < this.length; i++) { visits++; yield this[i]; } };
-    const ctx = vm.createContext({ attackUnitsIndex: { rows: null, plots: new Map() }, readUnitsTurn: () => rows, pos: 0 });
-    vm.runInContext(slice(playback, 'attackUnitsAt'), ctx);
-    for (let i = 0; i < 100; i++) assert.equal(ctx.attackUnitsAt(42).length, 50);
-    assert.equal(visits, 50000, 'the entire recording is scanned only once');
-    const replacement = [[42, 3]];
-    ctx.readUnitsTurn = () => replacement;
-    assert.equal(ctx.attackUnitsAt(42)[0][1], 3, 'new captures invalidate the index by array identity');
-    t.diagnostic('100 hovers over 50,000 units -> 50,000 index visits, not 5,000,000 full-scan visits');
+  test('only held right-click on a visible native attack target draws; release clears even before queued hover', () => {
+    let queries = 0, visible = true;
+    const state = { key: '', held: false }, routePaths = {};
+    for (const k of ['atk', 'atkUnder', 'atkHead']) routePaths[k] = { attrs: {}, setAttribute(k,v) { this.attrs[k] = v; } };
+    const ctx = vm.createContext({ attackArrowState: state, routePaths, mapVisible: true, frames: [1], pos: 0,
+      InterfaceMode: { getCurrent: () => 'INTERFACEMODE_UNIT_SELECTED' }, unitHighlightState: { revision: 1 },
+      basePos: [0,1,2].map(x => ({ x: x * 20, y: 0 })), hexW: 20, hexH: 16, viewZoom: 1, mapPxW: 200,
+      GameContext: { localPlayerID: 0 }, UI: { Player: { getHeadSelectedUnit: () => 1 } }, ComponentID: { toLogString: String },
+      Units: { get: () => ({ owner: 0, location: { x: 0 }, Combat: { attacksRemaining: 1 }, Movement: { movementMovesRemaining: 2 } }),
+        getReachableTargets() { queries++; return [2]; } },
+      GameplayMap: { getIndexFromLocation: p => p.x, getLocationFromIndex: x => ({x,y:0}), getRevealedState: () => visible ? 2 : 1 },
+      RevealedStates: {VISIBLE: 2}, gameOverlayActive: () => false, cmdRightActive: () => false, expansionWorldTarget: () => true,
+      pointInRect: () => true, measureArea: () => ({}), overControlPanels: () => false, hexAt: x => x, err: assert.fail,
+    });
+    vm.runInContext(['clearAttackArrow','endAttackAim','beginAttackAim','updateAttackArrow'].map(n => slice(playback,n)).join('\n'),ctx);
+    ctx.updateAttackArrow(2); assert.equal(queries, 0);
+    ctx.beginAttackAim(1,0,{}); assert.equal(state.key, '');
+    ctx.updateAttackArrow(2); assert.equal(state.key, '1|2'); assert.ok(routePaths.atk.attrs.d);
+    visible = false; ctx.updateAttackArrow(2); assert.equal(routePaths.atk.attrs.d, '');
+    visible = true; ctx.updateAttackArrow(2); assert.equal(queries, 1, 'one native range lookup per revision/gesture');
+    const initialGeometry = routePaths.atkHead.attrs.d;
+    for (const zoom of [2,10,50]) {
+      ctx.viewZoom = zoom;
+      ctx.updateAttackArrow(2);
+      assert.ok(Number(routePaths.atk.attrs['stroke-width']) * zoom <= 1.2);
+      assert.ok(Number(routePaths.atkUnder.attrs['stroke-width']) * zoom <= 2.04);
+      const points = [...routePaths.atkHead.attrs.d.matchAll(/[-\d.]+/g)].map(m => Number(m[0]));
+      assert.ok(Math.hypot(points[0]-points[2],points[1]-points[3])*zoom <= 8.2 + zoom*.15,
+        'arrowhead remains small in screen space, including coordinate rounding');
+    }
+    assert.notEqual(routePaths.atkHead.attrs.d,initialGeometry,'zoom invalidates cached arrowhead geometry');
+    assert.equal(queries,1,'zoom-only redraw does not repeat native attack-target queries');
+    ctx.endAttackAim(); ctx.updateAttackArrow(2);
+    assert.ok(Object.values(routePaths).every(p => p.attrs.d === '')); assert.equal(queries, 1);
   });
 
   test('Move To preview tracks hovered destinations without dragging and invalidates on cancel', () => {
@@ -200,25 +222,29 @@ test('expensive captures back off by four times scan duration, bounded at five s
     assert.equal(p.mode, 'drag', 'right-drag retains the same native path preview');
   });
 
-  test('completed attack arrows fade, clear geometry, and do not restart while the old target remains hovered', () => {
-    const timers = new Map(), state = { key: 'unit|1', pending: true, fading: false, timer: 0 };
-    const path = () => ({ style: {}, attrs: { d: 'arrow' }, setAttribute(k, v) { this.attrs[k] = v; } });
-    const routePaths = { atk: path(), atkUnder: path(), atkHead: path() };
-    const ctx = vm.createContext({
-      attackArrowState: state, routePaths, setTimeout(fn, delay) { assert.equal(delay, 350); timers.set(1, fn); return 1; },
-      clearTimeout: id => timers.delete(id),
-    });
-    vm.runInContext(['clearAttackArrow', 'fadeAttackArrow'].map(name => slice(playback, name)).join('\n'), ctx);
-    ctx.fadeAttackArrow(); ctx.fadeAttackArrow();
-    assert.equal(timers.size, 1); assert.equal(state.completed, 'unit|1');
-    for (const path of Object.values(routePaths)) {
-      assert.equal(path.style.opacity, '0'); assert.match(path.style.transition, /350ms/);
-      assert.equal(path.attrs.d, 'arrow', 'geometry stays available during the fade');
+  test('right gesture release, Escape, cancellation and lost focus clear attack geometry synchronously', () => {
+    const handlers = {}, listen = (name, fn) => { handlers[name] = fn; };
+    const state = {}, routePaths = {};
+    for (const k of ['atk', 'atkUnder', 'atkHead']) routePaths[k] = { setAttribute(k,v) { this[k] = v; } };
+    const ctx = vm.createContext({ window: { addEventListener: listen }, document: { hidden: true, addEventListener: listen },
+      routePaths, attackArrowState: state, pathPreview: { mode: 'button' }, stopPathPreview() { assert.fail('Move To stays active'); } });
+    vm.runInContext(['clearAttackArrow','endAttackAim','releaseRightPreview','installRightPreviewCleanup'].map(n => slice(playback,n)).join('\n'),ctx);
+    ctx.installRightPreviewCleanup();
+    for (const event of ['pointerup','mouseup','pointercancel','lostpointercapture','blur','keydown','mouseleave','visibilitychange']) {
+      state.key = '1|2'; state.held = true;
+      Object.values(routePaths).forEach(p => { p.d = 'arrow'; });
+      handlers[event]({ button: 2, key: 'Escape' });
+      assert.equal(state.held, false, event); assert.ok(Object.values(routePaths).every(p => p.d === ''), event);
     }
-    timers.get(1)();
-    for (const path of Object.values(routePaths)) assert.equal(path.attrs.d, '');
-    assert.equal(state.completed, 'unit|1', 'completed target stays suppressed until a new attack intent');
-    assert.equal(state.pending, false);
+  });
+
+  test('directional motion is opt-in to normal motion and only animates populated paths', () => {
+    let css;
+    const ctx = vm.createContext({ document: { getElementById: () => null, createElement: () => ({}),
+      head: { appendChild(style) { css = style.textContent; } } } });
+    vm.runInContext(slice(playback, 'ensureArrowStyle'), ctx); ctx.ensureArrowStyle();
+    assert.match(css, /@media \(prefers-reduced-motion:no-preference\)\s*\{[^}]*\}\s*\.anthro-direction-flow\[d\]:not\(\[d=""\]\)/);
+    assert.match(css, /stroke-dashoffset:-9/);
   });
 
 test('movement preview reuses turn badges while panning and hides surplus badges on shorter paths', () => {

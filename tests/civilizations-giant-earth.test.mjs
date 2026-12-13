@@ -159,12 +159,13 @@ test('installed YnAMP consumes the homeland starts on real, settleable terrain',
     DOMINICAN: 'SANTO_DOMINGO', HAITI: 'PORT_PRINCE', BRAZIL: 'RIO_DE_JANEIRO',
     NAHUATL: 'PACHUCA', ALGONQUIN: 'OTTAWA', INNU: 'SEPT_ILES',
     PURUPECHA: 'MEX_GUADALAJARA', INUIT: 'HAPPY_VALLEY_GOOSE_BAY', GUATEMALA: 'GUATEMALA', HAIDA: 'QUEEN_CHARLOTTE',
+    OSHARA: 'MOAB', APACHE: 'TUCSON',
   };
   const context = vm.createContext({ GameInfo: { StartPosition: starts } });
   vm.runInContext((await readFile(join(ynamp, 'maps', 'earth-map-context.js'), 'utf8')).replace(/^export /gm, ''), context);
   const candidates = context.buildTSLCandidateMap();
   const continents = {
-    PUEBLO: 'NORTH_AMERICA', DUTCH: 'GERMANIA', BELGAE: 'FRANCIA', BELGIUM: 'FRANCIA',
+    PUEBLO: 'NORTH_AMERICA', DUTCH: 'GERMANIA', MADAGASCAR: 'MADAGASCARIA', BELGAE: 'FRANCIA', BELGIUM: 'FRANCIA',
     FLORENCE: 'ITALIA', TYRE: 'ANATOLIA',
     CALEDONIA: 'BRITTANIA', IRELAND_MODERN: 'BRITTANIA',
     GAELS: 'BRITTANIA', IRELAND: 'BRITTANIA', ATHABASKANS: 'NORTH_AMERICA',
@@ -182,6 +183,7 @@ test('installed YnAMP consumes the homeland starts on real, settleable terrain',
     SCOTLAND: 'BRITTANIA', DOMINICAN: 'CARIBBEANIA', HAITI: 'CARIBBEANIA', BRAZIL: 'SOUTH_AMERICA',
     NAHUATL: 'MESO_AMERICA', ALGONQUIN: 'LABRADORIA', INNU: 'LABRADORIA',
     PURUPECHA: 'MESO_AMERICA', INUIT: 'LABRADORIA', GUATEMALA: 'MESO_AMERICA', HAIDA: 'NORTH_AMERICA',
+    OSHARA: 'NORTH_AMERICA', APACHE: 'NORTH_AMERICA',
   };
   assert.deepEqual(new Set(starts.map(row => row.Civilization)), new Set(civs));
   for (const row of starts) {

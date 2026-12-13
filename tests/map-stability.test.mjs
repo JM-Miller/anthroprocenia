@@ -23,7 +23,7 @@ function context(names, state) {
   if (names.includes('drawCountryLabelLayer')) names = [...names, 'shortCountryLabels'];
   const ctx = vm.createContext({ ps: n => n, viewZoom: 1, mapPanX: 0, mapPanY: 0, viewAspectY: 1, showLabelArches: false, showRegionBoundaries: false,
     regionOutlineState: { path: null }, els: {}, syncGeographyLabelViewport() {}, syncRegionHover() {}, hideRegionHover() {},
-    showIslandNames: true, showWaterNames: true, showMountainNames: true, showWarNames: false, drawWarBorders() {},
+    showIslandNames: true, showWaterNames: true, showMountainNames: true, showWarNames: false, showRegionNames: false, drawWarBorders() {},
     settlementsForPos: () => new Map(), replayEraKey: () => '', pos: 0, routeVis: null,
     TAG: '[test]', measureArea: () => ({ x: 0, y: 0, w: 1920, h: 1080 }), ...state });
   vm.runInContext(names.map(slice).join('\n'), ctx);
@@ -487,7 +487,7 @@ test('region, subcontinent, island and water names all retain readable arches ac
     regionBorderPath: { setAttribute() {} }, regionBorderKey: '', placeBorderLabels() {},
     geographyLabelSlots: { regions: [], features: [], rivers: [] }, geographyLabelCache: {},
     document: { createElement: element }, window: { AnthroproceniaGeography: { getMapData: () => geography } },
-    mapVisible: true, miniMapVisible: false, showRegionLabels: true, showRegionBorders: false,
+    mapVisible: true, miniMapVisible: false, showRegionLabels: true, showRegionNames: true, showRegionBorders: false,
     showGeographicLabels: true, showRiverNames: false, showLabelArches: true, historicalWarLabels: () => [],
     basePos: Array.from({ length: 5 }, (_, i) => ({ x: i * 4000, y: 0 })), hexW: 20, hexH: 24,
     colShift: 0, labelTier: () => 4, townLabelScale: () => 0.35, isWaterTile: i => i >= 3,
@@ -518,9 +518,9 @@ test('region, subcontinent, island and water names all retain readable arches ac
   for (const kind of ['regions', 'features']) for (const slot of ctx.geographyLabelSlots[kind]) {
     assert.ok(slot.el.children.every(row => row.children.length === 0), 'disabling arches restores plain lines');
   }
-  ctx.showRegionLabels = ctx.showGeographicLabels = false; ctx.drawGeographyLayers(frame, vis);
+  ctx.showRegionLabels = ctx.showRegionNames = ctx.showGeographicLabels = false; ctx.drawGeographyLayers(frame, vis);
   assert.equal(ctx.regionLabelDom.el.style.opacity, '0'); assert.equal(ctx.geographicLabelDom.el.style.opacity, '0');
-  ctx.showRegionLabels = ctx.showGeographicLabels = ctx.showLabelArches = true; ctx.drawGeographyLayers(frame, vis);
+  ctx.showRegionLabels = ctx.showRegionNames = ctx.showGeographicLabels = ctx.showLabelArches = true; ctx.drawGeographyLayers(frame, vis);
   assert.equal(ctx.regionLabelDom.el.style.opacity, '1'); assert.equal(ctx.geographicLabelDom.el.style.opacity, '1');
   assert.equal(ctx.geographyLabelSlots.features.filter(slot => slot.visible).length, 2, 'hidden water remains hidden when toggles return');
 });
@@ -689,7 +689,7 @@ test('country labels use reusable whole-line text through zoom-out without layin
   const names = new Map(Array.from({ length: 64 }, (_, owner) => [owner, `The Northern Confederacy of the ${'Highland '.repeat(12)}People ${owner}`]));
   const territories = new Map([...names.keys()].map(owner => [owner, [{ x: owner * 100, y: 0, index: owner }]]));
   const ctx = context(['drawCountryLabelLayer', 'countryLabelSlot', 'setPlainLines', 'splitLabelLines'], {
-    countryDom: { el: element() }, civIconDom: { el: element() }, countryLabelSlots: [],
+    countryDom: { el: element() }, civIconDom: { el: element() }, countryLabelSlots: [], civSwitchPicker: null,
     document: { createElement: () => { created++; return element(); } },
     showCountryLabels: true, showCivIcons: false, showBorders: false, frames: [0], hexW: 20,
     countryTerritories: () => territories, majorCountryNames: () => names,
@@ -772,14 +772,14 @@ test('region-name toggles restore parent opacity and cached text without reopeni
   const vis = [2, 2, 0];
   ctx.drawGeographyLayers(new Map(), vis);
   assert.equal(ctx.regionLabelDom.el.style.opacity, '0');
-  ctx.showRegionLabels = true; ctx.drawGeographyLayers(new Map(), vis);
+  ctx.showRegionNames = true; ctx.drawGeographyLayers(new Map(), vis);
   assert.equal(ctx.regionLabelDom.el.style.opacity, '1', 'the parent must not retain its previous hidden opacity');
   const slot = ctx.geographyLabelSlots.regions[0];
   assert.equal(slot.el.textContent, 'Plains'); assert.equal(slot.visible, true);
   assert.equal(ctx.geographyLabelSlots.regions.length, 1, 'unrevealed regions stay hidden');
-  ctx.showRegionLabels = false; ctx.drawGeographyLayers(new Map(), vis);
+  ctx.showRegionNames = false; ctx.drawGeographyLayers(new Map(), vis);
   assert.equal(ctx.regionLabelDom.el.style.opacity, '0'); assert.equal(slot.visible, false);
-  ctx.showRegionLabels = true; ctx.drawGeographyLayers(new Map(), vis); ctx.drawGeographyLayers(new Map(), vis);
+  ctx.showRegionNames = true; ctx.drawGeographyLayers(new Map(), vis); ctx.drawGeographyLayers(new Map(), vis);
   assert.equal(ctx.regionLabelDom.el.style.opacity, '1'); assert.equal(slot.visible, true);
   assert.equal(ctx.geographyLabelSlots.regions[0], slot);
   ctx.mapVisible = false; ctx.drawGeographyLayers(new Map(), vis);
@@ -813,7 +813,7 @@ test('geographic toggles display named island and water regions, retain land nam
   });
   const frame = new Map(), vis = [2, 2, 2, 2, 0, 2];
   ctx.drawGeographyLayers(frame, vis);
-  ctx.showRegionLabels = ctx.showGeographicLabels = true;
+  ctx.showRegionNames = ctx.showGeographicLabels = true;
   ctx.drawGeographyLayers(frame, vis);
   const text = kind => ctx.geographyLabelSlots[kind].filter(slot => slot.visible).map(slot => slot.el.textContent);
   assert.deepEqual(text('regions'), ['Iberia', 'Gaul']);

@@ -1,0 +1,116 @@
+CURATED CIVILIZATION RELATIONSHIPS
+
+This is a non-exhaustive historical interpretation of the existing 252 kits,
+not a family tree of human beings. Links concern cultural traditions, institutions,
+polities, incorporation, or specifically qualified regional influence. They do
+not claim exclusive biological descent, uniform ethnic identities, consent to
+conquest, or that a modern nation is identical to an archaeological assemblage.
+Many-parent and branching relationships are intentional. Indigenous communities
+remain distinct contemporary peoples; national links do not extinguish sovereignty.
+
+CONTRACT
+CivilizationLineages.Links: IReadOnlyList<CivilizationLineage>.
+CivilizationLineages.Predecessors(string civilizationId) and
+CivilizationLineages.Successors(string civilizationId) each return every matching
+record as IReadOnlyList<CivilizationLineage>. Inputs are catalog civilization IDs
+(e.g. e2-romans), NOT progression IDs (civ:e2-romans). Unknown IDs throw
+ArgumentException. Valid IDs without curated links return an empty list: there
+is deliberately NO positional, nearest-geographic, or arbitrary fallback.
+Each CivilizationLineage exposes PredecessorId, SuccessorId, Kind, Note.
+Kind is CulturalOrPolityContinuity or RegionalOrInfluence. Both must show Note.
+The latter should be rendered as qualified/dashed influence, not an attested
+exclusive succession. Notes on chronology/uncertainty are part of the content.
+
+Every endpoint is resolved against CivilizationCatalog, every edge must go from
+an earlier roster era to a later one, and duplicate edges fail catalog loading.
+Strictly increasing eras prevent cycles. Non-adjacent era links are supported.
+All 252 kits can be queried; unsupported/new roots have no incoming edges.
+The source table is explicit names plus eras, never roster indices or proximity.
+Era-qualified names disambiguate the two Austrian entries.
+
+Civilization progression nodes expose ALL incoming historical IDs through
+Prerequisites / Campaign.ProgressionPrerequisites for labels and line drawing.
+Their PrerequisiteGroups are EMPTY. Historical links never create research
+requirements or restrict mandatory playable succession. The player can choose
+any current-era kit and keeps all previously acquired arts and traditions.
+The UI must distinguish these informational edges from technology AND/OR locks.
+
+IMPORTANT CHRONOLOGIES
+The fixed roster's era placements are gameplay categories and sometimes differ
+radically from archaeological or historical dates. Edges increasing in roster
+era do not by themselves establish chronological succession.
+
+Xia -> Shang -> Zhou -> Han -> Tang -> Ming -> Qin is supplied with qualifications:
+Xia/Erlitou identification and the traditional early dynastic narrative are not
+universally established. Han follows Zhou through the historical Qin empire;
+Han -> Tang and Tang -> Ming skip intervening dynasties. The era-six kit named
+"Qin" occupies a seventeenth-to-nineteenth-century/Qing-period slot. Qin (221-206
+BCE) is NOT Qing (1644-1911/12). Its existing name and ID remain unchanged for
+compatibility. Ming -> roster Qin and roster Qin -> Chinese are deliberately
+qualified influence edges with this explicit naming caveat, not ancient Qin
+chronology or an assertion that Ming preceded the historical Qin dynasty.
+
+Jomon -> Yayoi -> Kofun -> Kamakura -> Yedo -> Meiji -> Japanese is a sequence
+of cultural and institutional transformations, not an exclusive population
+pedigree. Yayoi settlement involved continental migration and interaction with
+Jomon communities; Kofun-to-Kamakura and Kamakura-to-Yedo skip intervening periods.
+Yedo is the roster's Edo/Tokugawa label. The latter link deliberately skips an era.
+
+Caral-Supe dates approximately 3000-1800 BCE. Moche belongs roughly to the first
+through eighth centuries CE, despite occupying the roster's second era. A
+Caralans -> Moche link is a QUALIFIED coastal-Andean regional comparison across
+millennia, not demonstrated direct polity continuity. Chavin also has its own
+chronology, predating Moche despite appearing later in the roster. No direct
+Moche -> Chavin successor edge is asserted.
+
+Romans -> Byzantines represents Eastern Roman state continuity; Romans -> Papacy
+concerns Roman Christian institutions, not a universal biological Roman lineage.
+Germanic -> Suebi uses a broad linguistic-cultural category. Suebi -> Saxons/
+Franks are qualified wider Germanic links, NOT proven exclusive tribal pedigrees.
+Saxons and Franks both contribute institutional links to Holy Romans; Brandenburg-
+Prussians and Prussians are later state branches, not the sole origins of Germans.
+
+Colonial Americans branch to American Unionists and American Southerners; both
+link to United States. Haudenosaunee and New Spanish cultural/political influences
+are separate qualified incoming links, not claims that conquest was consensual,
+that these are all American origins, or that Indigenous peoples ceased to exist.
+African diaspora and other central inheritances lacking a suitable earlier
+roster kit are named where relevant rather than filled with an invented proxy.
+
+SOURCES AND EDITORIAL BASIS
+The existing tools\civilization-predecessors.json supplies useful three-era
+polity/influence prior art (Rome -> Byzantium/Papacy; Suebi/Franks; composite
+American influences). It is NOT copied blindly into nine eras: missing kits,
+same-era relationships and compressed dates require independent interpretation.
+Only earlier-era available kits can be represented. Absent intervening polities
+are explained in notes rather than fabricated into the roster.
+
+The table's source-family column refers to these background reading families;
+they support historical context, not certainty for every interpretive edge.
+Asia:
+  Met Museum, Japan 1000 BCE-1 CE and 1-500 CE:
+  https://www.metmuseum.org/toah/ht/04/eaj
+  https://www.metmuseum.org/toah/ht/05/eaj.html
+  Britannica, Qing dynasty (explicitly distinguishes preceding Ming):
+  https://www.britannica.com/topic/Qing-dynasty
+  Journal of Chinese Humanities 5(1), "Toward an Archeological Reconstruction
+  of the Xia Dynasty as History" (2019), identification/methodology debate:
+  https://brill.com/view/journals/joch/5/1/article-p18_3.xml
+Americas:
+  UNESCO, Sacred City of Caral-Supe (radiocarbon chronology 3000-1800 BCE):
+  https://whc.unesco.org/en/list/1269
+  Met Museum Heilbrunn Timeline essays on the Moche, Inca and Mesoamerica.
+  Smithsonian National Museum of the American Indian, Native Knowledge 360:
+  https://americanindian.si.edu/nk360
+Europe:
+  Encyclopaedia Britannica histories of the Byzantine Empire, Holy Roman Empire,
+  Frankish kingdoms, Prussia, United Kingdom and Italy (state/institution history).
+Africa:
+  UNESCO General History of Africa (regional states, cultural exchange, colonial
+  transformations); no ancient-to-modern exclusive ethnicity inferred.
+Pacific:
+  Te Ara Encyclopedia of New Zealand, Pacific migrations and histories of Maori
+  and later settlement; Met Museum Oceanic art chronologies for Lapita/Polynesia.
+
+The selections are intentionally revisable historical interpretation, not a claim
+that these overview sources establish every disputed connection as certainty.

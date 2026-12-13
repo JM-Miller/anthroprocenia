@@ -1,0 +1,141 @@
+STANDALONE WORLD SYSTEMS
+
+STRATEGIC SYSTEMS
+Nation.OverlordId saves a flat subject/overlord oath; nested rulers/cycles are
+illegal. CanProposeSubmission / ProposeSubmission(actor,target,submitSelf,
+goldConcession=0) negotiate either direction at war or peace. Both need settlements,
+neither may already submit, and the new subject may not have subjects or hostile
+conflicting alliances. Seeded acceptance is not guaranteed; refusal starts a
+five-turn cooldown and pays nothing. Accepted concessions are paid by the actor
+to the target, followed by peace and permanent mutual MilitaryAccess.
+CanReleaseSubject / ReleaseSubject(actor,subject) preserve treaties.
+CanDemandIndependence / DemandIndependence(actor,goldConcession=0) negotiate a
+subject's release: accepted concessions go to the ruler; refusal declares legal
+war without payment, unless alliances/ledger capacity block it (explicit error,
+oath preserved). Subjects reconcile their ruler's legal wars without changing
+player control. Gold, Science, Culture, Food and Production positive settlement
+yields grant a 5% bonus at the overlord round start, never deducted, with saved
+receipts and fractional carry. Food/work go to the overlord's oldest settlement;
+work follows existing monthly production precision, not a multiplied work rate.
+Influence/Happiness (absent core resources), native endeavors, diplomatic
+attitudes and timed border renewal are not implemented.
+
+SupplyPosition(Unit) resolves nested outer-carrier position; IsSupplied(Unit)
+is a read-only status query. Territory is the nearest settlement within two hexes
+(tie: city ID), not a native border engine. Owned/allied/military-access territory
+protects except hostile occupation or pillaged undefended plots. Supply Lines
+project support categories only when deployed; an empty line never prevents
+attrition. Loose or packed Food protects radius one through finite Food HP.
+ApplySupplyAttrition() runs once at round end: Food outside protected territory
+first loses seeded 5..25 HP even turn one; only its remaining HP absorbs other
+units' 10..25 losses after first-turn grace, in unit-ID order. Food's own debit is
+never deferred behind an earlier-ID army or charged twice.
+Each unit saves LastAttritionTurn, preventing duplicate callbacks/reloads.
+Packed Weapons spend HP equal to actual combat damage including retaliation,
+bounded by victim remaining HP; direct cargo or deployed Supply Line aura only.
+Packed Food grants deployed Supply Line radius-one +2 attack. A packed caravan
+(Supply role), real land Recon and real Settler/legacy Founder each grant nearby
+own deployed companies +1 movement; Recon and Settler also each grant +1 sight.
+All three categories together grant +3 movement/+2 sight; each category applies
+once across overlapping lines, not per cargo copy. Food lookalikes do not count
+as settlers. Off-map lines have no aura, and packed units have no independent
+movement/sight. These bonuses require category cargo, not packed Food.
+Campaign.IsCivilianCargo(Unit) is the shared public classifier used by loading,
+save validation and the order-panel military/civilian count.
+No fake ammunition/shock/missionary types are
+invented; their native repeated-attack/discovery modifiers remain unsupported.
+AI logistics use bounded nearby loading/deployment/escort searches; army search
+is capped at 512 discovered nodes. This is not global amphibious planning.
+
+Production/commissioning: all ordinary base work costs are fourfold; Founder
+and typed Settler work costs eightfold times max(1, owned settlement count).
+Campaign.Cost exposes baseline scaled legacy costs; ProjectCost and UnitWorkCost
+include actual discounts/escalation. Purchases still cost four gold per remaining
+actual work. Starting founders are free. Existing Production/ProductionRemainder
+are preserved. Monthly production and unrelated research costs are unchanged.
+
+These are original, bounded standalone prototypes, not Civilization VII's native
+simulation or content. No native files or art are used. New campaigns enable them
+only with more than two nations on a non-Training map. Version-1 legacy saves keep
+systems disabled and their former all-visible, all-foreign-hostile behavior.
+
+Integration (Campaign is partial; World must be sealed partial):
+  InitializeWorldSystems() after starting companies and settlements exist.
+  Add WorldSystemsBonus(city) to SettlementBonus(city).
+  ResolveWorldSystems() once each completed global round.
+  RefreshExploration() after successful commands, including AI movement/capture.
+  ValidateWorldSystems(world) for the live world and every loaded snapshot.
+  Campaign.VisiblePlots(world) once per rendered frame, then reuse its set.
+  Campaign.IsExplored(world, plot) for persistent human exploration.
+  Campaign.AreHostile / AreAllied / HasTrade(world, actor, other) for relations.
+  campaign.ProposeTreaty(actor, target, DiplomaticTreaty) for human diplomacy.
+
+Persisted public DTOs:
+  MapFeature: Id, Name, Kind, Plot, Plots, Bonus (KitBonus).
+    Kind: Continent, Region, Subregion, Island, Water, Mountain, River,
+          NaturalWonder, Resource.
+    Plot is label/marker anchor. Continent/Region/Subregion/Island Plots are member land tiles
+    for boundary rendering; River Plots are ordered approximate control paths.
+  World: SystemsEnabled, Features, Explored (byte[], JSON base64), Relations,
+    TradeRoutes, Disasters, LastSystemsTurn. Defaults permit legacy empty fields.
+  DiplomaticRelation: PartyA, PartyB (canonical PartyA < PartyB); Peace, Alliance,
+    Trade; LastChangedTurn, LastProposalTurn, NextProposalTurn, LastProposal
+    (DiplomaticTreaty), LastAccepted. Missing pairs are at war.
+    Actor/Other are JSON-ignored aliases for PartyA/PartyB.
+  DiplomaticTreaty: Peace, Alliance, Trade, War.
+  TradeRoute: Actor, Other, FromCityId, ToCityId, Plots (ordered approximate
+    corridor), GoldPerRound, LastYieldTurn.
+  MapDisaster: Plot, Name, Turn, Severity (1..3); World.Disasters is List<MapDisaster>.
+
+Fog: human nation 0 only, deployed units use SightRadius(unit) (legacy radius 2),
+embarked passengers supply no independent sight, settlements radius 3, wrapped hex
+distance. Current sight is recalculated from human origins, not tiles times
+nations. Explored is one bit per world tile, at most 7,751 bytes per snapshot;
+there are no per-AI discovery bitmaps. Exploration persists after units leave.
+Terrain does not block sight and allies do not share sight.
+
+Geography: familiar public geographic names and original broad geographic bounds
+and simplified river control points, projected through EarthProjection. Earthlike
+coasts differ; point labels snap to nearby matching land/water. These labels and
+river polylines are approximate geographic guidance, not surveyed linework or a
+replacement for renderer coast/river data. Continents cover land; named regions
+and subregions cover selected geographic bounds and can leave gaps. Island
+memberships use broad island-group bounds; mountains and water have label anchors.
+
+Economy: at most 512 deterministic seeded land resources, roughly one per 35
+eligible tiles. Grain gives food; timber production; copper production and gold;
+salt gold; medicinal plants science. Six named natural wonders give at most two
+yield points each. A feature within two hexes belongs to the nearest settlement
+globally (ties: lowest city ID), never both adjacent cities. Each city's combined
+feature bonus is capped at six per yield. Ownership/location changes recompute
+assignments. These are passive nearby yields, without workers or extraction.
+
+Diplomacy: only an active living human can propose to a living foreign nation.
+All eras support these prototype agreements. Peace/alliance/trade halt hostility;
+Peace cancels alliance, Alliance preserves trade, Trade preserves alliance.
+Declaring war is unilateral and clears peace/alliance/trade immediately.
+AI acceptance is deterministic, centered near 50%, adjusted by relative guard
+health/founders/population. Rejections are real failures, recorded with a five-
+turn pair-wide cooldown; reload/reroll spam cannot change the same decision.
+At most 512 relation records. There is no AI-to-AI negotiation or attitude model.
+
+Trade requires existing capitals (oldest surviving settlement on each side).
+Each agreement creates one route; each active route earns one gold per side per
+completed round from productive capital trade, not an unbacked diplomatic gift.
+Maximum four routes per nation, 64 globally. Missing/captured endpoints suspend
+or redirect routes on refresh. Approximate corridors are visual, may cross water,
+and are not caravans/naval pathfinding; no route pillaging or travel simulation.
+Gold additions saturate rather than overflow. LastYieldTurn and LastSystemsTurn
+prevent repeated settlement of the same round.
+
+Disasters: deterministic seed/turn checks every fourth round, approximately one
+eligible roll in three; ocean rolls do nothing. Some target inhabited tiles.
+At most 32 retained events. Radius-one effects deal 5..15 nonlethal unit damage
+and remove 1..3 stored food/production, never negative. Types follow terrain.
+No climate model, permanent terrain destruction, city deletion or random source.
+
+Limits: no full native modifier engine, naval/pathfinding parity, autonomous
+individual lives, extraction chains or complete historic geographic database.
+Crowds/townscapes should derive from actual settlement population in the renderer.
+Save validation bounds counts, plots, bonuses, pair identities, bitset length,
+event dates and yields; run it on both live state and timeline snapshots.

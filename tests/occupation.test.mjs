@@ -12,6 +12,7 @@ const movement = (owner, steps) => ({ localPlayerID: 1, owner, steps });
 
 test('native original owner and complete purchased territory retain blue base with red occupying stripes', () => {
   const city = { location: { x: 0, y: 0 }, originalOwner: 1, owner: 3, mostRecentTranseferType: 7,
+    Happiness: { hasUnrest: true },
     getPurchasedPlots: () => [0, 2, 8, 9] };
   const map = { getLocationFromIndex: x => ({ x, y: 0 }), getRevealedState: (_, x) => x === 9 ? 0 : 2 };
   const cities = collectOccupationCities({ cities: [city], map, localPlayerID: 1, cityTransferTypes: { BY_INCORPORATE_CITY_STATE: 8 } });
@@ -21,6 +22,12 @@ test('native original owner and complete purchased territory retain blue base wi
   assert.deepEqual(occupationTileStyle(overlay.get(8), 3, owner => ({ 1: '#001b58', 3: '#ce2222' })[owner]),
     { baseColor: '#001b58', stripeColors: ['#ce2222'] });
   assert.equal(overlay.has(9), false);
+  city.Happiness.hasUnrest = false;
+  const pacified = collectOccupationCities({ cities: [city], map, localPlayerID: 1,
+    cityTransferTypes: { BY_INCORPORATE_CITY_STATE: 8 } });
+  assert.deepEqual(update({ previous: state, cities: pacified }).occupation, [],
+    'ending unrest clears stripes without restoring the original owner or requiring peace');
+  city.Happiness.hasUnrest = true;
   city.owner = 1;
   assert.equal(collectOccupationCities({ cities: [city], map, localPlayerID: 1, cityTransferTypes: { BY_INCORPORATE_CITY_STATE: 8 } })[0].occupied, false);
   city.owner = 3; city.mostRecentTranseferType = 8;

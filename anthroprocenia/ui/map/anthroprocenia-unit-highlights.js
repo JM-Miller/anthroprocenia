@@ -9,7 +9,7 @@ export const UNIT_DESTINATION_STYLES = {
   tradeBlocked: { color: '#cd0000', opacity: 1 / 3, label: 'Red: unavailable trade territory' },
   operationAvailable: { color: '#28eebe', opacity: 0.45, label: 'Green: available orders' },
   operationBlocked: { color: '#690909', opacity: 0.6, label: 'Red: orders unavailable' },
-  reinforce: { color: '#28eebe', opacity: 0.45, label: 'Green: commanders available for loading' },
+  reinforce: { color: '#28eebe', opacity: 0.45, label: 'Green: transport units available for loading' },
   attack: { color: '#e32727', opacity: 0.45, label: 'Red: legal attack targets' },
   commandRadius: { color: '#efcc82', opacity: 0, label: '' },
 };

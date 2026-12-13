@@ -70,7 +70,8 @@ test('real native Voronoi tessellation, relief, HexMap lake processing and playe
         if (!reached.has(plot) && !isLand(tiles[plot].terrainType)) { reached.add(plot); queue.push(plot); }
       }
     }
-    assert.equal(reached.size, water.length, 'real native generated lakes have ocean outlets');
+    assert.equal(reached.size, water.length - map.earthlikeTopology.lakes.size,
+      'real native generated marine waters have ocean outlets; freshwater habitat is enclosed');
     const ocean = water.filter(tile => tile.terrainType === TerrainType.Ocean);
     assert.ok(ocean.length > width * height * 0.30, 'deep ocean is retained outside protected shallow water');
     map.createMajorPlayerAreas(() => 10);

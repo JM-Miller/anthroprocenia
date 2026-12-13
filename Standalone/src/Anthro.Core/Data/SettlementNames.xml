@@ -1,0 +1,2100 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<SettlementNames>
+  <List CivilizationId="e0-caralans">
+    <Name>Caral</Name>
+    <Name>Áspero</Name>
+    <Name>Bandurria</Name>
+    <Name>Vichama</Name>
+    <Name>Miraya</Name>
+    <Name>Lurihuasi</Name>
+  </List>
+  <List CivilizationId="e0-olmecs">
+    <Name>San Lorenzo</Name>
+    <Name>La Venta</Name>
+    <Name>Tres Zapotes</Name>
+    <Name>Laguna de los Cerros</Name>
+    <Name>El Manatí</Name>
+    <Name>Las Limas</Name>
+  </List>
+  <List CivilizationId="e0-xinca">
+    <Name>Guazacapán</Name>
+    <Name>Chiquimulilla</Name>
+    <Name>Taxisco</Name>
+    <Name>Jumaytepeque</Name>
+    <Name>Yupiltepeque</Name>
+    <Name>Sinacantán</Name>
+  </List>
+  <List CivilizationId="e0-plano">
+    <Name>Hell Gap</Name>
+    <Name>Horner</Name>
+    <Name>Olsen-Chubbuck</Name>
+    <Name>Jones-Miller</Name>
+    <Name>Plainview</Name>
+    <Name>Agate Basin</Name>
+  </List>
+  <List CivilizationId="e0-tuniit">
+    <Name>Phillip's Garden</Name>
+    <Name>Nanook</Name>
+    <Name>Nunguvik</Name>
+    <Name>Igloolik</Name>
+    <Name>Brooman Point</Name>
+    <Name>Avayalik</Name>
+  </List>
+  <List CivilizationId="e0-malay">
+    <Name>Sungai Batu</Name>
+    <Name>Sungai Mas</Name>
+    <Name>Pengkalan Bujang</Name>
+    <Name>Guar Kepah</Name>
+    <Name>Jenderam Hilir</Name>
+    <Name>Kampung Sungai Lang</Name>
+  </List>
+  <List CivilizationId="e0-xia">
+    <Name>Erlitou</Name>
+    <Name>Wangchenggang</Name>
+    <Name>Xinzhai</Name>
+  </List>
+  <List CivilizationId="e0-jomon">
+    <Name>Sannai-Maruyama</Name>
+    <Name>Uenohara</Name>
+    <Name>Torihama</Name>
+    <Name>Korekawa</Name>
+    <Name>Kakinoshima</Name>
+    <Name>Ofune</Name>
+  </List>
+  <List CivilizationId="e0-harrapans">
+    <Name>Mohenjo-daro</Name>
+    <Name>Harappa</Name>
+    <Name>Dholavira</Name>
+    <Name>Rakhigarhi</Name>
+    <Name>Ganweriwala</Name>
+    <Name>Lothal</Name>
+    <Name>Kalibangan</Name>
+  </List>
+  <List CivilizationId="e0-scythians">
+    <Name>Kamenskoye</Name>
+    <Name>Bilsk</Name>
+    <Name>Neapolis Scythica</Name>
+    <Name>Ust-Alma</Name>
+    <Name>Kerkinitis</Name>
+    <Name>Kalos Limen</Name>
+  </List>
+  <List CivilizationId="e0-minoans">
+    <Name>Knossos</Name>
+    <Name>Phaistos</Name>
+    <Name>Malia</Name>
+    <Name>Zakros</Name>
+    <Name>Gournia</Name>
+    <Name>Palaikastro</Name>
+    <Name>Mochlos</Name>
+  </List>
+  <List CivilizationId="e0-celts">
+    <Name>Heuneburg</Name>
+    <Name>Bibracte</Name>
+    <Name>Manching</Name>
+    <Name>Corent</Name>
+    <Name>Gergovia</Name>
+    <Name>Alesia</Name>
+    <Name>Titelberg</Name>
+  </List>
+  <List CivilizationId="e0-germanic">
+    <Name>Gudme</Name>
+    <Name>Vorbasse</Name>
+    <Name>Feddersen Wierde</Name>
+    <Name>Flögeln</Name>
+    <Name>Wijster</Name>
+    <Name>Nørre Snede</Name>
+  </List>
+  <List CivilizationId="e0-italics">
+    <Name>Gabii</Name>
+    <Name>Lavinium</Name>
+    <Name>Ardea</Name>
+    <Name>Ficana</Name>
+    <Name>Satricum</Name>
+    <Name>Praeneste</Name>
+  </List>
+  <List CivilizationId="e0-millarense">
+    <Name>Los Millares</Name>
+    <Name>Almizaraque</Name>
+    <Name>Terrera Ventura</Name>
+    <Name>El Malagón</Name>
+    <Name>Cerro de la Virgen</Name>
+    <Name>Las Angosturas</Name>
+  </List>
+  <List CivilizationId="e0-artenacians">
+    <Name>Diconche</Name>
+    <Name>Ponthezières</Name>
+    <Name>Artenac</Name>
+  </List>
+  <List CivilizationId="e0-caananites">
+    <Name>Hazor</Name>
+    <Name>Megiddo</Name>
+    <Name>Byblos</Name>
+    <Name>Ugarit</Name>
+    <Name>Jericho</Name>
+    <Name>Lachish</Name>
+    <Name>Gezer</Name>
+  </List>
+  <List CivilizationId="e0-elamites">
+    <Name>Susa</Name>
+    <Name>Anshan</Name>
+    <Name>Awan</Name>
+    <Name>Madaktu</Name>
+    <Name>Hidalu</Name>
+    <Name>Chogha Zanbil</Name>
+  </List>
+  <List CivilizationId="e0-sumerians">
+    <Name>Uruk</Name>
+    <Name>Ur</Name>
+    <Name>Eridu</Name>
+    <Name>Nippur</Name>
+    <Name>Lagash</Name>
+    <Name>Kish</Name>
+    <Name>Shuruppak</Name>
+    <Name>Umma</Name>
+  </List>
+  <List CivilizationId="e0-aegyptians">
+    <Name>Memphis</Name>
+    <Name>Abydos</Name>
+    <Name>Hierakonpolis</Name>
+    <Name>Buto</Name>
+    <Name>Naqada</Name>
+    <Name>Elephantine</Name>
+  </List>
+  <List CivilizationId="e0-nok">
+    <Name>Taruga</Name>
+    <Name>Samun Dukiya</Name>
+    <Name>Pangwari</Name>
+    <Name>Nok</Name>
+    <Name>Janruwa</Name>
+  </List>
+  <List CivilizationId="e1-moche">
+    <Name>Huacas de Moche</Name>
+    <Name>Pampa Grande</Name>
+    <Name>Galindo</Name>
+    <Name>San José de Moro</Name>
+    <Name>El Brujo</Name>
+    <Name>Sipán</Name>
+    <Name>Dos Cabezas</Name>
+  </List>
+  <List CivilizationId="e1-nahuas">
+    <Name>Culhuacan</Name>
+    <Name>Tollan</Name>
+    <Name>Azcapotzalco</Name>
+    <Name>Cholula</Name>
+    <Name>Tlaxcala</Name>
+    <Name>Huexotzinco</Name>
+  </List>
+  <List CivilizationId="e1-maya">
+    <Name>El Mirador</Name>
+    <Name>Nakbe</Name>
+    <Name>Tikal</Name>
+    <Name>Calakmul</Name>
+    <Name>Uaxactun</Name>
+    <Name>Kaminaljuyu</Name>
+    <Name>Ceibal</Name>
+  </List>
+  <List CivilizationId="e1-ouachita">
+    <Name>Watson Brake</Name>
+    <Name>Poverty Point</Name>
+    <Name>Hedgepeth</Name>
+  </List>
+  <List CivilizationId="e1-ancestral-pueblo">
+    <Name>Pueblo Bonito</Name>
+    <Name>Chetro Ketl</Name>
+    <Name>Pueblo del Arroyo</Name>
+    <Name>Aztec Ruins</Name>
+    <Name>Cliff Palace</Name>
+    <Name>Betatakin</Name>
+  </List>
+  <List CivilizationId="e1-na-dene">
+    <Name>Taye Lake</Name>
+    <Name>Klo-kut</Name>
+    <Name>Rat Indian Creek</Name>
+    <Name>Old Chief</Name>
+    <Name>Healy Lake</Name>
+    <Name>Dixthada</Name>
+  </List>
+  <List CivilizationId="e1-lapita">
+    <Name>Talepakemalai</Name>
+    <Name>Kamgot</Name>
+    <Name>Nenumbo</Name>
+    <Name>Teouma</Name>
+    <Name>Nessadiou</Name>
+    <Name>Vatcha</Name>
+    <Name>Naitabale</Name>
+  </List>
+  <List CivilizationId="e1-shang">
+    <Name>Yinxu</Name>
+    <Name>Zhengzhou</Name>
+    <Name>Yanshi</Name>
+    <Name>Huanbei</Name>
+    <Name>Panlongcheng</Name>
+    <Name>Daxinzhuang</Name>
+  </List>
+  <List CivilizationId="e1-gojoseon">
+    <Name>Wanggeom-seong</Name>
+    <Name>Zhengjiawazi</Name>
+    <Name>Misong-ri</Name>
+  </List>
+  <List CivilizationId="e1-vedic">
+    <Name>Hastinapura</Name>
+    <Name>Kampilya</Name>
+    <Name>Kaushambi</Name>
+    <Name>Ahichchhatra</Name>
+    <Name>Kurukshetra</Name>
+    <Name>Mathura</Name>
+  </List>
+  <List CivilizationId="e1-cimmerians">
+    <Name>Chernogorovka</Name>
+    <Name>Novocherkassk</Name>
+    <Name>Vysoka Mohyla</Name>
+  </List>
+  <List CivilizationId="e1-myceneans">
+    <Name>Mycenae</Name>
+    <Name>Tiryns</Name>
+    <Name>Pylos</Name>
+    <Name>Thebes</Name>
+    <Name>Orchomenos</Name>
+    <Name>Midea</Name>
+    <Name>Iolcos</Name>
+  </List>
+  <List CivilizationId="e1-thracians">
+    <Name>Seuthopolis</Name>
+    <Name>Kabyle</Name>
+    <Name>Helis</Name>
+    <Name>Philippopolis</Name>
+    <Name>Bessapara</Name>
+    <Name>Pistiros</Name>
+  </List>
+  <List CivilizationId="e1-gaels">
+    <Name>Tara</Name>
+    <Name>Cruachan</Name>
+    <Name>Emain Macha</Name>
+    <Name>Cashel</Name>
+    <Name>Uisneach</Name>
+    <Name>Dún Ailinne</Name>
+  </List>
+  <List CivilizationId="e1-nordic">
+    <Name>Bjerre</Name>
+    <Name>Apalle</Name>
+    <Name>Hallunda</Name>
+    <Name>Fosie</Name>
+    <Name>Pryssgården</Name>
+    <Name>Voldtofte</Name>
+  </List>
+  <List CivilizationId="e1-latins">
+    <Name>Lavinium</Name>
+    <Name>Ardea</Name>
+    <Name>Gabii</Name>
+    <Name>Tusculum</Name>
+    <Name>Praeneste</Name>
+    <Name>Tibur</Name>
+    <Name>Rome</Name>
+  </List>
+  <List CivilizationId="e1-etruscans">
+    <Name>Tarquinia</Name>
+    <Name>Veii</Name>
+    <Name>Cerveteri</Name>
+    <Name>Vulci</Name>
+    <Name>Volsinii</Name>
+    <Name>Chiusi</Name>
+    <Name>Populonia</Name>
+  </List>
+  <List CivilizationId="e1-iberians">
+    <Name>Castulo</Name>
+    <Name>Ullastret</Name>
+    <Name>Edeta</Name>
+    <Name>Kelin</Name>
+    <Name>La Bastida de les Alcusses</Name>
+    <Name>Puig Castellet</Name>
+  </List>
+  <List CivilizationId="e1-occitanians">
+    <Name>Ensérune</Name>
+    <Name>Pech Maho</Name>
+    <Name>Entremont</Name>
+    <Name>Nages</Name>
+    <Name>Lattara</Name>
+    <Name>Mailhac</Name>
+  </List>
+  <List CivilizationId="e1-phoenecians">
+    <Name>Tyre</Name>
+    <Name>Sidon</Name>
+    <Name>Byblos</Name>
+    <Name>Arwad</Name>
+    <Name>Berytus</Name>
+    <Name>Sarepta</Name>
+    <Name>Gadir</Name>
+  </List>
+  <List CivilizationId="e1-assyrians">
+    <Name>Assur</Name>
+    <Name>Nineveh</Name>
+    <Name>Kalhu</Name>
+    <Name>Dur-Sharrukin</Name>
+    <Name>Arbela</Name>
+    <Name>Kar-Tukulti-Ninurta</Name>
+  </List>
+  <List CivilizationId="e1-hittites">
+    <Name>Hattusa</Name>
+    <Name>Sapinuwa</Name>
+    <Name>Samuha</Name>
+    <Name>Nerik</Name>
+    <Name>Kussara</Name>
+    <Name>Sarissa</Name>
+    <Name>Alaca Höyük</Name>
+  </List>
+  <List CivilizationId="e1-kassites">
+    <Name>Babylon</Name>
+    <Name>Dur-Kurigalzu</Name>
+    <Name>Nippur</Name>
+    <Name>Ur</Name>
+    <Name>Uruk</Name>
+    <Name>Larsa</Name>
+  </List>
+  <List CivilizationId="e1-babylonians">
+    <Name>Babylon</Name>
+    <Name>Borsippa</Name>
+    <Name>Sippar</Name>
+    <Name>Nippur</Name>
+    <Name>Uruk</Name>
+    <Name>Kish</Name>
+  </List>
+  <List CivilizationId="e1-medes">
+    <Name>Ecbatana</Name>
+    <Name>Tepe Nush-i Jan</Name>
+    <Name>Godin Tepe</Name>
+  </List>
+  <List CivilizationId="e1-kushites">
+    <Name>Kerma</Name>
+    <Name>Napata</Name>
+    <Name>Meroë</Name>
+    <Name>Kawa</Name>
+    <Name>Sanam</Name>
+    <Name>Dangeil</Name>
+    <Name>Naqa</Name>
+  </List>
+  <List CivilizationId="e1-tsonga">
+    <Name>Manjacaze</Name>
+    <Name>Chaimite</Name>
+    <Name>Elim</Name>
+    <Name>Valdezia</Name>
+    <Name>Shiluvane</Name>
+    <Name>Mhinga</Name>
+  </List>
+  <List CivilizationId="e2-chavin">
+    <Name>Chavín de Huántar</Name>
+    <Name>Kuntur Wasi</Name>
+    <Name>Pacopampa</Name>
+    <Name>Kotosh</Name>
+    <Name>Garagay</Name>
+    <Name>Caballo Muerto</Name>
+  </List>
+  <List CivilizationId="e2-mixtec">
+    <Name>Tilantongo</Name>
+    <Name>Tututepec</Name>
+    <Name>Achiutla</Name>
+    <Name>Yanhuitlán</Name>
+    <Name>Coixtlahuaca</Name>
+    <Name>Huamelulpan</Name>
+    <Name>Yucuita</Name>
+  </List>
+  <List CivilizationId="e2-lenca">
+    <Name>Yarumela</Name>
+    <Name>Tenampua</Name>
+    <Name>Los Naranjos</Name>
+    <Name>Quelepa</Name>
+  </List>
+  <List CivilizationId="e2-adena">
+    <Name>Adena Mound</Name>
+    <Name>Criel Mound</Name>
+    <Name>Grave Creek Mound</Name>
+    <Name>Miamisburg Mound</Name>
+    <Name>Serpent Mound</Name>
+  </List>
+  <List CivilizationId="e2-caddo">
+    <Name>Caddoan Mounds</Name>
+    <Name>Spiro</Name>
+    <Name>Battle Mound</Name>
+    <Name>Crenshaw</Name>
+    <Name>Belcher</Name>
+    <Name>Gahagan</Name>
+  </List>
+  <List CivilizationId="e2-athabaskans">
+    <Name>Taltheilei Narrows</Name>
+    <Name>Peace Point</Name>
+    <Name>Whirl Lake</Name>
+    <Name>Klo-kut</Name>
+    <Name>Rat Indian Creek</Name>
+    <Name>Dixthada</Name>
+  </List>
+  <List CivilizationId="e2-tongans">
+    <Name>Lapaha</Name>
+    <Name>Heketa</Name>
+    <Name>Nukuleka</Name>
+    <Name>Haʻateiho</Name>
+    <Name>Neiafu</Name>
+    <Name>ʻOhonua</Name>
+  </List>
+  <List CivilizationId="e2-zhou">
+    <Name>Fenghao</Name>
+    <Name>Chengzhou</Name>
+    <Name>Zhouyuan</Name>
+    <Name>Qufu</Name>
+    <Name>Linzi</Name>
+    <Name>Xinzheng</Name>
+    <Name>Jinyang</Name>
+  </List>
+  <List CivilizationId="e2-yayoi">
+    <Name>Yoshinogari</Name>
+    <Name>Itazuke</Name>
+    <Name>Nabatake</Name>
+    <Name>Toro</Name>
+    <Name>Karakami</Name>
+    <Name>Harunotsuji</Name>
+  </List>
+  <List CivilizationId="e2-mauryans">
+    <Name>Pataliputra</Name>
+    <Name>Taxila</Name>
+    <Name>Ujjain</Name>
+    <Name>Tosali</Name>
+    <Name>Suvarnagiri</Name>
+    <Name>Rajagriha</Name>
+    <Name>Sanchi</Name>
+  </List>
+  <List CivilizationId="e2-huns">
+    <Name>Szeged-Nagyszéksós</Name>
+    <Name>Pannonhalma</Name>
+    <Name>Pécsüszög</Name>
+  </List>
+  <List CivilizationId="e2-delians">
+    <Name>Athens</Name>
+    <Name>Delos</Name>
+    <Name>Chios</Name>
+    <Name>Samos</Name>
+    <Name>Mytilene</Name>
+    <Name>Naxos</Name>
+    <Name>Thasos</Name>
+  </List>
+  <List CivilizationId="e2-peloponnesians">
+    <Name>Sparta</Name>
+    <Name>Corinth</Name>
+    <Name>Tegea</Name>
+    <Name>Mantinea</Name>
+    <Name>Elis</Name>
+    <Name>Sicyon</Name>
+    <Name>Epidaurus</Name>
+  </List>
+  <List CivilizationId="e2-macedonians">
+    <Name>Aigai</Name>
+    <Name>Pella</Name>
+    <Name>Dion</Name>
+    <Name>Beroea</Name>
+    <Name>Amphipolis</Name>
+    <Name>Edessa</Name>
+  </List>
+  <List CivilizationId="e2-scotii">
+    <Name>Dunadd</Name>
+    <Name>Dunollie</Name>
+    <Name>Dunaverty</Name>
+    <Name>Dunseverick</Name>
+    <Name>Dunluce</Name>
+    <Name>Iona</Name>
+  </List>
+  <List CivilizationId="e2-eire">
+    <Name>Tara</Name>
+    <Name>Cashel</Name>
+    <Name>Clonmacnoise</Name>
+    <Name>Armagh</Name>
+    <Name>Kildare</Name>
+    <Name>Clonard</Name>
+    <Name>Glendalough</Name>
+  </List>
+  <List CivilizationId="e2-suebi">
+    <Name>Bracara Augusta</Name>
+    <Name>Portus Cale</Name>
+    <Name>Lucus Augusti</Name>
+    <Name>Asturica Augusta</Name>
+    <Name>Conimbriga</Name>
+    <Name>Aquae Flaviae</Name>
+  </List>
+  <List CivilizationId="e2-romans">
+    <Name>Rome</Name>
+    <Name>Ostia</Name>
+    <Name>Capua</Name>
+    <Name>Neapolis</Name>
+    <Name>Ariminum</Name>
+    <Name>Aquileia</Name>
+    <Name>Mediolanum</Name>
+  </List>
+  <List CivilizationId="e2-syracusians">
+    <Name>Syracuse</Name>
+    <Name>Akrai</Name>
+    <Name>Kasmenai</Name>
+    <Name>Kamarina</Name>
+    <Name>Heloros</Name>
+    <Name>Leontinoi</Name>
+  </List>
+  <List CivilizationId="e2-aquitanians">
+    <Name>Elusa</Name>
+    <Name>Lugdunum Convenarum</Name>
+    <Name>Aquae Tarbellicae</Name>
+    <Name>Lactora</Name>
+    <Name>Beneharnum</Name>
+    <Name>Cossium</Name>
+  </List>
+  <List CivilizationId="e2-belgae">
+    <Name>Durocortorum</Name>
+    <Name>Bagacum</Name>
+    <Name>Samarobriva</Name>
+    <Name>Nemetacum</Name>
+    <Name>Augusta Suessionum</Name>
+    <Name>Aduatuca Tungrorum</Name>
+  </List>
+  <List CivilizationId="e2-judahites">
+    <Name>Jerusalem</Name>
+    <Name>Lachish</Name>
+    <Name>Hebron</Name>
+    <Name>Bethlehem</Name>
+    <Name>Arad</Name>
+    <Name>Beersheba</Name>
+  </List>
+  <List CivilizationId="e2-isrealites">
+    <Name>Samaria</Name>
+    <Name>Tirzah</Name>
+    <Name>Shechem</Name>
+    <Name>Bethel</Name>
+    <Name>Dan</Name>
+    <Name>Jezreel</Name>
+    <Name>Megiddo</Name>
+  </List>
+  <List CivilizationId="e2-lydians">
+    <Name>Sardis</Name>
+    <Name>Daskyleion</Name>
+    <Name>Hypaepa</Name>
+  </List>
+  <List CivilizationId="e2-achaemanids">
+    <Name>Pasargadae</Name>
+    <Name>Persepolis</Name>
+    <Name>Susa</Name>
+    <Name>Ecbatana</Name>
+    <Name>Babylon</Name>
+    <Name>Sardis</Name>
+    <Name>Bactra</Name>
+  </List>
+  <List CivilizationId="e2-numidians">
+    <Name>Cirta</Name>
+    <Name>Siga</Name>
+    <Name>Thugga</Name>
+    <Name>Bulla Regia</Name>
+    <Name>Theveste</Name>
+    <Name>Madauros</Name>
+  </List>
+  <List CivilizationId="e2-nabateans">
+    <Name>Petra</Name>
+    <Name>Hegra</Name>
+    <Name>Bostra</Name>
+    <Name>Avdat</Name>
+    <Name>Shivta</Name>
+    <Name>Mamshit</Name>
+    <Name>Nessana</Name>
+  </List>
+  <List CivilizationId="e3-tiwanaku">
+    <Name>Tiwanaku</Name>
+    <Name>Lukurmata</Name>
+    <Name>Pajchiri</Name>
+    <Name>Khonkho Wankane</Name>
+    <Name>Omo</Name>
+    <Name>Chen Chen</Name>
+  </List>
+  <List CivilizationId="e3-toltecs">
+    <Name>Tula</Name>
+    <Name>Huapalcalco</Name>
+    <Name>Chingú</Name>
+  </List>
+  <List CivilizationId="e3-hopewell">
+    <Name>Hopewell Mound Group</Name>
+    <Name>Mound City</Name>
+    <Name>Newark Earthworks</Name>
+    <Name>Seip Earthworks</Name>
+    <Name>Hopeton Earthworks</Name>
+    <Name>Liberty Earthworks</Name>
+  </List>
+  <List CivilizationId="e3-algonquians">
+    <Name>Werowocomoco</Name>
+    <Name>Kecoughtan</Name>
+    <Name>Paspahegh</Name>
+    <Name>Pomeiooc</Name>
+    <Name>Secotan</Name>
+    <Name>Roanoke</Name>
+  </List>
+  <List CivilizationId="e3-polynesians">
+    <Name>Talietumu</Name>
+    <Name>Hane</Name>
+    <Name>Ureia</Name>
+    <Name>Vaito'otia</Name>
+    <Name>Anapua</Name>
+    <Name>Tangatatau</Name>
+  </List>
+  <List CivilizationId="e3-han">
+    <Name>Chang'an</Name>
+    <Name>Luoyang</Name>
+    <Name>Xuchang</Name>
+    <Name>Chengdu</Name>
+    <Name>Wancheng</Name>
+    <Name>Ye</Name>
+    <Name>Panyu</Name>
+  </List>
+  <List CivilizationId="e3-goguryeo">
+    <Name>Jolbon</Name>
+    <Name>Gungnae</Name>
+    <Name>Pyongyang</Name>
+    <Name>Hwando</Name>
+    <Name>Liaodong</Name>
+    <Name>Baegam</Name>
+  </List>
+  <List CivilizationId="e3-kofun">
+    <Name>Makimuku</Name>
+    <Name>Naniwa</Name>
+    <Name>Asuka</Name>
+    <Name>Furu</Name>
+    <Name>Mitsudera</Name>
+    <Name>Nango</Name>
+  </List>
+  <List CivilizationId="e3-kushans">
+    <Name>Purushapura</Name>
+    <Name>Begram</Name>
+    <Name>Mathura</Name>
+    <Name>Balkh</Name>
+    <Name>Sirsukh</Name>
+    <Name>Dalverzin Tepe</Name>
+    <Name>Surkh Kotal</Name>
+  </List>
+  <List CivilizationId="e3-gokturks">
+    <Name>Suyab</Name>
+    <Name>Taraz</Name>
+    <Name>Navekat</Name>
+    <Name>Kulan</Name>
+    <Name>Otrar</Name>
+    <Name>Samarkand</Name>
+  </List>
+  <List CivilizationId="e3-seleucids">
+    <Name>Seleucia on the Tigris</Name>
+    <Name>Antioch</Name>
+    <Name>Apamea</Name>
+    <Name>Laodicea</Name>
+    <Name>Seleucia Pieria</Name>
+    <Name>Sardis</Name>
+  </List>
+  <List CivilizationId="e3-angles">
+    <Name>Yeavering</Name>
+    <Name>Rendlesham</Name>
+    <Name>Lundenwic</Name>
+    <Name>Ipswich</Name>
+    <Name>Norwich</Name>
+    <Name>Dunwich</Name>
+  </List>
+  <List CivilizationId="e3-britons">
+    <Name>Camulodunum</Name>
+    <Name>Verlamion</Name>
+    <Name>Calleva</Name>
+    <Name>Danebury</Name>
+    <Name>Hod Hill</Name>
+    <Name>Stanwick</Name>
+  </List>
+  <List CivilizationId="e3-picts">
+    <Name>Burghead</Name>
+    <Name>Craig Phadrig</Name>
+    <Name>Dundurn</Name>
+    <Name>Rhynie</Name>
+    <Name>Forteviot</Name>
+    <Name>Portmahomack</Name>
+  </List>
+  <List CivilizationId="e3-saxons">
+    <Name>Winchester</Name>
+    <Name>Dorchester-on-Thames</Name>
+    <Name>West Stow</Name>
+    <Name>Mucking</Name>
+    <Name>Hamwic</Name>
+    <Name>Old Sarum</Name>
+  </List>
+  <List CivilizationId="e3-jutes">
+    <Name>Canterbury</Name>
+    <Name>Rochester</Name>
+    <Name>Faversham</Name>
+    <Name>Sarre</Name>
+    <Name>Minster-in-Thanet</Name>
+    <Name>Dover</Name>
+  </List>
+  <List CivilizationId="e3-vandals">
+    <Name>Carthage</Name>
+    <Name>Hippo Regius</Name>
+    <Name>Hadrumetum</Name>
+    <Name>Thysdrus</Name>
+    <Name>Bulla Regia</Name>
+    <Name>Tipasa</Name>
+  </List>
+  <List CivilizationId="e3-goths">
+    <Name>Ravenna</Name>
+    <Name>Toledo</Name>
+    <Name>Toulouse</Name>
+    <Name>Verona</Name>
+    <Name>Pavia</Name>
+    <Name>Reccopolis</Name>
+  </List>
+  <List CivilizationId="e3-gauls">
+    <Name>Bibracte</Name>
+    <Name>Gergovia</Name>
+    <Name>Alesia</Name>
+    <Name>Cenabum</Name>
+    <Name>Avaricum</Name>
+    <Name>Lutetia</Name>
+    <Name>Vesontio</Name>
+  </List>
+  <List CivilizationId="e3-palmyrene">
+    <Name>Palmyra</Name>
+    <Name>Emesa</Name>
+    <Name>Dura-Europos</Name>
+    <Name>Damascus</Name>
+    <Name>Bostra</Name>
+    <Name>Antioch</Name>
+  </List>
+  <List CivilizationId="e3-pontus">
+    <Name>Amaseia</Name>
+    <Name>Sinope</Name>
+    <Name>Amisos</Name>
+    <Name>Cabira</Name>
+    <Name>Trapezus</Name>
+    <Name>Pharnakeia</Name>
+  </List>
+  <List CivilizationId="e3-parthians">
+    <Name>Nisa</Name>
+    <Name>Hecatompylos</Name>
+    <Name>Ctesiphon</Name>
+    <Name>Ecbatana</Name>
+    <Name>Seleucia</Name>
+    <Name>Merv</Name>
+  </List>
+  <List CivilizationId="e3-sassainians">
+    <Name>Ctesiphon</Name>
+    <Name>Istakhr</Name>
+    <Name>Bishapur</Name>
+    <Name>Gundeshapur</Name>
+    <Name>Veh-Ardashir</Name>
+    <Name>Nishapur</Name>
+  </List>
+  <List CivilizationId="e3-ptolemaics">
+    <Name>Alexandria</Name>
+    <Name>Ptolemais Hermiou</Name>
+    <Name>Memphis</Name>
+    <Name>Thebes</Name>
+    <Name>Naukratis</Name>
+    <Name>Pelusium</Name>
+  </List>
+  <List CivilizationId="e3-garamantes">
+    <Name>Garama</Name>
+    <Name>Zinchecra</Name>
+    <Name>Aghram Nadharif</Name>
+    <Name>Saniat Jibril</Name>
+    <Name>Al-Qasr ash-Sharqi</Name>
+  </List>
+  <List CivilizationId="e4-aymara">
+    <Name>Chucuito</Name>
+    <Name>Hatunqulla</Name>
+    <Name>Azángaro</Name>
+    <Name>Lampa</Name>
+    <Name>Acora</Name>
+    <Name>Ilave</Name>
+    <Name>Juli</Name>
+  </List>
+  <List CivilizationId="e4-marajoara">
+    <Name>Teso dos Bichos</Name>
+    <Name>Camutins</Name>
+    <Name>Pacoval</Name>
+  </List>
+  <List CivilizationId="e4-mexica">
+    <Name>Tenochtitlan</Name>
+    <Name>Tlatelolco</Name>
+    <Name>Texcoco</Name>
+    <Name>Tlacopan</Name>
+    <Name>Iztapalapa</Name>
+    <Name>Xochimilco</Name>
+  </List>
+  <List CivilizationId="e4-teotihuacan">
+    <Name>Teotihuacan</Name>
+    <Name>Teopancazco</Name>
+    <Name>Tlajinga</Name>
+    <Name>La Ventilla</Name>
+  </List>
+  <List CivilizationId="e4-taino">
+    <Name>Yaguana</Name>
+    <Name>La Caleta</Name>
+    <Name>Caguana</Name>
+    <Name>Tibes</Name>
+    <Name>El Chorro de Maíta</Name>
+    <Name>Los Buchillones</Name>
+  </List>
+  <List CivilizationId="e4-mississippians">
+    <Name>Cahokia</Name>
+    <Name>Moundville</Name>
+    <Name>Etowah</Name>
+    <Name>Ocmulgee</Name>
+    <Name>Angel Mounds</Name>
+    <Name>Kincaid</Name>
+    <Name>Wickliffe</Name>
+  </List>
+  <List CivilizationId="e4-thule">
+    <Name>Qariaraqyuk</Name>
+    <Name>Silumiut</Name>
+    <Name>Naujan</Name>
+    <Name>Brooman Point</Name>
+    <Name>Nunguvik</Name>
+    <Name>Kukulik</Name>
+  </List>
+  <List CivilizationId="e4-dine">
+    <Name>Frances Canyon</Name>
+    <Name>Simon Canyon</Name>
+    <Name>Split Rock</Name>
+    <Name>Hooded Fireplace</Name>
+    <Name>Largo School</Name>
+    <Name>Crow Canyon</Name>
+  </List>
+  <List CivilizationId="e4-lakota">
+    <Name>Little Bighorn</Name>
+    <Name>Slim Buttes</Name>
+    <Name>Wounded Knee</Name>
+  </List>
+  <List CivilizationId="e4-javanese">
+    <Name>Mamratipura</Name>
+    <Name>Poh Pitu</Name>
+    <Name>Watugaluh</Name>
+    <Name>Kediri</Name>
+    <Name>Singhasari</Name>
+    <Name>Tuban</Name>
+    <Name>Gresik</Name>
+  </List>
+  <List CivilizationId="e4-tang">
+    <Name>Chang'an</Name>
+    <Name>Luoyang</Name>
+    <Name>Taiyuan</Name>
+    <Name>Yangzhou</Name>
+    <Name>Guangzhou</Name>
+    <Name>Chengdu</Name>
+    <Name>Dunhuang</Name>
+  </List>
+  <List CivilizationId="e4-kamakura">
+    <Name>Kamakura</Name>
+    <Name>Kyoto</Name>
+    <Name>Hakata</Name>
+    <Name>Hiraizumi</Name>
+    <Name>Musashi Kokufu</Name>
+    <Name>Kusado Sengen</Name>
+  </List>
+  <List CivilizationId="e4-gupta">
+    <Name>Pataliputra</Name>
+    <Name>Ujjain</Name>
+    <Name>Prayaga</Name>
+    <Name>Vaishali</Name>
+    <Name>Nalanda</Name>
+    <Name>Mathura</Name>
+    <Name>Vidisha</Name>
+  </List>
+  <List CivilizationId="e4-mongols">
+    <Name>Karakorum</Name>
+    <Name>Avarga</Name>
+    <Name>Shangdu</Name>
+    <Name>Dadu</Name>
+    <Name>Almaliq</Name>
+    <Name>Beshbalik</Name>
+    <Name>Sarai</Name>
+  </List>
+  <List CivilizationId="e4-rus">
+    <Name>Kyiv</Name>
+    <Name>Novgorod</Name>
+    <Name>Ladoga</Name>
+    <Name>Chernihiv</Name>
+    <Name>Pereiaslav</Name>
+    <Name>Smolensk</Name>
+    <Name>Polotsk</Name>
+  </List>
+  <List CivilizationId="e4-norse">
+    <Name>Uppsala</Name>
+    <Name>Birka</Name>
+    <Name>Hedeby</Name>
+    <Name>Ribe</Name>
+    <Name>Kaupang</Name>
+    <Name>Trondheim</Name>
+    <Name>Jorvik</Name>
+  </List>
+  <List CivilizationId="e4-franks">
+    <Name>Aachen</Name>
+    <Name>Paris</Name>
+    <Name>Tournai</Name>
+    <Name>Metz</Name>
+    <Name>Soissons</Name>
+    <Name>Reims</Name>
+    <Name>Ingelheim</Name>
+  </List>
+  <List CivilizationId="e4-lombards">
+    <Name>Pavia</Name>
+    <Name>Monza</Name>
+    <Name>Cividale</Name>
+    <Name>Benevento</Name>
+    <Name>Spoleto</Name>
+    <Name>Brescia</Name>
+    <Name>Verona</Name>
+  </List>
+  <List CivilizationId="e4-lithuanians">
+    <Name>Vilnius</Name>
+    <Name>Kernavė</Name>
+    <Name>Trakai</Name>
+    <Name>Kaunas</Name>
+    <Name>Medininkai</Name>
+    <Name>Navahrudak</Name>
+  </List>
+  <List CivilizationId="e4-polish">
+    <Name>Gniezno</Name>
+    <Name>Poznań</Name>
+    <Name>Kraków</Name>
+    <Name>Płock</Name>
+    <Name>Wrocław</Name>
+    <Name>Giecz</Name>
+    <Name>Ostrów Lednicki</Name>
+  </List>
+  <List CivilizationId="e4-papacy">
+    <Name>Rome</Name>
+    <Name>Viterbo</Name>
+    <Name>Avignon</Name>
+    <Name>Perugia</Name>
+    <Name>Orvieto</Name>
+    <Name>Anagni</Name>
+  </List>
+  <List CivilizationId="e4-byzantines">
+    <Name>Constantinople</Name>
+    <Name>Thessalonica</Name>
+    <Name>Nicaea</Name>
+    <Name>Trebizond</Name>
+    <Name>Adrianople</Name>
+    <Name>Corinth</Name>
+  </List>
+  <List CivilizationId="e4-catalans">
+    <Name>Barcelona</Name>
+    <Name>Girona</Name>
+    <Name>Tarragona</Name>
+    <Name>Lleida</Name>
+    <Name>Tortosa</Name>
+    <Name>Vic</Name>
+  </List>
+  <List CivilizationId="e4-aragonese">
+    <Name>Jaca</Name>
+    <Name>Huesca</Name>
+    <Name>Zaragoza</Name>
+    <Name>Teruel</Name>
+    <Name>Calatayud</Name>
+    <Name>Alcañiz</Name>
+  </List>
+  <List CivilizationId="e4-umayyads">
+    <Name>Damascus</Name>
+    <Name>Harran</Name>
+    <Name>Cordoba</Name>
+    <Name>Wasit</Name>
+    <Name>Kufa</Name>
+    <Name>Basra</Name>
+    <Name>Fustat</Name>
+  </List>
+  <List CivilizationId="e4-aq-qoyunlu">
+    <Name>Diyarbakir</Name>
+    <Name>Tabriz</Name>
+    <Name>Shiraz</Name>
+    <Name>Isfahan</Name>
+    <Name>Erzincan</Name>
+    <Name>Mardin</Name>
+  </List>
+  <List CivilizationId="e4-bedouins">
+    <Name>Dumat al-Jandal</Name>
+    <Name>Tayma</Name>
+    <Name>Khaybar</Name>
+    <Name>Al-Ula</Name>
+    <Name>Turbah</Name>
+    <Name>Khurmah</Name>
+  </List>
+  <List CivilizationId="e4-mali">
+    <Name>Niani</Name>
+    <Name>Kangaba</Name>
+    <Name>Djenné</Name>
+    <Name>Timbuktu</Name>
+    <Name>Gao</Name>
+    <Name>Walata</Name>
+  </List>
+  <List CivilizationId="e4-zimbabweans">
+    <Name>Great Zimbabwe</Name>
+    <Name>Mapungubwe</Name>
+    <Name>Khami</Name>
+    <Name>Naletale</Name>
+    <Name>Danangombe</Name>
+    <Name>Zvongombe</Name>
+  </List>
+  <List CivilizationId="e5-inca">
+    <Name>Cusco</Name>
+    <Name>Vilcashuamán</Name>
+    <Name>Huánuco Pampa</Name>
+    <Name>Tomebamba</Name>
+    <Name>Cajamarca</Name>
+    <Name>Hatun Xauxa</Name>
+    <Name>Machu Picchu</Name>
+  </List>
+  <List CivilizationId="e5-xingu">
+    <Name>Kuhikugu</Name>
+    <Name>Nokugu</Name>
+    <Name>Hialugihïtï</Name>
+    <Name>Ipatse</Name>
+  </List>
+  <List CivilizationId="e5-aztecs">
+    <Name>Tenochtitlan</Name>
+    <Name>Texcoco</Name>
+    <Name>Tlacopan</Name>
+    <Name>Tlatelolco</Name>
+    <Name>Chalco</Name>
+    <Name>Xochimilco</Name>
+    <Name>Azcapotzalco</Name>
+  </List>
+  <List CivilizationId="e5-pueblo">
+    <Name>Acoma</Name>
+    <Name>Zuni</Name>
+    <Name>Taos</Name>
+    <Name>Pecos</Name>
+    <Name>Hawikuh</Name>
+    <Name>Oraibi</Name>
+    <Name>Zia</Name>
+  </List>
+  <List CivilizationId="e5-seminole">
+    <Name>Cuscowilla</Name>
+    <Name>Mikasuki</Name>
+    <Name>Tallahassee</Name>
+    <Name>Fowltown</Name>
+    <Name>Payne's Town</Name>
+    <Name>Suwannee Old Town</Name>
+  </List>
+  <List CivilizationId="e5-cherokee">
+    <Name>Chota</Name>
+    <Name>Tanasi</Name>
+    <Name>Keowee</Name>
+    <Name>Kituwah</Name>
+    <Name>Nikwasi</Name>
+    <Name>Great Tellico</Name>
+    <Name>Hiwassee</Name>
+  </List>
+  <List CivilizationId="e5-muscogee">
+    <Name>Coweta</Name>
+    <Name>Kasihta</Name>
+    <Name>Tukabatchee</Name>
+    <Name>Abihka</Name>
+    <Name>Okfuskee</Name>
+    <Name>Hickory Ground</Name>
+  </List>
+  <List CivilizationId="e5-kainenkehaka">
+    <Name>Tionondogen</Name>
+    <Name>Canajoharie</Name>
+    <Name>Ossernenon</Name>
+    <Name>Andagaron</Name>
+    <Name>Caughnawaga</Name>
+    <Name>Kahnawake</Name>
+  </List>
+  <List CivilizationId="e5-innu">
+    <Name>Tadoussac</Name>
+    <Name>Sheshatshiu</Name>
+    <Name>Pessamit</Name>
+    <Name>Uashat</Name>
+    <Name>Mingan</Name>
+    <Name>Mashteuiatsh</Name>
+  </List>
+  <List CivilizationId="e5-majapahit">
+    <Name>Trowulan</Name>
+    <Name>Tuban</Name>
+    <Name>Gresik</Name>
+    <Name>Canggu</Name>
+    <Name>Surabaya</Name>
+    <Name>Daha</Name>
+  </List>
+  <List CivilizationId="e5-ming">
+    <Name>Nanjing</Name>
+    <Name>Beijing</Name>
+    <Name>Xi'an</Name>
+    <Name>Suzhou</Name>
+    <Name>Hangzhou</Name>
+    <Name>Jingdezhen</Name>
+    <Name>Guangzhou</Name>
+  </List>
+  <List CivilizationId="e5-ayutthaya">
+    <Name>Ayutthaya</Name>
+    <Name>Lopburi</Name>
+    <Name>Phitsanulok</Name>
+    <Name>Nakhon Si Thammarat</Name>
+    <Name>Suphanburi</Name>
+    <Name>Phetchaburi</Name>
+  </List>
+  <List CivilizationId="e5-silla">
+    <Name>Gyeongju</Name>
+    <Name>Gimhae</Name>
+    <Name>Namwon</Name>
+    <Name>Cheongju</Name>
+    <Name>Sangju</Name>
+    <Name>Gangneung</Name>
+  </List>
+  <List CivilizationId="e5-baekje">
+    <Name>Wiryeseong</Name>
+    <Name>Ungjin</Name>
+    <Name>Sabi</Name>
+    <Name>Iksan</Name>
+    <Name>Naju</Name>
+    <Name>Buan</Name>
+  </List>
+  <List CivilizationId="e5-mughals">
+    <Name>Agra</Name>
+    <Name>Fatehpur Sikri</Name>
+    <Name>Lahore</Name>
+    <Name>Shahjahanabad</Name>
+    <Name>Delhi</Name>
+    <Name>Kabul</Name>
+    <Name>Burhanpur</Name>
+  </List>
+  <List CivilizationId="e5-timurids">
+    <Name>Samarkand</Name>
+    <Name>Herat</Name>
+    <Name>Shahrisabz</Name>
+    <Name>Balkh</Name>
+    <Name>Bukhara</Name>
+    <Name>Mashhad</Name>
+    <Name>Shiraz</Name>
+  </List>
+  <List CivilizationId="e5-poles">
+    <Name>Kraków</Name>
+    <Name>Warsaw</Name>
+    <Name>Gdańsk</Name>
+    <Name>Poznań</Name>
+    <Name>Lublin</Name>
+    <Name>Toruń</Name>
+    <Name>Lwów</Name>
+  </List>
+  <List CivilizationId="e5-english">
+    <Name>London</Name>
+    <Name>Westminster</Name>
+    <Name>York</Name>
+    <Name>Winchester</Name>
+    <Name>Norwich</Name>
+    <Name>Bristol</Name>
+    <Name>Canterbury</Name>
+  </List>
+  <List CivilizationId="e5-irish">
+    <Name>Dublin</Name>
+    <Name>Kilkenny</Name>
+    <Name>Galway</Name>
+    <Name>Cork</Name>
+    <Name>Limerick</Name>
+    <Name>Waterford</Name>
+    <Name>Drogheda</Name>
+  </List>
+  <List CivilizationId="e5-scottish">
+    <Name>Edinburgh</Name>
+    <Name>Stirling</Name>
+    <Name>Perth</Name>
+    <Name>Scone</Name>
+    <Name>Aberdeen</Name>
+    <Name>Dundee</Name>
+    <Name>Inverness</Name>
+  </List>
+  <List CivilizationId="e5-holy-romans">
+    <Name>Aachen</Name>
+    <Name>Frankfurt</Name>
+    <Name>Nuremberg</Name>
+    <Name>Regensburg</Name>
+    <Name>Prague</Name>
+    <Name>Cologne</Name>
+    <Name>Mainz</Name>
+  </List>
+  <List CivilizationId="e5-austrians">
+    <Name>Vienna</Name>
+    <Name>Wiener Neustadt</Name>
+    <Name>Graz</Name>
+    <Name>Innsbruck</Name>
+    <Name>Linz</Name>
+    <Name>Steyr</Name>
+    <Name>Klagenfurt</Name>
+  </List>
+  <List CivilizationId="e5-polish-lithuanians">
+    <Name>Kraków</Name>
+    <Name>Warsaw</Name>
+    <Name>Vilnius</Name>
+    <Name>Grodno</Name>
+    <Name>Lublin</Name>
+    <Name>Gdańsk</Name>
+    <Name>Lwów</Name>
+  </List>
+  <List CivilizationId="e5-genoans">
+    <Name>Genoa</Name>
+    <Name>Savona</Name>
+    <Name>Caffa</Name>
+    <Name>Pera</Name>
+    <Name>Chios</Name>
+    <Name>Bastia</Name>
+    <Name>Bonifacio</Name>
+  </List>
+  <List CivilizationId="e5-venitians">
+    <Name>Venice</Name>
+    <Name>Chioggia</Name>
+    <Name>Murano</Name>
+    <Name>Treviso</Name>
+    <Name>Padua</Name>
+    <Name>Verona</Name>
+    <Name>Zara</Name>
+  </List>
+  <List CivilizationId="e5-sicilians">
+    <Name>Palermo</Name>
+    <Name>Messina</Name>
+    <Name>Catania</Name>
+    <Name>Syracuse</Name>
+    <Name>Trapani</Name>
+    <Name>Agrigento</Name>
+    <Name>Enna</Name>
+  </List>
+  <List CivilizationId="e5-spanish">
+    <Name>Toledo</Name>
+    <Name>Madrid</Name>
+    <Name>Valladolid</Name>
+    <Name>Seville</Name>
+    <Name>Granada</Name>
+    <Name>Burgos</Name>
+    <Name>Salamanca</Name>
+  </List>
+  <List CivilizationId="e5-french">
+    <Name>Paris</Name>
+    <Name>Tours</Name>
+    <Name>Lyon</Name>
+    <Name>Rouen</Name>
+    <Name>Orléans</Name>
+    <Name>Bordeaux</Name>
+    <Name>Toulouse</Name>
+  </List>
+  <List CivilizationId="e5-mamluks">
+    <Name>Cairo</Name>
+    <Name>Damascus</Name>
+    <Name>Aleppo</Name>
+    <Name>Hama</Name>
+    <Name>Homs</Name>
+    <Name>Alexandria</Name>
+    <Name>Tripoli</Name>
+  </List>
+  <List CivilizationId="e5-ottomans">
+    <Name>Istanbul</Name>
+    <Name>Edirne</Name>
+    <Name>Bursa</Name>
+    <Name>Konya</Name>
+    <Name>Ankara</Name>
+    <Name>Sofia</Name>
+    <Name>Skopje</Name>
+  </List>
+  <List CivilizationId="e5-medri-bahri">
+    <Name>Debarwa</Name>
+    <Name>Massawa</Name>
+    <Name>Hirgigo</Name>
+    <Name>Asmara</Name>
+    <Name>Adi Quala</Name>
+    <Name>Tsazega</Name>
+  </List>
+  <List CivilizationId="e5-abbasids">
+    <Name>Baghdad</Name>
+    <Name>Samarra</Name>
+    <Name>Raqqa</Name>
+    <Name>Kufa</Name>
+    <Name>Basra</Name>
+    <Name>Wasit</Name>
+    <Name>Mosul</Name>
+  </List>
+  <List CivilizationId="e5-songhai">
+    <Name>Gao</Name>
+    <Name>Timbuktu</Name>
+    <Name>Djenné</Name>
+    <Name>Kukiya</Name>
+    <Name>Walata</Name>
+    <Name>Agadez</Name>
+  </List>
+  <List CivilizationId="e5-rozvi">
+    <Name>Danangombe</Name>
+    <Name>Naletale</Name>
+    <Name>Khami</Name>
+    <Name>Zinjanja</Name>
+    <Name>Manyanga</Name>
+  </List>
+  <List CivilizationId="e6-bahians">
+    <Name>Salvador</Name>
+    <Name>Cachoeira</Name>
+    <Name>Santo Amaro</Name>
+    <Name>São Francisco do Conde</Name>
+    <Name>Ilhéus</Name>
+    <Name>Porto Seguro</Name>
+  </List>
+  <List CivilizationId="e6-new-spanish">
+    <Name>Mexico City</Name>
+    <Name>Puebla</Name>
+    <Name>Guadalajara</Name>
+    <Name>Valladolid</Name>
+    <Name>Veracruz</Name>
+    <Name>Zacatecas</Name>
+    <Name>Guanajuato</Name>
+  </List>
+  <List CivilizationId="e6-louisianans">
+    <Name>New Orleans</Name>
+    <Name>Mobile</Name>
+    <Name>Biloxi</Name>
+    <Name>Natchitoches</Name>
+    <Name>Baton Rouge</Name>
+    <Name>Opelousas</Name>
+  </List>
+  <List CivilizationId="e6-comanche">
+    <Name>Palo Duro Canyon</Name>
+    <Name>Blanco Canyon</Name>
+    <Name>Tule Canyon</Name>
+  </List>
+  <List CivilizationId="e6-apache">
+    <Name>Cibecue</Name>
+    <Name>Fort Apache</Name>
+    <Name>Whiteriver</Name>
+    <Name>San Carlos</Name>
+    <Name>Mescalero</Name>
+    <Name>Dulce</Name>
+  </List>
+  <List CivilizationId="e6-colonial-americans">
+    <Name>Philadelphia</Name>
+    <Name>Williamsburg</Name>
+    <Name>Boston</Name>
+    <Name>New York</Name>
+    <Name>Charleston</Name>
+    <Name>Annapolis</Name>
+    <Name>Newport</Name>
+  </List>
+  <List CivilizationId="e6-northwest-tribes">
+    <Name>Ninstints</Name>
+    <Name>Skidegate</Name>
+    <Name>Masset</Name>
+    <Name>Skedans</Name>
+    <Name>Tanu</Name>
+    <Name>Kiusta</Name>
+  </List>
+  <List CivilizationId="e6-haudenosaunee">
+    <Name>Onondaga</Name>
+    <Name>Ganondagan</Name>
+    <Name>Canajoharie</Name>
+    <Name>Canandaigua</Name>
+    <Name>Kahnawake</Name>
+    <Name>Kanesatake</Name>
+  </List>
+  <List CivilizationId="e6-inuit">
+    <Name>Qeqertarsuaq</Name>
+    <Name>Ilulissat</Name>
+    <Name>Sisimiut</Name>
+    <Name>Nain</Name>
+    <Name>Okak</Name>
+    <Name>Hopedale</Name>
+  </List>
+  <List CivilizationId="e6-hawaiins">
+    <Name>Lahaina</Name>
+    <Name>Honolulu</Name>
+    <Name>Kailua-Kona</Name>
+    <Name>Waimea</Name>
+    <Name>Hilo</Name>
+    <Name>Kailua</Name>
+  </List>
+  <List CivilizationId="e6-qin">
+    <Name>Xianyang</Name>
+    <Name>Yong</Name>
+    <Name>Yueyang</Name>
+    <Name>Liyang</Name>
+    <Name>Handan</Name>
+    <Name>Linzi</Name>
+    <Name>Ying</Name>
+  </List>
+  <List CivilizationId="e6-joseon">
+    <Name>Hanseong</Name>
+    <Name>Kaesong</Name>
+    <Name>Pyongyang</Name>
+    <Name>Suwon</Name>
+    <Name>Jeonju</Name>
+    <Name>Hamhung</Name>
+    <Name>Dongnae</Name>
+  </List>
+  <List CivilizationId="e6-yedo">
+    <Name>Edo</Name>
+    <Name>Kyoto</Name>
+    <Name>Osaka</Name>
+    <Name>Nagoya</Name>
+    <Name>Kanazawa</Name>
+    <Name>Nagasaki</Name>
+    <Name>Sakai</Name>
+  </List>
+  <List CivilizationId="e6-maratha">
+    <Name>Raigad</Name>
+    <Name>Satara</Name>
+    <Name>Pune</Name>
+    <Name>Jinji</Name>
+    <Name>Kolhapur</Name>
+    <Name>Thanjavur</Name>
+    <Name>Nagpur</Name>
+  </List>
+  <List CivilizationId="e6-georgians">
+    <Name>Tbilisi</Name>
+    <Name>Kutaisi</Name>
+    <Name>Telavi</Name>
+    <Name>Gori</Name>
+    <Name>Mtskheta</Name>
+    <Name>Akhaltsikhe</Name>
+  </List>
+  <List CivilizationId="e6-russians">
+    <Name>Moscow</Name>
+    <Name>Saint Petersburg</Name>
+    <Name>Novgorod</Name>
+    <Name>Kazan</Name>
+    <Name>Astrakhan</Name>
+    <Name>Tobolsk</Name>
+    <Name>Arkhangelsk</Name>
+  </List>
+  <List CivilizationId="e6-dutch">
+    <Name>The Hague</Name>
+    <Name>Amsterdam</Name>
+    <Name>Delft</Name>
+    <Name>Leiden</Name>
+    <Name>Rotterdam</Name>
+    <Name>Utrecht</Name>
+    <Name>Middelburg</Name>
+  </List>
+  <List CivilizationId="e6-habsburgs">
+    <Name>Vienna</Name>
+    <Name>Prague</Name>
+    <Name>Bratislava</Name>
+    <Name>Graz</Name>
+    <Name>Innsbruck</Name>
+    <Name>Linz</Name>
+    <Name>Trieste</Name>
+  </List>
+  <List CivilizationId="e6-brandenburg-prussians">
+    <Name>Berlin</Name>
+    <Name>Königsberg</Name>
+    <Name>Potsdam</Name>
+    <Name>Brandenburg</Name>
+    <Name>Magdeburg</Name>
+    <Name>Stettin</Name>
+    <Name>Breslau</Name>
+  </List>
+  <List CivilizationId="e6-austro-hungarians">
+    <Name>Vienna</Name>
+    <Name>Budapest</Name>
+    <Name>Prague</Name>
+    <Name>Brno</Name>
+    <Name>Graz</Name>
+    <Name>Trieste</Name>
+    <Name>Zagreb</Name>
+  </List>
+  <List CivilizationId="e6-tuscans">
+    <Name>Florence</Name>
+    <Name>Siena</Name>
+    <Name>Pisa</Name>
+    <Name>Livorno</Name>
+    <Name>Arezzo</Name>
+    <Name>Pistoia</Name>
+    <Name>Grosseto</Name>
+  </List>
+  <List CivilizationId="e6-sardinians">
+    <Name>Cagliari</Name>
+    <Name>Turin</Name>
+    <Name>Chambéry</Name>
+    <Name>Sassari</Name>
+    <Name>Alghero</Name>
+    <Name>Oristano</Name>
+    <Name>Nuoro</Name>
+  </List>
+  <List CivilizationId="e6-portuguese">
+    <Name>Lisbon</Name>
+    <Name>Rio de Janeiro</Name>
+    <Name>Coimbra</Name>
+    <Name>Porto</Name>
+    <Name>Braga</Name>
+    <Name>Évora</Name>
+    <Name>Faro</Name>
+  </List>
+  <List CivilizationId="e6-safavids">
+    <Name>Isfahan</Name>
+    <Name>Qazvin</Name>
+    <Name>Tabriz</Name>
+    <Name>Ardabil</Name>
+    <Name>Shiraz</Name>
+    <Name>Mashhad</Name>
+    <Name>Kerman</Name>
+  </List>
+  <List CivilizationId="e6-hejaz">
+    <Name>Mecca</Name>
+    <Name>Medina</Name>
+    <Name>Jeddah</Name>
+    <Name>Taif</Name>
+    <Name>Yanbu</Name>
+    <Name>Al-Lith</Name>
+  </List>
+  <List CivilizationId="e6-ayubids">
+    <Name>Cairo</Name>
+    <Name>Damascus</Name>
+    <Name>Aleppo</Name>
+    <Name>Hama</Name>
+    <Name>Homs</Name>
+    <Name>Ba'albek</Name>
+    <Name>Mayyafariqin</Name>
+  </List>
+  <List CivilizationId="e6-morrocans">
+    <Name>Fez</Name>
+    <Name>Marrakesh</Name>
+    <Name>Meknes</Name>
+    <Name>Rabat</Name>
+    <Name>Salé</Name>
+    <Name>Tangier</Name>
+    <Name>Tetouan</Name>
+  </List>
+  <List CivilizationId="e6-algerians">
+    <Name>Algiers</Name>
+    <Name>Constantine</Name>
+    <Name>Oran</Name>
+    <Name>Tlemcen</Name>
+    <Name>Médéa</Name>
+    <Name>Béjaïa</Name>
+    <Name>Annaba</Name>
+  </List>
+  <List CivilizationId="e6-tripoli">
+    <Name>Tripoli</Name>
+    <Name>Benghazi</Name>
+    <Name>Misrata</Name>
+    <Name>Derna</Name>
+    <Name>Murzuq</Name>
+    <Name>Ghadames</Name>
+  </List>
+  <List CivilizationId="e6-swahili">
+    <Name>Zanzibar</Name>
+    <Name>Mombasa</Name>
+    <Name>Kilwa Kisiwani</Name>
+    <Name>Lamu</Name>
+    <Name>Pate</Name>
+    <Name>Malindi</Name>
+    <Name>Sofala</Name>
+  </List>
+  <List CivilizationId="e6-kongolese">
+    <Name>Mbanza Kongo</Name>
+    <Name>Mbanza Soyo</Name>
+    <Name>Mbanza Nsundi</Name>
+    <Name>Mbanza Mbata</Name>
+    <Name>Ngongo Mbata</Name>
+    <Name>Mpinda</Name>
+  </List>
+  <List CivilizationId="e7-gran-columbians">
+    <Name>Bogotá</Name>
+    <Name>Angostura</Name>
+    <Name>Caracas</Name>
+    <Name>Quito</Name>
+    <Name>Guayaquil</Name>
+    <Name>Panama City</Name>
+    <Name>Cartagena</Name>
+  </List>
+  <List CivilizationId="e7-brazillians">
+    <Name>Rio de Janeiro</Name>
+    <Name>Salvador</Name>
+    <Name>São Paulo</Name>
+    <Name>Recife</Name>
+    <Name>Belém</Name>
+    <Name>Porto Alegre</Name>
+    <Name>Ouro Preto</Name>
+  </List>
+  <List CivilizationId="e7-mexicans">
+    <Name>Mexico City</Name>
+    <Name>Querétaro</Name>
+    <Name>Veracruz</Name>
+    <Name>Guadalajara</Name>
+    <Name>Puebla</Name>
+    <Name>Monterrey</Name>
+    <Name>Mérida</Name>
+  </List>
+  <List CivilizationId="e7-texans">
+    <Name>Washington-on-the-Brazos</Name>
+    <Name>Harrisburg</Name>
+    <Name>Galveston</Name>
+    <Name>Velasco</Name>
+    <Name>Columbia</Name>
+    <Name>Houston</Name>
+    <Name>Austin</Name>
+  </List>
+  <List CivilizationId="e7-american-unionists">
+    <Name>Washington</Name>
+    <Name>New York</Name>
+    <Name>Philadelphia</Name>
+    <Name>Boston</Name>
+    <Name>Chicago</Name>
+    <Name>Cincinnati</Name>
+    <Name>Pittsburgh</Name>
+  </List>
+  <List CivilizationId="e7-american-southerners">
+    <Name>Richmond</Name>
+    <Name>Montgomery</Name>
+    <Name>Danville</Name>
+    <Name>Atlanta</Name>
+    <Name>Charleston</Name>
+    <Name>Savannah</Name>
+    <Name>New Orleans</Name>
+  </List>
+  <List CivilizationId="e7-oceti-sakowin">
+    <Name>Fort Yates</Name>
+    <Name>Pine Ridge</Name>
+    <Name>Rosebud</Name>
+    <Name>Lower Brule</Name>
+    <Name>Fort Thompson</Name>
+    <Name>Santee</Name>
+  </List>
+  <List CivilizationId="e7-austrailians">
+    <Name>Melbourne</Name>
+    <Name>Canberra</Name>
+    <Name>Sydney</Name>
+    <Name>Brisbane</Name>
+    <Name>Adelaide</Name>
+    <Name>Perth</Name>
+    <Name>Hobart</Name>
+  </List>
+  <List CivilizationId="e7-khmer">
+    <Name>Phnom Penh</Name>
+    <Name>Oudong</Name>
+    <Name>Siem Reap</Name>
+    <Name>Battambang</Name>
+    <Name>Kampong Cham</Name>
+    <Name>Kampot</Name>
+  </List>
+  <List CivilizationId="e7-koreans">
+    <Name>Seoul</Name>
+    <Name>Pyongyang</Name>
+    <Name>Busan</Name>
+    <Name>Incheon</Name>
+    <Name>Daegu</Name>
+    <Name>Wonsan</Name>
+    <Name>Kaesong</Name>
+  </List>
+  <List CivilizationId="e7-meiji">
+    <Name>Tokyo</Name>
+    <Name>Kyoto</Name>
+    <Name>Osaka</Name>
+    <Name>Yokohama</Name>
+    <Name>Nagoya</Name>
+    <Name>Kobe</Name>
+    <Name>Nagasaki</Name>
+  </List>
+  <List CivilizationId="e7-napalese">
+    <Name>Kathmandu</Name>
+    <Name>Patan</Name>
+    <Name>Bhaktapur</Name>
+    <Name>Gorkha</Name>
+    <Name>Pokhara</Name>
+    <Name>Birgunj</Name>
+  </List>
+  <List CivilizationId="e7-turks">
+    <Name>Istanbul</Name>
+    <Name>Ankara</Name>
+    <Name>Izmir</Name>
+    <Name>Bursa</Name>
+    <Name>Konya</Name>
+    <Name>Edirne</Name>
+    <Name>Sivas</Name>
+  </List>
+  <List CivilizationId="e7-austrians">
+    <Name>Vienna</Name>
+    <Name>Graz</Name>
+    <Name>Linz</Name>
+    <Name>Salzburg</Name>
+    <Name>Innsbruck</Name>
+    <Name>Klagenfurt</Name>
+    <Name>Wiener Neustadt</Name>
+  </List>
+  <List CivilizationId="e7-british">
+    <Name>London</Name>
+    <Name>Edinburgh</Name>
+    <Name>Cardiff</Name>
+    <Name>Dublin</Name>
+    <Name>Manchester</Name>
+    <Name>Birmingham</Name>
+    <Name>Liverpool</Name>
+  </List>
+  <List CivilizationId="e7-prussians">
+    <Name>Berlin</Name>
+    <Name>Königsberg</Name>
+    <Name>Potsdam</Name>
+    <Name>Breslau</Name>
+    <Name>Magdeburg</Name>
+    <Name>Danzig</Name>
+    <Name>Stettin</Name>
+  </List>
+  <List CivilizationId="e7-swiss">
+    <Name>Bern</Name>
+    <Name>Zurich</Name>
+    <Name>Geneva</Name>
+    <Name>Basel</Name>
+    <Name>Lausanne</Name>
+    <Name>Lucerne</Name>
+    <Name>St. Gallen</Name>
+  </List>
+  <List CivilizationId="e7-italians">
+    <Name>Rome</Name>
+    <Name>Turin</Name>
+    <Name>Florence</Name>
+    <Name>Milan</Name>
+    <Name>Naples</Name>
+    <Name>Genoa</Name>
+    <Name>Bologna</Name>
+  </List>
+  <List CivilizationId="e7-belgians">
+    <Name>Brussels</Name>
+    <Name>Antwerp</Name>
+    <Name>Ghent</Name>
+    <Name>Liège</Name>
+    <Name>Bruges</Name>
+    <Name>Namur</Name>
+    <Name>Mons</Name>
+  </List>
+  <List CivilizationId="e7-afsharids">
+    <Name>Mashhad</Name>
+    <Name>Kalat</Name>
+    <Name>Nishapur</Name>
+    <Name>Sabzevar</Name>
+    <Name>Herat</Name>
+    <Name>Kerman</Name>
+    <Name>Shiraz</Name>
+  </List>
+  <List CivilizationId="e7-pakistanis">
+    <Name>Lahore</Name>
+    <Name>Karachi</Name>
+    <Name>Peshawar</Name>
+    <Name>Rawalpindi</Name>
+    <Name>Multan</Name>
+    <Name>Hyderabad</Name>
+    <Name>Quetta</Name>
+  </List>
+  <List CivilizationId="e7-bani-khalid">
+    <Name>Al-Mubarraz</Name>
+    <Name>Hofuf</Name>
+    <Name>Qatif</Name>
+    <Name>Tarut</Name>
+    <Name>Jubail</Name>
+  </List>
+  <List CivilizationId="e7-ethiopians">
+    <Name>Addis Ababa</Name>
+    <Name>Entoto</Name>
+    <Name>Gondar</Name>
+    <Name>Ankober</Name>
+    <Name>Harar</Name>
+    <Name>Adwa</Name>
+    <Name>Mekelle</Name>
+  </List>
+  <List CivilizationId="e7-zulu">
+    <Name>Ulundi</Name>
+    <Name>Bulawayo</Name>
+    <Name>Gibixhegu</Name>
+    <Name>KwaDukuza</Name>
+    <Name>Mgungundlovu</Name>
+    <Name>Nodwengu</Name>
+  </List>
+  <List CivilizationId="e8-chileans">
+    <Name>Santiago</Name>
+    <Name>Valparaíso</Name>
+    <Name>Concepción</Name>
+    <Name>Antofagasta</Name>
+    <Name>Temuco</Name>
+    <Name>Punta Arenas</Name>
+    <Name>La Serena</Name>
+  </List>
+  <List CivilizationId="e8-argentinians">
+    <Name>Buenos Aires</Name>
+    <Name>Córdoba</Name>
+    <Name>Rosario</Name>
+    <Name>La Plata</Name>
+    <Name>Mendoza</Name>
+    <Name>Tucumán</Name>
+    <Name>Salta</Name>
+  </List>
+  <List CivilizationId="e8-peruvians">
+    <Name>Lima</Name>
+    <Name>Arequipa</Name>
+    <Name>Trujillo</Name>
+    <Name>Cusco</Name>
+    <Name>Huancayo</Name>
+    <Name>Iquitos</Name>
+    <Name>Chiclayo</Name>
+  </List>
+  <List CivilizationId="e8-panamanians">
+    <Name>Panama City</Name>
+    <Name>Colón</Name>
+    <Name>David</Name>
+    <Name>Santiago de Veraguas</Name>
+    <Name>Chitré</Name>
+    <Name>Penonomé</Name>
+  </List>
+  <List CivilizationId="e8-haitians">
+    <Name>Port-au-Prince</Name>
+    <Name>Cap-Haïtien</Name>
+    <Name>Gonaïves</Name>
+    <Name>Les Cayes</Name>
+    <Name>Jacmel</Name>
+    <Name>Jérémie</Name>
+  </List>
+  <List CivilizationId="e8-dominicans">
+    <Name>Santo Domingo</Name>
+    <Name>Santiago de los Caballeros</Name>
+    <Name>Puerto Plata</Name>
+    <Name>La Vega</Name>
+    <Name>San Pedro de Macorís</Name>
+    <Name>San Francisco de Macorís</Name>
+  </List>
+  <List CivilizationId="e8-cubans">
+    <Name>Havana</Name>
+    <Name>Santiago de Cuba</Name>
+    <Name>Camagüey</Name>
+    <Name>Matanzas</Name>
+    <Name>Cienfuegos</Name>
+    <Name>Santa Clara</Name>
+  </List>
+  <List CivilizationId="e8-united-states">
+    <Name>Washington</Name>
+    <Name>New York</Name>
+    <Name>Chicago</Name>
+    <Name>Los Angeles</Name>
+    <Name>Philadelphia</Name>
+    <Name>Detroit</Name>
+    <Name>San Francisco</Name>
+  </List>
+  <List CivilizationId="e8-canadians">
+    <Name>Ottawa</Name>
+    <Name>Toronto</Name>
+    <Name>Montreal</Name>
+    <Name>Quebec City</Name>
+    <Name>Vancouver</Name>
+    <Name>Winnipeg</Name>
+    <Name>Halifax</Name>
+  </List>
+  <List CivilizationId="e8-indonesians">
+    <Name>Jakarta</Name>
+    <Name>Yogyakarta</Name>
+    <Name>Surabaya</Name>
+    <Name>Bandung</Name>
+    <Name>Medan</Name>
+    <Name>Makassar</Name>
+    <Name>Semarang</Name>
+  </List>
+  <List CivilizationId="e8-filipinos">
+    <Name>Manila</Name>
+    <Name>Quezon City</Name>
+    <Name>Cebu</Name>
+    <Name>Davao</Name>
+    <Name>Iloilo</Name>
+    <Name>Baguio</Name>
+    <Name>Zamboanga</Name>
+  </List>
+  <List CivilizationId="e8-new-zealanders">
+    <Name>Wellington</Name>
+    <Name>Auckland</Name>
+    <Name>Christchurch</Name>
+    <Name>Dunedin</Name>
+    <Name>Hamilton</Name>
+    <Name>Invercargill</Name>
+    <Name>Napier</Name>
+  </List>
+  <List CivilizationId="e8-chinese">
+    <Name>Beijing</Name>
+    <Name>Nanjing</Name>
+    <Name>Chongqing</Name>
+    <Name>Shanghai</Name>
+    <Name>Wuhan</Name>
+    <Name>Guangzhou</Name>
+    <Name>Xi'an</Name>
+  </List>
+  <List CivilizationId="e8-taiwanese">
+    <Name>Taipei</Name>
+    <Name>Tainan</Name>
+    <Name>Kaohsiung</Name>
+    <Name>Taichung</Name>
+    <Name>Keelung</Name>
+    <Name>Hsinchu</Name>
+    <Name>Chiayi</Name>
+  </List>
+  <List CivilizationId="e8-vietnamese">
+    <Name>Hanoi</Name>
+    <Name>Saigon</Name>
+    <Name>Huế</Name>
+    <Name>Haiphong</Name>
+    <Name>Da Nang</Name>
+    <Name>Cần Thơ</Name>
+    <Name>Nha Trang</Name>
+  </List>
+  <List CivilizationId="e8-japanese">
+    <Name>Tokyo</Name>
+    <Name>Kyoto</Name>
+    <Name>Osaka</Name>
+    <Name>Yokohama</Name>
+    <Name>Nagoya</Name>
+    <Name>Kobe</Name>
+    <Name>Hiroshima</Name>
+  </List>
+  <List CivilizationId="e8-thai">
+    <Name>Bangkok</Name>
+    <Name>Chiang Mai</Name>
+    <Name>Ayutthaya</Name>
+    <Name>Nakhon Ratchasima</Name>
+    <Name>Songkhla</Name>
+    <Name>Phitsanulok</Name>
+  </List>
+  <List CivilizationId="e8-indians">
+    <Name>New Delhi</Name>
+    <Name>Delhi</Name>
+    <Name>Bombay</Name>
+    <Name>Calcutta</Name>
+    <Name>Madras</Name>
+    <Name>Bangalore</Name>
+    <Name>Hyderabad</Name>
+  </List>
+  <List CivilizationId="e8-bangladesh">
+    <Name>Dhaka</Name>
+    <Name>Mujibnagar</Name>
+    <Name>Chittagong</Name>
+    <Name>Khulna</Name>
+    <Name>Rajshahi</Name>
+    <Name>Sylhet</Name>
+    <Name>Comilla</Name>
+  </List>
+  <List CivilizationId="e8-mongolians">
+    <Name>Ulaanbaatar</Name>
+    <Name>Karakorum</Name>
+    <Name>Choibalsan</Name>
+    <Name>Khovd</Name>
+    <Name>Uliastai</Name>
+    <Name>Sükhbaatar</Name>
+    <Name>Darkhan</Name>
+  </List>
+  <List CivilizationId="e8-kazakstanis">
+    <Name>Alma-Ata</Name>
+    <Name>Kzyl-Orda</Name>
+    <Name>Semipalatinsk</Name>
+    <Name>Karaganda</Name>
+    <Name>Chimkent</Name>
+    <Name>Guryev</Name>
+    <Name>Akmolinsk</Name>
+  </List>
+  <List CivilizationId="e8-soviets">
+    <Name>Moscow</Name>
+    <Name>Leningrad</Name>
+    <Name>Kiev</Name>
+    <Name>Kharkov</Name>
+    <Name>Tbilisi</Name>
+    <Name>Tashkent</Name>
+    <Name>Sverdlovsk</Name>
+  </List>
+  <List CivilizationId="e8-united-kingdom">
+    <Name>London</Name>
+    <Name>Edinburgh</Name>
+    <Name>Cardiff</Name>
+    <Name>Belfast</Name>
+    <Name>Birmingham</Name>
+    <Name>Manchester</Name>
+    <Name>Glasgow</Name>
+  </List>
+  <List CivilizationId="e8-germans">
+    <Name>Berlin</Name>
+    <Name>Bonn</Name>
+    <Name>Weimar</Name>
+    <Name>Hamburg</Name>
+    <Name>Munich</Name>
+    <Name>Cologne</Name>
+    <Name>Leipzig</Name>
+  </List>
+  <List CivilizationId="e8-san-marino">
+    <Name>City of San Marino</Name>
+    <Name>Borgo Maggiore</Name>
+    <Name>Serravalle</Name>
+    <Name>Domagnano</Name>
+    <Name>Fiorentino</Name>
+    <Name>Acquaviva</Name>
+  </List>
+  <List CivilizationId="e8-netherlanders">
+    <Name>Amsterdam</Name>
+    <Name>The Hague</Name>
+    <Name>Rotterdam</Name>
+    <Name>Utrecht</Name>
+    <Name>Eindhoven</Name>
+    <Name>Groningen</Name>
+    <Name>Leiden</Name>
+  </List>
+  <List CivilizationId="e8-israelis">
+    <Name>Jerusalem</Name>
+    <Name>Tel Aviv</Name>
+    <Name>Haifa</Name>
+    <Name>Beersheba</Name>
+    <Name>Nazareth</Name>
+    <Name>Safed</Name>
+    <Name>Tiberias</Name>
+  </List>
+  <List CivilizationId="e8-palestinians">
+    <Name>Jerusalem</Name>
+    <Name>Gaza</Name>
+    <Name>Ramallah</Name>
+    <Name>Nablus</Name>
+    <Name>Hebron</Name>
+    <Name>Bethlehem</Name>
+    <Name>Jaffa</Name>
+  </List>
+  <List CivilizationId="e8-saudis">
+    <Name>Riyadh</Name>
+    <Name>Mecca</Name>
+    <Name>Medina</Name>
+    <Name>Jeddah</Name>
+    <Name>Dammam</Name>
+    <Name>Dhahran</Name>
+    <Name>Taif</Name>
+  </List>
+  <List CivilizationId="e8-afghanistanis">
+    <Name>Kabul</Name>
+    <Name>Kandahar</Name>
+    <Name>Herat</Name>
+    <Name>Mazar-i-Sharif</Name>
+    <Name>Jalalabad</Name>
+    <Name>Ghazni</Name>
+    <Name>Kunduz</Name>
+  </List>
+  <List CivilizationId="e8-iraqis">
+    <Name>Baghdad</Name>
+    <Name>Basra</Name>
+    <Name>Mosul</Name>
+    <Name>Kirkuk</Name>
+    <Name>Najaf</Name>
+    <Name>Karbala</Name>
+    <Name>Samarra</Name>
+  </List>
+  <List CivilizationId="e8-kurds">
+    <Name>Mahabad</Name>
+    <Name>Sulaymaniyah</Name>
+    <Name>Erbil</Name>
+    <Name>Diyarbakir</Name>
+    <Name>Sanandaj</Name>
+    <Name>Kermanshah</Name>
+    <Name>Duhok</Name>
+  </List>
+  <List CivilizationId="e8-arab-egpytians">
+    <Name>Cairo</Name>
+    <Name>Alexandria</Name>
+    <Name>Port Said</Name>
+    <Name>Suez</Name>
+    <Name>Mansoura</Name>
+    <Name>Tanta</Name>
+    <Name>Aswan</Name>
+  </List>
+  <List CivilizationId="e8-south-africans">
+    <Name>Pretoria</Name>
+    <Name>Cape Town</Name>
+    <Name>Bloemfontein</Name>
+    <Name>Johannesburg</Name>
+    <Name>Durban</Name>
+    <Name>Port Elizabeth</Name>
+    <Name>Kimberley</Name>
+  </List>
+</SettlementNames>

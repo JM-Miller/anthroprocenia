@@ -82,7 +82,7 @@ function highlightFixture(incremental = false) {
     engine: { on: (name, fn) => callbacks.set(name, fn) }, window: { addEventListener: (name, fn) => callbacks.set(name, fn) },
     invalidateGameOverlayCache() {}, InterfaceModeChangedEventName: 'mode', err: assert.fail,
     nativeUnitTargets, InterfaceMode: { getCurrent: () => 'INTERFACEMODE_DEFAULT', getInterfaceModeHandler: () => null },
-    attackArrowState: { completed: '' }, clearAttackArrow() {}, stopPathPreview() {}, fadeAttackArrow() {},
+    attackArrowState: { held: false }, endAttackAim() {}, stopPathPreview() {},
   });
   vm.runInContext(playback.slice(playback.indexOf('function refreshUnitActionTargets('), playback.indexOf('function updateAttackArrow(')), ctx);
   vm.runInContext(playback.slice(playback.indexOf('function syncUnitHighlights('), playback.indexOf('function prepareTownLeisure(')), ctx);
@@ -318,17 +318,14 @@ test('reinforcement and attack buttons highlight only the native legal revealed 
   assert.throws(() => nativeUnitTargets('INTERFACEMODE_ADD_TO_ARMY', {}, 'unit'), /unavailable/);
 });
 
-test('combat completion fades only the attacking unit preview after native playback finishes', () => {
+test('combat cancels a held attack preview immediately for its attacker only', () => {
   const { ctx, callbacks } = highlightFixture();
-  let fades = 0;
-  ctx.attackArrowState.unit = '1'; ctx.attackArrowState.key = '1|3';
-  ctx.fadeAttackArrow = () => { fades++; ctx.attackArrowState.pending = false; };
-  callbacks.get('Combat')({ attacker: 2 }); callbacks.get('GameCoreEventPlaybackComplete')();
-  assert.equal(fades, 0);
+  let ends = 0;
+  ctx.attackArrowState.unit = '1'; ctx.attackArrowState.held = true;
+  ctx.endAttackAim = () => { ends++; ctx.attackArrowState.held = false; };
+  callbacks.get('Combat')({ attacker: 2 }); assert.equal(ends, 0);
   callbacks.get('Combat')({ attacker: 1 });
-  assert.equal(fades, 0, 'combat-start notification does not end the preview before playback');
-  callbacks.get('GameCoreEventPlaybackComplete')();
-  assert.equal(fades, 1);
+  assert.equal(ends, 1);
 });
 
 test('settler and native continent tiles retain their exact native colors and a shared SVG budget', () => {

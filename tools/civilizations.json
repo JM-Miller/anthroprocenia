@@ -10,7 +10,7 @@
     "traditions": [["Bardic Memory", "CULTURE"], ["Hospitality", "HAPPINESS"], ["Chariot Retinues", "PRODUCTION"]],
     "intro": "Mist gathers beneath the timber ramparts, and a bard's voice carries the deeds of kin from hearth to hearth. Beyond the sacred grove, chariot wheels trace the paths between fields and gathering places. Nourish your households, bind proud communities through hospitality, and give the island's many voices a memory that outlasts stone.",
     "overview": "Woodland sanctuaries and productive settlements sustain the Britons' cultural life. Specialists preserve knowledge while hillfort communities support chariot retinues and local assemblies. Shared traditions connect pre-Roman Britain without turning its diverse peoples into a single timeless kingdom.",
-    "motif": "torc", "note": "Brittonic communities of pre-Roman Britain; native Mediterranean art is reused as a visual approximation."
+    "motif": "torc", "note": "Brittonic communities of pre-Roman Britain; native Mediterranean art is a visual approximation. Druidic Envoy describes the scout's role in English. A Classical account of druids is not evidence for a particular ancient Brittonic compound meaning druid-speaker; later Welsh vocabulary is not substituted."
   },
   {
     "key": "SUEBI", "name": "Suebi", "adjective": "Suebian", "donor": "ROME",

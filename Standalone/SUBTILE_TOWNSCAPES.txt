@@ -1,0 +1,134 @@
+STANDALONE SUBTILE GEOMETRY AND READ-ONLY TOWNSCAPES
+
+This is original prototype geometry and procedural visual sampling, not native
+Civilization VII feature/effect/asset parity. No external models or assets are
+required. No buildings can be placed here; no autonomous family lives, editable
+micro-city simulation, new economic effects, or gameplay state are introduced.
+
+PUBLIC API (namespace Anthro.Core)
+
+enum SubtileScale { TenMiles, OneMile, FiveHundredFeet, FiftyFeet, FiveFeet }
+readonly record struct SubtileCell(SubtileScale Scale, long Q, long R,
+    double XFeet, double YFeet, int ParentPlot)
+sealed record TownscapePart(string Id, string Kind, int CityId,
+    double XFeet, double YFeet, double WidthFeet, double HeightFeet,
+    int Owner, string Name)
+static class SubtileGeometry:
+    IReadOnlyList<double> WidthsFeet { get; }
+    double ParentWidthFeet(World world)
+    (double XFeet, double YFeet) PlotCenter(World world, int plot)
+    int ParentPlot(World world, double xFeet, double yFeet)
+    (long Q, long R) CellAt(SubtileScale scale, double xFeet, double yFeet)
+    (double XFeet, double YFeet) Center(SubtileScale scale, long q, long r)
+    IEnumerable<SubtileCell> VisibleCells(World world, SubtileScale scale,
+        double centerXFeet, double centerYFeet, double widthFeet, double heightFeet)
+    SubtileScale ChooseScale(double pixelsPerFoot, double horizontalScale,
+        double transitionPixels = 760)
+    IEnumerable<TownscapePart> TownscapeParts(World world,
+        double centerXFeet, double centerYFeet, double widthFeet,
+        double heightFeet, double seconds)
+
+SCALE AND OWNERSHIP
+
+WidthsFeet is immutable and ordered: 52800, 5280, 500, 50, 5 feet.
+Every width means ACROSS FLATS of a regular pointy-top hex, not corner diameter.
+ParentWidthFeet = 24901.4609 equatorial miles * 5280 / world.Width.
+This is nominal geographic scale, NOT survey-accurate at all Peters latitudes.
+The client applies Peters horizontal scale separately, including to LOD choices.
+The map-dependent parent may be larger or smaller than a nominal ten-mile cell.
+
+Parent offset centers are:
+    x = (column + .5 * (row & 1)) * parentWidthFeet
+    y = row * 1.5 * (parentWidthFeet / sqrt(3))
+Axial detail centers are:
+    x = width * (q + r/2)
+    y = width * sqrt(3)/2 * r
+Each scale is one continuous regular lattice, not per-parent child arrays.
+A tenfold change does NOT perfectly partition a parent hex. Whole detail hexes
+are assigned by their CENTER's nearest parent hex. Their outlines can cross
+parent boundaries. Exact edge ties follow deterministic cube rounding.
+
+Parent ownership wraps horizontally, never vertically. ParentPlot returns -1
+when the rounded parent row is outside the map (including the jagged polar edge).
+VisibleCells retains such cells with ParentPlot = -1; clients can omit them.
+Detail q/r and centers are unwrapped, so distant seam copies remain continuous.
+ParentPlot reduces x modulo the full circumference before parent lookup.
+PlotCenter returns the canonical map copy. Townscapes repeat at circumference
+offsets near the camera, with stable IDs for the same object in every copy.
+IDs identify objects, not individual seam copies; do not key a multi-copy draw
+dictionary solely by Id.
+
+ChooseScale begins at TenMiles. It advances to the NEXT scale when the PREVIOUS
+scale's across-flat width * pixelsPerFoot * horizontalScale >= transitionPixels.
+It stops at FiveFeet. Thus thresholds are 52800, 5280, 500, and 50 feet times
+the pixel scale, not the incoming scale's width. Parent-to-detail selection and
+camera controls belong to the client, not this fixed-scale helper.
+
+CLIENT APPROACH AND VISIBILITY
+
+Zoom enters detail automatically; no townscape order or separate menu is needed.
+Approaching a visible settled tile gently follows its center. At 500-foot detail,
+the camera begins approaching an actual nearby hearth, so further zoom does not
+land on empty terrain hundreds of feet from the settlement. Manual panning
+cancels this assistance; zoom elsewhere preserves its pointer anchor.
+Buildings, streets and walkers are drawn only at the 50-foot and 5-foot levels.
+Macro settlement symbols remain markers, not miniature townscapes.
+Water uses the same uniform ocean tone as the space beyond the strategic chart;
+water hex-grid ink is suppressed. Fog continues to obscure unknown ground.
+
+SAMPLING, LIMITS, AND INPUTS
+
+All positions and dimensions use double feet; indices use long, with an explicit
+supported index range +/-2^50 to avoid undefined floating-to-integer conversions.
+Finite coordinates and positive finite viewport dimensions/pixel scales are
+required. Unrepresentably small viewports at huge origins are rejected.
+Invalid enum values, plots, dimensions, and indices throw argument exceptions.
+The geometry assumes a valid world with positive dimensions and Int32 plot IDs.
+
+VisibleCells preflights at most 4096 conservative hex-AABB candidates BEFORE
+returning the lazy enumeration; an over-budget viewport throws, never silently
+truncates. Use an appropriate coarser scale/restrict the viewport instead.
+Sloping-corner candidates not actually intersecting the viewport are omitted.
+There are no planet-sized child allocations or cached micro-state.
+
+TownscapeParts validates its view immediately; world content is read lazily.
+It uses a 16-foot viewport margin, tests city bounds first, and derives visible
+household row/column indices instead of scanning all houses for a close-up.
+It visits the settlement list (about 900 on the largest maps), not all households.
+Population must be 0..10000. A fully visible city has one house per Population
+unit (the prototype currently calls these households), and one illustrative
+walker for every fourth household, rounded up. Hearths are 30 x 35 feet on a
+64 x 72 foot layout beyond a reserved civic approach, starting 180 feet along
+the positive y direction; walkers are 2 x 5.5 feet. Walkers follow a repeating
+24-second local street path, seeded by world.Seed, city.Id, and household index.
+They are visual representatives, not simulated inhabitants or real-time units.
+Population growth can reflow the regular illustrative household layout.
+
+Only actual Granary, Market, and KitBuildings produce corresponding civic
+parts; queued projects do not. Granaries are 120 x 70 feet, markets 110 x 90,
+and heritage footprints 100 x 100. Kit names use the existing civilization
+catalog; heritage does not assert an unimplemented wonder or native effect.
+Local streets are 12-foot rectangles in household gaps. Existing Tile.Road flags
+produce 18-foot-wide east-west map connectors. These are illustrative road
+footprints, not claims about the pathfinder's graph or historical surveyed routes.
+Street rectangles clip their long dimension to the view; their IDs remain stable.
+Map roads have CityId/Owner -1. All other emitted parts inherit the real city ID
+and owner. A part's x/y is its footprint CENTER. Sizes are never screen pixels.
+
+Kinds understood by the renderer may include:
+    house, granary, market, heritage, road, park, wall, quay, water, fire,
+    person, hat, tree, resource, wonder
+This sampler currently emits house, granary, market, heritage, road, person, hat.
+The rest are reserved vocabulary, not invented gameplay buildings/features.
+Visibility switches/native presentation mappings are the client's responsibility.
+
+Every yielded footprint intersects the visible rectangle plus the small margin.
+Sampling never changes World, Settlement, Tile, Unit, population, or projects.
+For unchanged state, camera, and seconds, iteration order/values are deterministic.
+Time affects walkers/hats only; there is no mutable RNG or wall-clock access.
+World collections must not be concurrently mutated during enumeration.
+Townscapes are lazy, not artificially truncated. Broad city views can legitimately
+return many objects; the client should request them at an appropriate visual LOD.
+More than 4094 circumference-wide viewports are rejected to bound wrap copies.
+No editing, renderer, camera, persistence schema, or gameplay integration is owned
+by this module.

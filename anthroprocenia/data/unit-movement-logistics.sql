@@ -18,6 +18,23 @@ UPDATE Units SET BaseMoves = (
     WHERE original.UnitType = Units.UnitType
 );
 
+UPDATE Units SET BaseMoves = 2 WHERE UnitType IN (
+    SELECT original.UnitType FROM AnthroOriginalMovement original
+    JOIN AnthroCalendar calendar ON calendar.Age = original.Age
+    WHERE original.BaseMoves > 2 AND original.UnitType LIKE 'UNIT_ANTHRO_RESEARCH_%'
+) AND Domain = 'DOMAIN_LAND';
+
+DELETE FROM ProgressionTreeNodeUnlocks
+WHERE TargetType IN ('UNIT_ANTHRO_RAIDER', 'UNIT_ANTHRO_CLUBMAN');
+UPDATE Unit_Stats SET Combat = (SELECT Combat FROM Unit_Stats WHERE UnitType = 'UNIT_WARRIOR')
+WHERE UnitType = 'UNIT_ANTHRO_RAIDER' AND EXISTS (SELECT 1 FROM Unit_Stats WHERE UnitType = 'UNIT_WARRIOR');
+UPDATE Units SET CanTrain = 0, CanPurchase = 0 WHERE UnitType = 'UNIT_ANTHRO_CLUBMAN';
+
+INSERT OR IGNORE INTO TraitModifiers (TraitType, ModifierId)
+VALUES ('TRAIT_LEADER_MAJOR_CIV', 'MOD_ANTHRO_ROAD_MOVEMENT'),
+    ('TRAIT_LEADER_MINOR_CIV', 'MOD_ANTHRO_ROAD_MOVEMENT'),
+    ('TRAIT_LEADER_INDEPENDENT', 'MOD_ANTHRO_ROAD_MOVEMENT');
+
 -- The Caravan copies the already-scaled Weapons Shipment price at 27980.
 -- A ledger makes this discount exactly once, including repeated action execution.
 CREATE TABLE IF NOT EXISTS AnthroShipmentBeforeThirdCosts (

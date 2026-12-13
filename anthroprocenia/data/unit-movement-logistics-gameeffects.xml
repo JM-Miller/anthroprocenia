@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<GameEffects xmlns="GameEffects">
+  <Modifier id="MOD_ANTHRO_ROAD_MOVEMENT" collection="COLLECTION_PLAYER_UNITS" effect="EFFECT_UNIT_ADJUST_MOVEMENT">
+    <SubjectRequirements>
+      <Requirement type="REQUIREMENT_PLOT_HAS_ROUTE_TYPE">
+        <Argument name="RouteType">ROUTE_ROAD</Argument>
+      </Requirement>
+    </SubjectRequirements>
+    <Argument name="Amount">1</Argument>
+  </Modifier>
+</GameEffects>

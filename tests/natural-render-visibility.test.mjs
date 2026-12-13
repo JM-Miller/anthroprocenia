@@ -456,7 +456,7 @@ test('the real camera update hides natural paths before transforming and restore
     assert.equal(ctx.naturalMarkerGroup.style.display, 'none', 'no transform can expose the previous zoom geometry');
   } });
   Object.assign(ctx, {
-    syncCrowdVisibility() {}, syncTownVisibility() {}, syncTownCompass() {}, syncMapLabelVisibility() {}, hideHoverOutline() {}, applyLayerDepth() {}, clampMapPan() {},
+    syncCrowdVisibility() {}, syncTownVisibility() {}, syncTownCompass() {}, syncMapLabelVisibility() {}, hideHoverOutline() {}, applyLayerDepth() {}, clampMapPan() {}, syncMapEvents() {},
     syncFullscreenState() {}, LAYERS: [{ el: { style } }], natwLayer: { byAge: new Map(), spare: [] },
     mapFrame: null, viewTransformCss: () => 'scale(9.9)', measureArea: () => ({ x: 0, y: 0, w: 1000, h: 800 }),
     syncExpansionOverlay() {}, refreshSiteLabels() {}, pathPreview: {}, flagsActive: () => false, flagHits: [],
@@ -491,7 +491,7 @@ test('minimap resizing hides natural and islet paths until its new projection is
   } });
   const host = { getBoundingClientRect: () => ({ width: 200, height: 100 }) };
   Object.assign(ctx, {
-    miniMapHost: host, miniMapLayers: () => [{ parentNode: host, style }], updateMiniMapViewport() {},
+    miniMapHost: host, miniMapLayers: () => [{ parentNode: host, style }], updateMiniMapViewport() {}, LAYERS: [],
   });
   vm.runInContext(slice('applyMiniMapView'), ctx);
   ctx.applyMiniMapView();

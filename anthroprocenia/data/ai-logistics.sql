@@ -75,6 +75,38 @@ WHERE DefnId = 0 AND DefaultData = 'true'
   AND EXISTS (SELECT 1 FROM BehaviorTreeNodes n WHERE n.TreeName = TreeData.TreeName
     AND n.NodeId = TreeData.NodeId AND n.NodeType = 'Operation Form Army');
 
+-- FormationClass, not CoreClass, identifies the civilian berth (settlers are support).
+INSERT OR IGNORE INTO Tags (Tag, Category) VALUES
+  ('UNIT_CLASS_ANTHRO_AI_CARGO', 'UNIT_CLASS'),
+  ('UNIT_CLASS_ANTHRO_AI_CIVILIAN', 'UNIT_CLASS'),
+  ('UNIT_CLASS_ANTHRO_AI_CARRIER', 'UNIT_CLASS');
+INSERT OR IGNORE INTO TypeTags (Type, Tag)
+SELECT UnitType, 'UNIT_CLASS_ANTHRO_AI_CARRIER' FROM Units
+WHERE Domain = 'DOMAIN_LAND' AND EXISTS (SELECT 1 FROM TypeTags
+  WHERE Type = UnitType AND Tag = 'UNIT_CLASS_ARMY_COMMANDER');
+INSERT OR IGNORE INTO TypeTags (Type, Tag)
+SELECT UnitType, 'UNIT_CLASS_ANTHRO_AI_CIVILIAN' FROM Units
+WHERE Domain = 'DOMAIN_LAND' AND (FormationClass = 'FORMATION_CLASS_CIVILIAN' OR FoundCity = 1) AND Packable = 1
+  AND NOT EXISTS (SELECT 1 FROM TypeTags WHERE Type = UnitType
+    AND Tag IN ('UNIT_CLASS_COMMAND', 'UNIT_CLASS_TRADE_ROUTE'));
+INSERT OR IGNORE INTO TypeTags (Type, Tag)
+SELECT UnitType, 'UNIT_CLASS_ANTHRO_AI_CARGO' FROM Units
+WHERE Domain = 'DOMAIN_LAND' AND Packable = 1 AND (FormationClass = 'FORMATION_CLASS_LAND_COMBAT'
+    OR EXISTS (SELECT 1 FROM TypeTags WHERE Type = UnitType AND Tag = 'UNIT_CLASS_ANTHRO_AI_CIVILIAN'))
+  AND NOT EXISTS (SELECT 1 FROM TypeTags WHERE Type = UnitType AND Tag = 'UNIT_CLASS_COMMAND');
+INSERT INTO TreeData (TreeName, NodeId, DefnId, DefaultData)
+SELECT n.TreeName, n.NodeId, 2, 'UNIT_CLASS_ANTHRO_AI_CARGO' FROM BehaviorTreeNodes n
+WHERE n.NodeType = 'Operation Form Army'
+  AND n.TreeName IN ('Settle New Town', 'Simple City Assault', 'Minor Power Assault')
+  AND NOT EXISTS (SELECT 1 FROM TreeData d WHERE d.TreeName = n.TreeName
+    AND d.NodeId = n.NodeId AND d.DefnId = 2);
+-- Provisions march with assault armies instead of waiting loose beside the depot.
+INSERT INTO OpTeamRequirements (TeamName, ClassTag, MinNumber, MaxNumber)
+SELECT t.TeamName, 'UNIT_CLASS_ANTHRO_AI_SHIPMENT', 0, 2 FROM AiOperationTeams t
+WHERE t.OperationName IN ('Attack Enemy City', 'Attack Enemy Large City')
+  AND NOT EXISTS (SELECT 1 FROM OpTeamRequirements r WHERE r.TeamName = t.TeamName
+    AND r.ClassTag = 'UNIT_CLASS_ANTHRO_AI_SHIPMENT');
+
 -- Add native formation to the coastal-defense tree, which otherwise only moves
 -- and attacks with recruited ships. Node IDs and jumps follow the shipped tree.
 INSERT INTO BehaviorTreeNodes (TreeName, NodeId, NodeType)
@@ -133,3 +165,35 @@ SELECT 'Anthro Supply Depot', d.NodeId, d.DefnId, d.DefaultData FROM AnthroSuppl
 WHERE NOT EXISTS (SELECT 1 FROM TreeData t WHERE t.TreeName = 'Anthro Supply Depot'
   AND t.NodeId = d.NodeId AND t.DefnId = d.DefnId);
 DROP TABLE AnthroSupplyData;
+
+-- A small fallback for idle civilians near an owned city. Native recruitment
+-- may neither build units nor steal them from a founding or other operation.
+INSERT OR IGNORE INTO AiOperationTypes (OperationType) VALUES ('ANTHRO_CIVILIAN_BOARDING');
+INSERT OR IGNORE INTO BehaviorTrees (TreeName) VALUES ('Anthro Civilian Boarding');
+INSERT OR IGNORE INTO AiTeams (TeamName) VALUES ('Anthro Civilian Boarding');
+INSERT OR IGNORE INTO AiOperationDefs
+  (OperationName, OperationType, TargetType, BehaviorTree, SelfStart, Priority,
+   MustHaveUnits, MaxTargetDistInRegion, MaxTargetDistInArea, MaxTargetDistInWorld)
+VALUES ('Anthro Civilian Boarding', 'ANTHRO_CIVILIAN_BOARDING', 'TARGET_MY_CITY',
+  'Anthro Civilian Boarding', 1, 1, 2, 2, 2, 0);
+INSERT OR IGNORE INTO AllowedOperations (ListType, OperationDef)
+VALUES ('Major Civ Operations', 'Anthro Civilian Boarding');
+INSERT OR IGNORE INTO AiOperationTeams
+  (OperationName, TeamName, InitialStrengthAdvantage, OngoingStrengthAdvantage, MinUnits, MaxUnits)
+VALUES ('Anthro Civilian Boarding', 'Anthro Civilian Boarding', -1, 0, 2, 2);
+INSERT OR IGNORE INTO OpTeamRequirements (TeamName, ClassTag, MinNumber, MaxNumber) VALUES
+  ('Anthro Civilian Boarding', 'UNIT_CLASS_ANTHRO_AI_CARRIER', 1, 1),
+  ('Anthro Civilian Boarding', 'UNIT_CLASS_ANTHRO_AI_CIVILIAN', 1, 1);
+INSERT INTO AiFavoredItems (ListType, Item, Value)
+SELECT 'BaseOperationsLimits', 'ANTHRO_CIVILIAN_BOARDING', 2 WHERE NOT EXISTS
+  (SELECT 1 FROM AiFavoredItems WHERE ListType='BaseOperationsLimits' AND Item='ANTHRO_CIVILIAN_BOARDING');
+WITH nodes(id, kind, jump) AS (VALUES (0,'Sequence',3),(1,'Operation Recruit Units',0),(2,'Operation Form Army',0))
+INSERT INTO BehaviorTreeNodes (TreeName, NodeId, NodeType, JumpTo)
+SELECT 'Anthro Civilian Boarding', id, kind, jump FROM nodes WHERE NOT EXISTS
+  (SELECT 1 FROM BehaviorTreeNodes WHERE TreeName='Anthro Civilian Boarding' AND NodeId=nodes.id);
+WITH params(node, param, value) AS (VALUES
+  (1,0,'false'),(1,1,'2'),(1,2,'false'),(1,3,'2'),(1,4,'false'),
+  (2,0,'false'),(2,1,'UNIT_CLASS_ANTHRO_AI_CARRIER'),(2,2,'UNIT_CLASS_ANTHRO_AI_CIVILIAN'))
+INSERT INTO TreeData (TreeName, NodeId, DefnId, DefaultData)
+SELECT 'Anthro Civilian Boarding', node, param, value FROM params WHERE NOT EXISTS
+  (SELECT 1 FROM TreeData WHERE TreeName='Anthro Civilian Boarding' AND NodeId=node AND DefnId=param);

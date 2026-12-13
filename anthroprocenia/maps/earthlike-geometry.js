@@ -132,12 +132,12 @@ function components(plots, neighbors) {
   return result.sort((a, b) => b.length - a.length);
 }
 
-export function repairEarthlikeSeas(terrain, width, height, coast, ocean, isLand, protectedLand = new Set()) {
+export function repairEarthlikeSeas(terrain, width, height, coast, ocean, isLand, protectedLand = new Set(), lakes = new Set()) {
   const neighbors = plot => earthlikeNeighbors(plot, width, height);
-  const waters = components(terrain.flatMap((value, i) => isLand(value) ? [] : [i]), neighbors);
+  const waters = components(terrain.flatMap((value, i) => isLand(value) || lakes.has(i) ? [] : [i]), neighbors);
   const outside = new Set(waters[0] || []), passages = [];
   for (const sea of waters.slice(1)) {
-    const path = shortestPath(sea, plot => outside.has(plot), neighbors, plot => !protectedLand.has(plot));
+    const path = shortestPath(sea, plot => outside.has(plot), neighbors, plot => !protectedLand.has(plot) && !lakes.has(plot));
     if (!path.length) throw new Error('Earthlike: no unprotected marine outlet.');
     for (const plot of [...sea, ...path]) { terrain[plot] = coast; outside.add(plot); }
     passages.push({ sea, path });
@@ -173,7 +173,7 @@ export function repairEarthlikeLakes(nativeTerrain, topology, { coast, ocean, is
   for (const lake of lakes) {
     const proposal = [...terrain];
     for (const plot of lake) proposal[plot] = coast;
-    repairEarthlikeSeas(proposal, width, height, coast, ocean, isLand, topology.protectedLand);
+    repairEarthlikeSeas(proposal, width, height, coast, ocean, isLand, topology.protectedLand, topology.lakes);
     // Marine outlets must not turn a peninsula into a detached continent.
     const connected = topology.layout.subgroups.every(child => {
       const plots = proposal.flatMap((value, plot) =>
@@ -187,6 +187,7 @@ export function repairEarthlikeLakes(nativeTerrain, topology, { coast, ocean, is
       rejected++;
     }
   }
+  for (const plot of topology.oceanSeparators) terrain[plot] = ocean;
   return { terrain, retained, rejected };
 }
 
@@ -195,6 +196,11 @@ export function sculptEarthlike(layout, nativeTiles, cellAt, types) {
   const neighbors = plot => earthlikeNeighbors(plot, width, height);
   const terrain = new Array(width * height), subgroups = new Array(terrain.length).fill(0);
   const owners = new Array(terrain.length).fill(-1), protectedLand = new Set(), protectedWater = new Set();
+  const oceanSeparators = new Set(), lakes = new Set();
+  for (const x of [0, Math.round(width * 0.43)]) for (let y = 0; y < height; y++) {
+    oceanSeparators.add(y * width + x);
+    for (const dx of [-1, 0, 1]) protectedWater.add(y * width + (x + dx + width) % width);
+  }
   const putLand = (plot, child) => {
     subgroups[plot] = child;
     terrain[plot] = isLand(nativeTiles[plot].terrainType) ? nativeTiles[plot].terrainType : flat;
@@ -205,7 +211,7 @@ export function sculptEarthlike(layout, nativeTiles, cellAt, types) {
     const region = cellAt(x, y);
     const child = earthlikeSubgroupAt(layout, x, y, region?.cell?.site?.id ?? region?.id ?? 0);
     terrain[plot] = ocean;
-    if (child) putLand(plot, child);
+    if (child && !protectedWater.has(plot)) putLand(plot, child);
   }
   // Keep the large body of each envelope; Voronoi fringe pixels aren't islands.
   for (const child of layout.subgroups) {
@@ -336,6 +342,13 @@ export function sculptEarthlike(layout, nativeTiles, cellAt, types) {
     }
   }
   repairEarthlikeSeas(terrain, width, height, coast, ocean, isLand, protectedLand);
+  for (const plot of oceanSeparators) terrain[plot] = ocean;
+  const lake = terrain.findIndex((value, plot) => isLand(value) && !protectedLand.has(plot) &&
+    subgroups[plot] > 0 && neighbors(plot).length === 6 &&
+    neighbors(plot).every(next => isLand(terrain[next]) && subgroups[next] === subgroups[plot]));
+  if (lake < 0) throw new Error('Earthlike: no enclosed freshwater habitat.');
+  putWater(lake); lakes.add(lake); protectedWater.add(lake);
+  for (const next of neighbors(lake)) protectedLand.add(next);
   for (let plot = 0; plot < terrain.length; plot++) {
     if (subgroups[plot] && isLand(terrain[plot])) owners[plot] = layout.subgroups[subgroups[plot] - 1].worldId;
     else if (!isLand(terrain[plot])) {
@@ -345,6 +358,6 @@ export function sculptEarthlike(layout, nativeTiles, cellAt, types) {
       }
     }
   }
-  return { terrain, owners, subgroups, seas, chains, links,
+  return { terrain, owners, subgroups, seas, chains, links, oceanSeparators, lakes,
     mainlandDistance: mainland.distance, protectedLand, protectedWater, layout };
 }

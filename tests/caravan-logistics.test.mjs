@@ -50,6 +50,13 @@ test('acceptance oracle combines different Supply Lines but not cargo in unrelat
   assert.equal(requestedCaravanMovement(0, [a, b, fleet, ...caravans, target], distance).get('0:7'), 3);
 });
 
+test('movement audit retains fast-unit baselines and adds road allowance only on roads', () => {
+  const fast = { ...unit(1, 'FIELD_SLINGERS', 0), baseMoves: 2, onRoad: true };
+  assert.equal(requestedCaravanMovement(0, [fast], distance).get('0:1'), 3);
+  fast.onRoad = false;
+  assert.equal(requestedCaravanMovement(0, [fast], distance).get('0:1'), 2);
+});
+
 test('starting-state proof rejects loose, foreign, dead, missing and duplicate provisions for human and AI owners', () => {
   for (const owner of [0, 1]) {
     const commander = unit(1, 'SUPPLY', 0, true, owner);
@@ -82,9 +89,10 @@ test('runtime audit checks every major civ and reports native failure without UI
   Object.assign(context, {
     Game: { turn: 1, age: 0 }, Configuration: { getGame: () => ({ isNetworkMultiplayer: false }) },
     Players: { getAliveMajorIds: () => [0, 1], get: () => player },
-    Units: { get: id => nativeUnits.get(id) }, GameInfo: { Units: { lookup: type => ({ UnitType: type }) } },
+    Units: { get: id => nativeUnits.get(id) }, GameInfo: { Units: { lookup: type => ({ UnitType: type, BaseMoves: 1 }) },
+      Routes: { lookup: () => null } },
     Armies: { get: () => ({ getUnitIds: () => [] }) },
-    GameplayMap: { getPlotDistance: (ax, ay, bx, by) => Math.abs(ax - bx) }
+    GameplayMap: { getPlotDistance: (ax, ay, bx, by) => Math.abs(ax - bx), getRouteType: () => -1 }
   });
   events.get('GameStarted')();
   assert.equal(lines.filter(line => line.includes('packed starting convoy NOT verified')).length, 2);

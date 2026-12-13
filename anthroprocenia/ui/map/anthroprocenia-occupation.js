@@ -2,8 +2,9 @@
  * Recorder integration: collectOccupationCities consumes the city objects from
  * player.Cities.getCities() and GameplayMap, not guessed city occupation methods.
  * Native base-standard/ui/diplomacy-peace-deal/panel-diplomacy-peace-deal.js
- * defines occupation as originalOwner != owner, excluding
+ * identifies captured settlements by originalOwner != owner, excluding
  * mostRecentTranseferType == CityTransferTypes.BY_INCORPORATE_CITY_STATE (native spelling).
+ * Stripes last only through Happiness.hasUnrest, the native purchase restriction.
  * ui/lenses/layer/city-borders-layer.js uses city.getPurchasedPlots() for territory.
  *
  * Persist updateOccupationState's complete JSON result on EVERY player frame,
@@ -68,7 +69,7 @@ export function collectOccupationCities({ cities, map, localPlayerID, cityTransf
     }
     observations.push({
       originalOwner: city.originalOwner, owner: city.owner,
-      occupied: city.originalOwner !== city.owner &&
+      occupied: city.Happiness?.hasUnrest === true && city.originalOwner !== city.owner &&
         city.mostRecentTranseferType !== cityTransferTypes.BY_INCORPORATE_CITY_STATE,
       plots,
     });

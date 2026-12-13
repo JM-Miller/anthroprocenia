@@ -212,7 +212,7 @@ test('population follows health, strength, pillage and settlement damage through
 test('the recorder saves pillaged constructibles and unit strength bonuses', () => {
   assert.match(recorder, /if \(con\.damaged\)/);
   assert.match(recorder, /dmg = damagedDelta\(snapshot\)/);
-  assert.match(recorder, /JSON\.stringify\(\{ t: turn, s: snapshot \? 1 : 0, terr, bld, dmg, set, vis, won \}\)/);
+  assert.match(recorder, /JSON\.stringify\(\{ t: turn, s: snapshot \? 1 : 0, terr, bld, dmg, set, vis, won, dis, forts \}\)/);
   assert.match(recorder, /prevDamaged = baseDamaged/);
   assert.match(recorder, /baseDamaged = prevDamaged/);
   assert.match(recorder, /result\.s = bonus/);

@@ -18,3 +18,6 @@ node_modules/
 
 /reference_material/
 /.venv-narration/
+/Standalone/**/bin/
+/Standalone/**/obj/
+/Standalone/dist/

@@ -91,6 +91,9 @@
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_ORINOCO">
       <Text>Play as Orinoco in the immediately preceding Age.</Text>
     </Row>
+    <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_OSHARA">
+      <Text>Play as Oshara in the immediately preceding Age.</Text>
+    </Row>
     <Row Tag="LOC_ANTHRO_PREDECESSOR_CIVILIZATION_ANTHRO_PAPAL_STATES">
       <Text>Play as Papacy in the immediately preceding Age.</Text>
     </Row>

@@ -44,6 +44,10 @@ export function planDuplicateStarts(players, neighbors, valid, fertility, fallba
 function clusterDuplicateStarts() {
   // Authored maps retain their own TSL placement and alternate homelands.
   if (Configuration.getMapValue('MapName')) return;
+  const script = Configuration.getMapValue('Script');
+  const historical = Configuration.getMapValue('CivilizationTSL');
+  if (String(script).includes('anthro-earthlike-voronoi.js') &&
+      historical !== false && historical !== 0 && historical !== '0') return;
   const width = GameplayMap.getGridWidth(), height = GameplayMap.getGridHeight();
   const players = Players.getAliveMajorIds().slice().sort((a, b) => a - b).map(id => ({
     id, civilization: Players.get(id).civilizationType, plot: StartPositioner.getStartPosition(id),

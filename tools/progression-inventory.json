@@ -96,6 +96,14 @@
       "base_cost_total": 1360,
       "mastery_cost_weight": 740
     },
+    "TREE_ANTHRO_OSHARA": {
+      "age": "AGE_ANTIQUITY",
+      "system": "SYSTEM_CULTURE",
+      "original_nodes": 6,
+      "expanded_nodes": 18,
+      "base_cost_total": 1360,
+      "mastery_cost_weight": 740
+    },
     "TREE_ANTHRO_PICTISH": {
       "age": "AGE_ANTIQUITY",
       "system": "SYSTEM_CULTURE",
@@ -697,6 +705,14 @@
       "mastery_cost_weight": 14805
     },
     "TREE_ANTHRO_AFGHANISTAN": {
+      "age": "AGE_MODERN",
+      "system": "SYSTEM_CULTURE",
+      "original_nodes": 6,
+      "expanded_nodes": 18,
+      "base_cost_total": 13600,
+      "mastery_cost_weight": 7400
+    },
+    "TREE_ANTHRO_APACHE": {
       "age": "AGE_MODERN",
       "system": "SYSTEM_CULTURE",
       "original_nodes": 6,
@@ -2465,6 +2481,126 @@
       "IconString": "cult_anthro_orinoco",
       "Name": "LOC_NODE_ANTHRO_ORINOCO_6_NAME",
       "ProgressionTree": "TREE_ANTHRO_ORINOCO",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 3,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_OSHARA_1",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 100,
+      "Description": "LOC_NODE_ANTHRO_OSHARA_1_DESCRIPTION",
+      "IconString": "cult_anthro_oshara",
+      "Name": "LOC_NODE_ANTHRO_OSHARA_1_NAME",
+      "ProgressionTree": "TREE_ANTHRO_OSHARA",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 0,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_OSHARA_2",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 160,
+      "Description": "LOC_NODE_ANTHRO_OSHARA_2_DESCRIPTION",
+      "IconString": "cult_anthro_oshara",
+      "Name": "LOC_NODE_ANTHRO_OSHARA_2_NAME",
+      "ProgressionTree": "TREE_ANTHRO_OSHARA",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_OSHARA_3",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 160,
+      "Description": "LOC_NODE_ANTHRO_OSHARA_3_DESCRIPTION",
+      "IconString": "cult_anthro_oshara",
+      "Name": "LOC_NODE_ANTHRO_OSHARA_3_NAME",
+      "ProgressionTree": "TREE_ANTHRO_OSHARA",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_OSHARA_4",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 260,
+      "Description": "LOC_NODE_ANTHRO_OSHARA_4_DESCRIPTION",
+      "IconString": "cult_anthro_oshara",
+      "Name": "LOC_NODE_ANTHRO_OSHARA_4_NAME",
+      "ProgressionTree": "TREE_ANTHRO_OSHARA",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_OSHARA_5",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 260,
+      "Description": "LOC_NODE_ANTHRO_OSHARA_5_DESCRIPTION",
+      "IconString": "cult_anthro_oshara",
+      "Name": "LOC_NODE_ANTHRO_OSHARA_5_NAME",
+      "ProgressionTree": "TREE_ANTHRO_OSHARA",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_ANTIQUITY",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_OSHARA_6",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 420,
+      "Description": "LOC_NODE_ANTHRO_OSHARA_6_DESCRIPTION",
+      "IconString": "cult_anthro_oshara",
+      "Name": "LOC_NODE_ANTHRO_OSHARA_6_NAME",
+      "ProgressionTree": "TREE_ANTHRO_OSHARA",
       "Repeatable": 0,
       "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
       "RepeatableCostProgressionParam1": 0,
@@ -11435,6 +11571,126 @@
       "SystemType": "SYSTEM_CULTURE"
     },
     {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_APACHE_1",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 1000,
+      "Description": "LOC_NODE_ANTHRO_APACHE_1_DESCRIPTION",
+      "IconString": "cult_anthro_apache",
+      "Name": "LOC_NODE_ANTHRO_APACHE_1_NAME",
+      "ProgressionTree": "TREE_ANTHRO_APACHE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 0,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_MODERN",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_APACHE_2",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 1600,
+      "Description": "LOC_NODE_ANTHRO_APACHE_2_DESCRIPTION",
+      "IconString": "cult_anthro_apache",
+      "Name": "LOC_NODE_ANTHRO_APACHE_2_NAME",
+      "ProgressionTree": "TREE_ANTHRO_APACHE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_MODERN",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_APACHE_3",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 1600,
+      "Description": "LOC_NODE_ANTHRO_APACHE_3_DESCRIPTION",
+      "IconString": "cult_anthro_apache",
+      "Name": "LOC_NODE_ANTHRO_APACHE_3_NAME",
+      "ProgressionTree": "TREE_ANTHRO_APACHE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 1,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_MODERN",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_APACHE_4",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 2600,
+      "Description": "LOC_NODE_ANTHRO_APACHE_4_DESCRIPTION",
+      "IconString": "cult_anthro_apache",
+      "Name": "LOC_NODE_ANTHRO_APACHE_4_NAME",
+      "ProgressionTree": "TREE_ANTHRO_APACHE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 0,
+      "AgeType": "AGE_MODERN",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_APACHE_5",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 2600,
+      "Description": "LOC_NODE_ANTHRO_APACHE_5_DESCRIPTION",
+      "IconString": "cult_anthro_apache",
+      "Name": "LOC_NODE_ANTHRO_APACHE_5_NAME",
+      "ProgressionTree": "TREE_ANTHRO_APACHE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 2,
+      "UILayoutRow": 2,
+      "AgeType": "AGE_MODERN",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
+      "ProgressionTreeNodeType": "NODE_ANTHRO_APACHE_6",
+      "CanBoost": 1,
+      "CanSteal": 1,
+      "CivInjectedIcon": 0,
+      "CivInjectedName": null,
+      "Cost": 4200,
+      "Description": "LOC_NODE_ANTHRO_APACHE_6_DESCRIPTION",
+      "IconString": "cult_anthro_apache",
+      "Name": "LOC_NODE_ANTHRO_APACHE_6_NAME",
+      "ProgressionTree": "TREE_ANTHRO_APACHE",
+      "Repeatable": 0,
+      "RepeatableCostProgressionModel": "NO_PROGRESSION_MODEL",
+      "RepeatableCostProgressionParam1": 0,
+      "StartingUnlockDepth": -1,
+      "UILayoutColumn": 3,
+      "UILayoutRow": 1,
+      "AgeType": "AGE_MODERN",
+      "SystemType": "SYSTEM_CULTURE"
+    },
+    {
       "ProgressionTreeNodeType": "NODE_ANTHRO_ASHANTI_1",
       "CanBoost": 1,
       "CanSteal": 1,
@@ -18462,6 +18718,180 @@
       "policies": [
         "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_6_2_1",
         "TRADITION_ANTHRO_EXP_ANTHRO_ORINOCO_6_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_OSHARA_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_1",
+      "tree": "TREE_ANTHRO_OSHARA",
+      "age": "antiquity",
+      "cost": 33,
+      "name": "Seasonal Rounds: Seed Stewardship",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_OSHARA_2",
+      "yield": "FOOD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_1_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_OSHARA_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_2",
+      "tree": "TREE_ANTHRO_OSHARA",
+      "age": "antiquity",
+      "cost": 33,
+      "name": "Seasonal Rounds: Harvest Agreements",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_OSHARA_2",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_1_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_OSHARA_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_1",
+      "tree": "TREE_ANTHRO_OSHARA",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Twined Baskets and Sandals: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_OSHARA_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_OSHARA_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_2",
+      "tree": "TREE_ANTHRO_OSHARA",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Twined Baskets and Sandals: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_OSHARA_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_2_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_OSHARA_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_1",
+      "tree": "TREE_ANTHRO_OSHARA",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Seed Grinding: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_OSHARA_2",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_OSHARA_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_2",
+      "tree": "TREE_ANTHRO_OSHARA",
+      "age": "antiquity",
+      "cost": 53,
+      "name": "Seed Grinding: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_OSHARA_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_3_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_OSHARA_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_1",
+      "tree": "TREE_ANTHRO_OSHARA",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "Atlatl and Dart: Craft Apprenticeships",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_OSHARA_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_4_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_OSHARA_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_2",
+      "tree": "TREE_ANTHRO_OSHARA",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "Atlatl and Dart: Works Councils",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_OSHARA_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_4_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_OSHARA_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_1",
+      "tree": "TREE_ANTHRO_OSHARA",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "First Maize Gardens: Seed Stewardship",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_OSHARA_2",
+      "yield": "FOOD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_5_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_OSHARA_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_2",
+      "tree": "TREE_ANTHRO_OSHARA",
+      "age": "antiquity",
+      "cost": 86,
+      "name": "First Maize Gardens: Harvest Agreements",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_OSHARA_2",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_5_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_OSHARA_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_1",
+      "tree": "TREE_ANTHRO_OSHARA",
+      "age": "antiquity",
+      "cost": 140,
+      "name": "Winter Gatherings: Recitation Houses",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_OSHARA_1",
+      "yield": "CULTURE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_OSHARA_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_2",
+      "tree": "TREE_ANTHRO_OSHARA",
+      "age": "antiquity",
+      "cost": 140,
+      "name": "Winter Gatherings: Patronage Assemblies",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_OSHARA_1",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_OSHARA_6_2_2"
       ]
     },
     {
@@ -31307,6 +31737,180 @@
       ]
     },
     {
+      "original": "NODE_ANTHRO_APACHE_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_1_1",
+      "tree": "TREE_ANTHRO_APACHE",
+      "age": "modern",
+      "cost": 333,
+      "name": "Mountain Homelands: Recitation Houses",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_APACHE_2",
+      "yield": "CULTURE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_1_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_APACHE_1",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_1_2",
+      "tree": "TREE_ANTHRO_APACHE",
+      "age": "modern",
+      "cost": 333,
+      "name": "Mountain Homelands: Patronage Assemblies",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_APACHE_2",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_1_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_APACHE_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_2_1",
+      "tree": "TREE_ANTHRO_APACHE",
+      "age": "modern",
+      "cost": 533,
+      "name": "Coiled Basketry: Recitation Houses",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_APACHE_1",
+      "yield": "CULTURE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_APACHE_2",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_2_2",
+      "tree": "TREE_ANTHRO_APACHE",
+      "age": "modern",
+      "cost": 533,
+      "name": "Coiled Basketry: Patronage Assemblies",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_APACHE_1",
+      "yield": "HAPPINESS",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_2_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_APACHE_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_3_1",
+      "tree": "TREE_ANTHRO_APACHE",
+      "age": "modern",
+      "cost": 533,
+      "name": "Mescal Harvest: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_APACHE_2",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_APACHE_3",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_3_2",
+      "tree": "TREE_ANTHRO_APACHE",
+      "age": "modern",
+      "cost": 533,
+      "name": "Mescal Harvest: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_APACHE_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_3_2_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_APACHE_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_4_1",
+      "tree": "TREE_ANTHRO_APACHE",
+      "age": "modern",
+      "cost": 866,
+      "name": "Nant'an Leadership: Craft Apprenticeships",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_APACHE_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_4_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_APACHE_4",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_4_2",
+      "tree": "TREE_ANTHRO_APACHE",
+      "age": "modern",
+      "cost": 866,
+      "name": "Nant'an Leadership: Works Councils",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_APACHE_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_4_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_APACHE_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_5_1",
+      "tree": "TREE_ANTHRO_APACHE",
+      "age": "modern",
+      "cost": 866,
+      "name": "Stock Associations: Merchant Ledgers",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_APACHE_2",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_5_1_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_APACHE_5",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_5_2",
+      "tree": "TREE_ANTHRO_APACHE",
+      "age": "modern",
+      "cost": 866,
+      "name": "Stock Associations: Exchange Arbitration",
+      "depth": 1,
+      "building": "BUILDING_ANTHRO_APACHE_2",
+      "yield": "CULTURE",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_5_2_1"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_APACHE_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_6_1",
+      "tree": "TREE_ANTHRO_APACHE",
+      "age": "modern",
+      "cost": 1400,
+      "name": "Enduring Nations: Craft Apprenticeships",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_APACHE_1",
+      "yield": "PRODUCTION",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_1_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_1_2"
+      ]
+    },
+    {
+      "original": "NODE_ANTHRO_APACHE_6",
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_6_2",
+      "tree": "TREE_ANTHRO_APACHE",
+      "age": "modern",
+      "cost": 1400,
+      "name": "Enduring Nations: Works Councils",
+      "depth": 2,
+      "building": "BUILDING_ANTHRO_APACHE_1",
+      "yield": "GOLD",
+      "policies": [
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_2_1",
+        "TRADITION_ANTHRO_EXP_ANTHRO_APACHE_6_2_2"
+      ]
+    },
+    {
       "original": "NODE_ANTHRO_ASHANTI_1",
       "node": "NODE_ANTHRO_EXP_ANTHRO_ASHANTI_1_1",
       "tree": "TREE_ANTHRO_ASHANTI",
@@ -39032,6 +39636,36 @@
       140,
       140
     ],
+    "NODE_ANTHRO_OSHARA_1": [
+      34,
+      33,
+      33
+    ],
+    "NODE_ANTHRO_OSHARA_2": [
+      54,
+      53,
+      53
+    ],
+    "NODE_ANTHRO_OSHARA_3": [
+      54,
+      53,
+      53
+    ],
+    "NODE_ANTHRO_OSHARA_4": [
+      88,
+      86,
+      86
+    ],
+    "NODE_ANTHRO_OSHARA_5": [
+      88,
+      86,
+      86
+    ],
+    "NODE_ANTHRO_OSHARA_6": [
+      140,
+      140,
+      140
+    ],
     "NODE_ANTHRO_PICTISH_1": [
       34,
       33,
@@ -41272,6 +41906,36 @@
       1400,
       1400
     ],
+    "NODE_ANTHRO_APACHE_1": [
+      334,
+      333,
+      333
+    ],
+    "NODE_ANTHRO_APACHE_2": [
+      534,
+      533,
+      533
+    ],
+    "NODE_ANTHRO_APACHE_3": [
+      534,
+      533,
+      533
+    ],
+    "NODE_ANTHRO_APACHE_4": [
+      868,
+      866,
+      866
+    ],
+    "NODE_ANTHRO_APACHE_5": [
+      868,
+      866,
+      866
+    ],
+    "NODE_ANTHRO_APACHE_6": [
+      1400,
+      1400,
+      1400
+    ],
     "NODE_ANTHRO_ASHANTI_1": [
       334,
       333,
@@ -42583,6 +43247,30 @@
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ALMOHADS_6_2"
     },
     {
+      "node": "NODE_ANTHRO_APACHE_1",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_APACHE_1_2"
+    },
+    {
+      "node": "NODE_ANTHRO_APACHE_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_APACHE_2_2"
+    },
+    {
+      "node": "NODE_ANTHRO_APACHE_3",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_APACHE_3_2"
+    },
+    {
+      "node": "NODE_ANTHRO_APACHE_4",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_APACHE_4_2"
+    },
+    {
+      "node": "NODE_ANTHRO_APACHE_5",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_APACHE_5_2"
+    },
+    {
+      "node": "NODE_ANTHRO_APACHE_6",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_APACHE_6_2"
+    },
+    {
       "node": "NODE_ANTHRO_ASHANTI_1",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ASHANTI_1_2"
     },
@@ -43061,6 +43749,54 @@
     {
       "node": "NODE_ANTHRO_EXP_ANTHRO_ALMOHADS_6_2",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ALMOHADS_6_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_1_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_APACHE_1_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_2_1",
+      "prerequisite": "NODE_ANTHRO_APACHE_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_2_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_APACHE_2_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_3_1",
+      "prerequisite": "NODE_ANTHRO_APACHE_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_3_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_APACHE_3_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_4_1",
+      "prerequisite": "NODE_ANTHRO_APACHE_2"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_4_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_APACHE_4_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_5_1",
+      "prerequisite": "NODE_ANTHRO_APACHE_3"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_5_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_APACHE_5_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_6_1",
+      "prerequisite": "NODE_ANTHRO_APACHE_4"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_6_1",
+      "prerequisite": "NODE_ANTHRO_APACHE_5"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_APACHE_6_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_APACHE_6_1"
     },
     {
       "node": "NODE_ANTHRO_EXP_ANTHRO_ASHANTI_1_2",
@@ -44933,6 +45669,54 @@
     {
       "node": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_6_2",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_6_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_1",
+      "prerequisite": "NODE_ANTHRO_OSHARA_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_1",
+      "prerequisite": "NODE_ANTHRO_OSHARA_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_1",
+      "prerequisite": "NODE_ANTHRO_OSHARA_2"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_1",
+      "prerequisite": "NODE_ANTHRO_OSHARA_3"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_1"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_1",
+      "prerequisite": "NODE_ANTHRO_OSHARA_4"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_1",
+      "prerequisite": "NODE_ANTHRO_OSHARA_5"
+    },
+    {
+      "node": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_1"
     },
     {
       "node": "NODE_ANTHRO_EXP_ANTHRO_PAPAL_STATES_1_2",
@@ -50191,6 +50975,30 @@
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_ORINOCO_6_2"
     },
     {
+      "node": "NODE_ANTHRO_OSHARA_1",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_2"
+    },
+    {
+      "node": "NODE_ANTHRO_OSHARA_2",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_2"
+    },
+    {
+      "node": "NODE_ANTHRO_OSHARA_3",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_2"
+    },
+    {
+      "node": "NODE_ANTHRO_OSHARA_4",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_2"
+    },
+    {
+      "node": "NODE_ANTHRO_OSHARA_5",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_2"
+    },
+    {
+      "node": "NODE_ANTHRO_OSHARA_6",
+      "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_2"
+    },
+    {
       "node": "NODE_ANTHRO_PAPAL_STATES_1",
       "prerequisite": "NODE_ANTHRO_EXP_ANTHRO_PAPAL_STATES_1_2"
     },
@@ -53113,6 +53921,78 @@
       "row": 3
     },
     "NODE_ANTHRO_ORINOCO_6": {
+      "column": 11,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_1": {
+      "column": 0,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_OSHARA_1_2": {
+      "column": 1,
+      "row": 3
+    },
+    "NODE_ANTHRO_OSHARA_1": {
+      "column": 2,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_1": {
+      "column": 3,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_OSHARA_2_2": {
+      "column": 4,
+      "row": 0
+    },
+    "NODE_ANTHRO_OSHARA_2": {
+      "column": 5,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_1": {
+      "column": 3,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_OSHARA_3_2": {
+      "column": 4,
+      "row": 6
+    },
+    "NODE_ANTHRO_OSHARA_3": {
+      "column": 5,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_1": {
+      "column": 6,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_OSHARA_4_2": {
+      "column": 7,
+      "row": 0
+    },
+    "NODE_ANTHRO_OSHARA_4": {
+      "column": 8,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_1": {
+      "column": 6,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_OSHARA_5_2": {
+      "column": 7,
+      "row": 6
+    },
+    "NODE_ANTHRO_OSHARA_5": {
+      "column": 8,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_1": {
+      "column": 9,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_OSHARA_6_2": {
+      "column": 10,
+      "row": 3
+    },
+    "NODE_ANTHRO_OSHARA_6": {
       "column": 11,
       "row": 3
     },
@@ -58489,6 +59369,78 @@
       "row": 3
     },
     "NODE_ANTHRO_AFGHANISTAN_6": {
+      "column": 11,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_APACHE_1_1": {
+      "column": 0,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_APACHE_1_2": {
+      "column": 1,
+      "row": 3
+    },
+    "NODE_ANTHRO_APACHE_1": {
+      "column": 2,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_APACHE_2_1": {
+      "column": 3,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_APACHE_2_2": {
+      "column": 4,
+      "row": 0
+    },
+    "NODE_ANTHRO_APACHE_2": {
+      "column": 5,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_APACHE_3_1": {
+      "column": 3,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_APACHE_3_2": {
+      "column": 4,
+      "row": 6
+    },
+    "NODE_ANTHRO_APACHE_3": {
+      "column": 5,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_APACHE_4_1": {
+      "column": 6,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_APACHE_4_2": {
+      "column": 7,
+      "row": 0
+    },
+    "NODE_ANTHRO_APACHE_4": {
+      "column": 8,
+      "row": 0
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_APACHE_5_1": {
+      "column": 6,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_APACHE_5_2": {
+      "column": 7,
+      "row": 6
+    },
+    "NODE_ANTHRO_APACHE_5": {
+      "column": 8,
+      "row": 6
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_APACHE_6_1": {
+      "column": 9,
+      "row": 3
+    },
+    "NODE_ANTHRO_EXP_ANTHRO_APACHE_6_2": {
+      "column": 10,
+      "row": 3
+    },
+    "NODE_ANTHRO_APACHE_6": {
       "column": 11,
       "row": 3
     },

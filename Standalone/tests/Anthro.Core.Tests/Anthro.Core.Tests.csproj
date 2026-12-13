@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Anthro.Core\Anthro.Core.csproj" />
+    <Compile Include="..\..\src\Anthro.Client.Xna\ScrollTrack.cs" Link="ScrollTrack.cs" />
+    <Compile Include="..\..\src\Anthro.Client.Xna\SmoothScroll.cs" Link="SmoothScroll.cs" />
+    <Compile Include="..\..\src\Anthro.Client.Xna\StartupTimeline.cs" Link="StartupTimeline.cs" />
+    <Compile Include="..\..\src\Anthro.Client.Xna\MapCartography.cs" Link="MapCartography.cs" />
+    <Compile Include="..\..\src\Anthro.Client.Xna\CountryLettering.cs" Link="CountryLettering.cs" />
+    <Compile Include="..\..\src\Anthro.Client.Xna\UiMotion.cs" Link="UiMotion.cs" />
+  </ItemGroup>
+</Project>

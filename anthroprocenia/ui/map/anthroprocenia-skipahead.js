@@ -59,7 +59,8 @@ export function installSkipAheadDiplomacy({ manager, getController, getState, re
           if (controller.state.phase === 'error') throw new Error(controller.state.message);
           const current = getState();
           if (current.age !== start.age || current.multiplayer !== false) throw new Error('The game session changed while returning control.');
-          if (!controller.api.isActive && current.player === start.player && current.observer === start.observer) {
+          if (!controller.api.isActive && current.player === start.player && current.observer === start.observer &&
+              current.human !== false) {
             pending = null;
             original.apply(request.receiver, request.args);
             return;
@@ -77,12 +78,87 @@ export function installSkipAheadDiplomacy({ manager, getController, getState, re
   };
 }
 
+export const SKIP_AHEAD_SESSION = 'CivAnthroprocenia__skipAheadSessionV1';
+
+export function installSkipAheadRecovery({ engine, getApi, getSession, sessionStore, reportError,
+  wait = () => new Promise(resolve => setTimeout(resolve, 25)) }) {
+  let pending = null;
+  const recover = () => {
+    if (pending) return pending;
+    const restore = async () => {
+      const api = getApi();
+      const saved = sessionStore.get();
+      if (!saved && !api) return;
+      const session = getSession();
+      if (session.multiplayer !== false) return;
+      const lostHuman = session.humans.some(id => session.aiPlayers?.includes(id));
+      if (!saved && !api?.isActive && !lostHuman) return;
+      if (!api?.isActive && session.player === session.observer && session.humans.includes(session.player) &&
+          !session.aiPlayers?.includes(session.player)) {
+        sessionStore.set(null);
+        return;
+      }
+      const nativeReturn = Number.isInteger(api?.returnAsPlayer) && session.alive.includes(api.returnAsPlayer) ?
+        api.returnAsPlayer : null;
+      const target = saved ? JSON.parse(saved) : {
+        player: nativeReturn ?? (session.humans.length === 1 ? session.humans[0] : session.player),
+      };
+      if (!Number.isInteger(target.player) || target.player < 0 ||
+          !session.alive.includes(target.player) ||
+          (!saved && target.player !== nativeReturn && !session.humans.includes(target.player))) {
+        throw new Error('The civilization to return to could not be identified. Use the native autoplay controls to choose it.');
+      }
+      for (const method of ['setReturnAsPlayer', 'setObserveAsPlayer', 'setPause', 'setActive', 'setAsHuman', 'setAsLocalPlayer']) {
+        if (!api || typeof api[method] !== 'function') throw new Error('Native autoplay recovery is unavailable.');
+      }
+      api.setReturnAsPlayer(target.player);
+      api.setObserveAsPlayer(target.player);
+      api.setPause(false);
+      api.setActive(false);
+      api.setAsHuman(target.player);
+      api.setAsLocalPlayer(target.player);
+      for (let attempt = 0; attempt < 80; attempt++) {
+        const current = getSession();
+        if (current.multiplayer !== false) throw new Error('The session changed while returning control.');
+        if (!api.isActive && current.player === target.player && current.observer === target.player &&
+            !current.aiPlayers?.includes(target.player)) {
+          sessionStore.set(null);
+          return;
+        }
+        await wait();
+      }
+      throw new Error('Native player control was not restored. Use the native autoplay controls to return to your civilization.');
+    };
+    pending = Promise.resolve().then(restore).catch(error => reportError(`Autoplay recovery failed: ${error.message || error}`))
+      .finally(() => { pending = null; });
+    return pending;
+  };
+  const onLoaded = () => pending ? pending.then(recover) : recover();
+  for (const name of ['LoadComplete', 'GameStarted']) engine.on(name, onLoaded);
+  engine.on('AutoplayEnded', () => { if (!pending) return recover(); });
+  const clearRestored = () => {
+    try {
+      if (getApi()?.isActive || !sessionStore.get()) return;
+      const session = getSession();
+      if (session.multiplayer === false) {
+        if (session.player === session.observer && session.humans.includes(session.player) &&
+            !session.aiPlayers?.includes(session.player)) sessionStore.set(null);
+        else return recover();
+      }
+    } catch (error) { reportError(`Autoplay recovery failed: ${error.message || error}`); }
+  };
+  for (const name of ['LocalPlayerChanged', 'GameCoreEventPlaybackComplete']) engine.on(name, clearRestored);
+  recover();
+  return recover;
+}
+
 export class SkipAheadController {
-  constructor({ engine, getApi, getState, onChange }) {
+  constructor({ engine, getApi, getState, onChange, sessionStore }) {
     this.engine = engine;
     this.getApi = getApi;
     this.getState = getState;
     this.onChange = onChange;
+    this.sessionStore = sessionStore;
     this.active = false;
     this.state = { phase: 'idle', elapsed: 0, requested: 0, message: '' };
     this.listeners = [];
@@ -124,6 +200,7 @@ export class SkipAheadController {
     this.reason = '';
     this.state = { phase: 'running', paused: false, elapsed: 0, requested: turns, message: 'Your council governs while the years pass. This may take time.' };
     try {
+      this.sessionStore?.set(JSON.stringify({ player: start.player }));
       this.listen('TurnBegin', () => {
         if (!this.progress()) this.stop('A new Age dawns. Return to choose your civilization’s path.');
         else if (this.state.elapsed >= turns) this.stop('target');
@@ -151,7 +228,7 @@ export class SkipAheadController {
       const paused = !this.state.paused;
       this.api.setPause(paused);
       this.state.paused = paused;
-      this.state.message = paused ? 'The chronicle is paused. Press the center button to resume.' : 'Your council governs while the years pass. This may take time.';
+      this.state.message = paused ? 'The chronicle is paused.' : 'Your council governs while the years pass. This may take time.';
       this.publish();
     } catch (error) { this.fail(error); }
   }
@@ -173,6 +250,10 @@ export class SkipAheadController {
     const sameAge = this.progress();
     this.active = false;
     this.cleanup();
+    const current = this.getState();
+    if (!this.api.isActive && current.player === this.start.player && current.observer === this.start.observer &&
+        current.human !== false)
+      this.sessionStore?.set(null);
     const { elapsed, requested } = this.state;
     if (sameAge && elapsed === requested && (!this.reason || this.reason === 'target')) {
       this.state.phase = 'complete';
@@ -200,7 +281,7 @@ export class SkipAheadController {
   }
 }
 
-export function createSkipAheadPanel({ document, scale, getBounds, getState, engine, getApi, getOverlayActive, reportError, onFinished }) {
+export function createSkipAheadPanel({ document, scale, getBounds, getState, engine, getApi, reportError, onFinished, sessionStore }) {
   const panel = document.createElement('div'), header = document.createElement('div'), body = document.createElement('div');
   panel.id = 'anthroprocenia-skip-ahead-panel';
   panel.setAttribute('role', 'dialog'); panel.setAttribute('aria-label', 'Skip Ahead');
@@ -232,6 +313,7 @@ export function createSkipAheadPanel({ document, scale, getBounds, getState, eng
   title.textContent = 'Skip Ahead'; title.style.cssText = 'flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;';
   header.appendChild(title);
   const minimize = button('', () => { minimized = !minimized; sync(); }, header);
+  const pause = button('Pause', () => controller.togglePause(), header);
   const cancel = button('Stop', () => controller.stop(), header);
   cancel.setAttribute('title', 'Stop autoplay and return control');
   const close = button('', () => { open = false; sync(); }, header);
@@ -349,26 +431,7 @@ export function createSkipAheadPanel({ document, scale, getBounds, getState, eng
     try { controller.begin(duration(getState())); if (controller.active) { minimized = true; sync(); } }
     catch (error) { showError(error); }
   });
-  const pause = button('', () => controller.togglePause(), document.body);
-  pause.id = 'anthroprocenia-skip-ahead-pause';
-  pause.style.cssText = `position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:100061;display:none;align-items:center;justify-content:center;box-sizing:border-box;width:${scale(60)}px;height:${scale(60)}px;border:2px solid #cfe3ff;border-radius:50%;background:rgba(16,22,34,0.96);cursor:pointer;pointer-events:auto;`;
-  const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), glyph = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-  icon.setAttribute('viewBox', '0 0 24 24'); icon.setAttribute('width', String(scale(28))); icon.setAttribute('height', String(scale(28)));
-  icon.setAttribute('aria-hidden', 'true'); icon.style.pointerEvents = 'none';
-  glyph.setAttribute('fill', '#cfe3ff'); icon.appendChild(glyph); pause.appendChild(icon);
-  let pauseKey = '';
-  function syncPause() {
-    const visible = controller.active && !!getApi().isActive && !getOverlayActive();
-    pause.style.display = visible ? 'flex' : 'none';
-    const key = controller.state.paused ? 'paused' : 'running';
-    if (key === pauseKey) return;
-    pauseKey = key;
-    glyph.setAttribute('d', key === 'paused' ? 'M6 3L21 12L6 21Z' : 'M5 3H10V21H5ZM14 3H19V21H14Z');
-    pause.setAttribute('aria-label', key === 'paused' ? 'Resume Skip Ahead autoplay' : 'Pause Skip Ahead autoplay');
-    pause.setAttribute('title', key === 'paused' ? 'Resume autoplay' : 'Pause autoplay');
-    pause.setAttribute('aria-pressed', String(key === 'paused'));
-  }
-  const controller = new SkipAheadController({ engine, getApi, getState, onChange: state => {
+  const controller = new SkipAheadController({ engine, getApi, getState, sessionStore, onChange: state => {
     progress.textContent = `${state.elapsed} / ${state.requested} turns. ${state.message}`;
     if (state.phase === 'error') { minimized = false; open = true; }
     if (targetAge !== getState().age) {
@@ -388,7 +451,8 @@ export function createSkipAheadPanel({ document, scale, getBounds, getState, eng
   document.body.appendChild(panel);
   function sync(visible = shown) {
     shown = visible;
-    syncPause();
+    pause.style.display = controller.state.phase === 'running' ? 'block' : 'none';
+    pause.textContent = controller.state.paused ? 'Resume' : 'Pause';
     panel.style.display = open && shown ? 'flex' : 'none';
     body.style.display = minimized ? 'none' : 'block';
     if (!open || !shown || minimized) { yearSlider.stop(); partSlider.stop(); }
@@ -405,7 +469,7 @@ export function createSkipAheadPanel({ document, scale, getBounds, getState, eng
     panel.style.width = width + 'px'; panel.style.left = (area.width - width) / 2 + 'px';
     panel.style.top = scale(80) + 'px'; panel.style.maxHeight = Math.max(scale(100), area.height - scale(100)) + 'px';
   }
-  return { element: panel, pauseElement: pause, controller, sync, toggle() {
+  return { element: panel, controller, sync, toggle() {
     open = !open;
     if (open && !controller.active) {
       const state = getState(), config = REALISTIC_AGES[state.age];

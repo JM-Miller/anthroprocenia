@@ -173,5 +173,19 @@
     "intro": "Across Nitassinan, the routes of families follow waters, forests, and the changing movements of animals. Snowshoes and canoes answer different seasons; careful preparation carries a household through each return. Sustain the knowledge that makes travel possible, share the work of provisioning, and let the land remain more than a boundary on a map.",
     "overview": "Innu households draw strength from seasonal movement, boreal knowledge, caribou provisioning, and skilled work in hides and wood. Vegetated terrain and connected gatherings support food, production, and cultural memory. Wayfinders move effectively through forest rather than treating a large homeland as empty territory.",
     "note": "The Innu are an Algonquian-speaking people distinct from Inuit. Modern community labels are used for gameplay settlements, not to claim ancient cities or a single Innu state. Antiquity placement compresses a much longer history. Native models remain approximations; original woodland artwork does not depict Inuit snow houses."
+  },
+  {
+    "key": "OSHARA", "name": "Oshara", "adjective": "Oshara", "age": "ANTIQUITY", "donor": "MISSISSIPPIAN",
+    "attributes": ["EXPANSIONIST", "CULTURAL"], "ability": ["Seasonal Rounds of the Mesa Country", "FOOD", 3],
+    "cities": ["Arroyo Cuervo", "Rio Puerco", "Chaco Wash", "San Juan Basin", "Armijo Rockshelter", "En Medio Shelter", "La Bajada", "Gallegos Mesa"],
+    "unit": "Oshara Atlatl Hunter", "donors": ["SLINGER", "ARCHER"], "scout": "Oshara Trail Forager",
+    "buildings": [["Oshara Storage Cist", "GRANARY", "FOOD"], ["Oshara Basket Makers' Shelter", "MARKET", "CULTURE"]],
+    "quarter": "Oshara Canyon-Head Camp", "quarterYield": "CULTURE",
+    "civics": ["Seasonal Rounds", "Twined Baskets and Sandals", "Winter Gatherings"],
+    "traditions": [["Stored Seeds", "FOOD"], ["Woven Carrying", "CULTURE"], ["Dart Makers", "PRODUCTION"]],
+    "motif": "mesa",
+    "intro": "Beneath the mesas, families follow a round as old as memory: spring greens along the washes, summer seeds on the open flats, autumn nuts in the uplands, and winter beside a sheltered spring. The atlatl sends a dart farther than any arm alone, and tightly twined baskets carry the harvest home. Read the seasons well, store what the land offers, and let each returning camp grow a little surer than the last.",
+    "overview": "Oshara bands follow the seasonal round of the northern Southwest, gathering seeds, nuts, and game across mesa, canyon, and basin. Wooded and brush country feeds widely scattered camps, storage cists carry households through lean months, and fiber crafts furnish both daily work and winter gathering places. Atlatl hunters and trail foragers cross sagebrush country with ease, and small gardens of maize arrive late in a long history of foraging.",
+    "note": "Oshara names an archaeological tradition, not a people's own name for themselves: the Archaic foragers of the northern Southwest whose way of life preceded Basketmaker and later Ancestral Puebloan communities. Their languages are unknown, so every label is descriptive English, a scholarly phase name, or the modern name of an archaeological locality, not an ancient town or a recovered Indigenous word; personal names use a neutral fictional palette. Dates, phase boundaries, and the arrival of maize are debated, and descent ran toward many later peoples rather than one. Transition paths to Pueblo and Navajo are regional gameplay options, not claims of exclusive ancestry. Native Mississippian architecture and generic ranged units are visual approximations. Present-day Pueblo nations are living communities whose own accounts of their origins are theirs to tell."
   }
 ]
