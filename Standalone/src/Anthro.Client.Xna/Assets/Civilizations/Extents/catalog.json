@@ -1,0 +1,4703 @@
+{
+  "Width": 512,
+  "Height": 326,
+  "Civilizations": [
+    {
+      "Id": "e0-caralans",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-olmecs",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-xinca",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-plano",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-tuniit",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-malay",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-xia",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-jomon",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-harrapans",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Culture",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Indus Valley Civilization"
+      ],
+      "FromYear": -3000,
+      "ToYear": -2701,
+      "PeakYear": -3000,
+      "AreaKm2": 5104.122680925392,
+      "Wikipedia": "Indus Valley Civilisation",
+      "Wikidata": "Q42534",
+      "Mask": "e0-harrapans.mask.gz",
+      "MaskSha256": "338d32e0022975e58df5342750f97fa690d254727ec14d972f851c2880976b86",
+      "Label": [
+        0.6904296875,
+        0.2745398773006135
+      ]
+    },
+    {
+      "Id": "e0-scythians",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-minoans",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-celts",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-germanic",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-italics",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-millarense",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-artenacians",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-caananites",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e0-elamites",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Elam"
+      ],
+      "FromYear": -3200,
+      "ToYear": -2701,
+      "PeakYear": -3200,
+      "AreaKm2": 4927.921302687478,
+      "Wikipedia": "Elam",
+      "Wikidata": "Q128904",
+      "Mask": "e0-elamites.mask.gz",
+      "MaskSha256": "3afff5f528e3f6d5299a13de4d86058918dc07864d40d9171633a8e90c4bfc56",
+      "Label": [
+        0.6337890625,
+        0.23466257668711657
+      ]
+    },
+    {
+      "Id": "e0-sumerians",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Culture",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Sumerian City-States"
+      ],
+      "FromYear": -3000,
+      "ToYear": -2701,
+      "PeakYear": -3000,
+      "AreaKm2": 45053.91692490024,
+      "Wikipedia": "Sumer",
+      "Wikidata": "Q35355",
+      "Mask": "e0-sumerians.mask.gz",
+      "MaskSha256": "58e34fdd441f760af5853840b7292fbf713ff358cdc716e35de835df9b1711ee",
+      "Label": [
+        0.6279296875,
+        0.23466257668711657
+      ]
+    },
+    {
+      "Id": "e0-aegyptians",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Early Dynastic Period of Egypt"
+      ],
+      "FromYear": -3000,
+      "ToYear": -2701,
+      "PeakYear": -3000,
+      "AreaKm2": 93701.5063473177,
+      "Wikipedia": "Early Dynastic Period (Egypt)",
+      "Wikidata": "Q187979",
+      "Mask": "e0-aegyptians.mask.gz",
+      "MaskSha256": "224e648857d27ed75893f322c4aeb6553f48de20e71b945b2f5a91edeb5581ce",
+      "Label": [
+        0.5869140625,
+        0.2561349693251534
+      ]
+    },
+    {
+      "Id": "e0-nok",
+      "EraStart": -4399,
+      "EraEnd": -2799,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-moche",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-nahuas",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-maya",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-ouachita",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-ancestral-pueblo",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-na-dene",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-lapita",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-shang",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Shang Dynasty"
+      ],
+      "FromYear": -1600,
+      "ToYear": -1501,
+      "PeakYear": -1600,
+      "AreaKm2": 122313.13292504649,
+      "Wikipedia": "Shang dynasty",
+      "Wikidata": "Q128938",
+      "Mask": "e1-shang.mask.gz",
+      "MaskSha256": "34f9a8b8542d521f4c4ce60e0adc321be15b18a4437d6683bc3d53eb710450b9",
+      "Label": [
+        0.8212890625,
+        0.200920245398773
+      ]
+    },
+    {
+      "Id": "e1-gojoseon",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-vedic",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-cimmerians",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-myceneans",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-thracians",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-gaels",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-nordic",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-latins",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-etruscans",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-iberians",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-occitanians",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-phoenecians",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-assyrians",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Assyria"
+      ],
+      "FromYear": -1800,
+      "ToYear": -1761,
+      "PeakYear": -1800,
+      "AreaKm2": 77277.36303536342,
+      "Wikipedia": "Assyria",
+      "Wikidata": "Q41137",
+      "Mask": "e1-assyrians.mask.gz",
+      "MaskSha256": "aa83c0ca81ac8a9a9cb679ed91d17b280cff145cf259b1cca3ff3b8e64abb5a0",
+      "Label": [
+        0.6181640625,
+        0.20705521472392638
+      ]
+    },
+    {
+      "Id": "e1-hittites",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Hittites"
+      ],
+      "FromYear": -1600,
+      "ToYear": -1501,
+      "PeakYear": -1600,
+      "AreaKm2": 59046.28844947208,
+      "Wikipedia": "Hittites",
+      "Wikidata": "Q5406",
+      "Mask": "e1-hittites.mask.gz",
+      "MaskSha256": "706488d11b7f973242b8f7451ba4cf326555a6bdf19d59018bedea1769cbdfdd",
+      "Label": [
+        0.6005859375,
+        0.18865030674846625
+      ]
+    },
+    {
+      "Id": "e1-kassites",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-babylonians",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Babylonia"
+      ],
+      "FromYear": -1750,
+      "ToYear": -1701,
+      "PeakYear": -1750,
+      "AreaKm2": 219951.2877094414,
+      "Wikipedia": "Babylonia",
+      "Wikidata": "Q47690",
+      "Mask": "e1-babylonians.mask.gz",
+      "MaskSha256": "dee5ff957baac491b3955dd9804c2814867ba1794bd6bbeb1aed69b4e542f941",
+      "Label": [
+        0.6259765625,
+        0.2254601226993865
+      ]
+    },
+    {
+      "Id": "e1-medes",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-kushites",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e1-tsonga",
+      "EraStart": -2799,
+      "EraEnd": -1599,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-chavin",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-mixtec",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-lenca",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-adena",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-caddo",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Culture",
+      "Note": "Undated cultural territory; not an era-specific maximum or official/legal state boundary. Undated cultural range from Native Land Digital; not era-specific, no peak claim.",
+      "Source": "Native Land Digital",
+      "SourceUrl": "https://native-land.ca/",
+      "SourceSha256": "1a907c358c5c01caa2cdf25a9e08c1d48a206ff7145a9980fd1b5cb35425aa09",
+      "License": "CC0",
+      "SourceNames": [
+        "Caddo"
+      ],
+      "Mask": "e2-caddo.mask.gz",
+      "MaskSha256": "d55e3ab7b87ddb83cbfe339c8dce9b85d9505268e0f9324936a904a8c1680c37",
+      "Label": [
+        0.2373046875,
+        0.21932515337423314
+      ]
+    },
+    {
+      "Id": "e2-athabaskans",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-tongans",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-zhou",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Zhou Dynasty"
+      ],
+      "FromYear": -1000,
+      "ToYear": -751,
+      "PeakYear": -1000,
+      "AreaKm2": 699703.6222999113,
+      "Wikipedia": "Zhou dynasty",
+      "Wikidata": "Q35216",
+      "Mask": "e2-zhou.mask.gz",
+      "MaskSha256": "c98c030b211219fc4eb746f6f06959edd0a78553d4c62071425a4a916526c9d8",
+      "Label": [
+        0.8212890625,
+        0.21012269938650308
+      ]
+    },
+    {
+      "Id": "e2-yayoi",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-mauryans",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-huns",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-delians",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-peloponnesians",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Peloponnesian League"
+      ],
+      "FromYear": -450,
+      "ToYear": -405,
+      "PeakYear": -450,
+      "AreaKm2": 19723.74427008669,
+      "Wikipedia": "Peloponnesian League",
+      "Wikidata": "Q208742",
+      "Mask": "e2-peloponnesians.mask.gz",
+      "MaskSha256": "597a4e681700a7bcdaa8504b3b291e9d358eba46d8e30196c260fc75cd96015a",
+      "Label": [
+        0.5615234375,
+        0.19478527607361965
+      ]
+    },
+    {
+      "Id": "e2-macedonians",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Macedonian Empire"
+      ],
+      "FromYear": -450,
+      "ToYear": -405,
+      "PeakYear": -450,
+      "AreaKm2": 29483.739890688088,
+      "Wikipedia": "Macedonia (ancient kingdom)",
+      "Wikidata": "Q83958",
+      "Mask": "e2-macedonians.mask.gz",
+      "MaskSha256": "fa3bf8962039f86567c12bd9f3341d5ba8e083a27d2b28c92f8145060dcc3cf6",
+      "Label": [
+        0.5615234375,
+        0.17331288343558282
+      ]
+    },
+    {
+      "Id": "e2-scotii",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-eire",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-suebi",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-romans",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Roman Republic"
+      ],
+      "FromYear": -500,
+      "ToYear": -338,
+      "PeakYear": -500,
+      "AreaKm2": 1096.9547197460704,
+      "Wikipedia": "Roman Republic",
+      "Wikidata": "Q17167",
+      "Mask": "e2-romans.mask.gz",
+      "MaskSha256": "9d59e6bb3a221570405a85cc944d10355a65c9e7dc347b4638fd8a40d0ab0895",
+      "Label": [
+        0.5341796875,
+        0.16411042944785276
+      ]
+    },
+    {
+      "Id": "e2-syracusians",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-aquitanians",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-belgae",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-judahites",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Judah"
+      ],
+      "FromYear": -800,
+      "ToYear": -701,
+      "PeakYear": -800,
+      "AreaKm2": 4303.388268642845,
+      "Wikipedia": "Kingdom of Judah",
+      "Wikidata": "Q48685",
+      "Mask": "e2-judahites.mask.gz",
+      "MaskSha256": "1d249d8eca18a7bcd1153efef117e58991b567e1892e797afe750e1006c11f15",
+      "Label": [
+        0.5966796875,
+        0.23773006134969324
+      ]
+    },
+    {
+      "Id": "e2-isrealites",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Israel"
+      ],
+      "FromYear": -1000,
+      "ToYear": -901,
+      "PeakYear": -1000,
+      "AreaKm2": 19967.986786330228,
+      "Wikipedia": "Kingdom of Israel (united monarchy)",
+      "Wikidata": "Q3185305",
+      "Mask": "e2-isrealites.mask.gz",
+      "MaskSha256": "48e23caa30e698e71ef98e79ec0733e3695b7dfd00d3cbfe99d2384d2b5f3e8d",
+      "Label": [
+        0.5986328125,
+        0.23466257668711657
+      ]
+    },
+    {
+      "Id": "e2-lydians",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Lydia"
+      ],
+      "FromYear": -615,
+      "ToYear": -601,
+      "PeakYear": -615,
+      "AreaKm2": 255730.1201277634,
+      "Wikipedia": "Lydia",
+      "Wikidata": "Q620765",
+      "Mask": "e2-lydians.mask.gz",
+      "MaskSha256": "72d89b76502c9057e949bed537d06afad37bb4082474a32d690d23255f080098",
+      "Label": [
+        0.5849609375,
+        0.18251533742331288
+      ]
+    },
+    {
+      "Id": "e2-achaemanids",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Achaemenid Empire"
+      ],
+      "FromYear": -480,
+      "ToYear": -451,
+      "PeakYear": -480,
+      "AreaKm2": 5622227.196040178,
+      "Wikipedia": "Achaemenid Empire",
+      "Wikidata": "Q389688",
+      "Mask": "e2-achaemanids.mask.gz",
+      "MaskSha256": "e47ed8e97a2957702f30d17ae5073bc61963a7d3a774bd69480f72b6abe5b910",
+      "Label": [
+        0.6396484375,
+        0.2223926380368098
+      ]
+    },
+    {
+      "Id": "e2-numidians",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e2-nabateans",
+      "EraStart": -1599,
+      "EraEnd": -449,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e3-tiwanaku",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e3-toltecs",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e3-hopewell",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e3-algonquians",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e3-polynesians",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e3-han",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Han Dynasty"
+      ],
+      "FromYear": 91,
+      "ToYear": 105,
+      "PeakYear": 91,
+      "AreaKm2": 4583642.883771915,
+      "Wikipedia": "Han dynasty",
+      "Wikidata": "Q7209",
+      "Mask": "e3-han.mask.gz",
+      "MaskSha256": "cf657d77c82525b4124388b79fe3f9b160a22e2145e5727a5b706adb5758a8b6",
+      "Label": [
+        0.7958984375,
+        0.23159509202453987
+      ]
+    },
+    {
+      "Id": "e3-goguryeo",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Goguryeo"
+      ],
+      "FromYear": 480,
+      "ToYear": 489,
+      "PeakYear": 480,
+      "AreaKm2": 409070.4349922799,
+      "Wikipedia": "Goguryeo",
+      "Wikidata": "Q28370",
+      "Mask": "e3-goguryeo.mask.gz",
+      "MaskSha256": "c448aff5302f6eae87d284ef59e0a0e9f4d80ecff88dd4e390da64b2ed4a3c8f",
+      "Label": [
+        0.8525390625,
+        0.17024539877300612
+      ]
+    },
+    {
+      "Id": "e3-kofun",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e3-kushans",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kushan Empire"
+      ],
+      "FromYear": 127,
+      "ToYear": 153,
+      "PeakYear": 127,
+      "AreaKm2": 2267302.50088977,
+      "Wikipedia": "Kushan Empire",
+      "Wikidata": "Q25979",
+      "Mask": "e3-kushans.mask.gz",
+      "MaskSha256": "e46a584aca837515344497a24a818fad4553009a2aef4a0a71e885378912e0ff",
+      "Label": [
+        0.7041015625,
+        0.23159509202453987
+      ]
+    },
+    {
+      "Id": "e3-gokturks",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "G\u00f6kt\u00fcrk Khaganate"
+      ],
+      "FromYear": 561,
+      "ToYear": 576,
+      "PeakYear": 561,
+      "AreaKm2": 6419818.028566654,
+      "Wikipedia": "First Turkic Khaganate",
+      "Wikidata": "Q15146034",
+      "Mask": "e3-gokturks.mask.gz",
+      "MaskSha256": "59e4a7dfd426c380a5982d6d2102c63d5d3350531c411f9871d08b79bad4f1ba",
+      "Label": [
+        0.7353515625,
+        0.14263803680981596
+      ]
+    },
+    {
+      "Id": "e3-seleucids",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Seleucid Empire"
+      ],
+      "FromYear": -301,
+      "ToYear": -292,
+      "PeakYear": -301,
+      "AreaKm2": 2976074.7276388113,
+      "Wikipedia": "Seleucid Empire",
+      "Wikidata": "Q93180",
+      "Mask": "e3-seleucids.mask.gz",
+      "MaskSha256": "c67bbfe709c690b420040538bcd13094dbb7b2550641d52a0f6da3c87d022b59",
+      "Label": [
+        0.6552734375,
+        0.2254601226993865
+      ]
+    },
+    {
+      "Id": "e3-angles",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e3-britons",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Culture",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Brythons"
+      ],
+      "FromYear": 439,
+      "ToYear": 440,
+      "PeakYear": 439,
+      "AreaKm2": 207251.62355628394,
+      "Wikipedia": "Celtic Britons",
+      "Wikidata": "Q849967",
+      "Mask": "e3-britons.mask.gz",
+      "MaskSha256": "a7af061b0b37e0dfed6a053783a3c6a3ccd155836e480f77ee8825d9b0f7c24e",
+      "Label": [
+        0.4931640625,
+        0.1058282208588957
+      ]
+    },
+    {
+      "Id": "e3-picts",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e3-saxons",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e3-jutes",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e3-vandals",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Culture",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Vandals"
+      ],
+      "FromYear": 410,
+      "ToYear": 413,
+      "PeakYear": 410,
+      "AreaKm2": 421110.8490260038,
+      "Wikipedia": "Vandals",
+      "Wikidata": "Q42211",
+      "Mask": "e3-vandals.mask.gz",
+      "MaskSha256": "a6bfd0da617db5e83c627ed6053f978155896eab280bfdaa09d74971810ca1b5",
+      "Label": [
+        0.4853515625,
+        0.1794478527607362
+      ]
+    },
+    {
+      "Id": "e3-goths",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Culture",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Gothia"
+      ],
+      "FromYear": 308,
+      "ToYear": 310,
+      "PeakYear": 308,
+      "AreaKm2": 635195.250372881,
+      "Wikipedia": "Dacia",
+      "Wikidata": "Q173082",
+      "Mask": "e3-goths.mask.gz",
+      "MaskSha256": "7fef358ec1bf6bf0ef5615c934b581d32364a0bedcbd0b8dad57a8869e2e4a88",
+      "Label": [
+        0.5791015625,
+        0.1303680981595092
+      ]
+    },
+    {
+      "Id": "e3-gauls",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e3-palmyrene",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Palmyrene Empire"
+      ],
+      "FromYear": 263,
+      "ToYear": 269,
+      "PeakYear": 263,
+      "AreaKm2": 1043166.958708017,
+      "Wikipedia": "Palmyrene Empire",
+      "Wikidata": "Q877875",
+      "Mask": "e3-palmyrene.mask.gz",
+      "MaskSha256": "1e0623e64d1bd40ef4ab232c0892331f129ef42afb23a46806448b35d9a5c124",
+      "Label": [
+        0.5966796875,
+        0.23466257668711657
+      ]
+    },
+    {
+      "Id": "e3-pontus",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Pontus"
+      ],
+      "FromYear": -87,
+      "ToYear": -78,
+      "PeakYear": -87,
+      "AreaKm2": 584076.6358213996,
+      "Wikipedia": "Kingdom of Pontus",
+      "Wikidata": "Q7380487",
+      "Mask": "e3-pontus.mask.gz",
+      "MaskSha256": "6c0e618f34973d199c88b78af4f714859fb614912a4562b2aaa778680c1a21b4",
+      "Label": [
+        0.5927734375,
+        0.17638036809815952
+      ]
+    },
+    {
+      "Id": "e3-parthians",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Parthian Empire"
+      ],
+      "FromYear": 161,
+      "ToYear": 164,
+      "PeakYear": 161,
+      "AreaKm2": 3053602.1551887495,
+      "Wikipedia": "Parthian Empire",
+      "Wikidata": "Q1986139",
+      "Mask": "e3-parthians.mask.gz",
+      "MaskSha256": "f8f3a0523454468e1523cc057b78dc9c1221e6726fa04a2f65a7624568002d9d",
+      "Label": [
+        0.6494140625,
+        0.2254601226993865
+      ]
+    },
+    {
+      "Id": "e3-sassainians",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Sasanian Empire"
+      ],
+      "FromYear": 623,
+      "ToYear": 625,
+      "PeakYear": 623,
+      "AreaKm2": 4997749.405711165,
+      "Wikipedia": "Sasanian Empire",
+      "Wikidata": "Q83891",
+      "Mask": "e3-sassainians.mask.gz",
+      "MaskSha256": "91487c4d4887d896b3c8f5241dc63c9510245ec50557ee17ba1a249168581e68",
+      "Label": [
+        0.6357421875,
+        0.23773006134969324
+      ]
+    },
+    {
+      "Id": "e3-ptolemaics",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Ptolemaic Kingdom"
+      ],
+      "FromYear": -326,
+      "ToYear": -324,
+      "PeakYear": -326,
+      "AreaKm2": 4828837.59104314,
+      "Wikipedia": "Ptolemaic Kingdom",
+      "Wikidata": "Q2320005",
+      "Mask": "e3-ptolemaics.mask.gz",
+      "MaskSha256": "5aacb4db1ba610978e185d5ebc94824294d3c1e524c08baf98dfb81daa081e9c",
+      "Label": [
+        0.6455078125,
+        0.2285276073619632
+      ]
+    },
+    {
+      "Id": "e3-garamantes",
+      "EraStart": -449,
+      "EraEnd": 650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e4-aymara",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "Culture",
+      "Note": "Undated cultural territory; not an era-specific maximum or official/legal state boundary. Undated cultural range; not era-specific, no peak claim.",
+      "Source": "Native Land Digital",
+      "SourceUrl": "https://native-land.ca/",
+      "SourceSha256": "1a907c358c5c01caa2cdf25a9e08c1d48a206ff7145a9980fd1b5cb35425aa09",
+      "License": "CC0",
+      "SourceNames": [
+        "Aymara"
+      ],
+      "Mask": "e4-aymara.mask.gz",
+      "MaskSha256": "a56a0f085dd47afc5df7dddb8e53bb9d86c4fc4d015730ba84f1c3cd86f3649c",
+      "Label": [
+        0.3095703125,
+        0.6487730061349694
+      ]
+    },
+    {
+      "Id": "e4-marajoara",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e4-mexica",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Tenochtitlan"
+      ],
+      "FromYear": 1326,
+      "ToYear": 1428,
+      "PeakYear": 1326,
+      "AreaKm2": 2325.4745905937325,
+      "Wikipedia": "Tenochtitlan",
+      "Wikidata": "Q13695",
+      "Mask": "e4-mexica.mask.gz",
+      "MaskSha256": "026079393ee0a8c90e9693b7511c3378a228b8adff09448259bb8869478c6681",
+      "Label": [
+        0.2255859375,
+        0.33588957055214724
+      ]
+    },
+    {
+      "Id": "e4-teotihuacan",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Teotihuacan"
+      ],
+      "FromYear": 106,
+      "ToYear": 655,
+      "PeakYear": 650,
+      "AreaKm2": 5784.33233248205,
+      "Wikipedia": "Teotihuacan",
+      "Wikidata": "Q172613",
+      "Mask": "e4-teotihuacan.mask.gz",
+      "MaskSha256": "5f80401d75f5934e0dccaa5e1915d527bbd9d15586dccce9256e4e1d753d7483",
+      "Label": [
+        0.2255859375,
+        0.33588957055214724
+      ]
+    },
+    {
+      "Id": "e4-taino",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "Culture",
+      "Note": "Undated cultural territory; not an era-specific maximum or official/legal state boundary. Undated cultural range; Boriken Taino (Puerto Rico subset) excluded.",
+      "Source": "Native Land Digital",
+      "SourceUrl": "https://native-land.ca/",
+      "SourceSha256": "1a907c358c5c01caa2cdf25a9e08c1d48a206ff7145a9980fd1b5cb35425aa09",
+      "License": "CC0",
+      "SourceNames": [
+        "Ta\u00edno"
+      ],
+      "Mask": "e4-taino.mask.gz",
+      "MaskSha256": "ea46c6c362b473dc6ea5c9f21a3efb71b635a0f573a993c15ed93dc2545bc12e",
+      "Label": [
+        0.2998046875,
+        0.3389570552147239
+      ]
+    },
+    {
+      "Id": "e4-mississippians",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e4-thule",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e4-dine",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "Culture",
+      "Note": "Undated cultural territory; not an era-specific maximum or official/legal state boundary. Undated cultural range (slug 'navajo'); not era-specific.",
+      "Source": "Native Land Digital",
+      "SourceUrl": "https://native-land.ca/",
+      "SourceSha256": "1a907c358c5c01caa2cdf25a9e08c1d48a206ff7145a9980fd1b5cb35425aa09",
+      "License": "CC0",
+      "SourceNames": [
+        "Din\u00e9 Bik\u00e9yah"
+      ],
+      "Mask": "e4-dine.mask.gz",
+      "MaskSha256": "9365e953b65c88ef3c50f3a2ed15b32f77196baa76e6375fd30c9f3e5a7d3299",
+      "Label": [
+        0.1982421875,
+        0.200920245398773
+      ]
+    },
+    {
+      "Id": "e4-lakota",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "Culture",
+      "Note": "Undated cultural territory; not an era-specific maximum or official/legal state boundary. Lakota LANGUAGE layer (no Lakota territory feature exists); Dakota features not included. Undated.",
+      "Source": "Native Land Digital",
+      "SourceUrl": "https://native-land.ca/",
+      "SourceSha256": "34d14564617819f0693a2278d59eec6419f4154ea02e8d904dd1bf09d8a5026c",
+      "License": "CC0",
+      "SourceNames": [
+        "Lak\u021f\u00f3tiyapi (Lakota)"
+      ],
+      "Mask": "e4-lakota.mask.gz",
+      "MaskSha256": "65c37ae2e32309b5a62e74e1778f45d975ae9805b1c57a34acdaff79aca7c7c2",
+      "Label": [
+        0.2158203125,
+        0.14263803680981596
+      ]
+    },
+    {
+      "Id": "e4-javanese",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Singhasari"
+      ],
+      "FromYear": 1285,
+      "ToYear": 1293,
+      "PeakYear": 1285,
+      "AreaKm2": 79354.81865624776,
+      "Wikipedia": "Singhasari",
+      "Wikidata": "Q2060657",
+      "Mask": "e4-javanese.mask.gz",
+      "MaskSha256": "c655efb523ef95565a4251d02b96b3c666061a8fb3eb708b504700d63d2faa93",
+      "Label": [
+        0.8115234375,
+        0.5659509202453987
+      ]
+    },
+    {
+      "Id": "e4-tang",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Tang Dynasty"
+      ],
+      "FromYear": 661,
+      "ToYear": 665,
+      "PeakYear": 661,
+      "AreaKm2": 8731021.32997737,
+      "Wikipedia": "Tang dynasty",
+      "Wikidata": "Q9683",
+      "Mask": "e4-tang.mask.gz",
+      "MaskSha256": "0fdf72d111a8ac4057c747dd708eba759ed6d4232c9de105e9c94ae89161cc1c",
+      "Label": [
+        0.7763671875,
+        0.18558282208588958
+      ]
+    },
+    {
+      "Id": "e4-kamakura",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kamakura Shogunate"
+      ],
+      "FromYear": 1192,
+      "ToYear": 1332,
+      "PeakYear": 1192,
+      "AreaKm2": 320606.9477798313,
+      "Wikipedia": "Kamakura shogunate",
+      "Wikidata": "Q736839",
+      "Mask": "e4-kamakura.mask.gz",
+      "MaskSha256": "57f31457c673f0697db245369a0c0f4e5154e08e376137a34daba3496acfa237",
+      "Label": [
+        0.8798828125,
+        0.20705521472392638
+      ]
+    },
+    {
+      "Id": "e4-gupta",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e4-mongols",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Mongol Empire"
+      ],
+      "FromYear": 1279,
+      "ToYear": 1284,
+      "PeakYear": 1279,
+      "AreaKm2": 27426792.300467595,
+      "Wikipedia": "Mongol Empire",
+      "Wikidata": "Q12557",
+      "Mask": "e4-mongols.mask.gz",
+      "MaskSha256": "ee973751a45f5e9e96d80954291fd7b9145fa944a5793e57d64f14ae7e796094",
+      "Label": [
+        0.7333984375,
+        0.16411042944785276
+      ]
+    },
+    {
+      "Id": "e4-rus",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kievan Rus'"
+      ],
+      "FromYear": 1034,
+      "ToYear": 1039,
+      "PeakYear": 1034,
+      "AreaKm2": 1199385.8836352082,
+      "Wikipedia": "Kievan Rus'",
+      "Wikidata": "Q1108445",
+      "Mask": "e4-rus.mask.gz",
+      "MaskSha256": "8e76f8a6e0f4354cb52b9141eb3cda531c02074d77115d6399131870d1176451",
+      "Label": [
+        0.5888671875,
+        0.09355828220858896
+      ]
+    },
+    {
+      "Id": "e4-norse",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "Culture",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Viking settlements"
+      ],
+      "FromYear": 1046,
+      "ToYear": 1055,
+      "PeakYear": 1046,
+      "AreaKm2": 412392.27775939833,
+      "Wikipedia": "Vikings",
+      "Wikidata": "Q12567",
+      "Mask": "e4-norse.mask.gz",
+      "MaskSha256": "14425596ada9d886ee7e7e99d12ccaf6ca75502f9471938a9a0220ccab5db5a4",
+      "Label": [
+        0.5146484375,
+        0.06595092024539877
+      ]
+    },
+    {
+      "Id": "e4-franks",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of the Franks"
+      ],
+      "FromYear": 806,
+      "ToYear": 813,
+      "PeakYear": 806,
+      "AreaKm2": 1316666.6826542702,
+      "Wikipedia": "Francia",
+      "Wikidata": "Q146246",
+      "Mask": "e4-franks.mask.gz",
+      "MaskSha256": "114a7be790fb4ea288b73b21be72e4fcc450d81bebfef3a06e1990d3f18cf0d3",
+      "Label": [
+        0.5205078125,
+        0.1334355828220859
+      ]
+    },
+    {
+      "Id": "e4-lombards",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of the Lombards"
+      ],
+      "FromYear": 755,
+      "ToYear": 756,
+      "PeakYear": 755,
+      "AreaKm2": 219283.04910341444,
+      "Wikipedia": "Kingdom of the Lombards",
+      "Wikidata": "Q854415",
+      "Mask": "e4-lombards.mask.gz",
+      "MaskSha256": "ef53a62a5cf6bb9e97e84bd438490561add4d8a9171f889dfbc9d338615fd9df",
+      "Label": [
+        0.5322265625,
+        0.1549079754601227
+      ]
+    },
+    {
+      "Id": "e4-lithuanians",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Grand Duchy of Lithuania"
+      ],
+      "FromYear": 1326,
+      "ToYear": 1351,
+      "PeakYear": 1326,
+      "AreaKm2": 282702.002211489,
+      "Wikipedia": "Grand Duchy of Lithuania",
+      "Wikidata": "Q49683",
+      "Mask": "e4-lithuanians.mask.gz",
+      "MaskSha256": "3dca876304d16d59838890f695e4bd0eb73ba202fc69c7ccc1af5a4e5f5b1d32",
+      "Label": [
+        0.5732421875,
+        0.09662576687116564
+      ]
+    },
+    {
+      "Id": "e4-polish",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Poland"
+      ],
+      "FromYear": 1003,
+      "ToYear": 1009,
+      "PeakYear": 1003,
+      "AreaKm2": 425073.5500498618,
+      "Wikipedia": "Kingdom of Poland",
+      "Wikidata": "Q8890160",
+      "Mask": "e4-polish.mask.gz",
+      "MaskSha256": "d91e9e50693df9ed09fccfa6775a041ac104dc5f26e0309ae47de5e5bc9d6e17",
+      "Label": [
+        0.5478515625,
+        0.11196319018404909
+      ]
+    },
+    {
+      "Id": "e4-papacy",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Papal States"
+      ],
+      "FromYear": 1285,
+      "ToYear": 1313,
+      "PeakYear": 1285,
+      "AreaKm2": 39335.20408160608,
+      "Wikipedia": "Papal States",
+      "Wikidata": "Q170174",
+      "Mask": "e4-papacy.mask.gz",
+      "MaskSha256": "aff48cea7482a8c232367f5c828f233642d9f70ab3c2141220071fffe07e0dd3",
+      "Label": [
+        0.5341796875,
+        0.1579754601226994
+      ]
+    },
+    {
+      "Id": "e4-byzantines",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Byzantine Empire"
+      ],
+      "FromYear": 1046,
+      "ToYear": 1055,
+      "PeakYear": 1046,
+      "AreaKm2": 1207675.638790193,
+      "Wikipedia": "Byzantine Empire",
+      "Wikidata": "Q12544",
+      "Mask": "e4-byzantines.mask.gz",
+      "MaskSha256": "3c6edf5c1a8b7337645d5889ab44efc61e8e8f06658998b0c1070cd4b87ac57a",
+      "Label": [
+        0.5849609375,
+        0.1794478527607362
+      ]
+    },
+    {
+      "Id": "e4-catalans",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "County of Barcelona"
+      ],
+      "FromYear": 1152,
+      "ToYear": 1168,
+      "PeakYear": 1152,
+      "AreaKm2": 19335.286219676917,
+      "Wikipedia": "County of Barcelona",
+      "Wikidata": "Q1233672",
+      "Mask": "e4-catalans.mask.gz",
+      "MaskSha256": "7a34dc145a85101259684cd0dc235d772effc7883bfc1e6c9c5fe0625f096ec8",
+      "Label": [
+        0.5048828125,
+        0.16717791411042945
+      ]
+    },
+    {
+      "Id": "e4-aragonese",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Crown of Aragon"
+      ],
+      "FromYear": 1344,
+      "ToYear": 1362,
+      "PeakYear": 1344,
+      "AreaKm2": 129003.75911186745,
+      "Wikipedia": "Crown of Aragon",
+      "Wikidata": "Q204920",
+      "Mask": "e4-aragonese.mask.gz",
+      "MaskSha256": "79b70fcf9e1cd83691d18f54fa875793712fe5cd275c72a37502b2b906adba4d",
+      "Label": [
+        0.5029296875,
+        0.17024539877300612
+      ]
+    },
+    {
+      "Id": "e4-umayyads",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Umayyad Caliphate"
+      ],
+      "FromYear": 732,
+      "ToYear": 740,
+      "PeakYear": 732,
+      "AreaKm2": 9878040.698566467,
+      "Wikipedia": "Umayyad Caliphate",
+      "Wikidata": "Q8575586",
+      "Mask": "e4-umayyads.mask.gz",
+      "MaskSha256": "87d870f41d84979aa838d436e778af52d32cffff055aa68ce93752f70cc61763",
+      "Label": [
+        0.6044921875,
+        0.25
+      ]
+    },
+    {
+      "Id": "e4-aq-qoyunlu",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e4-bedouins",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e4-mali",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Mali Empire"
+      ],
+      "FromYear": 1236,
+      "ToYear": 1240,
+      "PeakYear": 1236,
+      "AreaKm2": 973369.9076211156,
+      "Wikipedia": "Mali Empire",
+      "Wikidata": "Q184536",
+      "Mask": "e4-mali.mask.gz",
+      "MaskSha256": "77cd86b1f41bf374a3ed8c18702501ef3c8dd9d5f92f46c04229b2e0fbe01f29",
+      "Label": [
+        0.4755859375,
+        0.3726993865030675
+      ]
+    },
+    {
+      "Id": "e4-zimbabweans",
+      "EraStart": 650,
+      "EraEnd": 1350,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e5-inca",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Inca Empire"
+      ],
+      "FromYear": 1497,
+      "ToYear": 1533,
+      "PeakYear": 1497,
+      "AreaKm2": 2094664.0280746894,
+      "Wikipedia": "Inca Empire",
+      "Wikidata": "Q28573",
+      "Mask": "e5-inca.mask.gz",
+      "MaskSha256": "38924569e2fab6b63ca3c510c15c546b23ed863a475190663009f03f73671d6b",
+      "Label": [
+        0.3037109375,
+        0.651840490797546
+      ]
+    },
+    {
+      "Id": "e5-xingu",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e5-aztecs",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Aztec Triple Alliance"
+      ],
+      "FromYear": 1502,
+      "ToYear": 1520,
+      "PeakYear": 1502,
+      "AreaKm2": 211162.11657895296,
+      "Wikipedia": "Aztec Empire",
+      "Wikidata": "Q2608489",
+      "Mask": "e5-aztecs.mask.gz",
+      "MaskSha256": "184d94a2b157682edaa1ed2f54efa3ab97f2ea4035b5a3d025da6f00589a1eed",
+      "Label": [
+        0.2275390625,
+        0.3389570552147239
+      ]
+    },
+    {
+      "Id": "e5-pueblo",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "Culture",
+      "Note": "Undated cultural territory; not an era-specific maximum or official/legal state boundary. Undated collective Pueblos range; Hopi/Zuni/Taos subsets not added. Listing page gives no description of the shape, so identity rests on the feature name.",
+      "Source": "Native Land Digital",
+      "SourceUrl": "https://native-land.ca/",
+      "SourceSha256": "1a907c358c5c01caa2cdf25a9e08c1d48a206ff7145a9980fd1b5cb35425aa09",
+      "License": "CC0",
+      "SourceNames": [
+        "Pueblos"
+      ],
+      "Mask": "e5-pueblo.mask.gz",
+      "MaskSha256": "193a912fa8b9cf77d52c2e0614e52d1076a9eab70bcda5dfc486f39507a94bee",
+      "Label": [
+        0.1962890625,
+        0.20705521472392638
+      ]
+    },
+    {
+      "Id": "e5-seminole",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "Culture",
+      "Note": "Undated cultural territory; not an era-specific maximum or official/legal state boundary. Undated cultural range; Oklahoma and reservation features deliberately excluded.",
+      "Source": "Native Land Digital",
+      "SourceUrl": "https://native-land.ca/",
+      "SourceSha256": "1a907c358c5c01caa2cdf25a9e08c1d48a206ff7145a9980fd1b5cb35425aa09",
+      "License": "CC0",
+      "SourceNames": [
+        "Seminole"
+      ],
+      "Mask": "e5-seminole.mask.gz",
+      "MaskSha256": "46e9067812a819363b95c811ea726637951cc0e0b6c08663a049f5829beae1e3",
+      "Label": [
+        0.2724609375,
+        0.2684049079754601
+      ]
+    },
+    {
+      "Id": "e5-cherokee",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "Culture",
+      "Note": "Undated cultural territory; not an era-specific maximum or official/legal state boundary. Undated traditional (eastern) Cherokee range; Cherokee (Oklahoma) administrative feature excluded.",
+      "Source": "Native Land Digital",
+      "SourceUrl": "https://native-land.ca/",
+      "SourceSha256": "1a907c358c5c01caa2cdf25a9e08c1d48a206ff7145a9980fd1b5cb35425aa09",
+      "License": "CC0",
+      "SourceNames": [
+        "\u13e3\u13b3\u13ab\u13ea\u13d8\u13f1 Tsalaguwetiyi (Cherokee, East)"
+      ],
+      "Mask": "e5-cherokee.mask.gz",
+      "MaskSha256": "937f4dd8626031345050278874fb761e92a016fef62485b997c4e252338b87bc",
+      "Label": [
+        0.2646484375,
+        0.20398773006134968
+      ]
+    },
+    {
+      "Id": "e5-muscogee",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "Culture",
+      "Note": "Undated cultural territory; not an era-specific maximum or official/legal state boundary. Undated cultural range; Oklahoma feature excluded.",
+      "Source": "Native Land Digital",
+      "SourceUrl": "https://native-land.ca/",
+      "SourceSha256": "1a907c358c5c01caa2cdf25a9e08c1d48a206ff7145a9980fd1b5cb35425aa09",
+      "License": "CC0",
+      "SourceNames": [
+        "Mvskoke (Muscogee)"
+      ],
+      "Mask": "e5-muscogee.mask.gz",
+      "MaskSha256": "bcc8caf7c07051e2e3498df76e1d5e1a01409d9bc2c7085f09f60a24293b87a1",
+      "Label": [
+        0.2646484375,
+        0.23466257668711657
+      ]
+    },
+    {
+      "Id": "e5-kainenkehaka",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "Culture",
+      "Note": "Undated cultural territory; not an era-specific maximum or official/legal state boundary. Undated cultural range.",
+      "Source": "Native Land Digital",
+      "SourceUrl": "https://native-land.ca/",
+      "SourceSha256": "1a907c358c5c01caa2cdf25a9e08c1d48a206ff7145a9980fd1b5cb35425aa09",
+      "License": "CC0",
+      "SourceNames": [
+        "Kanien\u02bckeh\u00e1\ua789ka (Mohawk)"
+      ],
+      "Mask": "e5-kainenkehaka.mask.gz",
+      "MaskSha256": "9b26e563c13b3e25849223f83d086bb6ee24fbc761276c405c7a005e4f894789",
+      "Label": [
+        0.2939453125,
+        0.15184049079754602
+      ]
+    },
+    {
+      "Id": "e5-innu",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "Culture",
+      "Note": "Undated cultural territory; not an era-specific maximum or official/legal state boundary. Undated Innu homeland range; per-community language features excluded.",
+      "Source": "Native Land Digital",
+      "SourceUrl": "https://native-land.ca/",
+      "SourceSha256": "1a907c358c5c01caa2cdf25a9e08c1d48a206ff7145a9980fd1b5cb35425aa09",
+      "License": "CC0",
+      "SourceNames": [
+        "Nitassinan (Innu)"
+      ],
+      "Mask": "e5-innu.mask.gz",
+      "MaskSha256": "88bec7aa3ad3ee018639ab27a9b4917d600dfa9af7210be097b686c586c270c3",
+      "Label": [
+        0.3173828125,
+        0.10276073619631902
+      ]
+    },
+    {
+      "Id": "e5-majapahit",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Majapahit"
+      ],
+      "FromYear": 1363,
+      "ToYear": 1401,
+      "PeakYear": 1363,
+      "AreaKm2": 1000318.6098776044,
+      "Wikipedia": "Majapahit",
+      "Wikidata": "Q49326",
+      "Mask": "e5-majapahit.mask.gz",
+      "MaskSha256": "e2b53adaa3e16cc38fe7104af258156411bf53044ebe8ab2d5b88dcee67fa9da",
+      "Label": [
+        0.7998046875,
+        0.5230061349693251
+      ]
+    },
+    {
+      "Id": "e5-ming",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Ming Dynasty"
+      ],
+      "FromYear": 1422,
+      "ToYear": 1428,
+      "PeakYear": 1422,
+      "AreaKm2": 6272602.584730876,
+      "Wikipedia": "Ming dynasty",
+      "Wikidata": "Q9903",
+      "Mask": "e5-ming.mask.gz",
+      "MaskSha256": "89ea649c4708867cfdd12c5fed7774a8f33afdc4b5af1aaea263654ee2a6e921",
+      "Label": [
+        0.8095703125,
+        0.21625766871165644
+      ]
+    },
+    {
+      "Id": "e5-ayutthaya",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Ayutthaya Kingdom"
+      ],
+      "FromYear": 1600,
+      "ToYear": 1618,
+      "PeakYear": 1600,
+      "AreaKm2": 450684.92690665636,
+      "Wikipedia": "Ayutthaya Kingdom",
+      "Wikidata": "Q841364",
+      "Mask": "e5-ayutthaya.mask.gz",
+      "MaskSha256": "7a7a13cb5d067b4d62e0aed3ae53b8a973ec72a67e47d4e02d6c9ac70543675d",
+      "Label": [
+        0.7763671875,
+        0.37576687116564417
+      ]
+    },
+    {
+      "Id": "e5-silla",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e5-baekje",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e5-mughals",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Mughal Empire"
+      ],
+      "FromYear": 1640,
+      "ToYear": 1647,
+      "PeakYear": 1640,
+      "AreaKm2": 2871586.477513726,
+      "Wikipedia": "Mughal Empire",
+      "Wikidata": "Q33296",
+      "Mask": "e5-mughals.mask.gz",
+      "MaskSha256": "42cadc4f60fe91ae56e3a8edacac7b5bfd99a0643148c0c62e96b7c54e303555",
+      "Label": [
+        0.7099609375,
+        0.2684049079754601
+      ]
+    },
+    {
+      "Id": "e5-timurids",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Timurid Empire"
+      ],
+      "FromYear": 1402,
+      "ToYear": 1406,
+      "PeakYear": 1402,
+      "AreaKm2": 5139451.750754445,
+      "Wikipedia": "Timurid Empire",
+      "Wikidata": "Q484195",
+      "Mask": "e5-timurids.mask.gz",
+      "MaskSha256": "e347dcb47aa7994fb367094b4eab60a76c6f884663fc9dd8b97f3ac4d22e9e4f",
+      "Label": [
+        0.6630859375,
+        0.21319018404907975
+      ]
+    },
+    {
+      "Id": "e5-poles",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Poland"
+      ],
+      "FromYear": 1431,
+      "ToYear": 1439,
+      "PeakYear": 1431,
+      "AreaKm2": 285137.1044997092,
+      "Wikipedia": "Kingdom of Poland",
+      "Wikidata": "Q8890160",
+      "Mask": "e5-poles.mask.gz",
+      "MaskSha256": "c48602e3ccb51b1ca700a4f635e5ba3fb3e25dbc8c24d48d9146408244f46e4d",
+      "Label": [
+        0.5634765625,
+        0.11196319018404909
+      ]
+    },
+    {
+      "Id": "e5-english",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of England"
+      ],
+      "FromYear": 1429,
+      "ToYear": 1430,
+      "PeakYear": 1429,
+      "AreaKm2": 346389.33497399185,
+      "Wikipedia": "Kingdom of England",
+      "Wikidata": "Q179876",
+      "Mask": "e5-english.mask.gz",
+      "MaskSha256": "48a37c46bef1a80c39577a439a34ac50c2c4f090f9f3cd642f7429a47f75cfea",
+      "Label": [
+        0.4990234375,
+        0.11196319018404909
+      ]
+    },
+    {
+      "Id": "e5-irish",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Irish Catholic Confederation"
+      ],
+      "FromYear": 1642,
+      "ToYear": 1644,
+      "PeakYear": 1642,
+      "AreaKm2": 61344.90696336523,
+      "Wikipedia": "Confederate Ireland",
+      "Wikidata": "Q1407718",
+      "Mask": "e5-irish.mask.gz",
+      "MaskSha256": "62f50c166ea6a0fa83931c5a37a4edb478f0185d3dd421312dec078fdcb70d0e",
+      "Label": [
+        0.4775390625,
+        0.09969325153374232
+      ]
+    },
+    {
+      "Id": "e5-scottish",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Scotland"
+      ],
+      "FromYear": 1579,
+      "ToYear": 1594,
+      "PeakYear": 1579,
+      "AreaKm2": 92183.73061967277,
+      "Wikipedia": "Kingdom of Scotland",
+      "Wikidata": "Q230791",
+      "Mask": "e5-scottish.mask.gz",
+      "MaskSha256": "7128bd0a8235c8400ee3a6de347d6ed71191219f3fba9306262e02d875ff2d89",
+      "Label": [
+        0.4873046875,
+        0.08128834355828221
+      ]
+    },
+    {
+      "Id": "e5-holy-romans",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "(Holy Roman Empire)"
+      ],
+      "FromYear": 1453,
+      "ToYear": 1458,
+      "PeakYear": 1453,
+      "AreaKm2": 1213140.4516784202,
+      "Wikipedia": "Holy Roman Empire",
+      "Wikidata": "Q12548",
+      "Mask": "e5-holy-romans.mask.gz",
+      "MaskSha256": "9c2390d83b87a1d61b3f320d83e1415586f5e0efff1294258c8094f8438f6972",
+      "Label": [
+        0.5400390625,
+        0.12423312883435583
+      ]
+    },
+    {
+      "Id": "e5-austrians",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Habsburg Monarchy"
+      ],
+      "FromYear": 1629,
+      "ToYear": 1631,
+      "PeakYear": 1629,
+      "AreaKm2": 384748.52075233165,
+      "Wikipedia": "Habsburg monarchy",
+      "Wikidata": "Q153136",
+      "Mask": "e5-austrians.mask.gz",
+      "MaskSha256": "a56affebc9bbbf8f723517db2d2b143d7df2a04cc77417095d41228cefd320a1",
+      "Label": [
+        0.5419921875,
+        0.12116564417177914
+      ]
+    },
+    {
+      "Id": "e5-polish-lithuanians",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Polish-Lithuanian Commonwealth"
+      ],
+      "FromYear": 1612,
+      "ToYear": 1618,
+      "PeakYear": 1612,
+      "AreaKm2": 950960.0413221072,
+      "Wikipedia": "Polish-Lithuanian Commonwealth",
+      "Wikidata": "Q172107",
+      "Mask": "e5-polish-lithuanians.mask.gz",
+      "MaskSha256": "19cdfb28a090f26bf296baf0e3d75c639717bfc2ece5252958e9cd70644329f7",
+      "Label": [
+        0.5732421875,
+        0.10276073619631902
+      ]
+    },
+    {
+      "Id": "e5-genoans",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Republic of Genoa"
+      ],
+      "FromYear": 1453,
+      "ToYear": 1458,
+      "PeakYear": 1453,
+      "AreaKm2": 25974.183435347077,
+      "Wikipedia": "Republic of Genoa",
+      "Wikidata": "Q174306",
+      "Mask": "e5-genoans.mask.gz",
+      "MaskSha256": "68613c3a2f284426f9d503ffbafc5b9ae049ef85db3c0229eb10bd06b1e6aa96",
+      "Label": [
+        0.5263671875,
+        0.16104294478527606
+      ]
+    },
+    {
+      "Id": "e5-venitians",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Republic of Venice"
+      ],
+      "FromYear": 1492,
+      "ToYear": 1501,
+      "PeakYear": 1492,
+      "AreaKm2": 64230.81810753128,
+      "Wikipedia": "Republic of Venice",
+      "Wikidata": "Q4948",
+      "Mask": "e5-venitians.mask.gz",
+      "MaskSha256": "cf4996f5edab79baf3937cea3c786e5713c7ad7f87556a71455fd6695d8f4d6b",
+      "Label": [
+        0.5458984375,
+        0.1549079754601227
+      ]
+    },
+    {
+      "Id": "e5-sicilians",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Sicily"
+      ],
+      "FromYear": 1305,
+      "ToYear": 1384,
+      "PeakYear": 1350,
+      "AreaKm2": 22286.793152251965,
+      "Wikipedia": "Kingdom of Sicily",
+      "Wikidata": "Q188586",
+      "Mask": "e5-sicilians.mask.gz",
+      "MaskSha256": "65422065353c22e4389df4ead3175fac3a1bab7218928c4acbd1e92090322e11",
+      "Label": [
+        0.5400390625,
+        0.19478527607361965
+      ]
+    },
+    {
+      "Id": "e5-spanish",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "(Spanish Empire)"
+      ],
+      "FromYear": 1629,
+      "ToYear": 1631,
+      "PeakYear": 1629,
+      "AreaKm2": 7924012.505117833,
+      "Wikipedia": "Spanish Empire",
+      "Wikidata": "Q80702",
+      "Mask": "e5-spanish.mask.gz",
+      "MaskSha256": "f2b80afcfc71ef717cd6759cff7d07388eda2721290109da814431378294cfbb",
+      "Label": [
+        0.2919921875,
+        0.4708588957055215
+      ]
+    },
+    {
+      "Id": "e5-french",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of France"
+      ],
+      "FromYear": 1645,
+      "ToYear": 1647,
+      "PeakYear": 1645,
+      "AreaKm2": 516340.3582208856,
+      "Wikipedia": "Kingdom of France",
+      "Wikidata": "Q70972",
+      "Mask": "e5-french.mask.gz",
+      "MaskSha256": "2010537b9d90948349b3459365e777426d4f575a3b9da3064254cfb04255ee4d",
+      "Label": [
+        0.5068359375,
+        0.13650306748466257
+      ]
+    },
+    {
+      "Id": "e5-mamluks",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Mamluk Sultanate"
+      ],
+      "FromYear": 1516,
+      "ToYear": 1518,
+      "PeakYear": 1516,
+      "AreaKm2": 1853531.5326517995,
+      "Wikipedia": "Mamluk Sultanate",
+      "Wikidata": "Q282428",
+      "Mask": "e5-mamluks.mask.gz",
+      "MaskSha256": "72fbb7dd88330c9c8979e285ab88eb72f5ece00adf8b67e5ad4cad1f8a79d4eb",
+      "Label": [
+        0.6025390625,
+        0.2837423312883436
+      ]
+    },
+    {
+      "Id": "e5-ottomans",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Ottoman Empire"
+      ],
+      "FromYear": 1595,
+      "ToYear": 1599,
+      "PeakYear": 1595,
+      "AreaKm2": 4255680.954013786,
+      "Wikipedia": "Ottoman Empire",
+      "Wikidata": "Q12560",
+      "Mask": "e5-ottomans.mask.gz",
+      "MaskSha256": "bca0a46451e4e2e9d366ef273d85a056c8f654ccd935662b84a2d0c4860b56c7",
+      "Label": [
+        0.5966796875,
+        0.23466257668711657
+      ]
+    },
+    {
+      "Id": "e5-medri-bahri",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e5-abbasids",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e5-songhai",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Songhai Empire"
+      ],
+      "FromYear": 1564,
+      "ToYear": 1594,
+      "PeakYear": 1564,
+      "AreaKm2": 665758.5100574703,
+      "Wikipedia": "Songhai Empire",
+      "Wikidata": "Q202687",
+      "Mask": "e5-songhai.mask.gz",
+      "MaskSha256": "c0245baf2abfde9864f920067701a13d9faa415b13926861d63c8355211d72db",
+      "Label": [
+        0.4794921875,
+        0.3665644171779141
+      ]
+    },
+    {
+      "Id": "e5-rozvi",
+      "EraStart": 1350,
+      "EraEnd": 1650,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e6-bahians",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e6-new-spanish",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e6-louisianans",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "French Louisiana"
+      ],
+      "FromYear": 1803,
+      "ToYear": 1804,
+      "PeakYear": 1803,
+      "AreaKm2": 108656.2985022269,
+      "Wikipedia": "Louisiana (New France)",
+      "Wikidata": "Q658054",
+      "Mask": "e6-louisianans.mask.gz",
+      "MaskSha256": "b505215f85001189085737bc28508f4b1d7a22e7f78178d9e164ea55be86d712",
+      "Label": [
+        0.3095703125,
+        0.34202453987730064
+      ]
+    },
+    {
+      "Id": "e6-comanche",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "Culture",
+      "Note": "Undated cultural territory; not an era-specific maximum or official/legal state boundary. Undated cultural range; Kiowa-Comanche-Apache (Oklahoma) excluded.",
+      "Source": "Native Land Digital",
+      "SourceUrl": "https://native-land.ca/",
+      "SourceSha256": "1a907c358c5c01caa2cdf25a9e08c1d48a206ff7145a9980fd1b5cb35425aa09",
+      "License": "CC0",
+      "SourceNames": [
+        "N\u0289m\u0289n\u0289\u0289 Sookobit\u0289 (Comanche)"
+      ],
+      "Mask": "e6-comanche.mask.gz",
+      "MaskSha256": "f6828c761e0f474ea847e515a736f161e07a979bffb11344d66a22ee2bfd20f6",
+      "Label": [
+        0.2197265625,
+        0.21625766871165644
+      ]
+    },
+    {
+      "Id": "e6-apache",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "Culture",
+      "Note": "Undated cultural territory; not an era-specific maximum or official/legal state boundary. Union of individually labeled Apache groups only; Kiowa Apache, Plains Apache, Navajo and reservation/administrative features (San Carlos, White Mountain, Yavapai-Apache, Oklahoma) excluded, so coverage is incomplete. Undated.",
+      "Source": "Native Land Digital",
+      "SourceUrl": "https://native-land.ca/",
+      "SourceSha256": "1a907c358c5c01caa2cdf25a9e08c1d48a206ff7145a9980fd1b5cb35425aa09",
+      "License": "CC0",
+      "SourceNames": [
+        "Chiricahua Apache",
+        "Mescalero Apache",
+        "Jicarilla Apache",
+        "Ndee/Nn\u0113\u0113: (Western Apache)",
+        "Nd\u00e9 K\u00f3nits\u0105\u0105\u00ed\u00ed Gok\u00edyaa (Lipan Apache)"
+      ],
+      "Mask": "e6-apache.mask.gz",
+      "MaskSha256": "514204d552ab11230d82f9471349e24f02a002ef4b4b3b75f10e967aa67e7c25",
+      "Label": [
+        0.2138671875,
+        0.23159509202453987
+      ]
+    },
+    {
+      "Id": "e6-colonial-americans",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e6-northwest-tribes",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e6-haudenosaunee",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Haudenosaunee"
+      ],
+      "FromYear": 1683,
+      "ToYear": 1686,
+      "PeakYear": 1683,
+      "AreaKm2": 570376.9494644823,
+      "Wikipedia": "Iroquois",
+      "Wikidata": "Q68518",
+      "Mask": "e6-haudenosaunee.mask.gz",
+      "MaskSha256": "5cc8bc7c7327ec6cf3a6724b50136957e3d4e47e087be14e3f5276ac0e276b33",
+      "Label": [
+        0.2763671875,
+        0.16717791411042945
+      ]
+    },
+    {
+      "Id": "e6-inuit",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e6-hawaiins",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Hawa\u00ef'i"
+      ],
+      "FromYear": 1811,
+      "ToYear": 1819,
+      "PeakYear": 1811,
+      "AreaKm2": 24985.039152455996,
+      "Wikipedia": "Hawaiian Kingdom",
+      "Wikidata": "Q156418",
+      "Mask": "e6-hawaiins.mask.gz",
+      "MaskSha256": "f8bdfc380de751b729faf71a15554f27a0ae11346f28e4c01e42a8a64e58175d",
+      "Label": [
+        0.0654296875,
+        0.3236196319018405
+      ]
+    },
+    {
+      "Id": "e6-qin",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e6-joseon",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Joseon"
+      ],
+      "FromYear": 1640,
+      "ToYear": 1859,
+      "PeakYear": 1650,
+      "AreaKm2": 232086.79970374051,
+      "Wikipedia": "Joseon",
+      "Wikidata": "Q28179",
+      "Mask": "e6-joseon.mask.gz",
+      "MaskSha256": "c0905231c10b1eb1c4448278039301c77de1ee4f66fb3382cef9fddae931ad82",
+      "Label": [
+        0.8544921875,
+        0.18865030674846625
+      ]
+    },
+    {
+      "Id": "e6-yedo",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Tokugawa Shogunate"
+      ],
+      "FromYear": 1799,
+      "ToYear": 1821,
+      "PeakYear": 1799,
+      "AreaKm2": 363080.6658121944,
+      "Wikipedia": "Tokugawa shogunate",
+      "Wikidata": "Q205662",
+      "Mask": "e6-yedo.mask.gz",
+      "MaskSha256": "0db5d57b57958cd1073cf626b27c57b1ba777d57ad9072f9980119ea16d7ad63",
+      "Label": [
+        0.8798828125,
+        0.20398773006134968
+      ]
+    },
+    {
+      "Id": "e6-maratha",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Maratha Empire"
+      ],
+      "FromYear": 1772,
+      "ToYear": 1774,
+      "PeakYear": 1772,
+      "AreaKm2": 1278076.3708402584,
+      "Wikipedia": "Maratha Empire",
+      "Wikidata": "Q83618",
+      "Mask": "e6-maratha.mask.gz",
+      "MaskSha256": "4e60be9e28dc961621a00d9bb744e4f023554ee2fb5e8331d7a97e4691500285",
+      "Label": [
+        0.7177734375,
+        0.31441717791411045
+      ]
+    },
+    {
+      "Id": "e6-georgians",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Kartli-Kakheti"
+      ],
+      "FromYear": 1763,
+      "ToYear": 1774,
+      "PeakYear": 1763,
+      "AreaKm2": 55371.8331617781,
+      "Wikipedia": "Kingdom of Kartli-Kakheti",
+      "Wikidata": "Q282475",
+      "Mask": "e6-georgians.mask.gz",
+      "MaskSha256": "b7a6f1d5c1501955e7198adec23c76a7bf6730bfe605af5d4c09f39406f831c1",
+      "Label": [
+        0.6240234375,
+        0.16717791411042945
+      ]
+    },
+    {
+      "Id": "e6-russians",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Russian Empire"
+      ],
+      "FromYear": 1814,
+      "ToYear": 1814,
+      "PeakYear": 1814,
+      "AreaKm2": 17502059.8224982,
+      "Wikipedia": "Russian Empire",
+      "Wikidata": "Q34266",
+      "Mask": "e6-russians.mask.gz",
+      "MaskSha256": "b39104e2e40214920239d56146de6a350425421262dd49a7101c995ea4d411d3",
+      "Label": [
+        0.7451171875,
+        0.06901840490797546
+      ]
+    },
+    {
+      "Id": "e6-dutch",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Dutch Republic"
+      ],
+      "FromYear": 1721,
+      "ToYear": 1733,
+      "PeakYear": 1721,
+      "AreaKm2": 81781.42429085534,
+      "Wikipedia": "Dutch Republic",
+      "Wikidata": "Q170072",
+      "Mask": "e6-dutch.mask.gz",
+      "MaskSha256": "afd021acefb93b50b9316dd68144434f3824cfd4ce0d902a052ae0c3aea5a018",
+      "Label": [
+        0.3486328125,
+        0.4493865030674847
+      ]
+    },
+    {
+      "Id": "e6-habsburgs",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Habsburg Monarchy"
+      ],
+      "FromYear": 1721,
+      "ToYear": 1733,
+      "PeakYear": 1721,
+      "AreaKm2": 752237.8663035157,
+      "Wikipedia": "Habsburg monarchy",
+      "Wikidata": "Q153136",
+      "Mask": "e6-habsburgs.mask.gz",
+      "MaskSha256": "2acc08180525fc566be03c3469891229e487b4a4326160140c7264a16512c9e9",
+      "Label": [
+        0.5478515625,
+        0.13650306748466257
+      ]
+    },
+    {
+      "Id": "e6-brandenburg-prussians",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Prussia"
+      ],
+      "FromYear": 1806,
+      "ToYear": 1806,
+      "PeakYear": 1806,
+      "AreaKm2": 345598.4707625917,
+      "Wikipedia": "Kingdom of Prussia",
+      "Wikidata": "Q27306",
+      "Mask": "e6-brandenburg-prussians.mask.gz",
+      "MaskSha256": "058c27f1fb083ea8b812d9d2b7f4f030fdf51535733a78d4e5860dea1e209367",
+      "Label": [
+        0.5458984375,
+        0.10276073619631902
+      ]
+    },
+    {
+      "Id": "e6-austro-hungarians",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e6-tuscans",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Grand Duchy of Tuscany"
+      ],
+      "FromYear": 1600,
+      "ToYear": 1737,
+      "PeakYear": 1650,
+      "AreaKm2": 19683.352560662563,
+      "Wikipedia": "Grand Duchy of Tuscany",
+      "Wikidata": "Q154849",
+      "Mask": "e6-tuscans.mask.gz",
+      "MaskSha256": "5f5081238f4e85cecbce786714e493d47eed313b2155034a468a28a1cc68604d",
+      "Label": [
+        0.5322265625,
+        0.1549079754601227
+      ]
+    },
+    {
+      "Id": "e6-sardinians",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Sardinia"
+      ],
+      "FromYear": 1734,
+      "ToYear": 1737,
+      "PeakYear": 1734,
+      "AreaKm2": 78556.38577253773,
+      "Wikipedia": "Kingdom of Sardinia (1720-1861)",
+      "Wikidata": "Q2577303",
+      "Mask": "e6-sardinians.mask.gz",
+      "MaskSha256": "083c15d74dcbd2b50102e7a4990ed48555962a9f2ec6f89287874b8da6707240",
+      "Label": [
+        0.5205078125,
+        0.15184049079754602
+      ]
+    },
+    {
+      "Id": "e6-portuguese",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "(Portuguese Empire)"
+      ],
+      "FromYear": 1820,
+      "ToYear": 1821,
+      "PeakYear": 1820,
+      "AreaKm2": 8209612.365152921,
+      "Wikipedia": "Portuguese Empire",
+      "Wikidata": "Q200464",
+      "Mask": "e6-portuguese.mask.gz",
+      "MaskSha256": "92337913a2b4bf0b42c096b6ef11ff91380ad888f0888db7434fbd2de60d85fc",
+      "Label": [
+        0.3583984375,
+        0.5904907975460123
+      ]
+    },
+    {
+      "Id": "e6-safavids",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Safavid Dynasty"
+      ],
+      "FromYear": 1648,
+      "ToYear": 1705,
+      "PeakYear": 1650,
+      "AreaKm2": 2617927.128127825,
+      "Wikipedia": "Safavid dynasty",
+      "Wikidata": "Q161205",
+      "Mask": "e6-safavids.mask.gz",
+      "MaskSha256": "a5cdc6f5feefd1441d17820754573acc6e00ea0ba555839fbdc55ce3388d530b",
+      "Label": [
+        0.6572265625,
+        0.2254601226993865
+      ]
+    },
+    {
+      "Id": "e6-hejaz",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e6-ayubids",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e6-morrocans",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Sharifian Empire"
+      ],
+      "FromYear": 1769,
+      "ToYear": 1841,
+      "PeakYear": 1769,
+      "AreaKm2": 388599.4502708777,
+      "Wikipedia": "Alawi Sultanate",
+      "Wikidata": "Q12183875",
+      "Mask": "e6-morrocans.mask.gz",
+      "MaskSha256": "e94c4496c1c27c40552f0eeacaaa382b3d45d9243f2e3d46062960ffb027005a",
+      "Label": [
+        0.4814453125,
+        0.23773006134969324
+      ]
+    },
+    {
+      "Id": "e6-algerians",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Regency of Algiers"
+      ],
+      "FromYear": 1792,
+      "ToYear": 1829,
+      "PeakYear": 1792,
+      "AreaKm2": 212050.2757165838,
+      "Wikipedia": "Regency of Algiers",
+      "Wikidata": "Q3045696",
+      "Mask": "e6-algerians.mask.gz",
+      "MaskSha256": "d07a4ca5b53ba30265ca99478d0da85931e924dff35fbb5c5820095ccb7ae91c",
+      "Label": [
+        0.5107421875,
+        0.21012269938650308
+      ]
+    },
+    {
+      "Id": "e6-tripoli",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Karamanli Dynasty"
+      ],
+      "FromYear": 1713,
+      "ToYear": 1793,
+      "PeakYear": 1713,
+      "AreaKm2": 86073.5317247887,
+      "Wikipedia": "Karamanli dynasty",
+      "Wikidata": "Q1929987",
+      "Mask": "e6-tripoli.mask.gz",
+      "MaskSha256": "5971ff5eba89f04681b224b9d1344f2ce5e03bd60f3e441a27686e7159b62461",
+      "Label": [
+        0.5458984375,
+        0.24079754601226994
+      ]
+    },
+    {
+      "Id": "e6-swahili",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e6-kongolese",
+      "EraStart": 1650,
+      "EraEnd": 1825,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Kongo"
+      ],
+      "FromYear": 1579,
+      "ToYear": 1669,
+      "PeakYear": 1650,
+      "AreaKm2": 131182.2924807216,
+      "Wikipedia": "Kingdom of Kongo",
+      "Wikidata": "Q796583",
+      "Mask": "e6-kongolese.mask.gz",
+      "MaskSha256": "257c2e4478e4e470fc636e9383bd33bc591e3974f89ece8fa705411b943215ba",
+      "Label": [
+        0.5400390625,
+        0.5567484662576687
+      ]
+    },
+    {
+      "Id": "e7-gran-columbians",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Gran Colombia"
+      ],
+      "FromYear": 1825,
+      "ToYear": 1833,
+      "PeakYear": 1825,
+      "AreaKm2": 2846522.9273296036,
+      "Wikipedia": "Gran Colombia",
+      "Wikidata": "Q199821",
+      "Mask": "e7-gran-columbians.mask.gz",
+      "MaskSha256": "83381ebb8cd09c10abafaafcb921c143af44b8fbedc29d31f09e55c60fb509ff",
+      "Label": [
+        0.3017578125,
+        0.4677914110429448
+      ]
+    },
+    {
+      "Id": "e7-brazillians",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Empire of Brazil"
+      ],
+      "FromYear": 1870,
+      "ToYear": 1876,
+      "PeakYear": 1870,
+      "AreaKm2": 8505590.857331984,
+      "Wikipedia": "Empire of Brazil",
+      "Wikidata": "Q217230",
+      "Mask": "e7-brazillians.mask.gz",
+      "MaskSha256": "549bb796f7327a273e1bd73650af2d2e5f3b4f02e1be954fd0fadd33c0d488b6",
+      "Label": [
+        0.3525390625,
+        0.593558282208589
+      ]
+    },
+    {
+      "Id": "e7-mexicans",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Second Federal Republic of Mexico"
+      ],
+      "FromYear": 1846,
+      "ToYear": 1847,
+      "PeakYear": 1846,
+      "AreaKm2": 2796677.368430649,
+      "Wikipedia": "Second Federal Republic of Mexico",
+      "Wikidata": "Q7443295",
+      "Mask": "e7-mexicans.mask.gz",
+      "MaskSha256": "0314f93439c0ce27f24727e4ae022b94fe011ea6bdab5037958a3c7f0e58a84c",
+      "Label": [
+        0.2138671875,
+        0.2776073619631902
+      ]
+    },
+    {
+      "Id": "e7-texans",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Republic of Texas"
+      ],
+      "FromYear": 1836,
+      "ToYear": 1845,
+      "PeakYear": 1836,
+      "AreaKm2": 374387.297385036,
+      "Wikipedia": "Republic of Texas",
+      "Wikidata": "Q170588",
+      "Mask": "e7-texans.mask.gz",
+      "MaskSha256": "9340b494bf0813efef3b127e47b4bf884e412d2ab3a76b6207a098f0c235e953",
+      "Label": [
+        0.2294921875,
+        0.24079754601226994
+      ]
+    },
+    {
+      "Id": "e7-american-unionists",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "United States of America"
+      ],
+      "FromYear": 1908,
+      "ToYear": 1910,
+      "PeakYear": 1908,
+      "AreaKm2": 9907061.594398374,
+      "Wikipedia": "United States",
+      "Wikidata": "Q30",
+      "Mask": "e7-american-unionists.mask.gz",
+      "MaskSha256": "2a79fef32de19204a164661d26a1198fe3ff29a9b957a6fc83587fa6d5cde5c4",
+      "Label": [
+        0.1962890625,
+        0.17638036809815952
+      ]
+    },
+    {
+      "Id": "e7-american-southerners",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Confederate States of America"
+      ],
+      "FromYear": 1861,
+      "ToYear": 1861,
+      "PeakYear": 1861,
+      "AreaKm2": 1709891.1451700092,
+      "Wikipedia": "Confederate States of America",
+      "Wikidata": "Q81931",
+      "Mask": "e7-american-southerners.mask.gz",
+      "MaskSha256": "91aa23cc8cfeb7403d37b19b1979a406b139b32aa87f7263c205a421788aaff6",
+      "Label": [
+        0.2548828125,
+        0.2285276073619632
+      ]
+    },
+    {
+      "Id": "e7-oceti-sakowin",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e7-austrailians",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Commonwealth of Australia"
+      ],
+      "FromYear": 1905,
+      "ToYear": 1942,
+      "PeakYear": 1905,
+      "AreaKm2": 7778058.557331488,
+      "Wikipedia": "Australia",
+      "Wikidata": "Q408",
+      "Mask": "e7-austrailians.mask.gz",
+      "MaskSha256": "5fd6d5c171f9e48cfbcad9975181eb77ec53a5259169ae7fb71d9851cd06a95f",
+      "Label": [
+        0.8720703125,
+        0.7131901840490797
+      ]
+    },
+    {
+      "Id": "e7-khmer",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e7-koreans",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Joseon"
+      ],
+      "FromYear": 1860,
+      "ToYear": 1897,
+      "PeakYear": 1860,
+      "AreaKm2": 232134.2681110519,
+      "Wikipedia": "Joseon",
+      "Wikidata": "Q28179",
+      "Mask": "e7-koreans.mask.gz",
+      "MaskSha256": "8b5c19f295960cc09274c993c6b1cd481bc18d4378738abad042cafe6947592c",
+      "Label": [
+        0.8544921875,
+        0.18865030674846625
+      ]
+    },
+    {
+      "Id": "e7-meiji",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Empire of Japan"
+      ],
+      "FromYear": 1920,
+      "ToYear": 1923,
+      "PeakYear": 1920,
+      "AreaKm2": 928615.0208301415,
+      "Wikipedia": "Empire of Japan",
+      "Wikidata": "Q188712",
+      "Mask": "e7-meiji.mask.gz",
+      "MaskSha256": "be9fb6c008eb8e253d952bef4231801b2b7f2552ee84021795ca4a212b47088c",
+      "Label": [
+        0.8701171875,
+        0.21012269938650308
+      ]
+    },
+    {
+      "Id": "e7-napalese",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Nepal"
+      ],
+      "FromYear": 1820,
+      "ToYear": 1835,
+      "PeakYear": 1825,
+      "AreaKm2": 149584.32220089974,
+      "Wikipedia": "Kingdom of Nepal",
+      "Wikidata": "Q1078602",
+      "Mask": "e7-napalese.mask.gz",
+      "MaskSha256": "8581a1839f2ca921bd4e8c909c354ec457aa9d3e18409bcc8c37c0373b4d32b9",
+      "Label": [
+        0.7333984375,
+        0.26226993865030673
+      ]
+    },
+    {
+      "Id": "e7-turks",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Ottoman Empire"
+      ],
+      "FromYear": 1873,
+      "ToYear": 1876,
+      "PeakYear": 1873,
+      "AreaKm2": 2413504.4950913303,
+      "Wikipedia": "Ottoman Empire",
+      "Wikidata": "Q12560",
+      "Mask": "e7-turks.mask.gz",
+      "MaskSha256": "c06512129e9868f058223bfbac7f5b295c2acae71630da41a74427ec0fe41821",
+      "Label": [
+        0.6025390625,
+        0.2285276073619632
+      ]
+    },
+    {
+      "Id": "e7-austrians",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Austrian Empire"
+      ],
+      "FromYear": 1856,
+      "ToYear": 1856,
+      "PeakYear": 1856,
+      "AreaKm2": 810445.1768166377,
+      "Wikipedia": "Austrian Empire",
+      "Wikidata": "Q131964",
+      "Mask": "e7-austrians.mask.gz",
+      "MaskSha256": "5684602521b61007035b0cf68342ae17c42d06734ac3fe562f598b2ad080cec8",
+      "Label": [
+        0.5537109375,
+        0.1334355828220859
+      ]
+    },
+    {
+      "Id": "e7-british",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "(British Empire)"
+      ],
+      "FromYear": 1918,
+      "ToYear": 1918,
+      "PeakYear": 1918,
+      "AreaKm2": 29053686.631382868,
+      "Wikipedia": "British Empire",
+      "Wikidata": "Q8680",
+      "Mask": "e7-british.mask.gz",
+      "MaskSha256": "964230adf9dd222b85bcccdab875b08d88854a01a9bc4c5c62ab8e3eb07048d1",
+      "Label": [
+        0.5458984375,
+        0.30214723926380366
+      ]
+    },
+    {
+      "Id": "e7-prussians",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Prussia"
+      ],
+      "FromYear": 1834,
+      "ToYear": 1835,
+      "PeakYear": 1834,
+      "AreaKm2": 1109.9249244020023,
+      "Wikipedia": "Kingdom of Prussia",
+      "Wikidata": "Q27306",
+      "Mask": "e7-prussians.mask.gz",
+      "MaskSha256": "99309965bfd41fcf9f3daccfa22d0c95744d68236e91cb42d6fa52fcc3b86239",
+      "Label": [
+        0.5185546875,
+        0.1334355828220859
+      ]
+    },
+    {
+      "Id": "e7-swiss",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Swiss Confederation"
+      ],
+      "FromYear": 1871,
+      "ToYear": 1914,
+      "PeakYear": 1871,
+      "AreaKm2": 41154.73422147672,
+      "Wikipedia": "Switzerland",
+      "Wikidata": "Q39",
+      "Mask": "e7-swiss.mask.gz",
+      "MaskSha256": "34ecd5fbf136793a8be4f6197b5f18db82badfd3b5443bc81290366dcee40491",
+      "Label": [
+        0.5224609375,
+        0.13650306748466257
+      ]
+    },
+    {
+      "Id": "e7-italians",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Italy"
+      ],
+      "FromYear": 1919,
+      "ToYear": 1919,
+      "PeakYear": 1919,
+      "AreaKm2": 313500.25216274953,
+      "Wikipedia": "Kingdom of Italy",
+      "Wikidata": "Q172579",
+      "Mask": "e7-italians.mask.gz",
+      "MaskSha256": "1c3edfc6097a394e4b09151373c4174026181ed93f7e76b9c609c9f53b0d2b6d",
+      "Label": [
+        0.5361328125,
+        0.16104294478527606
+      ]
+    },
+    {
+      "Id": "e7-belgians",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Belgium"
+      ],
+      "FromYear": 1885,
+      "ToYear": 1889,
+      "PeakYear": 1885,
+      "AreaKm2": 46134.95806673247,
+      "Wikipedia": "Belgium",
+      "Wikidata": "Q31",
+      "Mask": "e7-belgians.mask.gz",
+      "MaskSha256": "324b8125510b9e3c0813b5bea327d49da3006c8565a4bd8786ae01faf9bca1bb",
+      "Label": [
+        0.5146484375,
+        0.11809815950920245
+      ]
+    },
+    {
+      "Id": "e7-afsharids",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e7-pakistanis",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e7-bani-khalid",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e7-ethiopians",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Ethiopian Empire"
+      ],
+      "FromYear": 1908,
+      "ToYear": 1935,
+      "PeakYear": 1908,
+      "AreaKm2": 1128331.7472152712,
+      "Wikipedia": "Ethiopian Empire",
+      "Wikidata": "Q207521",
+      "Mask": "e7-ethiopians.mask.gz",
+      "MaskSha256": "ccb7f3796e41bf5dc9867ecbb9752655c201e86fe6c61d7b07c513a3299267aa",
+      "Label": [
+        0.6103515625,
+        0.42484662576687116
+      ]
+    },
+    {
+      "Id": "e7-zulu",
+      "EraStart": 1825,
+      "EraEnd": 1925,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Zululand"
+      ],
+      "FromYear": 1820,
+      "ToYear": 1839,
+      "PeakYear": 1825,
+      "AreaKm2": 25885.69640487803,
+      "Wikipedia": "Zulu Kingdom",
+      "Wikidata": "Q729768",
+      "Mask": "e7-zulu.mask.gz",
+      "MaskSha256": "0abeb787321951274185e5b7bd095457550ec19f49c68592c9947d4132f0ef4b",
+      "Label": [
+        0.5869140625,
+        0.7377300613496932
+      ]
+    },
+    {
+      "Id": "e8-chileans",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Republic of Chile"
+      ],
+      "FromYear": 1924,
+      "ToYear": 1925,
+      "PeakYear": 1925,
+      "AreaKm2": 816915.5318525103,
+      "Wikipedia": "Chile",
+      "Wikidata": "Q298",
+      "Mask": "e8-chileans.mask.gz",
+      "MaskSha256": "80f89bc1707156b4de563bf822195a92e68dc347cbc41e349408735a8714d535",
+      "Label": [
+        0.3017578125,
+        0.7929447852760736
+      ]
+    },
+    {
+      "Id": "e8-argentinians",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Argentine Republic"
+      ],
+      "FromYear": 1905,
+      "ToYear": 1935,
+      "PeakYear": 1925,
+      "AreaKm2": 2792074.4099222957,
+      "Wikipedia": "Argentina",
+      "Wikidata": "Q414",
+      "Mask": "e8-argentinians.mask.gz",
+      "MaskSha256": "46c223d062969ad4d5f66d04676e326ebbf410808e6659404ffa7b23f5b96f3e",
+      "Label": [
+        0.3193359375,
+        0.7837423312883436
+      ]
+    },
+    {
+      "Id": "e8-peruvians",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Republic of Peru"
+      ],
+      "FromYear": 1926,
+      "ToYear": 1927,
+      "PeakYear": 1926,
+      "AreaKm2": 1304192.8349051091,
+      "Wikipedia": "Peru",
+      "Wikidata": "Q419",
+      "Mask": "e8-peruvians.mask.gz",
+      "MaskSha256": "363d43b4aa6b0f89e0672941b7d43300a33f53daf7d3e9e6b3561754b10990fd",
+      "Label": [
+        0.2919921875,
+        0.5782208588957055
+      ]
+    },
+    {
+      "Id": "e8-panamanians",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Republic of Panama"
+      ],
+      "FromYear": 1905,
+      "ToYear": 1999,
+      "PeakYear": 1925,
+      "AreaKm2": 82266.66372665488,
+      "Wikipedia": "Panama",
+      "Wikidata": "Q804",
+      "Mask": "e8-panamanians.mask.gz",
+      "MaskSha256": "a99126d30bb6809549f7fbfa5cc7fb6c54123995cd3f42ab809af466b8735842",
+      "Label": [
+        0.2783203125,
+        0.42484662576687116
+      ]
+    },
+    {
+      "Id": "e8-haitians",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Republic of Haiti"
+      ],
+      "FromYear": 1936,
+      "ToYear": 1957,
+      "PeakYear": 1936,
+      "AreaKm2": 31180.342660124832,
+      "Wikipedia": "Republic of Haiti (1859\u20131957)",
+      "Wikidata": "Q5864743",
+      "Mask": "e8-haitians.mask.gz",
+      "MaskSha256": "ab607bf9ab777b061aea8ffbb51ddfdc9cc009d1250d6d5f43f830f934e61d12",
+      "Label": [
+        0.2978515625,
+        0.3389570552147239
+      ]
+    },
+    {
+      "Id": "e8-dominicans",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Dominican Republic"
+      ],
+      "FromYear": 1924,
+      "ToYear": 2024,
+      "PeakYear": 1925,
+      "AreaKm2": 52667.7897094607,
+      "Wikipedia": "Dominican Republic",
+      "Wikidata": "Q786",
+      "Mask": "e8-dominicans.mask.gz",
+      "MaskSha256": "94ffaf5b697f35564acc012d2b4c1a614232bf67c272a75bf148b67136417587",
+      "Label": [
+        0.3037109375,
+        0.3389570552147239
+      ]
+    },
+    {
+      "Id": "e8-cubans",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Communist Cuba"
+      ],
+      "FromYear": 1960,
+      "ToYear": 2024,
+      "PeakYear": 1960,
+      "AreaKm2": 124135.64790785292,
+      "Wikipedia": "Cuba",
+      "Wikidata": "Q241",
+      "Mask": "e8-cubans.mask.gz",
+      "MaskSha256": "de52598a39ea0ecf852bea8dc59bb705e85511af8cd9696f06a8162ad675390d",
+      "Label": [
+        0.2802734375,
+        0.31441717791411045
+      ]
+    },
+    {
+      "Id": "e8-united-states",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "United States of America"
+      ],
+      "FromYear": 1945,
+      "ToYear": 1945,
+      "PeakYear": 1945,
+      "AreaKm2": 12190418.215330256,
+      "Wikipedia": "United States",
+      "Wikidata": "Q30",
+      "Mask": "e8-united-states.mask.gz",
+      "MaskSha256": "6e31dc54561e7d66608c0085cea246b04b9a6d6e0d2e1a0fdebe938e1d0065ea",
+      "Label": [
+        0.2333984375,
+        0.14570552147239263
+      ]
+    },
+    {
+      "Id": "e8-canadians",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Canada"
+      ],
+      "FromYear": 1973,
+      "ToYear": 1975,
+      "PeakYear": 1973,
+      "AreaKm2": 10139421.897772323,
+      "Wikipedia": "Canada",
+      "Wikidata": "Q16",
+      "Mask": "e8-canadians.mask.gz",
+      "MaskSha256": "43ae8ca0924b392338cf7e362a63751801021f519210c371369ef2afe83daea6",
+      "Label": [
+        0.2294921875,
+        0.07515337423312883
+      ]
+    },
+    {
+      "Id": "e8-indonesians",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Republic of Indonesia"
+      ],
+      "FromYear": 1950,
+      "ToYear": 1952,
+      "PeakYear": 1950,
+      "AreaKm2": 2022497.5341552095,
+      "Wikipedia": "Indonesia",
+      "Wikidata": "Q252",
+      "Mask": "e8-indonesians.mask.gz",
+      "MaskSha256": "93594e1fa372820a0cc926b9c508a6773a9427f19de8dba54f2c509f9049c034",
+      "Label": [
+        0.8232421875,
+        0.5199386503067485
+      ]
+    },
+    {
+      "Id": "e8-filipinos",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Republic of the Philippines"
+      ],
+      "FromYear": 1947,
+      "ToYear": 2024,
+      "PeakYear": 1947,
+      "AreaKm2": 345294.6742381772,
+      "Wikipedia": "Philippines",
+      "Wikidata": "Q928",
+      "Mask": "e8-filipinos.mask.gz",
+      "MaskSha256": "16fb4598469598245313629b8c5f3c44182495b33b69e3832e8f50e2414b9af5",
+      "Label": [
+        0.8408203125,
+        0.4003067484662577
+      ]
+    },
+    {
+      "Id": "e8-new-zealanders",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "New Zealand"
+      ],
+      "FromYear": 1948,
+      "ToYear": 2024,
+      "PeakYear": 1948,
+      "AreaKm2": 296682.85770617775,
+      "Wikipedia": "New Zealand",
+      "Wikidata": "Q664",
+      "Mask": "e8-new-zealanders.mask.gz",
+      "MaskSha256": "3da9f4cd905868c106142f2f4a93c1c97765d55dc7a53602905a17c1b08bae5c",
+      "Label": [
+        0.9794921875,
+        0.8297546012269938
+      ]
+    },
+    {
+      "Id": "e8-chinese",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "People's Republic of China"
+      ],
+      "FromYear": 1963,
+      "ToYear": 1986,
+      "PeakYear": 1963,
+      "AreaKm2": 9396041.982257016,
+      "Wikipedia": "China",
+      "Wikidata": "Q148",
+      "Mask": "e8-chinese.mask.gz",
+      "MaskSha256": "ef08469d615bd010344715ea250c52fb7a894d1cfbaef2259209eac1c904444b",
+      "Label": [
+        0.7880859375,
+        0.21012269938650308
+      ]
+    },
+    {
+      "Id": "e8-taiwanese",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Republic of China"
+      ],
+      "FromYear": 1950,
+      "ToYear": 1952,
+      "PeakYear": 1950,
+      "AreaKm2": 81203.29036401746,
+      "Wikipedia": "Taiwan",
+      "Wikidata": "Q865",
+      "Mask": "e8-taiwanese.mask.gz",
+      "MaskSha256": "949fc0436aa2f3405bcb5e42269f9c22bcddf574a0439861f130bb14dc5030b5",
+      "Label": [
+        0.8349609375,
+        0.30828220858895705
+      ]
+    },
+    {
+      "Id": "e8-vietnamese",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Democratic Republic of Vietnam"
+      ],
+      "FromYear": 1973,
+      "ToYear": 1975,
+      "PeakYear": 1973,
+      "AreaKm2": 186368.68846980666,
+      "Wikipedia": "North Vietnam",
+      "Wikidata": "Q172640",
+      "Mask": "e8-vietnamese.mask.gz",
+      "MaskSha256": "39e9337f62711fa06e1acb9ab3e827705d0ea8a97477c8d55489a855b8fbd76a",
+      "Label": [
+        0.7939453125,
+        0.32975460122699385
+      ]
+    },
+    {
+      "Id": "e8-japanese",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Empire of Japan"
+      ],
+      "FromYear": 1943,
+      "ToYear": 1943,
+      "PeakYear": 1943,
+      "AreaKm2": 7045861.962830441,
+      "Wikipedia": "Empire of Japan",
+      "Wikidata": "Q188712",
+      "Mask": "e8-japanese.mask.gz",
+      "MaskSha256": "31bd606b5224cc5003277ff2a8a663d391cc04a22d2f7de32655f2513b0ae715",
+      "Label": [
+        0.8349609375,
+        0.34202453987730064
+      ]
+    },
+    {
+      "Id": "e8-thai",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Thailand"
+      ],
+      "FromYear": 1932,
+      "ToYear": 1955,
+      "PeakYear": 1932,
+      "AreaKm2": 522093.7697860322,
+      "Wikipedia": "Thailand",
+      "Wikidata": "Q869",
+      "Mask": "e8-thai.mask.gz",
+      "MaskSha256": "ef7ce5873f3bdc7c289327e072a53edd577bc52548643c3acb4a730956e8016d",
+      "Label": [
+        0.7802734375,
+        0.3726993865030675
+      ]
+    },
+    {
+      "Id": "e8-indians",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Republic of India"
+      ],
+      "FromYear": 1973,
+      "ToYear": 1975,
+      "PeakYear": 1973,
+      "AreaKm2": 3180272.3711228305,
+      "Wikipedia": "India",
+      "Wikidata": "Q668",
+      "Mask": "e8-indians.mask.gz",
+      "MaskSha256": "c45ac61918bc8d3158a4959a8850ab15e2ec41a44a1187e08ea25cbf36491e16",
+      "Label": [
+        0.7216796875,
+        0.30828220858895705
+      ]
+    },
+    {
+      "Id": "e8-bangladesh",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "People's Republic of Bangladesh"
+      ],
+      "FromYear": 1973,
+      "ToYear": 2024,
+      "PeakYear": 1973,
+      "AreaKm2": 144302.81585884775,
+      "Wikipedia": "Bangladesh",
+      "Wikidata": "Q902",
+      "Mask": "e8-bangladesh.mask.gz",
+      "MaskSha256": "dbfd7c355ce501d0fa8812f9b24ae96e7f7e759afd3073efb8d9105540a0ac12",
+      "Label": [
+        0.7509765625,
+        0.299079754601227
+      ]
+    },
+    {
+      "Id": "e8-mongolians",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Mongolian People's Republic"
+      ],
+      "FromYear": 1946,
+      "ToYear": 1946,
+      "PeakYear": 1946,
+      "AreaKm2": 1572619.5147268623,
+      "Wikipedia": "Mongolian People's Republic",
+      "Wikidata": "Q212056",
+      "Mask": "e8-mongolians.mask.gz",
+      "MaskSha256": "e66aa40e8f7046d4a6d30329522ea55c53313031497041558223a577caed4f22",
+      "Label": [
+        0.7861328125,
+        0.13650306748466257
+      ]
+    },
+    {
+      "Id": "e8-kazakstanis",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e8-soviets",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Union of Soviet Socialist Republics"
+      ],
+      "FromYear": 1946,
+      "ToYear": 1946,
+      "PeakYear": 1946,
+      "AreaKm2": 24599094.67842391,
+      "Wikipedia": "Soviet Union",
+      "Wikidata": "Q15180",
+      "Mask": "e8-soviets.mask.gz",
+      "MaskSha256": "d55a085159e4392aa0969bb98342d8512997bda9a5e2fa572d932864eab49d1d",
+      "Label": [
+        0.7412109375,
+        0.09049079754601227
+      ]
+    },
+    {
+      "Id": "e8-united-kingdom",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "(British Empire)"
+      ],
+      "FromYear": 1924,
+      "ToYear": 1925,
+      "PeakYear": 1925,
+      "AreaKm2": 28069992.994277313,
+      "Wikipedia": "British Empire",
+      "Wikidata": "Q8680",
+      "Mask": "e8-united-kingdom.mask.gz",
+      "MaskSha256": "8f347e6ffbe6bfd50dee12864fb4a952563e69e1bf23d0d906ad6dd32f31103f",
+      "Label": [
+        0.5458984375,
+        0.30214723926380366
+      ]
+    },
+    {
+      "Id": "e8-germans",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Nazi Germany"
+      ],
+      "FromYear": 1943,
+      "ToYear": 1943,
+      "PeakYear": 1943,
+      "AreaKm2": 3309412.804783208,
+      "Wikipedia": "Nazi Germany",
+      "Wikidata": "Q7318",
+      "Mask": "e8-germans.mask.gz",
+      "MaskSha256": "06468b0b8518c9f4990d76d5c637af30fe6852581d1d72c2188a7e8fea97aba5",
+      "Label": [
+        0.5517578125,
+        0.10889570552147239
+      ]
+    },
+    {
+      "Id": "e8-san-marino",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e8-netherlanders",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Netherlands"
+      ],
+      "FromYear": 1926,
+      "ToYear": 1929,
+      "PeakYear": 1926,
+      "AreaKm2": 38621.264730276096,
+      "Wikipedia": "Netherlands",
+      "Wikidata": "Q55",
+      "Mask": "e8-netherlanders.mask.gz",
+      "MaskSha256": "a9fe3b90553000c29f2128f50ef284db10ff943b8ca97e12bdd349012b8d362c",
+      "Label": [
+        0.5146484375,
+        0.1058282208588957
+      ]
+    },
+    {
+      "Id": "e8-israelis",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "State of Israel"
+      ],
+      "FromYear": 1967,
+      "ToYear": 1972,
+      "PeakYear": 1967,
+      "AreaKm2": 90334.51231372495,
+      "Wikipedia": "Israel",
+      "Wikidata": "Q801",
+      "Mask": "e8-israelis.mask.gz",
+      "MaskSha256": "eb0a6c0f60275d91f4c79411c31047f5bf84c5a840708742a5859e456d501779",
+      "Label": [
+        0.5947265625,
+        0.2469325153374233
+      ]
+    },
+    {
+      "Id": "e8-palestinians",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Palestinians"
+      ],
+      "FromYear": 1948,
+      "ToYear": 1948,
+      "PeakYear": 1948,
+      "AreaKm2": 5425.695927997033,
+      "Wikipedia": "Palestinians",
+      "Wikidata": "Q201190",
+      "Mask": "e8-palestinians.mask.gz",
+      "MaskSha256": "a5754e63d724e692fbd19999679af515184eca86adbd9bfffefa3d7b0c19d8ed",
+      "Label": [
+        0.5986328125,
+        0.23466257668711657
+      ]
+    },
+    {
+      "Id": "e8-saudis",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Saudi Arabia"
+      ],
+      "FromYear": 1973,
+      "ToYear": 1989,
+      "PeakYear": 1973,
+      "AreaKm2": 1926423.8425849709,
+      "Wikipedia": "Saudi Arabia",
+      "Wikidata": "Q851",
+      "Mask": "e8-saudis.mask.gz",
+      "MaskSha256": "abbce2da77eeccb7b00d19dbbc5167e6f6cffc63b3ce7c4880029dd3ec1fb848",
+      "Label": [
+        0.6240234375,
+        0.2960122699386503
+      ]
+    },
+    {
+      "Id": "e8-afghanistanis",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Kingdom of Afghanistan"
+      ],
+      "FromYear": 1926,
+      "ToYear": 1926,
+      "PeakYear": 1926,
+      "AreaKm2": 644082.3585540697,
+      "Wikipedia": "Kingdom of Afghanistan",
+      "Wikidata": "Q1138904",
+      "Mask": "e8-afghanistanis.mask.gz",
+      "MaskSha256": "1bb670e3cec908abaa5979d2bdb11b564fa43dc5ce091277ca29eddb461d6b4a",
+      "Label": [
+        0.6826171875,
+        0.2223926380368098
+      ]
+    },
+    {
+      "Id": "e8-iraqis",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "Iraqi Republic"
+      ],
+      "FromYear": 1961,
+      "ToYear": 1982,
+      "PeakYear": 1961,
+      "AreaKm2": 434381.18366348214,
+      "Wikipedia": "Iraq",
+      "Wikidata": "Q796",
+      "Mask": "e8-iraqis.mask.gz",
+      "MaskSha256": "72306dd0827bae83e30dec5b54bc077b43e753ce519fe213064325907154efd3",
+      "Label": [
+        0.6220703125,
+        0.2285276073619632
+      ]
+    },
+    {
+      "Id": "e8-kurds",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "Unavailable",
+      "Note": "No sourced, dated extent is available within this kit's era."
+    },
+    {
+      "Id": "e8-arab-egpytians",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "United Arab Republic"
+      ],
+      "FromYear": 1960,
+      "ToYear": 1960,
+      "PeakYear": 1960,
+      "AreaKm2": 1199523.6763701637,
+      "Wikipedia": "United Arab Republic",
+      "Wikidata": "Q170468",
+      "Mask": "e8-arab-egpytians.mask.gz",
+      "MaskSha256": "791b18f3c731cd20541c7239416084f6e44b03eea7cfb46fe8a36d3d4f90840d",
+      "Label": [
+        0.5869140625,
+        0.2684049079754601
+      ]
+    },
+    {
+      "Id": "e8-south-africans",
+      "EraStart": 1925,
+      "EraEnd": 1975,
+      "Kind": "State",
+      "Note": "Largest sourced reconstruction overlapping this era; sampling and historical borders are uncertain.",
+      "Source": "Cliopatria / Seshat Global History Databank",
+      "SourceUrl": "https://github.com/Seshat-Global-History-Databank/cliopatria",
+      "SourceCommit": "04b4e06bb4cce4f4834a057efbd23d4453619256",
+      "SourceSha256": "20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003",
+      "License": "CC BY 4.0",
+      "SourceNames": [
+        "South Africa"
+      ],
+      "FromYear": 1973,
+      "ToYear": 1975,
+      "PeakYear": 1973,
+      "AreaKm2": 2060484.0242518235,
+      "Wikipedia": "South Africa",
+      "Wikidata": "Q258",
+      "Mask": "e8-south-africans.mask.gz",
+      "MaskSha256": "e9f9e44d8ebfe01fb679dba520f703c8aeeada224a2859934fdbc6e610b212d9",
+      "Label": [
+        0.5634765625,
+        0.7193251533742331
+      ]
+    }
+  ]
+}

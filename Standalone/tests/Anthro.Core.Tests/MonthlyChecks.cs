@@ -14,7 +14,7 @@ internal static class MonthlyChecks
             var hold = monthly.State.Settlements[0];
             monthly.Queue(0, hold.Id, Project.Granary);
             int rate = monthly.ProductionMonths;
-            check(monthly.EndTurn().Success && monthly.State.Year == era.StartYear && monthly.State.Month == 2 &&
+            check(TurnOrders.End(monthly).Success && monthly.State.Year == era.StartYear && monthly.State.Month == 2 &&
                 hold.Production == 0 && hold.ProductionRemainder == 3 * Campaign.ProductionPrecision / rate,
                 $"{era.Name} advances exactly one month and retains balanced fractional production.");
         }
@@ -23,18 +23,18 @@ internal static class MonthlyChecks
         bce.State.Units.RemoveAll(u => u.Owner == 1);
         bce.State.Year = 0;
         bce.State.Month = 12;
-        check(bce.State.Date == "December 1 BCE" && bce.EndTurn().Success &&
+        check(bce.State.Date == "December 1 BCE" && TurnOrders.End(bce).Success &&
             bce.State.Date == "January 1 CE", "Monthly dates cross BCE/CE without a displayed year zero.");
         bce.State.Year = CivilizationCatalog.Eras[bce.State.Era].EndYear - 1;
         bce.State.Month = 12;
-        check(bce.EndTurn().Success && bce.State.Month == 1 && bce.State.AwaitingCivilization,
+        check(TurnOrders.End(bce).Success && bce.State.Month == 1 && bce.State.AwaitingCivilization,
             "Succession starts in January at the exact era boundary.");
 
         var final = Campaign.Create(7241, era: 8);
         final.State.Units.RemoveAll(u => u.Owner == 1);
         final.State.Year = 1975;
         final.State.Month = 12;
-        check(final.EndTurn().Success && final.State.Date == "January 1976 CE" && final.State.Era == 8,
+        check(TurnOrders.End(final).Success && final.State.Date == "January 1976 CE" && final.State.Era == 8,
             "The final era continues advancing monthly beyond its catalog endpoint.");
 
         var delegated = Campaign.Create(7241);
@@ -67,24 +67,24 @@ internal static class MonthlyChecks
             city.Food = 0;
             fractional.State.Nations[0].Research = 0;
             fractional.State.Nations[0].Science = 0;
-            fractional.EndTurn();
+            TurnOrders.End(fractional);
         }
         check(city.Production == 1 && city.ProductionRemainder == 0,
             "Repeated monthly production reaches an exact whole work point without rounding loss.");
         city.Production = Campaign.Cost(Project.Granary) - 1;
         city.ProductionRemainder = Campaign.ProductionPrecision - 1;
-        check(fractional.EndTurn().Success && city.Granary && city.Production == 0 && city.ProductionRemainder == 0,
+        check(TurnOrders.End(fractional).Success && city.Granary && city.Production == 0 && city.ProductionRemainder == 0,
             "Fractional work completes production and resets only when the project finishes.");
 
         fractional.Queue(0, city.Id, Project.Market);
-        fractional.EndTurn();
+        TurnOrders.End(fractional);
         string path = Path.Combine(Path.GetTempPath(), $"anthro-monthly-{Guid.NewGuid():N}.json");
         try
         {
             SaveGame.Write(fractional, path);
             var restored = SaveGame.Read(path);
-            fractional.EndTurn();
-            restored.EndTurn();
+            TurnOrders.End(fractional);
+            TurnOrders.End(restored);
             check(restored.State.Settlements[0].ProductionRemainder > 0 &&
                 Snapshot(restored.State) == Snapshot(fractional.State),
                 "Saved monthly dates and unfinished fractional work continue identically.");

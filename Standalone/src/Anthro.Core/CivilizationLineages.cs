@@ -2,7 +2,7 @@ namespace Anthro.Core;
 
 public enum CivilizationLinkKind { CulturalOrPolityContinuity, RegionalOrInfluence }
 
-/// <summary>Historical relationships, never exclusive biological ancestry or succession requirements.</summary>
+/// <summary>Historical cultural/political relationships, used as playable succession branches rather than biological ancestry.</summary>
 public sealed record CivilizationLineage(string PredecessorId, string SuccessorId,
     CivilizationLinkKind Kind, string Note);
 

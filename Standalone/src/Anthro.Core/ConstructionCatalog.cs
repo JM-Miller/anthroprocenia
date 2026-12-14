@@ -4,11 +4,11 @@ using static Anthro.Core.XmlContent;
 
 namespace Anthro.Core;
 
-public enum StructureKind { Building, District, Quarter }
+public enum StructureKind { Building, District, Quarter, Improvement }
 
 public sealed record StructureDefinition(string Id, string Name, StructureKind Kind, int Era, int WorkCost,
     string Icon, string Description, KitBonus Bonus, IReadOnlyList<string> RequiredStructures,
-    string RequiredNode, Project? LegacyProject);
+    string RequiredNode, Project? LegacyProject, int DefenseHealth = 0);
 
 public sealed record LegacyResearchDefinition(string Name, int Cost);
 
@@ -62,7 +62,7 @@ public static class ConstructionCatalog
         var research = researchSection.Elements().Select(row =>
         {
             Schema(row, ["Name", "Cost"], []);
-            return new LegacyResearchDefinition(Required(row, "Name"), Int(row, "Cost", 1, 100000));
+            return new LegacyResearchDefinition(GameContent.DisplayName(Required(row, "Name")), Int(row, "Cost", 1, 100000));
         }).ToArray();
         if (research.Length != 3 || research.Select(r => r.Name).Distinct(StringComparer.Ordinal).Count() != research.Length)
             throw Error(researchSection, "Exactly three distinct legacy research stages are required.");
@@ -72,7 +72,7 @@ public static class ConstructionCatalog
         var sources = new Dictionary<string, XElement>(StringComparer.Ordinal);
         foreach (var row in section.Elements())
         {
-            Schema(row, ["Id", "Name", "Kind", "Era", "WorkCost", "Icon", "Description", "LegacyProject", "RequiredNode"],
+            Schema(row, ["Id", "Name", "Kind", "Era", "WorkCost", "Icon", "Description", "LegacyProject", "RequiredNode", "DefenseHealth"],
                 ["Bonus", "Requires"]);
             string id = Required(row, "Id");
             var bonuses = row.Elements("Bonus").ToArray();
@@ -89,10 +89,11 @@ public static class ConstructionCatalog
                 return Required(requirement, "Structure");
             }).ToArray();
             Project? legacy = row.Attribute("LegacyProject") is null ? null : XmlContent.Enum<Project>(row, "LegacyProject");
-            var definition = new StructureDefinition(id, Required(row, "Name"), XmlContent.Enum<StructureKind>(row, "Kind"),
+            var definition = new StructureDefinition(id, GameContent.DisplayName(Required(row, "Name")), XmlContent.Enum<StructureKind>(row, "Kind"),
                 Int(row, "Era", 0, 8), Int(row, "WorkCost", 1, 100000), Required(row, "Icon"),
                 Required(row, "Description"), effect, Array.AsReadOnly(prerequisites),
-                row.Attribute("RequiredNode") is null ? "" : Required(row, "RequiredNode"), legacy);
+                row.Attribute("RequiredNode") is null ? "" : Required(row, "RequiredNode"), legacy,
+                row.Attribute("DefenseHealth") is null ? 0 : Int(row, "DefenseHealth", 0, 10000));
             if (!structures.TryAdd(id, definition)) throw Error(row, $"Duplicate structure '{id}'.");
             sources.Add(id, row);
             if (prerequisites.Distinct(StringComparer.Ordinal).Count() != prerequisites.Length ||

@@ -26,9 +26,48 @@ on 12 December 2026 for this project; they are not extracted game artwork.
 Source atlas: Standalone\art-source\engraving-atlas.png.
 Rebuild masks: python Standalone\tools\prepare-art.py <path-to-atlas>.
 The executable/window compass icons derive from the same world.png menu mask,
-on a dark slate backplate. Rebuild only these icons with the same command without
+with transparent backgrounds in every ICO size and the alpha-bitfield SDL bitmap.
+Rebuild only these icons with the same command without
 an atlas argument. No MonoGame logo artwork is used as the application icon.
 AI-generated artwork is not a guarantee of exclusive copyright or trademark rights.
+Civilization scenes and white engraved emblems reuse original Anthroprocenia mod
+art where a historical match exists; missing kits receive new original generated
+paintings/emblems. No Civilization VII civilization or leader art is imported.
+Assets\Civilizations\catalog.json maps every standalone kit to its scene/emblem.
+New source sheets and extraction metadata are retained in art-source\civilizations.
+The initial roster reuses 47 original pairs and supplies 205 new pairs from 52
+generated sheets. From Standalone, rebuild with python .\tools\prepare-civilization-art.py;
+check coverage and unique transparent emblems with the same command plus --validate.
+The client composes the gradient split and sepia papyrus chart from the same
+public-domain projected geography. Historical highlighting now uses sourced
+geographic polygons rather than center dots or vicinity halos.
+Main-menu region/subregion outlines and lettering reuse the original in-game
+geographic memberships; no separate island or plateau polygon catalog is used.
+The styled menu chart does not change campaign geography.
+Cliopatria / Seshat Global History Databank, CC BY 4.0:
+https://github.com/Seshat-Global-History-Databank/cliopatria
+https://doi.org/10.1038/s41597-025-04516-9
+https://creativecommons.org/licenses/by/4.0/
+Pinned revision 04b4e06bb4cce4f4834a057efbd23d4453619256; archive SHA256
+20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003.
+Adaptations: exact historical-name matching, era-constrained largest sampled
+POLITY selection, Gall-Peters projection, rasterization and compression.
+Native Land Digital, CC0:
+https://native-land.ca/
+https://api-docs.native-land.ca/about-and-disclaimers
+https://creativecommons.org/publicdomain/zero/1.0/
+These conservatively matched cultural/traditional ranges are undated, not
+official/legal borders or era-specific peaks; Apache groups have incomplete
+coverage and Lakota uses a language distribution. Historical reconstructions
+and sampled maxima are uncertain. Missing sources remain explicitly unavailable.
+Full attribution ships in Assets\Civilizations\Extents\NOTICE.txt; original
+downloads, exact native feature IDs and source hashes remain in
+art-source\historical-extents, outside the published executable's asset tree.
+Only new-game civilization selection displays the geographic half, without text.
+Where no source polygon is available, original bounded coast-clipped homeland
+silhouettes are best-guess illustrations, not attested state borders or maxima.
+Other backgrounds display their original painting alone. Source records remain
+separate from these estimates.
 
 FONTS
 -----
@@ -73,6 +112,15 @@ the executable. Do not remove runtime license/notice files.
 
 OPTIONAL FUTURE ASSETS
 ----------------------
-No music or 3D model assets are supplied. Supply your own original or separately
-licensed source files before enabling the commented examples. Keep their source,
-license, attribution and pipeline settings with the project.
+No 3D model assets are supplied. Supply original or separately licensed models
+before enabling the commented 3D example. Keep their source and attribution.
+
+SUPPLIED AUDIO
+--------------
+The user supplied MainMenuMusic.mp3, EarlyAncientEraMusic.mp3, MajorClick.mp3,
+MinorClick.wav and PanelOpenCloseWhoosh.wav under Standalone\sound.
+prepare-audio.py preserves those sources and converts copies to 44.1-kHz stereo
+Ogg Vorbis music and PCM16 WAV effects using ffmpeg or imageio-ffmpeg's executable.
+No ownership or redistribution license beyond that supply is asserted here.
+Verify appropriate music/effect rights before redistributing this distribution.
+No Civilization VII audio is extracted or loaded.

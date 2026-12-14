@@ -17,8 +17,42 @@ player control. Gold, Science, Culture, Food and Production positive settlement
 yields grant a 5% bonus at the overlord round start, never deducted, with saved
 receipts and fractional carry. Food/work go to the overlord's oldest settlement;
 work follows existing monthly production precision, not a multiplied work rate.
-Influence/Happiness (absent core resources), native endeavors, diplomatic
-attitudes and timed border renewal are not implemented.
+Influence/Happiness (absent core resources), full native endeavor parity and
+timed border renewal are not implemented. The standalone has its own bounded
+endeavors, diplomatic standing and two-sided asset/treaty negotiation.
+
+ProposeDeal validates exact ownership, funds, cargo manifests, unlock prerequisites,
+scope and recipient capacity before acceptance. AI uses value, standing and peace
+pressure. Rejection transfers nothing and starts an audience cooldown.
+Unit/carrier and settlement ownership can transfer; separate tile concessions
+exclude settlement centers and attached built/planned works. Gold/Knowledge/Culture
+move between treasuries; food/work move between pre-transfer capitals. Technology
+and civic unlocks are shared, not deleted from the donor. Agreements may include
+Peace, Open Borders, Alliance and Trade. Invalid proposals do not mutate state.
+UndertakeEndeavor has separate three-turn cooldowns and committed Gold/Culture
+costs. Cooperative trade grants two gold per council for ten rounds; supported
+emigration transfers one household. Covert attempts have deterministic 65%
+success, always spend committed resources and reduce standing: sabotage removes
+up to ten capital work; disloyalty causes three unrest; leader loss causes five
+rounds of succession with lower unit movement and settlement production.
+Open Borders (25 Gold/5 Culture) grants mutual territorial access at peace;
+Trade Maps (20/5) merges explored terrain without changing live unit visibility.
+AI councils get one seeded 12% random audience chance per turn, considering at
+most eight nearby targets and only currently available cooperative endeavors or
+treaties. Aggression still controls how soon they offer peace. Human recipients
+must have met the proposer and receive a saved courier offer, not automatic
+acceptance. Accepting revalidates and charges only the proposer; declining sets
+a cooldown. Invalid/stale offers remain available to decline. Sparse AI explored
+plot lists and up to 64 pending offers extend v4 state with empty legacy defaults.
+
+Settlement centers have 100 base health plus each completed wall building's
+DefenseHealth. This is one center bar, not a second wall bar; outlying wall
+parcels contribute to the center. Centers recover ten health per round even
+during unrest and never undergo supply attrition. Siege-role attackers double
+their defensive damage. Capture requires zero health and no surviving unit of
+the settlement's owner on its center, including embarked occupants. Outlying
+owner units do not block capture. Save v4 merges earlier wall health into center
+health in both current state and history.
 
 SupplyPosition(Unit) resolves nested outer-carrier position; IsSupplied(Unit)
 is a read-only status query. Territory is the nearest settlement within two hexes
@@ -44,15 +78,77 @@ Campaign.IsCivilianCargo(Unit) is the shared public classifier used by loading,
 save validation and the order-panel military/civilian count.
 No fake ammunition/shock/missionary types are
 invented; their native repeated-attack/discovery modifiers remain unsupported.
-AI logistics use bounded nearby loading/deployment/escort searches; army search
-is capped at 512 discovered nodes. This is not global amphibious planning.
+AI logistics cache connected landmasses, rendezvous with passengers and route
+naval transports toward reachable coasts on another landmass. Founders require
+legal landing/founding sites. Reboarding waits two turns. Army search remains
+capped at 512 discovered nodes; this is not full strategic amphibious planning.
 
 Production/commissioning: all ordinary base work costs are fourfold; Founder
 and typed Settler work costs eightfold times max(1, owned settlement count).
 Campaign.Cost exposes baseline scaled legacy costs; ProjectCost and UnitWorkCost
 include actual discounts/escalation. Purchases still cost four gold per remaining
 actual work. Starting founders are free. Existing Production/ProductionRemainder
-are preserved. Monthly production and unrelated research costs are unchanged.
+are preserved. x1 retains monthly production pacing; x4/x12/x24/x36/x48/x60
+advance more calendar months and scale build/research/road costs together.
+Production and research have fractional cost targets; gold rounds upward. Estimated
+completion turns use current work/yields, with underlying costs in tooltips.
+ProductionOrderTurns/ProductionOrderWork also forecast a proposed, unqueued order
+without changing the active project, stored work or waiting queue. Choices include
+current unrest; their tooltip explains that queued orders can delay the start.
+Work accrues exactly across turns. Completion subtracts only the completed cost,
+retains fractional surplus and advances through all affordable legal orders.
+Banked excess survives an empty or blocked queue; idle settlements earn no new
+work. Queue forecasts round combined remaining costs rather than each item.
+Commissions preserve production funded beyond their completed cost.
+
+POLITICAL CARTOGRAPHY AND CIVILIZATION ART
+The original gameplay grid and ownership queries remain authoritative. Close Earth
+views trace political edges between neighboring nominal one-mile visual hexes,
+including lake/coast boundaries. Distant views use the same fine-cell ownership
+sampling in a bounded viewport raster, cached by camera, ownership, visibility and
+layer style. No 620-million-cell ownership mesh is allocated. Road flags remain
+gameplay data; the client joins adjacent roads with wrapped, smooth curves.
+Country emblems are civilization-specific and cached at land-contained positions;
+small realms shrink or omit the emblem rather than placing it across a border.
+Paintings and sepia homeland maps use separate eight-entry texture caches. Homeland
+shading uses sourced polygons, not HistoricalGeography's approximate center or a
+location halo. Only new-game selection shows the chart, without text. State
+charts choose the largest sampled POLITY within the kit's inclusive era interval;
+cultural ranges are hatched. Missing source data uses a bounded coast-clipped
+homeland-region estimate, not an asserted border or exact historical maximum.
+Each compressed mask is integrity checked and decoded only on a texture-cache
+miss. The map uses EarthProjection's Gall-Peters aspect, with islands, holes and
+dateline wrapping preserved. A stronger inward black vignette frames the artwork.
+Settlement windows open left-aligned with margins, can be dragged/resized and
+retain per-turn yields plus scrollable details. Darker category rows use drawn
+chevrons. Queue rows have separate reorder/remove controls. Display-only prefix
+removal never changes unit/work definitions. Work requirements are discounted
+fivefold against the existing scaled baselines (twenty times the previous
+100-fold-discounted work), with fixed-point precision and version-one save migration;
+knowledge/culture costs remain unchanged. Double-resolution UI targets and
+eightfold ornate/sixteenfold body font rasterization retain logical input and
+layout coordinates. Settlement queues sit right of the movable panel, without
+an enclosing background; close seals meet the owning panels' top-right corners.
+Research uses illuminated active-study cards and icon-rich waiting rows.
+Selected-instance headings use their own names in larger illuminated lettering.
+Settlement, disaster and municipal labels are flat and tile-local.
+Movement waypoints persist and advance at each new player turn; right-hold previews
+before release, Shift appends destinations, and X + RB provides controller parity.
+Arrival numbers appear only when the estimated turn changes, excluding turn one.
+Research queues retain grouped prerequisites and advance after each completion.
+Player/AI order readiness requires acted/rested units, settlement work and both
+eligible research tracks. Embarked units and blocked/exhausted tracks are exempt.
+Sleep/Alert are saved standing orders: units rest automatically each month, keep
+unspent movement available for new orders, and do not block turn readiness.
+Sleep lasts until another valid action; Alert wakes when a hostile unpacked
+company approaches within sight or two tiles, whichever reaches farther.
+Invalid actions do not wake units. Basic Brawlers, Settlers and Food Shipments
+remain available while current-era founding research is studied rather than granted.
+Settlement work includes an additional flat two Work each round, and forecasting,
+production and overlord work receipts all use that same yield.
+The end-turn seal remains clickable and focuses the first actionable blocker.
+Version-three saves preserve queues; older newly locked construction is explicitly
+withdrawn while its gathered work is retained.
 
 These are original, bounded standalone prototypes, not Civilization VII's native
 simulation or content. No native files or art are used. New campaigns enable them
@@ -80,7 +176,8 @@ Persisted public DTOs:
     TradeRoutes, Disasters, LastSystemsTurn. Defaults permit legacy empty fields.
   DiplomaticRelation: PartyA, PartyB (canonical PartyA < PartyB); Peace, Alliance,
     Trade; LastChangedTurn, LastProposalTurn, NextProposalTurn, LastProposal
-    (DiplomaticTreaty), LastAccepted. Missing pairs are at war.
+    (DiplomaticTreaty), LastAccepted. Missing pairs follow World.DefaultPeace:
+    new non-training chronicles are peaceful; older saves retain their defaults.
     Actor/Other are JSON-ignored aliases for PartyA/PartyB.
   DiplomaticTreaty: Peace, Alliance, Trade, War.
   TradeRoute: Actor, Other, FromCityId, ToCityId, Plots (ordered approximate
@@ -114,10 +211,12 @@ Diplomacy: only an active living human can propose to a living foreign nation.
 All eras support these prototype agreements. Peace/alliance/trade halt hostility;
 Peace cancels alliance, Alliance preserves trade, Trade preserves alliance.
 Declaring war is unilateral and clears peace/alliance/trade immediately.
-AI acceptance is deterministic, centered near 50%, adjusted by relative guard
+AI acceptance is deterministic, centered near 70% for peace and 50% for other
+agreements, adjusted by relative guard
 health/founders/population. Rejections are real failures, recorded with a five-
 turn pair-wide cooldown; reload/reroll spam cannot change the same decision.
-At most 512 relation records. There is no AI-to-AI negotiation or attitude model.
+At most 512 relation records. AI seeks nearby submission and negotiated peace
+after five turns of war, avoiding submission that imports another ruler's wars.
 
 Trade requires existing capitals (oldest surviving settlement on each side).
 Each agreement creates one route; each active route earns one gold per side per

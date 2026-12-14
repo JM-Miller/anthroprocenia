@@ -187,10 +187,11 @@ public static class AdditionalProgressionChecks
         check(retained.SelectResearch(0, nw).Success, "American people can select the regional replacement.");
         Invoke(retained, "ResolveProgression");
         retained.State.AwaitingCivilization = true;
-        check(retained.ChooseCivilization(0, Kit("Shang").Id).Success &&
-            retained.ProgressionCompleted(0, nw) && !retained.ProgressionInScope(0, nw) &&
+        check(!retained.ChooseCivilization(0, Kit("Shang").Id).Success &&
+            retained.ProgressionCompleted(0, nw) && retained.ProgressionInScope(0, nw) &&
             retained.ProgressionAvailable(0, "art-2-2") == false,
-            "Unrestricted succession preserves acquired regional arts without bypassing the following era gate.");
+            "Unrelated succession is rejected without losing acquired regional arts or bypassing the following era gate.");
+        retained.State.Nations[0].HistoricalPeopleId = HistoricalGeography.RelatedPeoples.First(p => p.Region == "east-asia").Id;
         retained.State.Era = 2;
         retained.State.Nations[0].TechResearch = "art-2-2";
         retained.State.Nations[0].CivicResearch = "";
@@ -208,9 +209,9 @@ public static class AdditionalProgressionChecks
         migrating.State.Nations[0].Science = 7;
         migrating.SelectResearch(0, nw);
         migrating.State.AwaitingCivilization = true;
-        check(migrating.ChooseCivilization(0, Kit("Shang").Id).Success &&
-            migrating.State.Nations[0].TechResearch == "" && migrating.State.Nations[0].Science == 7,
-            "Succession clears a now-illegal regional research order without losing its common bank.");
+        check(!migrating.ChooseCivilization(0, Kit("Shang").Id).Success &&
+            migrating.State.Nations[0].TechResearch == nw && migrating.State.Nations[0].Science == 7,
+            "Rejected unrelated succession preserves regional research and its common bank.");
         Campaign.ValidateSavedProgression(migrating.State);
 
         var planner = Create("Caralans");
@@ -261,8 +262,10 @@ public static class AdditionalProgressionChecks
             "Client can render all historical predecessors without turning informational links into research requirements.");
         lineage.State.Era = 8;
         lineage.State.AwaitingCivilization = true;
-        check(lineage.ProgressionAvailable(0, united) && lineage.ChooseCivilization(0, Kit("United States").Id).Success,
-            "Historical predecessors never block mandatory succession from an unrelated playable people.");
+        string unrelatedBefore = Snapshot(lineage);
+        check(!lineage.ProgressionAvailable(0, united) && !lineage.ChooseCivilization(0, Kit("United States").Id).Success &&
+            Snapshot(lineage) == unrelatedBefore,
+            "An unrelated playable people cannot bypass recorded succession branches.");
 
         var typedNodes = ProgressionCatalog.Nodes.Where(n => n.Id.StartsWith(ProgressionCatalog.UnitTypePrefix,
             StringComparison.Ordinal)).ToArray();

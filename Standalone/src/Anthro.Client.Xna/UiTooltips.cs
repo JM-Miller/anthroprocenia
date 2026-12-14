@@ -1,5 +1,6 @@
 using Anthro.Core;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Input;
 
 namespace Anthro.Client;
 
@@ -19,6 +20,69 @@ public sealed partial class AnthroGame
     }
 
     private readonly Dictionary<string, ButtonTooltipState> buttonTooltips = [];
+    private World? tileTooltipWorld;
+    private int tileTooltipPlot = -1, tileTooltipTurn;
+    private string[] tileTooltipLines = [];
+    private double tileTooltipTime;
+    private int tileTooltipOffset;
+    private const int TileTooltipRows = 23;
+    private const float TooltipScale = .8f;
+    private bool tileTooltipOverflowChecked;
+
+    private void DrawTileTooltip()
+    {
+        if (smokeTest && smokeView is "tiles" or "tile-overflow")
+        {
+            hover = View.Settlements.First(c => c.Owner == 0).Plot;
+            mouse = Center(hover);
+        }
+        if (screen != Screen.World || help || confirmation is not null || !MapArea.Contains(mouse) ||
+            buttons.Any(b => b.Contains(mouse)) || selectionPopup && SelectionContains(mouse)) return;
+        int plot = hover;
+        if (!View.ValidPlot(plot)) return;
+        if (tileTooltipWorld != View || tileTooltipPlot != plot) tileTooltipOffset = 0;
+        if (tileTooltipWorld != View || tileTooltipPlot != plot || tileTooltipTurn != View.Turn || mapSeconds - tileTooltipTime > .25)
+        {
+            tileTooltipWorld = View;
+            tileTooltipPlot = plot;
+            tileTooltipTurn = View.Turn;
+            tileTooltipTime = mapSeconds;
+            tileTooltipLines = Campaign.DescribeTile(View, plot).SelectMany(line => TooltipLines(line, 400, null)).ToArray();
+        }
+        string[] text = tileTooltipLines;
+        if (smokeTest && smokeView == "tile-overflow" && !tileTooltipOverflowChecked)
+        {
+            if (text.Length <= 28) throw new InvalidOperationException("Tile inspection truncates stacked occupants.");
+            float initialZoom = zoom;
+            var recordScroll = new MouseState(0, 0, previousMouse.ScrollWheelValue - 12000,
+                ButtonState.Released, ButtonState.Released, ButtonState.Released,
+                ButtonState.Released, ButtonState.Released);
+            UpdateMapCamera(new KeyboardState(Keys.LeftControl), recordScroll, new GameTime());
+            if (tileTooltipOffset != text.Length - TileTooltipRows || zoom != initialZoom)
+                throw new InvalidOperationException("Tile record scrolling cannot reach the final occupant without zooming the map.");
+            tileTooltipOffset = 0;
+            bool wasGamepad = gamepadActive;
+            gamepadActive = true;
+            UpdateMapCamera(new KeyboardState(), recordScroll, new GameTime());
+            gamepadActive = wasGamepad;
+            if (tileTooltipOffset != text.Length - TileTooltipRows || zoom != initialZoom)
+                throw new InvalidOperationException("Controller tile scrolling cannot reach the final occupant without zooming the map.");
+            tileTooltipOffset = 0;
+            tileTooltipOverflowChecked = true;
+        }
+        tileTooltipOffset = Math.Clamp(tileTooltipOffset, 0, Math.Max(0, text.Length - TileTooltipRows));
+        int rows = Math.Min(text.Length, TileTooltipRows);
+        bool overflow = text.Length > rows;
+        int width = 20 + (int)Math.Ceiling(text.Select(line => font.Width(line, 1, modern: true) * TooltipScale).DefaultIfEmpty().Max());
+        int height = 20 + rows * 16 + (overflow ? 16 : 0);
+        int x = Math.Clamp((int)mouse.X + 18, 12, 1268 - width);
+        int y = Math.Clamp((int)mouse.Y + 20, 12, 880 - height);
+        GlassPanel(new Rectangle(x, y, width, height));
+        for (int i = 0; i < rows; i++)
+            font.Draw(batch, text[tileTooltipOffset + i], x + 10, y + 10 + i * 16, tileTooltipOffset + i == 0 ? Gold : Light, 1, scale: new Vector2(TooltipScale), modern: true);
+        if (overflow)
+            font.Draw(batch, gamepadActive ? "LB / RB: more records" : "Ctrl + wheel: more records", x + 10, y + 10 + rows * 16, Gold, 1, scale: new Vector2(TooltipScale), modern: true);
+    }
 
     private void DrawButtonTooltip(Button? hovered)
     {
@@ -36,7 +100,7 @@ public sealed partial class AnthroGame
         state.Motion.Advance(Math.Max(0, mapSeconds - state.LastTime) * 1.4);
         state.LastTime = mapSeconds;
         hovered ??= ScrollbarTooltip();
-        string explanation = hovered is null ? "" : ExplainButton(hovered);
+        string explanation = hovered is null ? "" : hovered.Caption == "X" ? "Close this council and return to the previous view." : ExplainButton(hovered);
         string? key = hovered is null || explanation.Length == 0 ? null :
             $"{screen}:{hovered.Caption}:{hovered.Enabled}:{explanation}";
         if (key != state.Key)
@@ -47,8 +111,8 @@ public sealed partial class AnthroGame
             {
                 state.Title = hovered!.Caption.TrimStart('>', ' ');
                 state.Explanation = explanation;
-                state.TitleLines = TooltipLines(state.Title, 416, 4, paragraphs: false);
-                state.ExplanationLines = TooltipLines(state.Explanation, 416, 30);
+                state.TitleLines = TooltipLines(state.Title, 400, 4, paragraphs: false);
+                state.ExplanationLines = TooltipLines(state.Explanation, 400, 30);
                 state.Motion.Reset(UiPose.Entering);
                 state.Motion.Show();
             }
@@ -57,14 +121,15 @@ public sealed partial class AnthroGame
         {
             state.Anchor = hovered.Clip is Rectangle clip ?
                 Rectangle.Intersect(hovered.Bounds, clip) : hovered.Bounds;
-            state.Beside = selectionPopup && state.Anchor.Right <= SelectionBounds.Right;
+            state.Beside = selectionPopup && !SettlementSelection && state.Anchor.Right <= SelectionBounds.Right;
         }
         var pose = state.Motion.Pose;
         float opacity = (float)pose.Opacity;
         if (opacity <= .001f || state.Explanation.Length == 0) return;
-        const int width = 448, inset = 16, spacing = 22;
+        const int inset = 10, spacing = 16;
         string[] title = state.TitleLines, lines = state.ExplanationLines;
-        int height = 28 + (title.Length + lines.Length) * spacing + 8;
+        int width = inset * 2 + (int)Math.Ceiling(title.Concat(lines).Select(line => font.Width(line, 1, modern: true) * TooltipScale).DefaultIfEmpty().Max());
+        int height = 20 + (title.Length + lines.Length) * spacing + 8;
         int x = state.Beside ? SelectionBounds.Right + 12 : state.Anchor.Center.X - width / 2;
         int y = state.Beside ? state.Anchor.Top : state.Anchor.Bottom + 10;
         if (!state.Beside && y + height > 880) y = state.Anchor.Top - height - 10;
@@ -72,21 +137,21 @@ public sealed partial class AnthroGame
         y = Math.Clamp(y, 12, 880 - height) + (int)Math.Round(pose.OffsetY);
         var panel = new Rectangle(x, y, width, height);
         GlassPanel(panel, radius: 12, opacity: opacity);
-        int lineY = y + 15;
+        int lineY = y + 10;
         foreach (string line in title)
         {
-            font.Draw(batch, line, x + inset, lineY, Light * opacity, 1);
+            font.Draw(batch, line, x + inset, lineY, Light * opacity, 1, scale: new Vector2(TooltipScale), modern: true);
             lineY += spacing;
         }
         lineY += 8;
         foreach (string line in lines)
         {
-            font.Draw(batch, line, x + inset, lineY, Parchment * opacity, 1);
+            font.Draw(batch, line, x + inset, lineY, Parchment * opacity, 1, scale: new Vector2(TooltipScale), modern: true);
             lineY += spacing;
         }
     }
 
-    private string[] TooltipLines(string text, int width, int maximumLines, bool paragraphs = true)
+    private string[] TooltipLines(string text, int width, int? maximumLines, bool paragraphs = true)
     {
         IEnumerable<string> Format()
         {
@@ -98,17 +163,17 @@ public sealed partial class AnthroGame
                 if (paragraph.Length == 0) continue;
                 if (earlierParagraph) yield return "";
                 earlierParagraph = true;
-                foreach (string wrapped in WrapText(paragraph, width, 1))
+                foreach (string wrapped in WrapText(paragraph, width, 1, modern: true))
                 {
                     string remaining = wrapped;
                     while (remaining.Length > 0)
                     {
-                        if (font.Width(remaining, 1) <= width) { yield return remaining; break; }
+                        if (font.Width(remaining, 1, modern: true) <= width) { yield return remaining; break; }
                         int low = 1, high = remaining.Length;
                         while (low < high)
                         {
                             int middle = (low + high + 1) / 2;
-                            if (font.Width(remaining[..middle], 1) <= width) low = middle;
+                            if (font.Width(remaining[..middle], 1, modern: true) <= width) low = middle;
                             else high = middle - 1;
                         }
                         yield return remaining[..low];
@@ -117,10 +182,11 @@ public sealed partial class AnthroGame
                 }
             }
         }
-        string[] lines = Format().Take(maximumLines + 1).ToArray();
-        if (lines.Length <= maximumLines) return lines;
-        lines = lines[..maximumLines];
-        lines[^1] = FitText(lines[^1].TrimEnd() + " …", width, 1);
+        if (maximumLines is not int limit) return Format().ToArray();
+        string[] lines = Format().Take(limit + 1).ToArray();
+        if (lines.Length <= limit) return lines;
+        lines = lines[..limit];
+        lines[^1] = FitText(lines[^1].TrimEnd() + " …", width, 1, modern: true);
         return lines;
     }
 
@@ -136,13 +202,14 @@ public sealed partial class AnthroGame
             "civilizations" => "PEOPLES OF THIS ERA", "government-forms" => "FORMS OF GOVERNMENT",
             "government-policies" => "COUNCIL POLICIES", "research-branches" => "BRANCHES OF KNOWLEDGE",
             "research-description" => "REQUIREMENTS AND EFFECTS", "chronicle-entries" => "CHRONICLE ENTRIES",
-            "diplomatic-contacts" => "OTHER PEOPLES", _ => ""
+            "diplomatic-contacts" => "DIPLOMATIC CONTACTS", "setup-players" => "PLAYER COUNT", _ => ""
         };
         if (title.Length == 0) return null;
         string explanation = bar.Id switch
         {
             "research-era" => "Drag left or right to inspect another era's knowledge. This does not advance the world's date or change your research order.",
             "chronicle-time" => "Drag left or right to choose a recorded turn. Browsing pauses playback; return to the present before issuing orders.",
+            "setup-players" => "Drag left or right to choose between 2 and 2500 players, including yourself. Numbered presets and the plus/minus buttons allow exact choices.",
             "lineage-parents" or "lineage-successors" =>
                 "Drag left or right, or use the wheel over this rank, to follow every connected people's seal without changing the chosen successor.",
             _ => "Drag up or down, click farther along the track, or use the wheel over this pane to read all its contents. Scrolling does not select an item or issue an order."
@@ -160,35 +227,36 @@ public sealed partial class AnthroGame
                 "Restore the latest saved chronicle and return to its world.",
             "NEW GAME" => "Choose a world, starting era and people for a new chronicle. Your existing saves remain available.",
             "LOAD GAME" => "Browse preserved chronicles and choose which saved world to restore.",
-            "TUTORIAL / FIELD GUIDE" or "FIELD GUIDE" => "Read the field controls, settlement rules and company orders, or begin a guided opening.",
-            "LEGENDS / CHRONICLES" => "Read the current people's achievements and see how many separate chronicles have been preserved.",
+            "TUTORIAL / HELP" or "HELP" => "Read the field controls, settlement rules and company orders, or begin a guided opening.",
+            "STATISTICS" => "Read the current people's achievements and see how many separate chronicles have been preserved.",
             "OPTIONS" => "Change display, lettering, autosave and field-guide preferences. Changes are remembered immediately.",
             "ADDITIONAL CONTENT" => "Read about the collection's maps, peoples, eras, symbols and inherited traditions.",
             "CREDITS" => "Read the names and sources behind the handwriting, geography and engraved symbols.",
             "EXIT TO DESKTOP" => "Ask to leave the chronicle and return to your desktop. Preserve any orders you wish to keep before confirming.",
-            "EARTHLIKE" => "Choose a world whose continents, coasts and highlands are shaped by the seed. Its size can be changed below.",
-            "HALF-SCALE" => "Choose the fixed 128 by 128 chart of Earth's continents. The seed does not alter this geography.",
-            "FULL SCALE" => "Choose the fixed 249 by 249 chart of Earth's continents, with finer geographic detail.",
+            "RANDOMIZED" => "Choose a world whose continents, coasts and highlands are shaped by the seed. Its size can be changed below.",
+            "1:2 SCALE EARTH" => "Choose the fixed 128 by 128 chart of Earth's continents. The seed does not alter this geography.",
+            "1:1 SCALE EARTH" => "Choose the fixed 249 by 249 chart of Earth's continents, with finer geographic detail.",
             "RANDOM SEED" => "Write a new random seed for the opening conditions. Copy a seed to revisit the same opening later.",
-            "BEGIN CHRONICLE" => "Begin a new world with the map, era, seed and people shown here. If another chronicle is open, you will be asked to confirm.",
-            "BEGIN GUIDED CHRONICLE" => "Begin the fixed Earthlike opening with a Founder and companies, and show the field guide.",
-            "RETURN TO THE CHRONICLE" or "COUNCIL MENU" or "COUNCIL [ESC]" =>
-                caption == "COUNCIL [ESC]" ? "Open the council to save, restore, change preferences or leave the chronicle." :
-                caption == "COUNCIL MENU" ? "Open the council while the succession awaits your choice." :
+            "START GAME" => "Begin a new world with the map, era, seed and people shown here. If another chronicle is open, you will be asked to confirm.",
+            "START TUTORIAL" => "Begin the fixed Randomized opening with a Founder and companies, and show the field guide.",
+            "RETURN TO THE CHRONICLE" or "PAUSE MENU" or "PAUSE [ESC]" =>
+                caption == "PAUSE [ESC]" ? "Open the council to save, restore, change preferences or leave the chronicle." :
+                caption == "PAUSE MENU" ? "Open the council while the succession awaits your choice." :
                 "Close the council and return to the world without discarding your orders.",
             "SAVE GAME" => "Preserve the present turn and its orders as the latest chronicle. The earlier latest save is retained as a backup.",
             "ARCHIVE A SEPARATE COPY" => "Preserve a separately named copy of the present chronicle without replacing the latest save.",
             "MAIN MENU" => "Ask to leave this world's council for the opening menu. Save your latest orders before confirming.",
-            "WORLD CHRONICLE" => "Browse earlier recorded turns, play the passage of time and read the events of each season.",
-            "DIPLOMATIC COUNCILS" => "Inspect other peoples and approach them with peace, alliance, trade or war.",
-            "BRANCHING TREES" or "VIEW BRANCHING TREES" =>
+            "HISTORY" => "Browse earlier recorded turns, play the passage of time and read the events of each season.",
+            "DIPLOMACY" => "Inspect other peoples and approach them with peace, alliance, trade or war.",
+            "RESEARCH" or "VIEW BRANCHING TREES" =>
                 "Inspect research, successor peoples, company designs and governments by era. Inspecting a branch does not issue a research order.",
             "GOVERNMENT / POLICIES" => "Draft a researched government and civic policies, then ratify the complete arrangement. Only one reform may be enacted per turn.",
             "CHOOSE CIVILIZATION" => "Use the highlighted people's abilities, unique company, heritage building and tradition for the new chronicle.",
-            "CARRY THE CHRONICLE FORWARD" => "Adopt the highlighted successor for this era. Settlements, earlier buildings and inherited traditions endure.",
+            "CONFIRM CIVILIZATION" => "Adopt the highlighted successor for this era. Settlements, earlier buildings and inherited traditions endure.",
             "APPLY GOVERNMENT + POLICIES" => "Ratify the entire draft, replacing the government and equipped policies together. The draft must fit its policy capacity; only one reform is allowed per turn.",
             "RESET DRAFT" => "Discard the unratified government and policy choices and restore the arrangement currently in force.",
-            "PURSUE THIS RESEARCH" => "Make the inspected knowledge your research order. Its prerequisites must be met and its cost is paid when the turn resolves.",
+            "QUEUE THIS RESEARCH" => "Queue this art and the required predecessors. Knowledge and culture accrue with each passing month.",
+            "STUDY NOW / REPLACE QUEUE" => "Replace the current research orders with this art and its required predecessors.",
             "CHOOSE THIS SUCCESSOR" => "Adopt this eligible successor people while preserving your settlements and earlier inheritance.",
             "QUEUE AT SELECTED HOLD" => "Set the selected friendly hold's work to recruit the inspected company design. The design must already be researched.",
             "OFFER PEACE" => "Ask the selected people to end hostilities. They may refuse; another audience must wait until the diplomatic cooldown ends.",
@@ -196,13 +264,13 @@ public sealed partial class AnthroGame
             "OFFER TRADE ACCORD" => "Ask for a trade agreement. Both peoples need a capital and an available trade route; the proposal may be refused.",
             "DECLARE WAR" => "Break peaceful relations with the selected people and begin hostilities. This declaration does not require their agreement.",
             "LOCATE THEIR BANNERS" => "Return to the world and center the chart on this people's first known hold or company.",
-            "MAP VISIBILITY" => "Choose which boundaries, names, routes, companies and townscape details appear on the chart.",
+            "MAP LAYERS" => "Choose which boundaries, names, routes, companies and townscape details appear on the chart.",
             "RESTORE LAYER DEFAULTS" => "Restore the original map-layer visibility choices, turn off the atlas hex grid and turn on the close-detail grid.",
             "ZOOM +" => "Move closer to the center of the chart. As you approach the ground, the streets and hearths emerge.",
             "ZOOM -" => "Move farther from the center of the chart, up to the view that fits its northern and southern edges.",
             "HIDE MAP CONTROLS [TAB]" => "Hide the council seals and notices to enjoy the chart. Press Tab or use the remaining restore seal to bring them back.",
             "RESTORE MAP CONTROLS [TAB]" => "Restore the council seals, notices and map controls. Tab also toggles them.",
-            "FOCUS COMPANY" => "Center the chart on your selected company, or the first available company if none is selected.",
+            "FOCUS CAPITAL" => "Center the chart on your people's capital.",
             "END TURN [SPACE]" => "Resolve the current orders. Holds gather resources and work, companies recover their movement, and the other peoples take their turns.",
             "RETURN TO THE PRESENT" or "PRESENT >|" => "Leave recorded history and return to the current world, where new orders can be issued.",
             "|< FIRST" => "Open the earliest retained turn and scroll its event record back to the beginning.",
@@ -227,10 +295,10 @@ public sealed partial class AnthroGame
     private string DisabledButtonReason(string caption)
     {
         if (caption is "RESUME" or "LOAD GAME") return "No saved chronicle is available yet.";
-        if (caption == "BEGIN CHRONICLE") return "Enter a whole-number seed between -2147483648 and 2147483647.";
+        if (caption == "START GAME") return "Enter a whole-number seed between -2147483648 and 2147483647.";
         if (caption.StartsWith("FIXED SIZE:", StringComparison.Ordinal))
-            return "This chart has a fixed extent; choose Earthlike to change the world's size.";
-        if (caption == "FOCUS COMPANY") return "Your people have no company available to focus on.";
+            return "This chart has a fixed extent; choose Randomized to change the world's size.";
+        if (caption == "FOCUS CAPITAL") return "Your people have not yet established a capital.";
         if (!Live) return "Return to the present before issuing this order.";
         if (caption == "APPLY GOVERNMENT + POLICIES")
         {
@@ -246,7 +314,7 @@ public sealed partial class AnthroGame
             return campaign.State.AwaitingCivilization ?
                 "Choose a people of the present era whose recorded predecessors lead from your people's inheritance." :
                 "Your people are not awaiting succession. A successor can be adopted when the chronicle calls for a new era.";
-        if (caption == "PURSUE THIS RESEARCH" && progressionSelection.Length > 0)
+        if (caption is "QUEUE THIS RESEARCH" or "STUDY NOW / REPLACE QUEUE" && progressionSelection.Length > 0)
             return campaign.ProgressionStatus(0, progressionSelection) switch
             {
                 "COMPLETED" => "Your people already know this art; choose an unfinished branch to study.",
@@ -273,7 +341,7 @@ public sealed partial class AnthroGame
 
     private static string DescribeProgressionStanding(string status) => status switch
     {
-        "COMPLETED" => "already known", "RESEARCHING" => "being studied",
+        "COMPLETED" => "already known", "RESEARCHING" => "being studied", "QUEUED" => "awaiting its place in the research queue",
         "AVAILABLE" => "ready to choose", "FUTURE ERA" => "belongs to a later era",
         "OUT OF SCOPE" => "outside this people's inheritance",
         "LEGACY CAMPAIGN" => "not recorded for this chronicle",
@@ -301,7 +369,7 @@ public sealed partial class AnthroGame
 
     private static string DescribeRosterOrder(string caption) => caption switch
     {
-        "COMPANY RECORD" => "Read this company's combat values, movement, equipment, cargo, recruitment requirements and special abilities in the chronicle notice.",
+        "UNIT DETAILS" => "Read this company's combat values, movement, equipment, cargo, recruitment requirements and special abilities in the chronicle notice.",
         _ when caption.StartsWith("FIRE:", StringComparison.Ordinal) =>
             "Make a ranged attack against the named hostile company. The target must be within this company's range and an attack must still be available.",
         _ when caption.StartsWith("BOARD:", StringComparison.Ordinal) =>

@@ -6,10 +6,10 @@ New-Item -ItemType Directory -Path $temporary | Out-Null
 try {
     foreach ($name in (Get-ChildItem -LiteralPath $source -Filter '*.cs' -File | Where-Object Name -ne 'Program.cs' | Select-Object -ExpandProperty Name)) {
         $text = Get-Content -LiteralPath (Join-Path $source $name) -Raw
-        if ($name -in @('OptionalPresentation.cs', 'OptionalAudio.cs')) {
+        if ($name -eq 'OptionalPresentation.cs') {
             $text = [regex]::Replace($text, '(?s)/\*(\s+private .*?)\*/', '$1')
         }
-        $text = [regex]::Replace($text, '(?m)^(\s*)// (optionalAudio(?:\.| =).*|UpdateOptionalAudio\(\);|PlayOptionalUiTransition\(.*;|LoadOptionalLeaderModels\(\);|DrawOptionalLeaderScene\(.*;)\r?$', '$1$2')
+        $text = [regex]::Replace($text, '(?m)^(\s*)// (LoadOptionalLeaderModels\(\);|DrawOptionalLeaderScene\(.*;)\r?$', '$1$2')
         [System.IO.File]::WriteAllText((Join-Path $temporary $name), $text)
     }
     $core = [System.Security.SecurityElement]::Escape((Join-Path $root 'src\Anthro.Core\Anthro.Core.csproj'))
@@ -32,8 +32,8 @@ try {
     $projectPath = Join-Path $temporary 'OptionalExamples.csproj'
     [System.IO.File]::WriteAllText($projectPath, $project)
     & dotnet build $projectPath -c Release
-    if ($LASTEXITCODE -ne 0) { throw 'Enabled optional 3D/audio examples and hooks did not compile.' }
-    Write-Output 'Commented 3D and centralized music/effect examples, including their call sites, compile when enabled.'
+    if ($LASTEXITCODE -ne 0) { throw 'Enabled optional 3D example and active audio did not compile.' }
+    Write-Output 'Optional 3D example and active centralized audio compile together.'
 }
 finally {
     Remove-Item -LiteralPath $temporary -Recurse -Force

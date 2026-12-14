@@ -25,8 +25,9 @@ public static class HistoricalGeography
     public static string PeopleName(string name)
     {
         ArgumentNullException.ThrowIfNull(name);
-        foreach (string suffix in new[] { " culture", " tradition", " complex", " horizon" })
-            if (name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase)) return name[..^suffix.Length];
+        if (name.StartsWith("The ", StringComparison.OrdinalIgnoreCase)) name = name[4..];
+        foreach (string suffix in new[] { " culture", " tradition", " complex", " horizon", " site" })
+            if (name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase)) name = name[..^suffix.Length];
         return name;
     }
 }

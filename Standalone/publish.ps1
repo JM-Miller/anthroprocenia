@@ -4,6 +4,8 @@ $ErrorActionPreference = 'Stop'
 $root = $PSScriptRoot
 $client = Join-Path $root 'src\Anthro.Client.Xna\Anthro.Client.Xna.csproj'
 $destination = Join-Path $root 'dist\win-x64'
+& python (Join-Path $root 'tools\prepare-audio.py')
+if ($LASTEXITCODE -ne 0) { throw 'Audio preparation failed.' }
 if (-not $SkipChecks) {
     & dotnet run --project (Join-Path $root 'tests\Anthro.Core.Tests\Anthro.Core.Tests.csproj') -c Release
     if ($LASTEXITCODE -ne 0) { throw 'Campaign checks failed.' }
@@ -25,7 +27,8 @@ foreach ($cue in $catalog.PSObject.Properties) {
     if ($folder -notmatch '^Audio/[A-Za-z0-9]+/[A-Za-z0-9]+$') { throw "Invalid audio folder: $folder" }
     New-Item -ItemType Directory -Force -Path (Join-Path $destination ('Content\' + $folder.Replace('/', '\'))) | Out-Null
 }
-foreach ($name in @('README.txt', 'CONTENT_XML.txt', 'FEATURE_PARITY.txt', 'ASSET_NOTICES.txt', 'CIVILIZATION_KITS.txt', 'PROGRESSION.txt', 'SETTLEMENT_NAME_SOURCES.txt', 'HISTORICAL_GEOGRAPHY_SOURCES.txt', 'WORLD_SYSTEMS.txt', 'SUBTILE_TOWNSCAPES.txt', 'CIVILIZATION_LINEAGES.txt', 'UNIT_ROSTER.txt')) {
+# foreach ($name in @('README.txt', 'CONTENT_XML.txt', 'FEATURE_PARITY.txt', 'ASSET_NOTICES.txt', 'CIVILIZATION_KITS.txt', 'PROGRESSION.txt', 'SETTLEMENT_NAME_SOURCES.txt', 'HISTORICAL_GEOGRAPHY_SOURCES.txt', 'WORLD_SYSTEMS.txt', 'SUBTILE_TOWNSCAPES.txt', 'CIVILIZATION_LINEAGES.txt', 'UNIT_ROSTER.txt')) {
+foreach ($name in @('README.txt', 'FEATURE_PARITY.txt', 'ASSET_NOTICES.txt', 'AUDIO_AND_3D.txt', 'CIVILIZATION_KITS.txt', 'PROGRESSION.txt', 'SETTLEMENT_NAME_SOURCES.txt', 'HISTORICAL_GEOGRAPHY_SOURCES.txt', 'WORLD_SYSTEMS.txt', 'SUBTILE_TOWNSCAPES.txt', 'CIVILIZATION_LINEAGES.txt', 'UNIT_ROSTER.txt')) {
     Copy-Item -LiteralPath (Join-Path $root $name) -Destination (Join-Path $destination $name) -Force
 }
 Copy-Item -LiteralPath (Join-Path (Split-Path -Parent $root) 'LICENSE') -Destination (Join-Path $destination 'ANTHROPROCENIA-LICENSE.txt') -Force

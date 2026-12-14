@@ -1,7 +1,8 @@
 """Prepare engraving masks and derive application icons from the menu compass."""
 from pathlib import Path
 import argparse
-from PIL import Image, ImageChops, ImageDraw, ImageOps
+import struct
+from PIL import Image, ImageChops, ImageOps
 
 parser = argparse.ArgumentParser()
 parser.add_argument("atlas", type=Path, nargs="?",
@@ -42,13 +43,16 @@ if args.atlas is not None:
 with Image.open(target / "world.png") as compass:
     mask = compass.convert("RGBA").getchannel("A")
 icon = Image.new("RGBA", mask.size, (0, 0, 0, 0))
-ImageDraw.Draw(icon).rounded_rectangle((1, 1, 254, 254), radius=48,
-                                      fill=(13, 21, 33, 255), outline=(99, 129, 148, 255), width=2)
 engraving = Image.new("RGBA", mask.size, (242, 222, 181, 255))
 engraving.putalpha(mask)
 icon.alpha_composite(engraving)
 icon.save(target / "compass.ico", sizes=[(n, n) for n in (16, 24, 32, 48, 64, 128, 256)])
-bitmap = Image.new("RGB", icon.size, (13, 21, 33))
-bitmap.paste(icon, mask=icon.getchannel("A"))
-bitmap.save(target / "compass.bmp")
+pixels = icon.transpose(Image.Transpose.FLIP_TOP_BOTTOM).tobytes("raw", "BGRA")
+# SDL needs explicit alpha bitfields; ordinary RGB BMP output discards transparency.
+header = struct.pack("<IiiHHIIiiII", 108, icon.width, icon.height, 1, 32, 3,
+                     len(pixels), 3780, 3780, 0, 0)
+header += struct.pack("<IIIII", 0x00FF0000, 0x0000FF00, 0x000000FF, 0xFF000000, 0x73524742)
+header += bytes(48)
+file_header = struct.pack("<2sIHHI", b"BM", 14 + len(header) + len(pixels), 0, 0, 14 + len(header))
+(target / "compass.bmp").write_bytes(file_header + header + pixels)
 print(f"Prepared Windows executable and SDL window compass icons in {target}")

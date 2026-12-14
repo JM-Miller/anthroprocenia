@@ -16,7 +16,17 @@ OPEN means available, LOCK means requirements/era/succession are not satisfied.
 Original fork connections show AND prerequisites. Expanded row connections use
 AND across prerequisite groups and OR within a group for regional alternatives.
 Civilization connections are informational historical relationships, not locks.
-Click PURSUE THIS RESEARCH to choose an available technology or civic.
+Click QUEUE THIS RESEARCH to append an art and its eligible unlearned prerequisites.
+The two councils each hold up to 32 pending arts; completion promotes the next
+order without an extra selection step. Queue rows show turn estimates and remove
+controls; prerequisite-breaking removals/reordering fail without mutation.
+An illuminated active-study card heads icon-rich, numbered waiting rows with
+sequencing links and selection highlights. Description/tooltip body text uses
+sixteenfold font rasterization and matching measurement for sharper glyphs.
+STUDY NOW / REPLACE QUEUE replaces that council's orders with an available art.
+The current research is highlighted. Dependency layers are spaced horizontally
+with orthogonal rounded links; the current branch is initially framed at a
+readable scale. Wheel/right-drag zoom/pan; FIT TREE frames all branches.
 Click CHOOSE THIS SUCCESSOR during a pending succession to adopt that people.
 The existing era-choice screen remains equally valid.
 Select your settlement on the map before opening Trees / Unit; inspect unlocked
@@ -45,10 +55,23 @@ In addition to settlement culture, a people receives 2 + era/3 culture each
 yield resolution, including while its first Founders are still seeking a site.
 Science still comes from the actual economy; idle landless nations can plan
 research but do not receive invented science or free repeated completions.
-Initial early-ancient people know Seed Keeping and Oral Traditions. Later-era
-starts know prior-era arts in their geographic scope. Neither step in the final
-era is auto-granted by an era-eight start. These foundations do not replenish banks.
+Starting people must study their current-era founding research layers; these are
+not granted free. Basic Brawlers, Settlers and Food Shipments remain recruitable.
+Later-era starts inherit prior-era
+arts in their geographic scope. Same-era successor research remains unlearned,
+including the second expanded step in the final era. Foundations do not replenish banks.
 Two-player training/legacy fixtures are not initialized into these rules.
+Both active tracks are required to end a turn whenever eligible unlearned research
+exists. Exhausted or cross-tree-prerequisite-blocked tracks are exempt to prevent
+deadlocks. The always-clickable end-turn seal opens the missing research tree.
+AI selects legal research and settlement work and rests otherwise idle companies
+before its turn can finish.
+
+Construction/recruitment uses the catalog's corresponding research requirements.
+Other first-layer designs and policies require completion of their founding arts. Commons
+District requires Reciprocal Labor, Exchange District Council Fires, Civic Quarter
+Village Compacts and Stone Walls Masonry, as well as their listed municipal works.
+Heritage construction requires that people's founding civic.
 
 Original technologies grant permanent economic bonuses, capped at +3 per kind.
 Expanded technologies each add their stated +1 food, work, knowledge, gold or

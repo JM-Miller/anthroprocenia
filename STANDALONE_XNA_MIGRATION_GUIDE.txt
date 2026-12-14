@@ -1,7 +1,7 @@
 ANTHROPROCENIA: A BEGINNER'S GUIDE TO A STANDALONE C# / XNA GAME
 =============================================================
 
-Guide baseline: 12 December 2026; Anthroprocenia source manifest v167.
+Guide baseline: 13 December 2026; Anthroprocenia source manifest v167.
 Document type: living migration specification with an early standalone prototype.
 Paths in this guide are relative to the repository root unless stated otherwise.
 
@@ -19,6 +19,225 @@ Those systems must be written, tested and supplied with independently usable dat
 Standalone now contains a small working C#/MonoGame vertical slice. It is not
 full parity; see Standalone\README.txt and Standalone\FEATURE_PARITY.txt for the
 implemented subset and remaining gaps. The current mod remains a separate product.
+
+13 December standalone update (prototype, bounded acceptance checks):
+  - Civilization paintings and unique engraved emblems now have a roster-wide
+    asset registry. Missing original kits receive newly generated historical art;
+    selection/diplomacy blend each painting into a sepia Gall-Peters homeland chart.
+    A stronger black edge vignette and outward shadow frame these backgrounds.
+    Sourced polygons replace homeland halos and dots: 132 state maps use the
+    largest sampled Cliopatria POLITY within the kit's era, 19 cultural maps use
+    dated or clearly labeled undated distributions, and 101 kits explicitly
+    lack usable geography. Sampling is not proof of an exact historical maximum.
+    Native Land Digital cultural ranges are hatched, not asserted state borders.
+    Era assignments are preserved, even when they predate the documented polity.
+    Masks preserve islands, holes and dateline wrapping; metadata/masks total
+    under 300 KB, carry source/license/hash records and decode one chart at a time.
+    Sources/notices accompany the build. Rebuild/verify from Standalone with
+    python .\tools\prepare-historical-extents.py [--validate]; check published
+    historical-extent, cultural-extent and unavailable-extent smoke views.
+    Scenes and charts have separate eight-texture caches; icons load lazily.
+  - Subsequent standalone control update: work requirements use a fivefold
+    discount against scaled baselines (twenty times their former price), with
+    flat +2 settlement Work, fixed-point precision and lossless version-one reserve
+    migration. Current settlement yields share the actual economy calculation.
+    Settlement councils default to a left, margin-bounded one-third-width panel
+    with draggable title, resize grip and reset seal. Production queues have
+    reorder/remove controls; darker categories use drawn disclosure chevrons.
+  - Only new-game civilization selection retains a geographic background half,
+    now text-free and more strongly colored. Missing source coverage uses explicit
+    approximate coast-clipped homeland regions; these are not attested maxima.
+    Full-zoom atlas territory fills preserve the closer map's opaque color blend.
+    Unit/settlement circles shrink a further third.
+  - New-game era selection is a dropdown, and advanced frequency/damage/AI
+    aggression settings persist in saves and affect the actual simulation.
+    Peace requires a current war; submission and joining third-party wars are
+    negotiable treaty terms with disabled-state explanations and atomic checks.
+  - All font families use eightfold glyph rasterization; double-resolution HUD/
+    menu surfaces preserve logical dimensions and hit testing. Acceptance modes:
+    campaign-options-checks, council-checks, settlement-layout, production-queue,
+    era-dropdown, advanced-options, territory-zoom, historical-extent.
+  - Each of 252 kits has 64 settlement names. Seeded random selection avoids
+    map-wide name collisions; a unique kit retains its fixed capital, duplicate
+    kits randomize capitals, and exhaustion generates unique in-world variants.
+    Source-derived names and fictional offshoots are distinguished in the notices.
+    Validate with settlement-naming-checks and the name generator's --check.
+  - Named command panels use larger illuminated instance titles. Settlements,
+    disasters and municipal works use flat tile-local labels. Right-hold previews
+    routes; release moves and Shift/X+RB appends waypoints. Arrival-turn numbers
+    appear at changing boundaries, omitting turn one. Routes advance at turn start.
+  - Player and AI turns require company actions/rest, settlement work and both
+    eligible research tracks. Embarked companies and blocked/exhausted tracks
+    are exempt. The end-turn seal stays clickable and visits the first blocker,
+    including the appropriate technology/civic tree, without advancing time.
+  - Tech/civic queues include prerequisites, promote following arts and support
+    dependency-safe removal. Layered tree geometry separates nodes and rounded
+    orthogonal links; current research is highlighted and its branch framed.
+    Starting research layers unlock their associated content; later municipal
+    works, equipment, governments and policies require their corresponding arts.
+    Save version 4 retains queues, migrates earlier precision and explicitly
+    withdraws newly locked old construction while preserving its gathered work.
+    Acceptance: order-checks, end-turn-focus, movement-hold, movement-queue,
+    research-turns, branches and gamepad-keyboard.
+  - Buildable/unlockable display names omit parenthetical qualifiers consistently
+    in production, research, map records and selected-instance panels.
+  - Compact, content-sized hover records list visible occupants, municipal works,
+    owners, terrain and geographic memberships; long records scroll with
+    Ctrl+wheel or controller LB/RB. Settlement centers have wall-boosted health
+    bars, recover ten health per round without attrition and take double siege
+    damage. Capture requires zero health and no surviving owner unit on the
+    center. Older saves merge wall health in state and all history snapshots.
+    Acceptance: expansion-checks, tiles, tile-overflow and settlement-layout.
+  - Adjacent roads connect smoothly and wrap at the dateline in both map views.
+    Political outlines follow projected one-mile visual hex edges and coasts at
+    close range; distant outlines use bounded fine-cell raster sampling without
+    changing gameplay tiles, ownership, saves or movement. Civilization emblems
+    remain wholly inside owned land, shrinking or omitted if no footprint fits.
+  - Map markers are half-sized; settlement names are smaller, flat and capital-star
+    marked. Command headers show unit names/stats, top-menu switches sit beside
+    centered red X controls, and independent detail panes replace chronicle-only
+    detail actions. Expandable production sections use turn estimates and cost
+    tooltips, with era/origin prefixes removed only from presentation.
+  - Behavior-preserving modular refactor: Campaign.cs coordinates player turns
+    and global rounds; CampaignSetup/AiPlanning/SettlementProduction own setup,
+    phased AI and economy. Exploration, diplomacy, trade, feature yields,
+    disasters, geography and validation now have focused Core modules.
+    AnthroGame.cs retains the MonoGame lifecycle; input, camera, map drawing,
+    controls, assets, saves, session commands and smoke diagnostics are separate.
+    FrontendPages.cs registers each page's drawing, controls, title, nested return
+    and optional input/scroll handlers together; unknown/missing pages fail.
+    Existing partial-class APIs, authoritative state, XML catalogs and save DTOs
+    remain intact. Standalone\README.txt documents ownership and extension steps.
+    Twenty seeded campaign snapshots match exactly across 2/36/300/2500-player
+    scenarios; the 85 strict expansion/council/projected checks pass separately.
+    Smoke view frontend-pages verifies setup, research and diplomatic navigation.
+  - Opening-turn crash regression checks now exercise the construction buttons,
+    category folding and fixed context switches. The 2500-player opening benchmark
+    improved locally from 65.646 seconds / 22964.5 MiB to ~7.7 seconds / 913 MiB
+    with the expanded systems,
+    without skipping nations. Batched naming, incremental nearest-feature yields,
+    allocation-free diplomatic lookup and peaceful movement fast paths address
+    measured hot paths. Movement checks occupied plots before diplomatic
+    lookups; settlement-defense queries avoid per-plot closures. Autosave is
+    measured separately (~0.32 seconds). Compact
+    saves omit constructor defaults, not CLR defaults, preserving zero health,
+    movement and treasury values; the expanded opening save is 8.1 MiB.
+  - Expandable command groups, comprehensive sight-limited tile tooltips, centered
+    alpha-cropped circle artwork, persistent legal movement/attack route arrows
+    and building/recruitment highlights. The production queue supports 32 orders,
+    remove/reorder, automatic next production, explicit blocking and saved sites.
+    Exact fractional production now accrues turn-by-turn and carries surplus
+    through successive funded orders, retaining banked work while idle/blocked.
+    The background-free queue sits directly right of its movable panel, with
+    combined carry-aware turn estimates. Close seals meet panel top-right
+    corners. Research queues use illuminated cards/icon-rich rows; descriptive
+    and tooltip body text uses sixteenfold rasterization and matching layout.
+  - Centers have 100 base health plus completed wall buildings, heal ten health
+    per round and take double siege damage. Capture requires zero health and no
+    surviving owner unit on the center; outlying and third-party units do not
+    block the capture rule. Watchtowers defend selected tiles; optional BuildSite
+    parcels place buildings/districts/quarters/improvements within owned land.
+    Captured centers restart at 25 health. Ranged units can bombard centers.
+  - NegotiationFrontend/DiplomaticDeals add specific bilateral ownership,
+    technology/civic-sharing and Gold/Knowledge/Culture/Food/Work transfers with
+    prerequisites, cargo, capacity and atomic validation. AI acceptance uses
+    value, standing and peace pressure. Seven cooperative/covert endeavors model
+    trade support, household emigration, sabotage, disloyalty and temporary
+    council succession, mutual Open Borders and terrain-only Trade Maps.
+    Each AI has a seeded 12% per-turn chance to attempt an available nearby
+    cooperative endeavor/treaty, respecting aggression's peace delay. Offers to
+    a met player await acceptance/decline in a scrollable courier inbox; NPC
+    audiences resolve through existing rules. Acceptance revalidates resources.
+    Pending offers and sparse AI map knowledge persist with empty v4 defaults.
+    These remain standalone rules, not full native parity.
+  - One-mile terrain adds denser small trees/peaks/ground accents and placed-work
+    markers. Curved hex-derived climate interpolation replaces square bands;
+    generalized source accuracy is unchanged. Straight gameplay river-node links
+    are no longer drawn. Strict --expansion-checks and smoke views deals,
+    endeavors, construction, construction-placement, production-queue,
+    movement-path and commands cover additions.
+  - Opening calendar: 4400 BCE; era/kit-qualified regional people cross-reference
+    in HistoricalIdentities.cs. Archaeological labels are not ethnic pedigrees.
+    The existing 252-kit chronology still includes documented anachronisms.
+  - SettlementNames.xml: 9,072 entries across 252 lists, exactly 36 per era/kit.
+    Curated historical names lead; user-approved fictional regional offshoots
+    complete the lists and are marked in XML/source notes. Founding avoids global
+    duplicates; loading repairs legacy duplicates. Independent countries may
+    use capital names, including subjects; directional qualifiers only resolve
+    collisions. All country names are distinct even before founding, using
+    historical name alternatives and bounded ordinal exhaustion fallback.
+  - WorldSystems/StrategicSystems: sparse default peace, persistent encountered
+    peoples, negotiable Open Borders, authoritative movement/landing borders.
+    War permits invasion; alliances/submission retain passage. Old saves retain
+    their original defaults; legacy two-player training starts remain hostile.
+  - Campaign/UnitRules: seeded varied wandering, affordable Founder/naval
+    commissioning, two naval hulls per settlement as a recruitment target,
+    passenger rendezvous, different-connected-landmass naval landings and a
+    two-turn reboarding cooldown (not immediate board/land oscillation),
+    and nearby subjugation audiences every five months. Still bounded local AI,
+    three settlements per people, with multiple in-flight Founders when legal.
+    Peace negotiations begin after five turns of war; neutral rulers avoid
+    submission oaths that import foreign wars.
+  - Compact tactical Unit Commands and a separate two-column Settlement Commands
+    window have distinct functional groups and fixed context-switch buttons.
+    municipal production separates recruitment and building/district/quarter
+    works. Purchase is a fixed button beside a production/yield summary.
+    Red top-right X controls replace Back. Cursor tile records obey sight.
+    Map markers are translucent monochrome glass; settlement names are flat,
+    separate from country lettering and carry an oldest-settlement capital star.
+  - Peoples sums owned settlement population points times 1,000, food-growth
+    progress and every owned unit's health times ten, including packed cargo once.
+    Foreign/subject populations are excluded; this remains an estimated census.
+    Map lettering rasterizes at sixfold logical resolution with linear sampling.
+  - Advanced New Game supports a one-step 2-2500 player slider, exact-count
+    textbox with select-all/validation, presets and two-player
+    Founder-only starts. Default Large Earthlike supports 2500 actual starts;
+    smaller crowded charts report errors rather than silently reducing players.
+    Dedicated Save/Load file screens use standard controls,
+    filename validation and overwrite/replacement confirmation.
+    Setup also selects x1/x4/x12/x24/x36/x48/x60 pace: calendar months per
+    turn and construction/recruitment/equipment/research/road costs scale
+    together. Fixed-point production/research retain fractional costs and
+    research reserves; gold rounds upward. Pace persists in saves/history and
+    defaults to x1 in old saves.
+    Production queues and technology/civic records show current-rate turn
+    estimates, with work/cost/reserve/yield detail in tooltips.
+  - GamepadInput/GamepadKeyboard adapt XInput-compatible MonoGame controllers
+    to a virtual cursor, drag/context orders, map/tree pan/zoom, back/pause and
+    modal confirmation. Numeric/signed/text keyboards cover count, seed and
+    save names. Mouse fallback remains available after explicit disconnect errors.
+    Synthetic controller smokes validate routing, not real hardware compatibility.
+  - BranchAtlas.cs displays every progression tree and all nine eras in one
+    zoomable/pannable canvas with filters, ancestor/descendant highlights and an
+    Italic lineage shortcut. Research and lineage screens also zoom and pan;
+    shared thick, layered-shadow orthogonal connectors have rounded bends.
+    Player/AI succession is limited to recorded current-culture outgoing branches
+    in the entered era. Gaps retain the current people until a successor exists.
+    Retained cultures and older pending-choice saves remain loadable.
+    Historical links represent cultural/political branches, not ethnic pedigree.
+  - Autoplay no longer stops on focus loss; inactive input is ignored. Menus,
+    selections, confirmation, succession, victory and errors still stop it.
+  - ProjectedHexMap/ProjectedEarthView: sparse 24,900 x 24,900 nominal one-mile
+    visual hex coverage for Earth land/lakes in the same Gall-Peters projection.
+    Gameplay grids, picking, movement and saves are unchanged. Earthlike also uses
+    real-Earth visuals over its unchanged generated landmasses; rectangular
+    charts compensate fine-grid vertical scaling without altering parent geometry.
+    Pinned Natural Earth geometry generates sparse spans, a blended
+    coverage PNG and cached regional/visible close detail, not 620 million Tiles.
+    Close rendering is capped at 8,192 candidates. Source generalization and
+    latitude-dependent projected ground distances remain documented limitations.
+  Acceptance: dotnet run --project Standalone\tests\Anthro.Core.Tests -c Release
+    -- --council-checks (strict assertions); published --smoke-test views commands,
+    contacts, tiles, construction, cartography, advanced-setup, saved-files,
+    gamepad-keyboard, gamepad-help, research-turns, lineage-zoom,
+    branches, branches-overview and autoplay check the actual UI/renderer and
+    introduced behavior. background-autoplay measures actual inactive-window
+    turns for 50 seconds without writing player saves (requires at least two).
+    --projected-map-checks strictly verifies fine geography, lakes, storage,
+    wrapping and unchanged parent picking/state. projection-atlas/regional/mile
+    smoke views cover all three rendering levels and the regional cache;
+    projection-earthlike verifies the rectangular generated-map variant.
+  Updated source scope: Standalone only; no Civ VII installation or saves changed.
 
 CONTENTS
 ---------
@@ -88,9 +307,9 @@ Current status:
   The highlighted engraved council seal toggles AI command of the human people,
   advancing one month per second. Menus/orders, history, help, lost focus,
   succession, victory and errors stop autoplay; loading never resumes it.
-  Production/commissioning now costs 4x the prior work; Founders/Settlers start
-  at 8x with settlement-count escalation. Initial Founders remain free, and
-  monthly production scaling is not multiplied again.
+  Production retains underlying 4x work/8x Settler baselines and settlement-count
+  escalation, now divided by five instead of one hundred. Initial Settlers remain
+  free. Flat +2 Work is added after monthly population/municipal scaling.
   StrategicSystems.cs persists flat overlord/subject oaths, real seeded
   negotiations/concessions, release and independence-war handling, mutual access,
   legal subject war obligations and once-per-round fractional 5% tribute.
@@ -112,22 +331,74 @@ Current status:
   The executable icon and SDL title-bar/taskbar icon use the same menu-compass
   mask. prepare-art.py derives a multi-size ICO and an embedded Icon.bmp;
   preserve both routes instead of changing only the executable icon.
-- StartupSplash.cs presents the placeholder studio seal and a separate
+  Both now retain transparency; SDL's BMP uses explicit 32-bit alpha bitfields
+  rather than compositing the engraving onto a dark square.
+- StartupSplash.cs presents the Second Best Games studio seal and a separate
   hand-lettered Anthroprocenia title with timed fade-in/hold/fade-out, once per
   process before the menu. Input may shorten a hold but still fades the screen
   out. Bounded smoke-render checks bypass the intro; normal-launch acceptance
   must observe both screens and the eventual menu.
 - OptionalPresentation.cs contains disabled code for rigid 3D leaders/backgrounds.
-  OptionalAudio.cs contains disabled centralized main-menu/war/peace music and
-  UI interaction, modal/menu, scrolling/drag, text input and outcome effects.
-  Assets\AudioCatalog.json is the single
-  source of truth for cue-to-folder routing; publishing creates its Content
-  folders from that registry. Music uses SongProcessor plus streaming sidecars;
-  effects use SoundEffectProcessor. All caller hooks remain commented out.
+  OptionalAudio.cs now plays the supplied main-menu/campaign scores and button,
+  hover and panel sounds. prepare-audio.py preserves sound sources, converts
+  effects to 44.1-kHz stereo PCM16 and music to Ogg Vorbis, and runs at publish.
+  Assets\AudioCatalog.json remains the single source of truth for cue routing.
+  MainMenuMusic begins before artwork loading and the initial studio splash,
+  at the start of content initialization, and continues until the map
+  appears. Optional later-era music folders select era scores, with explicit
+  Early Ancient fallback diagnostics. Supplied Early Ancient, Late Ancient and
+  Late Classical recordings are converted; loose <Era>EraMusic*/<Era>EraBgMusic*
+  filenames also route to era playlists. Campaign overlays and war/peace do not
+  restart identical playlists. convert-audio.bat prepares MP3/WAV input folders;
+  AUDIO_AND_3D.txt documents conversion and the static-model/custom-animation limits.
   State observers cover keyboard and map-selection popup changes; continuous
   input sounds are rate-limited and animation frames never generate sounds.
   These examples and their hooks can be compile-checked without
-  enabling them; actual models, music and pipeline-built content are not included.
+  enabling 3D; models are not included, while prepared supplied audio is included.
+  The main menu now has a distinct centered hand-lettered title and nine ornate
+  centered rows with aligned left icon/text columns, separate from pause/new-game.
+  Its papyrus Earth background reuses projected land coverage and
+  existing in-game region/subregion memberships with the atlas's own precedence,
+  tracing continuous one-mile shared hex boundaries in a sparse band and caching
+  the image. No separate island/plateau areas are added and campaign geography
+  is not changed.
+  Fitted translucent sepia
+  region/subregion names have black gradient backdrops, consistent height/tracking
+  and non-overlapping label bounds. Map lettering lies underneath the central
+  gradient/vignette; menu title/options stay above it. No other inscriptions are added.
+  Unit commands use one persistent Move preview, confirmed by either mouse
+  button; Escape cancels. Focus Capital replaces the former company seal.
+  Saved Sleep/Alert orders automatically rest units until valid new actions or
+  approaching hostiles wake them. Unspent movement remains usable immediately.
+  Settlements gain flat +2 Work each round. Construction/recruitment costs rise
+  twentyfold from the former discount; research costs remain unchanged.
+  Current-era founding techs/civics are studied, not granted. Basic Brawlers,
+  Settlers and Food Shipments remain available to avoid an opening-order deadlock.
+  Confirmation panels provide clickable ornate Confirm/Cancel buttons while
+  retaining keyboard/controller shortcuts. Full Scale is the opening chart;
+  entering New Game rerolls its seed, but returning from setup child pages does
+  not replace a chosen seed. All visibility checkboxes default on, including
+  atlas/detail grids; saved explicit preferences are preserved. Fog of war
+  instead defaults on per chronicle and is chosen in the Advanced Setup popup,
+  not the visibility menu. Its saved choice follows the chronicle.
+  New chronicles default to 300 peoples. Chart labels are Randomized,
+  1:2 Scale Earth and 1:1 Scale Earth, with 1:1 selected by highlighted glass and
+  a corner seal instead of a > marker.
+  GeographicHierarchy.cs fills every land/ocean tile at all four hierarchy
+  levels, nests children through ParentId, and uses retained/supplemental historical
+  geographic names. Deterministic terrain-aware partitions follow river banks,
+  highlands and coasts rather than rectangular coordinate cutoffs; these remain
+  approximate geography, not dated political boundaries. Atlas/menu/negotiations
+  share the same divisions. Archive migration preserves political ownership.
+  CivilizationColors.cs gives territory and selection extents the same stable
+  primary palette, including early historical predecessors. Explicit Roman
+  purple, British pale red, Dutch orange and Aztec/Chinese green families prevail
+  at shared branches; other kits inherit curated predecessor colors or a stable
+  root palette. Colors do not imply exclusive historical descent. Territorial
+  colors remain independent of player slot/alliance banner grouping; changing
+  civilizations invalidates projected presentation caches. Selection maps shade
+  all land outside the highlighted territorial/cultural/estimated extent, without
+  shading its highlighted area or the oceans.
 - The intended parity target is the combined Civ VII + Anthroprocenia experience,
   with original replacement assets and the new glass interface.
 - A local main menu and setup now select Earthlike, Half-Scale (the renamed
@@ -1727,7 +1998,13 @@ CHANGE RECORD
   multiplayer; record these as intentional differences, not native parity.
   Replaced the earlier music example with a single audio catalog and disabled
   menu/war/peace music plus click/highlight/shimmer/reveal sound-effect routing.
-  No audio files are bundled; runtime playback acceptance awaits licensed assets.
+  No audio files were bundled at this stage; runtime playback awaited supplied assets.
+2026-12-14, standing orders, economics and supplied audio:
+  Added Move target selection, Focus Capital, saved Sleep/Alert orders, flat +2
+  settlement Work and twentyfold construction prices without changing research
+  prices. Current-era foundations require study; basic recruitment remains open.
+  Activated supplied music/effects with direct Ogg/PCM playback and a cached local
+  conversion step. Centered the main menu's title and existing nine options.
 
 
 25. TROUBLESHOOTING AND COMMON MISTAKES

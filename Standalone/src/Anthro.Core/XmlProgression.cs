@@ -31,7 +31,7 @@ public static partial class GameContent
                     var previous = Array.AsReadOnly(lineages.Where(l => l.SuccessorId == civ.Id)
                         .Select(l => "civ:" + l.PredecessorId).ToArray());
                     Add(new("civ:" + civ.Id, civ.Name, ProgressionTree.Civilization, era, previous,
-                        "Historical cultural/polity links are informational, not mandatory succession requirements. " +
+                        "Recorded cultural/political branches determine the successors available in each era. " +
                         civ.AbilityName, 0, civ.Ability) { PrerequisiteGroups = Array.Empty<IReadOnlyList<string>>() }, row);
                 }
             }
@@ -82,7 +82,7 @@ public static partial class GameContent
                 }).ToArray();
                 if (!prerequisites.SequenceEqual(groups.SelectMany(g => g), StringComparer.Ordinal))
                     throw Error(row, "Prerequisites must equal the ordered flattened Groups references.");
-                Add(new(id, Required(row, "Name"), tree, Int(row, "Era", 0, eras.Count - 1),
+                Add(new(id, DisplayName(Required(row, "Name")), tree, Int(row, "Era", 0, eras.Count - 1),
                     prerequisites, Required(row, "Description"), Int(row, "Cost", tree == ProgressionTree.Government ? 0 : 1),
                     ReadBonus(Child(row, "Bonus")))
                 {

@@ -22,6 +22,15 @@ public sealed partial class AnthroGame
             ?? throw new InvalidDataException("Earth linework is missing.");
         (coastlineBuffer, coastlineVertices) = BuildLinework(lines.Coasts, new Color(27, 62, 72));
         (riverBuffer, riverVertices) = BuildLinework(lines.Rivers, new Color(73, 162, 193));
+        using (var stream = File.OpenRead(Path.Combine(assets, "Maps", "EarthVisualHexes.bin")))
+            projectedEarth = ProjectedHexMap.Read(stream);
+        using (var stream = File.OpenRead(Path.Combine(assets, "Maps", "EarthVisualCoverage.png")))
+            earthCoverage = Texture2D.FromStream(GraphicsDevice, stream);
+        var coverage = new Color[earthCoverage.Width * earthCoverage.Height];
+        earthCoverage.GetData(coverage);
+        for (int i = 0; i < coverage.Length; i++)
+            coverage[i] = Color.FromNonPremultiplied(coverage[i].ToVector4());
+        earthCoverage.SetData(coverage);
     }
 
     private (VertexBuffer Buffer, int Count) BuildLinework(float[][][] paths, Color color)
@@ -49,7 +58,7 @@ public sealed partial class AnthroGame
 
     private void DrawGeography()
     {
-        if (View.Map is not (MapKind.ColossalEarth or MapKind.FullScaleEarth)) return;
+        if (!ProjectedEarth) return;
         if (Layer("fog") && View.SystemsEnabled) return;
         // Gall-Peters: x is linear longitude, y is sine latitude, standard parallels are +/-45 degrees.
         foreach (float offset in VisibleMapCopies())

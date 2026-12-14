@@ -27,9 +27,43 @@ public sealed partial class Campaign
         actor == other || AreAllied(world, actor, other) ||
         Relation(world, actor, other) is { Peace: true, MilitaryAccess: true };
 
+    public static int TerritoryOwner(World world, int plot) => world.TileOwners.TryGetValue(plot, out int owner)
+        ? owner : TerritorySettlement(world, plot)?.Owner ?? -1;
+
+    public static Settlement? TerritorySettlement(World world, int plot)
+    {
+        Settlement? nearest = null;
+        int distance = 3;
+        foreach (var city in world.Settlements)
+        {
+            int next = world.Distance(city.Plot, plot);
+            if (next < distance || next == distance && nearest is not null && city.Id < nearest.Id)
+            {
+                nearest = city;
+                distance = next;
+            }
+        }
+        return nearest;
+    }
+
+    public static bool CanEnterTerritory(World world, int actor, int plot)
+    {
+        if (!world.SystemsEnabled) return true;
+        int owner = TerritoryOwner(world, plot);
+        return owner < 0 || HasMilitaryAccess(world, actor, owner) || AreHostile(world, actor, owner);
+    }
+
+    public static long EstimatedSettlementPopulation(Settlement city) =>
+        (long)city.Population * 1000 + Math.Min(999L, (long)city.Food * 1000 / (6 + (long)city.Population * 2));
+
+    public static long EstimatedPopulation(World world, int actor) =>
+        world.Settlements.Where(c => c.Owner == actor).Sum(EstimatedSettlementPopulation) +
+        world.Units.Where(u => u.Owner == actor).Sum(u => (long)u.Health * 10);
+
     public CommandResult CanProposeSubjugation(int actor, int target, bool submitActor = false)
     {
-        if (!State.SystemsEnabled || !CanAct(actor) || !ValidPair(State, actor, target))
+        if (!State.SystemsEnabled || !CanAct(actor) || !ValidPair(State, actor, target) ||
+            actor == 0 && !HasMet(State, target))
             return CommandResult.Fail("No diplomatic audience is available.");
         int subject = submitActor ? actor : target, ruler = submitActor ? target : actor;
         if (State.Nations[actor].OverlordId is not null || State.Nations[target].OverlordId is not null ||
@@ -71,6 +105,7 @@ public sealed partial class Campaign
             return CommandResult.Fail("Submission terms were refused.");
         }
         State.Nations[subject].OverlordId = ruler;
+        RefreshPeopleNames();
         State.Nations[subject].LastTributeTurn = State.Turn;
         relation.Peace = relation.MilitaryAccess = true;
         relation.LastChangedTurn = State.Turn;
@@ -90,6 +125,7 @@ public sealed partial class Campaign
         var legal = CanReleaseSubject(actor, subject);
         if (!legal.Success) return legal;
         State.Nations[subject].OverlordId = null;
+        RefreshPeopleNames();
         Record($"{State.Nations[subject].Name} are released from their oath.");
         return CommandResult.Ok("The subject is independent; existing treaties are preserved.");
     }
@@ -121,6 +157,7 @@ public sealed partial class Campaign
             nation.Gold -= goldConcession;
             State.Nations[ruler].Gold += goldConcession;
             nation.OverlordId = null;
+            RefreshPeopleNames();
             Record($"{nation.Name} secure independence for {goldConcession} gold.");
             return CommandResult.Ok("Independence granted after payment; existing treaties remain.");
         }
@@ -131,6 +168,7 @@ public sealed partial class Campaign
             return CommandResult.Fail("Independence refused; an alliance or full diplomatic ledger blocks war. The oath remains.");
         if (relation is null) { relation = NewRelation(actor, ruler); State.Relations.Add(relation); }
         nation.OverlordId = null;
+        RefreshPeopleNames();
         relation.Peace = relation.Alliance = relation.Trade = relation.MilitaryAccess = false;
         relation.LastChangedTurn = State.Turn;
         RefreshTradeRoutes();
@@ -171,8 +209,7 @@ public sealed partial class Campaign
                 science += Math.Max(0, city.Population + (subject.Research >= 3 ? 2 : 0) + bonus.Science);
                 culture += Math.Max(0, city.Population);
                 food += Math.Max(0, 2 + (subject.Research >= 1 ? 1 : 0) + bonus.Food);
-                work += Math.Max(0, 2 + city.Population / 2 + (subject.Research >= 2 ? 1 : 0) + bonus.Production) *
-                    (ProductionPrecision / ProductionMonths);
+                work += SettlementWorkUnits(city);
             }
             var ruler = State.Nations[subject.OverlordId!.Value];
             long Receipt(int index, long yield, int denominator = 20)
@@ -215,8 +252,7 @@ public sealed partial class Campaign
     private bool TerritorySupplied(Unit unit)
     {
         int plot = SupplyPosition(unit);
-        var city = State.Settlements.Where(c => State.Distance(c.Plot, plot) <= 2)
-            .OrderBy(c => State.Distance(c.Plot, plot)).ThenBy(c => c.Id).FirstOrDefault();
+        var city = TerritorySettlement(State, plot);
         return city is not null && HasMilitaryAccess(State, unit.Owner, city.Owner) &&
             !State.Units.Any(u => u.TransportId is null && u.Plot == plot && AreHostile(State, unit.Owner, u.Owner)) &&
             (!State.Tiles[plot].Pillaged || State.Units.Any(u => u.TransportId is null && u.Owner == city.Owner &&
@@ -234,12 +270,12 @@ public sealed partial class Campaign
         unit.TransportId is null ? 2 : State.Units.Any(line => line.Owner == unit.Owner &&
             line.TransportId is null && UnitType(line)?.Role == UnitRole.SupplyLine && PackedFood(line) &&
             State.Distance(line.Plot, SupplyPosition(unit)) <= 1) ? 2 : 0;
-    private static (int Movement, int Sight) SupplyPresence(World world, Unit unit)
+    private static (int Movement, int Sight) SupplyPresence(World world, Unit unit, int? plot = null)
     {
         if (unit.TransportId is not null) return (0, 0);
         var lines = world.Units.Where(line => line.Owner == unit.Owner && line.Health > 0 &&
             line.TransportId is null && UnitType(line)?.Role == UnitRole.SupplyLine &&
-            world.Distance(line.Plot, unit.Plot) <= 1).Select(line => line.Id).ToHashSet();
+            world.Distance(line.Plot, plot ?? unit.Plot) <= 1).Select(line => line.Id).ToHashSet();
         bool caravan = false, recon = false, settler = false;
         foreach (var cargo in world.Units.Where(c => c.Owner == unit.Owner && c.Health > 0 &&
             c.TransportId is int id && lines.Contains(id)))
@@ -252,7 +288,7 @@ public sealed partial class Campaign
         return ((caravan ? 1 : 0) + (recon ? 1 : 0) + (settler ? 1 : 0),
             (recon ? 1 : 0) + (settler ? 1 : 0));
     }
-    private int PackedMovementBonus(Unit unit) => SupplyPresence(State, unit).Movement;
+    private int PackedMovementBonus(Unit unit, int? plot = null) => SupplyPresence(State, unit, plot).Movement;
     public int EffectiveSightRadius(Unit unit) => SightRadius(unit) + SupplyPresence(State, unit).Sight;
 
     private void ConsumeWeapons(Unit unit, int damage)
@@ -304,19 +340,28 @@ public sealed partial class Campaign
     private bool AiLogisticsOrder(int actor, Unit unit)
     {
         if (Packed(unit).Any())
-            foreach (var cargo in Packed(unit).OrderBy(u => u.Id).ToArray())
-                foreach (int plot in State.Neighbors(unit.Plot).Order())
-                    if (CanUnload(actor, cargo.Id, plot).Success && (cargo.Kind == UnitKind.Founder ||
-                        State.Settlements.Any(c => AreHostile(State, actor, c.Owner) && State.Distance(c.Plot, plot) <= 3)))
-                        return UnloadUnit(actor, cargo.Id, plot).Success;
+        {
+            if (TryAiUnload(actor, unit)) return true;
+            if (UnitType(unit)?.Domain is UnitDomain.Coast or UnitDomain.Ocean)
+                return AiVoyage(actor, unit);
+        }
         if (IsCivilianCargo(unit) || UnitType(unit)?.Domain is null or UnitDomain.Land)
-            foreach (var carrier in State.Units.Where(u => u.Owner == actor && u.TransportId is null &&
-                State.Distance(unit.Plot, u.Plot) <= 1).OrderBy(u => u.Id).Take(12))
+        {
+            foreach (var carrier in aiCarriers.Where(u => State.Distance(unit.Plot, u.Plot) <= 1)
+                .OrderBy(u => UnitType(u)?.Domain is UnitDomain.Coast or UnitDomain.Ocean ? 0 : 1)
+                .ThenBy(u => u.Id).Take(12))
                 if (CanLoad(actor, unit.Id, carrier.Id).Success &&
+                    (unit.LastDisembarkedTurn < 0 || State.Turn - unit.LastDisembarkedTurn >= 2) &&
                     (UnitType(unit)?.IsShipment == true || UnitType(unit)?.Role == UnitRole.SupplyLine ||
+                     UnitType(carrier)?.Domain is UnitDomain.Coast or UnitDomain.Ocean &&
+                        State.Tiles[carrier.Plot].Terrain is Terrain.Coast or Terrain.Ocean ||
                      !State.Neighbors(unit.Plot).Any(p => State.Tiles[p].IsLand &&
                         State.Settlements.Any(c => AreHostile(State, actor, c.Owner) && State.Distance(p, c.Plot) <= 4))))
                     return LoadUnit(actor, unit.Id, carrier.Id).Success;
+            if (AiRendezvous(actor, unit)) return true;
+        }
+        if (UnitType(unit)?.Domain is UnitDomain.Coast or UnitDomain.Ocean && AiPickup(actor, unit))
+            return true;
         if (UnitType(unit)?.Role is UnitRole.SupplyLine or UnitRole.Supply or UnitRole.FoodShipment)
         {
             var friend = State.Units.Where(u => u.Owner == actor && u.TransportId is null && FightingUnit(u) &&

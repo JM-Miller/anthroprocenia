@@ -1,6 +1,6 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <Civilizations>
-  <Era Id="0" Name="Early Ancient Era" StartYear="-4199" EndYear="-2799">
+  <Era Id="0" Name="Early Ancient Era" StartYear="-4399" EndYear="-2799">
     <Civilization Id="e0-caralans" Name="Caralans" EraId="0" AbilityName="Caralans: Cotton and Anchovies" UniqueUnitName="Caralans: Coastal Slinger" UniqueBuildingName="Caralans: Platform Temple" TraditionName="Caralans: Cotton Cordage" Provenance="Adapted original mod names/themes from tools\civilizations.json [CARALANS] and tools\civilization-kits.json [CARALANS]; all numerical bonuses newly authored, not native effect parity.">
       <Ability Gold="1" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
       <Unit Gold="0" Food="0" Science="0" Production="0" Attack="3" Healing="0" FounderDiscount="0" GuardDiscount="2" RoadDiscount="0" />

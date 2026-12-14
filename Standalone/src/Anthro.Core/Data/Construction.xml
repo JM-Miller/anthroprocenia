@@ -11,21 +11,33 @@
     <Research Name="WRITING" Cost="32" />
   </LegacyResearch>
   <Structures>
+    <Structure Id="palisade" Name="Palisade" Kind="Building" Era="0" WorkCost="20" Icon="stonework" DefenseHealth="60" Description="Strengthen the settlement's defenses with a timber enclosure.">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Structure>
+    <Structure Id="watchtower" Name="Watchtower" Kind="Improvement" Era="0" WorkCost="18" Icon="stonework" DefenseHealth="40" Description="Fortify a chosen tile with a defended watch post.">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Structure>
+    <Structure Id="stone-walls" Name="Stone Walls" Kind="Building" Era="1" WorkCost="40" RequiredNode="tech-1-2" Icon="stonework" DefenseHealth="120" Description="Strengthen the settlement's defenses with enduring stone walls.">
+      <Bonus Gold="0" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Structure>
+    <Structure Id="terraced-fields" Name="Terraced Fields" Kind="Improvement" Era="0" WorkCost="16" Icon="seeds" Description="Cultivate a chosen parcel with stepped fields and irrigation.">
+      <Bonus Gold="0" Food="1" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
+    </Structure>
     <Structure Id="granary" Name="Granary" Kind="Building" Era="0" WorkCost="10" Icon="seeds" Description="Store grain to improve this hold's food gathering." LegacyProject="Granary">
       <Bonus Gold="0" Food="2" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
     </Structure>
     <Structure Id="market" Name="Market" Kind="Building" Era="0" WorkCost="12" Icon="gold" Description="Gather merchants to improve this hold's gold gathering." LegacyProject="Market">
       <Bonus Gold="3" Food="0" Science="0" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
     </Structure>
-    <Structure Id="commons-district" Name="Commons District" Kind="District" Era="0" WorkCost="24" Icon="seeds" Description="Provision shared yards for food gathering and communal workshops.">
+    <Structure Id="commons-district" Name="Commons District" Kind="District" Era="0" WorkCost="24" RequiredNode="civic-0-1" Icon="seeds" Description="Provision shared yards for food gathering and communal workshops.">
       <Bonus Gold="0" Food="1" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
       <Requires Structure="granary" />
     </Structure>
-    <Structure Id="exchange-district" Name="Exchange District" Kind="District" Era="0" WorkCost="28" Icon="gold" Description="Bring market halls and scribes together to foster exchange and learning.">
+    <Structure Id="exchange-district" Name="Exchange District" Kind="District" Era="0" WorkCost="28" RequiredNode="civic-0-2" Icon="gold" Description="Bring market halls and scribes together to foster exchange and learning.">
       <Bonus Gold="1" Food="0" Science="1" Production="0" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
       <Requires Structure="market" />
     </Structure>
-    <Structure Id="civic-quarter" Name="Civic Quarter" Kind="Quarter" Era="0" WorkCost="40" Icon="stonework" Description="Unite the commons and exchange districts in a thriving municipal quarter.">
+    <Structure Id="civic-quarter" Name="Civic Quarter" Kind="Quarter" Era="0" WorkCost="40" RequiredNode="civic-0-3" Icon="stonework" Description="Unite the commons and exchange districts in a thriving municipal quarter.">
       <Bonus Gold="1" Food="1" Science="0" Production="1" Attack="0" Healing="0" FounderDiscount="0" GuardDiscount="0" RoadDiscount="0" />
       <Requires Structure="commons-district" />
       <Requires Structure="exchange-district" />

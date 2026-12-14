@@ -14,8 +14,22 @@ public sealed partial class Campaign
             (t.Role != UnitRole.Settler || city.Population >= 2) && TypedSpawnPlot(city, t) is not null).ToArray();
     }
 
+    public IReadOnlyList<UnitDefinition> AvailableProductionUnitTypes(int actor, int cityId)
+    {
+        var city = State.Settlements.FirstOrDefault(c => c.Owner == actor && c.Id == cityId);
+        if (actor < 0 || actor >= State.Nations.Count || city is null) return [];
+        return UnitRoster.Types.Where(t => TypeUnlocked(actor, t) &&
+            (t.Role != UnitRole.Settler || city.Population >= 2) &&
+            (t.Domain is not (UnitDomain.Coast or UnitDomain.Ocean) ||
+                State.Neighbors(city.Plot).Prepend(city.Plot).Any(p => DomainAllows(State, t, p)))).ToArray();
+    }
+
+    internal static bool HasUnitDesign(Nation nation, UnitDefinition type) =>
+        type.Role is UnitRole.Settler or UnitRole.FoodShipment || type.Id == "roster-15-0-0" ||
+        nation.Unlocks.Contains(type.RequiredTechnology);
+
     private bool TypeUnlocked(int actor, UnitDefinition type) => type.Era <= State.Era &&
-        State.Nations[actor].Unlocks.Contains(type.RequiredTechnology) &&
+        HasUnitDesign(State.Nations[actor], type) &&
         (type.Region == UnitRegion.Global ||
             (type.Region == UnitRegion.NewWorld) == IsNewWorldCivilization(actor));
     public bool UnitTypeUnlocked(int actor, string typeId) => actor >= 0 && actor < State.Nations.Count &&
@@ -44,6 +58,7 @@ public sealed partial class Campaign
         city.ProjectEquipmentId = "";
         city.ProjectCivilizationId = "";
         city.ProjectStructureId = "";
+        city.ProjectSite = null;
         return CommandResult.Ok($"{city.Name} recruits {UnitRoster.Get(typeId).Name}.");
     }
 
@@ -133,8 +148,9 @@ public sealed partial class Campaign
             unit.Moves = 0;
             if (defender.Health <= 0) RemoveCompany(defender);
             if (unit.Health <= 0) RemoveCompany(unit);
-            if (unit.Health > 0 && !State.Units.Any(u => u.TransportId is null &&
-                u.Plot == target && u.Owner != unit.Owner))
+            if (unit.Health > 0 && !State.Settlements.Any(c => AreHostile(State, unit.Owner, c.Owner) &&
+                    SettlementDefendsPlot(c, target)) &&
+                !State.Units.Any(u => u.TransportId is null && u.Plot == target && AreHostile(State, unit.Owner, u.Owner)))
             {
                 unit.PreviousPlot = unit.Plot;
                 unit.PreviousMoveTurn = State.Turn;
@@ -145,6 +161,8 @@ public sealed partial class Campaign
             RefreshExploration();
             return CommandResult.Ok($"Battle resolved: {damage} damage, {retaliation} retaliation.");
         }
+        if (AttackSettlementTile(unit, target))
+            return CommandResult.Ok("The company attacks the settlement's defenses.");
         unit.PreviousPlot = unit.Plot;
         unit.PreviousMoveTurn = State.Turn;
         unit.Plot = target;
@@ -174,6 +192,7 @@ public sealed partial class Campaign
         var valid = CanRangedAttack(actor, unitId, targetId);
         if (!valid.Success) return valid;
         var unit = State.Units.First(u => u.Id == unitId);
+        unit.StandingOrder = UnitStandingOrder.None;
         var target = State.Units.First(u => u.Id == targetId);
         int damage = CombatDamage(unit, target, State.Settlements.Any(c => c.Plot == target.Plot));
         ConsumeWeapons(unit, Math.Min(target.Health, damage));
@@ -192,6 +211,11 @@ public sealed partial class Campaign
             unit.TransportId is not null || carrier.TransportId is not null ||
             unit.Moves < 1 || carrier.Moves < 1 || State.Distance(unit.Plot, carrier.Plot) > 1)
             return CommandResult.Fail("Loading requires nearby active companies of your people.");
+        return CargoCompatibility(unit, carrier);
+    }
+
+    private CommandResult CargoCompatibility(Unit unit, Unit carrier)
+    {
         var transport = UnitType(carrier);
         var cargo = UnitType(unit);
         bool shipment = IsCivilianCargo(unit);
@@ -202,7 +226,7 @@ public sealed partial class Campaign
                 cargo?.Domain is UnitDomain.Coast or UnitDomain.Ocean or UnitDomain.Air)))
             return CommandResult.Fail("Nested transports and unsuitable cargo cannot embark.");
         int capacity = shipment ? transport.SupplyCapacity : transport.CargoCapacity;
-        int aboard = State.Units.Count(u => u.TransportId == carrierId && IsCivilianCargo(u) == shipment);
+        int aboard = State.Units.Count(u => u.TransportId == carrier.Id && IsCivilianCargo(u) == shipment);
         if (aboard >= capacity) return CommandResult.Fail("This carrier's matching cargo hold is full.");
         return CommandResult.Ok("Embark this company.");
     }
@@ -213,7 +237,10 @@ public sealed partial class Campaign
         if (!valid.Success) return valid;
         var unit = State.Units.First(u => u.Id == unitId);
         var carrier = State.Units.First(u => u.Id == carrierId);
+        unit.StandingOrder = carrier.StandingOrder = UnitStandingOrder.None;
+        unit.EmbarkedLandPlot = State.Tiles[unit.Plot].IsLand ? unit.Plot : -1;
         unit.TransportId = carrierId;
+        unit.EmbarkedPlot = carrier.Plot;
         unit.Plot = carrier.Plot;
         unit.Moves = 0;
         FollowCargo(unit);
@@ -232,6 +259,8 @@ public sealed partial class Campaign
                 u.Plot == target && (u.Owner != actor || SameCompany(u, unit))) ||
             State.Settlements.Any(c => c.Plot == target && c.Owner != actor))
             return CommandResult.Fail("Choose a legal nearby unoccupied landing hex; the carrier needs movement.");
+        if (!CanEnterTerritory(State, actor, target))
+            return CommandResult.Fail("Negotiate Open Borders before landing in this people's territory.");
         return CommandResult.Ok("Disembark here; troops rest until next turn.");
     }
 
@@ -241,8 +270,12 @@ public sealed partial class Campaign
         if (!valid.Success) return valid;
         var unit = State.Units.First(u => u.Id == unitId);
         var carrier = State.Units.First(u => u.Id == unit.TransportId);
+        unit.StandingOrder = carrier.StandingOrder = UnitStandingOrder.None;
         carrier.Moves--;
         unit.TransportId = null;
+        unit.EmbarkedPlot = -1;
+        unit.EmbarkedLandPlot = -1;
+        unit.LastDisembarkedTurn = State.Turn;
         unit.Plot = target;
         unit.Moves = 0;
         FollowCargo(unit);
@@ -276,6 +309,7 @@ public sealed partial class Campaign
         State.Tiles[target].Pillaged = true;
         city.Production = Math.Max(0, city.Production - 2);
         unit.LastPillageTurn = State.Turn;
+        unit.StandingOrder = UnitStandingOrder.None;
         unit.Moves = 0;
         return CommandResult.Ok($"Road pillaged; {loot} gold seized and up to two work disrupted.");
     }
@@ -344,11 +378,20 @@ public sealed partial class Campaign
         State.Nations[actor].Gold -= 2;
         State.Units.First(u => u.Id == targetId).Health = Math.Min(100, State.Units.First(u => u.Id == targetId).Health + 20);
         State.Units.First(u => u.Id == unitId).Moves = 0;
+        State.Units.First(u => u.Id == unitId).StandingOrder = UnitStandingOrder.None;
         return CommandResult.Ok("Repairs restore twenty health.");
     }
 
     private UnitDefinition? AiRecruitType(int actor, Settlement city)
     {
+        var available = AvailableUnitTypes(actor, city.Id).ToArray();
+        var naval = available.Where(t => (t.Domain is UnitDomain.Coast or UnitDomain.Ocean) && t.CargoCapacity > 0)
+            .OrderByDescending(t => t.Era).ThenByDescending(t => t.CargoCapacity)
+            .ThenBy(t => t.Id, StringComparer.Ordinal).FirstOrDefault();
+        if (naval is not null && State.Units.Count(u => u.Owner == actor &&
+            UnitType(u)?.Domain is UnitDomain.Coast or UnitDomain.Ocean) <
+            Math.Max(2, State.Settlements.Count(c => c.Owner == actor) * 2))
+            return naval;
         var threats = State.Units.Where(u => u.TransportId is null && AreHostile(State, actor, u.Owner) &&
             State.Distance(city.Plot, u.Plot) <= 6).ToArray();
         bool navalThreat = threats.Any(u => UnitType(u)?.Domain is UnitDomain.Coast or UnitDomain.Ocean);
@@ -356,7 +399,7 @@ public sealed partial class Campaign
             ? UnitRole.AntiMounted : State.Settlements.Any(c => AreHostile(State, actor, c.Owner) &&
                 State.Distance(c.Plot, city.Plot) <= 4) ? UnitRole.Siege :
                 (city.Id + actor + State.Turn) % 3 == 0 ? UnitRole.Infantry : UnitRole.Ranged;
-        return AvailableUnitTypes(actor, city.Id).Where(t => t.CanFight &&
+        return available.Where(t => t.CanFight &&
             (t.Domain == UnitDomain.Land || navalThreat && t.Domain is UnitDomain.Coast or UnitDomain.Ocean))
             .OrderByDescending(t => t.Era).ThenBy(t => t.Role == desired ? 0 : 1)
             .ThenBy(t => t.Id, StringComparer.Ordinal).FirstOrDefault();
@@ -368,6 +411,9 @@ public sealed partial class Campaign
             .OrderBy(u => State.Distance(unit.Plot, u.Plot)).ThenBy(u => u.Id).ToArray())
             if (CanRangedAttack(actor, unit.Id, target.Id).Success)
                 return RangedAttack(actor, unit.Id, target.Id).Success;
+        foreach (var city in State.Settlements.Where(c => AreHostile(State, actor, c.Owner)))
+            if (CanBombardSettlement(actor, unit.Id, city.Id).Success)
+                return BombardSettlement(actor, unit.Id, city.Id).Success;
         foreach (int target in State.Neighbors(unit.Plot).Prepend(unit.Plot).Order())
             if (CanPillage(actor, unit.Id, target).Success) return Pillage(actor, unit.Id, target).Success;
         foreach (var target in State.Units.Where(u => u.Owner == actor && u.Health < 100)
@@ -385,7 +431,7 @@ public sealed partial class Campaign
             if (city.ProjectUnitTypeId is null || (city.Project == Project.UnitType
                     ? !UnitRoster.TryGet(city.ProjectUnitTypeId, out var type) || type.Era > world.Era ||
                         city.ProjectEquipmentId.Length > 0 || city.ProjectCivilizationId.Length > 0 ||
-                        !world.Nations[city.Owner].Unlocks.Contains(type.RequiredTechnology) ||
+                        !HasUnitDesign(world.Nations[city.Owner], type) ||
                         type.Region != UnitRegion.Global && (type.Region == UnitRegion.NewWorld) !=
                             ProgressionCatalog.IsNewWorld(world.Nations[city.Owner])
                     : city.ProjectUnitTypeId.Length > 0))
@@ -396,6 +442,12 @@ public sealed partial class Campaign
             throw new InvalidDataException("Unknown roster company type.");
         foreach (var unit in world.Units)
         {
+            if (unit.EmbarkedPlot != -1 && !world.ValidPlot(unit.EmbarkedPlot) ||
+                unit.TransportId is null && unit.EmbarkedPlot != -1 ||
+                unit.EmbarkedLandPlot != -1 && (!world.ValidPlot(unit.EmbarkedLandPlot) ||
+                    !world.Tiles[unit.EmbarkedLandPlot].IsLand || unit.TransportId is null) ||
+                unit.LastDisembarkedTurn < -1 || unit.LastDisembarkedTurn == 0 || unit.LastDisembarkedTurn > world.Turn)
+                throw new InvalidDataException("Invalid naval voyage state.");
             if (unit.LastPillageTurn < -1 || unit.LastPillageTurn == 0 || unit.LastPillageTurn > world.Turn ||
                 unit.SupplyAttackBonus is < 0 or > 12)
                 throw new InvalidDataException("Invalid roster company fields.");

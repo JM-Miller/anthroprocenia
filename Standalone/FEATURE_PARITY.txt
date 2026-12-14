@@ -1,4 +1,4 @@
-STANDALONE FEATURE REGISTER - 12 DECEMBER 2026
+STANDALONE FEATURE REGISTER - 13 DECEMBER 2026
 =============================================
 
 Target: a standalone equivalent of the combined Civilization VII +
@@ -8,6 +8,44 @@ Exact reference build/DLC choices still need a frozen inventory.
 
 IMPLEMENTED PROTOTYPE CAPABILITIES
 ---------------------------------
+- Expandable command categories, fixed context-switch/cycle buttons, 32-entry
+  production queues, remove/reorder controls, automatic next work and optional
+  owned-tile/one-mile construction sites with defensive works and richer detail.
+- Centers require zero health and cleared hostile settlement-territory garrisons
+  before capture; palisades/watchtowers/walls add health to their selected tiles.
+- Two-sided negotiated asset/treaty deals, AI value/standing/pressure acceptance,
+  validated atomic ownership/yield/unlock transfers and five diplomatic endeavors.
+  Covert leader loss models temporary council succession, not individual biographies.
+- Persistent distant movement/attack targets, legal path arrows, build/recruit
+  tile highlights, comprehensive fog-respecting tile records and centered icons.
+- Opening 2500-player turn locally measured near four seconds instead of 65.6,
+  with allocations reduced from ~22.4 GiB to ~284 MiB; no reduced AI player count.
+  Curved hex-derived biome boundaries and denser small vegetation/peaks replace
+  square climate bands; gameplay river-node straight connectors are suppressed.
+- Sparse peaceful openings, negotiated Open Borders, shared authoritative
+  movement/landing territory checks and persistent met-only diplomatic contacts.
+  War allows invasion; alliances/subjects retain passage; legacy defaults endure.
+- Seeded varied AI wandering, affordable Founder/naval commissioning, proactive
+  coastal recruitment, more local boarding/landing and five-month nearby
+  subjugation audiences. Strict --council-checks covers actual behavior and saves.
+- Compact Unit Commands and a separate two-column Settlement Commands window
+  with fixed Purchase/context-switch buttons, functional order and
+  recruitment/production groups, red top-right X seals, cursor tile records,
+  owned-population Peoples estimates and sixfold rasterized arched lettering.
+  Population includes food-growth progress and health-scaled units, including cargo.
+  Map markers are translucent monochrome glass; flat settlement names carry capital stars.
+  All country names are globally unique; capitals lead, directional qualifiers
+  resolve collisions and historical alternatives distinguish landless peoples.
+  Earth uses sparse 24,900-square nominal one-mile coastline/lake visual detail,
+  blended coverage at distance and bounded cached regional/close rendering.
+  The authoritative gameplay grids are unchanged, including generated Earthlike
+  landmasses beneath real-Earth visuals and rectangular charts. Training is unchanged.
+  Advanced New Game has a 2-2500 player slider/presets and Founder-only starts.
+  Save/Load file screens use filename validation and replacement confirmations.
+  All Eras / Trees provides one zoomable/pannable canvas for every progression
+  tree, ancestor/descendant highlighting and the full recorded Italic lineage.
+  Autoplay continues when another window is active; inactive input is ignored.
+  --smoke-view=commands/contacts/tiles validates the actual client rendering.
 - Editable startup XML catalogs preserve the existing unit/progression/civilization
   rosters, kits, effects and historical/settlement datasets. Missing/invalid XML
   fails with diagnostics; see CONTENT_XML.txt. Definitions ship beside the executable.
@@ -40,14 +78,16 @@ IMPLEMENTED PROTOTYPE CAPABILITIES
   ability, unique Guard, heritage building and inherited tradition combinations.
 - Starting-era selection and mandatory successor choice; AI successor selection;
   persistent settlements, earlier buildings/units, traditions and history.
-- New campaigns have 300 active peoples (one human, 299 AI), each beginning with
+- New campaigns have 2500 active peoples (one human, 2499 AI), each beginning with
   a Founder and Guard, without pre-founded settlements. Smaller legacy fixtures
   remain available to core tests. AI turns resolve for every participating people.
-- Curated historical settlement lists for all 252 kits, with source/caveat notes.
+- 9,072 settlement entries, 36 for each of 252 era-qualified kits, with historical
+  source/caveat notes and explicitly marked fictional regional additions
+  and global used-name avoidance when founding.
 - Explicit historical anchors for 252 kits. New peoples use the selected era's
-  curated roster, repeating with placement-based geographic qualifiers to reach
-  300 unique identities. Undated auxiliary identities remain for legacy records,
-  not new-spawn eligibility. Archaeological category suffixes are hidden in names.
+  curated roster with explicit era/kit regional-people cross-references, beginning
+  in 4400 BCE. Repeated kits retain identity with distinct country names; other undated auxiliary rows
+  remain for legacy records only. Archaeological category suffixes are hidden.
 - Full-viewport map, round icon seals and dark-backed tree/council/history/pause
   overlays; compact translucent left-side context panels only when selected.
 - Direction-correct full-span clickable/draggable scrollbars with smoothly translated, clipped
@@ -133,8 +173,8 @@ ANT-012 Domains, naval/air units, commanders, cargo, supply and attrition.
         Typed domain movement, ranged fire, carriers/cargo and bounded supply
         effects exist; full air missions, fleets, commanders and attrition do not.
 ANT-013 Diplomacy, subject treaties, tribute, independence and AI negotiation.
-        Player peace/alliance/trade/war prototype implemented; no subject system
-        or complete AI-to-AI negotiation/attitude model.
+        Player peace/alliance/trade/war/Open Borders and flat subjects with bounded
+        AI subjugation audiences implemented; no complete attitude/deal model.
 ANT-014 General atomic deals, gifts, research transfers, levies and endeavors.
 ANT-015 Reference-quality strategic/tactical AI, logistics and expansion behavior.
 ANT-016 Disasters, environment and complete event consequences.

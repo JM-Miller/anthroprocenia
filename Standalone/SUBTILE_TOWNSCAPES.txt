@@ -2,8 +2,11 @@ STANDALONE SUBTILE GEOMETRY AND READ-ONLY TOWNSCAPES
 
 This is original prototype geometry and procedural visual sampling, not native
 Civilization VII feature/effect/asset parity. No external models or assets are
-required. No buildings can be placed here; no autonomous family lives, editable
-micro-city simulation, new economic effects, or gameplay state are introduced.
+required. Municipal construction can optionally select owned gameplay tiles and
+one-mile parcels, persisted as BuildSite/PlacedStructure. Default placement remains
+the center. Wall health reinforces the settlement center; watchtower defense
+belongs to its chosen gameplay tile, not individual
+one-mile cells. There is no autonomous family-life or editable micro-city simulation.
 
 PUBLIC API (namespace Anthro.Core)
 
@@ -29,6 +32,24 @@ static class SubtileGeometry:
         double heightFeet, double seconds)
 
 SCALE AND OWNERSHIP
+
+Earth charts additionally use ProjectedHexMap: 24,900 x 24,900 nominal one-mile
+visual hexes, independent of the authoritative 249/128-square movement grids.
+EarthVisualHexes.bin stores sparse land/climate spans, not child
+Tile objects. Natural Earth land minus lakes follows the same Gall-Peters
+projection; metadata and source pins remain in EarthSources.json.
+EarthVisualCoverage.png blends fine biome colours and coverage at distant zoom. Regional zoom
+caches a 640-wide viewport raster until camera, terrain, fog or territory changes.
+Close Earth zoom enumerates at most 8,192 candidates and shows one-mile outlines.
+Townscape parts can still appear at deeper zoom without replacing that coastline.
+Earthlike also uses real-Earth visual geography while keeping its generated
+movement landmasses. Rectangular charts compensate vertical scaling so both the
+fine projection and original parent picking remain aligned. Training retains
+the older scale hierarchy below.
+Projected widths are nominal: neither equal ground distances at every latitude
+nor a claim of survey-accurate coastlines from generalized 1:50m source geometry.
+Run --projected-map-checks and rendering smoke views projection-atlas,
+projection-regional, projection-mile and projection-earthlike.
 
 WidthsFeet is immutable and ordered: 52800, 5280, 500, 50, 5 feet.
 Every width means ACROSS FLATS of a regular pointy-top hex, not corner diameter.
@@ -71,7 +92,9 @@ Approaching a visible settled tile gently follows its center. At 500-foot detail
 the camera begins approaching an actual nearby hearth, so further zoom does not
 land on empty terrain hundreds of feet from the settlement. Manual panning
 cancels this assistance; zoom elsewhere preserves its pointer anchor.
-Buildings, streets and walkers are drawn only at the 50-foot and 5-foot levels.
+Detailed buildings, streets and walkers are drawn at the 50-foot and 5-foot levels;
+placed works also have small markers at one-mile detail. Terrain shows denser
+deterministic trees, peaks and ground accents without allocating planet-wide props.
 Macro settlement symbols remain markers, not miniature townscapes.
 Water uses the same uniform ocean tone as the space beyond the strategic chart;
 water hex-grid ink is suppressed. Fog continues to obscure unknown ground.

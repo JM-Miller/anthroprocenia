@@ -1,126 +1,124 @@
+using Microsoft.Xna.Framework.Audio;
+using Microsoft.Xna.Framework.Media;
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
 namespace Anthro.Client;
 
 public sealed partial class AnthroGame
 {
-    /*
-    OPTIONAL AUDIO - DISABLED
-
-    Assets/AudioCatalog.json is the ONLY source of truth for cue-to-folder routing.
-    No other code should contain music/effect paths. Add future cues to that file.
-    Paths are relative to the deployed Content directory beside the executable.
-
-    1. Supply your own licensed/original audio. Compile music with SongProcessor
-       and effects with SoundEffectProcessor in the matching DesktopGL pipeline.
-       Keep the music .xnb AND its generated streaming sidecar file.
-    2. Populate every catalog folder with one or more matching compiled .xnb
-       assets. Folders and file ordering are case-sensitive/ordinal.
-    3. Remove ONLY the CODE block's delimiters below. Uncomment optionalAudio
-       hooks throughout the client. The 3D example is independent. Run
-       tools\check-optional-code.ps1 to compile-check all enabled callers.
-    4. SetScene receives authoritative campaign state. Its hook reads actual
-       hostility, including peace/alliance agreements, and retains the current
-       campaign music while a council or other map overlay is open.
-
-    Music changes only when its requested context changes, advances when a song
-    stops, and loops the folder. Effect variations rotate in filename order.
-    Hover effects fire only on entering a different enabled control.
-    Repeated pan, zoom and scroll sounds are limited to one per 80 milliseconds;
-    animation frames alone never produce sounds. Modal observers report actual
-    open/close state changes, including keyboard and map-selection paths.
-    Missing/empty/invalid enabled folders or assets fail explicitly.
-    No songs or recordings are supplied. Assets remain ContentManager-owned.
-    */
-
-    /*
     private enum AudioCue
     {
         MainMenu, War, Peace, Click, Highlight, Shimmer, Reveal, Open, Close,
         Select, Confirm, Cancel, Scroll, Toggle, Input, DragStart, DragEnd,
-        Zoom, Pan, Success, Error, Save, Load, Turn, MenuChange, Splash
+        Zoom, Pan, Success, Error, Save, Load, Turn, MenuChange, Splash,
+        EarlyAncient, LateAncient, EarlyClassical, LateClassical, EarlyMedieval,
+        LateMedieval, EarlyModern, LateModern, EarlyContemporary
     }
-    private sealed record AudioDefinition(string Folder, bool IsMusic);
+    private static readonly AudioCue[] EraMusic =
+    [
+        AudioCue.EarlyAncient, AudioCue.LateAncient, AudioCue.EarlyClassical,
+        AudioCue.LateClassical, AudioCue.EarlyMedieval, AudioCue.LateMedieval,
+        AudioCue.EarlyModern, AudioCue.LateModern, AudioCue.EarlyContemporary
+    ];
+    private sealed record AudioDefinition(string Folder, bool IsMusic, bool Optional = false);
     private OptionalAudioPlayer optionalAudio = null!;
+    private bool campaignMusicStarted;
 
-    private sealed class OptionalAudioPlayer
+    private sealed class OptionalAudioPlayer : IDisposable
     {
-        private readonly Dictionary<AudioCue, Microsoft.Xna.Framework.Media.Song[]> songs = [];
-        private readonly Dictionary<AudioCue, Microsoft.Xna.Framework.Audio.SoundEffect[]> effects = [];
+        private readonly Dictionary<AudioCue, Song[]> songs = [];
+        private readonly Dictionary<AudioCue, SoundEffect[]> effects = [];
+        private readonly Dictionary<string, Song> songAssets = [];
+        private readonly Dictionary<string, SoundEffect> effectAssets = [];
         private readonly Dictionary<AudioCue, int> variations = [];
+        private readonly Dictionary<AudioCue, long> lastEffect = [];
+        private readonly HashSet<AudioCue> missingEraWarnings = [];
         private AudioCue? currentMusic;
         private int track;
         private string? hoveredButton;
-        private readonly Dictionary<AudioCue, long> lastEffect = [];
 
         public OptionalAudioPlayer(Microsoft.Xna.Framework.Content.ContentManager content)
         {
-            var options = new System.Text.Json.JsonSerializerOptions
+            var options = new JsonSerializerOptions
             {
-                Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter<AudioCue>(allowIntegerValues: false) },
-                UnmappedMemberHandling = System.Text.Json.Serialization.JsonUnmappedMemberHandling.Disallow
+                Converters = { new JsonStringEnumConverter<AudioCue>(allowIntegerValues: false) },
+                UnmappedMemberHandling = JsonUnmappedMemberHandling.Disallow
             };
-            string catalogPath = System.IO.Path.Combine(System.AppContext.BaseDirectory, "Assets", "AudioCatalog.json");
-            var catalog = System.Text.Json.JsonSerializer.Deserialize<Dictionary<AudioCue, AudioDefinition>>(
-                System.IO.File.ReadAllText(catalogPath), options)
-                ?? throw new System.IO.InvalidDataException("The audio catalog is empty.");
+            var catalog = JsonSerializer.Deserialize<Dictionary<AudioCue, AudioDefinition>>(
+                File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Assets", "AudioCatalog.json")), options)
+                ?? throw new InvalidDataException("The audio catalog is empty.");
             if (catalog.Count != Enum.GetValues<AudioCue>().Length || Enum.GetValues<AudioCue>().Any(cue => !catalog.ContainsKey(cue)))
-                throw new System.IO.InvalidDataException("The audio catalog must define every cue exactly once.");
+                throw new InvalidDataException("The audio catalog must define every cue.");
             foreach (var (cue, definition) in catalog)
             {
-                if (definition is null || string.IsNullOrWhiteSpace(definition.Folder) ||
-                    !definition.Folder.StartsWith("Audio/", StringComparison.Ordinal) ||
+                if (definition is null || !definition.Folder.StartsWith("Audio/", StringComparison.Ordinal) ||
                     definition.Folder.Split('/').Any(part => part is "" or "." or ".." || part.Contains('\\')) ||
-                    definition.IsMusic != (cue is AudioCue.MainMenu or AudioCue.War or AudioCue.Peace))
-                    throw new System.IO.InvalidDataException("Invalid audio definition for " + cue);
-                string directory = System.IO.Path.Combine(System.AppContext.BaseDirectory,
-                    content.RootDirectory, definition.Folder.Replace('/', System.IO.Path.DirectorySeparatorChar));
-                string[] files = System.IO.Directory.GetFiles(directory, "*.xnb")
+                    definition.IsMusic != (cue is AudioCue.MainMenu or AudioCue.War or AudioCue.Peace || EraMusic.Contains(cue)) ||
+                    definition.Optional && !EraMusic.Contains(cue))
+                    throw new InvalidDataException("Invalid audio definition for " + cue);
+                string directory = Path.Combine(AppContext.BaseDirectory, content.RootDirectory,
+                    definition.Folder.Replace('/', Path.DirectorySeparatorChar));
+                string[] files = (definition.Optional && !Directory.Exists(directory) ? [] :
+                    Directory.GetFiles(directory, definition.IsMusic ? "*.ogg" : "*.wav"))
                     .Order(StringComparer.Ordinal).ToArray();
-                if (files.Length == 0)
-                    throw new System.IO.InvalidDataException("No compiled audio in " + directory);
-                string Asset(string file) => definition.Folder + "/" + System.IO.Path.GetFileNameWithoutExtension(file);
+                if (files.Length == 0 && !definition.Optional) throw new InvalidDataException("No prepared audio in " + directory);
                 if (definition.IsMusic)
-                    songs.Add(cue, files.Select(file => content.Load<Microsoft.Xna.Framework.Media.Song>(Asset(file))).ToArray());
+                {
+                    foreach (string file in files)
+                        if (!songAssets.ContainsKey(file))
+                            songAssets.Add(file, Song.FromUri(Path.GetFileNameWithoutExtension(file), new Uri(file)));
+                    songs.Add(cue, files.Select(file => songAssets[file]).ToArray());
+                }
                 else
                 {
-                    effects.Add(cue, files.Select(file => content.Load<Microsoft.Xna.Framework.Audio.SoundEffect>(Asset(file))).ToArray());
+                    foreach (string file in files)
+                        if (!effectAssets.ContainsKey(file))
+                        {
+                            using var stream = File.OpenRead(file);
+                            effectAssets.Add(file, SoundEffect.FromStream(stream));
+                        }
+                    effects.Add(cue, files.Select(file => effectAssets[file]).ToArray());
                     variations.Add(cue, 0);
                 }
             }
-            Microsoft.Xna.Framework.Media.MediaPlayer.Volume = .35f;
-            Microsoft.Xna.Framework.Media.MediaPlayer.IsRepeating = false;
+            MediaPlayer.Volume = .35f;
+            MediaPlayer.IsRepeating = false;
         }
 
-        public void SetScene(bool inChronicle, bool atWar)
+        public void SetScene(bool inChronicle, bool atWar, int era = 0)
         {
+            if (inChronicle && (uint)era >= EraMusic.Length) throw new ArgumentOutOfRangeException(nameof(era));
             AudioCue cue = !inChronicle ? AudioCue.MainMenu : atWar ? AudioCue.War : AudioCue.Peace;
-            if (currentMusic == cue) return;
-            Microsoft.Xna.Framework.Media.MediaPlayer.Stop();
+            if (inChronicle)
+            {
+                AudioCue eraCue = EraMusic[era];
+                if (songs[eraCue].Length > 0) cue = eraCue;
+                else if (missingEraWarnings.Add(eraCue))
+                    Console.WriteLine($"[Audio] No {eraCue} score supplied; using the Early Ancient campaign score.");
+            }
+            if (currentMusic == cue || currentMusic is { } old && songs[old].SequenceEqual(songs[cue])) return;
+            MediaPlayer.Stop();
             currentMusic = cue;
             track = 0;
-            Microsoft.Xna.Framework.Media.MediaPlayer.Play(songs[cue][track]);
+            MediaPlayer.Play(songs[cue][track]);
         }
 
         public void Update()
         {
-            if (currentMusic is not AudioCue cue ||
-                Microsoft.Xna.Framework.Media.MediaPlayer.State != Microsoft.Xna.Framework.Media.MediaState.Stopped)
-                return;
+            if (currentMusic is not { } cue || MediaPlayer.State != MediaState.Stopped) return;
             track = (track + 1) % songs[cue].Length;
-            Microsoft.Xna.Framework.Media.MediaPlayer.Play(songs[cue][track]);
+            MediaPlayer.Play(songs[cue][track]);
         }
 
         public void PlayEffect(AudioCue cue)
         {
-            if (!effects.TryGetValue(cue, out var clips))
-                throw new System.ArgumentException("The cue is not a sound effect.", nameof(cue));
+            if (!effects.TryGetValue(cue, out var clips)) throw new ArgumentException("Not an effect cue.", nameof(cue));
             long now = System.Diagnostics.Stopwatch.GetTimestamp();
-            if (cue is AudioCue.Pan or AudioCue.Zoom or AudioCue.Scroll or AudioCue.Input &&
-                lastEffect.TryGetValue(cue, out long previous) &&
-                System.Diagnostics.Stopwatch.GetElapsedTime(previous, now).TotalMilliseconds < 80)
-                return;
+            if (lastEffect.TryGetValue(cue, out long previous) &&
+                System.Diagnostics.Stopwatch.GetElapsedTime(previous, now).TotalMilliseconds < 80) return;
             int index = variations[cue];
-            if (!clips[index].Play(.65f, 0, 0))
-                throw new System.InvalidOperationException("No audio voice available for " + cue);
+            if (!clips[index].Play(.65f, 0, 0)) throw new InvalidOperationException("No audio voice available for " + cue);
             variations[cue] = (index + 1) % clips.Length;
             lastEffect[cue] = now;
         }
@@ -132,42 +130,45 @@ public sealed partial class AnthroGame
             if (button is not null) PlayEffect(AudioCue.Highlight);
         }
 
-        public void Stop() => Microsoft.Xna.Framework.Media.MediaPlayer.Stop();
+        public void Dispose()
+        {
+            MediaPlayer.Stop();
+            foreach (var song in songAssets.Values) song.Dispose();
+            foreach (var effect in effectAssets.Values) effect.Dispose();
+        }
     }
 
     private (bool Selection, bool Help, string? Confirmation, bool Chrome)? optionalUiState;
 
     private void PlayOptionalUiTransition(Screen from, Screen to)
     {
-        if (from == to) return;
-        optionalAudio.PlayEffect(to == Screen.World ? AudioCue.Close :
+        if (from != to) optionalAudio.PlayEffect(to == Screen.World ? AudioCue.Close :
             from == Screen.World ? AudioCue.Open : AudioCue.MenuChange);
-        if (to == Screen.Title) optionalAudio.PlayEffect(AudioCue.Shimmer);
     }
 
     private void UpdateOptionalAudio()
     {
-        bool inChronicle = hasCampaign && screen != Screen.Title;
-        bool atWar = campaign.State.Winner is null && campaign.State.Nations.Any(n => n.Id != 0 &&
-            Anthro.Core.Campaign.AreHostile(campaign.State, 0, n.Id) &&
-            (campaign.State.Units.Any(u => u.Owner == n.Id) || campaign.State.Settlements.Any(c => c.Owner == n.Id)));
-        optionalAudio.SetScene(inChronicle, atWar);
         var state = (Selection: selectionPopup, Help: help, Confirmation: confirmation, Chrome: mapChrome);
         if (optionalUiState is { } old)
         {
-            if (old.Selection != state.Selection)
-                optionalAudio.PlayEffect(state.Selection ? AudioCue.Open : AudioCue.Close);
-            if (old.Help != state.Help)
-                optionalAudio.PlayEffect(state.Help ? AudioCue.Open : AudioCue.Close);
-            if (old.Confirmation != state.Confirmation)
-                optionalAudio.PlayEffect(state.Confirmation is null ? AudioCue.Close : AudioCue.Open);
+            if (old.Selection != state.Selection || old.Help != state.Help || old.Confirmation != state.Confirmation)
+                optionalAudio.PlayEffect(AudioCue.Open);
             if (old.Chrome != state.Chrome) optionalAudio.PlayEffect(AudioCue.Toggle);
         }
         optionalUiState = state;
-        optionalAudio.Hover(help || confirmation is not null ? null :
-            buttons.FirstOrDefault(b => b.Enabled && b.Contains(mouse))?.Caption ??
-            scrollbars.FirstOrDefault(bar => bar.Bounds.Contains(mouse))?.Id);
+        var point = UiPoint(screen == Screen.World && !selectionPopup ? hudSurface : menuSurface, mouse);
+        optionalAudio.Hover(help ? null :
+            buttons.FirstOrDefault(b => b.Enabled && b.Contains(point))?.Caption ??
+            scrollbars.FirstOrDefault(bar => bar.Bounds.Contains(point))?.Id);
+    }
+
+    private void UpdateOptionalMusic(bool mapVisible)
+    {
+        if (hasCampaign && mapVisible) campaignMusicStarted = true;
+        bool atWar = campaignMusicStarted && campaign.State.Nations.Any(n => n.Id != 0 &&
+            Anthro.Core.Campaign.AreHostile(campaign.State, 0, n.Id) &&
+            (campaign.State.Units.Any(u => u.Owner == n.Id) || campaign.State.Settlements.Any(c => c.Owner == n.Id)));
+        optionalAudio.SetScene(campaignMusicStarted, atWar, campaign.State.Era);
         optionalAudio.Update();
     }
-    */
 }

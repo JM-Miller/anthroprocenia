@@ -9,17 +9,17 @@ internal static class CultureIdentityChecks
             foreach (var map in new[] { MapKind.Earthlike, MapKind.ColossalEarth, MapKind.FullScaleEarth })
             {
                 var kit = era.Civilizations[era.Id * 7 % era.Civilizations.Count];
-                var campaign = Campaign.Create(7241, map, 128, 128, era.Id, kit.Id, players: 300);
-                var again = Campaign.Create(7241, map, 128, 128, era.Id, kit.Id, players: 300);
+                var campaign = Campaign.Create(7241, map, 128, 128, era.Id, kit.Id, players: 2500);
+                var again = Campaign.Create(7241, map, 128, 128, era.Id, kit.Id, players: 2500);
                 var world = campaign.State;
                 var allowed = era.Civilizations.ToDictionary(c => c.Id);
                 check(world.Nations.All(n => n.HistoricalPeopleId == "" && allowed.ContainsKey(n.CivilizationId) &&
                         IsQualifiedName(n.Name, HistoricalGeography.PeopleName(allowed[n.CivilizationId].Name))) &&
-                    world.Nations.Select(n => n.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 300 &&
+                    world.Nations.Select(n => n.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 2500 &&
                     world.Nations.All(n => n.Name.Length <= 64) &&
                     world.Nations.Select(n => (n.Name, n.HomelandPlot))
                         .SequenceEqual(again.State.Nations.Select(n => (n.Name, n.HomelandPlot))),
-                    $"{era.Name}/{map}: 300 deterministic names identify only the actual current-era kit roster, never undated auxiliary peoples.");
+                    $"{era.Name}/{map}: 2500 deterministic names identify only the actual current-era kit roster, never undated auxiliary peoples.");
                 check(world.Nations.GroupBy(n => n.CivilizationId).All(g =>
                         g.OrderBy(n => n.Id).First().Name == HistoricalGeography.PeopleName(allowed[g.Key].Name)) &&
                     world.Nations.All(n => world.Units.Any(u =>
@@ -43,16 +43,19 @@ internal static class CultureIdentityChecks
         world.Units.RemoveAll(u => u.Owner != 0);
         world.Year = CivilizationCatalog.Eras[0].EndYear - 1;
         world.Month = 12;
-        campaign.EndTurn();
-        var successor = CivilizationCatalog.Eras[1].Civilizations[0];
-        bool adopted = campaign.ChooseCivilization(0, successor.Id).Success;
+        TurnOrders.End(campaign);
+        var successors = campaign.CivilizationSuccessors(0);
+        bool adopted = successors.Count == 0 ? !world.AwaitingCivilization :
+            campaign.ChooseCivilization(0, successors[0].Id).Success;
         check(founded && adopted && world.Nations.Select(n => n.HomelandPlot).SequenceEqual(priorPlots) &&
-            world.Nations.All(n => n.HistoricalPeopleId == "" && n.Traditions.SequenceEqual(new[] { priorKits[n.Id] }) &&
-                CivilizationCatalog.Get(n.CivilizationId).EraId == 1 &&
-                IsQualifiedName(n.Name, CivilizationCatalog.Get(n.CivilizationId).Name)) &&
-            world.Nations.Select(n => n.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 300 &&
+            world.Nations.All(n => n.HistoricalPeopleId == "" &&
+                (n.CivilizationId == priorKits[n.Id] ? n.Traditions.Count == 0 :
+                    n.Traditions.SequenceEqual(new[] { priorKits[n.Id] }) &&
+                    CivilizationLineages.Successors(priorKits[n.Id]).Any(l => l.SuccessorId == n.CivilizationId)) &&
+                (n.Id == 0 && n.Name == settlement || IsQualifiedName(n.Name, HistoricalGeography.PeopleName(CivilizationCatalog.Get(n.CivilizationId).Name)))) &&
+            world.Nations.Select(n => n.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count() == 2500 &&
             world.Settlements.Single().Name == settlement,
-            "Succession keeps settlements, inherited kit traditions and actual founding anchors while qualifying only the new era's identities.");
+            "Recorded succession or retained cultures keep settlements, traditions and actual founding anchors.");
 
         string path = Path.GetFullPath("culture-succession-checks-" + Guid.NewGuid().ToString("N") + ".json");
         try

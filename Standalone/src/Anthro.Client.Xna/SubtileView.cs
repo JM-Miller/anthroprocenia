@@ -16,9 +16,10 @@ public sealed partial class AnthroGame
     private readonly List<(int CityId, Rectangle Bounds)> townscapeHits = [];
     private double ParentRadiusFeet => SubtileGeometry.ParentWidthFeet(View) / Math.Sqrt(3);
     private double SubtileThreshold => Math.Min(MapArea.Width * .68, MapArea.Height * .85);
-    private double EntryPixelsPerFoot => Math.Max(
+    private double EntryPixelsPerFoot => ProjectedEarth ? 16 / (ProjectedHexMap.WidthFeet(View) * HorizontalScale) : Math.Max(
         SubtileThreshold / SubtileGeometry.ParentWidthFeet(View), 48 / SubtileGeometry.WidthsFeet[0]) / HorizontalScale;
-    private SubtileScale DetailScale => SubtileGeometry.ChooseScale(pixelsPerFoot, HorizontalScale, SubtileThreshold);
+    private SubtileScale DetailScale => (SubtileScale)Math.Max(ProjectedEarth ? (int)SubtileScale.OneMile : 0,
+        (int)SubtileGeometry.ChooseScale(pixelsPerFoot, HorizontalScale, SubtileThreshold));
 
     private (double XFeet, double YFeet) SubtilePosition(Vector2 point) =>
         (cameraFeetX + (point.X - MapArea.Center.X) / (pixelsPerFoot * HorizontalScale),
@@ -152,24 +153,32 @@ public sealed partial class AnthroGame
 
     private void DrawSubtiles(float renderScale)
     {
+        EnsureTerritory();
+        fineCoastalEdges = fineInlandEdges = 0;
         double width = MapArea.Width / (pixelsPerFoot * HorizontalScale);
         double height = MapArea.Height / pixelsPerFoot;
         var scale = DetailScale;
-        float radius = (float)(SubtileGeometry.WidthsFeet[(int)scale] * pixelsPerFoot / Math.Sqrt(3));
-        var cells = SubtileGeometry.VisibleCells(View, scale, cameraFeetX, cameraFeetY, width, height).ToArray();
+        float radius = (float)((ProjectedEarth ? ProjectedHexMap.WidthFeet(View) : SubtileGeometry.WidthsFeet[(int)scale]) *
+            pixelsPerFoot / Math.Sqrt(3));
+        var cells = ProjectedEarth
+            ? projectedEarth!.VisibleCells(View, cameraFeetX, cameraFeetY, width, height)
+                .Select(c => (Q: c.Column, R: c.Row, c.XFeet, c.YFeet, c.ParentPlot, VisualTerrain: (Terrain?)c.Terrain)).ToArray()
+            : SubtileGeometry.VisibleCells(View, scale, cameraFeetX, cameraFeetY, width, height)
+                .Select(c => (c.Q, c.R, c.XFeet, c.YFeet, c.ParentPlot, VisualTerrain: (Terrain?)null)).ToArray();
         subtileVertices.Clear();
         townscapeHits.Clear();
         foreach (var cell in cells)
         {
             if (cell.ParentPlot < 0) continue;
             var center = SubtileScreen(cell.XFeet, cell.YFeet);
-            Color color = SubtileColor(cell.ParentPlot);
+            Color color = cell.VisualTerrain is Terrain terrain ? ProjectedColor(cell.ParentPlot, terrain) : SubtileColor(cell.ParentPlot);
             for (int i = 0; i < 6; i++)
             {
                 Vector2 a = Corner(Vector2.Zero, i, radius), b = Corner(Vector2.Zero, i + 1, radius);
                 subtileVertices.Add(new(new Vector3(center, 0), color));
-                subtileVertices.Add(new(new Vector3(center + new Vector2(a.X * HorizontalScale, a.Y), 0), color));
-                subtileVertices.Add(new(new Vector3(center + new Vector2(b.X * HorizontalScale, b.Y), 0), color));
+                float vertical = ProjectedEarth ? ProjectedVerticalScale : 1;
+                subtileVertices.Add(new(new Vector3(center + new Vector2(a.X * HorizontalScale, a.Y * vertical), 0), color));
+                subtileVertices.Add(new(new Vector3(center + new Vector2(b.X * HorizontalScale, b.Y * vertical), 0), color));
             }
         }
         effect.World = Matrix.Identity;
@@ -183,21 +192,33 @@ public sealed partial class AnthroGame
                 GraphicsDevice.DrawUserPrimitives(PrimitiveType.TriangleList, subtileMesh, 0, subtileVertices.Count / 3);
             }
         }
-        batch.Begin(samplerState: SamplerState.PointClamp, rasterizerState: clipped, transformMatrix: Matrix.CreateScale(renderScale));
+        batch.Begin(samplerState: SamplerState.LinearClamp, rasterizerState: clipped, transformMatrix: Matrix.CreateScale(renderScale));
         foreach (var cell in cells)
         {
             if (cell.ParentPlot < 0 || !MapExplored(cell.ParentPlot)) continue;
             var center = SubtileScreen(cell.XFeet, cell.YFeet);
-            if (settings.DetailGrid && View.Tiles[cell.ParentPlot].IsLand) MapHex(center, radius, Color.White * .08f);
-            if (Layer("naturalFeatures") && View.Tiles[cell.ParentPlot].Terrain is Terrain.Forest or Terrain.Jungle &&
-                ((cell.Q * 31 + cell.R * 17) & 3) == 0)
-            {
-                float tree = Math.Min(8, (float)(18 * pixelsPerFoot));
-                if (tree >= 1)
-                    batch.Draw(circle, new Rectangle((int)(center.X - tree), (int)(center.Y - tree),
-                        Math.Max(1, (int)(tree * 2)), Math.Max(1, (int)(tree * 2))), new Color(29, 65, 43));
-            }
+            if (ProjectedEarth && Layer("borders"))
+                DrawFineTerritoryBorder(cell.Q, cell.R, center, radius);
+            if (settings.DetailGrid && (ProjectedEarth || View.Tiles[cell.ParentPlot].IsLand))
+                MapHex(center, radius, Color.White * .08f, verticalScale: ProjectedEarth ? ProjectedVerticalScale : 1);
+            if (placementCity is not null && constructionPlots.Contains(cell.ParentPlot))
+                MapHex(center, radius, new Color(112, 232, 166) * .35f, verticalScale: ProjectedEarth ? ProjectedVerticalScale : 1);
+            if (Layer("naturalFeatures")) DrawFineTerrainDetail(center, radius,
+                cell.VisualTerrain ?? View.Tiles[cell.ParentPlot].Terrain, cell.Q, cell.R);
         }
+        DrawSubtileRoads();
+        DrawMovementPreview();
+        DrawConstructionHighlights();
+        foreach (var city in View.Settlements)
+            foreach (var work in city.PlacedStructures)
+            {
+                if (!MapSeen(work.Site.Plot) || !Layer("settlements")) continue;
+                var location = SubtileScreen(work.Site.XFeet, work.Site.YFeet);
+                if (!MapArea.Contains(location)) continue;
+                string icon = ConstructionCatalog.TryGet(work.Id, out var definition) ? definition.Icon : "stonework";
+                Icon(icon, new Rectangle((int)location.X - 4, (int)location.Y - 4, 8, 8), Light);
+                townscapeHits.Add((city.Id, new Rectangle((int)location.X - 10, (int)location.Y - 10, 20, 20)));
+            }
         if (DetailScale >= SubtileScale.FiftyFeet)
         {
         foreach (var city in View.Settlements)
@@ -215,6 +236,36 @@ public sealed partial class AnthroGame
     }
 
     private Color SubtileColor(int plot) => PlotColor(plot);
+
+    private void DrawFineTerrainDetail(Vector2 center, float radius, Terrain terrain, long q, long r)
+    {
+        if (radius * HorizontalScale < 7 || terrain is Terrain.Ocean or Terrain.Coast or Terrain.Snow) return;
+        uint seed = unchecked((uint)(q * 73856093 ^ r * 19349663 ^ View.Seed));
+        int count = terrain is Terrain.Forest or Terrain.Jungle ? 8 : terrain is Terrain.Mountain or Terrain.Hills ? 6 : 3;
+        float vertical = ProjectedEarth ? ProjectedVerticalScale : 1;
+        for (int i = 0; i < count; i++)
+        {
+            seed = unchecked(seed * 1664525u + 1013904223u);
+            float angle = (seed & 65535) * MathF.Tau / 65536;
+            float distance = radius * (.15f + (seed >> 16) / 65535f * .5f);
+            var position = center + new Vector2(MathF.Cos(angle) * HorizontalScale, MathF.Sin(angle) * vertical) * distance;
+            int size = Math.Clamp((int)(radius * .11f), 1, 7);
+            if (terrain is Terrain.Mountain or Terrain.Hills)
+            {
+                Color stone = new(80, 86, 75);
+                for (int row = 0; row < size * 2; row++)
+                    Fill(new Rectangle((int)position.X - row / 2, (int)position.Y + row, Math.Max(1, row), 1), stone);
+                Fill(new Rectangle((int)position.X, (int)position.Y, size, size), Light * .6f);
+            }
+            else if (terrain is Terrain.Forest or Terrain.Jungle)
+            {
+                Fill(new Rectangle((int)position.X, (int)position.Y + size, 1, size), new Color(87, 66, 43));
+                batch.Draw(circle, new Rectangle((int)position.X - size, (int)position.Y - size, size * 2, size * 2), new Color(26, 62, 42));
+            }
+            else
+                Line(position, position + new Vector2(size * 2, -size * vertical), new Color(205, 190, 115) * .3f, 1);
+        }
+    }
 
     private bool TownscapePartVisible(string kind) => kind switch
     {
@@ -268,7 +319,7 @@ public sealed partial class AnthroGame
                     4, Math.Max(2, bounds.Height / 7)), Ink);
             }
             if (Layer("buildingLabels") && bounds.Width >= font.Width(part.Name, 1) + 10)
-                DrawAtlasLabel(part.Name, center, Ink);
+                DrawAtlasLabel(part.Name, center, Ink, arched: false);
         }
     }
 
@@ -281,8 +332,8 @@ public sealed partial class AnthroGame
             var center = Center(city.Plot);
             if (!MapArea.Contains(center)) continue;
             if (Layer("buildingDots"))
-                Hex(center, 10, selectedCity == city.Id ? Light : BannerColor(city.Owner), 3);
-            if (Layer("townLabels")) DrawAtlasLabel(city.Name, center + new Vector2(0, 27), Ink);
+                DrawGlassMarker(center, "stonework", selectedCity == city.Id, city.Health, Campaign.MaximumSettlementHealth(city));
+            if (Layer("townLabels")) DrawSettlementLabel(city, center + new Vector2(0, Math.Min(19, Radius * .35f)));
             if (city.Unrest > 0 && Layer("occupationStripes"))
                 for (int i = -1; i <= 1; i++)
                     Line(center + new Vector2(-12, i * 6), center + new Vector2(12, i * 6 - 6), Red, 2);
@@ -292,10 +343,7 @@ public sealed partial class AnthroGame
             if (!UnitOnMap(unit) || !MapSeen(unit.Plot) || !Layer("units")) continue;
             var center = UnitCenter(unit);
             if (!MapArea.Contains(center)) continue;
-            Hex(center, 14, Light, 9);
-            Hex(center, 14, selectedUnit == unit.Id ? Color.White : BannerColor(unit.Owner), 2);
-            Icon(UnitIcon(unit),
-                new Rectangle((int)center.X - 13, (int)center.Y - 13, 26, 26), Ink);
+            DrawGlassMarker(center, UnitIcon(unit), selectedUnit == unit.Id, unit.Health);
         }
     }
 

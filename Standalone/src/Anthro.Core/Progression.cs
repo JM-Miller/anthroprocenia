@@ -205,11 +205,6 @@ public sealed partial class Campaign
                 if (node.Era < State.Era && node.Tree is ProgressionTree.Technology or ProgressionTree.Civic &&
                     ProgressionInScope(actor, node.Id))
                     nation.Unlocks.Add(node.Id);
-            if (State.Era == 0)
-            {
-                nation.Unlocks.Add("tech-0-0");
-                nation.Unlocks.Add("civic-0-0");
-            }
             if (nation.CivilizationId.Length > 0) RegisterCivilizationUnlock(actor, nation.CivilizationId);
             RefreshProgressionUnlocks(actor);
             PlanProgression(actor);
@@ -226,9 +221,23 @@ public sealed partial class Campaign
         if (!unlocks.Contains(key)) unlocks.Add(key);
         // Succession retains learned arts and banks, but cannot leave an illegal regional order active.
         if (nation.TechResearch.Length > 0 && !ProgressionInScope(actor, nation.TechResearch))
+        {
             nation.TechResearch = "";
+            nation.TechQueue.Clear();
+            Record($"{nation.Name}'s scholars reconsider their inherited research orders.");
+        }
         if (nation.CivicResearch.Length > 0 && !ProgressionInScope(actor, nation.CivicResearch))
+        {
             nation.CivicResearch = "";
+            nation.CivicQueue.Clear();
+            Record($"{nation.Name}'s council reconsiders its inherited civic orders.");
+        }
+        foreach (var queue in new[] { nation.TechQueue, nation.CivicQueue })
+            if (queue.Any(id => !ProgressionInScope(actor, id)))
+            {
+                queue.Clear();
+                Record($"{nation.Name} withdraws queued arts outside its new inheritance.");
+            }
     }
 
     public bool ProgressionCompleted(int actor, string id) =>
@@ -256,7 +265,7 @@ public sealed partial class Campaign
         return node.Prerequisites;
     }
 
-    /// <summary>AND across groups, OR within a group. Civilization links are informational, not requirements.</summary>
+    /// <summary>AND across groups, OR within a group. Civilization succession uses recorded outgoing lineage links.</summary>
     public IReadOnlyList<IReadOnlyList<string>> ProgressionPrerequisiteGroups(int actor, string id)
     {
         var node = ProgressionCatalog.Get(id);
@@ -268,7 +277,8 @@ public sealed partial class Campaign
         var node = ProgressionCatalog.Get(id);
         if (!ProgressionInScope(actor, id) || !HasProgression(actor) || ProgressionCompleted(actor, id)) return false;
         if (node.Tree == ProgressionTree.Civilization)
-            return actor == 0 && State.AwaitingCivilization && node.Era == State.Era;
+            return actor == 0 && State.AwaitingCivilization && node.Era == State.Era &&
+                CivilizationSuccessors(actor).Any(c => "civ:" + c.Id == id);
         return node.Era <= State.Era &&
             ProgressionCatalog.RequirementsMet(node, State.Nations[actor].Unlocks.ToHashSet(StringComparer.Ordinal));
     }
@@ -281,6 +291,7 @@ public sealed partial class Campaign
         if (!ProgressionInScope(actor, id)) return "OUT OF SCOPE";
         var nation = State.Nations[actor];
         if (nation.TechResearch == id || nation.CivicResearch == id) return "RESEARCHING";
+        if (nation.TechQueue.Contains(id) || nation.CivicQueue.Contains(id)) return "QUEUED";
         if (ProgressionAvailable(actor, id)) return "AVAILABLE";
         return node.Era > State.Era ? "FUTURE ERA" : "LOCKED";
     }
@@ -291,8 +302,10 @@ public sealed partial class Campaign
         if (!CanAct(actor) || !ProgressionAvailable(actor, id) ||
             node.Tree is not (ProgressionTree.Technology or ProgressionTree.Civic))
             return CommandResult.Fail("Select an available art for your active people.");
-        if (node.Tree == ProgressionTree.Technology) State.Nations[actor].TechResearch = id;
-        else State.Nations[actor].CivicResearch = id;
+        var nation = State.Nations[actor];
+        if (node.Tree == ProgressionTree.Technology) nation.TechResearch = id;
+        else nation.CivicResearch = id;
+        ResearchQueue(nation, node.Tree).Clear();
         return CommandResult.Ok($"Scholars pursue {node.Name}. Its cost is paid at the next yield resolution.");
     }
 
@@ -320,16 +333,18 @@ public sealed partial class Campaign
         {
             if (id.Length == 0 || !ProgressionAvailable(actor, id)) return;
             var node = ProgressionCatalog.Get(id);
-            int funds = technology ? nation.Science : nation.Culture;
-            if (funds < node.Cost) return;
-            if (technology) { nation.Science -= node.Cost; nation.TechResearch = ""; }
-            else { nation.Culture -= node.Cost; nation.CivicResearch = ""; }
+            if (ResearchFundsUnits(nation, !technology) < ScaledCostUnits(node.Cost)) return;
+            SpendResearch(nation, !technology, node.Cost);
+            if (technology) nation.TechResearch = "";
+            else nation.CivicResearch = "";
             nation.Unlocks.Add(id);
             if (actor == 0) Record($"{nation.Name} learns {node.Name}.");
         }
         Resolve(nation.TechResearch, true);
         Resolve(nation.CivicResearch, false);
         RefreshProgressionUnlocks(actor);
+        StartNextResearch(actor, ProgressionTree.Technology);
+        StartNextResearch(actor, ProgressionTree.Civic);
     }
 
     private void PlanProgression(int actor)
@@ -337,6 +352,8 @@ public sealed partial class Campaign
         if (!HasProgression(actor)) return;
         RefreshProgressionUnlocks(actor);
         var nation = State.Nations[actor];
+        StartNextResearch(actor, ProgressionTree.Technology);
+        StartNextResearch(actor, ProgressionTree.Civic);
         var known = nation.Unlocks.ToHashSet(StringComparer.Ordinal);
         string Next(ProgressionTree tree) => ProgressionCatalog.Nodes.FirstOrDefault(n =>
             n.Tree == tree && n.Era <= State.Era && !known.Contains(n.Id) &&

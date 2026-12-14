@@ -9,22 +9,21 @@ public sealed partial class AnthroGame
         $"ATK {campaign.EffectiveAttack(unit)} DEF {Campaign.EffectiveDefense(unit)} RNG {Campaign.AttackRange(unit)} ARM {Campaign.UnitType(unit)?.Armor ?? 0}";
     private string SettlementWorkLine(Settlement city)
     {
-        string name = Campaign.ProjectName(city);
+        string name = DisplayWorkName(Campaign.ProjectName(city));
         if (name.Length > 23) name = name[..22] + "…";
-        decimal work = city.Production + (decimal)city.ProductionRemainder / Campaign.ProductionPrecision;
-        return $"{name} {work:0.00}/{campaign.ProjectCost(city)}W";
+        return city.Project == Project.None ? "NO WORK ORDERED" :
+            $"{name} ~{campaign.ProductionTurnsRemaining(city)} TURNS";
     }
 
     private string CompanyRecord(Unit unit)
     {
         var type = Campaign.UnitType(unit);
-        string stats = $"{Campaign.UnitName(unit)}. {UnitStatsLine(unit)}.";
         string supply = !Live ? " Recorded supply state." : !View.SystemsEnabled ? "" :
             campaign.IsSupplied(unit) ? " Provisions or friendly territory protect this company." :
                 " Outside friendly protection: provisions are needed against attrition.";
         string passenger = unit.TransportId is int carrierId
             ? $" Aboard {Campaign.UnitName(View.Units.Single(u => u.Id == carrierId))}." : "";
-        if (type is null) return stats + supply + passenger;
+        if (type is null) return supply + passenger;
         string cargo = $" Cargo {View.Units.Count(u => u.TransportId == unit.Id && !Campaign.IsCivilianCargo(u))}/{type.CargoCapacity} military; " +
             $"{View.Units.Count(u => u.TransportId == unit.Id && Campaign.IsCivilianCargo(u))}/{type.SupplyCapacity} civilian.";
         string effects = type.Role == UnitRole.WeaponShipment ? " Delivery consumes shipment: +2 to +6 equipment attack, capped at +12." :
@@ -32,7 +31,7 @@ public sealed partial class AnthroGame
         if (type.CanBuild) effects += " Builds roads; repairs +20 health for 2 gold.";
         if (type.Role == UnitRole.Settler) effects += " Founds settlements.";
         if (type.Role == UnitRole.Raider) effects += " Pillages roads: up to 5 stolen gold, once per turn.";
-        return $"{stats} {type.Domain}/{type.Role}; moves {type.Movement}, sight {type.Sight}; " +
+        return $"{type.Domain}/{type.Role}; moves {type.Movement}, sight {type.Sight}; " +
             $"anti-mounted +{type.AntiMounted}, siege +{type.SiegeBonus}, piercing {type.ArmorPiercing}." +
             cargo + effects + supply + passenger + $" Recruit {campaign.UnitWorkCost(unit.Owner, type.Id)}W; needs {type.RequiredTechnology}.";
     }
@@ -40,6 +39,10 @@ public sealed partial class AnthroGame
     {
         var type = Campaign.UnitType(unit);
         if (type is null) return unit.Kind == UnitKind.Founder ? "founder" : "guard";
+        return UnitIcon(type);
+    }
+    private static string UnitIcon(UnitDefinition type)
+    {
         if (type.Domain is UnitDomain.Coast or UnitDomain.Ocean or UnitDomain.Air) return "world";
         return type.Role switch
         {
@@ -60,14 +63,19 @@ public sealed partial class AnthroGame
         static string Label(string text, int limit = 27) => text.Length <= limit ? text : text[..(limit - 1)] + "…";
         void Order(string text, Func<CommandResult> execute) =>
             actions.Add((text, () => ExecuteSelection(execute)));
-        if (unit is not null) Order("COMPANY RECORD", () => CommandResult.Ok(CompanyRecord(unit)));
         if (!canOrder) return;
         if (unit?.Owner == 0 && UnitOnMap(unit))
         {
+            foreach (var hold in View.Settlements)
+            {
+                int targetCity = hold.Id;
+                if (campaign.CanBombardSettlement(0, unit.Id, targetCity).Success)
+                    Order($"BOMBARD: {Label(hold.Name, 22)}", () => campaign.BombardSettlement(0, unit.Id, targetCity));
+            }
             foreach (var target in View.Units.Where(u => u.Id != unit.Id).OrderBy(u => u.Id))
             {
                 int targetId = target.Id;
-                string label = Label(Campaign.UnitName(target), 22);
+                string label = Label(DisplayWorkName(Campaign.UnitName(target)), 22);
                 if (campaign.CanRangedAttack(0, unit.Id, targetId).Success)
                     Order($"FIRE: {label}", () => campaign.RangedAttack(0, unit.Id, targetId));
                 if (campaign.CanLoad(0, unit.Id, targetId).Success)
@@ -89,25 +97,40 @@ public sealed partial class AnthroGame
             {
                 int destination = plot;
                 if (campaign.CanPillage(0, unit.Id, plot).Success)
-                    Order($"PILLAGE ({plot % View.Width},{plot / View.Width})", () => campaign.Pillage(0, unit.Id, destination));
+                    Order("PILLAGE", () => campaign.Pillage(0, unit.Id, destination));
                 foreach (var cargo in View.Units.Where(u => u.TransportId == unit.Id).OrderBy(u => u.Id))
                 {
                     int cargoId = cargo.Id;
                     if (campaign.CanUnload(0, cargoId, plot).Success)
-                        Order($"LAND {Label(Campaign.UnitName(cargo), 13)} ({plot % View.Width},{plot / View.Width})",
+                        Order($"LAND {Label(DisplayWorkName(Campaign.UnitName(cargo)), 13)}",
                             () => campaign.UnloadUnit(0, cargoId, destination));
                 }
             }
         }
         else if (city?.Owner == 0 && unit is null)
         {
-            foreach (var type in campaign.AvailableUnitTypes(0, city.Id)
+            foreach (var type in campaign.AvailableProductionUnitTypes(0, city.Id)
                 .OrderByDescending(t => t.Era).ThenBy(t => t.Role).ThenBy(t => t.Id, StringComparer.Ordinal))
             {
                 string typeId = type.Id;
-                Order($"E{type.Era} {Label(type.Name, 23)} {campaign.UnitWorkCost(0, type.Id)}W",
-                    () => campaign.QueueUnitType(0, city.Id, typeId));
+                Order($"{Label(DisplayWorkName(type.Name), 23)} ~{campaign.ProductionOrderTurns(city, new(Project.UnitType, typeId))} TURNS",
+                    () => campaign.EnqueueProduction(0, city.Id, new(Project.UnitType, typeId)));
             }
+
         }
     }
+
+    private static string DisplayWorkName(string name)
+    {
+        name = GameContent.DisplayName(name);
+        int colon = name.IndexOf(':');
+        return colon < 0 ? name : name[(colon + 1)..].TrimStart();
+    }
+
+    private string WorkChoice(Settlement city, string name, ProductionOrder order) =>
+        $"{DisplayWorkName(name)} ~{campaign.ProductionOrderTurns(city, order)} TURNS";
+
+    private string WorkChoiceDescription(Settlement city, ProductionOrder order) =>
+        $"Requires {campaign.ProductionOrderWork(city, order):0.###} work. " +
+        $"Estimate uses {campaign.SettlementWorkRate(city)} work per {campaign.ProductionMonths} turns and current unrest; waiting orders may delay its start.";
 }

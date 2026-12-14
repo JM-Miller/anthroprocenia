@@ -20,16 +20,16 @@ internal static class ConstructionChecks
                 $"XML-defined {id} commissions through the existing legacy building state.");
         }
         check(city.Granary && city.Market && city.Structures.Count == 0 &&
-            campaign.ProjectCost(new Settlement { Owner = 0, Project = Project.Granary }) == 40 &&
+            campaign.ProjectCost(new Settlement { Owner = 0, Project = Project.Granary }) == .4m &&
             campaign.SettlementBonus(city) is { Food: 2, Gold: 3 },
             "Existing XML buildings preserve work costs and yield bonuses without double counting.");
         check(campaign.QueueStructure(0, city.Id, "commons-district").Success &&
             city.Project == Project.Structure && Campaign.ProjectName(city) == "Commons District" &&
-            campaign.ProjectCost(city) == 96,
+            campaign.ProjectCost(city) == .96m,
             "A legal XML district uses actual scaled municipal production and its defined name.");
         int gold = campaign.State.Nations[0].Gold;
         check(campaign.Purchase(0, city.Id).Success &&
-            campaign.State.Nations[0].Gold == gold - 384 &&
+            campaign.State.Nations[0].Gold == gold - 4 &&
             city.Structures.SequenceEqual(["commons-district"]) && city.ProjectStructureId.Length == 0,
             "Commissioning a district spends the actual price, persists the structure and clears the order.");
         check(!campaign.QueueStructure(0, city.Id, "commons-district").Success,

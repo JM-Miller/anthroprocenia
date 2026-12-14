@@ -11,6 +11,7 @@ public sealed partial class AnthroGame
     private readonly List<(int Owner, MapLetter Letter)> countryLetters = [];
     private int[] labelOwnerMask = [];
     private readonly Dictionary<int, (string Name, int AnchorPlot, MapLetter[] Letters)> countryLetterPlans = [];
+    private readonly Dictionary<int, (string Name, bool Labels, int Plot, Vector2 Offset, int Size)> countrySealPlans = [];
     private (World? World, float Radius, float Horizontal, bool Arches) countryLetteringKey;
     private World? geographyWorld;
     private int[] continentMembership = [], regionMembership = [];
@@ -23,10 +24,11 @@ public sealed partial class AnthroGame
         return MapCartography.UseWhiteInk(color.R, color.G, color.B) ? Color.White : Color.Black;
     }
 
-    private Color PlotColor(int plot)
+    private Color PlotColor(int plot, Terrain? visualTerrain = null)
     {
         if (!MapExplored(plot)) return new Color(17, 22, 24);
-        var terrain = View.Tiles[plot].Terrain;
+        var terrain = visualTerrain ?? View.Tiles[plot].Terrain;
+        bool land = terrain is not (Terrain.Ocean or Terrain.Coast);
         Color color = terrain switch
         {
             Terrain.Ocean or Terrain.Coast => OceanColor,
@@ -36,15 +38,15 @@ public sealed partial class AnthroGame
             Terrain.Mountain => new(102, 101, 95), Terrain.Jungle => new(26, 78, 51),
             Terrain.Marsh => new(81, 119, 106), _ => new(90, 116, 76)
         };
-        if (View.Tiles[plot].IsLand)
+        if (land)
         {
-            if (plot % 3 == 0) color = Color.Lerp(color, Color.White, .035f);
+            if (visualTerrain is null && plot % 3 == 0) color = Color.Lerp(color, Color.White, .035f);
             if (Layer("territory") && MapSeen(plot) && territoryOwners[plot] >= 0)
-                color = Color.Lerp(color, BannerColor(territoryOwners[plot]), .82f);
+                color = Color.Lerp(color, TerritoryColor(territoryOwners[plot]), .82f);
             if (Layer("fogFootprint") && !Layer("fog") && View.SystemsEnabled && !Campaign.IsExplored(View, plot))
                 color = Color.Lerp(color, GlassBackground, .07f);
         }
-        return !View.Tiles[plot].IsLand || MapSeen(plot) ? color : Color.Lerp(color, new Color(69, 73, 72), .65f);
+        return !land || MapSeen(plot) ? color : Color.Lerp(color, new Color(69, 73, 72), .65f);
     }
 
     private bool MapExplored(int plot) => !Layer("fog") || Campaign.IsExplored(View, plot);
@@ -52,26 +54,35 @@ public sealed partial class AnthroGame
 
     private Vector2 WrapNear(Vector2 point, Vector2 reference)
     {
-        float span = View.Width * MathF.Sqrt(3) * Radius * HorizontalScale;
+        float span = CurrentMapSpan;
         if (Math.Abs(point.X - reference.X) > span / 2)
             point.X -= MathF.Sign(point.X - reference.X) * span;
         return point;
     }
 
+    private float CurrentMapSpan => subtileView ?
+        (float)(View.Width * SubtileGeometry.ParentWidthFeet(View) * pixelsPerFoot * HorizontalScale) : MapSpanPixels;
+
     private void EnsureGeographicMembership()
     {
         if (geographyWorld == View) return;
-        continentMembership = Enumerable.Repeat(-1, View.Tiles.Length).ToArray();
-        regionMembership = Enumerable.Repeat(-1, View.Tiles.Length).ToArray();
-        for (int i = 0; i < View.Features.Count; i++)
+        (continentMembership, regionMembership) = GeographicMembership(View);
+        geographyWorld = View;
+    }
+
+    private static (int[] Continents, int[] Regions) GeographicMembership(World world)
+    {
+        var continents = Enumerable.Repeat(-1, world.Tiles.Length).ToArray();
+        var regions = Enumerable.Repeat(-1, world.Tiles.Length).ToArray();
+        for (int i = 0; i < world.Features.Count; i++)
         {
-            var feature = View.Features[i];
-            int[]? membership = feature.Kind == MapFeatureKind.Continent ? continentMembership :
-                feature.Kind is MapFeatureKind.Region or MapFeatureKind.Subregion ? regionMembership : null;
+            var feature = world.Features[i];
+            int[]? membership = feature.Kind == MapFeatureKind.Continent ? continents :
+                feature.Kind is MapFeatureKind.Region or MapFeatureKind.Subregion ? regions : null;
             if (membership is null) continue;
             foreach (int plot in feature.Plots) membership[plot] = i;
         }
-        geographyWorld = View;
+        return (continents, regions);
     }
 
     private void DrawLayerDetails(int plot, Vector2 center)
@@ -88,7 +99,7 @@ public sealed partial class AnthroGame
             tangent.X *= HorizontalScale;
             int otherOwner = View.Tiles[neighbor].IsLand && MapSeen(neighbor) ? territoryOwners[neighbor] : -1;
             bool political = (owner >= 0 || otherOwner >= 0) && otherOwner != owner;
-            if (political && Layer("borders"))
+            if (political && Layer("borders") && !ProjectedEarth)
             {
                 float width = Math.Clamp(Radius * .16f, 1.5f, 7);
                 if (owner >= 0) DrawTerritoryOutline(midpoint - tangent, midpoint + tangent, center, owner, width);
@@ -106,7 +117,7 @@ public sealed partial class AnthroGame
         Vector2 inward = Vector2.Normalize(interior - (from + to) / 2);
         Vector2 edge = to - from;
         Vector2 normal = Vector2.Normalize(new Vector2(-edge.Y, edge.X));
-        Color dark = Color.Lerp(BannerColor(owner), Color.Black, .55f);
+        Color dark = Color.Lerp(TerritoryColor(owner), Color.Black, .55f);
         const int bands = 6;
         float thickness = width / bands;
         for (int band = bands - 1; band >= 0; band--)
@@ -138,11 +149,6 @@ public sealed partial class AnthroGame
     {
         foreach (var feature in View.Features)
         {
-            if (feature.Kind == MapFeatureKind.River && Layer("rivers") && Radius >= 4)
-                for (int i = 1; i < feature.Plots.Count; i++)
-                    if (Visible(feature.Plots[i]) && MapExplored(feature.Plots[i]) && MapExplored(feature.Plots[i - 1]))
-                        Line(WrapNear(Center(feature.Plots[i - 1]), Center(feature.Plots[i])),
-                            Center(feature.Plots[i]), new Color(73, 162, 193), 2);
             if (!MapExplored(feature.Plot)) continue;
             if (!Visible(feature.Plot)) continue;
             var center = Center(feature.Plot);
@@ -150,17 +156,17 @@ public sealed partial class AnthroGame
             {
                 center += new Vector2(Radius * .55f);
                 string icon = feature.Bonus.Food > 0 ? "seeds" : feature.Bonus.Gold > 0 ? "gold" : "stonework";
-                batch.Draw(circle, new Rectangle((int)center.X - 9, (int)center.Y - 9, 18, 18), Light * .85f);
-                Icon(icon, new Rectangle((int)center.X - 8, (int)center.Y - 8, 16, 16), Ink);
+                batch.Draw(circle, new Rectangle((int)center.X - 4, (int)center.Y - 4, 9, 9), Light * .85f);
+                Icon(icon, new Rectangle((int)center.X - 4, (int)center.Y - 4, 8, 8), Ink);
             }
             if (feature.Kind == MapFeatureKind.NaturalWonder && Layer("wonders"))
             {
-                Hex(center, Math.Clamp(Radius * .45f, 4, 18), Light, 2);
+                Hex(center, Math.Clamp(Radius * .225f, 2, 9), Light, 1);
                 if (Radius >= 6) DrawAtlasLabel(feature.Name, center + new Vector2(0, -22), Ink);
             }
             bool label = feature.Kind switch
             {
-                MapFeatureKind.Continent or MapFeatureKind.Region => Layer("regionNames"),
+                MapFeatureKind.Continent or MapFeatureKind.Subcontinent or MapFeatureKind.Region => Layer("regionNames"),
                 MapFeatureKind.Subregion => Layer("regionLabels"),
                 MapFeatureKind.Island => Layer("islandNames"),
                 MapFeatureKind.Water => Layer("waterNames"),
@@ -175,24 +181,31 @@ public sealed partial class AnthroGame
                 if (Visible(disaster.Plot) && MapExplored(disaster.Plot))
                 {
                     var center = Center(disaster.Plot);
-                    Hex(center, Math.Max(5, Radius * .65f), Red, 3);
-                    DrawAtlasLabel(disaster.Name, center + new Vector2(0, -25), Red);
+                    Hex(center, Math.Max(2.5f, Radius * .325f), Red, 1.5f);
+                    DrawTileLabel(disaster.Name, disaster.Plot, center, Red);
                 }
     }
 
     private void DrawAtlasLabel(string text, Vector2 center, Color color, float? width = null,
-        float rotation = 0, string? secondLine = null, float scale = 1)
+        float rotation = 0, string? secondLine = null, float scale = 1, bool arched = true)
     {
         if (string.IsNullOrWhiteSpace(text)) return;
         string[] lines = secondLine is null ? [text] : [text, secondLine];
         double natural = lines.Max(line => font.Width(line, 1)) * scale;
         foreach (var letter in CountryLettering.Layout(lines, line => font.Width(line, 1),
-            width ?? natural, scale, rotation, Layer("labelArches") && text.Length >= 4 ? 9 * scale : 0))
+            width ?? natural, scale, rotation, arched && Layer("labelArches") && text.Length >= 4 ? 9 * scale : 0))
         {
             font.Draw(batch, letter.Text, center.X + (float)letter.X, center.Y + (float)letter.Y, color, 1,
                 outline: true, rotation: (float)letter.Angle,
                 scale: new Vector2((float)letter.ScaleX, (float)letter.ScaleY));
         }
+    }
+
+    private void DrawTileLabel(string text, int plot, Vector2 center, Color color)
+    {
+        if (Radius < 7 || !Visible(plot) || !MapExplored(plot) || string.IsNullOrWhiteSpace(text)) return;
+        float scale = Math.Min(.7f, Radius * HorizontalScale * 1.4f / Math.Max(1, font.Width(text, 1)));
+        DrawAtlasLabel(text, center, color, scale: scale, arched: false);
     }
 
     private void DrawCountriesAndRelations()
@@ -218,6 +231,7 @@ public sealed partial class AnthroGame
         if (letteringChanged || countryLetteringKey != letteringKey)
         {
             countryLetterPlans.Clear();
+            countrySealPlans.Clear();
             countryLetteringKey = letteringKey;
         }
         foreach (var (owner, plots) in territories.OrderBy(pair => pair.Key == 0 ? 0 : 1)
@@ -237,12 +251,11 @@ public sealed partial class AnthroGame
             }
             if (Layer("civIcons"))
             {
-                int iconY = (int)center.Y - 34;
-                if (Layer("countryLabels") && countryLetterPlans.TryGetValue(owner, out var plan) && plan.Letters.Length > 0)
-                    iconY = (int)(center.Y + plan.Letters.Max(letter => letter.Corners().Max(p => p.Y)) + 12);
-                var iconBounds = new Rectangle((int)center.X - 12, iconY, 24, 24);
-                Icon("council", iconBounds, TerritoryInk(plot));
-                countryLabelHits[owner] = iconBounds;
+                if (TryCountrySeal(owner, plots, plot, out var iconBounds))
+                {
+                    Icon(CivilizationIconKey(View.Nations[owner]), iconBounds, TerritoryInk(plot));
+                    countryLabelHits[owner] = iconBounds;
+                }
             }
         }
         if (!Layer("treaties") && !Layer("tradeRoutes") && !Layer("warNames")) return;

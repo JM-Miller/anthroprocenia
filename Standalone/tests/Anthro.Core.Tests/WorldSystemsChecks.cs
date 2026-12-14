@@ -84,7 +84,7 @@ internal static class WorldSystemsChecks
             "An accepted trade offer establishes the actual corridor before round resolution.");
         var capital = trade.State.Settlements.First(c => c.Owner == 0);
         int expected = trade.State.Nations[0].Gold + 3 + capital.Population + trade.SettlementBonus(capital).Gold + 1;
-        check(trade.EndTurn().Success && trade.State.TradeRoutes.Count == 1 &&
+        check(TurnOrders.End(trade).Success && trade.State.TradeRoutes.Count == 1 &&
             trade.State.Nations[0].Gold == expected && trade.State.TradeRoutes[0].LastYieldTurn == trade.State.Turn,
             "A trade corridor pays one real gold per partner exactly once in the round.");
     }

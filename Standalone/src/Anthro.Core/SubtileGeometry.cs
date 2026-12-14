@@ -134,6 +134,18 @@ public static class SubtileGeometry
         IEnumerable<TownscapePart> Enumerate()
         {
             foreach (var city in world.Settlements)
+                foreach (var work in city.PlacedStructures)
+                {
+                    double x = work.Site.XFeet + Math.Round((centerXFeet - work.Site.XFeet) / CircumferenceFeet) * CircumferenceFeet;
+                    double y = work.Site.YFeet;
+                    if (!Intersects(x, y, 130, 110)) continue;
+                    string name = work.Id.StartsWith("heritage:", StringComparison.Ordinal)
+                        ? CivilizationCatalog.Get(work.Id[9..]).UniqueBuildingName : ConstructionCatalog.Get(work.Id).Name;
+                    string kind = work.Id == "granary" ? "granary" : work.Id == "market" ? "market" :
+                        work.Id.StartsWith("heritage:", StringComparison.Ordinal) ? "heritage" : "municipal";
+                    yield return new($"city:{city.Id}:placed:{work.Id}", kind, city.Id, x, y, 130, 110, city.Owner, name);
+                }
+            foreach (var city in world.Settlements)
             {
                 if (city.Population is < 0 or > 10000)
                     throw new ArgumentOutOfRangeException(nameof(world), "Settlement population must be 0..10000.");
@@ -181,22 +193,23 @@ public static class SubtileGeometry
             TownscapePart Part(string id, string kind, double x, double y, double w, double h, string name) =>
                 new($"city:{city.Id}:{id}", kind, city.Id, x, y, w, h, city.Owner, name);
 
-            if (city.Granary && Intersects(cx - 100, cy - 120, 120, 70))
+            if (city.Granary && city.PlacedStructures.All(s => s.Id != "granary") && Intersects(cx - 100, cy - 120, 120, 70))
                 yield return Part("granary", "granary", cx - 100, cy - 120, 120, 70,
                     ConstructionCatalog.ForProject(Project.Granary).Name);
-            if (city.Market && Intersects(cx + 100, cy - 120, 110, 90))
+            if (city.Market && city.PlacedStructures.All(s => s.Id != "market") && Intersects(cx + 100, cy - 120, 110, 90))
                 yield return Part("market", "market", cx + 100, cy - 120, 110, 90,
                     ConstructionCatalog.ForProject(Project.Market).Name);
             for (int i = 0; i < city.KitBuildings.Count; i++)
             {
                 double x = cx + i * 160, y = cy - 260;
-                if (Intersects(x, y, 100, 100))
+                if (city.PlacedStructures.All(s => s.Id != "heritage:" + city.KitBuildings[i]) && Intersects(x, y, 100, 100))
                     yield return Part($"heritage:{city.KitBuildings[i]}", "heritage", x, y, 100, 100,
                         CivilizationCatalog.Get(city.KitBuildings[i]).UniqueBuildingName);
             }
             for (int i = 0; i < city.Structures.Count; i++)
             {
                 var definition = ConstructionCatalog.Get(city.Structures[i]);
+                if (city.PlacedStructures.Any(s => s.Id == definition.Id)) continue;
                 double x = cx + i * 160, y = cy - 420;
                 if (Intersects(x, y, 130, 110))
                     yield return Part($"structure:{definition.Id}", "municipal", x, y, 130, 110, definition.Name);

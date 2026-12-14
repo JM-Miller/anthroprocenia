@@ -7,6 +7,8 @@ namespace Anthro.Client;
 
 internal sealed class ScrollFont : IDisposable
 {
+    private const int RasterResolution = 8;
+    private const int BodyRasterResolution = 16;
     private readonly FontSystem handwriting = new();
     private readonly FontSystem headings = new();
     private readonly FontSystem mapNames = new();
@@ -14,25 +16,29 @@ internal sealed class ScrollFont : IDisposable
 
     public ScrollFont(string directory)
     {
-        handwriting.AddFont(File.ReadAllBytes(Path.Combine(directory, "Kalam-Regular.ttf")));
+        byte[] handwrittenFace = File.ReadAllBytes(Path.Combine(directory, "Kalam-Regular.ttf"));
+        handwriting.AddFont(handwrittenFace);
         headings.AddFont(File.ReadAllBytes(Path.Combine(directory, "UncialAntiqua-Regular.ttf")));
+        headings.AddFont(handwrittenFace);
         mapNames.AddFont(File.ReadAllBytes(Path.Combine(directory, "Lato-Regular.ttf")));
     }
 
     private static string Inscription(string text) => text.Any(char.IsLower) ? text :
         CultureInfo.InvariantCulture.TextInfo.ToTitleCase(text.ToLowerInvariant());
 
-    private SpriteFontBase Font(int size, bool modern = false) => modern ? mapNames.GetFont(17) :
-        size >= 3 ? headings.GetFont(28) : handwriting.GetFont(size == 1 ? 17 : 23);
+    private SpriteFontBase Font(int size, bool modern = false, int resolution = RasterResolution) => modern ? mapNames.GetFont(17 * resolution) :
+        size >= 3 ? headings.GetFont(28 * resolution) : handwriting.GetFont((size == 1 ? 17 : 23) * resolution);
 
     public void Draw(SpriteBatch batch, string text, float x, float y, Color color, int size = 2, bool outline = false,
         float rotation = 0, Vector2? scale = null, bool gradientShadow = false, bool modern = false)
     {
         if (string.IsNullOrEmpty(text)) return;
-        var face = Font(size, modern);
         Vector2 drawScale = scale ?? Vector2.One;
         var offset = new Vector2(0, -(size == 3 ? 5 : size == 1 ? 4 : 7) * drawScale.Y);
         var position = new Vector2(x, y) + Vector2.Transform(offset, Matrix.CreateRotationZ(rotation));
+        int resolution = modern ? BodyRasterResolution : RasterResolution;
+        var face = Font(size, modern, resolution);
+        drawScale /= resolution;
         string inscription = Inscription(text);
         void Write(Vector2 point, Color shade) =>
             face.DrawText(batch, inscription, point, shade, rotation: rotation, scale: drawScale);
@@ -68,7 +74,17 @@ internal sealed class ScrollFont : IDisposable
         Write(position, tint * opacity);
     }
 
-    public float Width(string text, int size = 2, bool modern = false) => Font(size, modern).MeasureString(Inscription(text)).X;
+    public float Width(string text, int size = 2, bool modern = false)
+    {
+        int resolution = modern ? BodyRasterResolution : RasterResolution;
+        return Font(size, modern, resolution).MeasureString(Inscription(text)).X / resolution;
+    }
+
+    public float Height(int size = 2, bool modern = false)
+    {
+        int resolution = modern ? BodyRasterResolution : RasterResolution;
+        return Font(size, modern, resolution).MeasureString("Ag").Y / resolution;
+    }
 
     public void Wrapped(SpriteBatch batch, string text, int x, int y, int columns, Color color, int maxLines = 4)
     {

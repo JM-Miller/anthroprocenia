@@ -30,10 +30,14 @@ Era-qualified names disambiguate the two Austrian entries.
 
 Civilization progression nodes expose ALL incoming historical IDs through
 Prerequisites / Campaign.ProgressionPrerequisites for labels and line drawing.
-Their PrerequisiteGroups are EMPTY. Historical links never create research
-requirements or restrict mandatory playable succession. The player can choose
-any current-era kit and keeps all previously acquired arts and traditions.
-The UI must distinguish these informational edges from technology AND/OR locks.
+Their PrerequisiteGroups are EMPTY: lineage never creates research requirements.
+Campaign.CivilizationSuccessors filters outgoing recorded links to the current
+era; both player and AI may adopt only those successors. If none exists in the
+entered era, the current people persist until a later recorded branch appears.
+Previously acquired arts, settlements, companies and traditions are retained.
+Initial new-game selection remains unrestricted within the starting era.
+The UI distinguishes playable cultural/political branches from technology
+AND/OR locks; these are not claims about exclusive biological ancestry.
 
 IMPORTANT CHRONOLOGIES
 The fixed roster's era placements are gameplay categories and sometimes differ

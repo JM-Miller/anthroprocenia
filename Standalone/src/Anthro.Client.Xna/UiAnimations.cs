@@ -5,6 +5,7 @@ namespace Anthro.Client;
 
 public sealed partial class AnthroGame
 {
+    private const int UiRenderResolution = 2;
     private sealed class UiSurface : IDisposable
     {
         internal RenderTarget2D Current, Previous;
@@ -15,8 +16,8 @@ public sealed partial class AnthroGame
 
         internal UiSurface(GraphicsDevice device)
         {
-            Current = new(device, 1280, 900, false, SurfaceFormat.Color, DepthFormat.None, 0, RenderTargetUsage.PreserveContents);
-            Previous = new(device, 1280, 900, false, SurfaceFormat.Color, DepthFormat.None, 0, RenderTargetUsage.PreserveContents);
+            Current = new(device, 1280 * UiRenderResolution, 900 * UiRenderResolution, false, SurfaceFormat.Color, DepthFormat.None, 0, RenderTargetUsage.PreserveContents);
+            Previous = new(device, 1280 * UiRenderResolution, 900 * UiRenderResolution, false, SurfaceFormat.Color, DepthFormat.None, 0, RenderTargetUsage.PreserveContents);
         }
 
         internal void Prepare(string? key, float scrim)
@@ -98,7 +99,8 @@ public sealed partial class AnthroGame
             activeUiSurface = surface;
             Vector2 originalMouse = mouse;
             mouse = UiPoint(surface, mouse);
-            batch.Begin(samplerState: SamplerState.LinearClamp, rasterizerState: unclipped);
+            batch.Begin(samplerState: SamplerState.LinearClamp, rasterizerState: unclipped,
+                transformMatrix: Matrix.CreateScale(UiRenderResolution));
             draw();
             batch.End();
             activeUiSurface = null;
@@ -122,7 +124,8 @@ public sealed partial class AnthroGame
         {
             if (pose.Opacity <= 0) return;
             batch.Draw(texture, new Vector2(640, 450 + (float)pose.OffsetY), null,
-                Color.White * (float)pose.Opacity, 0, new Vector2(640, 450), (float)pose.Scale, SpriteEffects.None, 0);
+                Color.White * (float)pose.Opacity, 0, new Vector2(texture.Width / 2f, texture.Height / 2f),
+                (float)pose.Scale / UiRenderResolution, SpriteEffects.None, 0);
         }
         if (surface.HasPrevious) Composite(surface.Previous, surface.Exit.Pose);
         if (surface.HasImage) Composite(surface.Current, surface.Entrance.Pose);

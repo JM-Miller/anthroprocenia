@@ -1,4 +1,5 @@
 using System.Collections.ObjectModel;
+using System.Text;
 using System.Xml.Linq;
 using static Anthro.Core.XmlContent;
 
@@ -54,6 +55,25 @@ public static partial class GameContent
     private static readonly Lazy<MetadataContent> Default = new(() => Load());
     public static MetadataContent Metadata => Default.Value;
 
+    public static string DisplayName(string name)
+    {
+        if (!name.Contains('(') && !name.Contains(')')) return name;
+        var result = new StringBuilder(name.Length);
+        int depth = 0;
+        bool space = false;
+        foreach (char character in name)
+        {
+            if (character == '(') { depth++; continue; }
+            if (character == ')') { if (depth > 0) depth--; continue; }
+            if (depth > 0) continue;
+            if (char.IsWhiteSpace(character)) { space = result.Length > 0; continue; }
+            if (space) result.Append(' ');
+            space = false;
+            result.Append(character);
+        }
+        return result.ToString();
+    }
+
     public static void Validate()
     {
         _ = Metadata;
@@ -99,7 +119,7 @@ public static partial class GameContent
                 if (!ids.Add(civId)) throw Error(c, $"Duplicate civilization ID '{civId}'.");
                 if (Int(c, "EraId", 0, 8) != id) throw Error(c, "Civilization EraId must match its enclosing era.");
                 civs.Add(new(civId, Required(c, "Name"), id, Required(c, "AbilityName"),
-                    Required(c, "UniqueUnitName"), Required(c, "UniqueBuildingName"), Required(c, "TraditionName"),
+                    DisplayName(Required(c, "UniqueUnitName")), DisplayName(Required(c, "UniqueBuildingName")), DisplayName(Required(c, "TraditionName")),
                     ReadBonus(Child(c, "Ability")), ReadBonus(Child(c, "Unit")), ReadBonus(Child(c, "Building")),
                     ReadBonus(Child(c, "Tradition")), Required(c, "Provenance")));
             }
@@ -128,7 +148,7 @@ public static partial class GameContent
                 "ArmorPiercing CargoCapacity SupplyCapacity SupplyValue Sight CanBuild Region RequiredTechnology Cohort");
             string id = Required(row, "Id");
             if (!ids.Add(id)) throw Error(row, $"Duplicate unit ID '{id}'.");
-            result.Add(new(id, Required(row, "Name"), Int(row, "Era", 0, eraCount - 1),
+            result.Add(new(id, DisplayName(Required(row, "Name")), Int(row, "Era", 0, eraCount - 1),
                 Enum<UnitDomain>(row, "Domain"), Enum<UnitRole>(row, "Role"), Int(row, "Movement", 1),
                 Int(row, "Attack", 0), Int(row, "Defense", 0), Int(row, "Range", 0), Int(row, "WorkCost", 1),
                 Int(row, "Armor", 0), Int(row, "AntiMounted", 0), Int(row, "SiegeBonus", 0),
@@ -171,7 +191,7 @@ public static partial class GameContent
             Schema(row, "CivilizationId", "Name");
             string id = Required(row, "CivilizationId");
             if (!civilizations.ContainsKey(id)) throw Error(row, $"Unknown civilization '{id}'.");
-            if (!result.TryAdd(id, ReadNames(row, 3))) throw Error(row, $"Duplicate settlement list '{id}'.");
+            if (!result.TryAdd(id, ReadNames(row, 36))) throw Error(row, $"Duplicate settlement list '{id}'.");
         }
         Coverage(root, civilizations.Keys, result.Keys, "settlement lists");
         return MetadataContent.ReadOnly(result);

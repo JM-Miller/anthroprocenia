@@ -23,7 +23,7 @@ public sealed partial class Campaign
         return CommandResult.Ok($"Raise {definition.Name} for {StructureWorkCost(actor, structureId)} work.");
     }
 
-    public int StructureWorkCost(int actor, string structureId) =>
+    public decimal StructureWorkCost(int actor, string structureId) =>
         ScaleWork(actor, ConstructionCatalog.Get(structureId).WorkCost, false);
 
     public CommandResult QueueStructure(int actor, int cityId, string structureId)
@@ -38,6 +38,7 @@ public sealed partial class Campaign
         city.ProjectCivilizationId = "";
         city.ProjectEquipmentId = "";
         city.ProjectUnitTypeId = "";
+        city.ProjectSite = null;
         return CommandResult.Ok($"{city.Name} prepares {definition.Name}.");
     }
 
@@ -47,6 +48,8 @@ public sealed partial class Campaign
         Project.Structure => ConstructionCatalog.Get(city.ProjectStructureId).Name,
         Project.Granary or Project.Market => ConstructionCatalog.ForProject(city.Project).Name,
         Project.CivilizationBuilding => CivilizationCatalog.Get(city.ProjectCivilizationId).UniqueBuildingName,
+        Project.Guard => "Brawler",
+        Project.Founder => "Settler",
         _ => city.Project.ToString()
     };
 
@@ -58,7 +61,7 @@ public sealed partial class Campaign
         return bonus;
     }
 
-    internal static void ValidateConstruction(World world)
+    internal static void ValidateConstruction(World world, bool legacyResearch = false)
     {
         foreach (var city in world.Settlements)
         {
@@ -77,7 +80,7 @@ public sealed partial class Campaign
             if (city.Project == Project.Structure &&
                 (!ConstructionCatalog.TryGet(city.ProjectStructureId, out var project) ||
                     project.LegacyProject is not null || project.Era > world.Era || HasStructure(city, project) ||
-                    project.RequiredNode.Length > 0 && !world.Nations[city.Owner].Unlocks.Contains(project.RequiredNode) ||
+                    !legacyResearch && project.RequiredNode.Length > 0 && !world.Nations[city.Owner].Unlocks.Contains(project.RequiredNode) ||
                     project.RequiredStructures.Any(required => !HasStructure(city, ConstructionCatalog.Get(required))) ||
                     city.ProjectUnitTypeId.Length != 0 || city.ProjectEquipmentId.Length != 0 ||
                     city.ProjectCivilizationId.Length != 0))

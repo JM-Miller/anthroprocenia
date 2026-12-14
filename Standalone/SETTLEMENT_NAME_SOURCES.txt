@@ -8,16 +8,57 @@ slug algorithm. A startup coverage guard rejects missing, extra or repeated
 keys. Each returned list and the lookup dictionary are read-only wrappers over
 privately owned collections. Unknown IDs, including null, throw ArgumentException.
 
-Coverage: 252 civilizations across all 9 catalog eras; 1,593 ordered name
-entries (names shared between related lists count once per list). Every list
-has at least 3 entries; 232 lists have at least 6. All 252 have source/caveat
-entries below. Compilation and exhaustive ID/immutability/error checks were
-performed with only CivilizationCatalog.cs and SettlementNames.cs linked into
-an isolated validation executable, without building the parent core project.
+Coverage: 252 civilizations across all 9 catalog eras; 16,128 ordered name
+entries, exactly 64 per list. Each list is distinct ignoring case, diacritics
+and punctuation; names are at most 64 characters. Related kits can share names,
+but new founding avoids names anywhere on the current map, using that same
+comparison. All 252 historical lists have source/caveat entries below.
+
+Selection and compatibility
+---------------------------
+The first entry remains the previously curated seat or archaeological center.
+It is the fixed first settlement name only when precisely one campaign nation
+has that CivilizationId, and only while that name is globally unused. Duplicate
+kit detection includes nations that have not founded yet. Duplicate-kit capitals,
+ordinary settlements, and blocked fixed seats draw from a deterministic ranking
+of the full remaining pool, keyed by the campaign seed, owner and civilization
+ID. This is random sampling without replacement, not historical-list order;
+no shared/unseeded random generator or additional saved random state is used.
+
+After every supplied name is occupied, fictional regional variants are tried,
+then bounded ordinal offshoots. Neither a variant nor its suffix is an attested
+additional historical settlement. Existing names are not changed merely because
+the pool grows or because random selection or accent/punctuation matching changes.
+The existing load-time repair of exact case-insensitive duplicates is retained;
+otherwise legacy names and chronology remain unchanged. Legacy auxiliary peoples
+retain their own existing historical name pool ahead of the kit pool.
 
 Editorial rules
 ---------------
-These are attested toponyms, not procedurally generated personal/city names.
+The December 2026 expansion adds 156 attested names to opening archaeological,
+Egyptian, Sumerian, Shang/Zhou, Mauryan, Greek/Roman, Han/Tang/Ming, Byzantine,
+Inca, Mughal, French, Ottoman, British and United States lists. The same source
+families and chronological caveats below apply. Examples include Girsu/Adab,
+Banawali/Surkotada, Pompeii/Brundisium, Ollantaytambo/Pisac and Boston/Seattle.
+This does not assert that later cities existed in 4400 BCE. Founding skips names
+already used anywhere on the current map; exhausted pools receive explicitly
+fictional regional or ordinal offshoots.
+
+The 1,749 previously curated historical/site toponyms remain unchanged.
+54 additional distinct historical/site/community labels were reused from the
+original mod's local source pools (see the provenance register below), bringing
+the historical/site portion to 1,803 entries. These are not all contemporaneous
+urban settlements: existing archaeological, political and period caveats apply.
+User-approved fictional regional offshoots (Upper, Lower, New, Old, Coastal,
+River and similar qualifiers on those bases) complete each list to 64 names:
+14,325 explicitly generated entries in total.
+They are NOT historical attestations or reconstructed prehistoric settlement names.
+XML comments identify the fictional additions. Regenerate/check them with
+python tools\expand-settlement-names.py [--check].
+The historical/site entries precede the fictional-additions comment in each XML
+list; the first name is preserved throughout regeneration. The register and
+generator distinguish source-derived labels from fictional qualified names.
+The historical entries described below are attested toponyms.
 For states, known seats and major political centers precede other important
 towns, then smaller settlements. Several successive seats can appear first;
 this is not a claim that every one was simultaneously a capital. For cultures
@@ -60,8 +101,46 @@ alternative spelling. General encyclopedic articles' bibliographies provide
 further documentation; excavation/heritage publications are preferred for
 unusual archaeological assignments. Public searches were used to check
 especially ambiguous groups. No private source code was sent to a website.
-The smaller lists deliberately avoid padding with legendary capitals,
+Historical portions deliberately avoid padding with legendary capitals,
 unrelated famous cities, synonyms for the same town, or uncertain inventions.
+When the reliable source pool cannot cover 64 names, openly fictional offshoots
+fill the gap rather than pretending to reconstruct lost ancient town names.
+
+LOCAL SOURCE-POOL ADDITIONS (54 LABELS)
+-------------------------------------
+Source: original repository tools\civilizations.json and
+tools\civilizations-{antiquity,exploration,modern}-additions.json; also emitted
+in anthroprocenia\text\en_us\Civilizations.xml as localized CITY entries.
+Those files were inspected locally only; no private source was transmitted.
+Reviewed additions are embedded in tools\expand-settlement-names.py so ordinary
+standalone regeneration does not depend on the original mod or a network.
+The original eight-name pools do NOT establish 64 historical names per kit.
+Pure regions, speculative reconstructions and aliases of existing towns were
+excluded. Modern community names and excavated site labels remain explicitly
+modern labels, not reconstructed ancient names. Relevant per-kit sources and
+chronological caveats below remain applicable.
+
+e0-caralans: Chupacigarro, Allpacoto (Caral-Supe archaeological sites).
+e1-gaels: Clogher, Dunadd (later royal/ecclesiastical sites).
+e1-nordic: Hodde, Grontoft, Uppakra, Gudme (modern archaeological site labels).
+e2-eire: Kells, Derry, Dublin, Cork, Kilkenny, Galway (later medieval centers;
+  ports can have Norse/Anglo-Norman foundations).
+e2-belgae: Bibrax, Pommiers, Titelberg, Gournay, Saint-Maur (regional sites;
+  names and cultural attributions have the existing northern-Gaul caveats).
+e3-picts: Tap o' Noth, Dunnicaer (modern labels for archaeological sites).
+e4-javanese: Dieng, Prambanan, Mantyasih, Wwatan (religious/inscriptional sites
+  and historical seats; not four simultaneous capitals).
+e4-rus: Suzdal; e4-franks: Worms; e4-lombards: Salerno.
+e4-papacy: Bologna, Ravenna, Ancona (control varied through time).
+e5-pueblo: Jemez, Cochiti, Ohkay Owingeh (distinct living Pueblo communities).
+e5-innu: Mani-utenam, Essipit, Nutashkuan (modern Innu community labels).
+e5-ayutthaya: Sukhothai, Mergui (changing subordinate/territorial relationships).
+e5-timurids: Kabul.
+e6-apache: Ojo Caliente, Bylas, Camp Verde (historic homelands/community labels;
+  not cities of a unified Apache empire).
+e6-inuit: Iqaluit, Pangnirtung, Igloolik, Kinngait, Arviat, Kugluktuk, Naujaat,
+  Ulukhaktok (modern community labels, not nominal-era founding dates).
+e6-dutch: Haarlem, Hoorn, Enkhuizen (historical northern Low Countries towns).
 
 ERA 0 -- Early Ancient Era (catalog placement retained)
 ------------------------------------------------------

@@ -1,0 +1,24 @@
+{
+  "dataset": "Native Land Digital full GeoJSON polygons",
+  "retrieved": "2026-12-13",
+  "files": [
+    {"path": "Standalone/art-source/historical-extents/cultural/native-land-territories.geojson", "sha256": "1A907C358C5C01CAA2CDF25A9E08C1D48A206FF7145A9980FD1B5CB35425AA09", "source_url": "https://native-land.ca/api/polygons/geojson/territories", "features": 2057},
+    {"path": "Standalone/art-source/historical-extents/cultural/native-land-languages.geojson", "sha256": "34D14564617819F0693A2278D59EEC6419F4154EA02E8D904DD1BF09D8A5026C", "source_url": "https://native-land.ca/api/polygons/geojson/languages", "features": 1473}
+  ],
+  "mapping_file": "Standalone/art-source/historical-extents/cultural/mappings.json",
+  "license": "CC0 as stated by the publisher (credit 'Native Land Digital' requested)",
+  "license_url": "https://api-docs.native-land.ca/about-and-disclaimers",
+  "download_docs_url": "https://api-docs.native-land.ca/full-geojsons.md",
+  "disclaimer_url": "https://native-land.ca/about/what-we-map",
+  "disclaimer": "Publisher states the maps are not official, not legal or official boundaries, are constantly changing, and are not meant for academic or legal use.",
+  "temporal_status": "UNDATED cultural range (living-nation / traditional territory). Not era-specific, not a peak-extent claim, not a state border.",
+  "feature_properties": ["id","Slug","Name","color","description"],
+  "excluded_and_why": {
+    "Marajoara": "Feature 4171 has no description or sources on its listing page; cannot verify ancestral culture vs modern community.",
+    "Inuit/Tuniit/Thule": "Feature 444 Inuit Nunangat is a Canadian Inuit land-claim region (Nunavut, Nunavik, Nunatsiavut, Inuvialuit) and is not mapped to Inuit, Tuniit or Thule.",
+    "Algonquians": "Only Algonquin (single nation) exists, not the family.",
+    "Athabaskans/Na-Dene": "Only individual Dene features exist; no whole-kit feature.",
+    "Northwest Tribes, Xingu, Oceti Sakowin": "Only individual peoples/subsets (Haida, Tlingit, Nuxalk; Asurini of the Xingu; Eastern/Western Dakota) exist.",
+    "Ancestral Pueblo, Caralans, Plano, Tuniit, Jomon, Harrapans, Millarense, Artenacians, Nok, Lapita, Gaels, Nordic, Etruscans, Iberians, Adena, Hopewell, Mississippians, Thule, Bedouins, Kurds": "No qualifying polygons in this dataset or any other openly downloadable source found."
+  }
+}

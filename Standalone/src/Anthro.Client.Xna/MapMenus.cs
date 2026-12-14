@@ -8,21 +8,21 @@ public sealed partial class AnthroGame
     private static readonly (string Key, string Name, bool Default)[] MapLayers =
     [
         ("territory", "Territory", true), ("borders", "Borders", true),
-        ("allianceColors", "Alliance colors", true), ("treaties", "Diplomatic treaties", false),
-        ("occupationStripes", "Occupation stripes", true), ("regionBorders", "Continent boundaries", false),
-        ("regionBoundaries", "Region boundaries", false), ("fog", "Fog of war", true),
+        ("allianceColors", "Alliance colors", true), ("treaties", "Diplomatic treaties", true),
+        ("occupationStripes", "Occupation stripes", true), ("regionBorders", "Continent boundaries", true),
+        ("regionBoundaries", "Region boundaries", true),
         ("fogFootprint", "Revealed terrain", true), ("countryLabels", "Civilization names", true),
         ("civIcons", "Civilization icons", true), ("settlements", "Settlements", true),
         ("naturalFeatures", "Natural features", true), ("labelArches", "Country/geographic text arching", true),
         ("buildingDots", "Building dots/squares", true), ("units", "Units", true),
         ("unitDots", "Unit dots/triangles", true), ("previousMovement", "Unit previous movement arrows", true),
         ("wonders", "Wonders", true), ("resources", "Resources", true),
-        ("tradeRoutes", "Trade routes", false), ("regionNames", "Region names", false),
-        ("regionLabels", "Subregion names", false), ("islandNames", "Island names", false),
-        ("waterNames", "Body of water names", false), ("mountainNames", "Mountain range names", false),
-        ("riverNames", "River names", false), ("warNames", "War names", true),
+        ("tradeRoutes", "Trade routes", true), ("regionNames", "Region names", true),
+        ("regionLabels", "Subregion names", true), ("islandNames", "Island names", true),
+        ("waterNames", "Body of water names", true), ("mountainNames", "Mountain range names", true),
+        ("riverNames", "River names", true), ("warNames", "War names", true),
         ("rivers", "Rivers", true), ("roads", "Roads", true),
-        ("buildingLabels", "Building and improvement names", false), ("townLabels", "Townscape names", true),
+        ("buildingLabels", "Building and improvement names", true), ("townLabels", "Townscape names", true),
         ("disasters", "Disasters", true), ("townRoofs", "Townscape buildings", true),
         ("townDecorations", "Townscape decorations", true), ("townGround", "Townscape parks and fields", true),
         ("townWalls", "Townscape walls", true), ("townWaterfront", "Townscape quays", true),
@@ -41,7 +41,11 @@ public sealed partial class AnthroGame
     private int chronicleSpeed = 1;
     private bool mapChrome = true;
     private bool MapOverlay => hasCampaign && screen is not (Screen.World or Screen.Title);
-    private bool Layer(string key) => settings.MapLayers.TryGetValue(key, out bool value) ? value :
+    private bool Layer(string key) => screen == Screen.SwitchCivilization && key == "fog" ? false :
+        screen == Screen.SwitchCivilization && key is "territory" or "borders" or "countryLabels" or "labelArches" ? true :
+        screen == Screen.SwitchCivilization && key is "treaties" or "tradeRoutes" or "warNames" or "fogFootprint" ? false :
+        key == "fog" ? View.FogOfWarEnabled :
+        settings.MapLayers.TryGetValue(key, out bool value) ? value :
         MapLayers.First(p => p.Key == key).Default;
 
     private void ToggleLayer(string key)
@@ -56,7 +60,7 @@ public sealed partial class AnthroGame
 
     private void OpenContact(int owner)
     {
-        if (owner == 0) return;
+        if (!Campaign.HasMet(View, owner)) return;
         contactNation = owner;
         OpenScreen(Screen.Diplomacy);
     }
@@ -133,7 +137,7 @@ public sealed partial class AnthroGame
             Add(362, 704, 274, "RESTORE LAYER DEFAULTS", () =>
             {
                 settings.MapLayers.Clear();
-                settings.ShowGrid = false;
+                settings.ShowGrid = true;
                 settings.DetailGrid = true;
                 terrainWorld = null;
                 // optionalAudio.PlayEffect(AudioCue.Select);
@@ -212,7 +216,8 @@ public sealed partial class AnthroGame
         }
         else if (screen == Screen.Diplomacy)
         {
-            var peoples = View.Nations.Where(n => n.Id != 0).ToArray();
+            var peoples = View.Nations.Where(n => Campaign.HasMet(View, n.Id)).ToArray();
+            if (!peoples.Any(n => n.Id == contactNation)) contactNation = -1;
             var viewport = new Rectangle(80, 225, 394, 425);
             double offset = PaneScrollbar("diplomatic-contacts", VerticalScrollTrack(viewport),
                 viewport, peoples.Length == 0 ? 0 : (peoples.Length - 1) * 48 + 40);
@@ -226,37 +231,41 @@ public sealed partial class AnthroGame
                         if (contactNation == nation.Id) return;
                         contactNation = nation.Id;
                         // optionalAudio.PlayEffect(AudioCue.Select);
-                    }, Clip: viewport, Description:
+                    }, Clip: viewport, IconName: CivilizationIconKey(nation), Description:
                         $"Open the diplomatic record for {nation.Name}, showing relations, gifts, holds and companies. Selecting this people does not propose a treaty or declare war."));
             }
+            if (Live && campaign.State.DiplomaticProposals.Count > 0)
+                Add(80, 680, 394, $"COURIER OFFERS ({campaign.State.DiplomaticProposals.Count})", OpenDiplomaticInbox,
+                    description: "Hear incoming treaty and cooperative endeavor proposals. Accept or decline each offer.");
             if (contactNation < 1 || contactNation >= View.Nations.Count) return;
             bool canPropose = Live && campaign.State.Winner is null && !campaign.State.AwaitingCivilization;
             string audience = View.Nations[contactNation].Name;
-            Add(550, 546, 280, "OFFER PEACE", () => Act(campaign.ProposeTreaty(0, contactNation, DiplomaticTreaty.Peace)), canPropose,
-                description: $"Ask {audience} to end hostilities. They may refuse; further proposals must wait for the next diplomatic audience.");
+            Add(550, 566, 280, "NEGOTIATE TREATY", () => OpenDeal(), canPropose,
+                description: $"Negotiate assets, peace, passage, trade, alliance, submission or entry into an ongoing war with {audience}.");
             int targetNation = contactNation;
             if (View.Nations[contactNation].OverlordId == 0)
-                Add(850, 546, 280, "RELEASE SUBJECT", () =>
+                Add(850, 622, 280, "RELEASE SUBJECT", () =>
                     ConfirmDiplomaticAction("RELEASE THIS SUBJECT FROM ITS OATH?", () => Act(campaign.ReleaseSubject(0, targetNation))),
                     Live && campaign.CanReleaseSubject(0, contactNation).Success,
                     description: $"Release {audience} from your overlordship. Their independent colors return; existing treaties remain in force.");
             else if (View.Nations[0].OverlordId == contactNation)
-                Add(850, 546, 280, "DEMAND INDEPENDENCE", () => OpenOathNegotiation(true), canPropose,
+                Add(850, 622, 280, "DEMAND INDEPENDENCE", () => OpenOathNegotiation(true), canPropose,
                     description: "Open an audience with a bound independence term and a gold concession. Submitting requires confirmation; canceling never starts a war.");
-            else
-                Add(850, 546, 280, "PROPOSE ALLIANCE", () => Act(campaign.ProposeTreaty(0, targetNation, DiplomaticTreaty.Alliance)), canPropose,
-                    description: $"Ask {audience} to unite their banners with yours. Acceptance depends on relative strength and this audience; an existing agreement cannot be proposed again.");
-            Add(550, 602, 280, "OFFER TRADE ACCORD", () => Act(campaign.ProposeTreaty(0, contactNation, DiplomaticTreaty.Trade)), canPropose,
-                description: $"Ask {audience} for trade. Both peoples need capitals and free trade-route capacity, and the proposal may be refused.");
-            Add(850, 602, 280, "DECLARE WAR", () => Act(campaign.ProposeTreaty(0, contactNation, DiplomaticTreaty.War)), canPropose,
+            var peaceLegal = campaign.CanProposeDealTerm(0, contactNation, new TreatyDeal(), DealTreatyTerm.Peace);
+            Add(850, 566, 280, "PROPOSE PEACE TERMS", () => OpenDeal(peace: true), canPropose && peaceLegal.Success,
+                description: $"Open an audience to quench the present war with negotiated concessions. {peaceLegal.Message}");
+            Add(550, 622, 280, "ENDEAVORS", () => { diplomaticInbox = false; OpenScreen(Screen.Endeavors); }, canPropose,
+                description: "Inspect cooperative and covert diplomatic endeavors and their costs.");
+            Add(850, 678, 280, "DECLARE WAR", () => ConfirmDiplomaticAction("DECLARE WAR?", () =>
+                Act(campaign.ProposeTreaty(0, targetNation, DiplomaticTreaty.War))), canPropose,
                 description: $"Begin hostilities with {audience}, ending peaceful agreements between your peoples. Their acceptance is not required.");
             if (View.Nations[contactNation].OverlordId != 0 && View.Nations[0].OverlordId != contactNation)
-                Add(550, 658, 580, "NEGOTIATE SUBMISSION", () => OpenOathNegotiation(), canPropose,
-                    description: "Choose either ruler's submission and a gold concession. Both realms must retain holds and remain independent; an oath is enacted only after acceptance.");
-            var capital = View.Settlements.FirstOrDefault(c => c.Owner == contactNation);
-            var company = View.Units.FirstOrDefault(u => u.Owner == contactNation);
+                Add(850, 622, 280, "NEGOTIATE SUBMISSION", () => OpenDeal(), canPropose,
+                    description: "Choose either council's submission among the treaty terms, with specific concessions. Both realms must retain holds and remain independent; an oath is enacted only after acceptance.");
+            var capital = View.Settlements.FirstOrDefault(c => c.Owner == contactNation && Campaign.IsExplored(View, c.Plot));
+            var company = View.Units.FirstOrDefault(u => u.Owner == contactNation && Campaign.IsExplored(View, u.Plot));
             if (capital is not null || company is not null)
-                Add(550, 710, 280, "LOCATE THEIR BANNERS", () =>
+                Add(550, 678, 280, "LOCATE THEIR BANNERS", () =>
                 {
                     int plot = capital?.Plot ?? company!.Plot;
                     OpenScreen(Screen.World);
@@ -308,23 +317,28 @@ public sealed partial class AnthroGame
         else if (screen == Screen.Diplomacy && contactNation > 0 && contactNation < View.Nations.Count)
         {
             var nation = View.Nations[contactNation];
-            font.Wrapped(batch, nation.Name, 550, 240, 40, Ink, 2);
+            if (nation.CivilizationId.Length > 0)
+                DrawCivilizationBackground(nation.CivilizationId, new Rectangle(540, 228, 660, 188), BannerColor(nation.Id));
+            font.Draw(batch, FitText(nation.Name, 620, 1), 550, 427, Light, 1);
             string status = Campaign.AreAllied(View, 0, nation.Id) ? "ALLIED BANNERS" :
                 Campaign.AreHostile(View, 0, nation.Id) ? "HOSTILE FRONTIERS" : "AT PEACE";
-            font.Draw(batch, status, 550, 312, Campaign.AreHostile(View, 0, nation.Id) ? Red : Teal);
+            font.Draw(batch, status, 550, 450, Campaign.AreHostile(View, 0, nation.Id) ? Red : Teal, 1);
             var kit = nation.CivilizationId.Length == 0 ? null : CivilizationCatalog.Get(nation.CivilizationId);
             if (kit is not null)
             {
-                font.Draw(batch, kit.Name + "  /  " + CivilizationCatalog.Eras[kit.EraId].Name, 550, 355, Ink, 1);
-                font.Wrapped(batch, kit.AbilityName + ": " + Campaign.DescribeBonus(kit.Ability), 550, 385, 65, Ink, 3);
+                font.Draw(batch, FitText(kit.Name + " / " + CivilizationCatalog.Eras[kit.EraId].Name, 630, 1), 550, 474, Ink, 1);
+                font.Wrapped(batch, kit.AbilityName + ": " + Campaign.DescribeBonus(kit.Ability), 550, 748, 52, Light, 2);
             }
             font.Draw(batch, $"HOLDS {View.Settlements.Count(c => c.Owner == nation.Id)}  |  COMPANIES " +
-                $"{View.Units.Count(u => u.Owner == nation.Id)}", 550, 465, Ink, 1);
+                $"{View.Units.Count(u => u.Owner == nation.Id)}", 550, 498, Ink, 1);
             string standing = nation.OverlordId is int ruler ? $"SUBJECT OF {View.Nations[ruler].Name}" :
                 View.Nations[0].OverlordId == nation.Id ? "YOUR OVERLORD" :
                 Campaign.HasTrade(View, 0, nation.Id) ? "TRADE ACCORD IN FORCE" : "NO TRADE ACCORD";
             font.Draw(batch, FitText(standing, 580, 1),
-                550, 495, Muted, 1);
+                550, 521, Muted, 1);
+            font.Draw(batch, (Campaign.HasMilitaryAccess(View, 0, nation.Id) ? "OPEN BORDERS" : "BORDERS CLOSED") +
+                (nation.LeaderVacantUntil > View.Turn ? " / COUNCIL SUCCESSION" : ""),
+                550, 543, Campaign.HasMilitaryAccess(View, 0, nation.Id) ? Teal : Muted, 1);
         }
         if (messageError) font.Wrapped(batch, message, 550, 816, 65, Red, 2);
     }

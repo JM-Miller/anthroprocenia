@@ -1,0 +1,51 @@
+ANTHROPROCENIA - ADDING AUDIO AND 3D
+==================================
+
+AUDIO
+-----
+From Standalone, once: python -m pip install -r .\tools\requirements-audio.txt
+Put MP3/WAV recordings in these input folders (OGG is accepted too):
+    sound\music\MainMenu
+    sound\music\EarlyAncient
+    sound\music\LateAncient
+    sound\music\EarlyClassical
+    sound\music\LateClassical
+    sound\music\EarlyMedieval
+    sound\music\LateMedieval
+    sound\music\EarlyModern
+    sound\music\LateModern
+    sound\music\EarlyContemporary
+    sound\sfx\Major   (button/confirmation/outcome)
+    sound\sfx\Minor   (hover/selection/scroll)
+    sound\sfx\Panel   (panels/screen transitions)
+Run .\convert-audio.bat, then publish.ps1 (or rebuild for source testing).
+The converter preserves originals and prepares 44.1-kHz stereo Vorbis OGG music
+and PCM16 WAV effects under src\Anthro.Client.Xna\Content\Audio. No XNB is needed
+for this DesktopGL player's Song.FromUri / SoundEffect.FromStream loading.
+Names sort into looping music playlists and rotating effect variations.
+Use distinct basenames within each folder: a same-named MP3 and WAV cannot both
+become the same output. Original loose files remain supported; loose music named
+<Era>EraMusic* or <Era>EraBgMusic* is routed into its era playlist automatically.
+Publishing converts/copies recordings; keep the complete dist\win-x64 folder.
+Later-era scores are optional: absent ones use the supplied Early Ancient score
+with an explicit diagnostic. Add era recordings to enable automatic era selection.
+Supplied Early Ancient, Late Ancient and Late Classical music is now included.
+Menu music starts before artwork loading and the initial studio splash,
+stays through menus/setup/loading,
+and changes only when the map is displayed. Campaign overlays keep campaign music.
+Assets\AudioCatalog.json selects shared cue folders; only licensed/original audio
+should be redistributed. Optional --source and --output accept other library roots.
+
+3D (SHORT VERSION)
+------------------
+Using MonoGame Content Builder for DesktopGL, compile owned FBX models with
+ModelProcessor, include dependent textures, and copy all XNB outputs to:
+    src\Anthro.Client.Xna\Content\Models\Leaders\Aurelian\leader.xnb
+    src\Anthro.Client.Xna\Content\Models\LeaderBackgrounds\Aurelian\courtyard.xnb
+Enable the code block in OptionalPresentation.cs and its load/draw hooks in
+AnthroGame.cs; adjust camera/scale and the scene condition. Rebuild/publish.
+The example supports rigid BasicEffect models only. Skinned animation needs a
+custom content processor/animation player with bone transforms; custom shaders
+need a matching DesktopGL EffectProcessor output and replacement material code.
+Supply animation clips/textures with the model, rather than assuming they load
+automatically. No animated-model or custom-shader runtime is implemented here.

@@ -9,12 +9,15 @@ public sealed partial class Campaign
         if (!State.ValidPlot(target) || !State.Neighbors(unit.Plot).Contains(target))
             return CommandResult.Fail("Choose an adjacent hex.");
         if (!UnitDomainAllows(unit, target)) return CommandResult.Fail("This hex is outside the company's movement domain.");
+        if (!CanEnterTerritory(State, actor, target))
+            return CommandResult.Fail("Negotiate Open Borders before entering this people's territory.");
         int cost = UnitMoveCost(unit, target);
         if (unit.Moves < cost) return CommandResult.Fail("Insufficient movement.");
-        bool enemy = State.Units.Any(u => u.TransportId is null && AreHostile(State, actor, u.Owner) && u.Plot == target) ||
-            State.Settlements.Any(c => AreHostile(State, actor, c.Owner) && c.Plot == target);
+        bool enemy = State.Units.Any(u => u.TransportId is null && u.Plot == target && AreHostile(State, actor, u.Owner)) ||
+            State.Settlements.Any(c => (c.Plot == target || SettlementDefendsPlot(c, target)) &&
+                AreHostile(State, actor, c.Owner));
         if (enemy && !FightingUnit(unit)) return CommandResult.Fail("Civilian companies cannot attack.");
-        if (!enemy && State.Units.Any(u => u.TransportId is null && !AreHostile(State, actor, u.Owner) && u.Plot == target && SameCompany(u, unit)))
+        if (!enemy && State.Units.Any(u => u.TransportId is null && u.Plot == target && SameCompany(u, unit) && !AreHostile(State, actor, u.Owner)))
             return CommandResult.Fail("A company of this kind already occupies that hex.");
         return CommandResult.Ok("March or attack.");
     }
@@ -30,6 +33,8 @@ public sealed partial class Campaign
         if (unit.Moves < 1) return CommandResult.Fail("The Founders must rest until the next turn.");
         if (!State.Tiles[unit.Plot].IsLand || State.Settlements.Any(c => State.Distance(c.Plot, unit.Plot) < 3))
             return CommandResult.Fail("Found at least three hexes from every existing settlement.");
+        if (State.SystemsEnabled && TerritoryOwner(State, unit.Plot) is int owner && owner >= 0 && owner != actor)
+            return CommandResult.Fail("A settlement cannot be founded within another people's territory.");
         if (State.Settlements.Count(c => c.Owner == actor) >= 3)
             return CommandResult.Fail("Three settlements already answer your banners.");
         return CommandResult.Ok("Found a settlement.");
@@ -51,6 +56,9 @@ public sealed partial class Campaign
         if (project == Project.CivilizationBuilding && (State.Nations[actor].CivilizationId.Length == 0 ||
             city.KitBuildings.Contains(State.Nations[actor].CivilizationId)))
             return CommandResult.Fail("This settlement already holds that heritage building, or has no such tradition.");
+        if (project == Project.CivilizationBuilding && HasProgression(actor) &&
+            !ProgressionCompleted(actor, $"civic-{CivilizationCatalog.Get(State.Nations[actor].CivilizationId).EraId}-0"))
+            return CommandResult.Fail("Learn your people's founding civic before raising its heritage building.");
         return CommandResult.Ok("Choose this work.");
     }
 
@@ -63,7 +71,7 @@ public sealed partial class Campaign
         if (city.Project == Project.Founder && city.Population < 2)
             return CommandResult.Fail("Founders require at least two population.");
         if (!CanSpawn(city)) return CommandResult.Fail("Move the existing company away before commissioning another.");
-        int price = Math.Max(0, ProjectCost(city) - city.Production) * 4;
+        int price = PurchaseCost(city);
         if (State.Nations[actor].Gold < price) return CommandResult.Fail("The treasury cannot cover this commission.");
         return CommandResult.Ok($"Commission for {price} gold.");
     }
@@ -87,6 +95,7 @@ public sealed partial class Campaign
         if (!CanAct(actor) || unit is null || unit.TransportId is not null || unit.Moves == 0)
             return CommandResult.Fail("This company cannot receive another order this turn.");
         unit.Moves = 0;
+        unit.StandingOrder = UnitStandingOrder.None;
         return CommandResult.Ok("The company rests until the next turn.");
     }
 }

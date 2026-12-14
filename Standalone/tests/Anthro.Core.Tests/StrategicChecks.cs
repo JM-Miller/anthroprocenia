@@ -37,11 +37,11 @@ public static class StrategicChecks
         var costs = Fixture();
         var city = costs.State.Settlements[0];
         costs.Queue(0, city.Id, Project.Granary);
-        check(costs.ProjectCost(city) == 40, "Ordinary production costs are fourfold.");
+        check(costs.ProjectCost(city) == .4m, "Ordinary production work is discounted a hundredfold.");
         costs.Queue(0, city.Id, Project.Founder);
-        int firstCost = costs.ProjectCost(city);
+        decimal firstCost = costs.ProjectCost(city);
         costs.State.Settlements.Add(new Settlement { Id = costs.State.NextId++, Owner = 0, Plot = 0 });
-        check(costs.ProjectCost(city) == firstCost * 2 && firstCost == 112,
+        check(costs.ProjectCost(city) == firstCost * 2 && firstCost == 1.12m,
             "Founders cost eightfold and escalate with owned settlements.");
         city.Production = 10; city.ProductionRemainder = 2519;
         costs.QueueUnitType(0, city.Id, "roster-1-0-0");
@@ -102,7 +102,7 @@ public static class StrategicChecks
         check(army.Health < 100 && !attrition.State.Units.Contains(ration), "Finite food cannot absorb unlimited losses.");
         var firstRound = Fixture(); firstRound.State.Settlements.Clear();
         var grace = Add(firstRound, "roster-1-0-0", 30);
-        firstRound.EndTurn();
+        TurnOrders.End(firstRound);
         check(grace.Health == 100 && grace.LastAttritionTurn == 1 && firstRound.State.Turn == 2,
             "First EndTurn resolves round one attrition before incrementing the calendar turn.");
         var emptySupply = Fixture(); emptySupply.State.Settlements.Clear(); emptySupply.State.Turn = 2;
@@ -204,8 +204,8 @@ public static class StrategicChecks
                 RoundTrip(diplomacy);
                 diplomacy.State.Settlements.Single(c => c.Owner == 1).Population = 20;
                 diplomacy.State.Settlements.Single(c => c.Owner == 0).Project = Project.None;
-                diplomacy.EndTurn();
-                diplomacy.EndTurn();
+                TurnOrders.End(diplomacy);
+                TurnOrders.End(diplomacy);
                 check(diplomacy.State.Nations[1].LastTributeTurn == 2 &&
                     diplomacy.State.Nations[1].TributeRemainders.Any(r => r > 0),
                     "Tribute saves once-per-round receipts and carries fractional yields.");

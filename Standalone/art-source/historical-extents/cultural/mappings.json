@@ -1,0 +1,16 @@
+[
+  {"id":"e2-caddo","file":"native-land-territories.geojson","feature_ids":[965],"source_names":["Caddo"],"note":"Undated cultural range from Native Land Digital; not era-specific, no peak claim."},
+  {"id":"e4-aymara","file":"native-land-territories.geojson","feature_ids":[871],"source_names":["Aymara"],"note":"Undated cultural range; not era-specific, no peak claim."},
+  {"id":"e5-seminole","file":"native-land-territories.geojson","feature_ids":[253],"source_names":["Seminole"],"note":"Undated cultural range; Oklahoma and reservation features deliberately excluded."},
+  {"id":"e5-pueblo","file":"native-land-territories.geojson","feature_ids":[834],"source_names":["Pueblos"],"note":"Undated collective Pueblos range; Hopi/Zuni/Taos subsets not added. Listing page gives no description of the shape, so identity rests on the feature name."},
+  {"id":"e5-muscogee","file":"native-land-territories.geojson","feature_ids":[789],"source_names":["Mvskoke (Muscogee)"],"note":"Undated cultural range; Oklahoma feature excluded."},
+  {"id":"e5-innu","file":"native-land-territories.geojson","feature_ids":[855],"source_names":["Nitassinan (Innu)"],"note":"Undated Innu homeland range; per-community language features excluded."},
+  {"id":"e4-dine","file":"native-land-territories.geojson","feature_ids":[360],"source_names":["Din\u00e9 Bik\u00e9yah"],"note":"Undated cultural range (slug 'navajo'); not era-specific."},
+  {"id":"e5-cherokee","file":"native-land-territories.geojson","feature_ids":[222],"source_names":["\u13e3\u13b3\u13ab\u13ea\u13d8\u13f1 Tsalaguwetiyi (Cherokee, East)"],"note":"Undated traditional (eastern) Cherokee range; Cherokee (Oklahoma) administrative feature excluded."},
+  {"id":"e5-kainenkehaka","file":"native-land-territories.geojson","feature_ids":[145],"source_names":["Kanien\u02bckeh\u00e1\ua789ka (Mohawk)"],"note":"Undated cultural range."},
+  {"id":"e6-comanche","file":"native-land-territories.geojson","feature_ids":[526],"source_names":["N\u0289m\u0289n\u0289\u0289 Sookobit\u0289 (Comanche)"],"note":"Undated cultural range; Kiowa-Comanche-Apache (Oklahoma) excluded."},
+  {"id":"e6-haudenosaunee","file":"native-land-territories.geojson","feature_ids":[1003],"source_names":["Ho-de-no-sau-nee-ga (Haudenosaunee)"],"note":"Undated confederacy-area cultural range (slug haudenosauneega-confederacy); not a state-border claim."},
+  {"id":"e4-taino","file":"native-land-territories.geojson","feature_ids":[400],"source_names":["Ta\u00edno"],"note":"Undated cultural range; Boriken Taino (Puerto Rico subset) excluded."},
+  {"id":"e6-apache","file":"native-land-territories.geojson","feature_ids":[414,891,2878,854,2711],"source_names":["Chiricahua Apache","Mescalero Apache","Jicarilla Apache","Ndee/Nn\u0113\u0113: (Western Apache)","Nd\u00e9 K\u00f3nits\u0105\u0105\u00ed\u00ed Gok\u00edyaa (Lipan Apache)"],"note":"Union of individually labeled Apache groups only; Kiowa Apache, Plains Apache, Navajo and reservation/administrative features (San Carlos, White Mountain, Yavapai-Apache, Oklahoma) excluded, so coverage is incomplete. Undated."},
+  {"id":"e4-lakota","file":"native-land-languages.geojson","feature_ids":[2136],"source_names":["Lak\u021f\u00f3tiyapi (Lakota)"],"note":"Lakota LANGUAGE layer (no Lakota territory feature exists); Dakota features not included. Undated."}
+]

@@ -273,10 +273,10 @@ public static class ExpandedUnitChecks
         ai.State.Settlements.Add(aiCity);
         ai.State.Units.Add(new Unit { Id = ai.State.NextId++, Owner = 1, Plot = aiPlot,
             Kind = UnitKind.Founder, Moves = 0 });
-        ai.EndTurn();
+        TurnOrders.End(ai);
         bool plannedType = aiCity.Project == Project.UnitType;
-        if (plannedType) aiCity.Production = ai.ProjectCost(aiCity);
-        ai.EndTurn();
+        if (plannedType) aiCity.Production = (int)Math.Ceiling(ai.ProjectCost(aiCity));
+        TurnOrders.End(ai);
         var aiRecruit = ai.State.Units.FirstOrDefault(u => u.Owner == 1 && u.TypeId.Length > 0);
         check(plannedType && aiRecruit is not null,
             "Deterministic AI infrastructure planning queues and completes actual unlocked roster companies.");
@@ -285,7 +285,7 @@ public static class ExpandedUnitChecks
             var dummy = Add(ai, "roster-1-0-0", Enumerable.Range(0, ai.State.Tiles.Length)
                 .First(p => ai.State.Distance(aiRecruit.Plot, p) == 2));
             int priorPlot = aiRecruit.Plot;
-            ai.EndTurn();
+            TurnOrders.End(ai);
             check(dummy.Health < 100 || aiRecruit.Plot != priorPlot,
                 "AI gives typed companies actual ranged-combat or movement orders.");
         }

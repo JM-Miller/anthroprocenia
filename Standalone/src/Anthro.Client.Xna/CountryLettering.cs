@@ -3,12 +3,12 @@ namespace Anthro.Client;
 internal readonly record struct MapLetter(string Text, double X, double Y, double Angle,
     double ScaleX, double ScaleY, double Advance)
 {
-    internal (double X, double Y)[] Corners(double padding = 2)
+    internal (double X, double Y)[] Corners(double padding = 2, double height = 25)
     {
         double c = Math.Cos(Angle), s = Math.Sin(Angle), ox = X, oy = Y;
         (double X, double Y) Point(double x, double y) => (ox + x * c - y * s, oy + x * s + y * c);
         return [Point(-padding, -4 * ScaleY - padding), Point(Advance * ScaleX + padding, -4 * ScaleY - padding),
-            Point(Advance * ScaleX + padding, 25 * ScaleY + padding), Point(-padding, 25 * ScaleY + padding)];
+            Point(Advance * ScaleX + padding, height * ScaleY + padding), Point(-padding, height * ScaleY + padding)];
     }
 
     internal bool Contains(double x, double y)

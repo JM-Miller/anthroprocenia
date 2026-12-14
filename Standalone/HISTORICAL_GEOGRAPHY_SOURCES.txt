@@ -3,12 +3,68 @@ HISTORICAL GEOGRAPHY: SCOPE, SOURCES AND INTERPRETATION
 
 Companion to src\Anthro.Core\HistoricalGeography.cs.
 
+Shared geographic hierarchy
+--------------------------
+WorldGeography.cs and GeographicHierarchy.cs retain the geographic place-name
+catalog while replacing rectangular membership cutoffs with a deterministic
+terrain-aware partition guided by mapped river banks, highlands and coasts.
+This is a geographic approximation, not an attested historical political map.
+Every land/ocean tile belongs once at each of four levels: subregion, region,
+subcontinent, continent. ParentId links enforce complete containment. Named
+marine sectors are affiliated with their neighboring continental hierarchy;
+this is a cartographic grouping, not a claim that oceans are continental land.
+The atlas, tile descriptions, main-menu map and diplomatic geographic terms use
+the same memberships. Old archives upgrade only this geographic layer.
+Political claims, settlements, units and historical extent source masks are
+not changed by geographic generation or migration.
+
+Civilization-background cartography
+----------------------------------
+HistoricalExtentCatalog.cs and tools\prepare-historical-extents.py maintain a
+separate geographic layer; homeland points below are NOT territory boundaries.
+Source: Cliopatria, Seshat Global History Databank (CC BY 4.0),
+https://github.com/Seshat-Global-History-Databank/cliopatria
+https://doi.org/10.1038/s41597-025-04516-9
+Revision 04b4e06bb4cce4f4834a057efbd23d4453619256, archive SHA256
+20d8e38baf8ea958d149883bc9b8e10f72c703bfdc79cb655b4fe16534c2f003.
+Each exact named identity selects the largest Area POLITY whose inclusive
+FromYear..ToYear overlaps the kit's inclusive StartYear..EndYear. Alternative
+names are candidates, not unrelated areas to union. RELATION rows are excluded.
+Ties select the earliest overlap. The recorded date lies within both intervals.
+This is the largest SOURCED reconstruction, not proof of a precise absolute
+maximum; source sampling, disputed borders and omitted dependencies matter.
+Taiwan's ROC chart is constrained to 1950 onward to avoid mainland-state maps.
+The opening Roman kit retains its small early territory rather than 117 CE Rome.
+Qin, Silla and other anachronistic kits do not receive later/out-of-era maps.
+
+Native Land Digital (CC0), https://native-land.ca/
+https://api-docs.native-land.ca/about-and-disclaimers
+https://native-land.ca/about/what-we-map
+The user's approved undated cultural alternative uses conservatively matched
+traditional territories, hatched and explicitly labeled "Undated cultural range".
+It is not official/legal geography, an era-specific maximum or academic evidence.
+Only named Apache groups are unioned; Kiowa/Plains Apache remain uncovered.
+Lakota uses its language polygon, not Dakota or the entire Oceti Sakowin.
+Mohawk is not equated with the whole Haudenosaunee; broad linguistic families
+are not mapped to one member nation. Inuit land-claim regions, reservation
+boundaries and uncertain Marajoara matches were deliberately excluded.
+Original GeoJSON, feature IDs, names, dates, licenses and SHA256 provenance are
+retained in art-source\historical-extents. Per-kit metadata and compressed
+Gall-Peters antialiased masks ship in Assets\Civilizations\Extents with NOTICE.txt.
+Coverage: 132 state, 19 cultural and 101 explicitly unavailable charts.
+Unavailable source charts now receive explicitly approximate, coast-clipped
+homeland-region silhouettes only in new-game selection. Regional half-spans are
+4-18 longitude degrees and 4-8 latitude degrees, with clipped corners; these are
+illustrative best guesses, not attested state borders or historical maxima.
+The geographic half contains no text or pins; elsewhere the painting is used alone.
+
 Coverage
 --------
 252 explicitly curated catalog homelands, covering all nine eras and every
 CivilizationCatalog ID exactly once; 560 distinct auxiliary identities in 26
 small geographic/cultural families. Auxiliary rows remain available for
-legacy saves and source lookup, NOT for assigning new campaign peoples.
+legacy saves and source lookup. Only the explicit era/kit associations in
+HistoricalIdentities.cs are eligible for additional new campaign identities.
 
 Auxiliary counts by stable Region key:
   amazon 16                 anatolia 19              andes 30
@@ -69,28 +125,43 @@ E.g. Oneida and Onondaga are different nations within the Haudenosaunee,
 not alternate names for the entire confederacy. Old Prussians means the Baltic
 people, not the later German-speaking Prussian state.
 
-New campaign identities come exclusively from the selected era's catalog kits.
-The 252-kit, nine-era user roster is authoritative for this eligibility rule,
-not an academic date reconstruction. Repeated kits retain that same cultural
-identity and rules, distinguished by geographic directional qualifiers derived
-from their actual placed founding locations. The first instance keeps the
-unqualified kit name. No undated auxiliary row is eligible for a new spawn.
-This supplies 300 distinct names without claiming 300 independently attested
-peoples in each era or mapping the 560 auxiliary rows to invented dates.
+New campaign identities use the selected era's catalog kits and the explicit
+HistoricalIdentities.cs regional cross-reference. Each referenced auxiliary ID
+is used at most once; primary representatives keep their kit names. Remaining
+repeated kits share their immersive people name rather than receiving nested
+directional qualifiers. Country names are not guaranteed unique.
+The curated additions are Yangshao/Hongshan/Hemudu with the opening Xia kit,
+Mehrgarh with Harrapans, Badarian with Aegyptians; Samnites/Umbrians with Romans,
+Nervii with Belgae, Marcomanni/Quadi with Suebi; and Chimú, Chachapoya, Chincha,
+Lupaqa, Cañari and Canas with the Inca kit. Associations identify regional
+traditions or historically interacting peoples, NOT biological descent,
+exclusive succession, consent to incorporation or identical ethnic identities.
+All other undated auxiliary rows remain ineligible for new spawns.
 
-Directional qualifiers describe nested branches of the same kit's placed
+The original roster remains the ruleset reference:
+The 252-kit, nine-era user roster is authoritative for the underlying ruleset,
+not an academic date reconstruction. Repeated kits retain that same ruleset.
+The first instance keeps the unqualified kit name; the bounded cross-reference
+supplies separate historical display identities for selected later instances.
+This does not claim 2500 independently attested peoples in each era or map all
+560 auxiliary rows to invented dates.
+
+Older directional qualifiers described nested branches of the same kit's placed
 cohort: for example "Northern Western" means the northern branch of its
 western group. East/west is measured around that kit's homeland, wrapping at
 the date line, and north/south follows map latitude. These are geographic
-gameplay labels, not asserted ancient self-names. Nation.HomelandPlot retains
+gameplay labels, not asserted ancient self-names; new names do not use them.
+Nation.HomelandPlot retains
 the actual founding plot so succession does not assign arbitrary new places.
 Historical starts still use kit homelands and legal minimum founding spacing;
-qualifying names does not move anyone or change New World progression scope.
+display names do not change New World progression scope. Explicit auxiliary
+homelands govern the placement of their new representatives.
 
 Chronology and identity rules
 -----------------------------
-The supplied roster's chronology is retained, including its anachronisms and
-spelling. A name in era 0 does not establish that people in 4199 BCE; Qin in
+The supplied roster's chronology is retained except for the opening date,
+now 4400 BCE, including its anachronisms and spelling. A name in era 0 does
+not establish that people in 4400 BCE; Qin in
 era 6 does not make Qin an early-modern dynasty. Historical centers follow the
 referent of the name, not a fictional claim of continuous occupation/political
 identity at every start date. Auxiliary identities similarly range across
@@ -102,6 +173,7 @@ original source labels in HistoricalPeople.Name where their ancient self-name
 or political unity is unknown. DisplayName and loaded nation names omit only
 the terminal category words culture, tradition, complex and horizon, ignoring
 case: Tichitt tradition displays as Tichitt, Yangshao culture as Yangshao.
+Display labels also omit a leading "The" and a terminal "site".
 This is presentation, not evidence for a known ancient self-name. A named site
 does not prove a capital, a single polity, language, ancestry, territorial
 ownership or uninterrupted modern descent. Settlements can include excavated
@@ -119,6 +191,16 @@ landless legacy peoples lacking a recorded origin.
 
 Source method and public reference guide
 ---------------------------------------
+Prehistoric cross-reference chronology:
+  Metropolitan Museum, China 8000-2000 BCE:
+  https://www.metmuseum.org/toah/ht/02/eac.html
+  Its timeline spans Yangshao, Hongshan and Hemudu and uses date ranges that
+  differ from other archaeological syntheses. The opening-era cross-reference
+  is not a claim that every row is contemporaneous with the exact start date.
+  Existing South Asian and Nile source families below support Mehrgarh and
+  Badarian site/culture names. Ancient ethnic self-names are not recoverable
+  for all these archaeological assemblages; no fictional self-name is supplied.
+
 This is a bounded geographical/name table, not a new ethnographic encyclopedia.
 Sources below support the regional placements and attested people/site names;
 they are a verification guide, not a claim that each landing page individually

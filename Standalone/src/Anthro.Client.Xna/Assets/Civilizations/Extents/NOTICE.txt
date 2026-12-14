@@ -1,0 +1,36 @@
+HISTORICAL CARTOGRAPHY
+=====================
+
+Cliopatria, Seshat Global History Databank.
+https://github.com/Seshat-Global-History-Databank/cliopatria
+Dataset publication: https://doi.org/10.1038/s41597-025-04516-9
+Revision: 04b4e06bb4cce4f4834a057efbd23d4453619256
+License: Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+Changes: historical identity matching, era-constrained largest sampled POLITY
+selection, Gall-Peters projection, antialiased rasterization and compression.
+These reconstructions are uncertain and temporally sampled; a greatest sourced
+polygon is not proof of an exact, universally agreed historical maximum.
+
+Native Land Digital.
+https://native-land.ca/
+Territory data: https://native-land.ca/api/polygons/geojson/territories
+Language data: https://native-land.ca/api/polygons/geojson/languages
+License: CC0, https://api-docs.native-land.ca/about-and-disclaimers
+https://creativecommons.org/publicdomain/zero/1.0/
+Retrieved 13 December 2026. Source hashes and individual feature IDs are recorded
+in the retained source provenance and per-civilization metadata.
+Changes: conservative historical-name matching, polygon union only for explicitly
+named Apache groups, Gall-Peters projection, antialiased rasterization and compression.
+These are undated illustrative cultural/traditional territories, NOT official
+or legal boundaries, era-specific peaks or academic/legal evidence.
+https://native-land.ca/about/what-we-map
+
+catalog.json records each map's kind, date (when known), source, license,
+uncertainty, geographic label anchor and uncompressed-mask SHA256.
+Unavailable SOURCE maps remain marked in the catalog. New-game selection draws
+best-guess coast-clipped homeland regions for those entries, based on the
+documented HistoricalGeography center and broad regional spans. These original
+illustrative estimates are not sourced state borders or established maxima.
+No text, dot, halo or modern successor-country substitute is drawn on the chart.
+Other backgrounds omit the geographic chart. Paintings are separate original art.
