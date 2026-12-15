@@ -113,7 +113,9 @@ public sealed partial class Campaign
             long accumulated = city.ProductionRemainder + SettlementWorkUnits(city);
             city.Production += checked((int)(accumulated / ProductionPrecision));
             city.ProductionRemainder = (int)(accumulated % ProductionPrecision);
-            while (city.Project != Project.None && ProductionUnits(city) >= ProductionCostUnits(city) && CanSpawn(city))
+            while (city.Project != Project.None && ProductionUnits(city) >= ProductionCostUnits(city) 
+            // && CanSpawn(city)
+            )
                 Complete(city);
         }
 

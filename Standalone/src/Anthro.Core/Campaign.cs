@@ -42,7 +42,7 @@ public sealed partial class Campaign
         }
         Checkpoint();
         return CommandResult.Ok(State.Winner is null
-            ? State.DiplomaticProposals.Count == 0 ? "A new month dawns." : $"A new month dawns. {State.DiplomaticProposals.Count} courier offers await your council."
+            ? State.DiplomaticProposals.Count == 0 ? "A new month dawns.!!" : $"A new month dawns. {State.DiplomaticProposals.Count} courier offers await your council."
             : $"{State.Nations[State.Winner.Value].Name} prevails.");
     }
 

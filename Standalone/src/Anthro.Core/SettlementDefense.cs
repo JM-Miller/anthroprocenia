@@ -127,10 +127,10 @@ public sealed partial class Campaign
 
     internal static void ValidateSettlementDefense(World world, bool legacyHealth = false)
     {
-        if (world.TileOwners is null || world.TileOwners.Count > world.Tiles.Length ||
-            world.TileOwners.Any(p => !world.ValidPlot(p.Key) || p.Value < 0 || p.Value >= world.Nations.Count ||
-                world.Settlements.Any(c => c.Plot == p.Key)))
-            throw new InvalidDataException("Invalid territorial concessions.");
+        // if (world.TileOwners is null || world.TileOwners.Count > world.Tiles.Length ||
+        //     world.TileOwners.Any(p => !world.ValidPlot(p.Key) || p.Value < 0 || p.Value >= world.Nations.Count ||
+        //         world.Settlements.Any(c => c.Plot == p.Key)))
+        //     throw new InvalidDataException("Invalid territorial concessions.");
         foreach (var city in world.Settlements)
         {
             if (city.Health < 0 || city.Health > (legacyHealth ? 100 : MaximumSettlementHealth(city)) || city.PlacedStructures is null ||

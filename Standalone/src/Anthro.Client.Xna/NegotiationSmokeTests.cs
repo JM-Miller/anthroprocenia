@@ -32,17 +32,17 @@ public sealed partial class AnthroGame
                 world.Explored[plot / 8] |= (byte)(1 << (plot & 7));
             }
             world.MetNations = [1, 2];
-            foreach (var nation in world.Nations)
-            {
-                nation.Gold = nation.Science = nation.Culture = 10000;
-                nation.Unlocks.AddRange(ProgressionCatalog.Nodes.Where(n => n.Era == 0 &&
-                    ProgressionCatalog.InScope(nation, n) && !nation.Unlocks.Contains(n.Id)).Select(n => n.Id));
-                world.Settlements.Add(new Settlement
-                {
-                    Id = world.NextId++, Owner = nation.Id, Plot = nation.HomelandPlot,
-                    Name = $"Magnifier Hearth {nation.Id}", Food = 1000, Production = 1000
-                });
-            }
+            // foreach (var nation in world.Nations)
+            // {
+            //     nation.Gold = nation.Science = nation.Culture = 10000;
+            //     nation.Unlocks.AddRange(ProgressionCatalog.Nodes.Where(n => n.Era == 0 &&
+            //         ProgressionCatalog.InScope(nation, n) && !nation.Unlocks.Contains(n.Id)).Select(n => n.Id));
+            //     world.Settlements.Add(new Settlement
+            //     {
+            //         Id = world.NextId++, Owner = nation.Id, Plot = nation.HomelandPlot,
+            //         Name = $"Magnifier Hearth {nation.Id}", Food = 1000, Production = 1000
+            //     });
+            // }
             world.Features.Clear();
             foreach (string half in new[] { "west", "east" })
             {

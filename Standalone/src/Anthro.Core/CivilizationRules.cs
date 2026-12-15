@@ -160,10 +160,10 @@ public sealed partial class Campaign
         int raw = city.Project switch
         {
             Project.CivilizationBuilding => ConstructionCatalog.BaseWorkCost(city.Project),
-            Project.Founder => Math.Max(4, ConstructionCatalog.BaseWorkCost(city.Project) - bonus.FounderDiscount),
-            Project.Guard => Math.Max(4, ConstructionCatalog.BaseWorkCost(city.Project) + ProgressionUnitCost(city) - bonus.GuardDiscount -
-                (State.Nations[city.Owner].CivilizationId.Length == 0 ? 0 :
-                    CivilizationCatalog.Get(State.Nations[city.Owner].CivilizationId).Unit.GuardDiscount)),
+            // Project.Founder => Math.Max(4, ConstructionCatalog.BaseWorkCost(city.Project) - bonus.FounderDiscount),
+            // Project.Guard => Math.Max(4, ConstructionCatalog.BaseWorkCost(city.Project) + ProgressionUnitCost(city) - bonus.GuardDiscount -
+            //     (State.Nations[city.Owner].CivilizationId.Length == 0 ? 0 :
+            //         CivilizationCatalog.Get(State.Nations[city.Owner].CivilizationId).Unit.GuardDiscount)),
             _ => ConstructionCatalog.BaseWorkCost(city.Project)
         };
         return UnscaledWork(city.Owner, raw, city.Project == Project.Founder);
@@ -181,7 +181,8 @@ public sealed partial class Campaign
 
     public int RoadCost(int actor) => ScaleCost(checked(20 * Math.Max(1, 5 - NationalBonus(actor).RoadDiscount)));
     public static string UnitName(Unit unit) => unit.TypeId.Length > 0 ? UnitRoster.Get(unit.TypeId).Name :
-        unit.Kind == UnitKind.Founder ? "Settler" : "Brawler";
+        unit.Kind == UnitKind.Guard && unit.CivilizationId.Length > 0 ?
+        CivilizationCatalog.Get(unit.CivilizationId).UniqueUnitName : unit.Kind == UnitKind.Founder ? "Settler" : "Brawler";
 
     public static string DescribeBonus(KitBonus bonus)
     {

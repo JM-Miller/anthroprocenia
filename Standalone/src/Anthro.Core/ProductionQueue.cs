@@ -92,7 +92,7 @@ public sealed partial class Campaign
         {
             Project.Structure => QueueStructure(city.Owner, city.Id, next.DefinitionId),
             Project.UnitType => QueueUnitType(city.Owner, city.Id, next.DefinitionId),
-            Project.Guard when next.DefinitionId.Length > 0 => QueueUnit(city.Owner, city.Id, next.DefinitionId),
+            // Project.Guard when next.DefinitionId.Length > 0 => QueueUnit(city.Owner, city.Id, next.DefinitionId),
             _ => Queue(city.Owner, city.Id, next.Project)
         };
         if (!result.Success)

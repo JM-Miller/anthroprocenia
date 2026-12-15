@@ -61,7 +61,8 @@ public sealed partial class Campaign
     private static Settlement OrderProject(Settlement city, ProductionOrder order) => new()
     {
         Owner = city.Owner, Project = order.Project,
-        ProjectEquipmentId = order.Project == Project.Guard ? order.DefinitionId : "",
+        ProjectEquipmentId = order.Project == Project.UnitType ? order.DefinitionId : "",
+        // ProjectEquipmentId = order.Project == Project.Guard ? order.DefinitionId : "",
         ProjectUnitTypeId = order.Project == Project.UnitType ? order.DefinitionId : "",
         ProjectStructureId = order.Project == Project.Structure ? order.DefinitionId : "",
         ProjectCivilizationId = order.Project == Project.CivilizationBuilding ? order.DefinitionId : ""

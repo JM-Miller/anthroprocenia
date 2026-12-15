@@ -35,3 +35,4 @@ Copy-Item -LiteralPath (Join-Path (Split-Path -Parent $root) 'LICENSE') -Destina
 Copy-Item -LiteralPath (Join-Path (Split-Path -Parent $root) 'STANDALONE_XNA_MIGRATION_GUIDE.txt') -Destination $destination -Force
 Write-Output "Published self-contained Windows x64 game: $(Join-Path $destination 'Anthroprocenia.exe')"
 Write-Output 'Keep the whole win-x64 directory together, including DLLs and Assets.'
+[System.Console]::ReadKey($true)

@@ -46,10 +46,10 @@ public sealed partial class Campaign
     {
         Project.UnitType => UnitRoster.Get(city.ProjectUnitTypeId).Name,
         Project.Structure => ConstructionCatalog.Get(city.ProjectStructureId).Name,
-        Project.Granary or Project.Market => ConstructionCatalog.ForProject(city.Project).Name,
+        // Project.Granary or Project.Market => ConstructionCatalog.ForProject(city.Project).Name,
         Project.CivilizationBuilding => CivilizationCatalog.Get(city.ProjectCivilizationId).UniqueBuildingName,
-        Project.Guard => "Brawler",
-        Project.Founder => "Settler",
+        // Project.Guard => "Brawler",
+        // Project.Founder => "Settler",
         _ => city.Project.ToString()
     };
 

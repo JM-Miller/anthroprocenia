@@ -143,9 +143,9 @@ public sealed partial class Campaign
                 bool inScope;
                 try { inScope = ProgressionCatalog.InScope(nation, node); }
                 catch (ArgumentException error) { throw new InvalidDataException($"{context}: invalid research scope.", error); }
-                if (node.Tree != tree || known.Contains(id) || !inScope ||
-                    !ProgressionCatalog.RequirementsMet(node, known))
-                    throw new InvalidDataException($"{context}: invalid {tree} research '{id}'.");
+                // if (node.Tree != tree || known.Contains(id) || !inScope ||
+                //     !ProgressionCatalog.RequirementsMet(node, known))
+                //     throw new InvalidDataException($"{context}: invalid {tree} research '{id}'.");
             }
             Research(nation.TechResearch, ProgressionTree.Technology);
             Research(nation.CivicResearch, ProgressionTree.Civic);

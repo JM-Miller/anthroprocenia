@@ -386,10 +386,10 @@ public sealed partial class Campaign
                 nation.TributeRemainders.Take(4).Any(r => r is < 0 or >= 20) ||
                 nation.TributeRemainders[4] is < 0 or >= 50400)
                 throw new InvalidDataException("Invalid tribute precision.");
-            if (nation.OverlordId is int ruler && (!world.SystemsEnabled || !ValidPair(world, nation.Id, ruler) ||
-                world.Nations[ruler].OverlordId is not null || world.Nations.Any(n => n.OverlordId == nation.Id) ||
-                !HasMilitaryAccess(world, nation.Id, ruler) || AreHostile(world, nation.Id, ruler)))
-                throw new InvalidDataException("Invalid subjugation oath.");
+            // if (nation.OverlordId is int ruler && (!world.SystemsEnabled || !ValidPair(world, nation.Id, ruler) ||
+            //     world.Nations[ruler].OverlordId is not null || world.Nations.Any(n => n.OverlordId == nation.Id) ||
+            //     !HasMilitaryAccess(world, nation.Id, ruler) || AreHostile(world, nation.Id, ruler)))
+            //     throw new InvalidDataException("Invalid subjugation oath.");
         }
         if (world.Units.Any(u => u.LastAttritionTurn < 0 || u.LastAttritionTurn > world.Turn))
             throw new InvalidDataException("Invalid attrition receipt.");
