@@ -44,6 +44,7 @@ public sealed partial class Campaign
 
     private void Complete(Settlement city)
     {
+        Record("!!!!!!11111!!!!!!");
         long remaining = Math.Max(0, ProductionUnits(city) - ProductionCostUnits(city));
         CompletePlacement(city);
         switch (city.Project)
